@@ -124,7 +124,14 @@ int main() {
         auto b2 = payout::run_eval(gr, ptrs(plain({{400}, {400}, {400}, {400}})), 0, 4, payout::Rules{}, 2.0, 750);
         CHECK(b2.passed && b2.days == 3);                                 // 800 + 400 + 400 = 1600 on day 3
         auto b2f = payout::run_eval(gr, ptrs(plain({{-600}})), 0, 1, payout::Rules{}, 2.0, 750);
-        CHECK(b2f.failed);                                                // −1200 at 2× breaches the 1000 floor
+        CHECK(!b2f.failed);                                               // −1200 at 2× is flattened by the 600 DLL first
+        Plan nodll = gr; nodll.eval_daily_loss = 0;
+        CHECK(payout::run_eval(nodll, ptrs(plain({{-600}})), 0, 1, payout::Rules{}, 2.0, 750).failed);   // no DLL: breach
+        // DLL before the floor (2026-11-02 audit): down 300, then a −750 open loss → DLL cuts at −600, balance −900 > floor
+        auto order = payout::run_eval(gr, ptrs(plain({{-300}, {-750}})), 0, 2);
+        CHECK(!order.failed && order.days == 2);
+        auto deeper = payout::run_eval(gr, ptrs(plain({{-500}, {-750}})), 0, 2);
+        CHECK(deeper.failed);                                             // −500 then −600 (DLL) = −1100 ≤ floor: still fails
     }
 
     std::printf("test_payout_sim: %d/%d checks passed\n", checks - fails, checks);

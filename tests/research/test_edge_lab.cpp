@@ -190,6 +190,22 @@ int main() {
         Controls c = controls(s, w.trades, 1.0, 50, 0, dir_at);
         CHECK(c.dir_pct > 0.95);
         CHECK(c.time_pct > 0.9 && c.time_mean < net_of(w.trades, 1.0));   // a later entry with the rule's own direction earns less
+        // controls audit 2026-11-02: the random-time draw never lands before the real entry on the signal day (an earlier
+        // bar on a day picked by a later check is look-ahead), and the random-day draw never picks a signal day
+        {
+            std::vector<Trade> one(w.trades.begin(), w.trades.begin() + std::min<size_t>(20, w.trades.size()));
+            std::set<int> sigd; for (auto& t : one) sigd.insert(t.day);
+            for (auto& t : one) t.w0 = s.days[t.day].b0;                   // widen the window back to the open
+            int before = 0, onsig = 0;
+            auto spy = [&](const Trade& t, int i) {
+                const int d = s.day_of[i];
+                if (d == t.day && i < t.e) ++before;
+                if (d != t.day && sigd.count(d)) ++onsig;
+                return dir_at(t, i); };
+            controls(s, one, 1.0, 30, 0, spy);
+            CHECK(before == 0);
+            CHECK(onsig == 0);
+        }
         PropOut po = prop_chain(s, w.trades, "select_daily_50k", 4, 1.5, 2.0);
         CHECK(po.evals >= 1);
 

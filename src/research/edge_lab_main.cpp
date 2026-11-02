@@ -15,6 +15,7 @@
 #include <ctime>
 #include <filesystem>
 #include <fstream>
+#include <iomanip>
 #include <iostream>
 #include <set>
 
@@ -29,6 +30,8 @@ struct Ctx {
     std::string data = "data/edge_lab/cache", out = "data/edge_lab", regime = "data/regime";
     int threads = 4; bool quick = false; bool meta_book = false;   // meta: add the flow / order-book inputs
     bool meta_page = false;                                        // meta: + the ORB page's reads and the feature study (2026-10-18)
+    std::string meta_features;                                     // meta: comma-separated feature names to keep (2026-11-01, the live-computable set)
+    std::string meta_export;                                       // meta: write the GBM fit on ALL the idea's trades to this file (takeskip v1 text, src/execution/take_skip.hpp)
     bool trades = false;                                           // run: write the best variant's screen trades (--trades, 2026-10-18)
     std::map<std::string, std::unique_ptr<Series>> series;
     std::map<std::string, std::unique_ptr<Market>> market;
@@ -537,10 +540,34 @@ json run_meta(Ctx& c, const Spec& sp, std::string& md) {
     const Series& s = b.m->s();
     Market* esm = sp.confirm.empty() || sp.confirm == sp.symbol ? nullptr : get_market(c, sp.confirm);
     MetaData d = meta_data(*b.m, esm ? &esm->s() : nullptr, b.w.trades, b.cost, c.meta_book, c.meta_page);
-    const auto FN = meta_feature_names(c.meta_book, c.meta_page);
-    const std::string sfx = c.meta_page ? (c.meta_book ? "__meta_page_book" : "__meta_page") : (c.meta_book ? "__meta_book" : "__meta");
+    auto FN = meta_feature_names(c.meta_book, c.meta_page);
+    std::string sfx = c.meta_page ? (c.meta_book ? "__meta_page_book" : "__meta_page") : (c.meta_book ? "__meta_book" : "__meta");
+    if (!c.meta_features.empty()) {   // --features a,b,c: the model sees only these (the live engine computes exactly this set)
+        std::vector<int> keep; std::vector<std::string> FN2;
+        for (size_t p0 = 0; p0 <= c.meta_features.size();) {
+            size_t p1 = c.meta_features.find(',', p0); if (p1 == std::string::npos) p1 = c.meta_features.size();
+            const std::string nm = c.meta_features.substr(p0, p1 - p0); p0 = p1 + 1;
+            if (nm.empty()) continue;
+            auto it = std::find(FN.begin(), FN.end(), nm);
+            if (it == FN.end()) throw std::runtime_error("--features: unknown feature " + nm);
+            keep.push_back((int)(it - FN.begin())); FN2.push_back(nm);
+        }
+        d = meta_subset(d, keep); FN = FN2; sfx += "_live";
+    }
     const std::string title = std::string("Meta-label (take / skip)") + (c.meta_page ? " + the ORB page's reads" : "") + (c.meta_book ? " with flow / order-book inputs" : "");
     MetaEval E0 = eval_meta(c, sp, b, d, FN, sfx, title, t0);
+    if (!c.meta_export.empty()) {   // the model the engine runs: one GBM fit on every trade here (takeskip v1, src/execution/take_skip.hpp)
+        Gbm g = gbm_fit(d.X, d.y);
+        std::ofstream ef(c.meta_export);
+        if (!ef) throw std::runtime_error("--export: cannot write " + c.meta_export);
+        ef << "takeskip v1 " << sp.id << " trades " << d.X.size() << " verdict " << E0.verdict << "\n";
+        ef << "features"; for (auto& n : FN) ef << " " << n; ef << "\n";
+        ef << std::setprecision(10) << "base " << g.base << " shrink " << g.shrink << "\n";
+        for (auto& t : g.trees)
+            ef << "tree " << t.f0 << " " << t.t0 << " " << t.f1[0] << " " << t.t1[0] << " " << t.f1[1] << " " << t.t1[1] << " "
+               << t.leaf[0] << " " << t.leaf[1] << " " << t.leaf[2] << " " << t.leaf[3] << "\n";
+        std::cerr << "[edge_lab] exported " << g.trees.size() << " trees on " << d.X.size() << " trades → " << c.meta_export << "\n";
+    }
     if (!c.meta_page) { md = E0.md; return E0.R; }
     {   // every signal's feature row (for the manual-marks comparison and for checking a feature is what it claims to be)
         std::ofstream ff(c.out + "/reports/" + sp.id + sfx + ".features.csv");
@@ -771,6 +798,8 @@ int main(int argc, char** argv) {
         else if (a == "--quick") c.quick = true;
         else if (a == "--book") c.meta_book = true;
         else if (a == "--page") c.meta_page = true;
+        else if (a == "--features") c.meta_features = need("--features");
+        else if (a == "--export") c.meta_export = need("--export");
         else if (a == "--trades") c.trades = true;
         else specs.push_back(a);
     }

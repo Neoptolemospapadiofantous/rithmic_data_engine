@@ -141,9 +141,13 @@ inline RunOut run_account(const Plan& p, const std::vector<const std::vector<Tra
             if (r.profit_stop > 0 && dp >= r.profit_stop) break;
             ++taken;
             if (p.intraday_trail && t.mfe > 0) trail(bal + dp + t.mfe);   // open profit first (conservative)
-            const double worst = std::min(t.mae, t.pnl);
+            double worst = std::min(t.mae, t.pnl);
+            // the daily loss limit flattens the day at −cut before the open loss can go deeper (2026-11-02 audit: the floor
+            // used to be tested with the full MAE first, failing accounts the DLL would have stopped)
+            const bool dll = cut > 0 && dp + worst <= -cut;
+            if (dll) worst = -cut - dp;
             if (bal + dp + worst <= floor) { o.breach = true; o.days = k + 1; return o; }
-            if (cut > 0 && dp + worst <= -cut) { dp = -cut; break; }
+            if (dll) { dp = -cut; break; }
             dp += t.pnl;
             if (p.intraday_trail) trail(bal + dp);
         }
@@ -191,9 +195,11 @@ inline EvalOut run_eval(const Plan& p, const std::vector<const std::vector<Trade
             if (r.max_trades > 0 && taken >= r.max_trades) break;
             if (r.profit_stop > 0 && dp >= r.profit_stop) break;
             ++taken;
-            const double worst = m * std::min(t.mae, t.pnl);
+            double worst = m * std::min(t.mae, t.pnl);
+            const bool dll = cut > 0 && dp + worst <= -cut;   // DLL flattens first (see run_funded)
+            if (dll) worst = -cut - dp;
             if (bal + dp + worst <= floor) { o.failed = true; o.days = k + 1; return o; }
-            if (cut > 0 && dp + worst <= -cut) { dp = -cut; break; }
+            if (dll) { dp = -cut; break; }
             dp += m * t.pnl;
         }
         bal += dp; o.days = k + 1; best = std::max(best, dp);

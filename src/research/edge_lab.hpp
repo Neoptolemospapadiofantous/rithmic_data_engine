@@ -1062,9 +1062,17 @@ inline Controls controls(const Series& s, const std::vector<Trade>& tr, double c
     Controls c; c.seeds = seeds;
     if (tr.empty() || seeds <= 0) return c;
     const double real = net_of(tr, cost);
-    std::map<int, std::vector<int>> by_month;   // same calendar month: the walk-forward's month choice stays out of it
+    // same calendar month: the walk-forward's month choice stays out of it. The rule's OWN signal days are left out of the
+    // pool (2026-11-02 power audit: drawing them made the "random" day partly the real signal, so frequent rules could not
+    // beat it); a month where every ok day is a signal day falls back to all its days.
+    std::set<int> sig_days; for (const Trade& t : tr) sig_days.insert(t.day);
+    std::map<int, std::vector<int>> by_month, by_month_all;
     for (int d = 0; d < (int)s.days.size(); ++d)
-        if (s.days[d].ok && !std::isnan(s.days[d].atr)) by_month[s.days[d].date / 100].push_back(d);
+        if (s.days[d].ok && !std::isnan(s.days[d].atr)) {
+            by_month_all[s.days[d].date / 100].push_back(d);
+            if (!sig_days.count(d)) by_month[s.days[d].date / 100].push_back(d);
+        }
+    for (auto& [m, v] : by_month_all) if (by_month[m].empty()) by_month[m] = v;
     int beat_d = 0, beat_t = 0, beat_y = 0;
     for (int k = 0; k < seeds; ++k) {
         std::mt19937_64 rng(1000003ULL * (k + 1));
@@ -1075,8 +1083,10 @@ inline Controls controls(const Series& s, const std::vector<Trade>& tr, double c
             SimOut a = simulate(s, t.e, dir, t.stop, t.tgt, t.flat, D.b1, max_bars, t.be, t.part, t.add_r, t.trail_r, t.add_cost);
             nd += a.pts - cost;
 
-            int hi = std::min(t.w1, t.flat - 1);
-            int e = hi > t.w0 ? t.w0 + (int)(rng() % (uint64_t)(hi - t.w0 + 1)) : t.e;
+            // random bar from the real entry onward: an EARLIER bar on a day picked by a later check knows that the
+            // later condition held (2026-11-02 audit: 10:30-11:30 cascade checks were re-timed back to 09:50)
+            int hi = std::min(t.w1, t.flat - 1), lo = std::max(t.w0, t.e);
+            int e = hi > lo ? lo + (int)(rng() % (uint64_t)(hi - lo + 1)) : t.e;
             int dt = dir_at(t, e);
             if (dt != 0 && e < t.flat) nt += simulate(s, e, dt, t.stop, t.tgt, t.flat, D.b1, max_bars, t.be, t.part, t.add_r, t.trail_r, t.add_cost).pts - cost;
 
