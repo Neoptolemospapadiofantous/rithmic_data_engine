@@ -1,0 +1,11 @@
+# execution-audit.service — post-session execution audit of the live executor (16:10 ET weekdays).
+# Install: cp deploy/execution-audit.{service,timer} ~/.config/systemd/user/ && systemctl --user daemon-reload
+#          systemctl --user enable --now execution-audit.timer
+[Unit]
+Description=Post-session execution audit (signals → orders → fills → broker) for the live executor — account %i (template, 2026-11-01)
+[Service]
+Type=oneshot
+WorkingDirectory=/home/theone/Desktop/rithmic_engine
+ExecStart=/home/theone/Desktop/rithmic_engine/scripts/execution_audit.sh %i
+StandardOutput=append:/home/theone/Desktop/rithmic_engine/data/logs/execution_audit.log
+StandardError=append:/home/theone/Desktop/rithmic_engine/data/logs/execution_audit.log

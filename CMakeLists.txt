@@ -220,6 +220,12 @@ target_link_libraries(cancel_stops PRIVATE rithmic_lib)
 target_compile_definitions(cancel_stops PRIVATE BOOST_ASIO_HAS_CO_AWAIT)
 target_compile_features(cancel_stops PRIVATE cxx_std_20)
 
+# ── History fetch (2026-11-01) ─────────────────────────────────────
+# 1-minute bars of other markets from Rithmic's HISTORY_PLANT → data/edge_lab/cache/<ROOT>.csv (no TICKER_PLANT session).
+add_executable(history_fetch tools/history_fetch_main.cpp)
+target_link_libraries(history_fetch PRIVATE rithmic_lib)
+target_compile_features(history_fetch PRIVATE cxx_std_20)
+
 # ── Hedge coordinator ──────────────────────────────────────────────
 # Keeps hedge accounts at the mirror of their anchor accounts' net exposure
 # (hedge_pairs / hedge_status tables; dashboard Hedges page manages bindings).

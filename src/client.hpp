@@ -103,6 +103,15 @@ public:
     // Request a clean shutdown
     void stop() { running_ = false; }
 
+    // History plant (2026-11-01, tools/history_fetch_main.cpp): one HISTORY_PLANT session, then one RequestTimeBarReplay
+    // (tid 202) per request — 1-minute bars [start, finish) in unix seconds — streamed to on_bar(request index, bar); on_done
+    // gets the bar count and the terminal rp_code. Opens no TICKER_PLANT session, so it does not disturb the collector.
+    struct TimeBar { int64_t end_ts; double o, h, l, c; uint64_t volume, bid_volume, ask_volume, trades; };
+    struct BarRequest { std::string symbol, exchange; int64_t start, finish; };
+    asio::awaitable<void> fetch_time_bars(const std::vector<BarRequest>& reqs,
+                                          std::function<void(size_t, const TimeBar&)> on_bar,
+                                          std::function<void(size_t, int, const std::string&)> on_done);
+
     // Dispatch one decoded payload (public for unit tests; receive_loop is
     // the only production caller).
     void dispatch_message(const std::string& payload);
@@ -126,7 +135,7 @@ private:
     asio::awaitable<std::unique_ptr<WsStream>> connect_ws();
 
     asio::awaitable<void> get_system_info(WsStream& ws);
-    asio::awaitable<void> login(WsStream& ws);
+    asio::awaitable<void> login(WsStream& ws, int infra_type = 1);   // 1 = TICKER_PLANT, 3 = HISTORY_PLANT
     asio::awaitable<void> subscribe(WsStream& ws,
                                     const std::string& symbol,
                                     const std::string& exchange);

@@ -156,7 +156,7 @@ asio::awaitable<void> RithmicClient::get_system_info(WsStream& ws) {
 
 // ── login ──────────────────────────────────────────────────────────
 
-asio::awaitable<void> RithmicClient::login(WsStream& ws) {
+asio::awaitable<void> RithmicClient::login(WsStream& ws, int infra_type) {
     rti::RequestLogin req;
     req.set_template_id(10);
     req.set_template_version("3.9");
@@ -165,7 +165,7 @@ asio::awaitable<void> RithmicClient::login(WsStream& ws) {
     req.set_system_name(cfg_.system_name);
     req.set_app_name(cfg_.app_name);
     req.set_app_version(cfg_.app_version);
-    req.set_infra_type(rti::RequestLogin::TICKER_PLANT);
+    req.set_infra_type(static_cast<rti::RequestLogin::SysInfraType>(infra_type));
     co_await ws_write(ws, frame(req));
 
     // Wait for response with template_id == 11 (15s timeout per read)
@@ -778,4 +778,50 @@ std::string RithmicClient::template_counts() const {
     std::string out;
     for (const auto& [t, n] : tmpl_counts_) { if (!out.empty()) out += " "; out += std::to_string(t) + ":" + std::to_string(n); }
     return out;
+}
+
+// ── fetch_time_bars (history plant, 2026-11-01) ────────────────────
+
+asio::awaitable<void> RithmicClient::fetch_time_bars(const std::vector<BarRequest>& reqs,
+                                                     std::function<void(size_t, const TimeBar&)> on_bar,
+                                                     std::function<void(size_t, int, const std::string&)> on_done) {
+    auto ws = co_await connect_ws();
+    co_await get_system_info(*ws);
+    // get_system_info leaves the socket closed by the server on some gateways — reconnect for the login, as run() does
+    ws = co_await connect_ws();
+    co_await login(*ws, rti::RequestLogin::HISTORY_PLANT);
+    auto last_hb = std::chrono::steady_clock::now();
+    for (size_t i = 0; i < reqs.size(); ++i) {
+        const auto& q = reqs[i];
+        rti::RequestTimeBarReplay req;
+        req.set_template_id(202);
+        req.add_user_msg(std::to_string(i));
+        req.set_symbol(q.symbol);
+        req.set_exchange(q.exchange);
+        req.set_bar_type(rti::RequestTimeBarReplay::MINUTE_BAR);
+        req.set_bar_type_period(1);
+        req.set_start_index(static_cast<int32_t>(q.start));
+        req.set_finish_index(static_cast<int32_t>(q.finish));
+        req.set_time_order(rti::RequestTimeBarReplay::FORWARDS);
+        co_await ws_write(*ws, frame(req));
+        int n = 0; std::string rp;
+        for (;;) {
+            auto payload = co_await read_with_timeout(*ws, 60, "ResponseTimeBarReplay (203)");
+            rti::Base base; base.ParseFromString(payload);
+            if (base.template_id() != 203) continue;            // heartbeats and anything else
+            rti::ResponseTimeBarReplay r; r.ParseFromString(payload);
+            if (r.rp_code_size() > 0 || r.rq_handler_rp_code_size() == 0) {
+                for (int k = 0; k < r.rp_code_size(); ++k) { if (k) rp += " "; rp += r.rp_code(k); }
+                break;
+            }
+            on_bar(i, TimeBar{r.marker(), r.open_price(), r.high_price(), r.low_price(), r.close_price(),
+                              r.volume(), r.bid_volume(), r.ask_volume(), r.num_trades()});
+            ++n;
+        }
+        on_done(i, n, rp);
+        if (std::chrono::steady_clock::now() - last_hb > std::chrono::seconds(static_cast<int>(heartbeat_interval_ / 2))) {
+            co_await send_heartbeat(*ws); last_hb = std::chrono::steady_clock::now();
+        }
+    }
+    co_await send_logout(*ws);
 }
