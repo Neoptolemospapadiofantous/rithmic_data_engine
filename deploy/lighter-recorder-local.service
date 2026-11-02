@@ -1,4 +1,5 @@
 # lighter-recorder-local.service — 24/7 Lighter order-book + trade archive (market-making research, Phase 1;
+# 2026-10-30: EVERY active Lighter perp from the market scan (213; founder: "we need more markets"); one recorder per archive dir (lock).
 # systemd USER unit, modeled on hl-recorder-local.service; founder 2026-10-25). Public data, no keys.
 #
 # Install once:
@@ -23,7 +24,7 @@ StartLimitIntervalSec=0
 [Service]
 Type=simple
 WorkingDirectory=/home/theone/Desktop/rithmic_engine
-ExecStart=/home/theone/Desktop/rithmic_engine/build/lighter_recorder --out /media/theone/381C48C51C48803C/rithmic_dex/lighter --symbols AAVE,BNB,ONDO,AVAX,DOT,XLM,ASTER,TRUMP,FIL,OP,CC,POL,WIF,EIGEN,BERA,AZTEC,APEX,UNI,CRV,PYTH,ETHFI,SEI,2Z,GMX
+ExecStart=/home/theone/Desktop/rithmic_engine/build/lighter_recorder --out /media/theone/381C48C51C48803C/rithmic_dex/lighter --symbols ETHFI,CC,XLM,USELESS,FARTCOIN,PENGU,PENDLE,TIA,ADA,CASHCAT,LINK,ZRO,ICP,LTC,AERO,DOT,HBAR,MORPHO,OP,GRAM,TAO,CRV,XMR,JUP,XPL,SPX,MET,ASTER,PAXG,ARB,WLD,PONS,BCH,AVAX,DOGE,SUI,AAVE,VVV,UNI,GRASS,ONDO,ENA,TRX,VIRTUAL,OURA,SMIC,AI,SHEIN,XTEN,PRL,MEGA,LITE,CHIP,LDO,POL,MRNA,FIL,UNITREE,APT,SKY,SOXL,EIGEN,NBIS,EURUSD,STRC,ANTHROPIC,DRV,CRCL,OPENAI,PLTR,NEAR,SKHYNIXUSD,MU,COIN,IBM,BNB,XRP,XAG,DRAM,HYPE,MSFT,ZEC,SAMSUNGUSD,HOOD,AMD,SKR,META,ETH,SOL,BTC,STABLECOINX,DYDX,GMX,APEX,KAITO,TENCENT,ZORA,STONK,AVNT,AZTEC,FOLKS,STABLE,AXS,BIO,SYRUP,WIF,ZK,JTO,TRUMP,BB,DASH,MON,MNT,BERA,XIAOMI,STRK,MRVL,1000PEPE,NOW,WLFI,ORCL,PYTH,XCU,EWY,PUMP,SKHY,CBRS,INTC,MSTR,SNDK,LIT,US100,WTI,BRENTOIL,QQQ,NVDA,AMZN,SPCX,SPY,XAU,TSLA,US500,H100,ANSEM,2Z,GEV,STBL,AAOI,LINEA,FF,POPCAT,1000NOT,HYUNDAIUSD,TTWO,CAP,WEN,ARC,ROBO,1000FLOKI,NMR,0G,CRO,BMNR,RAY,IWM,ZHIPU,S,BOT,VARIATIONAL,CXMT,TUR30,XPD,QNT,TSM,USDKRW,USDCHF,ASML,MINIMAX,XPT,SEI,NZDUSD,NATGAS,AUDUSD,USDCAD,BABA,USDJPY,GBPUSD,DELL,GOOGL,AAPL,CTR,RIVER,1000BONK,RKLB,CRWV,US10Y,RAIL,ARM,BYD,GME,KORU,SOXS,KIOXIA,POPMART,WDC,AVGO,QCOM,AXTI,NOK,USDHKD,BE,DATA,1000SHIB
 StandardOutput=append:/home/theone/Desktop/rithmic_engine/data/logs/lighter_recorder.log
 StandardError=append:/home/theone/Desktop/rithmic_engine/data/logs/lighter_recorder.log
 Restart=always
@@ -34,7 +35,7 @@ Nice=15
 CPUWeight=50
 IOWeight=50
 OOMScoreAdjust=100
-MemoryMax=256M
+MemoryMax=1G
 
 [Install]
 WantedBy=default.target

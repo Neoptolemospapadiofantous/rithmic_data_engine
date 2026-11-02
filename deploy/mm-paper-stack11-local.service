@@ -1,0 +1,27 @@
+# mm-paper-stack11-local.service — Lighter paper MM, the stack at $11 from this box (label paper_stack11: what live would do with the stack today), 24/7
+# 2026-10-30 (founder: "set up everything"): the STACK from the mm_lab findings — $11 → micro fair, HL guard (hold 1.5 s), 5 s
+# pause, 0.5-tick lean — judged +7.7 bps on 26 Oct in-sample (research/… mm findings page). These twins measure it forward on
+# live Lighter days; nothing here places orders. Install: cp deploy/mm-paper-stack11-local.service ~/.config/systemd/user/ &&
+# systemctl --user daemon-reload && systemctl --user enable --now mm-paper-stack11-local
+[Unit]
+Description=Lighter paper MM, the stack at $11 from this box (label paper_stack11: what live would do with the stack today), 24/7
+After=network-online.target postgresql.service
+Wants=network-online.target
+StartLimitIntervalSec=0
+
+[Service]
+Type=simple
+WorkingDirectory=/home/theone/Desktop/rithmic_engine
+ExecStart=/home/theone/Desktop/rithmic_engine/build/mm_paper --label paper_stack11 --order-usd 11 --latency-ms 300 --place-latency-ms 314 --cancel-latency-ms 614 --fair micro --skew-ticks 0.5 --pause-move-ticks 2 --pause-ms 5000 --hl-guard-hold 1500 --tick-rule hl --rate-limit 60 --status data/mm_paper/status_paper_stack11.json --symbols AAVE,BNB,ONDO,AVAX,DOT,XLM,ASTER,TRUMP,FIL,OP,CC,POL,WIF,EIGEN,BERA,AZTEC,APEX,UNI,CRV,PYTH,ETHFI,SEI,2Z,GMX
+StandardOutput=append:/home/theone/Desktop/rithmic_engine/data/logs/mm_paper_stack11.log
+StandardError=append:/home/theone/Desktop/rithmic_engine/data/logs/mm_paper_stack11.log
+Restart=always
+RestartSec=30
+KillSignal=SIGTERM
+TimeoutStopSec=20
+Nice=10
+OOMScoreAdjust=100
+MemoryMax=768M
+
+[Install]
+WantedBy=default.target

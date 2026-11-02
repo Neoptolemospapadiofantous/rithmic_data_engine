@@ -129,6 +129,12 @@ struct StrategyOverride {
     // quoter's overlay from a Binance bookTicker stream (Driver's reference WebSocket).
     int64_t bn_pull_w_ms = 0, bn_pull_hold_ms = 0;
     double bn_pull_x_bps = 0;
+    // Low-message quoting for Lighter Premium (2026-10-31): a create costs one volume-quota credit, a cancel is free and
+    // undelayed. > 0: after a quote create on a side, the next quote create on that side waits at least this long;
+    // cancels are never held. Not a hl::Params knob — the paper twin is mm_paper --min-place-gap-ms. 0 = off.
+    int64_t min_place_gap_ms = 0;
+    // The regime gate (hl::Params max_trades_per_min / min_spread_bps, 2026-10-31): -1 = off (the frozen setting).
+    double max_trades_per_min = -1, min_spread_bps = -1;
     bnpull::Params bn_pull() const { bnpull::Params b; b.w_ms = bn_pull_w_ms; b.x_bps = bn_pull_x_bps; b.hold_ms = bn_pull_hold_ms; return b; }
     void apply(hl::Params& p) const {
         if (half_width_ticks >= 0) p.half_width_ticks = half_width_ticks;
@@ -137,6 +143,8 @@ struct StrategyOverride {
         if (pause_move_ticks >= 0) p.pause_move_ticks = pause_move_ticks;
         if (pause_ms >= 0) p.pause_ms = pause_ms;
         if (requote_ticks >= 0) p.requote_ticks = requote_ticks;
+        if (max_trades_per_min >= 0) p.max_trades_per_min = max_trades_per_min;
+        if (min_spread_bps >= 0) p.min_spread_bps = min_spread_bps;
     }
 };
 
@@ -376,6 +384,10 @@ public:
     void on_public_json(const nlohmann::json& j, int64_t now) {
         last_public_ms_ = now;
         if (j.value("type", "") == "ping") { public_out_.push_back(R"({"type":"pong"})"); return; }
+        if (lighter::market_of(j, "trade") == mkt()) {   // the tape clock of the regime gate; fills come from the account stream
+            for (const auto& t : lighter::parse_trades(j)) quoter_.note_trade(t.t_ms);
+            return;
+        }
         if (lighter::market_of(j, "order_book") != mkt()) return;
         auto r = book_.apply(j);
         if (r == lighter::Book::Apply::Gap) {
@@ -706,6 +718,7 @@ private:
             apply_before_send(i, now);
         }
         SendTxResult res = sender_.send(txs);
+        last_send_msg_ = res.message;   // Lighter reports the volume quota here ("didn't use volume quota" / remaining)
         if (journal_it) jrec_soft({{"ev", "send"}, {"first_nonce", txs.front().nonce}, {"n", txs.size()},
                                    {"result", send_kind_name(res.kind)}, {"http", res.http}, {"code", res.code}, {"msg", res.message}});
         using K = SendTxResult::Kind;
@@ -1211,12 +1224,16 @@ private:
             c.now_unix_s = now / 1000;
             std::string why = d_.risk.check_order(c);
             if (!why.empty()) { ++risk_refusals_; last_risk_refusal_ = why; continue; }
+            if (const int64_t gap = cfg_.strategy.min_place_gap_ms; gap > 0 && last_create_ms_[s] > 0 && now < last_create_ms_[s] + gap) {
+                ++place_throttled_;
+                continue;
+            }
             Intent i; i.kind = IntentKind::Create; i.market = m; i.is_ask = is_ask; i.slot = slot_key(m, is_ask);
             i.order_ref = alloc_.next(); i.base = q.base; i.price = target; i.tif = TimeInForce::PostOnly;
             i.expiry_ms = now + cfg_.order_expiry_ms;
             std::string bad = batcher_.submit(i, now);
             if (!bad.empty()) log("[ORD] create refused: " + bad);
-            else (is_ask ? pend_ask : pend_bid) += q.base;
+            else { (is_ask ? pend_ask : pend_bid) += q.base; last_create_ms_[s] = now; }
         }
     }
     void flush_batcher(int64_t now) {
@@ -1700,6 +1717,7 @@ private:
                 {"fills", fills_}, {"fills_today", fills_day_}, {"reconciles", reconciles_}, {"mismatch_acts", mismatch_acts_},
                 {"unknown_orders_cancelled", foreign_cancels_}, {"sequencer_rejects", seq_rejects_}, {"cancel_races", cancel_races_}, {"gaps", gaps_},
                 {"risk_refusals", risk_refusals_}, {"last_risk_refusal", last_risk_refusal_}, {"size_refusals", size_refusals_},
+                {"place_throttled", place_throttled_}, {"min_place_gap_ms", cfg_.strategy.min_place_gap_ms}, {"last_send_msg", last_send_msg_},
                 {"journal", d_.journal.path()}, {"journal_bytes", d_.journal.bytes()}, {"journal_failed", journal_failed_},
                 {"alerts_sent", d_.alerts.sent()},
                 {"bn_pull", bn_status(now)}};
@@ -1790,6 +1808,9 @@ private:
     int64_t quiet_since_ms_ = 0;
     int fast_rec_fails_ = 0;
     int64_t gaps_ = 0, books_ = 0, risk_refusals_ = 0, size_refusals_ = 0;
+    int64_t place_throttled_ = 0;              // quote creates held by strategy.min_place_gap_ms
+    int64_t last_create_ms_[2] = {0, 0};       // time of the last quote create per side (0 = bid, 1 = ask)
+    std::string last_send_msg_;                // the last sendTx response message (volume-quota report)
     std::string last_risk_refusal_, last_block_, day_;
     bool first_fill_alerted_ = false;
 };

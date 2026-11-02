@@ -1,0 +1,29 @@
+# mm-paper-prem100-local.service — Lighter paper MM, the stack + modify at $100 on PREMIUM latency (15/15 ms, maker 0.4 bps) on the 44 screened markets (label paper_prem100), 24/7
+# 2026-10-30 (founder: "set up everything"): the STACK from the mm_lab findings — $11 → micro fair, HL guard (hold 1.5 s), 5 s
+# pause, 0.5-tick lean — judged +7.7 bps on 26 Oct in-sample (research/… mm findings page). These twins measure it forward on
+# live Lighter days; nothing here places orders. Install: cp deploy/mm-paper-prem100-local.service ~/.config/systemd/user/ &&
+# systemctl --user daemon-reload && systemctl --user enable --now mm-paper-prem100-local
+# 2026-10-31: Premium has no 60/min limit but a VOLUME QUOTA (docs.lighter.xyz/developers/reference/volume-quota):
+# --volume-quota 1000 = a new account's 1,000 credits, +1 per $2 filled, create/modify 1, cancel free, 1 free tx / 15 s.
+[Unit]
+Description=Lighter paper MM, the stack + modify at $100 on PREMIUM latency (15/15 ms, maker 0.4 bps) on the 44 screened markets (label paper_prem100), 24/7
+After=network-online.target postgresql.service
+Wants=network-online.target
+StartLimitIntervalSec=0
+
+[Service]
+Type=simple
+WorkingDirectory=/home/theone/Desktop/rithmic_engine
+ExecStart=/home/theone/Desktop/rithmic_engine/build/mm_paper --label paper_prem100 --order-usd 100 --daily-loss 150 --latency-ms 300 --place-latency-ms 15 --cancel-latency-ms 15 --maker-fee-bps 0.4 --modify --fair micro --skew-ticks 0.5 --pause-move-ticks 2 --pause-ms 5000 --hl-guard-hold 1500 --tick-rule hl --volume-quota 1000 --status data/mm_paper/status_paper_prem100.json --symbols ETHFI,CC,XLM,USELESS,FARTCOIN,PENGU,PENDLE,TIA,ADA,CASHCAT,LINK,ZRO,ICP,LTC,AERO,DOT,HBAR,MORPHO,OP,GRAM,TAO,CRV,XMR,JUP,XPL,SPX,MET,ASTER,PAXG,ARB,WLD,PONS,BCH,AVAX,DOGE,SUI,AAVE,VVV,UNI,GRASS,ONDO,ENA,TRX,VIRTUAL
+StandardOutput=append:/home/theone/Desktop/rithmic_engine/data/logs/mm_paper_prem100.log
+StandardError=append:/home/theone/Desktop/rithmic_engine/data/logs/mm_paper_prem100.log
+Restart=always
+RestartSec=30
+KillSignal=SIGTERM
+TimeoutStopSec=20
+Nice=10
+OOMScoreAdjust=100
+MemoryMax=768M
+
+[Install]
+WantedBy=default.target

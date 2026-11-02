@@ -3,7 +3,7 @@
   "host": "mainnet.zklighter.elliot.ai",
   "chain_id": 304,
   "account_index": 764037,
-  "api_key_index": 4,
+  "api_key_index": 5,
   "key_file": "/home/theone/.config/mm_live/lighter_mainnet_key.json",
   "arming_file": "/home/theone/Desktop/rithmic_engine/data/mm_live/ARM_MAINNET",
   "no_deploy_file": "/home/theone/Desktop/rithmic_engine/data/mm_live/NO_DEPLOY_MM",
@@ -17,8 +17,8 @@
     "daily_stop_usd": -0.75,
     "total_stop_usd": -1.25,
     "leverage": 5,
-    "position_stop_usd": -0.30,
-    "position_max_hold_s": 1800,
+    "position_stop_usd": -0.15,
+    "position_max_hold_s": 7200,
     "position_cooldown_s": 900
   },
   "engine": {

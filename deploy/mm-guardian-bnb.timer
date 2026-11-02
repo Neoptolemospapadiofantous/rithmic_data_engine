@@ -1,0 +1,9 @@
+[Unit]
+Description=Guardian for the Tokyo BNB market maker, every minute
+[Timer]
+Unit=mm-guardian-bnb.service
+OnBootSec=120
+OnUnitActiveSec=1min
+AccuracySec=10s
+[Install]
+WantedBy=timers.target

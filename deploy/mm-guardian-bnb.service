@@ -1,0 +1,17 @@
+# mm-guardian-bnb.service — guardian for the Tokyo BNB engine (2026-10-31), run on the HOME box with API key 5.
+# Flattens BNB when the Tokyo status file is > 120 s old for 3 runs AND the exchange shows a BNB position with no
+# open orders (scripts/mm_guardian.sh). Configs: config/mm_live_bnb_tokyo.json (copy of Tokyo's main config, used for
+# account/market/status path) and config/mm_live_bnb_tokyo_guardian.json (key 5, own state dir, no_deploy elsewhere).
+[Unit]
+Description=Live Lighter market maker guardian for BNB on Tokyo (silent main + stranded position → flatten)
+
+[Service]
+Type=oneshot
+WorkingDirectory=/home/theone/Desktop/rithmic_engine
+Environment=GUARD_INSTANCE=bnb_tokyo
+Environment=GUARD_MAIN_SSH=ubuntu@13.231.28.5
+Environment=GUARD_STATE=/home/theone/Desktop/rithmic_engine/data/mm_guardian/state_bnb.json
+ExecStart=/home/theone/Desktop/rithmic_engine/scripts/mm_guardian.sh
+StandardOutput=append:/home/theone/Desktop/rithmic_engine/data/logs/mm_guardian.log
+StandardError=append:/home/theone/Desktop/rithmic_engine/data/logs/mm_guardian.log
+TimeoutStartSec=180

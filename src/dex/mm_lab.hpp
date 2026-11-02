@@ -15,7 +15,8 @@
 //      "markets": ["AAVE",...] | "all",          default "all" (= every coin of the venue's params file with data)
 //      "params": {<field>: value},               overrides of the frozen setting, fields:
 //                  max_inv_units, half_width_ticks, skew_ticks (inventory lean), fair ("mid"|"micro"),
-//                  min_spread_ticks, imb_pull, pause_move_ticks, pause_ms, requote_ticks
+//                  min_spread_ticks, imb_pull, pause_move_ticks, pause_ms, requote_ticks,
+//                  pos_stop_bps, pos_max_hold_ms, pos_cooldown_ms (the position stop, 2026-10-31; exits pay the taker fee)
 //                  (refused: fees, fill model, queue model, latency, ticks — the evaluation owns those)
 //      "size_usd": 25,                           $ per quote; rounded UP to the venue's minimum order; default = frozen $100
 //      "fair": {"type":"own_mid"} | {"type":"hl_anchor","k":0.5} | {"type":"ext_anchor","k":0.5} | {"type":"bn_anchor","k":0.5} |
@@ -207,6 +208,10 @@ struct Env {
     // venue → UTC day → reason: days whose archive is known to be damaged (data/mm_lab/excluded_days.json, committed).
     // Excluded days are never loaded, in-sample or holdout; the frozen split is not affected (it only fixes a time).
     std::map<std::string, std::map<std::string, std::string>> excluded_days;
+    // --scenario (2026-10-30): a research run on a SCRATCH registry may ask for a latency below the venue's standard — the
+    // "server next to the matching engine" case (Lighter from Tokyo ≈ 15 / 215 ms vs 145 / 445 from this box). Never on the
+    // pinned registry and never a holdout: such a card measures a setup we do not have, so it can neither PASS nor spend α.
+    bool scenario = false;
     bool excluded(const std::string& venue, const std::string& day) const {
         const auto v = excluded_days.find(venue);
         return v != excluded_days.end() && v->second.count(day);
@@ -398,7 +403,8 @@ struct Idea {
 
 inline const std::set<std::string>& param_fields() {
     static const std::set<std::string> s = {"max_inv_units", "half_width_ticks", "skew_ticks", "fair", "min_spread_ticks",
-                                            "imb_pull", "pause_move_ticks", "pause_ms", "requote_ticks"};
+                                            "imb_pull", "pause_move_ticks", "pause_ms", "requote_ticks",
+                                            "pos_stop_bps", "pos_max_hold_ms", "pos_cooldown_ms"};
     return s;
 }
 inline const std::set<std::string>& fixed_fields() {
@@ -433,6 +439,9 @@ inline void apply_params(hl::Params& p, const json& o) {
         else if (k == "pause_move_ticks") p.pause_move_ticks = v.get<double>();
         else if (k == "pause_ms") p.pause_ms = v.get<int64_t>();
         else if (k == "requote_ticks") p.requote_ticks = v.get<double>();
+        else if (k == "pos_stop_bps") p.pos_stop_bps = v.get<double>();
+        else if (k == "pos_max_hold_ms") p.pos_max_hold_ms = v.get<int64_t>();
+        else if (k == "pos_cooldown_ms") p.pos_cooldown_ms = v.get<int64_t>();
     }
 }
 
@@ -472,7 +481,8 @@ inline std::optional<Idea> parse_idea(const json& j, const Env& env, std::string
             if (!v.is_number()) return fail("params." + k + " must be a number");
             const double x = v.get<double>();
             if (!std::isfinite(x) || x < 0) return fail("params." + k + " must be ≥ 0");
-            if ((k == "max_inv_units" || k == "pause_ms") && (x != std::floor(x))) return fail("params." + k + " must be an integer");
+            if ((k == "max_inv_units" || k == "pause_ms" || k == "pos_max_hold_ms" || k == "pos_cooldown_ms") && (x != std::floor(x)))
+                return fail("params." + k + " must be an integer");
             if (k == "max_inv_units" && x < 1) return fail("params.max_inv_units must be ≥ 1");
             if (k == "imb_pull" && x > 1) return fail("params.imb_pull must be ≤ 1");
         }
@@ -601,8 +611,9 @@ inline std::optional<Idea> parse_idea(const json& j, const Env& env, std::string
         for (auto& [k, _] : l.items()) if (k != "place_ms" && k != "cancel_ms") return fail("unknown latency field '" + k + "'");
         I.place_ms = l.value("place_ms", V->place_ms);
         I.cancel_ms = l.value("cancel_ms", V->cancel_ms);
-        if (I.place_ms < V->place_ms || I.cancel_ms < V->cancel_ms)
-            return fail("latency faster than the venue's standard (" + std::to_string(V->place_ms) + "/" + std::to_string(V->cancel_ms) + " ms) — refused");
+        if ((I.place_ms < V->place_ms || I.cancel_ms < V->cancel_ms) && !env.scenario)
+            return fail("latency faster than the venue's standard (" + std::to_string(V->place_ms) + "/" + std::to_string(V->cancel_ms) + " ms) — refused (a --scenario run on a scratch registry may ask for it)");
+        if (I.place_ms < 0 || I.cancel_ms < 0) return fail("latency below 0 ms");
         if (I.place_ms > 60'000 || I.cancel_ms > 60'000) return fail("latency above 60 s");
     }
     if ((I.fair.type == FairType::HlAnchor || (I.fair.type == FairType::Blend && I.fair.w_hl > 0)) && !V->cross)
@@ -1338,7 +1349,7 @@ struct Neighbour { const Variant* v; const Variant* base; };
 // idea vs `base` = the frozen setting at the idea's own size (every criterion); `base100` = frozen at $100 (shown for
 // information). k = the idea's position in the registry (alpha spending). unit_hours: 24 = calendar days, 4 = blocks.
 inline Verdict judge(const Variant& idea, const Variant& base, const Variant* base100, const std::vector<Neighbour>& nbrs,
-                     int64_t k, int unit_hours, bool holdout) {
+                     int64_t k, int unit_hours, bool holdout, bool scenario = false) {
     Verdict v;
     const Agg a = aggregate(idea.segs), b = aggregate(base.segs, &idea.coins);
     const double tn = t_needed(k);
@@ -1394,6 +1405,7 @@ inline Verdict judge(const Variant& idea, const Variant& base, const Variant* ba
     v.pass = v.fails.empty();
     v.card = {{"id", idea.idea.id}, {"venue", idea.idea.venue}, {"hash", idea.idea.hash}, {"kind", holdout ? "holdout" : "in_sample"},
               {"verdict", v.pass ? "PASS" : "FAIL"}, {"fails", v.fails}, {"spec", idea.idea.spec},
+              {"scenario", scenario ? json("latency below the venue standard allowed — research only, scratch registry; cannot PASS for the live setup") : json(nullptr)},
               {"coins_run", std::vector<std::string>(idea.coins.begin(), idea.coins.end())},
               {"idea", agg_json(a)}, {"baseline", agg_json(b)}, {"delta_bps", d_bps},
               {"criteria", {{"coins_traded", traded}, {"coins_positive", pos}, {"unit", unit_hours == 24 ? "day" : "4h"}, {"units", units}, {"units_positive", units_pos},
@@ -1786,7 +1798,7 @@ inline BatchResult judge_batch(const json& doc, const Options& opt) {
             for (auto [n, b] : nbr_var[i]) nb.push_back({&vars[n], &vars[b]});
             const int64_t k = opt.holdout ? 0 : k0 + i + 1;
             const Variant* b100 = base100_of[i] != base_of[i] ? &vars[base100_of[i]] : nullptr;
-            Verdict vd = judge(vars[idea_var[i]], vars[base_of[i]], b100, nb, std::max<int64_t>(1, k), unit_hours, opt.holdout);
+            Verdict vd = judge(vars[idea_var[i]], vars[base_of[i]], b100, nb, std::max<int64_t>(1, k), unit_hours, opt.holdout, opt.env.scenario);
             vd.card["split"] = sp->to_json();
             vd.card["window"] = (w0 ? iso_ms(w0) : iso_ms(sp->start_ms)) + " → " + iso_ms(w1);
             json notes = json::array();

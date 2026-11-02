@@ -678,6 +678,176 @@ TEST(request_gate_linger_collects_transactions_into_one_request) {
     ASSERT_EQ(z.requests, int64_t{2});
 }
 
+// ── 2026-10-31: Lighter volume quota (Plus / Premium) ───────────────────────────────────────────────────────────
+static std::shared_ptr<VolumeQuota> quota(double credit, bool free_tx) {
+    auto q = std::make_shared<VolumeQuota>(); q->credit = credit;
+    if (!free_tx) q->next_free = int64_t{1} << 60;    // no free sendTx in this test
+    return q;
+}
+
+TEST(quota_refuses_creates_without_credit_and_cancels_stay_free) {
+    Simulator s(params());
+    auto q = quota(1, false);
+    s.set_volume_quota(q);
+    s.on_book(book(1000, 100, 5, 101, 5));            // bid placed (1 credit), ask refused
+    ASSERT_EQ(s.running().quotes_placed, int64_t{1});
+    ASSERT_EQ(q->paid, int64_t{1});
+    ASSERT_EQ(q->refused, int64_t{1});
+    ASSERT_EQ(s.reason(false), NoQuota);
+    ASSERT_EQ(std::string(reason_name(NoQuota)), std::string("no_quota"));
+    s.on_book(book(1100, 100.5, 5, 101, 5));          // best bid moves: the old bid is cancelled (free) …
+    s.on_book(book(1101, 100.5, 5, 101, 5));          // … and the new one cannot be created
+    ASSERT_EQ(s.running().quotes_placed, int64_t{1});
+    ASSERT_EQ(q->paid, int64_t{1});
+    ASSERT(s.quote_px(true) == 0);
+}
+
+TEST(min_place_gap_holds_new_orders_but_never_cancels) {
+    Params p = params(); p.min_place_gap_ms = 1000;
+    Simulator s(p);
+    s.on_book(book(1000, 100, 5, 101, 5));            // both sides placed at t=1000
+    ASSERT_EQ(s.running().quotes_placed, int64_t{2});
+    s.on_book(book(1100, 100.5, 5, 101, 5));          // best bid moves: the old bid is cancelled at once …
+    s.on_book(book(1101, 100.5, 5, 101, 5));          // … and its replacement waits for the gap
+    ASSERT(s.quote_px(true) == 0);
+    ASSERT_EQ(s.reason(true), Throttled);
+    ASSERT_EQ(std::string(reason_name(Throttled)), std::string("throttled"));
+    ASSERT_EQ(s.running().quotes_placed, int64_t{2});
+    ASSERT(s.quote_px(false) > 0);                    // the untouched ask keeps resting
+    s.on_book(book(1999, 100.5, 5, 101, 5));          // still inside the gap
+    ASSERT(s.quote_px(true) == 0);
+    s.on_book(book(2000, 100.5, 5, 101, 5));          // gap over: the bid is placed again
+    ASSERT(s.quote_px(true) > 0);
+    ASSERT_EQ(s.running().quotes_placed, int64_t{3});
+    ASSERT_EQ(s.reason(true), Quoting);
+}
+
+TEST(min_place_gap_zero_changes_nothing) {
+    Simulator a(params());
+    Params p = params(); p.min_place_gap_ms = 0;
+    Simulator c(p);
+    for (Simulator* s : {&a, &c}) {
+        s->on_book(book(1000, 100, 5, 101, 5));
+        s->on_book(book(1100, 100.5, 5, 101, 5));
+        s->on_book(book(1101, 100.5, 5, 101, 5));
+    }
+    ASSERT_EQ(a.running().quotes_placed, c.running().quotes_placed);
+    ASSERT(a.quote_px(true) == c.quote_px(true));
+}
+
+TEST(race_fills_count_fills_while_our_cancel_is_in_flight) {
+    Simulator s(params(100));                         // 100 ms place and cancel
+    s.on_book(book(1000, 100, 5, 101, 5));            // both sides sent, resting from t=1100
+    s.on_book(book(1200, 100, 5, 101, 5));
+    ASSERT_EQ(s.running().race_fills, int64_t{0});
+    s.on_book(book(1300, 100.5, 5, 101, 5));          // best bid moves: cancel sent, lands at 1400
+    s.on_trade(sell(1350, 99.9, 50));                 // sold through our bid before the cancel lands
+    ASSERT_EQ(s.running().fills, int64_t{1});
+    ASSERT_EQ(s.running().race_fills, int64_t{1});
+}
+
+TEST(busy_tape_gate_stops_quoting_above_the_trade_rate_and_resumes) {
+    Params p = params(); p.max_trades_per_min = 3;
+    Simulator s(p);
+    s.on_book(book(1000, 100, 5, 101, 5));
+    ASSERT(s.quote_px(true) > 0 && s.quote_px(false) > 0);
+    for (int i = 0; i < 4; ++i) s.on_trade(buy(1100 + i, 105, 0.001));   // 4 prints in a second, far from our quotes
+    s.on_book(book(1200, 100, 5, 101, 5));                              // pulls are sent …
+    s.on_book(book(1201, 100, 5, 101, 5));                              // … and land on the next event
+    ASSERT_EQ(s.reason(true), Busy);
+    ASSERT(s.quote_px(true) == 0 && s.quote_px(false) == 0);
+    ASSERT(!s.quote_allowed(true, 0, 1200, false));
+    s.on_book(book(61'200, 100, 5, 101, 5));                            // a minute later the tape is quiet again
+    ASSERT_EQ(s.reason(true), Quoting);
+    ASSERT(s.quote_px(true) > 0);
+    ASSERT_EQ(std::string(reason_name(Busy)), std::string("busy"));
+}
+
+TEST(min_spread_bps_gate_needs_the_spread_in_basis_points) {
+    Params p = params(); p.min_spread_bps = 150;                        // 100/101: spread ≈ 99.5 bps
+    Simulator s(p);
+    s.on_book(book(1000, 100, 5, 101, 5));
+    ASSERT_EQ(s.reason(true), SpreadNarrow);
+    ASSERT(s.quote_px(true) == 0);
+    s.on_book(book(1100, 100, 5, 102, 5));                              // ≈ 198 bps: quotes
+    ASSERT(s.quote_px(true) > 0);
+}
+
+TEST(position_stop_closes_a_losing_position_and_pauses) {
+    Params p = params(); p.pos_stop_bps = 50; p.pos_cooldown_ms = 5'000;
+    Simulator s(p);
+    s.on_book(book(1000, 100, 5, 101, 5));
+    s.on_book(book(1001, 100, 5, 101, 5));
+    s.on_trade(sell(1100, 99.9, 50));                 // our bid fills: long ~1 unit at 100
+    ASSERT_EQ(s.running().fills, int64_t{1});
+    ASSERT(s.running().inv > 0);
+    s.on_book(book(1200, 99.8, 5, 100.8, 5));         // mid 100.3: up 30 bps — no stop
+    ASSERT(s.running().inv > 0);
+    s.on_book(book(1300, 99.0, 5, 100.0, 5));         // mid 99.5: −50 bps → stopped
+    ASSERT(std::abs(s.running().inv) < 1e-12);
+    ASSERT_EQ(s.running().pos_stops, int64_t{1});
+    ASSERT_EQ(s.running().flattens, int64_t{1});
+    ASSERT(s.quote_px(true) == 0 && s.quote_px(false) == 0);
+    ASSERT_EQ(s.reason(true), JumpPause);             // cooldown
+    s.on_book(book(6400, 99.0, 5, 100.0, 5));         // cooldown over: quoting again
+    ASSERT(s.quote_px(true) > 0);
+}
+
+TEST(position_max_hold_closes_an_old_position) {
+    Params p = params(); p.pos_max_hold_ms = 10'000;
+    Simulator s(p);
+    s.on_book(book(1000, 100, 5, 101, 5));
+    s.on_book(book(1001, 100, 5, 101, 5));
+    s.on_trade(sell(1100, 99.9, 50));
+    ASSERT(s.running().inv > 0);
+    s.on_book(book(11'000, 100, 5, 101, 5));          // 9.9 s open
+    ASSERT(s.running().inv > 0);
+    s.on_book(book(11'100, 100, 5, 101, 5));          // 10 s → closed
+    ASSERT(std::abs(s.running().inv) < 1e-12);
+    ASSERT_EQ(s.running().pos_stops, int64_t{1});
+}
+
+TEST(quota_fills_earn_one_credit_per_two_dollars) {
+    Simulator s(params());
+    auto q = quota(2, false);
+    s.set_volume_quota(q);
+    s.on_book(book(1000, 100, 5, 101, 5));            // bid + ask: both credits spent
+    ASSERT_NEAR(q->credit, 0.0, 1e-12);
+    s.on_trade(sell(1001, 99.9, 10));                 // through our bid: filled ≈ $99.5 (qty = $100 / mid) → +$/2 credits
+    ASSERT_EQ(s.running().fills, int64_t{1});
+    ASSERT_EQ(q->paid, int64_t{2});
+    ASSERT_NEAR(q->credit, s.running().volume_usd / 2, 1e-9);
+    ASSERT(q->credit > 49);
+}
+
+TEST(quota_gives_one_free_tx_every_15_seconds) {
+    Simulator s(params());
+    auto q = quota(0, true);
+    s.set_volume_quota(q);
+    s.on_book(book(1000, 100, 5, 101, 5));            // the free tx places the bid; the ask is refused
+    ASSERT_EQ(q->free_used, int64_t{1});
+    ASSERT_EQ(s.running().quotes_placed, int64_t{1});
+    s.on_book(book(10'000, 100, 5, 101, 5));          // 9 s later: still nothing for the ask
+    ASSERT_EQ(s.running().quotes_placed, int64_t{1});
+    s.on_book(book(16'000, 100, 5, 101, 5));          // 15 s after the first: the ask goes out
+    ASSERT_EQ(s.running().quotes_placed, int64_t{2});
+    ASSERT_EQ(q->free_used, int64_t{2});
+    ASSERT_EQ(q->paid, int64_t{0});
+}
+
+TEST(quota_modify_without_credit_becomes_a_free_cancel) {
+    Params p = params(); p.place_latency_ms = 0; p.cancel_latency_ms = 300; p.modify = true;
+    Simulator s(p);
+    auto q = quota(2, false);
+    s.set_volume_quota(q);
+    s.on_book(book(1000, 100, 5, 101, 5));            // bid + ask spend both credits
+    s.on_book(book(1100, 100.5, 5, 101, 5));          // the bid would be modified: no credit → cancel instead
+    ASSERT_EQ(s.running().quotes_modified, int64_t{0});
+    s.on_book(book(1500, 100.5, 5, 101, 5));          // the cancel landed (1400); no credit to re-create
+    ASSERT(s.quote_px(true) == 0);
+    ASSERT_EQ(s.running().quotes_placed, int64_t{2});
+}
+
 int main() {
     RUN(parse_book_and_trades);
     RUN(back_of_queue_fills_only_after_queue_ahead);
@@ -725,6 +895,17 @@ int main() {
     RUN(modify_requotes_with_one_tx_and_rests_at_the_old_price_until_it_lands);
     RUN(modify_that_would_cross_on_landing_is_rejected);
     RUN(request_gate_linger_collects_transactions_into_one_request);
+    RUN(quota_refuses_creates_without_credit_and_cancels_stay_free);
+    RUN(quota_fills_earn_one_credit_per_two_dollars);
+    RUN(quota_gives_one_free_tx_every_15_seconds);
+    RUN(quota_modify_without_credit_becomes_a_free_cancel);
+    RUN(min_place_gap_holds_new_orders_but_never_cancels);
+    RUN(min_place_gap_zero_changes_nothing);
+    RUN(race_fills_count_fills_while_our_cancel_is_in_flight);
+    RUN(busy_tape_gate_stops_quoting_above_the_trade_rate_and_resumes);
+    RUN(min_spread_bps_gate_needs_the_spread_in_basis_points);
+    RUN(position_stop_closes_a_losing_position_and_pauses);
+    RUN(position_max_hold_closes_an_old_position);
     std::cout << "\n" << (tests_run - tests_failed) << "/" << tests_run << " passed\n";
     return tests_failed ? 1 : 0;
 }

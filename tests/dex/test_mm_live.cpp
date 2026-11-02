@@ -1189,6 +1189,67 @@ TEST(binance_drop_pulls_the_live_bid_keeps_the_ask_and_requotes_after_the_hold) 
     ASSERT(r.eng->quoting_allowed(r.clock.now_ms()));
 }
 
+// 2026-10-31: low-message quoting for Lighter Premium — a pulled side is not re-created until min_place_gap_ms after
+// its last create; the pull itself (a cancel) is never held back.
+TEST(min_place_gap_holds_the_recreate_but_not_the_pull) {
+    Rig r("placegap");
+    r.with_ref = true;
+    r.cfg.strategy.bn_pull_w_ms = 500; r.cfg.strategy.bn_pull_x_bps = 4; r.cfg.strategy.bn_pull_hold_ms = 1'000;
+    r.cfg.strategy.min_place_gap_ms = 10'000;
+    ASSERT(r.start());
+    for (int i = 0; i < 20; ++i) { r.bws.push(bn_ticker(135.00, 135.02)); r.step(100); }
+    ASSERT(r.resting(false) && r.resting(true));
+    r.bws.push(bn_ticker(134.90, 134.92));                                                // pull the bid
+    r.run(1'000);
+    ASSERT(!r.resting(false));
+    for (int i = 0; i < 30; ++i) { r.bws.push(bn_ticker(134.90, 134.92)); r.step(100); }   // hold over, gap not yet
+    ASSERT(!r.resting(false));
+    auto st = r.eng->status(r.clock.now_ms());
+    ASSERT(st["place_throttled"].get<int64_t>() > 0);
+    ASSERT_EQ(st["min_place_gap_ms"].get<int64_t>(), int64_t{10'000});
+    for (int i = 0; i < 70; ++i) { r.bws.push(bn_ticker(134.90, 134.92)); r.step(100); }   // gap over
+    ASSERT(r.resting(false));
+}
+
+TEST(deadman_rearm_config_is_bounded) {
+    ASSERT_EQ(build_mm_live_config(parse_config(gw_json("offline"), Mode::Offline, 1'793'000'000)).engine.deadman_rearm_ms, int64_t{20'000});
+    auto j = gw_json("offline");
+    j["engine"]["deadman_rearm_s"] = 60;
+    ASSERT_EQ(build_mm_live_config(parse_config(j, Mode::Offline, 1'793'000'000)).engine.deadman_rearm_ms, int64_t{60'000});
+    for (int bad : {2, 106}) {   // window 315 s: re-arm must be ≤ 105 s
+        j["engine"]["deadman_rearm_s"] = bad;
+        bool threw = false;
+        try { build_mm_live_config(parse_config(j, Mode::Offline, 1'793'000'000)); } catch (const ConfigError&) { threw = true; }
+        ASSERT(threw);
+    }
+}
+
+TEST(regime_gate_config_is_bounded_and_reaches_the_quoter) {
+    auto j = gw_json("offline");
+    j["engine"]["strategy"] = {{"max_trades_per_min", 20}, {"min_spread_bps", 2}};
+    auto mc = build_mm_live_config(parse_config(j, Mode::Offline, 1'793'000'000));
+    hl::Params p = mmpaper::frozen_params(); mc.engine.strategy.apply(p);
+    ASSERT_EQ(p.max_trades_per_min, 20.0); ASSERT_EQ(p.min_spread_bps, 2.0);
+    hl::Params f = mmpaper::frozen_params();
+    build_mm_live_config(parse_config(gw_json("offline"), Mode::Offline, 1'793'000'000)).engine.strategy.apply(f);
+    ASSERT_EQ(f.max_trades_per_min, 0.0); ASSERT_EQ(f.min_spread_bps, 0.0);
+    j["engine"]["strategy"] = {{"min_spread_bps", 500}};
+    bool threw = false;
+    try { build_mm_live_config(parse_config(j, Mode::Offline, 1'793'000'000)); } catch (const ConfigError&) { threw = true; }
+    ASSERT(threw);
+}
+
+TEST(min_place_gap_config_is_bounded) {
+    auto j = gw_json("offline");
+    j["engine"]["strategy"] = {{"min_place_gap_ms", 30000}};
+    ASSERT_EQ(build_mm_live_config(parse_config(j, Mode::Offline, 1'793'000'000)).engine.strategy.min_place_gap_ms, int64_t{30'000});
+    ASSERT_EQ(build_mm_live_config(parse_config(gw_json("offline"), Mode::Offline, 1'793'000'000)).engine.strategy.min_place_gap_ms, int64_t{0});
+    bool threw = false;
+    j["engine"]["strategy"] = {{"min_place_gap_ms", 4000000}};
+    try { build_mm_live_config(parse_config(j, Mode::Offline, 1'793'000'000)); } catch (const ConfigError&) { threw = true; }
+    ASSERT(threw);
+}
+
 // 2026-10-28: re-opening the BOOK (or account) stream is not a stall — its loss already cancelled every quote — but a
 // slow Binance open, which happens while quotes rest on the exchange, still is.
 TEST(slow_book_stream_reopen_is_not_a_stall_but_a_slow_reference_open_is) {
@@ -1810,6 +1871,10 @@ int main(int, char** argv) {
     RUN(bn_lead_matches_the_lab_rule_threshold_hold_warmup_and_staleness);
     RUN(bn_pull_config_is_bounded_and_both_knobs_go_together);
     RUN(binance_drop_pulls_the_live_bid_keeps_the_ask_and_requotes_after_the_hold);
+    RUN(min_place_gap_holds_the_recreate_but_not_the_pull);
+    RUN(min_place_gap_config_is_bounded);
+    RUN(deadman_rearm_config_is_bounded);
+    RUN(regime_gate_config_is_bounded_and_reaches_the_quoter);
     RUN(no_bn_pull_config_means_no_reference_stream_and_unchanged_quotes);
     RUN(slow_book_stream_reopen_is_not_a_stall_but_a_slow_reference_open_is);
     RUN(alerts_are_rate_limited_and_fail_open);

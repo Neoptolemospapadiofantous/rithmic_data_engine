@@ -37,6 +37,7 @@
 #include <deque>
 #include <functional>
 #include <map>
+#include <memory>
 #include <optional>
 #include <string>
 #include <vector>
@@ -202,6 +203,22 @@ struct Params {
     int64_t pause_ms        = 0;     // … pulls both quotes for this long (moves come in bursts)
     double requote_ticks    = 0;     // keep a resting order (and its queue place) until the target moves MORE
                                      // than this many ticks; 0 = follow the target exactly
+    // Low-message quoting (2026-10-31, Lighter Premium: a create/modify costs one volume-quota credit, a cancel is free
+    // and has no delay). > 0: after a NEW order is sent on a side, the next new order on that side waits at least this
+    // long; cancels (pulls, moves, the inventory cap) are never held back. 0 = place whenever allowed (every caller).
+    int64_t min_place_gap_ms = 0;
+    // Regime gate (2026-10-31; research/mm_regime/2026-10-25.md: a busy tape and a spread under 2 bps lost in every period
+    // and every coin set). > 0: no quoting while the venue printed MORE than max_trades_per_min trades in the last 60 s
+    // (reason Busy), or while the spread is below min_spread_bps (reason SpreadNarrow). 0 = off (every caller).
+    double max_trades_per_min = 0;
+    double min_spread_bps = 0;
+    // Position stop (2026-10-31; the live engine's risk.position_stop_usd / position_max_hold_s, now in the simulator so
+    // paper and the lab can measure it). > 0: when the open position's unrealised loss reaches pos_stop_bps of its entry
+    // price, or it has been open pos_max_hold_ms, it is closed at once as a taker (flatten_now) and no quote is placed
+    // for pos_cooldown_ms (reason JumpPause). 0 = off (every caller).
+    double  pos_stop_bps = 0;
+    int64_t pos_max_hold_ms = 0;
+    int64_t pos_cooldown_ms = 0;
     // Tick definitions. venue_tick: the exchange's real price increment (0 = infer it from the book's level
     // spacing). strat_tick_rule / hl_sz_decimals: what one "tick" means in the parameters above.
     double   venue_tick      = 0;
@@ -244,8 +261,11 @@ struct Fill { int64_t t_ms; double px, qty; int side; double mid; bool taker = f
 //   InvCap        one more fill on this side would exceed the inventory cap
 //   Kept          allowed; a resting order is kept at its old price (requote hysteresis keeps its queue place)
 //   Quoting       allowed; an order is at (or is being sent to) the target price
-enum QuoteReason { Quoting, NoBook, Halted, SpreadNarrow, JumpPause, ImbalancePull, InvCap, Kept };
-constexpr int N_QUOTE_REASON = 8;
+//   NoQuota       allowed, but the volume quota has no credit for a new order (set_volume_quota)
+//   Throttled     allowed, but min_place_gap_ms has not passed since this side's last new order
+//   Busy          more than max_trades_per_min venue trades in the last 60 s (checked after JumpPause)
+enum QuoteReason { Quoting, NoBook, Halted, SpreadNarrow, JumpPause, ImbalancePull, InvCap, Kept, NoQuota, Throttled, Busy };
+constexpr int N_QUOTE_REASON = 11;
 // lower_snake name of a reason — the text written to mm_paper_quotes / status.json.
 inline const char* reason_name(QuoteReason r) {
     switch (r) {
@@ -257,6 +277,9 @@ inline const char* reason_name(QuoteReason r) {
         case ImbalancePull: return "imbalance_pull";
         case InvCap: return "inv_cap";
         case Kept: return "kept";
+        case NoQuota: return "no_quota";
+        case Throttled: return "throttled";
+        case Busy: return "busy";
     }
     return "no_book";
 }
@@ -266,7 +289,9 @@ constexpr int N_MARKOUT = 5;
 
 struct Result {
     int64_t fills = 0, quotes_placed = 0, rejected_cross = 0, flattens = 0;   // flattens: taker exits (not in fills)
+    int64_t pos_stops = 0;                       // Params::pos_stop_bps / pos_max_hold_ms exits (each is also a flatten)
     int64_t quotes_modified = 0;                                                // Params::modify requotes (one tx each)
+    int64_t race_fills = 0;          // fills of an order whose cancel or modify was already sent (the live journal's cancel_race)
     double volume_usd = 0, fees = 0, cash = 0, inv = 0;
     double capture_bps_sum = 0;                  // Σ side·(mid−px)/px, $-weighted
     double mk1_bps_sum = 0, mk10_bps_sum = 0, mk60_bps_sum = 0;   // Σ side·(mid_later−px)/px, $-weighted
@@ -278,6 +303,8 @@ struct Result {
     int64_t first_ms = 0, last_ms = 0;
     double days() const { return last_ms > first_ms ? (last_ms - first_ms) / 86'400'000.0 : 0; }
 };
+
+struct VolumeQuota;   // below: Lighter's volume quota (Plus / Premium accounts)
 
 class Simulator {
 public:
@@ -299,11 +326,25 @@ public:
             paused_until_ = b.t_ms + p_.pause_ms;
         book_ = b;
         have_book_ = true;
+        position_stop(b.t_ms);
         requote(b.t_ms);
         mark(b.mid(), b.t_ms);
     }
 
+    // The tape clock for Params::max_trades_per_min: one call per venue trade (on_trade does it; the live engine, whose
+    // quoter never simulates fills, calls it directly). Only the last 60 s are kept.
+    void note_trade(int64_t t_ms) {
+        if (p_.max_trades_per_min <= 0) return;
+        tape_.push_back(t_ms);
+        while (!tape_.empty() && tape_.front() <= t_ms - 60'000) tape_.pop_front();
+    }
+    double trades_last_min(int64_t now) const {
+        int64_t n = 0;
+        for (auto it = tape_.rbegin(); it != tape_.rend() && *it > now - 60'000; ++it) ++n;
+        return double(n);
+    }
     void on_trade(const Trade& t) {
+        note_trade(t.t_ms);
         if (!have_book_) return;
         activate_and_expire(t.t_ms, nullptr);
         // A seller-aggressor trade can only hit bids; a buyer-aggressor trade only asks.
@@ -385,6 +426,8 @@ public:
         r_.cash -= fee;
         r_.fees += fee;
         r_.inv = 0;
+        entry_px_ = 0; entry_t_ = 0;
+        earn_quota(usd);   // a flatten is never refused for quota (safety exit), but its volume earns credit
         fills_.push_back({t, px, qty, sell ? -1 : +1, mid, true});
         ++r_.flattens;
         mark(mid, t);
@@ -408,7 +451,7 @@ public:
     bool quote_allowed(bool bid_side, double inv, int64_t now, bool halted) const {
         const Gates g = gates_for(bid_side, inv, now);
         const bool pulled = bid_side ? ov_.pull_bid : ov_.pull_ask;   // the overlay's pulls, as requote() applies them
-        return !halted && !pulled && g.spread_ok && !g.paused && !g.toxic && g.inv_ok;
+        return !halted && !pulled && g.spread_ok && !g.paused && !g.busy && !g.toxic && g.inv_ok;
     }
     double strategy_tick() const { return strat_tick(book_); }
     double requote_band() const { return p_.requote_ticks * strat_tick(book_); }
@@ -417,6 +460,10 @@ public:
     // `now`; returns when that transaction actually leaves (≥ now), e.g. the next free request slot of a shared,
     // batching rate limiter. Unset = sent immediately (every existing caller).
     void set_send_gate(std::function<int64_t(int64_t)> g) { gate_ = std::move(g); }
+    // Optional volume quota (Lighter Plus / Premium, see VolumeQuota below), shared by every market of one account.
+    // A create or modify needs one credit; a cancel is free; every fill earns credit. Unset = unlimited (every
+    // existing caller). Out of credit: a create is not sent (reason NoQuota), a modify becomes a free cancel.
+    void set_volume_quota(std::shared_ptr<VolumeQuota> q) { quota_ = std::move(q); }
     // Research overlay (mm_lab, 2026-10-26): per-side pulls and shifts decided OUTSIDE the simulator from causal features.
     // The default Overlay changes nothing (every term is +0 / false), so a simulator that is never given one — the live
     // quoter, mm_paper, every backtest — behaves exactly as before. set_overlay only stores it; the next requote (next
@@ -523,7 +570,7 @@ private:
     // The strategy's gates for one side, for inventory `inv` (coin units): spread wide enough, not paused after a
     // jump, the side not about to be run over, one more unit inside the cap. requote() and the live quoter
     // (quote_allowed) both use exactly this.
-    struct Gates { bool spread_ok, paused, toxic, inv_ok; };
+    struct Gates { bool spread_ok, paused, toxic, inv_ok, busy; };
     Gates gates_for(bool bid_side, double inv, int64_t now) const {
         const double mid = book_.mid();
         const double unit = lot_qty(p_, mid);
@@ -534,13 +581,16 @@ private:
         const double lot_usd = sized ? std::max(p_.order_usd, unit * mid) : p_.order_usd;
         const double cap_usd = p_.max_inv_units * lot_usd * (1 + 1e-9);
         const double st = strat_tick(book_);
-        const bool spread_ok = (book_.asks[0].px - book_.bids[0].px) / st >= p_.min_spread_ticks - 1e-9;
+        const double spread = book_.asks[0].px - book_.bids[0].px;
+        const bool spread_ok = spread / st >= p_.min_spread_ticks - 1e-9 &&
+                               (p_.min_spread_bps <= 0 || (mid > 0 && spread / mid * 1e4 >= p_.min_spread_bps - 1e-9));
+        const bool busy = p_.max_trades_per_min > 0 && trades_last_min(now) > p_.max_trades_per_min;
         const bool paused = now < paused_until_;
         const double bs = book_.bids[0].sz, as = book_.asks[0].sz;
         const double imb = bs + as > 0 ? (bs - as) / (bs + as) : 0;
         const bool toxic = p_.imb_pull > 0 && (bid_side ? imb <= -p_.imb_pull : imb >= p_.imb_pull);
         const bool inv_ok = bid_side ? (inv + unit) * mid <= cap_usd : (inv - unit) * mid >= -cap_usd;
-        return {spread_ok, paused, toxic, inv_ok};
+        return {spread_ok, paused, toxic, inv_ok, busy};
     }
 
     // Keep one order on each side at the strategy's price (subject to the inventory cap).
@@ -554,10 +604,10 @@ private:
             const double target = target_price(bid_side);
             if (target <= 0) { note_reason(s, NoBook); continue; }
             const Gates g = gates_for(bid_side, r_.inv, now);
-            const bool spread_ok = g.spread_ok, paused = g.paused, toxic = g.toxic, inv_ok = g.inv_ok;
+            const bool spread_ok = g.spread_ok, paused = g.paused, toxic = g.toxic, inv_ok = g.inv_ok, busy = g.busy;
             const bool pulled = bid_side ? ov_.pull_bid : ov_.pull_ask;      // research overlay, after the strategy's gates
-            const bool allowed = !halted_ && !pulled && spread_ok && !paused && !toxic && inv_ok;
-            note_reason(s, halted_ || pulled ? Halted : !spread_ok ? SpreadNarrow : paused ? JumpPause : toxic ? ImbalancePull
+            const bool allowed = !halted_ && !pulled && spread_ok && !paused && !busy && !toxic && inv_ok;
+            note_reason(s, halted_ || pulled ? Halted : !spread_ok ? SpreadNarrow : paused ? JumpPause : busy ? Busy : toxic ? ImbalancePull
                          : !inv_ok ? InvCap
                          : (o.live && !o.cancel_at && std::abs(o.px - target) > eps(target) &&
                             std::abs(o.px - target) <= p_.requote_ticks * st + eps(target)) ? Kept : Quoting);
@@ -566,22 +616,58 @@ private:
             if (o.live && !o.cancel_at && (!allowed || (moved && !p_.modify)))
                 o.cancel_at = send_at(now) + cancel_ms;   // still fillable until the cancel lands
             else if (p_.modify && o.live && !o.cancel_at && !o.mod_at && moved) {
-                o.mod_px = target; o.mod_at = send_at(now) + cancel_ms;   // still fillable at the old price until then
-                ++r_.quotes_modified;
+                if (take_quota(now)) {
+                    o.mod_px = target; o.mod_at = send_at(now) + cancel_ms;   // still fillable at the old price until then
+                    ++r_.quotes_modified;
+                } else {
+                    o.cancel_at = send_at(now) + cancel_ms;                   // no credit for the modify: cancel (free)
+                }
             }
-            if (!o.live && allowed) {
+            const bool gap_held = !o.live && allowed && p_.min_place_gap_ms > 0 && last_place_[s] > 0 &&
+                                  now < last_place_[s] + p_.min_place_gap_ms;
+            if (gap_held) {
+                --reason_n_[s][reason_[s]];
+                note_reason(s, Throttled);
+            } else if (!o.live && allowed && !take_quota(now)) {
+                --reason_n_[s][reason_[s]];
+                note_reason(s, NoQuota);
+            } else if (!o.live && allowed) {
                 o = Order{};
                 o.live = true;
                 o.px = target;
                 o.qty = o.remaining = unit;
                 o.active_at = send_at(now) + (p_.place_latency_ms >= 0 ? p_.place_latency_ms : p_.latency_ms);
+                last_place_[s] = now;
                 ++r_.quotes_placed;
             }
         }
     }
 
+    // Entry price and open time of the current position (Params::pos_stop_bps / pos_max_hold_ms): a fill that opens or
+    // flips the position starts it; one that adds averages the price; one that reduces keeps it.
+    void track_entry(double prev, double next, double px, double qty, int64_t t) {
+        const double e = 1e-12;
+        if (std::abs(next) < e) { entry_px_ = 0; entry_t_ = 0; return; }
+        if (std::abs(prev) < e || (prev > 0) != (next > 0)) { entry_px_ = px; entry_t_ = t; return; }
+        if ((prev > 0) == (next - prev > 0)) entry_px_ = (std::abs(prev) * entry_px_ + qty * px) / (std::abs(prev) + qty);
+    }
+    void position_stop(int64_t now) {
+        if ((p_.pos_stop_bps <= 0 && p_.pos_max_hold_ms <= 0) || std::abs(r_.inv) < 1e-12 || entry_px_ <= 0) return;
+        const double mid = book_.mid();
+        const double unreal_bps = (r_.inv > 0 ? 1 : -1) * (mid - entry_px_) / entry_px_ * 1e4;
+        const bool hit = (p_.pos_stop_bps > 0 && unreal_bps <= -p_.pos_stop_bps) ||
+                         (p_.pos_max_hold_ms > 0 && now - entry_t_ >= p_.pos_max_hold_ms);
+        if (!hit) return;
+        for (Order* o : {&bid_, &ask_}) *o = Order{};   // our quotes go with the exit (the stop cancels, then crosses)
+        flatten_now(now);
+        entry_px_ = 0; entry_t_ = 0;
+        ++r_.pos_stops;
+        paused_until_ = std::max(paused_until_, now + p_.pos_cooldown_ms);
+    }
     void execute(Order& o, bool bid_side, double qty, int64_t t) {
+        if (o.cancel_at || o.mod_at) ++r_.race_fills;
         const int side = bid_side ? +1 : -1;
+        track_entry(r_.inv, r_.inv + side * qty, o.px, qty, t);
         const double usd = qty * o.px;
         const double mid = book_.mid();
         r_.inv  += side * qty;
@@ -590,6 +676,7 @@ private:
         r_.cash -= fee;
         r_.fees += fee;
         r_.volume_usd += usd;
+        earn_quota(usd);
         r_.capture_bps_sum += usd * side * (mid - o.px) / o.px * 1e4;
         ++r_.fills;
         fills_.push_back({t, o.px, qty, side, mid});
@@ -626,6 +713,10 @@ private:
     double peak_ = 0;
     int64_t next_sample_ = 0;
     int64_t paused_until_ = 0;
+    double  entry_px_ = 0;              // current position's entry price (Params::pos_stop_bps)
+    int64_t entry_t_ = 0;               // … and when it opened (Params::pos_max_hold_ms)
+    std::deque<int64_t> tape_;          // venue trade times, last 60 s (Params::max_trades_per_min)
+    int64_t last_place_[2] = {0, 0};   // decision time of the last new order per side (Params::min_place_gap_ms)
     bool halted_ = false;
     QuoteReason reason_[2] = {NoBook, NoBook};                  // observability only (see QuoteReason)
     std::array<int64_t, N_QUOTE_REASON> reason_n_[2] = {};
@@ -633,7 +724,34 @@ private:
     std::function<int64_t(int64_t)> gate_;
     Overlay ov_;
     int64_t send_at(int64_t now) { return gate_ ? std::max(now, gate_(now)) : now; }
+    std::shared_ptr<VolumeQuota> quota_;
+    bool take_quota(int64_t now);
+    void earn_quota(double usd);
 };
+
+// Lighter's volume quota (Plus and Premium/Advanced accounts; docs.lighter.xyz/developers/reference/volume-quota,
+// read 2026-10-31): a new account starts with 1,000 credits and earns 1 per $2 traded (cap 15,000,000, never
+// expires, shared by the main account and its sub-accounts). L2CreateOrder / L2ModifyOrder / cancel-all cost 1
+// credit each; a single cancel costs nothing and has no rate limit; one sendTx every 15 s is free. What Lighter does
+// at 0 credit is not documented — modelled as the transaction being refused. One instance per account, shared by
+// every market (set_volume_quota). Calls come in non-decreasing time.
+struct VolumeQuota {
+    double  credit = 1000;
+    double  usd_per_credit = 2;
+    double  cap = 15'000'000;
+    int64_t free_every_ms = 15'000;
+    int64_t next_free = 0;
+    int64_t paid = 0, free_used = 0, refused = 0;   // observability
+    bool take(int64_t now) {
+        if (now >= next_free) { next_free = now + free_every_ms; ++free_used; return true; }
+        if (credit >= 1) { credit -= 1; ++paid; return true; }
+        ++refused;
+        return false;
+    }
+    void earn(double usd) { credit = std::min(cap, credit + usd / usd_per_credit); }
+};
+inline bool Simulator::take_quota(int64_t now) { return !quota_ || quota_->take(now); }
+inline void Simulator::earn_quota(double usd) { if (quota_) quota_->earn(usd); }
 
 // An exchange request limiter for set_send_gate, shared by every market of one account (2026-10-27; moved here
 // from mm_lab so the judge and the paper engine run the same code). Lighter Standard: 60 requests per rolling

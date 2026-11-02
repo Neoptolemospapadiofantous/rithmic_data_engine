@@ -258,8 +258,20 @@ if [ -x scripts/mm_ab.sh ]; then
   [ "$NOTIFY" = 1 ] && { scripts/mm_ab.sh --notify > /dev/null 2>&1 || true; }
 fi
 
+# the stack's paper twins (2026-10-30): per-label day P&L vs the 20-day rule → $OUT/twins.{json,md}, one Telegram line (fail-open)
+if [ -x scripts/mm_twins.sh ]; then
+  scripts/mm_twins.sh --out "$OUT" > /dev/null 2>&1 || true
+  [ "$NOTIFY" = 1 ] && { scripts/mm_twins.sh --out "$OUT" --notify > /dev/null 2>&1 || true; }
+fi
+# the Lighter market screen (2026-10-30, public API, ~4 min): data/mm_scan/markets.{json,md} (fail-open)
+[ -x scripts/mm_market_scan.sh ] && { scripts/mm_market_scan.sh > /dev/null 2>&1 || true; }
+
 # market ranking (which markets tomorrow; walk-forward check of the block rule): $OUT/markets.{json,md} (fail-open)
 [ -x scripts/mm_market_rank.sh ] && { MM_RANK_OUT="$OUT" scripts/mm_market_rank.sh > /dev/null 2>&1 || true; }
+# the same ranking on the Premium paper copy (2026-10-31: the live engine runs Premium): $OUT/premium/markets.{json,md}
+[ -x scripts/mm_market_rank.sh ] && { mkdir -p "$OUT/premium"; MM_RANK_LABEL=paper_prem44 MM_RANK_OUT="$OUT/premium" scripts/mm_market_rank.sh > /dev/null 2>&1 || true; }
+# forward check of "skip the 8 busiest Lighter markets" (2026-10-31, pre-registered in the script): $OUT/busy{,_inv1}/report.md
+[ -x scripts/mm_busy_rule.sh ] && { MM_BUSY_LABEL=paper_prem44inv3 MM_BUSY_OUT="$OUT/busy" scripts/mm_busy_rule.sh > /dev/null 2>&1 || true; MM_BUSY_LABEL=paper_prem44 MM_BUSY_OUT="$OUT/busy_inv1" scripts/mm_busy_rule.sh > /dev/null 2>&1 || true; }
 
 # all-data view for the /mm page (history + every live recording + regime filters; fail-open)
 [ -x scripts/mm_alldata.sh ] && scripts/mm_alldata.sh || true

@@ -1,0 +1,12 @@
+# mm-live-report.service — daily record of the live Lighter market maker (scripts/mm_live_report.sh, yesterday UTC).
+# 2026-10-31: the Premium test's numbers (race share, cancel ms, quota, collateral change) → data/mm_live_report/.
+[Unit]
+Description=Daily record of the live Lighter market maker (race share, cancel latency, quota, P&L)
+After=network-online.target
+
+[Service]
+Type=oneshot
+WorkingDirectory=/home/theone/Desktop/rithmic_engine
+ExecStart=/home/theone/Desktop/rithmic_engine/scripts/mm_live_report.sh
+StandardOutput=append:/home/theone/Desktop/rithmic_engine/data/logs/mm_live_report.log
+StandardError=append:/home/theone/Desktop/rithmic_engine/data/logs/mm_live_report.log

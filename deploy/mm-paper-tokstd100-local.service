@@ -1,0 +1,30 @@
+# mm-paper-tokstd100-local.service — Lighter paper MM, the stack + modify at $100 on STANDARD latency from Tokyo (210/210 ms = venue 200 + ~10 network, maker 0) on the 44 screened markets (label paper_tokstd100), 24/7
+# 2026-10-31 (founder: "make this work here first, then something like Bullet"): Lighter STANDARD (0 fee) as it would run
+# from the AWS Tokyo box — venue maker/cancel delay 200 ms (docs.lighter.xyz/trading/trading-fees) + ~10 ms network, vs the
+# 314/614 ms measured from home. Standard holds takers 300 ms, so from Tokyo our cancels land ~90 ms before a taker that sent
+# at the same moment. --rate-limit 300 = Standard's 60 tx/min x (main + 4 sub-accounts), the planned account layout.
+# Caveat: this box still RECEIVES market data from home (~240 ms late), so it is a lower bound for the Tokyo result.
+# Compare with paper_prem100 (Premium: 0 ms cancels, 0.4 bps fee). Paper only — places no orders.
+# Install: cp deploy/mm-paper-tokstd100-local.service ~/.config/systemd/user/ && systemctl --user daemon-reload && systemctl --user enable --now mm-paper-tokstd100-local
+[Unit]
+Description=Lighter paper MM, the stack + modify at $100 on STANDARD latency from Tokyo (210/210 ms = venue 200 + ~10 network, maker 0) on the 44 screened markets (label paper_tokstd100), 24/7
+After=network-online.target postgresql.service
+Wants=network-online.target
+StartLimitIntervalSec=0
+
+[Service]
+Type=simple
+WorkingDirectory=/home/theone/Desktop/rithmic_engine
+ExecStart=/home/theone/Desktop/rithmic_engine/build/mm_paper --label paper_tokstd100 --order-usd 100 --daily-loss 150 --latency-ms 300 --place-latency-ms 210 --cancel-latency-ms 210 --modify --fair micro --skew-ticks 0.5 --pause-move-ticks 2 --pause-ms 5000 --hl-guard-hold 1500 --tick-rule hl --rate-limit 300 --status data/mm_paper/status_paper_tokstd100.json --symbols ETHFI,CC,XLM,USELESS,FARTCOIN,PENGU,PENDLE,TIA,ADA,CASHCAT,LINK,ZRO,ICP,LTC,AERO,DOT,HBAR,MORPHO,OP,GRAM,TAO,CRV,XMR,JUP,XPL,SPX,MET,ASTER,PAXG,ARB,WLD,PONS,BCH,AVAX,DOGE,SUI,AAVE,VVV,UNI,GRASS,ONDO,ENA,TRX,VIRTUAL
+StandardOutput=append:/home/theone/Desktop/rithmic_engine/data/logs/mm_paper_tokstd100.log
+StandardError=append:/home/theone/Desktop/rithmic_engine/data/logs/mm_paper_tokstd100.log
+Restart=always
+RestartSec=30
+KillSignal=SIGTERM
+TimeoutStopSec=20
+Nice=10
+OOMScoreAdjust=100
+MemoryMax=768M
+
+[Install]
+WantedBy=default.target

@@ -32,7 +32,7 @@ using namespace mmlab;
 #endif
 
 static int usage() {
-    std::fprintf(stderr, "usage: mm_lab run IDEAS.json [--holdout] [--out DIR] [--registry FILE] [--asof TIME] [--threads N] [--root DIR] "
+    std::fprintf(stderr, "usage: mm_lab run IDEAS.json [--holdout] [--scenario] [--out DIR] [--registry FILE] [--asof TIME] [--threads N] [--root DIR] "
                          "[--params-dir DIR] [--summary FILE] [--now ISO]\n       mm_lab check IDEAS.json | mm_lab features | mm_lab split VENUE [--asof TIME]\n"
                          "       mm_lab daily VENUE --from TIME --to TIME --file OUT.json [--size USD]   (G1: frozen setting, real limits)\n"
                          "       mm_lab fills VENUE --from TIME --to TIME --file OUT.json [--size USD]   (which signals predict a fill's markout)\n");
@@ -65,6 +65,7 @@ int main(int argc, char** argv) {
         else if (a == "--summary") summary = val();
         else if (a == "--now") opt.now_iso = val();
         else if (a == "--holdout") opt.holdout = true;
+        else if (a == "--scenario") opt.env.scenario = true;   // research only: latency below the venue standard, scratch registry
         else if (a == "--from") from_ms = parse_time(val());
         else if (a == "--to") to_ms = parse_time(val());
         else if (a == "--size") size_usd = std::atof(val().c_str());
@@ -76,6 +77,10 @@ int main(int argc, char** argv) {
     if (!opt.asof_ms) opt.asof_ms = (now_ms - 5 * 60'000) / 3'600'000 * 3'600'000;
     if (opt.now_iso.empty()) opt.now_iso = iso_ms(now_ms);
     if (const std::string why = check_asof(opt.asof_ms, now_ms); !why.empty() && cmd == "run") { std::fprintf(stderr, "mm_lab: %s\n", why.c_str()); return 2; }
+    if (opt.env.scenario && (opt.holdout || !registry_given || (fs::exists(opt.registry) && fs::equivalent(opt.registry, opt.pinned_registry)))) {
+        std::fprintf(stderr, "mm_lab: --scenario needs a scratch --registry (not the pinned one) and is never a holdout — refused\n");
+        return 2;
+    }
     if (opt.holdout && (registry_given || std::getenv("MM_LAB_REGISTRY"))) {
         std::fprintf(stderr, "mm_lab: --holdout reads only the pinned registry %s — --registry / MM_LAB_REGISTRY refused\n", opt.pinned_registry.c_str());
         return 2;

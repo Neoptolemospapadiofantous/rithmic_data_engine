@@ -1,0 +1,32 @@
+# mm-paper-prem44rg-local.service — Lighter paper MM: the LIVE engine's exact setting on Premium latency, on the 44 screened
+# markets PLUS the 13 paper_opt markets it lacked (BNB, TRUMP, FIL… were not in the screen) — 57 in all — for the nightly PREMIUM market ranking (label paper_prem44rg), 24/7. Paper only — places no orders.
+# 2026-10-31 TWIN WITH THE REGIME GATE: no quotes while > 20 venue trades in the last 60 s or the spread < 2 bps (the
+# pre-registered mm_regime candidate, research/mm_regime/2026-10-25.md). Compare against paper_prem44 day by day.
+# 2026-10-31 (founder: "do all" — run more markets, pick them by data): live strategy (half width 5, min spread 5 ticks,
+# 1-tick / 4 s jump pause, imbalance 0.6, max 1 quote of inventory, Binance pull 500 ms / 4 bps / 1 s, 3-tick requote
+# band, new orders ≥ 2 s apart per side), $11 quotes, Premium 15/15 ms, maker 0.4 bps. NO volume quota on purpose: this
+# copy ranks MARKET QUALITY; the account's shared quota is a live budget question (one market ≈ 2,900 credits/day).
+# scripts/mm_gates.sh ranks it nightly into data/mm_gates/premium/markets.{json,md} (MM_RANK_LABEL=paper_prem44rg).
+# Install: cp deploy/mm-paper-prem44rg-local.service ~/.config/systemd/user/ && systemctl --user daemon-reload && systemctl --user enable --now mm-paper-prem44rg-local
+[Unit]
+Description=Lighter paper MM, the live setting on Premium latency, 57 markets + regime gate (≤ 20 trades/min, ≥ 2 bps spread) (label paper_prem44rg), 24/7
+After=network-online.target postgresql.service
+Wants=network-online.target
+StartLimitIntervalSec=0
+
+[Service]
+Type=simple
+WorkingDirectory=/home/theone/Desktop/rithmic_engine
+ExecStart=/home/theone/Desktop/rithmic_engine/build/mm_paper --label paper_prem44rg --order-usd 11 --daily-loss 50 --latency-ms 300 --place-latency-ms 15 --cancel-latency-ms 15 --maker-fee-bps 0.4 --pause-move-ticks 1 --pause-ms 4000 --min-spread-ticks 5 --max-inv 1 --bn-pull 500,4,1000 --requote-ticks 3 --min-place-gap-ms 2000 --max-trades-per-min 20 --min-spread-bps 2 --tick-rule hl --status data/mm_paper/status_paper_prem44rg.json --symbols ETHFI,CC,XLM,USELESS,FARTCOIN,PENGU,PENDLE,TIA,ADA,CASHCAT,LINK,ZRO,ICP,LTC,AERO,DOT,HBAR,MORPHO,OP,GRAM,TAO,CRV,XMR,JUP,XPL,SPX,MET,ASTER,PAXG,ARB,WLD,PONS,BCH,AVAX,DOGE,SUI,AAVE,VVV,UNI,GRASS,ONDO,ENA,TRX,VIRTUAL,BNB,TRUMP,FIL,POL,WIF,EIGEN,BERA,AZTEC,APEX,PYTH,SEI,2Z,GMX
+StandardOutput=append:/home/theone/Desktop/rithmic_engine/data/logs/mm_paper_prem44rg.log
+StandardError=append:/home/theone/Desktop/rithmic_engine/data/logs/mm_paper_prem44rg.log
+Restart=always
+RestartSec=30
+KillSignal=SIGTERM
+TimeoutStopSec=20
+Nice=10
+OOMScoreAdjust=100
+MemoryMax=768M
+
+[Install]
+WantedBy=default.target

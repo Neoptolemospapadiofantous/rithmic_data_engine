@@ -221,3 +221,44 @@ Order of operations, founder's hands:
 4. Watch `data/logs/mm_live_avax.log` / `status_avax100.json`: `exchange_position` adopts the resting 1.23 AVAX, `halts []`, a bid and ask
    within ~10 s. A `halt: leverage` means step 1 was not applied to the AVAX market.
 Expected at +0.5 bps: $2–6/day (fills scale less than 9× with size — `paper_100` measures it); at −0.5 bps the stops end it within days.
+
+## 10. Known discrepancies (open — found live, not yet fixed)
+
+### 10.1 One fill counted twice: REST reconcile and the stream (2026-10-30 20:43:16 UTC, run 15)
+
+What happened (journal `data/mm_live/journal/lighter_main-2026-10-30.jsonl`, all times UTC):
+
+| Time | Event | Local position |
+|---|---|---|
+| 20:43:11.457 | bid coi 15728754 acked, 1.31 AVAX at 8.4056 (position flat) | 0 |
+| 20:43:16.859 | periodic reconcile: the order is gone from REST's open list (older than `mismatch_grace_ms`), `inactive_orders` shows it **filled 131** → `tracker_.reconcile(…, filled 131)` (`reconcile_order`, source reconcile) | 1.31 |
+| 20:43:16.883 | the stream delivers the SAME fill, trade_id 37434144081, qty 131 → `tracker_.on_fill` applies it again | **2.62** |
+| 20:43:19.514 | next reconcile: REST position 1.31 ≠ local 2.62 → `position_adopt` 262 → 131, halt `position_mismatch`, cancel-all | 1.31 |
+| 20:43:31 | resumed, quoting | 1.31 |
+
+Cause: the reconcile backfill (`engine.hpp` ~L1386, step 2 "our fillable orders the exchange does not show open") applies an
+order's fill from the order-level `filled` field, which carries no trade_id. The stream fill 24 ms later is deduped only by
+trade_id, so it is applied on top. The order's base was 131, yet the position moved by 131 twice (not checked: whether the
+tracker refuses or caps the order's own filled count). It happens when the REST lookup sees the fill before the stream does.
+
+Impact this time: none in money. Quotes stopped for 12 s, and the real position was always 1.31. What could go wrong: for
+2.6 s the engine believes the position is double. The position stop, unrealised P&L and a flatten size all read it in
+that window. A flatten is reduce-only, so it cannot open a position the other way, but the risk numbers are wrong.
+
+Fix to make (needs the engine flat to deploy, plus an offline test with the FakeExchange replaying this order):
+1. `on_fill` must not take an order past its base: a fill that would exceed `base − filled` is the one reconcile already
+   counted. Count it as a duplicate, journal `fill_dup`, and record its trade_id.
+2. Or have the reconcile backfill take the trades for that order from `backfill()` (they carry trade_ids) instead of the
+   order-level `filled`, so both paths dedupe on trade_id.
+
+### 10.2 The 2-hour hold clock restarts on every engine start (found 2026-10-31)
+
+`position_max_hold_s` measures from `pos_since_ms_`, which lives only in memory and is set when the engine first sees a
+non-zero position. A restart adopts the exchange position as new, so the clock starts again. Example: the short of
+1.31 AVAX at 8.4327 opened at 22:20:01 UTC on 2026-10-30. The home engine restarted at 22:37 and the Tokyo engine
+took over at 22:45, so `position_held_s` read 230 s when the trade was really 29 min old. The time limit would have
+closed it about 25 min late. The −$0.15 position stop is not affected.
+
+Fix: on adopt, set `pos_since_ms_` from the entry fill time. That is the newest fill in the journal or the REST trades
+that took the position from 0 to its current sign. Or persist it in `state_dir`. Test: restart with an open position
+and check that `position_held_s` continues from the entry.

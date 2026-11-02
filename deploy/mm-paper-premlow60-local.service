@@ -1,0 +1,32 @@
+# mm-paper-premlow60-local.service — Lighter paper MM, LOW-MESSAGE Premium design (label paper_premlow60), 24/7. Paper only — no orders.
+# 2026-10-31 (founder: "I want a working edge" → "yes" to the cancel-heavy Premium test). On Premium a cancel is free,
+# unlimited and has no venue delay; a new order or modify costs one volume-quota credit (1,000 to start, +1 per $2 filled,
+# one free tx per 15 s ≈ 5,760/day, shared by all sub-accounts). paper_prem100 spent its 1,000 in ~9 min re-quoting 44
+# markets. This copy: 3 markets, no modify, a new order on a side at most every 60 s (--min-place-gap-ms), a 3-tick requote
+# band, and the danger signals (Binance lead pull as live, HL guard, 2-tick jump pause) cancel at once for free.
+# Question: with cancels landing ~15 ms after the decision, does the share of fills that race our cancel fall well below
+# Tokyo-Standard's measured 75 % (24/32 live fills, 2026-10-31), and is net per fill > 0 after the 0.4 bps fee?
+# Lower bound: market data still arrives at this home box ~240 ms late. Compare: paper_premlow20 / paper_premlow60.
+# Install: cp deploy/mm-paper-premlow60-local.service ~/.config/systemd/user/ && systemctl --user daemon-reload && systemctl --user enable --now mm-paper-premlow60-local
+[Unit]
+Description=Lighter paper MM, low-message Premium (3 markets, new orders ≥ 60 s apart per side, free 15 ms cancels, maker 0.4 bps) (label paper_premlow60), 24/7
+After=network-online.target postgresql.service
+Wants=network-online.target
+StartLimitIntervalSec=0
+
+[Service]
+Type=simple
+WorkingDirectory=/home/theone/Desktop/rithmic_engine
+ExecStart=/home/theone/Desktop/rithmic_engine/build/mm_paper --label paper_premlow60 --order-usd 100 --daily-loss 150 --latency-ms 300 --place-latency-ms 15 --cancel-latency-ms 15 --maker-fee-bps 0.4 --fair micro --skew-ticks 0.5 --pause-move-ticks 2 --pause-ms 5000 --hl-guard-hold 1500 --bn-pull 500,4,1000 --requote-ticks 3 --min-place-gap-ms 60000 --tick-rule hl --volume-quota 1000 --status data/mm_paper/status_paper_premlow60.json --symbols AVAX,DOGE,SUI
+StandardOutput=append:/home/theone/Desktop/rithmic_engine/data/logs/mm_paper_premlow60.log
+StandardError=append:/home/theone/Desktop/rithmic_engine/data/logs/mm_paper_premlow60.log
+Restart=always
+RestartSec=30
+KillSignal=SIGTERM
+TimeoutStopSec=20
+Nice=10
+OOMScoreAdjust=100
+MemoryMax=768M
+
+[Install]
+WantedBy=default.target

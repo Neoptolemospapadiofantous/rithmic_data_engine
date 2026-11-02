@@ -162,6 +162,17 @@ Leverage is never used to reach a size: losses scale with position size, not mar
   10 paper days on fills/day, net bps and 10 s markout vs `paper_opt`; a worse markout at $100 means size is adverse selection,
   not income. Paper only, no money.
 
+- 2026-10-31 — Founder: "make this work here first and then move to something like Bullet". Lighter stays the venue;
+  `paper_tokstd100` (Standard from Tokyo, 210/210 ms, 0 fee, 5 accounts' rate limit) and `paper_prem400` started. Premium's
+  shared volume quota (1 credit per create/modify, 1,000 start, +1 per $2 filled, 1 free per 15 s) exhausted `paper_prem100`
+  in ~9 min — the Premium path needs a low-message design before it can be judged; Tokyo-on-Standard is the lead path.
+  Bullet (sequencer puts makers' cancels and post-only orders ahead of takers) is the next venue once Lighter answers.
+
+- 2026-10-31 — Lab judge epoch 3 (founder "test all"): Lighter boundary moved to 30 Oct 00:00 UTC. One-knob screen at
+  Premium speed: only speed is robust (+4.3 bps vs Standard-from-Tokyo); best setting (max 3 quotes) +2.14 bps before the
+  0.4 bps fee, fragile; every filter idea (trend/VWAP, flow, regime gate, lean, wider) lowers net. Forward A/B
+  paper_prem44inv3 vs paper_prem44, adopt rule ≥ 7/10 days + total.
+
 ## RL phase 1 — contextual bandit on counterfactual labels (2026-10-28, founder: "lets build it")
 Built: `mm_rl_label` (one row per 10-s window: the state at the window start + the markout-adjusted $ each quoting action — always
 quote at 4/5/6/8 ticks, defences off, and the frozen policy — earned from its fills inside the window; honest fill model, Lighter's

@@ -60,9 +60,14 @@ struct Config {
     int64_t reorder_ms = 250;       // live events are held this long (receive time) and released in backtest order
     bool    day_flatten = false;    // true = the pre-2026-10-26 flat-to-flat day (taker flatten + fresh simulators at 00:00 UTC)
     double  hl_k = 0;               // > 0: quote around the Hyperliquid-anchored fair, weight k (HlAnchor); 0 = own mid
+    int64_t hl_guard_hold_ms = 0;   // > 0: the judge's HL guard (mm_lab rules hl_basis_ticks >= half_width → pull_bid, <= −half_width →
+                                    // pull_ask, held this long after the condition was last true) — the stack's biggest single step
+                                    // (2026-10-30 findings). Needs the HL feed like hl_k; OR-ed with the Binance pull
     int     rate_per_min = 0;       // > 0: ONE request limiter shared by every market (the account's limit; Lighter
                                     // Standard 60/min, ≤ 15 tx per request — hl::RequestGate, the judge's own). 0 = none
     int64_t batch_linger_ms = 0;    // research: a new request waits this long for more transactions (0 = as live)
+    double  volume_quota = 0;       // > 0: Lighter Plus/Premium volume quota (hl::VolumeQuota), starting with this many
+                                    // credits (a new account: 1,000), shared by every market. 0 = unlimited
     bnpull::Params bn;              // on(): the Binance-lead pull (src/dex/bn_pull.hpp, label paper_bn) — the live rule
 };
 
@@ -272,7 +277,7 @@ inline nlohmann::json params_json(const hl::Params& p) {
             {"cancels", p.cancels == hl::CancelModel::Optimistic ? "optimistic" : "pessimistic"},
             {"half_width_ticks", p.half_width_ticks}, {"skew_ticks", p.skew_ticks}, {"fair", p.fair == hl::Fair::Micro ? "micro" : "mid"},
             {"min_spread_ticks", p.min_spread_ticks}, {"imb_pull", p.imb_pull}, {"pause_move_ticks", p.pause_move_ticks}, {"pause_ms", p.pause_ms},
-            {"requote_ticks", p.requote_ticks}, {"venue_tick", p.venue_tick},
+            {"requote_ticks", p.requote_ticks}, {"min_place_gap_ms", p.min_place_gap_ms}, {"max_trades_per_min", p.max_trades_per_min}, {"min_spread_bps", p.min_spread_bps}, {"pos_stop_bps", p.pos_stop_bps}, {"pos_max_hold_ms", p.pos_max_hold_ms}, {"pos_cooldown_ms", p.pos_cooldown_ms}, {"venue_tick", p.venue_tick},
             {"tick_rule", p.strat_tick_rule == hl::TickRule::Hyperliquid ? "hyperliquid" : "book"}, {"hl_sz_decimals", p.hl_sz_decimals},
             {"fills", p.fills == hl::FillModel::Legacy ? "legacy" : p.fills == hl::FillModel::Full ? "full" : "nocross"},
             {"size_step", p.size_step}, {"min_base", p.min_base}, {"min_quote_usd", p.min_quote_usd}};
@@ -401,7 +406,10 @@ public:
 
     explicit Portfolio(Config c) : c_(std::move(c)), seq_(c_.reorder_ms) {
         if (c_.rate_per_min > 0) { gate_ = std::make_shared<hl::RequestGate>(); gate_->limit = c_.rate_per_min; gate_->linger_ms = c_.batch_linger_ms; }
+        if (c_.volume_quota > 0) { quota_ = std::make_shared<hl::VolumeQuota>(); quota_->credit = c_.volume_quota; }
     }
+    // The shared volume quota (nullptr = unlimited): credit left, paid / free / refused transactions.
+    const hl::VolumeQuota* volume_quota() const { return quota_.get(); }
     // The shared request limiter (nullptr = none): its counters say how often a quote change waited for a slot.
     const hl::RequestGate* request_gate() const { return gate_.get(); }
     void on_fill(FillFn f) { fill_fn_ = std::move(f); }
@@ -414,10 +422,19 @@ public:
         if (!b.valid()) return;
         roll_if_new_day(b.t_ms);
         Mkt& k = mkt(m);
-        if (c_.hl_k > 0) {                       // the anchor must be in place before on_book's requote
+        if (c_.hl_k > 0 || c_.hl_guard_hold_ms > 0) {   // the anchor / guard must be in place before on_book's requote
             hl::Simulator::Overlay ov = k.sim->overlay();
-            ov.fair_off = anchors_[m].step(b.t_ms, b.mid(), true, c_.hl_k);
+            ov.fair_off = anchors_[m].step(b.t_ms, b.mid(), true, c_.hl_k);   // k = 0: basis only, fair_off 0
             k.sim->set_overlay(ov);
+            if (c_.hl_guard_hold_ms > 0 && k.sim->has_book()) {   // strategy_tick needs a book the simulator has seen
+                const double dev = anchors_[m].basis_dev_bps(), st = k.sim->strategy_tick();
+                if (std::isfinite(dev) && st > 0) {
+                    const double ticks = dev * b.mid() / 1e4 / st, hw = params_for(m).half_width_ticks;
+                    if (ticks >= hw) { if (k.guard_bid_until < b.t_ms) ++k.guard_pulls_bid; k.guard_bid_until = b.t_ms + c_.hl_guard_hold_ms; }
+                    if (ticks <= -hw) { if (k.guard_ask_until < b.t_ms) ++k.guard_pulls_ask; k.guard_ask_until = b.t_ms + c_.hl_guard_hold_ms; }
+                }
+                apply_pulls(k, b.t_ms, false);
+            }
         }
         if (c_.bn.on()) apply_bn(m, k, b.t_ms, false);   // pulls decided at the book's exchange time, before its requote
         k.sim->on_book(b);
@@ -454,7 +471,7 @@ public:
     // A Hyperliquid book for market m (same coin name), at its receive time — the paper_hl anchor's input. Ignored
     // unless Config::hl_k > 0. Never applied to a venue event whose exchange time is earlier than recv_ms (HlAnchor).
     void push_hl(const std::string& m, int64_t recv_ms, double hl_mid) {
-        if (c_.hl_k > 0) anchors_[m].push(recv_ms, hl_mid);   // kept apart from the markets: an HL book never creates a venue market
+        if (c_.hl_k > 0 || c_.hl_guard_hold_ms > 0) anchors_[m].push(recv_ms, hl_mid);   // kept apart from the markets: an HL book never creates a venue market
     }
     // A Binance bookTicker mid for market m at its receive time — the paper_bn pull's input (ignored unless Config::bn
     // is on). Samples stamped after a venue event's exchange time are not used for it (bnpull::Lead::at).
@@ -480,10 +497,10 @@ public:
             static const HlAnchor none;
             const auto ai = anchors_.find(m);
             const HlAnchor& an = ai == anchors_.end() ? none : ai->second;
-            a.push_back({{"market", m}, {"equity", s.equity() - k.day_base}, {"equity_total", s.equity()}, {"inv", s.running().inv}, {"fills", s.running().fills}, {"halted", s.halted()},
+            a.push_back({{"market", m}, {"equity", s.equity() - k.day_base}, {"equity_total", s.equity()}, {"inv", s.running().inv}, {"fills", s.running().fills}, {"race_fills", s.running().race_fills}, {"halted", s.halted()},
                          {"hl_mid", px(an.hl_mid())}, {"hl_basis_bps", fin(an.basis_dev_bps())}, {"hl_anchor_active", an.active()},
                          {"hl_fair_off", an.fair_off()}, {"hl_basis_samples", an.samples()}, {"hl_basis_median_bps", fin(an.median_bps())},
-                         {"hl_anchor_off_reason", c_.hl_k <= 0 ? nlohmann::json("disabled") : an.active() ? nlohmann::json(nullptr) : nlohmann::json(an.off_reason())},
+                         {"hl_anchor_off_reason", (c_.hl_k <= 0 && c_.hl_guard_hold_ms <= 0) ? nlohmann::json("disabled") : an.active() ? nlohmann::json(nullptr) : nlohmann::json(an.off_reason())},
                          {"stale", k.stale}, {"mid", px(q.mid)}, {"best_bid", px(q.best_bid)}, {"best_ask", px(q.best_ask)},
                          {"bid_px", px(q.bid_px)}, {"ask_px", px(q.ask_px)},
                          {"bid_reason", hl::reason_name(q.bid_reason)}, {"ask_reason", hl::reason_name(q.ask_reason)},
@@ -577,6 +594,9 @@ private:
         int64_t last_book_recv_ms = 0;   // wall clock, receive time of the last book (stale check only)
         int64_t recheck_ms = 0;          // exchange time when in-flight cancels after a halt flatten have landed; 0 = none
         double day_base = 0;             // simulator equity at the last day roll (0 at the start, and always with day_flatten)
+        int64_t guard_bid_until = 0, guard_ask_until = 0;   // HL guard: pulled until this exchange time (hl_guard_hold_ms)
+        bool bn_bid = false, bn_ask = false;                 // the Binance pull's own state; the overlay is the OR of both
+        int64_t guard_pulls_bid = 0, guard_pulls_ask = 0;    // counters (status)
     };
     int64_t cancel_latency(const std::string& m) const {
         const auto& p = params_for(m);
@@ -696,13 +716,22 @@ private:
     std::shared_ptr<hl::RequestGate> gate_;    // one per account: every market's creates and cancels share it
     void wire_gate(hl::Simulator& sim) {
         if (gate_) sim.set_send_gate([g = gate_](int64_t now) { return (*g)(now); });
+        if (quota_) sim.set_volume_quota(quota_);
     }
+    std::shared_ptr<hl::VolumeQuota> quota_;   // one per account, like gate_
     std::map<std::string, bnpull::Lead> bn_;    // paper_bn (Config::bn on): per market, market data only
     void apply_bn(const std::string& m, Mkt& k, int64_t t, bool requote) {
         const bnpull::Lead::Out o = bn_.try_emplace(m, c_.bn).first->second.at(t);
+        k.bn_bid = o.bid; k.bn_ask = o.ask;
+        apply_pulls(k, t, requote);
+    }
+    // the overlay's pulls = Binance pull OR HL guard (each keeps its own state; a change requotes when asked)
+    void apply_pulls(Mkt& k, int64_t t, bool requote) {
         hl::Simulator::Overlay ov = k.sim->overlay();
-        if (ov.pull_bid == o.bid && ov.pull_ask == o.ask) return;
-        ov.pull_bid = o.bid; ov.pull_ask = o.ask;
+        const bool bid = k.bn_bid || (c_.hl_guard_hold_ms > 0 && t < k.guard_bid_until);
+        const bool ask = k.bn_ask || (c_.hl_guard_hold_ms > 0 && t < k.guard_ask_until);
+        if (ov.pull_bid == bid && ov.pull_ask == ask) return;
+        ov.pull_bid = bid; ov.pull_ask = ask;
         k.sim->set_overlay(ov);
         if (requote) k.sim->requote_now(t);
     }
