@@ -23,6 +23,21 @@ Dates are in ISO-8601 order (newest first).
   → one Telegram alert naming `quoting_block`, one "quoting again" when it clears. Never acts on it.
 - deploy/mm-guardian-avax.service: header comment said bnb/BNB (copy slip) — fixed and reinstalled.
 
+## 2026-11-02 (night, 6) — web ideas round 2: eight new intraday ideas, none ready
+
+Founder: "more ideas" after round 1. `research/preregistered/2026-11-02_web_ideas_2.md` (written before the run) lists 14
+candidates from a second web search; the ones already in the ledger are named and not re-run. Tested: six edge_lab specs
+`research/ideas/w2_*.json` (cut at 2024-12) — gap fade by yesterday's sign × Monday (Yu-Rentzler-Wolf), month-end pension
+rebalance into the close, Dalton open-rejection-reverse, overnight-inventory correction to the night midpoint, VWAP stretch fade
+on low relative volume, 5-minute squeeze breakout — and two scratch families needing outside dates: Treasury coupon-auction
+days (Treasury FiscalData auction calendar, 13:00 ET) and the session after a holiday. 38 variants, `build-exp/edge_lab` only,
+scored with readiness v2 (`research/programs/readiness.cpp` as fixed in night, 5). **All NOT READY** (ledger row in
+research/README.md; best walk-forward +0.03 R PF 1.04, t 0.6). No passer, so the 25K model was not re-run. Two specs are positive
+in the sealed 2025-26 holdout only (gap fade +0.26 R t 2.0, inventory +0.30 R) — recorded, not adopted. No code, config or service
+changed.
+
+---
+
 ## 2026-11-02 (night, 5) — readiness v2 fix: gross points read as written
 
 `research/programs/readiness.cpp` rebuilt each edge_lab trade's gross as net + 1.5 while edge_lab charges 1.0 pt per NQ trade, so
