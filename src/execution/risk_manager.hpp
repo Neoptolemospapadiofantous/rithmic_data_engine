@@ -64,10 +64,11 @@ public:
         std::lock_guard<std::mutex> lk(mu_);
         daily_pnl_ = 0.0;
         if (halted_) {
-            if (halt_reason_.rfind("daily_loss_limit", 0) == 0) {
+            if (halt_reason_.rfind("daily_loss_limit", 0) == 0 || halt_reason_.rfind("daily_profit_cap", 0) == 0 ||
+                halt_reason_.rfind("daily_loss_flatten", 0) == 0) {
+                LOG("[RISK] Daily reset — %s halt cleared", halt_reason_.substr(0, halt_reason_.find(':')).c_str());
                 halted_ = false;
                 halt_reason_.clear();
-                LOG("[RISK] Daily reset — daily_loss_limit halt cleared");
             } else {
                 LOG("[RISK] Daily reset — halt persists (%s); manual clear_halt() required",
                     halt_reason_.c_str());
@@ -109,6 +110,7 @@ public:
                  std::to_string(cfg_.daily_loss_limit));
             return;
         }
+        if (check_day_cap(daily_pnl_, "realised")) return;
 
         // Check trailing drawdown from peak
         double drawdown = peak_equity_ - equity_;
@@ -167,7 +169,8 @@ public:
         // fires once that floor is reached — i.e. after the account has already failed. Refuse
         // any entry whose full stop the remaining room cannot absorb. Not sticky: a win that
         // rebuilds the room re-opens entries. Unset (NaN) until the PnL plant reports a balance.
-        if (std::isfinite(broker_room_) && broker_room_ < entry_risk_usd()) {
+        // Off per config (broker_room_guard false): the account trades until it passes or fails.
+        if (cfg_.broker_room_guard && std::isfinite(broker_room_) && broker_room_ < entry_risk_usd()) {
             char buf[160];
             std::snprintf(buf, sizeof buf, "broker_room %.2f < one stop %.2f (sl %.2f pts x $%.2f x %d + fees)",
                           broker_room_, entry_risk_usd(), cfg_.sl_points, cfg_.point_value, cfg_.qty);
@@ -212,6 +215,9 @@ public:
             return;
         }
         unrealized_pnl_ = unrealized_pnl;
+        // The day cap counts the open position: the paper broker feeds every tick in position here, so the halt it latches is
+        // what flattens the leg (PaperBroker step 4). Realised-only limits are untouched.
+        if (!halted_) check_day_cap(daily_pnl_ + unrealized_pnl_, "incl. open");
     }
 
     // ── Update equity directly (e.g. from unrealised P&L on open position) ───
@@ -248,6 +254,18 @@ private:
         halted_      = true;
         halt_reason_ = reason;
         LOG("[RISK] HALTED — %s", reason.c_str());
+    }
+    // daily_profit_cap / daily_loss_flatten (OrbConfig): the day is done at either edge. Both cleared by reset_daily(). mu_ held.
+    bool check_day_cap(double day, const char* basis) {
+        if (cfg_.daily_profit_cap > 0.0 && day >= cfg_.daily_profit_cap) {
+            halt("daily_profit_cap: day P&L $" + std::to_string(day) + " (" + basis + ") >= cap $" + std::to_string(cfg_.daily_profit_cap));
+            return true;
+        }
+        if (cfg_.daily_loss_flatten < 0.0 && day <= cfg_.daily_loss_flatten) {
+            halt("daily_loss_flatten: day P&L $" + std::to_string(day) + " (" + basis + ") <= $" + std::to_string(cfg_.daily_loss_flatten));
+            return true;
+        }
+        return false;
     }
 
     OrbConfig   cfg_;

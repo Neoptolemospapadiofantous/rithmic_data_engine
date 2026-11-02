@@ -752,15 +752,18 @@ asio::awaitable<void> run_executor(const OrbConfig& orb_cfg,
             } else {
                 if constexpr (kTrend) {
                     if (sig == OrbSignal::BUY || sig == OrbSignal::SELL) {
-                        const int u = strategy.last_units();      // conviction stack (0 = config qty); OM caps with qty_max
+                        int u = strategy.last_units();            // conviction stack (0 = config qty); OM caps with qty_max
+                        const int mult = strategy.take_size_mult();   // conv_size multiplier (0 = none) on the vol-targeted / config qty
+                        if (mult > 1 && u == 0) u = paper::RegimeState::qty_for(orb_cfg, &regime) * mult;
                         order_mgr.set_entry_units(u);
-                        if (u > 0) LOG("[ENTRY-FLOW] conviction stack asks for %d unit(s)", u);
+                        if (u > 0) LOG("[ENTRY-FLOW] conviction %s asks for %d unit(s)", mult > 1 ? "sizing" : "stack", u);
                     }
                 }
                 // Trend: a per-trade stop distance (drive_stop_atr) when the strategy gave one, else 0 = sl_points.
                 double sd = 0.0;
                 if constexpr (kTrend) { if (sig == OrbSignal::BUY || sig == OrbSignal::SELL) sd = strategy.take_stop_dist(); }
                 if (sd > 0.0) LOG("[ENTRY-FLOW] per-trade stop distance %.2f pts", sd);
+                if constexpr (kTrend) { if (sig == OrbSignal::BUY || sig == OrbSignal::SELL) order_mgr.set_entry_tp_r(strategy.take_tp_r()); }
                 order_mgr.on_signal(sig, price, reason, boundary, sd);
             }
             // Every engine books its own position right AFTER this callback returns. If the
@@ -786,6 +789,29 @@ asio::awaitable<void> run_executor(const OrbConfig& orb_cfg,
 
     // ── DB setup ──────────────────────────────────────────────────────────────
     std::unique_ptr<OrbDB> db;
+    // A pg-feed executor without a DB connection sees NO ticks (the feed reads Postgres), and nothing
+    // retries a connection that failed at startup: after a reboot (2026-10-31) and a Postgres crash
+    // recovery (2026-10-26/28) four executors ran blind for days with "no DB connection — cannot read
+    // ticks" logged once. So in pg mode wait for Postgres (it is usually still starting or recovering),
+    // and exit non-zero if it never comes so systemd restarts us instead of leaving a blind process.
+    if (orb_cfg.md_from_pg()) {
+        constexpr int kWaitS = 900, kStepS = 5;
+        for (int waited = 0; g_running; waited += kStepS) {
+            PGconn* probe = PQconnectdb(orb_cfg.pg_connstr().c_str());
+            const bool ok = probe && PQstatus(probe) == CONNECTION_OK;
+            if (!ok && waited % 60 == 0)
+                LOG("[EXECUTOR] waiting for PostgreSQL (%ds): %s", waited,
+                    probe ? PQerrorMessage(probe) : "null conn");
+            if (probe) PQfinish(probe);
+            if (ok) { if (waited > 0) LOG("[EXECUTOR] PostgreSQL up after %ds", waited); break; }
+            if (waited >= kWaitS) {
+                LOG("[EXECUTOR] FATAL: PostgreSQL unreachable for %ds — pg feed would be blind; exiting for a restart", kWaitS);
+                g_exit_code = 3; g_running = false;
+                co_return;
+            }
+            std::this_thread::sleep_for(std::chrono::seconds(kStepS));
+        }
+    }
     try {
         db = std::make_unique<OrbDB>(orb_cfg.pg_connstr(), orb_cfg.symbol,
                                      orb_cfg.account_label, orb_cfg.strategy);
@@ -824,6 +850,11 @@ asio::awaitable<void> run_executor(const OrbConfig& orb_cfg,
         }
     } catch (std::exception& e) {
         LOG("[EXECUTOR] WARNING: OrbDB failed (%s) — trades will not be persisted", e.what());
+    }
+    if (orb_cfg.md_from_pg() && !db) {   // the pg feed reads through this connection: without it the executor is blind
+        LOG("[EXECUTOR] FATAL: no DB connection in pg-feed mode — exiting for a restart");
+        g_exit_code = 3; g_running = false;
+        co_return;
     }
     // Session-shape regime gate (paper_quote.hpp RegimeState): the same gate the paper
     // brokers apply, so a regime-gated paper variant (__rg_*) behaves the same live. ATR
@@ -1489,6 +1520,7 @@ asio::awaitable<void> run_executor(const OrbConfig& orb_cfg,
     NetReconciler net_recon;
     bool   net_halt_active    = false;
     bool   broker_loss_halted = false;
+    bool   broker_cap_halted  = false;   // daily_profit_cap / daily_loss_flatten reached on the broker's day P&L (once a day)
     double last_broker_bal    = std::nan("");
     double last_broker_dpnl   = std::nan("");
     // Prop-firm trailing drawdown on the broker's balance (notif::broker_hwm): the mark
@@ -1705,6 +1737,26 @@ asio::awaitable<void> run_executor(const OrbConfig& orb_cfg,
                          ">/dev/null 2>&1 &").c_str());
             (void)notify_rc;  // fail-open: grid-notify absent is not an executor error
         }
+        // ── Day cap (daily_profit_cap / daily_loss_flatten, the VWAP trend book's +150/−150-pt rule) on the SAME broker number:
+        // tid=451's day P&L carries the open position, which is exactly what the research cap counted. Once a day; the halt
+        // reason starts with the config key so RiskManager::reset_daily() clears it tomorrow.
+        if (!broker_cap_halted && !std::isnan(broker_dpnl)) {
+            const bool cap  = orb_cfg.daily_profit_cap   > 0.0 && broker_dpnl >= orb_cfg.daily_profit_cap;
+            const bool stop = orb_cfg.daily_loss_flatten < 0.0 && broker_dpnl <= orb_cfg.daily_loss_flatten;
+            if (cap || stop) {
+                broker_cap_halted = true;
+                const std::string key = cap ? "daily_profit_cap" : "daily_loss_flatten";
+                const double edge = cap ? orb_cfg.daily_profit_cap : orb_cfg.daily_loss_flatten;
+                LOG("[EXECUTOR] %s: broker day_pnl %.2f %s %.2f — day done, halting and flattening", key.c_str(), broker_dpnl, cap ? ">=" : "<=", edge);
+                risk.halt_external(key + ": broker day_pnl " + std::to_string(broker_dpnl) + (cap ? " >= cap " : " <= ") + std::to_string(edge));
+                strategy.halt_trading(key);
+                if (!order_mgr.is_flat()) order_mgr.flatten_now(key, strategy.last_price());
+                audit_log.info("risk." + key, "broker day_pnl " + std::to_string(broker_dpnl));
+                int rc = std::system(("grid-notify \"nq_executor " + orb_cfg.account_label + ": day " + (cap ? "CAP" : "STOP") + " at " +
+                                      std::to_string((int)broker_dpnl) + " — flat for the day\" >/dev/null 2>&1 &").c_str());
+                (void)rc;
+            }
+        }
 
         // ── Broker trailing drawdown (the prop firm's own account-killing rule) ──
         // HWM = max(starting balance, persisted mark, every balance reported); new
@@ -1739,7 +1791,7 @@ asio::awaitable<void> run_executor(const OrbConfig& orb_cfg,
                 last_broker_hwm_logged_bal = broker_bal;
                 LOG("[EXECUTOR] [BROKER-HWM] balance=%.2f hwm=%.2f room=%.2f before the %.0f trailing cap",
                     broker_bal, broker_hwm, room, orb_cfg.trailing_drawdown_cap);
-                if (room < risk.entry_risk_usd())
+                if (orb_cfg.broker_room_guard && room < risk.entry_risk_usd())
                     LOG("[EXECUTOR] [BROKER-ROOM] room %.2f < one stop %.2f — new entries refused until the room recovers",
                         room, risk.entry_risk_usd());
             }
@@ -2722,6 +2774,7 @@ asio::awaitable<void> run_executor(const OrbConfig& orb_cfg,
                 today = new_date;
                 strategy.reset_session();
                 risk.reset_daily();
+                broker_cap_halted = false;   // the day cap is a per-day rule (the broker's day P&L restarts with it)
                 pos_write_counter = 0;
                 seed_regime_atr(today);
                 if constexpr (kTrend) {
@@ -4022,8 +4075,8 @@ int main(int argc, char* argv[]) {
     LOG("[EXECUTOR] max_daily_trades=%d last_entry=%02d:%02d ET dry_run=%s",
         orb_cfg.max_daily_trades, orb_cfg.last_entry_hour, orb_cfg.last_entry_min,
         orb_cfg.dry_run ? "true" : "false");
-    LOG("[EXECUTOR] risk: trailing_dd_cap=$%.0f consistency_cap=%.0f%%",
-        orb_cfg.trailing_drawdown_cap, orb_cfg.consistency_cap_pct * 100.0);
+    LOG("[EXECUTOR] risk: trailing_dd_cap=$%.0f consistency_cap=%.0f%% broker_room_guard=%s",
+        orb_cfg.trailing_drawdown_cap, orb_cfg.consistency_cap_pct * 100.0, orb_cfg.broker_room_guard ? "on" : "OFF");
 
     // ── Validate order-plant credentials ─────────────────────────────────────
     if (orb_cfg.rithmic_user.empty()) {
@@ -4143,6 +4196,16 @@ int main(int argc, char* argv[]) {
             std::fprintf(stderr, "FATAL: trend mode 'hold' with hold_days > 1 / hold_exit_* is paper only — "
                                  "the live executor flattens every session\n");
             return 1;
+        }
+        if (const std::string me = tcfg.multi_error(); !me.empty()) { std::fprintf(stderr, "FATAL: %s\n", me.c_str()); return 1; }
+        if (tcfg.mode == "multi") {
+            int qmax = 0; std::string lst; for (const auto& m : tcfg.multi_modes) { qmax = std::max(qmax, tcfg.multi_qty(m)); lst += m + "=" + std::to_string(tcfg.multi_qty(m)) + " "; }
+            if (orb_cfg.qty_max > 0 && orb_cfg.qty_max < qmax) {
+                std::fprintf(stderr, "FATAL: multi phase %s asks for %d contracts but qty_max is %d\n", tcfg.multi_phase.c_str(), qmax, orb_cfg.qty_max); return 1; }
+            LOG("[EXECUTOR] multi phase=%s sizes: %s", tcfg.multi_phase.c_str(), lst.c_str());
+            if (tcfg.multi_atr_ref > 0.0)
+                LOG("[EXECUTOR] multi volatility sizing ON: sizes above are at a day ATR of %.0f pts; each entry scales them by %.0f / that "
+                    "day's ATR (nearest contract, >= 1, capped at qty_max %d)", tcfg.multi_atr_ref, tcfg.multi_atr_ref, orb_cfg.qty_max);
         }
         LOG("[EXECUTOR] engine=trend mode=%s tf=%dm window=%04d-%04d strategy_tag=%s",
             tcfg.mode.c_str(), tcfg.tf_min, tcfg.win_start, tcfg.win_end, orb_cfg.strategy.c_str());

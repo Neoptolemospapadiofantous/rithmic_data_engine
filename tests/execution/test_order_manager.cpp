@@ -2294,6 +2294,28 @@ TEST(per_trade_stop_dist_scales_tp_r_target) {
     ASSERT(f.om.position_snapshot().state != PosState::LONG);
 }
 
+// 2026-11-02 trend multi: set_entry_tp_r gives THIS position its own R target (3R here, config 1R); 0 = no target at all.
+TEST(per_trade_tp_r_overrides_config) {
+    OrbConfig c = make_cfg(true); c.sl_points = 10.0; c.tp_r = 1.0; c.trail_be_trigger = 1e6; c.trail_step = 1e6;
+    Fixture f(c);
+    f.om.set_entry_tp_r(3.0);
+    f.om.on_signal(OrbSignal::BUY, 19000.0, "opening_drive", 0.0, /*desired_sl_dist=*/20.0);
+    sim_entry_fill(f, 19000.0);
+    f.om.check_trail_and_stop(19030.0);                                     // past the config's 1R (20), short of 3R (60)
+    ASSERT(f.om.position_snapshot().state == PosState::LONG);
+    f.om.check_trail_and_stop(19060.25);                                    // 3R → take-profit exit
+    ASSERT(f.om.position_snapshot().state != PosState::LONG);
+}
+TEST(per_trade_tp_r_zero_means_no_target) {
+    OrbConfig c = make_cfg(true); c.sl_points = 10.0; c.tp_r = 1.0; c.trail_be_trigger = 1e6; c.trail_step = 1e6;
+    Fixture f(c);
+    f.om.set_entry_tp_r(0.0);
+    f.om.on_signal(OrbSignal::BUY, 19000.0, "hold", 0.0, /*desired_sl_dist=*/1000.0);
+    sim_entry_fill(f, 19000.0);
+    f.om.check_trail_and_stop(19500.0);                                     // far past any R target → still long
+    ASSERT(f.om.position_snapshot().state == PosState::LONG);
+}
+
 int main() {
     RUN(initial_state_is_flat);
     RUN(buy_signal_when_flat_triggers_send);
@@ -2382,6 +2404,8 @@ int main() {
     RUN(entry_limit_uses_entry_offset_ticks);
     RUN(entry_units_from_strategy_capped_by_qty_max);
     RUN(per_trade_stop_dist_scales_tp_r_target);
+    RUN(per_trade_tp_r_overrides_config);
+    RUN(per_trade_tp_r_zero_means_no_target);
 
     std::cout << "\n" << (tests_run - tests_failed) << "/" << tests_run << " passed\n";
     return tests_failed > 0 ? 1 : 0;

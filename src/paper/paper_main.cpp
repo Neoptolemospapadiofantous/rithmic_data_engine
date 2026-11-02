@@ -372,6 +372,7 @@ int main(int argc, char** argv) {
                 });
         } else if (fs.engine == "trend") {
             TrendConfig tc = TrendConfig::from_json_string(fs.params_json);
+            if (const std::string me = tc.multi_error(); !me.empty()) { LOG("[PAPER] %s skipped: %s", fs.id.c_str(), me.c_str()); continue; }
             r->trend  = std::make_unique<TrendStrategy>(tc, r->cfg);
             r->broker = std::make_unique<paper::PaperBroker>(
                 fs.id, fleet.account_label, fleet.symbol, r->cfg,
@@ -380,7 +381,8 @@ int main(int argc, char** argv) {
             TrendStrategy* ts = r->trend.get();
             r->trend->set_signal_callback(
                 [brk, ts](OrbSignal sig, double px, const std::string& reason) {
-                    if (sig == OrbSignal::BUY || sig == OrbSignal::SELL) { brk->set_stop_hint(ts->take_stop_hint()); brk->set_stop_dist(ts->take_stop_dist()); brk->set_target_px(ts->take_target_px()); }
+                    if (sig == OrbSignal::BUY || sig == OrbSignal::SELL) { brk->set_stop_hint(ts->take_stop_hint()); brk->set_stop_dist(ts->take_stop_dist()); brk->set_target_px(ts->take_target_px()); brk->set_size_mult(ts->take_size_mult());
+                        if (ts->is_multi()) { brk->set_entry_units(ts->last_units()); brk->set_tp_r(ts->take_tp_r()); } }
                     brk->on_signal(sig, px, reason);
                 });
             // Manual-signal dashboard: live runs only (a replay writes trades, never live state/signals).

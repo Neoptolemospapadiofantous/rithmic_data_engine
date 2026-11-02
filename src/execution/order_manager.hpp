@@ -53,6 +53,7 @@ struct Position {
     double mae            = 0.0;     // max adverse excursion in points
     int    qty            = 1;
     double r_dist         = 0.0;     // per-trade stop distance given at signal time (0 = cfg sl_points); TP = tp_r × it
+    double tp_r           = std::nan("");   // per-trade R target (trend multi, set_entry_tp_r); NaN = cfg tp_r, 0 = no target
 
     // Trailing state
     bool   be_triggered    = false;  // SL already moved to entry+offset (no delay)
@@ -518,6 +519,7 @@ public:
                 : compute_sl(fill_price, pos_.direction);
             pos_.r_dist = pending_entry_sl_dist_;
             pending_entry_sl_dist_ = 0.0;
+            pos_.tp_r = entry_tp_r_; entry_tp_r_ = std::nan("");
             pos_.sl_price = sl;
 
             auto lat_rec = lat_.on_fill(basket_id, fill_price);
@@ -826,6 +828,7 @@ public:
     // Exit-side regime source (host-owned RegimeState; null = plain knobs).
     void set_regime(const paper::RegimeState* r) { regime_ = r; }
     void set_entry_units(int u) { entry_units_ = u; }   // conviction stack for the NEXT entry (0 = config / vol-targeted qty)
+    void set_entry_tp_r(double r) { entry_tp_r_ = r; }  // R target for the NEXT entry (trend multi; NaN = cfg tp_r, 0 = none)
     const paper::RegimeState* regime_ = nullptr;
 
     bool check_trail_and_stop(double current_price) {
@@ -914,7 +917,9 @@ public:
         // through the same exit path as the software stop (cancels the exchange stop first).
         // The paper broker fills at the target itself — parity is "same tick, same reason".
         // A per-trade stop distance (trend drive_stop_atr) scales the R-multiple target with it.
-        const double tp = (pos_.r_dist > 0.0 && cfg_.tp_r > 0.0 && cfg_.tp_points <= 0.0)
+        // A per-trade R target (trend multi: each mode its own, 0 = none) replaces the config's for that position.
+        const double tp = std::isfinite(pos_.tp_r) ? (pos_.r_dist > 0.0 && pos_.tp_r > 0.0 ? pos_.tp_r * pos_.r_dist : 0.0)
+            : (pos_.r_dist > 0.0 && cfg_.tp_r > 0.0 && cfg_.tp_points <= 0.0)
             ? cfg_.tp_r * pos_.r_dist : paper::RegimeState::take_profit_for(cfg_, regime_);
         if (tp > 0.0) {
             const double target = is_long ? pos_.entry_price + tp : pos_.entry_price - tp;
@@ -1370,6 +1375,7 @@ public:
 private:
     OrbConfig      cfg_;
     int            entry_units_ = 0;
+    double         entry_tp_r_ = std::nan("");
     RiskManager&   risk_;
     LatencyLogger& lat_;
     OrderSendCallback   order_cb_;

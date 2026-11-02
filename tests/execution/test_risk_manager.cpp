@@ -342,6 +342,54 @@ TEST(update_unrealized_blocks_new_entry_on_drawdown) {
     ASSERT(rm.can_trade());
 }
 
+// 2026-10-30 day cap (daily_profit_cap / daily_loss_flatten): the VWAP trend book's +150/−150-pt rule counts the OPEN leg,
+// so the halt latches on update_unrealized() and the paper broker flattens on it; cleared by the daily reset.
+TEST(day_cap_profit_counts_the_open_leg) {
+    OrbConfig cfg = make_cfg(-999999.0, 1e9); cfg.daily_profit_cap = 300.0;
+    RiskManager rm(cfg, 50000.0);
+    rm.on_trade_pnl(100.0);
+    rm.update_unrealized(150.0);            // 250 incl. open — under the cap
+    ASSERT(!rm.halted()); ASSERT(rm.can_trade());
+    rm.update_unrealized(200.0);            // 300 incl. open — the day is done
+    ASSERT(rm.halted());
+    ASSERT_EQ(rm.halt_reason().rfind("daily_profit_cap", 0), (size_t)0);
+    ASSERT(!rm.can_trade());
+    rm.on_trade_pnl(200.0);                 // the flatten books the leg; still halted
+    ASSERT(rm.halted());
+    rm.reset_daily();
+    ASSERT(!rm.halted()); ASSERT(rm.can_trade());
+}
+TEST(day_cap_loss_flatten_counts_the_open_leg) {
+    OrbConfig cfg = make_cfg(-999999.0, 1e9); cfg.daily_loss_flatten = -300.0;
+    RiskManager rm(cfg, 50000.0);
+    rm.update_unrealized(-299.0);
+    ASSERT(!rm.halted());
+    rm.update_unrealized(-300.0);
+    ASSERT(rm.halted());
+    ASSERT_EQ(rm.halt_reason().rfind("daily_loss_flatten", 0), (size_t)0);
+    rm.reset_daily();
+    ASSERT(!rm.halted());
+}
+TEST(day_cap_on_realised_and_cleared_by_reset) {
+    OrbConfig cfg = make_cfg(-999999.0, 1e9); cfg.daily_profit_cap = 300.0;
+    RiskManager rm(cfg, 50000.0);
+    rm.on_trade_pnl(299.0);
+    ASSERT(!rm.halted());
+    rm.on_trade_pnl(1.0);                   // 300 realised
+    ASSERT(rm.halted());
+    ASSERT_EQ(rm.halt_reason().rfind("daily_profit_cap", 0), (size_t)0);
+    rm.reset_daily();
+    ASSERT(!rm.halted());
+    ASSERT_NEAR(rm.daily_pnl(), 0.0, 1e-9);
+}
+TEST(day_cap_off_by_default) {
+    OrbConfig cfg = make_cfg(-999999.0, 1e9);   // daily_profit_cap 0, daily_loss_flatten 0
+    RiskManager rm(cfg, 50000.0);
+    rm.update_unrealized(1e6); ASSERT(!rm.halted());
+    rm.update_unrealized(-1e5); ASSERT(!rm.halted());   // the realised-only daily_loss_limit is unchanged by an open loss
+    rm.on_trade_pnl(1e6); ASSERT(!rm.halted());
+}
+
 // 25. Unrealized P&L does not move realized equity or peak, and does not halt.
 TEST(update_unrealized_does_not_touch_realized_state) {
     OrbConfig cfg = make_cfg(-999999.0, 2500.0);
@@ -603,6 +651,18 @@ TEST(broker_room_recovers_and_ignores_nan) {
     ASSERT(rm.can_trade());
 }
 
+// 2026-11-02: broker_room_guard false (config) lets an entry through with less room than one stop; default stays on.
+TEST(broker_room_guard_can_be_switched_off) {
+    OrbConfig cfg = make_nq_cfg(); cfg.broker_room_guard = false;
+    RiskManager rm(cfg, 25000.0);
+    rm.set_broker_room(12.0);
+    ASSERT(rm.can_trade());
+    OrbConfig d; ASSERT(d.broker_room_guard);
+    std::string path = write_temp_config("room_guard", R"({ "account_label": "x", "broker_room_guard": false })");
+    OrbConfig c = OrbConfig::from_file(path); std::remove(path.c_str());
+    ASSERT(!c.broker_room_guard);
+}
+
 // 2026-10-01: entry_offset_ticks (default 4, 1..40) and feed_max_lag_s (default 5, >= 0) parse and validate.
 TEST(config_entry_offset_and_feed_lag) {
     std::string path = write_temp_config("offset_lag", R"({ "account_label": "tradeify", "entry_offset_ticks": 8, "feed_max_lag_s": 3.5 })");
@@ -652,6 +712,10 @@ int main() {
     RUN(update_unrealized_blocks_new_entry_on_drawdown);
     RUN(update_unrealized_does_not_touch_realized_state);
     RUN(update_unrealized_ignores_nan);
+    RUN(day_cap_profit_counts_the_open_leg);
+    RUN(day_cap_loss_flatten_counts_the_open_leg);
+    RUN(day_cap_on_realised_and_cleared_by_reset);
+    RUN(day_cap_off_by_default);
     // Findings 3/6/8: config parser + validation
     RUN(config_nested_object_keys_do_not_bleed);
     RUN(config_comment_string_does_not_shadow_key);
@@ -669,6 +733,7 @@ int main() {
     RUN(broker_room_blocks_entry_it_cannot_cover);
     RUN(broker_room_boundary);
     RUN(broker_room_recovers_and_ignores_nan);
+    RUN(broker_room_guard_can_be_switched_off);
     RUN(config_entry_offset_and_feed_lag);
 
     std::cout << "\n" << (tests_run - tests_failed) << "/" << tests_run << " passed\n";

@@ -166,6 +166,8 @@ struct FleetConfig {
         c.dry_run = true;
 
         const std::string& p = s.params_json;
+        c.daily_profit_cap   = json_dbl(p, "daily_profit_cap",   c.daily_profit_cap);     // day cap incl. the open leg (vwap_level book)
+        c.daily_loss_flatten = json_dbl(p, "daily_loss_flatten", c.daily_loss_flatten);
         c.orb_minutes        = json_int(p, "orb_minutes",        c.orb_minutes);
         c.sl_points          = json_dbl(p, "sl_points",          c.sl_points);
         c.trail_be_trigger   = json_dbl(p, "trail_be_trigger",   c.trail_be_trigger);

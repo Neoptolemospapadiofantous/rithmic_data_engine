@@ -65,6 +65,12 @@ public:
     // Per-trade stop DISTANCE for the NEXT entry (TrendStrategy::take_stop_dist, drive_stop_atr); 0 = sl_points.
     // Mirrors OrderManager's desired_sl_dist: stop at fill ∓ distance, R-multiple target = tp_r × distance.
     void set_stop_dist(double d) { stop_dist_ = d; }
+    // Size multiplier for the NEXT entry (TrendStrategy::take_size_mult, conv_size); 0/1 = none. Consumed on entry.
+    void set_size_mult(int m) { size_mult_ = m; }
+    // trend multi: size (contracts) and R target (NaN = cfg tp_r, 0 = none) for the NEXT entry — mirrors OrderManager::set_entry_units /
+    // set_entry_tp_r. Only the multi runner calls these, so every other strategy keeps its configured size.
+    void set_entry_units(int u) { entry_units_ = u; }
+    void set_tp_r(double r) { tp_r_next_ = r; }
     // Absolute target price for the NEXT entry (TrendStrategy::take_target_px — flag_take's pole top + pole); 0 = none. A resting
     // limit like lv_target: fills AT the price on the touch. Ignored unless it lies beyond the fill in the trade's direction.
     void set_target_px(double px) { target_next_ = px; }
@@ -208,7 +214,9 @@ public:
 
         // 4. Risk halt while in position (daily-loss halt latched by RiskManager).
         if (risk_.halted()) {
-            exit_position(t.price - pos_dir_ * slip_at(t.price), t.ts_micros, "daily_loss");
+            const std::string why = risk_.halt_reason();   // the day cap (daily_profit_cap / daily_loss_flatten) latches here too
+            exit_position(t.price - pos_dir_ * slip_at(t.price), t.ts_micros,
+                          why.rfind("daily_profit_cap", 0) == 0 ? "day_cap" : why.rfind("daily_loss_flatten", 0) == 0 ? "day_stop" : "daily_loss");
             return;
         }
 
@@ -229,7 +237,8 @@ public:
         // 5b. Fixed take-profit (tp_points / tp_r): a resting limit at the target — fills AT
         //     the target on the touch, no slippage (the live side flattens at market instead,
         //     so paper is at most one tick optimistic here; see OrderManager::check_trail_and_stop).
-        const double tp = (r_dist_ > 0.0 && cfg_.tp_r > 0.0 && cfg_.tp_points <= 0.0)
+        const double tp = std::isfinite(tp_r_pos_) ? (r_dist_ > 0.0 && tp_r_pos_ > 0.0 ? tp_r_pos_ * r_dist_ : 0.0)   // trend multi
+            : (r_dist_ > 0.0 && cfg_.tp_r > 0.0 && cfg_.tp_points <= 0.0)
             ? cfg_.tp_r * r_dist_ : paper::RegimeState::take_profit_for(cfg_, regime_);
         if (tp > 0.0) {
             const double target = entry_price_ + pos_dir_ * tp;
@@ -404,6 +413,10 @@ private:
         pos_dir_       = dir;
         qty_           = paper::RegimeState::qty_for(cfg_, regime_)   // volatility-targeted when vt_risk_usd is set
                          + ((cfg_.book_size_agree > 0 && qs_.fresh(ts_us) && qs_.agrees(dir)) ? cfg_.book_size_agree : 0);
+        if (size_mult_ > 1) { qty_ *= size_mult_; if (cfg_.qty_max > 0) qty_ = std::min(qty_, cfg_.qty_max); }   // conv_size
+        size_mult_ = 0;
+        if (entry_units_ > 0) qty_ = cfg_.qty_max > 0 ? std::min(entry_units_, cfg_.qty_max) : entry_units_;   // trend multi
+        entry_units_ = 0; tp_r_pos_ = tp_r_next_; tp_r_next_ = std::nan("");
         entry_price_   = fill;
         entry_time_us_ = ts_us;
         r_dist_        = stop_dist_; stop_dist_ = 0.0;
@@ -558,6 +571,8 @@ private:
     double lv_target_px_ = 0.0;
     double target_next_ = 0.0, st_target_px_ = 0.0;   // set_target_px: next entry / open position
     double stop_dist_ = 0.0, r_dist_ = 0.0;        // per-trade stop distance: next entry / open position (set_stop_dist)
+    int    size_mult_ = 0;                          // conviction size multiplier for the next entry (set_size_mult)
+    int    entry_units_ = 0; double tp_r_next_ = std::nan(""), tp_r_pos_ = std::nan("");   // trend multi (set_entry_units / set_tp_r)
     double stop_hint_ = 0.0;                      // structural stop for the next entry (set_stop_hint)                   // level target of the open position (0 = none)
     double atr() const {                          // session_stats ATR14, else the level engine's own session ranges
         if (regime_ && regime_->atr_pts > 0.0) return regime_->atr_pts;

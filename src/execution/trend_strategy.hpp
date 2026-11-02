@@ -13,6 +13,10 @@
                       within the last K bars; enter on a close above that bar's high
       vwap_trend      price above a rising session VWAP; enter on a bar that
                       touched VWAP and closed back above it
+      vwap_level      the NY VWAP trend book (2026-10-30): trade the session VWAP's slope side, enter
+                      on a wick / wick-break / leave / EMA 7-9 cross at VWAP or the ±1 SD band, level
+                      stop, hold to win_end; a day cap lives in the risk config (daily_profit_cap /
+                      daily_loss_flatten). See TrendConfig::vl_cells
       opening_drive   direction of the first D minutes after 09:30 (net move ≥
                       k·ATR); enter on the first pullback bar in that direction
                       inside an entry window (drive_day_atr: k × the prior-day
@@ -56,6 +60,7 @@
 #include "orb_config.hpp"
 #include "orb_strategy.hpp"   // OrbTick, OrbSignal, us_et_offset
 #include "log.hpp"
+#include "take_skip.hpp"   // the take / skip model (ts_model), 2026-11-01
 
 #include <algorithm>
 #include <cmath>
@@ -86,6 +91,27 @@ struct TrendConfig {
     int ema_fast = 9, ema_slow = 21; double pullback_tol_atr = 0.5; int pullback_lookback = 3;
     // vwap_trend
     int vwap_slope_bars = 5; double vwap_tol_atr = 0.3;
+    // vwap_level (2026-10-30, the NY VWAP trend book — research/programs/ny_e2e.cpp generates the candidates, ny_e2e.py selects them
+    // walk-forward by year: hold-to-close with the +150/−150 day cap +3.9 NQ pts/session 2015-26 out of sample, 2025-26 +3.1; controls
+    // on those trades, before cost: same +4.9 / opposite direction +1.3 / random minute after the signal +3.4 / random other day +1.8).
+    // Trend side (G0): the session VWAP's slope over the last min(30, minutes since the open) minutes, in VWAP SDs, beyond
+    // vl_slope_sd. G1 (10:01 on): G0 and the 10:00 path — |10:00 close − 09:30 open| / the 09:30-10:00 range ≥ vl_path_min — on the
+    // side of the open gap (|open − prior RTH close| ≥ vl_gap_min_atr × the prior-day ATR). Levels = VWAP and the ±1 SD band on the
+    // trend side. Entries, all on closed 1-minute bars:
+    //   EW  wick: the bar pokes through the level, closes back on the trend side, wick ≥ half the bar → market at the close
+    //   EB  the same wick taken on a stop 1 tick past the wick bar's extreme within the next 3 bars (cancelled if the wick's low /
+    //       high gives way first) — filled on the tick that crosses it
+    //   EL  leave: the level was touched (±0.1 SD) within the last 10 bars, this close is vl_leave_sd beyond it (the prior close was
+    //       not) and EMA 7 is on the trend side of EMA 9
+    //   EC  EMA 7 crosses EMA 9 in the trend direction with the close on VWAP's side (no level)
+    // Stop = the level ∓ vl_stop_sd × SD, at least vl_stop_min pts (EC: vl_ec_stop_atr × the prior-day ATR × vl_stop_sd / 0.5), handed
+    // to the host as the per-trade distance (take_stop_dist). Exit = hold to win_end (the host flattens). vl_cells picks which
+    // entries trade in which slot under which gate: "<slot>:<gate>:<entries>;…", slot = HHMM the slot starts (0935 = 09:35-10:00 ·
+    // 1000 · 1030 · 1100 = 11:00-12:00 · 1200 = 12:00-15:40); the default is the walk-forward's selection on all years ≤ 2026 for the
+    // hold exit (the 11:00 cells it picked with a 1R / EMA-9 exit are left out — one exit live). EMAs restart at the open.
+    std::string vl_cells = "0935:G0:EW,EB;1000:G1:EB,EC,EL,EW;1030:G1:EB,EC,EW";
+    double vl_slope_sd = 0.2, vl_path_min = 0.55, vl_gap_min_atr = 0.1, vl_stop_sd = 0.5, vl_stop_min = 2.0, vl_ec_stop_atr = 0.10;
+    double vl_leave_sd = 0.25, vl_tick = 0.25; int vl_ema_fast = 7, vl_ema_slow = 9;
     // opening_drive
     int drive_minutes = 30; double drive_min_atr = 1.0; int drive_entry_from = 1000, drive_entry_to = 1130;
     bool drive_day_atr = false, drive_market = false;   // 2026-10-13 strong-open test (prop research)
@@ -132,6 +158,22 @@ struct TrendConfig {
     // 5-minute bar (starting 09:45–13:55) that touches the 15-minute opening range edge on that side and closes beyond it enters
     // (long: low ≤ OR high, close > OR high; short mirrored). tf_min 5, one trade a day, stop lf_stop_atr × day ATR, target tp_r.
     double gr_gap_min_atr = 0.1;
+    // gr_last_entry (2026-11-01, edge_lab gor_early PASS +8.5 pts/trade vs gor_late +3.9 FAIL at controls): the last 5-minute bar
+    // START (ET HHMM) that may take the retest; 1355 = the original 09:45–13:55 scan, 1125 = retests completed by 11:30 only.
+    int gr_last_entry = 1355;
+    // gr_skip_rollwin (2026-11-02): no gap retest in the quarterly roll window (roll Thursday −3 … +6 days) — the research spec's
+    // `!rollwin`. Off by default so the existing gap_or_retest configs and paper ids keep their behaviour.
+    bool gr_skip_rollwin = false;
+    // sess_cont (2026-11-01, edge_lab eu_close_cont PASS +5.2 pts/trade 2010-24, 2025-26 +23 on 140; VIX-fall +11.5 vs VIX-rise −1.5):
+    // at the 1-minute bar closing at sc_at (ET HHMM; 1130 = the European cash close) go with the move since the 09:30 open when
+    // |close − open| ≥ sc_min_atr × day ATR; stop sc_stop_atr × day ATR; no target (tp_r 0); flat at eod_flatten. tf_min 1, one
+    // decision a day. conv_size / vix_size_* apply through conviction_ok.
+    int sc_at = 1130; double sc_min_atr = 0.3, sc_stop_atr = 0.3;
+    // ts_model (2026-11-01): path of a take / skip model file (src/execution/take_skip.hpp; written by `edge_lab meta --features … --export`).
+    // gap_or_retest computes the model's features at the retest bar and skips the day when the predicted result is ≤ 0
+    // (research: +16.4 vs +11.0 pts/trade on 676 of 999 signals 2015-24, every gate passed on the live feature set). Empty = off;
+    // a file that fails to load is logged and ignored (fail-open).
+    std::string ts_model;
     // gap_or_retest_eff (2026-10-28, edge_lab PASS +11.2 pts/trade, PF 1.61, 12/14 years): the retest bar is taken only when the
     // session is efficient so far — |bar open − 09:30 open| / (RTH high − low so far) ≥ gr_min_eff (0 = off).
     double gr_min_eff = 0.0;
@@ -166,7 +208,79 @@ struct TrendConfig {
     // path since 09:30 is straight (|close − 09:30 open| / max(RTH high − low, 1) ≥ pd_min_eff) and price is on the direction's side
     // of the 09:30 open. One trade a day (tf_min 1), stop pd_stop_atr × day ATR, target tp_r. The edge_lab rule also skips the roll
     // window for the gap source; this mode does not know the roll calendar.
-    std::string pd_source = "gap"; int pd_at = 1000, pd_mom_window = 45;
+    // pd_source "both" (2026-11-01, live 25K plan, research/programs/out/payout_hw: the gap and momentum sides fire at the same
+    // 10:00 close in the same direction on ~27 % of their days — the payout sim's best series takes BOTH, i.e. double size on
+    // those days): one entry when either side qualifies; pd_unit_qty > 0 sizes it pd_unit_qty × the number of agreeing sides
+    // through last_units() (the executor caps with qty_max; 0 = config qty, unchanged behaviour).
+    // pd_presence_qty / pd_presence_pts (2026-11-01, founder: "it has to be at least one trade a day"): when the 10:00 look finds
+    // NO path_dir trade, take a small PRESENCE trade at that same close instead — pd_presence_qty contracts in the direction of the
+    // move since 09:30 (long on a flat open), stop AND target pd_presence_pts points (1:1). No edge (2020-26: −4.0 pts/trade after the
+    // live 3.5-pt cost, win 47 % at 10 pts); it exists only so every session has a trade. 0 = off (unchanged behaviour).
+    // pd_vband_sd (2026-11-01, edge_lab if_mom_vband_confirm f=3 / if_mom_vband_05r, win 81 % at 0.5R): the entry also needs the
+    // decision close more than pd_vband_sd × the session VWAP's volume-weighted SD beyond VWAP on the trade's side. 0 = off.
+    double pd_vband_sd = 0.0;
+    // pd_skip_rollwin (2026-11-01, go-live prep): no GAP side in the quarterly roll window — roll Thursday (8 days before the third
+    // Friday of Mar / Jun / Sep / Dec) − 3 … + 6 calendar days, the research convention (pdm_gap_confirm `!rollwin`): around the roll
+    // yesterday's close and today's open can come from different contracts, so the "gap" is a contract jump. The momentum side is
+    // unaffected (its research has no roll filter). Default ON so paper and live match the research they were validated on.
+    bool pd_skip_rollwin = true;
+    int pd_presence_qty = 0; double pd_presence_pts = 10.0;
+    // flag5 (2026-11-02, research/ideas/flag5_trend.json, founder: "add monday long and flag5 as dry runs"): on 5-minute bars
+    // (tf_min 5, the 09:30 grid, overnight bars included for the lookback), at each bar close from f5_from to f5_to ET: a pole
+    // close(7 bars ago) − close(13 bars ago) ≥ f5_m × day ATR, a flag (bars 2-6 back) whose high − low ≤ f5_flag_ratio × pole,
+    // and the just-closed bar breaking beyond the flag — WITH the day: price beyond the 09:30 open and VWAP and
+    // |close − open| / RTH range ≥ f5_min_eff. Shorts mirrored. Stop = the far side of the flag + 1 tick (per trade), target
+    // tp_r × that, max_daily_trades a day (research: 2), no trade in the quarterly roll window. Walk-forward 2011-26: 519 trades,
+    // +7.2 pts/trade, PF 1.45; readiness NOT READY (sealed holdout 2025-26 −7 pts/trade) — dry run / paper only.
+    double f5_m = 0.1, f5_flag_ratio = 0.6, f5_min_eff = 0.55; int f5_from = 945, f5_to = 1500;
+    // multi (2026-11-02, founder: "build and validate everything" — the evaluation runs the 10:00 pair + weak-day long + cascade on
+    // ONE account, the funded account the pair alone): mode "multi" runs every mode in `modes` (comma list, priority order) on each
+    // 1-minute bar, ONE position at a time (the shared in_position gate), each mode's own size for the current `multi_phase`
+    // ("eval" | "funded"; keys multi_qty_eval_<mode> / multi_qty_funded_<mode>, 0 = off in that phase), its own R target
+    // (multi_tp_r_<mode>; 0 = none, absent = the config's tp_r) and a fallback stop in points when the mode sends none
+    // (multi_stop_<mode>; hold has no stop). All of a mode's own keys (pd_*, drive_*, hold_*) are read as usual. Allowed modes:
+    // path_dir, opening_drive, hold (all 1-minute; parity-checked against edge_lab) and gap_or_retest (its 5-minute bars are built
+    // from the 1-minute stream inside multi; added 2026-11-02 for the FUNDED phase: the gap retest at 0.75R reaches the first payout
+    // in a median 1.6 months vs 2.1 for the pair — research/README.md 2026-11-02). Research: research/README.md 2026-11-02.
+    std::vector<std::string> multi_modes; std::string multi_phase = "eval";
+    std::map<std::string, int> multi_qty_eval, multi_qty_funded; std::map<std::string, double> multi_tp_r, multi_stop;
+    int multi_qty(const std::string& m) const {
+        const auto& q = multi_phase == "funded" ? multi_qty_funded : multi_qty_eval; auto it = q.find(m); return it == q.end() ? 0 : it->second; }
+    double multi_tp_r_for(const std::string& m) const { auto it = multi_tp_r.find(m); return it == multi_tp_r.end() ? -1.0 : it->second; }
+    double multi_stop_for(const std::string& m) const { auto it = multi_stop.find(m); return it == multi_stop.end() ? 0.0 : it->second; }
+    // multi_atr_ref (2026-11-02, founder: "build the volatility sizing"): > 0 → each mode's size is set at a day ATR of
+    // multi_atr_ref points and scaled by multi_atr_ref / today's day ATR, rounded to the nearest contract, at least 1 — so a trade
+    // risks about the same dollars on a wild day as on a calm one (every mode's stop is a fixed fraction of the day ATR). The
+    // 25K account sims assume exactly this; with fixed contracts the plan pays later (median 2.0 vs 1.8 months, research/README.md
+    // 2026-11-02). 0 = fixed contracts. The order manager still caps at qty_max.
+    double multi_atr_ref = 0.0;
+    int multi_units(const std::string& m, double day_atr) const {
+        const int q = multi_qty(m);
+        if (q <= 0 || !(multi_atr_ref > 0.0) || !(day_atr > 0.0)) return q;
+        return std::max(1, (int)std::lround(q * multi_atr_ref / day_atr));
+    }
+    // "" when the multi setup is usable, else the reason (checked by the executor and the paper runner at startup).
+    std::string multi_error() const {
+        if (mode != "multi") return "";
+        if (multi_modes.empty()) return "mode multi needs \"modes\"";
+        if (multi_phase != "eval" && multi_phase != "funded") return "multi_phase must be eval or funded";
+        if (tf_min != 1) return "mode multi needs tf_min 1 (it runs on 1-minute bars; gap_or_retest builds its own 5-minute bars)";
+        int on = 0;
+        for (const auto& m : multi_modes) {
+            if (m != "path_dir" && m != "opening_drive" && m != "hold" && m != "gap_or_retest")
+                return "multi: mode '" + m + "' is not allowed (path_dir, opening_drive, hold, gap_or_retest)";
+            if (m == "gap_or_retest" && (conv_size || !ts_model.empty()))
+                return "multi: gap_or_retest runs as researched — no conv_size / ts_model inside multi";
+            if (multi_qty(m) < 0) return "multi: negative size for " + m;
+            on += multi_qty(m) > 0;
+            if (m == "hold" && multi_qty(m) > 0 && !(multi_stop_for(m) > 0.0)) return "multi: hold sends no stop — set multi_stop_hold";
+        }
+        if (on == 0) return "multi: every mode has size 0 in phase " + multi_phase;
+        if (multi_atr_ref < 0.0) return "multi: multi_atr_ref must be ≥ 0 (0 = fixed contracts)";
+        if (hold_days > 1 || hold_exit_ibs_min > 0.0 || hold_exit_up_close) return "multi: multi-session holds are not allowed";
+        return "";
+    }
+    std::string pd_source = "gap"; int pd_at = 1000, pd_mom_window = 45, pd_unit_qty = 0;
     double pd_min_eff = 0.55, pd_gap_min_atr = 0.1, pd_mom_eff = 0.3, pd_stop_atr = 0.25;
     // flag_take (2026-10-20, founder: "build the sig_flag_take signal"; research/programs/flag_take_opt.cpp, validated against the
     // dashboard /flags page by scripts/flag_parity.sh): the /flags page's TAKE flag, BULL only, on an ft_tf-minute chart built from
@@ -184,6 +298,9 @@ struct TrendConfig {
     // this × the prior-day ATR (0 = off; the 3m standing rule uses 0.4); ft_flow_max = arm only when the aggressor-BUY share of the
     // flag bars' volume is at most this (0 = off; 0.5 = the pullback is majority counter-flow, +0.39R vs +0.03R on 2023-26 3m flags)
     double ft_min_pole_atr = 0.0, ft_flow_max = 0.0;
+    // ft_vwap_slope_sd (2026-11-01, edge_lab fr_vwd: the only flag confluence that held in 2025-26, +9.3 → +29.3 pts/trade): arm a
+    // flag only when the RTH VWAP has risen over the last 30 minutes by at least this × its standard deviation (0 = off).
+    double ft_vwap_slope_sd = 0.0;
     // noise_momentum (Zarattini/Aziz/Barbon 2024 noise-area intraday momentum; ledger L1, BK1): every nm_check_min minutes
     // after the RTH open, bands = max/min(09:30 open, prior RTH close) × (1 ± σ(m)), σ(m) = mean |close(m)/open − 1| at
     // that minute of the session over the last nm_days sessions. Flat: close above the upper band → long, below the
@@ -373,6 +490,22 @@ struct TrendConfig {
     // rb_min_range_atr > 0: trade only when the range is at least x × the prior session ATR14 (set_day_atr; unknown = no
     // trade). 2026-10-14: wide NY 5m ranges (≥ the 2023-24 median, 0.21 × ATR14) PF 1.43 vs 1.02 for tight ones.
     double rb_min_range_atr = 0.0;
+    // Gap-side ORB (2026-10-31, research/preregistered/2026-10-31_orb_all_features.md, edge_lab orbx15_gap PASS +6.84 pts/trade
+    // 2010-24, complement −1.90, 2025-26 +12.3): rb_gap_min_atr > 0 = take a break only in the direction of the session-open gap
+    // vs the prior RTH close when |gap| ≥ x × ATR14 (no prior day / ATR / gap = no trade); a break the other way is skipped and
+    // does not use up the gap side. rb_stop_atr > 0 = stop distance x × ATR14 (take_stop_dist(); unknown ATR = no trade).
+    double rb_gap_min_atr = 0.0, rb_stop_atr = 0.0;
+    // Conviction sizing (2026-11-01, research/preregistered/2026-11-01_conviction_sizing.md; gap_or_retest + range_break): score 1-4 at the
+    // entry = gap in the trade's direction + overnight move (18:00 open → 09:30 open) in it + the 09:49 one-minute close in the trade-side
+    // quarter of the 09:30–09:49 range + |09:49 close − open| ≥ 0.35 × that range. conv_size: score ≤ 1 → no trade, 2-3 → 1× the base
+    // size, 4 → conv_mult × (take_size_mult(); the executor / paper broker multiply their vol-targeted or config qty, qty_max caps).
+    // Found: score-2 trades ≈ 0 R, scores 3-4 carry the edge; +22.8 vs +14.1 pts per traded day on the gap retest 2011-24.
+    bool conv_size = false; int conv_mult = 2;
+    // VIX-change sizing (2026-11-01, research/preregistered/2026-11-01_regime_filters_live_set.md: "VIX fell ≥ 3 % yesterday" is the one
+    // pre-open regime that helps every base — gap retest +17.0 vs +9.0 pts/trade, 2025-26 +25.9 vs −2.1 against; VIX rose ≥ 3 % ≈ 0).
+    // vix_size_fall < 0: prior VIX close fell at least that much → size × vix_size_mult; vix_size_rise > 0: rose at least that much → no
+    // trade. Unknown VIX = base size (fail-open on sizing, closed on nothing). Multiplies with conv_size; qty_max caps.
+    double vix_size_fall = 0.0, vix_size_rise = 0.0; int vix_size_mult = 2;
     // vwap_wave (2026-10-27, founder's VWAP-SD wave fade; research/programs/ema721_wave_search.cpp lead config 5m · 2 SD ·
     // London · 2R): a tf bar trades through the anchor-session VWAP ± ww_k × VWAP SD (session "globex" = 18:00 VWAP) and
     // closes back inside → armed (a close beyond the band waits for the next close-back; the excursion's extreme is kept).
@@ -454,6 +587,10 @@ struct TrendConfig {
         c.pullback_tol_atr = jdbl(t, "pullback_tol_atr", c.pullback_tol_atr);
         c.pullback_lookback = jint(t, "pullback_lookback", c.pullback_lookback);
         c.vwap_slope_bars = jint(t, "vwap_slope_bars", c.vwap_slope_bars); c.vwap_tol_atr = jdbl(t, "vwap_tol_atr", c.vwap_tol_atr);
+        c.vl_cells = jstr(t, "vl_cells", c.vl_cells); c.vl_slope_sd = jdbl(t, "vl_slope_sd", c.vl_slope_sd); c.vl_path_min = jdbl(t, "vl_path_min", c.vl_path_min);
+        c.vl_gap_min_atr = jdbl(t, "vl_gap_min_atr", c.vl_gap_min_atr); c.vl_stop_sd = jdbl(t, "vl_stop_sd", c.vl_stop_sd); c.vl_stop_min = jdbl(t, "vl_stop_min", c.vl_stop_min);
+        c.vl_ec_stop_atr = jdbl(t, "vl_ec_stop_atr", c.vl_ec_stop_atr); c.vl_leave_sd = jdbl(t, "vl_leave_sd", c.vl_leave_sd); c.vl_tick = jdbl(t, "vl_tick", c.vl_tick);
+        c.vl_ema_fast = jint(t, "vl_ema_fast", c.vl_ema_fast); c.vl_ema_slow = jint(t, "vl_ema_slow", c.vl_ema_slow);
         c.drive_minutes = jint(t, "drive_minutes", c.drive_minutes); c.drive_min_atr = jdbl(t, "drive_min_atr", c.drive_min_atr);
         c.drive_entry_from = jint(t, "drive_entry_from", c.drive_entry_from); c.drive_entry_to = jint(t, "drive_entry_to", c.drive_entry_to);
         c.drive_day_atr = jbool(t, "drive_day_atr", c.drive_day_atr); c.drive_market = jbool(t, "drive_market", c.drive_market);
@@ -464,6 +601,8 @@ struct TrendConfig {
         c.drive_late_only = jbool(t, "drive_late_only", c.drive_late_only);
         c.drive_late_last_min_atr = jdbl(t, "drive_late_last_min_atr", c.drive_late_last_min_atr);
         c.gr_gap_min_atr = jdbl(t, "gr_gap_min_atr", c.gr_gap_min_atr); c.gr_min_eff = jdbl(t, "gr_min_eff", c.gr_min_eff);
+        c.gr_last_entry = jint(t, "gr_last_entry", c.gr_last_entry); c.gr_skip_rollwin = jbool(t, "gr_skip_rollwin", c.gr_skip_rollwin); c.ts_model = jstr(t, "ts_model", c.ts_model);
+        c.sc_at = jint(t, "sc_at", c.sc_at); c.sc_min_atr = jdbl(t, "sc_min_atr", c.sc_min_atr); c.sc_stop_atr = jdbl(t, "sc_stop_atr", c.sc_stop_atr);
         c.drive_flow_agree = jbool(t, "drive_flow_agree", c.drive_flow_agree); c.gr_flow_agree = jbool(t, "gr_flow_agree", c.gr_flow_agree);
         c.bg_gap_min_atr = jdbl(t, "bg_gap_min_atr", c.bg_gap_min_atr); c.bg_box_ratio = jdbl(t, "bg_box_ratio", c.bg_box_ratio);
         c.mom_window = jint(t, "mom_window", c.mom_window); c.mom_ema_len = jint(t, "mom_ema_len", c.mom_ema_len);
@@ -471,11 +610,13 @@ struct TrendConfig {
         c.mom_stop_atr = jdbl(t, "mom_stop_atr", c.mom_stop_atr);
         c.mom_entry_ema = jbool(t, "mom_entry_ema", c.mom_entry_ema); c.mom_stop_after_loss = jbool(t, "mom_stop_after_loss", c.mom_stop_after_loss);
         c.mom_entry = jstr(t, "mom_entry", c.mom_entry); c.mom_vwap_tol_atr = jdbl(t, "mom_vwap_tol_atr", c.mom_vwap_tol_atr); c.mom_dip_atr = jdbl(t, "mom_dip_atr", c.mom_dip_atr); c.mom_last_entry = jint(t, "mom_last_entry", c.mom_last_entry); c.mom_need_plan = jbool(t, "mom_need_plan", c.mom_need_plan);
-        c.pd_source = jstr(t, "pd_source", c.pd_source); c.pd_at = jint(t, "pd_at", c.pd_at); c.pd_mom_window = jint(t, "pd_mom_window", c.pd_mom_window);
+        c.pd_source = jstr(t, "pd_source", c.pd_source); c.pd_at = jint(t, "pd_at", c.pd_at); c.pd_unit_qty = jint(t, "pd_unit_qty", c.pd_unit_qty); c.pd_vband_sd = jdbl(t, "pd_vband_sd", c.pd_vband_sd); c.pd_skip_rollwin = jbool(t, "pd_skip_rollwin", c.pd_skip_rollwin); c.pd_presence_qty = jint(t, "pd_presence_qty", c.pd_presence_qty); c.pd_presence_pts = jdbl(t, "pd_presence_pts", c.pd_presence_pts); c.pd_mom_window = jint(t, "pd_mom_window", c.pd_mom_window);
+        c.f5_m = jdbl(t, "f5_m", c.f5_m); c.f5_flag_ratio = jdbl(t, "f5_flag_ratio", c.f5_flag_ratio); c.f5_min_eff = jdbl(t, "f5_min_eff", c.f5_min_eff); c.f5_from = jint(t, "f5_from", c.f5_from); c.f5_to = jint(t, "f5_to", c.f5_to);
         c.pd_min_eff = jdbl(t, "pd_min_eff", c.pd_min_eff); c.pd_gap_min_atr = jdbl(t, "pd_gap_min_atr", c.pd_gap_min_atr);
         c.pd_mom_eff = jdbl(t, "pd_mom_eff", c.pd_mom_eff); c.pd_stop_atr = jdbl(t, "pd_stop_atr", c.pd_stop_atr);
         c.ft_tf = jint(t, "ft_tf", c.ft_tf); c.ft_take = jbool(t, "ft_take", c.ft_take);
         c.ft_min_pole_atr = jdbl(t, "ft_min_pole_atr", c.ft_min_pole_atr); c.ft_flow_max = jdbl(t, "ft_flow_max", c.ft_flow_max);
+        c.ft_vwap_slope_sd = jdbl(t, "ft_vwap_slope_sd", c.ft_vwap_slope_sd);
         c.lf_delta_min = jdbl(t, "lf_delta_min", c.lf_delta_min); c.lf_stop_atr = jdbl(t, "lf_stop_atr", c.lf_stop_atr);
         c.round_step = jdbl(t, "round_step", c.round_step);
         c.drive_gap_agree = jdbl(t, "drive_gap_agree", c.drive_gap_agree);
@@ -561,6 +702,9 @@ struct TrendConfig {
         c.rb_of_filter = jint(t, "rb_of_filter", c.rb_of_filter); c.rb_first_only = jbool(t, "rb_first_only", c.rb_first_only);
         c.rb_stop_range = jbool(t, "rb_stop_range", c.rb_stop_range); c.rb_last_entry = jint(t, "rb_last_entry", c.rb_last_entry);
         c.rb_min_range_atr = jdbl(t, "rb_min_range_atr", c.rb_min_range_atr);
+        c.rb_gap_min_atr = jdbl(t, "rb_gap_min_atr", c.rb_gap_min_atr); c.rb_stop_atr = jdbl(t, "rb_stop_atr", c.rb_stop_atr);
+        c.conv_size = jbool(t, "conv_size", c.conv_size); c.conv_mult = jint(t, "conv_mult", c.conv_mult);
+        c.vix_size_fall = jdbl(t, "vix_size_fall", c.vix_size_fall); c.vix_size_rise = jdbl(t, "vix_size_rise", c.vix_size_rise); c.vix_size_mult = jint(t, "vix_size_mult", c.vix_size_mult);
         c.ww_k = jdbl(t, "ww_k", c.ww_k); c.ww_min_stop = jdbl(t, "ww_min_stop", c.ww_min_stop);
         c.ww_expire_min = jint(t, "ww_expire_min", c.ww_expire_min); c.ww_last_entry = jint(t, "ww_last_entry", c.ww_last_entry);
         c.az_setups = jstr(t, "az_setups", c.az_setups); c.az_daytype = jbool(t, "az_daytype", c.az_daytype);
@@ -590,6 +734,17 @@ struct TrendConfig {
         c.tcf_stop_atr = jdbl(t, "tcf_stop_atr", c.tcf_stop_atr); c.tcf_trail_atr = jdbl(t, "tcf_trail_atr", c.tcf_trail_atr);
         c.tcf_exit_ema = jbool(t, "tcf_exit_ema", c.tcf_exit_ema); c.tcf_target_r = jdbl(t, "tcf_target_r", c.tcf_target_r);
         c.tcf_min_atr = jdbl(t, "tcf_min_atr", c.tcf_min_atr); c.tcf_max_atr = jdbl(t, "tcf_max_atr", c.tcf_max_atr);
+        {   // multi: "modes" is a comma list; per-mode keys are read for every listed mode
+            const std::string list = jstr(t, "modes", ""); size_t a = 0;
+            while (a < list.size()) { size_t e = list.find(',', a); if (e == std::string::npos) e = list.size();
+                std::string m = list.substr(a, e - a); m.erase(0, m.find_first_not_of(' ')); m.erase(m.find_last_not_of(' ') + 1);
+                if (!m.empty()) c.multi_modes.push_back(m); a = e + 1; }
+            c.multi_phase = jstr(t, "multi_phase", c.multi_phase); c.multi_atr_ref = jdbl(t, "multi_atr_ref", c.multi_atr_ref);
+            for (const auto& m : c.multi_modes) {
+                c.multi_qty_eval[m] = jint(t, "multi_qty_eval_" + m, 0); c.multi_qty_funded[m] = jint(t, "multi_qty_funded_" + m, 0);
+                c.multi_tp_r[m] = jdbl(t, "multi_tp_r_" + m, -1.0); c.multi_stop[m] = jdbl(t, "multi_stop_" + m, 0.0);
+            }
+        }
         return c;
     }
 
@@ -627,8 +782,15 @@ public:
 
     TrendStrategy(const TrendConfig& tc, const OrbConfig& risk) : tc_(tc), risk_(risk) {
         if (tc_.tf_min < 1) tc_.tf_min = 1;
+        if (tc_.mode == "vwap_level") vl_parse_cells();
+        if (!tc_.ts_model.empty()) {
+            if (ts_.load(tc_.ts_model)) LOG("[TREND %s] take/skip model %s: %zu trees, %zu features (%s, verdict %s)", tc_.mode.c_str(), tc_.ts_model.c_str(), ts_.trees.size(), ts_.features.size(), ts_.idea.c_str(), ts_.verdict.c_str());
+            else LOG("[TREND %s] take/skip model %s NOT loaded (%s) — trading without it", tc_.mode.c_str(), tc_.ts_model.c_str(), ts_.error.c_str());
+        }
     }
+    bool take_skip_loaded() const { return ts_.ok(); }
     void set_signal_callback(SignalCallback cb) { cb_ = std::move(cb); }
+    static bool roll_window_at(int64_t ts_us) { return in_roll_window(ts_us); }   // tests / tooling
 
     // ── host contract (mirrors OrbStrategy) ──────────────────────────────────
     // Host: is the current trade date a scheduled-release day (calendar: fomc / nfp)? Read by
@@ -641,17 +803,19 @@ public:
     // VIX regime of the prior close (paper::VixRegime::before(trade date)); known=false = gated holds stay out
     void set_vix(double level, double chg5, double pct, bool known = true, double chg1 = 0.0) { vix_level_ = level; vix_chg5_ = chg5; vix_pct_ = pct; vix_known_ = known; vix_chg1_ = chg1; }
     int  last_units() const { return last_units_; }   // conviction stack of the last hold entry signal (0 = config qty)
+    // Size multiplier of the last entry signal (conv_size); 0 = none. Consumed once.
+    int  take_size_mult() { const int m = size_mult_; size_mult_ = 0; return m; }
     // prior-session volume profile (read by tests / dashboards)
     double vp_poc() const { return vp_poc_; } double vp_vah() const { return vp_vah_; } double vp_val() const { return vp_val_; } bool vp_ready() const { return vp_ready_; }
 
     void reset_session() {
         // hold mode: an overnight position is still open at the 18:00 ET rollover — keep the
         // engine's view of it so check_eod() can flatten it at the window end next morning.
-        const bool keep_pos = tc_.mode == "hold" && sess_.in_position;
+        const bool keep_pos = pos_mode() == "hold" && sess_.in_position;
         const int keep_dir = pos_dir_; const int64_t keep_ts = entry_ts_;
         // 18:00 ET rollover: yesterday's RTH becomes "prior day"; overnight tracking restarts.
         if (rth_seen_) {
-            if (have_prev_) { prev2_lo_ = prev_lo_; have_prev2_ = true; }
+            if (have_prev_) { prev2_lo_ = prev_lo_; prev2_close_ = prev_close_; have_prev2_ = true; }
             prev_hi_ = day_hi_; prev_lo_ = day_lo_; prev_close_ = rth_close_; prev_open_ = rth_open_; have_prev_ = true;
             close_hist_.push_back(rth_close_); if (close_hist_.size() > 260) close_hist_.pop_front();   // RTH closes, newest last
             if (tc_.mode == "noise_momentum" && nm_today_n_ > 0) {
@@ -666,14 +830,14 @@ public:
         rth_seen_ = false; in_rth_ = false; vwap_pv_ = vwap_v_ = vwap_pv2_ = 0.0; vwap_hist_.clear();
         drive_x_entry_mod_ = -1; drive_x_risk_ = 0; drive_x_stall_done_ = false;
         lf_hi_ = lf_lo_ = lf_prev_c_ = 0; lf_n_ = 0; lf_flow_seen_ = false;
-        gr_hi_ = gr_lo_ = 0; gr_n_ = 0; gr_done_ = false;
+        gr_hi_ = gr_lo_ = 0; gr_n_ = 0; gr_done_ = false; sc_done_ = false;
         bg_n_ = 0; bg_done_ = false;
         mom_halt_ = false; mp_dir_ = 0; mp_orn_ = 0; mp_gr_done_ = false;
         pd_done_ = false;
-        ft_reset();
+        ft_reset(); vl_reset();
         drive_dir_ = 0; drive_done_ = false; late_armed_ = false; drive_late_i_ = 0; gap_ = 0.0; gap_done_ = false; tod_done_ = false; reenter_dir_ = 0;
         eod_emitted_ = false; entry_ts_ = 0; pos_dir_ = 0;
-        td_dir_ = 0; td_done_ = false; vwap_side_ok_ = vwap_side_n_ = 0; fb_dir_ = 0; fb_age_ = 0; cum_delta_ = 0.0; delta_hist_.clear();
+        td_dir_ = 0; td_done_ = false; vwap_side_ok_ = vwap_side_n_ = 0; fb_dir_ = 0; fb_age_ = 0; cum_delta_ = 0.0; cum_vol_ = 0.0; delta_hist_.clear();
         imb_dir_ = 0; imb_since_ = 0;
         best_px_ = 0.0; thrust_entry_ref_ = 0.0; abs_dir_ = 0; abs_age_ = 0; abs_mid_ = 0.0;
         reset_2809_modes();
@@ -795,6 +959,11 @@ public:
     double take_stop_hint() { const double h = stop_hint_; stop_hint_ = 0.0; return h; }
     // Per-trade stop DISTANCE of the last entry signal (drive_stop_atr); consumed once, 0 = the config's sl_points.
     double take_stop_dist() { const double d = stop_dist_; stop_dist_ = 0.0; return d; }
+    // multi: the R target for the entry just signalled (NaN = the config's tp_r; 0 = no target). Consumed.
+    double take_tp_r() { const double r = tp_r_next_; tp_r_next_ = std::nan(""); return r; }
+    bool is_multi() const { return tc_.mode == "multi"; }
+    // the mode that opened the current position (the configured mode unless multi)
+    const std::string& pos_mode() const { return tc_.mode == "multi" ? pos_mode_ : tc_.mode; }
     // Absolute target price of the entry signal just emitted (flag_take: pole top + pole; 0 = none / the broker's tp settings); consumed once.
     double take_target_px() { const double x = target_px_; target_px_ = 0.0; return x; }
     double orb_high() const { return 0.0; }
@@ -838,7 +1007,7 @@ public:
         const bool past_end = tc_.win_start <= tc_.win_end ? hhmm >= tc_.win_end
                                                            : (hhmm >= tc_.win_end && hhmm < tc_.win_start);
         if (past_end && sess_.in_position && !eod_emitted_) {
-            if (tc_.mode == "hold" && !hold_exit_now()) return;
+            if (pos_mode() == "hold" && !hold_exit_now()) return;
             eod_emitted_ = true;
             emit(OrbSignal::FLATTEN_EOD, last_px_, "session_end");
         }
@@ -868,7 +1037,7 @@ public:
         // session phases (in_rth_ = "inside the anchor session", see TrendConfig::session)
         const bool rth = in_session(mod);
         if (rth && !in_rth_) {            // session start: VWAP + day range + drive/gap state
-            in_rth_ = true; rth_seen_ = true; cum_delta_ = 0.0; delta_hist_.clear(); td_dir_ = 0; td_done_ = false; vwap_side_ok_ = vwap_side_n_ = 0;
+            in_rth_ = true; rth_seen_ = true; cum_delta_ = 0.0; cum_vol_ = 0.0; delta_hist_.clear(); td_dir_ = 0; td_done_ = false; vwap_side_ok_ = vwap_side_n_ = 0;
             vwap_pv_ = vwap_v_ = vwap_pv2_ = 0.0; vwap_hist_.clear();
             day_hi_ = std::numeric_limits<double>::lowest(); day_lo_ = std::numeric_limits<double>::max();
             rth_open_ = t.price; rth_open_mod_ = mod; rth_open_ts_ = t.ts_micros;
@@ -876,6 +1045,7 @@ public:
             reset_2809_modes();
             if (tc_.mode == "absorption_zone") az_reset_day();
             if (tc_.mode == "trend_confirm") tcf_vw_hist_.clear();
+            if (tc_.mode == "vwap_level") vl_reset();
         }
         if (!rth && in_rth_) { in_rth_ = false; finalize_profile(); }
         if (in_window((mod / 60) * 100 + mod % 60) != was_in_window_) { was_in_window_ = !was_in_window_; if (was_in_window_) eod_emitted_ = false; }
@@ -895,13 +1065,14 @@ public:
             m1_.h = std::max(m1_.h, t.price); m1_.l = std::min(m1_.l, t.price); m1_.c = t.price; m1_.v += (double)t.size;
             if (t.is_buy) m1_.bv += (double)t.size;
         }
-        if (rth) { cum_delta_ += t.is_buy ? (double)t.size : -(double)t.size; }
+        if (rth) { cum_delta_ += t.is_buy ? (double)t.size : -(double)t.size; cum_vol_ += (double)t.size; }
         if (tc_.mode == "absorption_zone") {
             az_anchor_tick(t, rth);
             if (sess_.in_position && az_pos_dir_ != 0 && !az_exit_sent_) az_check_exit(t.price);
         }
         if (tc_.mode == "trend_confirm" && sess_.in_position && tcf_dir_ != 0 && !tcf_exit_sent_) tcf_check_exit(t.price);
         if (tc_.mode == "flag_take") ft_on_tick(t, mod);
+        if (tc_.mode == "vwap_level" && rth && !vl_pend_.empty()) vl_on_tick(t);
     }
 
 private:
@@ -924,6 +1095,14 @@ private:
     }
     double atr() const { return atr_; }
     void emit(OrbSignal s, double px, const std::string& why) {
+        if ((s == OrbSignal::BUY || s == OrbSignal::SELL) && tc_.mode == "multi" && !cur_mode_.empty()) {
+            pos_mode_ = cur_mode_;
+            last_units_ = tc_.multi_units(cur_mode_, day_atr_);            // this mode's size in this phase (ATR-scaled if multi_atr_ref)
+            if (!(stop_dist_ > 0.0)) stop_dist_ = tc_.multi_stop_for(cur_mode_);
+            const double r = tc_.multi_tp_r_for(cur_mode_); tp_r_next_ = r >= 0.0 ? r : std::nan("");
+            LOG("[TREND multi] %s → %s: %d contract(s) (base %d, day ATR %.1f, ref %.0f), stop %.2f pts, target %s", cur_mode_.c_str(), s == OrbSignal::BUY ? "LONG" : "SHORT",
+                last_units_, tc_.multi_qty(cur_mode_), day_atr_, tc_.multi_atr_ref, stop_dist_, r < 0.0 ? "config tp_r" : r == 0.0 ? "none" : (std::to_string(r) + " R").c_str());
+        }
         if (cb_) cb_(s, px, why);
         if (s == OrbSignal::BUY || s == OrbSignal::SELL) {
             sess_.in_position = true; ++sess_.trades_today; pos_dir_ = (s == OrbSignal::BUY) ? 1 : -1; entry_ts_ = last_ts_; best_px_ = px; hold_sessions_ = 0;
@@ -950,7 +1129,7 @@ private:
     // ── flag_take (see TrendConfig::ft_tf) — mirrors bot/frontend/src/lib/flags.ts detect() + research flag_take_opt.cpp ──
     static constexpr int kFtOpen = 9 * 60 + 30;
     void ft_reset() {
-        ft_m1_.clear(); ft_bars_.clear(); ft_pv_ = ft_vv_ = 0; ft_hi_ = -1e18; ft_lo_ = 1e18; ft_or_h_ = -1e18; ft_or_l_ = 1e18; ft_lod_ = 1e18; ft_lod_bar_ = 0;
+        ft_m1_.clear(); ft_bars_.clear(); ft_pv_ = ft_vv_ = 0; ft_pv2_ = 0; ft_vw_hist_.clear(); ft_hi_ = -1e18; ft_lo_ = 1e18; ft_or_h_ = -1e18; ft_or_l_ = 1e18; ft_lod_ = 1e18; ft_lod_bar_ = 0;
         ft_reg_.clear(); ft_follow_ = ft_armed_ = false; target_px_ = 0.0;
     }
     void ft_on_m1(const Bar& b) {
@@ -959,7 +1138,9 @@ private:
         const int tf = std::max(1, tc_.ft_tf);
         if (!ft_m1_.empty() && mm <= ft_m1_.back().m0) ft_reset();   // a new day's 09:30 (a late previous-day bar must never seed it)
         ft_m1_.push_back({b.o, b.h, b.l, b.c, b.v, mm, b.bv});
-        ft_pv_ += (b.h + b.l + b.c) / 3.0 * b.v; ft_vv_ += b.v; ft_hi_ = std::max(ft_hi_, b.h); ft_lo_ = std::min(ft_lo_, b.l);
+        { const double tp = (b.h + b.l + b.c) / 3.0; ft_pv_ += tp * b.v; ft_pv2_ += tp * tp * b.v; }
+        ft_vv_ += b.v; ft_hi_ = std::max(ft_hi_, b.h); ft_lo_ = std::min(ft_lo_, b.l);
+        ft_vw_hist_.push_back(ft_vv_ > 0 ? ft_pv_ / ft_vv_ : b.c); while (ft_vw_hist_.size() > 31) ft_vw_hist_.pop_front();   // VWAP per minute, 30 back
         if (mm < 30) { ft_or_h_ = std::max(ft_or_h_, b.h); ft_or_l_ = std::min(ft_or_l_, b.l); }
         if (ft_bars_.empty() || ft_bars_.back().m0 / tf != mm / tf) ft_bars_.push_back({b.o, b.h, b.l, b.c, b.v, mm / tf * tf, b.bv});
         else { FtBar& z = ft_bars_.back(); z.h = std::max(z.h, b.h); z.l = std::min(z.l, b.l); z.c = b.c; z.v += b.v; z.bv += b.bv; }
@@ -1014,11 +1195,18 @@ private:
         const double flow = fv > 0 ? fbv / fv : 0.0;
         const bool poleOk = !(tc_.ft_min_pole_atr > 0) || (day_atr_ > 0 && M >= tc_.ft_min_pole_atr * day_atr_);
         const bool flowOk = !(tc_.ft_flow_max > 0) || flow <= tc_.ft_flow_max;
-        const bool armed = (take || !tc_.ft_take) && poleOk && flowOk && !sess_.in_position;
+        const bool slopeOk = !(tc_.ft_vwap_slope_sd > 0) || ft_vwap_slope_ok();
+        const bool armed = (take || !tc_.ft_take) && poleOk && flowOk && slopeOk && !sess_.in_position;
         LOG("[TREND flag_take] %s %dm flag registered %02d:%02d · pole %.2f→%.2f (%.1f pts, %.1f× bar, %.2f ATR) · pullback #%d · broke %d · gap %+.2f ATR · flag buy share %.2f → %s",
             ft_stamp().c_str(), tf, (kFtOpen + minute) / 60, (kFtOpen + minute) % 60, L, H, M, M / ar, day_atr_ > 0 ? M / day_atr_ : 0.0, pb, (int)broke, day_atr_ > 0 && have_prev_ ? (so - prev_close_) / day_atr_ : 0.0, flow,
-            armed ? (take ? "TAKE — armed" : "armed") : !poleOk ? "pole too small — not armed" : !flowOk ? "buyers already in the flag — not armed" : tc_.ft_take ? "not TAKE" : "in a position — not armed");
+            armed ? (take ? "TAKE — armed" : "armed") : !poleOk ? "pole too small — not armed" : !flowOk ? "buyers already in the flag — not armed" : !slopeOk ? "VWAP not rising — not armed" : tc_.ft_take ? "not TAKE" : "in a position — not armed");
         ft_armed_ = armed;
+    }
+    // ft_vwap_slope_sd: RTH VWAP now − 30 minutes ago ≥ k × the VWAP standard deviation (needs 31 minutes of session)
+    bool ft_vwap_slope_ok() const {
+        if (ft_vw_hist_.size() < 31 || ft_vv_ <= 0) return false;
+        const double vw = ft_pv_ / ft_vv_, var = ft_pv2_ / ft_vv_ - vw * vw, sd = var > 0 ? std::sqrt(var) : 0.0;
+        return sd > 0 && vw - ft_vw_hist_.front() >= tc_.ft_vwap_slope_sd * sd;
     }
     // pole-top break = a buy-stop one tick above the pole top: the first tick through it enters
     // ET "YYYY-MM-DD HH:MM" of the last tick (log lines of flag_take, so a replay can be matched to the research trade by trade)
@@ -1097,6 +1285,7 @@ private:
         if (tc_.mode == "gap_go") mode_gap(b, hhmm);
         else if (tc_.mode == "flag_take") ft_on_m1(b);
         else if (tc_.mode == "tod_momentum") mode_tod(b, hhmm);
+        else if (tc_.mode == "vwap_level") mode_vwap_level(b, hhmm);
         else if (tc_.mode == "rs_continuation") mode_rs(b, hhmm);
     }
 
@@ -1128,49 +1317,65 @@ private:
             const double stop = best_px_ - pos_dir_ * tc_.chandelier_mult * atr_;
             if ((pos_dir_ > 0 && b.c < stop) || (pos_dir_ < 0 && b.c > stop)) { emit(OrbSignal::FLATTEN_EOD, b.c, "chandelier"); return; }
         }
-        if (tc_.mode == "donchian")       mode_donchian(b, hhmm);
-        else if (tc_.mode == "trend_day")     mode_trend_day(b, hhmm);
-        else if (tc_.mode == "failed_breakout") mode_failed_breakout(b, hhmm);
-        else if (tc_.mode == "keltner_ride")  mode_keltner(b, hhmm);
-        else if (tc_.mode == "ichimoku")      mode_ichimoku(b, hhmm);
-        else if (tc_.mode == "roc_momentum")  mode_roc(b, hhmm);
-        else if (tc_.mode == "delta_trend")   mode_delta(b, hhmm);
-        else if (tc_.mode == "fib_pullback")  mode_fib(b, hhmm);
-        else if (tc_.mode == "vwap_fade")     mode_vwap_fade(b, hhmm);
-        else if (tc_.mode == "band_fade")     mode_band_fade(b, hhmm);
-        else if (tc_.mode == "rsi2_pullback") mode_rsi2(b, hhmm);
-        else if (tc_.mode == "ema_pullback") mode_ema_pullback(b, hhmm);
-        else if (tc_.mode == "vwap_trend")   mode_vwap(b, hhmm);
-        else if (tc_.mode == "opening_drive") mode_drive(b, hhmm);
-        else if (tc_.mode == "asia_sweep")   mode_asia_sweep(b, hhmm);
-        else if (tc_.mode == "round_break")  mode_round_break(b, hhmm);
-        else if (tc_.mode == "gap_or_retest") mode_gap_or_retest(b, hhmm);
-        else if (tc_.mode == "box_go")       mode_box_go(b, hhmm);
-        else if (tc_.mode == "mom_dir")      mode_mom_dir(b, hhmm);
-        else if (tc_.mode == "path_dir")     mode_path_dir(b, hhmm);
-        else if (tc_.mode == "pdhl_breakout") mode_pdhl(b, hhmm);
-        else if (tc_.mode == "squeeze")      mode_squeeze(b, hhmm);
-        else if (tc_.mode == "supertrend")   mode_supertrend(b, hhmm);
-        else if (tc_.mode == "nr7")          mode_nr7(b, hhmm);
-        else if (tc_.mode == "ema_ribbon")   mode_ema_ribbon(b, hhmm);
-        else if (tc_.mode == "thrust_fade")  mode_thrust_fade(b, hhmm);
-        else if (tc_.mode == "absorption_reversal") mode_absorption(b, hhmm);
-        else if (tc_.mode == "delta_divergence")    mode_delta_div(b, hhmm);
-        else if (tc_.mode == "volume_burst")        mode_volume_burst(b, hhmm);
-        else if (tc_.mode == "orb_retest")          mode_orb_retest(b, hhmm);
-        else if (tc_.mode == "gap_fade")            mode_gap_fade(b, hhmm);
-        else if (tc_.mode == "news_break")          mode_news_break(b, hhmm);
-        else if (tc_.mode == "ib_break")            mode_ib_break(b, hhmm);
-        else if (tc_.mode == "hold")                mode_hold(b, hhmm);
-        else if (tc_.mode == "atr_break")           mode_atr_break(b, hhmm);
-        else if (tc_.mode == "vprofile")            mode_vprofile(b, hhmm);
-        else if (tc_.mode == "level_fade")          mode_level_fade(b, hhmm);
-        else if (tc_.mode == "vwap_reclaim")        mode_vwap_reclaim(b, hhmm);
-        else if (tc_.mode == "range_break")         mode_range_break(b, hhmm);
-        else if (tc_.mode == "noise_momentum")      mode_noise(b, hhmm);
-        else if (tc_.mode == "absorption_zone")     mode_az(b, hhmm);
-        else if (tc_.mode == "trend_confirm")       mode_tcf(b, hhmm);
-        else if (tc_.mode == "vwap_wave")           mode_vwap_wave(b, hhmm);
+        if (tc_.mode == "multi") {             // TrendConfig::multi_* — every listed mode, in priority order, one position at a time
+            // a mode may compute a per-trade stop and then not enter — clear it so it cannot leak into another mode's entry
+            for (const auto& m : tc_.multi_modes) {
+                if (tc_.multi_qty(m) <= 0) continue;
+                if (m == "gap_or_retest") {           // 5-minute bars from the 1-minute stream; the mode sees only completed ones
+                    Bar b5; if (!multi_agg5(b, b5)) continue;
+                    cur_mode_ = m; if (!sess_.in_position) stop_dist_ = 0.0; dispatch_mode(m, b5, hhmm); continue;
+                }
+                cur_mode_ = m; if (!sess_.in_position) stop_dist_ = 0.0; dispatch_mode(m, b, hhmm);
+            }
+            cur_mode_.clear();
+        } else dispatch_mode(tc_.mode, b, hhmm);
+    }
+    void dispatch_mode(const std::string& md, const Bar& b, int hhmm) {
+        if (md == "donchian")       mode_donchian(b, hhmm);
+        else if (md == "trend_day")     mode_trend_day(b, hhmm);
+        else if (md == "failed_breakout") mode_failed_breakout(b, hhmm);
+        else if (md == "keltner_ride")  mode_keltner(b, hhmm);
+        else if (md == "ichimoku")      mode_ichimoku(b, hhmm);
+        else if (md == "roc_momentum")  mode_roc(b, hhmm);
+        else if (md == "delta_trend")   mode_delta(b, hhmm);
+        else if (md == "fib_pullback")  mode_fib(b, hhmm);
+        else if (md == "vwap_fade")     mode_vwap_fade(b, hhmm);
+        else if (md == "band_fade")     mode_band_fade(b, hhmm);
+        else if (md == "rsi2_pullback") mode_rsi2(b, hhmm);
+        else if (md == "ema_pullback") mode_ema_pullback(b, hhmm);
+        else if (md == "vwap_trend")   mode_vwap(b, hhmm);
+        else if (md == "opening_drive") mode_drive(b, hhmm);
+        else if (md == "asia_sweep")   mode_asia_sweep(b, hhmm);
+        else if (md == "round_break")  mode_round_break(b, hhmm);
+        else if (md == "gap_or_retest") mode_gap_or_retest(b, hhmm);
+        else if (md == "sess_cont")     mode_sess_cont(b, hhmm);
+        else if (md == "box_go")       mode_box_go(b, hhmm);
+        else if (md == "mom_dir")      mode_mom_dir(b, hhmm);
+        else if (md == "path_dir")     mode_path_dir(b, hhmm);
+        else if (md == "flag5")        mode_flag5(b, hhmm);
+        else if (md == "pdhl_breakout") mode_pdhl(b, hhmm);
+        else if (md == "squeeze")      mode_squeeze(b, hhmm);
+        else if (md == "supertrend")   mode_supertrend(b, hhmm);
+        else if (md == "nr7")          mode_nr7(b, hhmm);
+        else if (md == "ema_ribbon")   mode_ema_ribbon(b, hhmm);
+        else if (md == "thrust_fade")  mode_thrust_fade(b, hhmm);
+        else if (md == "absorption_reversal") mode_absorption(b, hhmm);
+        else if (md == "delta_divergence")    mode_delta_div(b, hhmm);
+        else if (md == "volume_burst")        mode_volume_burst(b, hhmm);
+        else if (md == "orb_retest")          mode_orb_retest(b, hhmm);
+        else if (md == "gap_fade")            mode_gap_fade(b, hhmm);
+        else if (md == "news_break")          mode_news_break(b, hhmm);
+        else if (md == "ib_break")            mode_ib_break(b, hhmm);
+        else if (md == "hold")                mode_hold(b, hhmm);
+        else if (md == "atr_break")           mode_atr_break(b, hhmm);
+        else if (md == "vprofile")            mode_vprofile(b, hhmm);
+        else if (md == "level_fade")          mode_level_fade(b, hhmm);
+        else if (md == "vwap_reclaim")        mode_vwap_reclaim(b, hhmm);
+        else if (md == "range_break")         mode_range_break(b, hhmm);
+        else if (md == "noise_momentum")      mode_noise(b, hhmm);
+        else if (md == "absorption_zone")     mode_az(b, hhmm);
+        else if (md == "trend_confirm")       mode_tcf(b, hhmm);
+        else if (md == "vwap_wave")           mode_vwap_wave(b, hhmm);
     }
 
     // ── modes ────────────────────────────────────────────────────────────────
@@ -1210,6 +1415,115 @@ private:
         const bool rising = vw > vw_prev, falling = vw < vw_prev;
         if (rising && b.l <= vw + tol && b.c > vw && can_enter(hhmm, +1)) emit(OrbSignal::BUY, b.c, "vwap_hold_long");
         else if (falling && b.h >= vw - tol && b.c < vw && can_enter(hhmm, -1)) emit(OrbSignal::SELL, b.c, "vwap_hold_short");
+    }
+    // ── vwap_level (see TrendConfig::vl_cells) — mirrors research/programs/ny_e2e.cpp line for line ──────────────────
+    struct VlCell { bool g1 = false, ew = false, eb = false, el = false, ec = false; };
+    struct VlPending { int dir; double trig, ext, L, sd; int until; int lv; };   // EB: a wick waiting for its break
+    void vl_parse_cells() {
+        vl_cells_.clear();
+        std::string s = tc_.vl_cells;
+        for (size_t p = 0; p < s.size();) {
+            size_t e = s.find(';', p); if (e == std::string::npos) e = s.size();
+            const std::string cell = s.substr(p, e - p); p = e + 1;
+            const size_t a = cell.find(':'), b = cell.find(':', a == std::string::npos ? cell.size() : a + 1);
+            if (a == std::string::npos || b == std::string::npos) continue;
+            const int hhmm = std::atoi(cell.substr(0, a).c_str()); VlCell c;
+            c.g1 = cell.substr(a + 1, b - a - 1) == "G1";
+            const std::string en = cell.substr(b + 1);
+            c.ew = en.find("EW") != std::string::npos; c.eb = en.find("EB") != std::string::npos;
+            c.el = en.find("EL") != std::string::npos; c.ec = en.find("EC") != std::string::npos;
+            vl_cells_[(hhmm / 100) * 60 + hhmm % 100] = c;
+        }
+    }
+    void vl_reset() {
+        vl_e7_ = vl_e9_ = vl_e7p_ = vl_e9p_ = 0.0; vl_ema_init_ = false; vl_prev_c_ = vl_prev_vw_ = vl_prev_sd_ = 0.0; vl_idx_ = 0;
+        vl_last_at_[0] = vl_last_at_[1] = vl_last_at_[2] = 0; vl_pgap_ = 0; vl_path_done_ = false;
+        vl_or_hi_ = std::numeric_limits<double>::lowest(); vl_or_lo_ = std::numeric_limits<double>::max(); vl_pend_.clear();
+    }
+    static int vl_slot(int mod) { return mod < 600 ? 575 : mod < 630 ? 600 : mod < 660 ? 630 : mod < 720 ? 660 : 720; }
+    void vl_fire(int dir, double px, double stop, int lv, const char* how) {
+        stop_dist_ = stop;
+        LOG("[TREND vwap_level] %s %s @%.2f at %s (vwap %.2f sd %.2f) stop %.2f pts", dir > 0 ? "LONG" : "SHORT", how, px,
+            lv == 0 ? "VWAP" : lv > 0 ? "+1SD" : "-1SD", vwap(), vwap_sd(), stop);
+        emit(dir > 0 ? OrbSignal::BUY : OrbSignal::SELL, px, std::string("vwap_level_") + how + (dir > 0 ? "_long" : "_short"));
+    }
+    void mode_vwap_level(const Bar& b, int hhmm) {
+        if (!in_rth_ || vwap_v_ <= 0 || b.mod < 9 * 60 + 30 || b.ts < rth_open_ts_) return;   // a bar that began before this session
+        const int m = b.mod; ++vl_idx_;
+        if (!vl_ema_init_) { vl_e7_ = vl_e9_ = vl_e7p_ = vl_e9p_ = b.c; vl_ema_init_ = true; }
+        else {
+            vl_e7p_ = vl_e7_; vl_e9p_ = vl_e9_;
+            vl_e7_ += (b.c - vl_e7_) * (2.0 / (tc_.vl_ema_fast + 1)); vl_e9_ += (b.c - vl_e9_) * (2.0 / (tc_.vl_ema_slow + 1));
+        }
+        // the 10:00 path on the gap side (G1), decided once at the close of the bar stamped 10:00 — bars 09:30 .. 10:00 inclusive
+        if (m <= 600) {
+            vl_or_hi_ = std::max(vl_or_hi_, b.h); vl_or_lo_ = std::min(vl_or_lo_, b.l);
+            if (m == 600 && !vl_path_done_) {
+                vl_path_done_ = true;
+                const double mv = b.c - rth_open_, path = std::fabs(mv) / std::max(vl_or_hi_ - vl_or_lo_, 1.0);
+                if (path >= tc_.vl_path_min && have_prev_ && day_atr_ > 0.0) {
+                    const double g = (rth_open_ - prev_close_) / day_atr_; const int md = mv > 0 ? 1 : -1;
+                    if (std::fabs(g) >= tc_.vl_gap_min_atr && (g > 0 ? 1 : -1) == md) vl_pgap_ = md;
+                }
+                LOG("[TREND vwap_level] 10:00 path %.2f (close %.2f vs open %.2f on a %.2f range), gap %+.2f → G1 side %s", path, b.c, rth_open_,
+                    vl_or_hi_ - vl_or_lo_, have_prev_ ? rth_open_ - prev_close_ : 0.0, vl_pgap_ > 0 ? "up" : vl_pgap_ < 0 ? "down" : "none");
+            }
+        }
+        const double vw = vwap(), sd = vwap_sd(); const int since = m - (9 * 60 + 30); const size_t nh = vwap_hist_.size();
+        const double prev_c = vl_prev_c_, prev_vw = vl_prev_vw_, prev_sd = vl_prev_sd_;
+        vl_prev_c_ = b.c; vl_prev_vw_ = vw; vl_prev_sd_ = sd;
+        if (since < 5 || !(sd > 0.0) || nh < 2) return;
+        for (int lv = -1; lv <= 1; ++lv) {                                   // level touches this bar (EL memory)
+            const double L = vw + lv * sd;
+            if (b.l <= L + 0.1 * sd && b.h >= L - 0.1 * sd) vl_last_at_[lv + 1] = vl_idx_;
+        }
+        const int lb = std::min(30, since); if (nh <= (size_t)lb) return;
+        const double slope = (vw - vwap_hist_[nh - 1 - lb]) / sd;
+        const int dir = slope > tc_.vl_slope_sd ? 1 : slope < -tc_.vl_slope_sd ? -1 : 0;
+        if (dir == 0 || m >= 15 * 60 + 40) return;
+        const auto it = vl_cells_.find(vl_slot(m)); if (it == vl_cells_.end()) return;
+        const VlCell& cell = it->second;
+        if (cell.g1 && !(m > 600 && vl_pgap_ == dir)) return;
+        const double rg = b.h - b.l;
+        for (int lv = -1; lv <= 1; ++lv) {
+            if (dir * lv < 0) continue;
+            const double L = vw + lv * sd;
+            const bool wick = rg > 0 && (dir > 0 ? (b.l <= L && b.c > L && std::min(b.o, b.c) - b.l >= 0.5 * rg)
+                                                  : (b.h >= L && b.c < L && b.h - std::max(b.o, b.c) >= 0.5 * rg));
+            if (wick) {
+                const double stop = std::max(tc_.vl_stop_min, dir * (b.c - (L - dir * tc_.vl_stop_sd * sd)));
+                if (cell.ew && can_enter(hhmm, dir)) { vl_fire(dir, b.c, stop, lv, "wick"); return; }
+                if (cell.eb) vl_pend_.push_back({dir, dir > 0 ? b.h + tc_.vl_tick : b.l - tc_.vl_tick, dir > 0 ? b.l : b.h, L, sd, vl_idx_ + 2, lv});
+            }
+            const int la = vl_last_at_[lv + 1];
+            if (cell.el && la && la != vl_idx_ && vl_idx_ - la <= 10 && prev_sd > 0.0
+                && dir * (b.c - (L + dir * tc_.vl_leave_sd * sd)) >= 0.0
+                && dir * (prev_c - (prev_vw + lv * prev_sd + dir * tc_.vl_leave_sd * prev_sd)) < 0.0
+                && dir * (vl_e7_ - vl_e9_) > 0.0) {
+                const double stop = std::max(tc_.vl_stop_min, dir * (b.c - (L - dir * tc_.vl_stop_sd * sd)));
+                if (can_enter(hhmm, dir)) { vl_fire(dir, b.c, stop, lv, "leave"); return; }
+            }
+        }
+        if (cell.ec && vl_idx_ >= 2 && dir * (vl_e7_ - vl_e9_) > 0.0 && dir * (vl_e7p_ - vl_e9p_) <= 0.0 && dir * (b.c - vw) > 0.0 && day_atr_ > 0.0) {
+            const double stop = std::max(tc_.vl_stop_min, tc_.vl_ec_stop_atr * day_atr_ * tc_.vl_stop_sd / 0.5);
+            if (can_enter(hhmm, dir)) vl_fire(dir, b.c, stop, 0, "ema_cross");
+        }
+    }
+    // EB: the stop order past the wick bar, filled on the tick that crosses it; cancelled when the wick's extreme gives way or
+    // after 3 bars (until = the wick bar's index + 2: the bars idx+1 .. idx+3 are the ones whose ticks arrive while vl_idx_ ≤ until)
+    void vl_on_tick(const OrbTick& t) {
+        for (auto it = vl_pend_.begin(); it != vl_pend_.end();) {
+            const VlPending p = *it;
+            if (vl_idx_ > p.until || (p.dir > 0 ? t.price <= p.ext - tc_.vl_tick : t.price >= p.ext + tc_.vl_tick)) { it = vl_pend_.erase(it); continue; }
+            if (p.dir > 0 ? t.price >= p.trig : t.price <= p.trig) {
+                int h, mm; to_et(t.ts_micros, h, mm);
+                const double stop = std::max(tc_.vl_stop_min, p.dir * (t.price - (p.L - p.dir * tc_.vl_stop_sd * p.sd)));
+                it = vl_pend_.erase(it);
+                if (can_enter(h * 100 + mm, p.dir)) { vl_pend_.clear(); vl_fire(p.dir, t.price, stop, p.lv, "wick_break"); return; }
+                continue;
+            }
+            ++it;
+        }
     }
     void mode_drive(const Bar& b, int hhmm) {
         if (!in_rth_) return;
@@ -1363,31 +1677,84 @@ private:
             tc_.mom_window, net, std::fabs(net) / path, b.c, vw, rth_open_, dir > 0 ? "LONG" : "SHORT");
         emit(dir > 0 ? OrbSignal::BUY : OrbSignal::SELL, b.c, dir > 0 ? "mom_dir_long" : "mom_dir_short");
     }
+    // TrendConfig::f5_* — the 5-minute flag with the day (bar k back = f5_[13 - k], k = 1 the bar that just closed).
+    void mode_flag5(const Bar& b, int hhmm) {
+        f5_.push_back(b); while (f5_.size() > 13) f5_.pop_front();
+        if (f5_.size() < 13 || !in_rth_ || rth_open_ <= 0.0 || day_atr_ <= 0.0) return;
+        const int close_mod = b.mod + tc_.tf_min;                       // the scan clock is the bar's close
+        if (close_mod < (tc_.f5_from / 100) * 60 + tc_.f5_from % 100 || close_mod > (tc_.f5_to / 100) * 60 + tc_.f5_to % 100) return;
+        if (in_roll_window(b.ts)) return;
+        const double pole = f5_[6].c - f5_[0].c;
+        double fh = std::numeric_limits<double>::lowest(), fl = std::numeric_limits<double>::max();
+        for (int i = 7; i <= 11; ++i) { fh = std::max(fh, f5_[i].h); fl = std::min(fl, f5_[i].l); }
+        const double vw = vwap(), eff = std::fabs(b.c - rth_open_) / std::max(day_hi_ - day_lo_, 1.0), M = tc_.f5_m * day_atr_;
+        if (vw <= 0.0 || eff < tc_.f5_min_eff) return;
+        int dir = 0;
+        if (pole >= M && fh - fl <= tc_.f5_flag_ratio * pole && b.c > fh && b.c > rth_open_ && b.c > vw) dir = 1;
+        else if (pole <= -M && fh - fl <= -tc_.f5_flag_ratio * pole && b.c < fl && b.c < rth_open_ && b.c < vw) dir = -1;
+        if (dir == 0 || !can_enter(hhmm, dir)) return;
+        stop_dist_ = std::max(b.c - fl, fh - b.c) + 0.25;
+        LOG("[TREND flag5] pole %+.2f (%.2f ATR), flag %.2f-%.2f, close %.2f, open %.2f, VWAP %.2f, path %.2f → %s, stop %.2f pts",
+            pole, pole / day_atr_, fl, fh, b.c, rth_open_, vw, eff, dir > 0 ? "LONG" : "SHORT", stop_dist_);
+        emit(dir > 0 ? OrbSignal::BUY : OrbSignal::SELL, b.c, dir > 0 ? "flag5_long" : "flag5_short");
+    }
     void mode_path_dir(const Bar& b, int hhmm) {
         pd_c_.push_back(b.c); while ((int)pd_c_.size() > tc_.pd_mom_window + 1) pd_c_.pop_front();   // every 1-minute close
         if (pd_done_ || !in_rth_ || rth_open_ <= 0.0 || day_atr_ <= 0.0) return;
         if (b.mod + 1 != (tc_.pd_at / 100) * 60 + tc_.pd_at % 100) return;
         pd_done_ = true;                                                // one look a day, at pd_at
-        int dir = 0;
-        if (tc_.pd_source == "gap") {
-            if (!have_prev_) return;
-            dir = gap_ >= tc_.pd_gap_min_atr * day_atr_ ? 1 : gap_ <= -tc_.pd_gap_min_atr * day_atr_ ? -1 : 0;
-        } else if (tc_.pd_source == "mom") {
-            if ((int)pd_c_.size() < tc_.pd_mom_window + 1) return;
+        last_units_ = 0;
+        if (!path_dir_signal(b, hhmm) && tc_.pd_presence_qty > 0 && tc_.pd_presence_pts > 0.0) {
+            const int dir = b.c >= rth_open_ ? 1 : -1;
+            if (!can_enter(hhmm, dir)) return;
+            stop_dist_ = tc_.pd_presence_pts; last_units_ = tc_.pd_presence_qty; presence_ = true;
+            LOG("[TREND path_dir] no path_dir trade — PRESENCE %s %d contract(s), stop/target %.2f pts (close %.2f vs open %.2f)",
+                dir > 0 ? "LONG" : "SHORT", tc_.pd_presence_qty, tc_.pd_presence_pts, b.c, rth_open_);
+            emit(dir > 0 ? OrbSignal::BUY : OrbSignal::SELL, b.c, dir > 0 ? "presence_long" : "presence_short");
+        }
+    }
+    // The path_dir rule at the pd_at close: emits and returns true when it trades, false otherwise.
+    bool path_dir_signal(const Bar& b, int hhmm) {
+        presence_ = false;
+        auto gap_dir = [&]() -> int {
+            if (!have_prev_) return 0;
+            if (tc_.pd_skip_rollwin && in_roll_window(b.ts)) { LOG("[TREND path_dir] roll window — gap side off today"); return 0; }
+            return gap_ >= tc_.pd_gap_min_atr * day_atr_ ? 1 : gap_ <= -tc_.pd_gap_min_atr * day_atr_ ? -1 : 0; };
+        auto mom_dir = [&]() -> int {
+            if ((int)pd_c_.size() < tc_.pd_mom_window + 1) return 0;
             double path = 0.0; for (size_t i = 1; i < pd_c_.size(); ++i) path += std::fabs(pd_c_[i] - pd_c_[i - 1]);
             const double net = pd_c_.back() - pd_c_.front(), vw = vwap();
-            if (path <= 0.0 || std::fabs(net) / path < tc_.pd_mom_eff || vw <= 0.0) return;
-            dir = net > 0 ? 1 : -1;
-            if (dir * (b.c - vw) <= 0.0) return;
+            if (path <= 0.0 || std::fabs(net) / path < tc_.pd_mom_eff || vw <= 0.0) return 0;
+            const int d = net > 0 ? 1 : -1;
+            return d * (b.c - vw) > 0.0 ? d : 0; };
+        int dir = 0, sides = 0;
+        if (tc_.pd_source == "gap") dir = gap_dir();
+        else if (tc_.pd_source == "mom") dir = mom_dir();
+        else if (tc_.pd_source == "both") {
+            // each side must also have price on its side of the open (the rule below) to count
+            const int g = gap_dir(), m = mom_dir();
+            const int gs = g != 0 && g * (b.c - rth_open_) > 0.0 ? g : 0, ms = m != 0 && m * (b.c - rth_open_) > 0.0 ? m : 0;
+            if (gs && ms && gs != ms) { LOG("[TREND path_dir] both: gap %+d vs momentum %+d disagree — no trade", gs, ms); return false; }
+            dir = gs ? gs : ms; sides = (gs != 0) + (ms != 0);
         }
-        if (dir == 0 || dir * (b.c - rth_open_) <= 0.0) return;         // price on the direction's side of the open
+        if (dir == 0 || dir * (b.c - rth_open_) <= 0.0) return false;         // price on the direction's side of the open
+        if (tc_.pd_vband_sd > 0.0) {                                    // beyond the VWAP band on the trade's side
+            const double vw = vwap(), sd = vwap_sd();
+            if (!(vw > 0.0 && sd > 0.0) || dir * (b.c - vw) <= tc_.pd_vband_sd * sd) {
+                LOG("[TREND path_dir] %s %s, close %.2f within %.2f SD of VWAP %.2f (SD %.2f) — no trade", tc_.pd_source.c_str(),
+                    dir > 0 ? "up" : "down", b.c, tc_.pd_vband_sd, vw, sd);
+                return false;
+            }
+        }
         const double range = std::max(day_hi_ - day_lo_, 1.0), eff = std::fabs(b.c - rth_open_) / range;
-        if (eff < tc_.pd_min_eff) { LOG("[TREND path_dir] %s %s, path %.2f < %.2f — no trade", tc_.pd_source.c_str(), dir > 0 ? "up" : "down", eff, tc_.pd_min_eff); return; }
-        if (!can_enter(hhmm, dir)) return;
+        if (eff < tc_.pd_min_eff) { LOG("[TREND path_dir] %s %s, path %.2f < %.2f — no trade", tc_.pd_source.c_str(), dir > 0 ? "up" : "down", eff, tc_.pd_min_eff); return false; }
+        if (!can_enter(hhmm, dir)) return false;
         stop_dist_ = tc_.pd_stop_atr * day_atr_;
-        LOG("[TREND path_dir] %s side %s, gap %+.2f (%.2f ATR), path %.2f, close %.2f vs open %.2f → %s", tc_.pd_source.c_str(),
-            dir > 0 ? "up" : "down", gap_, gap_ / day_atr_, eff, b.c, rth_open_, dir > 0 ? "LONG" : "SHORT");
+        if (tc_.pd_source == "both" && tc_.pd_unit_qty > 0) last_units_ = tc_.pd_unit_qty * sides;
+        LOG("[TREND path_dir] %s side %s (%d side(s)), gap %+.2f (%.2f ATR), path %.2f, close %.2f vs open %.2f → %s", tc_.pd_source.c_str(),
+            dir > 0 ? "up" : "down", sides, gap_, gap_ / day_atr_, eff, b.c, rth_open_, dir > 0 ? "LONG" : "SHORT");
         emit(dir > 0 ? OrbSignal::BUY : OrbSignal::SELL, b.c, dir > 0 ? "path_dir_long" : "path_dir_short");
+        return true;
     }
     void mode_box_go(const Bar& b, int hhmm) {
         if (!in_rth_ || b.mod < 9 * 60 + 30) return;
@@ -1409,12 +1776,23 @@ private:
             gap_ / day_atr_, dir > 0 ? "high" : "low", dir > 0 ? H : L, b3.mod / 60, b3.mod % 60, b3.c, b2.l, b2.h, b.c, dir > 0 ? "LONG" : "SHORT", stop_dist_);
         emit(dir > 0 ? OrbSignal::BUY : OrbSignal::SELL, b.c, dir > 0 ? "box_go_long" : "box_go_short");
     }
+    // multi: fold 1-minute bars into 5-minute bars on the clock grid (09:30, 09:35, …); true with the bar when its last minute
+    // completes. A gap inside a bucket restarts it (the partial bucket is dropped, like a missing research bar).
+    bool multi_agg5(const Bar& b, Bar& out) {
+        const int key = b.mod / 5;
+        if (m5_.mod < 0 || m5_.mod / 5 != key) { m5_ = b; m5_.mod = key * 5; m5_n_ = 1; }
+        else { m5_.h = std::max(m5_.h, b.h); m5_.l = std::min(m5_.l, b.l); m5_.c = b.c; m5_.v += b.v; m5_.bv += b.bv; ++m5_n_; }
+        if ((b.mod + 1) / 5 == key) return false;
+        const bool full = m5_n_ == 5; out = m5_; m5_.mod = -1; m5_n_ = 0;
+        return full;
+    }
     void mode_gap_or_retest(const Bar& b, int hhmm) {
         if (!in_rth_ || rth_open_ <= 0.0 || b.mod < 9 * 60 + 30) return;
+        if (tc_.gr_skip_rollwin && in_roll_window(b.ts)) return;
         if (b.mod < 9 * 60 + 45) {                                        // the 15-minute opening range: bars starting 09:30–09:40
             gr_hi_ = gr_n_ ? std::max(gr_hi_, b.h) : b.h; gr_lo_ = gr_n_ ? std::min(gr_lo_, b.l) : b.l; ++gr_n_; return;
         }
-        if (gr_done_ || gr_n_ < 3 || b.mod > 13 * 60 + 55 || !have_prev_ || day_atr_ <= 0.0) return;
+        if (gr_done_ || gr_n_ < 3 || b.mod > (tc_.gr_last_entry / 100) * 60 + tc_.gr_last_entry % 100 || !have_prev_ || day_atr_ <= 0.0) return;
         const int dir = gap_ >= tc_.gr_gap_min_atr * day_atr_ ? 1 : gap_ <= -tc_.gr_gap_min_atr * day_atr_ ? -1 : 0;
         if (dir == 0) { gr_done_ = true; return; }                       // no gap side today
         const bool hit = dir > 0 ? (b.l <= gr_hi_ && b.c > gr_hi_) : (b.h >= gr_lo_ && b.c < gr_lo_);
@@ -1426,10 +1804,64 @@ private:
         }
         if (!can_enter(hhmm, dir)) return;
         gr_done_ = true;
+        if (!conviction_ok(dir, "gap_or_retest")) { gr_done_ = true; return; }   // conv_size: a weak day takes no gap retest
+        if (ts_.ok() && !take_skip_ok(dir, b.c, "gap_or_retest")) return;       // ts_model: the take / skip model says skip
         stop_dist_ = tc_.lf_stop_atr * day_atr_;
         LOG("[TREND gap_or_retest] gap %+.2f (%.2f ATR), OR %.2f-%.2f, bar %02d:%02d l %.2f h %.2f c %.2f → %s", gap_, gap_ / day_atr_, gr_lo_, gr_hi_,
             b.mod / 60, b.mod % 60, b.l, b.h, b.c, dir > 0 ? "LONG" : "SHORT");
         emit(dir > 0 ? OrbSignal::BUY : OrbSignal::SELL, b.c, dir > 0 ? "gap_or_retest_long" : "gap_or_retest_short");
+    }
+    // ts_model: the take / skip model's features at a signal (src/research/meta.hpp FeatureMaker::at, the live-computable subset),
+    // by name, in the model file's order. px = the signal bar's close (≈ the research's next-bar open). Unknown → NaN (sorts low).
+    double take_skip_feature(const std::string& n, int dir, double px) const {
+        const double atr = day_atr_, nan = std::numeric_limits<double>::quiet_NaN();
+        const double onr = on_hi_ > on_lo_ ? on_hi_ - on_lo_ : 0.0, rr = day_hi_ > day_lo_ ? day_hi_ - day_lo_ : 0.0;
+        if (n == "move")      return dir * (px - rth_open_) / atr;
+        if (n == "gap")       return have_prev_ ? dir * (rth_open_ - prev_close_) / atr : nan;
+        if (n == "on_rng")    return onr > 0 ? onr / atr : nan;
+        if (n == "on_pos")    return onr > 0 ? dir * (rth_open_ - 0.5 * (on_hi_ + on_lo_)) / onr : nan;
+        if (n == "on_break")  return onr > 0 ? (dir > 0 ? px - on_hi_ : on_lo_ - px) / atr : nan;
+        if (n == "vwap")      return vwap_v_ > 0 ? dir * (px - vwap()) / atr : nan;
+        if (n == "room_pd")   return have_prev_ ? (dir > 0 ? prev_hi_ - px : px - prev_lo_) / atr : nan;
+        if (n == "pullback")  return rr > 0 ? (dir > 0 ? day_hi_ - px : px - day_lo_) / rr : nan;
+        if (n == "rng_sofar") return rr / atr;
+        if (n == "pret")      return have_prev2_ ? dir * (prev_close_ - prev2_close_) / atr : nan;
+        if (n == "pibs")      { if (!have_prev_ || prev_hi_ <= prev_lo_) return nan; const double ibs = (prev_close_ - prev_lo_) / (prev_hi_ - prev_lo_); return dir > 0 ? ibs : 1.0 - ibs; }
+        if (n == "prng")      return have_prev_ ? (prev_hi_ - prev_lo_) / atr : nan;
+        if (n == "vix")       return vix_known_ ? vix_level_ : nan;
+        if (n == "vixc1")     return vix_known_ ? vix_chg1_ : nan;
+        if (n == "vixpct")    return vix_known_ ? vix_pct_ : nan;
+        if (n == "flow")      return cum_vol_ > 0 ? dir * cum_delta_ / cum_vol_ : nan;
+        if (n == "dow")       return (double)et_weekday(last_ts_);
+        return nan;                                              // a feature the engine cannot compute (es_move, trend50, event, check …)
+    }
+    bool take_skip_ok(int dir, double px, const char* mode) {
+        std::vector<float> x; x.reserve(ts_.features.size());
+        for (const std::string& n : ts_.features) x.push_back((float)take_skip_feature(n, dir, px));
+        const double p = ts_.predict(x);
+        LOG("[TREND %s] take/skip model %+.3f R → %s", mode, p, p > 0 ? "take" : "SKIP");
+        return p > 0;
+    }
+    // sess_cont — see TrendConfig::sc_at. The decision is taken once, at the first 1-minute bar closing at sc_at (a missing minute
+    // may push it ≤ 2 minutes later); a smaller move than sc_min_atr × ATR means no trade that day.
+    void mode_sess_cont(const Bar& b, int hhmm) {
+        if (sc_done_ || !in_rth_ || rth_open_ <= 0.0 || day_atr_ <= 0.0) return;
+        if (b.ts < rth_open_ts_) return;                                 // yesterday's last bar closes on today's first tick — not today's
+        const int at = (tc_.sc_at / 100) * 60 + tc_.sc_at % 100, end = b.mod + 1;
+        if (end < at) return;
+        sc_done_ = true;
+        if (end > at + 2) { LOG("[TREND sess_cont] no bar closed at %02d:%02d (first bar seen ends %02d:%02d) — no decision today", at / 60, at % 60, end / 60, end % 60); return; }
+        const double mv = b.c - rth_open_;
+        if (std::fabs(mv) < tc_.sc_min_atr * day_atr_) {
+            LOG("[TREND sess_cont] %02d:%02d move since the open %+.2f (%.2f ATR) < %.2f ATR → no trade", end / 60, end % 60, mv, mv / day_atr_, tc_.sc_min_atr);
+            return;
+        }
+        const int dir = mv > 0 ? 1 : -1;
+        if (!can_enter(hhmm, dir)) return;
+        if (!conviction_ok(dir, "sess_cont")) return;
+        stop_dist_ = tc_.sc_stop_atr * day_atr_;
+        LOG("[TREND sess_cont] %02d:%02d move since the open %+.2f (%.2f ATR) → %s, stop %.2f", end / 60, end % 60, mv, mv / day_atr_, dir > 0 ? "LONG" : "SHORT", stop_dist_);
+        emit(dir > 0 ? OrbSignal::BUY : OrbSignal::SELL, b.c, dir > 0 ? "sess_cont_long" : "sess_cont_short");
     }
     // TrendConfig::drive_gap_agree / drive_prev_extreme. No prior day / no day ATR → the gap condition fails (closed).
     bool drive_context_ok(int dir) const {
@@ -1470,6 +1902,39 @@ private:
             }
         }
         return false;
+    }
+    // Conviction score 1-4 for a trade in `dir` (TrendConfig::conv_size). Uses the first 20 RTH minutes from m1_hist_; a missing input
+    // scores 0 for that point, so the gate can only get stricter. Returns -1 when the 09:30–09:49 window is not complete yet.
+    int conviction_score(int dir) const {
+        double hi = std::numeric_limits<double>::lowest(), lo = std::numeric_limits<double>::max(), last = 0.0; int n = 0;
+        for (const Bar& x : m1_hist_)
+            if (x.ts >= rth_open_ts_ && x.mod >= rth_open_mod_ && x.mod < rth_open_mod_ + 20) { hi = std::max(hi, x.h); lo = std::min(lo, x.l); last = x.c; ++n; }
+        if (n < 15) return -1;
+        const bool gap = have_prev_ && (rth_open_ - prev_close_) * dir > 0.0;
+        const bool ovn = on_open_ > 0.0 && (rth_open_ - on_open_) * dir > 0.0;
+        const double rng = std::max(hi - lo, 1e-9), q = (last - lo) / rng;
+        const bool pos = dir > 0 ? q >= 0.75 : q <= 0.25;
+        const bool big = dir * (last - rth_open_) >= 0.35 * rng;
+        return (int)gap + (int)ovn + (int)pos + (int)big;
+    }
+    // conv_size gate for an entry in `dir`: false = skip; sets size_mult_. Logs the score.
+    bool conviction_ok(int dir, const char* mode) {
+        size_mult_ = 0;
+        int cm = 1;
+        if (tc_.conv_size) {
+            const int sc = conviction_score(dir);
+            cm = sc <= 1 ? 0 : sc == 4 ? tc_.conv_mult : 1;
+            LOG("[TREND %s] conviction score %d → %s", mode, sc, cm == 0 ? "no trade" : cm == 1 ? "base size" : "double size");
+            if (cm == 0) return false;
+        }
+        int vm = 1;                                                   // VIX-change sizing (vix_size_fall / vix_size_rise)
+        if (vix_known_ && (tc_.vix_size_fall < 0.0 || tc_.vix_size_rise > 0.0)) {
+            if (tc_.vix_size_rise > 0.0 && vix_chg1_ >= tc_.vix_size_rise) { LOG("[TREND %s] VIX rose %+.1f%% yesterday → no trade", mode, 100 * vix_chg1_); return false; }
+            if (tc_.vix_size_fall < 0.0 && vix_chg1_ <= tc_.vix_size_fall) { vm = tc_.vix_size_mult; LOG("[TREND %s] VIX fell %+.1f%% yesterday → size x%d", mode, 100 * vix_chg1_, vm); }
+        }
+        const int mult = cm * vm;
+        if (mult > 1) size_mult_ = mult;
+        return true;
     }
     // E1 confirmations (see TrendConfig::drive_score_min). Missing inputs (no prior close / no overnight open seen)
     // score 0 for that point — the gate can only get stricter, never looser.
@@ -1564,6 +2029,18 @@ private:
             LOG("[TREND range_break] range %.2f < %.2f x ATR14 %.2f — no trade today", rb_hi_ - rb_lo_, tc_.rb_min_range_atr, day_atr_);
             return;
         }
+        if (tc_.rb_gap_min_atr > 0.0) {                                             // gap-side ORB: trade only the gap's direction
+            const int gd = (!have_prev_ || day_atr_ <= 0.0) ? 0
+                         : gap_ >= tc_.rb_gap_min_atr * day_atr_ ? 1 : gap_ <= -tc_.rb_gap_min_atr * day_atr_ ? -1 : 0;
+            if (gd != d) {
+                (d > 0 ? rb_used_long_ : rb_used_short_) = true;                   // that side never qualifies today
+                LOG("[TREND range_break] %s break skipped: gap %+.2f (%.2f ATR) not on that side (need %.2f ATR)",
+                    d > 0 ? "long" : "short", gap_, day_atr_ > 0.0 ? gap_ / day_atr_ : 0.0, tc_.rb_gap_min_atr);
+                return;
+            }
+        }
+        if (tc_.rb_stop_atr > 0.0 && day_atr_ <= 0.0) { rb_used_long_ = rb_used_short_ = true; return; }   // no ATR = no sized stop
+        if (!conviction_ok(d, "range_break")) { (d > 0 ? rb_used_long_ : rb_used_short_) = true; return; }   // conv_size: weak day
         if (tc_.rb_first_only) rb_used_long_ = rb_used_short_ = true; else (d > 0 ? rb_used_long_ : rb_used_short_) = true;
         if (tc_.rb_of_filter != 0) {
             const double of = rb_of();
@@ -1574,6 +2051,7 @@ private:
             }
         }
         stop_hint_ = tc_.rb_stop_range ? (d > 0 ? rb_lo_ - buf : rb_hi_ + buf) : 0.0;
+        if (tc_.rb_stop_atr > 0.0) stop_dist_ = tc_.rb_stop_atr * day_atr_;
         emit(d > 0 ? OrbSignal::BUY : OrbSignal::SELL, b.c, d > 0 ? "range_break_long" : "range_break_short");
     }
     double rb_of() const { return rb_v_ > 0.0 ? (2.0 * rb_bv_ - rb_v_) / rb_v_ : 0.0; }
@@ -1641,6 +2119,22 @@ private:
     static int et_day_of_month(int64_t ts_us) {
         time_t tt = static_cast<time_t>(ts_us / 1'000'000LL); struct tm g; gmtime_r(&tt, &g);
         time_t et = tt - (time_t)us_et_offset(g) * 3600; struct tm e; gmtime_r(&et, &e); return e.tm_mday;
+    }
+    // the quarterly roll window (research convention, src/research/bars.hpp roll_dates / rollwin): roll Thursday = 8 days before the
+    // third Friday of Mar / Jun / Sep / Dec; window = roll − 3 … roll + 6 calendar days, by the ET date of the bar
+    static bool in_roll_window(int64_t ts_us) {
+        time_t tt = static_cast<time_t>(ts_us / 1'000'000LL); struct tm g; gmtime_r(&tt, &g);
+        time_t et = tt - (time_t)us_et_offset(g) * 3600; struct tm e; gmtime_r(&et, &e);
+        const int64_t day = (int64_t)(et / 86400);                   // ET calendar day number
+        for (int y = e.tm_year + 1900 - 1; y <= e.tm_year + 1900 + 1; ++y)
+            for (int m : {3, 6, 9, 12}) {
+                struct tm f{}; f.tm_year = y - 1900; f.tm_mon = m - 1; f.tm_mday = 15; f.tm_hour = 12;
+                time_t ft = timegm(&f); struct tm w; gmtime_r(&ft, &w);
+                const int to_fri = (5 - w.tm_wday + 7) % 7;               // first Friday on or after the 15th = the third Friday
+                const int64_t fri = (int64_t)(ft / 86400) + to_fri, roll = fri - 8;
+                if (day >= roll - 3 && day <= roll + 6) return true;
+            }
+        return false;
     }
     static int et_weekday(int64_t ts_us) {   // 0 = Sunday … 6 = Saturday
         time_t tt = static_cast<time_t>(ts_us / 1'000'000LL); struct tm g; gmtime_r(&tt, &g);
@@ -2736,12 +3230,16 @@ private:
     bool in_rth_ = false, rth_seen_ = false, have_prev_ = false;
     double rth_open_ = 0, rth_close_ = 0; int rth_open_mod_ = 0;
     double day_hi_ = std::numeric_limits<double>::lowest(), day_lo_ = std::numeric_limits<double>::max();
-    bool pd_done_ = false; std::deque<double> pd_c_;   // path_dir
+    std::deque<Bar> f5_;   // flag5: the last 13 tf bars (overnight included)
+    std::string cur_mode_, pos_mode_; double tp_r_next_ = std::nan("");   // multi: mode being run / that opened the position; next target
+    bool pd_done_ = false, presence_ = false; std::deque<double> pd_c_;   // path_dir (presence_: the last entry was a presence trade)
     double on_hi_ = std::numeric_limits<double>::lowest(), on_lo_ = std::numeric_limits<double>::max();
-    double prev_hi_ = 0, prev_lo_ = 0, prev_close_ = 0, prev2_lo_ = 0; bool have_prev2_ = false;
+    double prev_hi_ = 0, prev_lo_ = 0, prev_close_ = 0, prev2_lo_ = 0, prev2_close_ = 0; bool have_prev2_ = false;
+    TakeSkipModel ts_;                                       // ts_model (take_skip.hpp); ok() false = no model
     double vwap_pv_ = 0, vwap_v_ = 0; std::vector<double> vwap_hist_;
     double lf_hi_ = 0, lf_lo_ = 0, lf_prev_c_ = 0; int lf_n_ = 0; bool lf_flow_seen_ = false;   // asia_sweep / round_break
     double gr_hi_ = 0, gr_lo_ = 0; int gr_n_ = 0; bool gr_done_ = false;                          // gap_or_retest
+    Bar m5_; int m5_n_ = 0;                                                                         // multi: 5-minute bar for gap_or_retest
     std::deque<double> mom_c_; double mom_ema_ = 0.0, mom_h5_ = 0.0, mom_l5_ = 0.0; int mom_n5_ = 0; bool mom_halt_ = false;   // mom_dir
     std::deque<std::pair<double, double>> mom_hl_; double mom_prev5_ = 0.0, mom_vwap_prev5_ = 0.0;
     int mp_dir_ = 0, mp_orn_ = 0; double mp_orh_ = 0.0, mp_orl_ = 0.0; bool mp_gr_done_ = false;   // mom_dir: the plan's direction
@@ -2758,6 +3256,8 @@ private:
     int hold_sessions_ = 0; bool hold_eod_checked_ = false, hold_eod_exit_ = false;   // multi-day hold bookkeeping
     double vix_level_ = 0.0, vix_chg5_ = 0.0, vix_pct_ = 0.0, vix_chg1_ = 0.0; bool vix_known_ = false;   // set_vix (prior close's regime)
     int last_units_ = 0;                                     // conviction stack of the last entry signal (0 = config qty)
+    int size_mult_ = 0;                                      // conviction size multiplier of the last entry signal (0 = none)
+    bool sc_done_ = false;                                   // sess_cont: today's decision taken
     double day_atr_ = 0.0; bool ab_used_long_ = false, ab_used_short_ = false;
     static constexpr int kNmMinutes = 390;                     // noise_momentum: RTH minutes 09:30–15:59
     std::vector<double> nm_today_; int nm_today_n_ = 0; std::deque<std::vector<double>> nm_hist_;
@@ -2771,10 +3271,18 @@ private:
     double on_open_ = 0.0;                                       // first print at/after 18:00 ET of the current session
     double stop_hint_ = 0.0;                                     // structural stop of the last entry signal (0 = none)
     double target_px_ = 0.0;                                     // absolute target of the last entry signal (0 = none) — flag_take
+    // vwap_level state (see mode_vwap_level): EMAs of 1-minute closes from the open, the previous bar, level-touch memory, the
+    // 10:00 path verdict, pending wick-breaks
+    std::map<int, VlCell> vl_cells_;                             // slot start (minutes of day) → which gate / entries trade there
+    double vl_e7_ = 0.0, vl_e9_ = 0.0, vl_e7p_ = 0.0, vl_e9p_ = 0.0; bool vl_ema_init_ = false;
+    double vl_prev_c_ = 0.0, vl_prev_vw_ = 0.0, vl_prev_sd_ = 0.0; int vl_idx_ = 0; int vl_last_at_[3] = {0, 0, 0};
+    int vl_pgap_ = 0; bool vl_path_done_ = false; double vl_or_hi_ = 0.0, vl_or_lo_ = 0.0;
+    std::vector<VlPending> vl_pend_;
     // flag_take state (RTH 1-minute bars from 09:30, the ft_tf chart on the 09:30 grid, the flag being followed)
     struct FtBar { double o = 0, h = 0, l = 0, c = 0, v = 0; int m0 = 0; double bv = 0; };   // bv = aggressor-buy volume
     std::vector<FtBar> ft_m1_, ft_bars_;
     double ft_pv_ = 0, ft_vv_ = 0, ft_hi_ = 0, ft_lo_ = 0, ft_or_h_ = 0, ft_or_l_ = 0, ft_lod_ = 0;
+    double ft_pv2_ = 0; std::deque<double> ft_vw_hist_;   // Σ tp²·v and the per-minute VWAP (ft_vwap_slope_sd)
     int ft_lod_bar_ = 0; std::vector<int> ft_reg_;
     bool ft_follow_ = false, ft_armed_ = false, ft_lh_ = false;  // following a registered flag (busy) / a TAKE flag waiting for its entry
     double ft_H_ = 0, ft_M_ = 0, ft_flo_ = 0, ft_hbl_ = 0, ft_p2h_ = 0, ft_b2h_ = 0; int ft_nb_ = 0, ft_nb2_ = 0; bool ft_p2_ok_ = false, ft_arm2_ = true;
@@ -2784,7 +3292,7 @@ private:
     // families added 2026-09-21
     int td_dir_ = 0; bool td_done_ = false; int vwap_side_ok_ = 0, vwap_side_n_ = 0;
     int fb_dir_ = 0, fb_age_ = 0; double fb_level_ = 0;
-    double cum_delta_ = 0; std::deque<double> delta_hist_;
+    double cum_delta_ = 0, cum_vol_ = 0; std::deque<double> delta_hist_;
     double htf_ema_ = 0, htf_close_ = 0; int htf_n_ = 0;
     double best_px_ = 0;
     bool was_in_window_ = false;

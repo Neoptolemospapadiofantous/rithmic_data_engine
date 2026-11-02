@@ -104,6 +104,16 @@ struct OrbConfig {
     double trailing_drawdown_cap = 2500.0; // max $ drawdown from equity peak
     double consistency_cap_pct   = 0.30;   // no single day > 30% of total profit
     double daily_loss_limit      = -1000.0; // halt if daily_pnl <= this value
+    // Broker room guard (risk_manager can_trade): refuse an entry whose full stop the room to the prop firm's trailing
+    // floor cannot absorb. false = trade full size until the account passes or fails (2026-11-02, founder, for a cheap
+    // $59/$60-reset 25K evaluation: a failure costs a reset, a refused trade costs the edge — research/programs/out/
+    // payout_levers_25k.txt). The broker drawdown halt at the floor itself is unaffected.
+    bool   broker_room_guard     = true;
+    // Day cap on realised + OPEN P&L (2026-10-30, the VWAP trend book's +150/−150-pt rule): the day is over once it is reached —
+    // halt and flatten. 0 = off. daily_loss_limit above stays a realised-only halt; daily_loss_flatten (≤ 0) also counts the open
+    // position and flattens it. Paper: RiskManager::update_unrealized; live: the broker's own day P&L (tid=451).
+    double daily_profit_cap      = 0.0;
+    double daily_loss_flatten    = 0.0;
     double commission_rt         = 1.0;    // round-trip commission $ per contract
 
     // ── Rithmic instrument ─────────────────────────────────────────
@@ -399,6 +409,8 @@ struct OrbConfig {
         c.trailing_drawdown_cap = json_dbl(text, "trailing_drawdown_cap", c.trailing_drawdown_cap);
         c.consistency_cap_pct   = json_dbl(text, "consistency_cap_pct",   c.consistency_cap_pct);
         c.daily_loss_limit      = json_dbl(text, "daily_loss_limit",      c.daily_loss_limit);
+        c.daily_profit_cap      = json_dbl(text, "daily_profit_cap",      c.daily_profit_cap);
+        c.daily_loss_flatten    = json_dbl(text, "daily_loss_flatten",    c.daily_loss_flatten);
         c.commission_rt         = json_dbl(text, "commission_rt",         c.commission_rt);
 
         c.symbol         = json_str(text, "symbol",         c.symbol);
@@ -426,6 +438,7 @@ struct OrbConfig {
         // cycle_mode / dry_run: top-level boolean keys
         c.cycle_mode = json_bool(text, "cycle_mode", c.cycle_mode);
         c.dry_run    = json_bool(text, "dry_run",    c.dry_run);
+        c.broker_room_guard = json_bool(text, "broker_room_guard", c.broker_room_guard);
 
         // DB overrides from JSON
         c.pg_host = json_str(text, "pg_host", c.pg_host);

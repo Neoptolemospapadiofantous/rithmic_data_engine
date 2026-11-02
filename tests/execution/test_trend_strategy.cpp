@@ -7,6 +7,8 @@
 #include "../../src/paper/vix_regime.hpp"
 #include <cassert>
 #include <cmath>
+#include <filesystem>
+#include <fstream>
 #include <cstdio>
 #include <memory>
 #include <string>
@@ -265,9 +267,9 @@ int main() {
 
         // gap_or_retest (2026-10-17): yesterday closed 20000; today opens 20030 (gap +0.3 ATR at ATR 100 → long side);
         // opening range 09:30–09:44 = 20025–20040; the 09:45 bar dips to 20038 and closes 20045 → LONG, stop 0.35 × ATR
-        auto run_gr = [&](double open, double bar_lo, double bar_c, double& sd, bool flow_agree = false, double rth_buy = 0.5) {
+        auto run_gr = [&](double open, double bar_lo, double bar_c, double& sd, bool flow_agree = false, double rth_buy = 0.5, const std::string& ts_model = "") {
             TrendConfig tc; tc.mode = "gap_or_retest"; tc.tf_min = 5; tc.win_start = 930; tc.win_end = 1555;
-            tc.lf_stop_atr = 0.35; tc.gr_flow_agree = flow_agree;
+            tc.lf_stop_atr = 0.35; tc.gr_flow_agree = flow_agree; tc.ts_model = ts_model;
             TrendStrategy s(tc, risk_cfg()); std::vector<Rec> out;
             s.set_signal_callback([&](OrbSignal g, double p, const std::string& w) { out.push_back({g, p, w}); });
             s.reset_session();
@@ -288,6 +290,135 @@ int main() {
         CHECK(run_gr(20005, 20013, 20020, sd).empty(), "gap_or_retest: a gap of 0.05 ATR (< 0.1) sets no side → no trade");
         CHECK(run_gr(20030, 20042, 20045, sd).empty(), "gap_or_retest: a bar that never touches the opening-range high → no trade");
         CHECK(run_gr(19970, 19978, 19985, sd).empty(), "gap_or_retest: a gap DOWN never takes the long retest");
+        {   // ── 2026-11-01 batch: gr_last_entry, sess_cont, ts_model (take / skip) ──
+            // gr_last_entry: the same gap-up day as run_gr, but the retest comes at 12:00 (opening range 20025–20040, quiet above it until then)
+            auto run_gr_at = [&](int hh, int mm0, int last_entry, double& sd) {
+                TrendConfig tc; tc.mode = "gap_or_retest"; tc.tf_min = 5; tc.win_start = 930; tc.win_end = 1555; tc.lf_stop_atr = 0.35; tc.gr_last_entry = last_entry;
+                TrendStrategy s(tc, risk_cfg()); std::vector<Rec> out;
+                s.set_signal_callback([&](OrbSignal g, double p, const std::string& w) { out.push_back({g, p, w}); });
+                s.reset_session();
+                for (int mm = 9 * 60 + 30; mm < 16 * 60; ++mm) bar1(s, -1, mm / 60, mm % 60, 20000, 20001, 19999, 20000, 0.5);
+                s.reset_session(); s.set_day_atr(100.0);
+                const double open = 20030;
+                for (int mm = 0; mm < 15; ++mm) bar1(s, 0, 9, 30 + mm, open, mm == 7 ? open + 10 : open + 1, mm == 3 ? open - 5 : open - 1, open, 0.5);
+                const int t0 = hh * 60 + mm0;
+                for (int mm = 9 * 60 + 45; mm < t0; ++mm) bar1(s, 0, mm / 60, mm % 60, 20050, 20052, 20049, 20050, 0.5);   // never touches the OR high
+                for (int mm = 0; mm < 5; ++mm) bar1(s, 0, (t0 + mm) / 60, (t0 + mm) % 60, 20050, 20052, mm == 2 ? 20038 : 20049, mm == 4 ? 20045 : 20050, 0.5);
+                bar1(s, 0, (t0 + 5) / 60, (t0 + 5) % 60, 20045, 20046, 20044, 20045, 0.5); bar1(s, 0, (t0 + 6) / 60, (t0 + 6) % 60, 20045, 20046, 20044, 20045, 0.5);
+                sd = s.take_stop_dist(); return out;
+            };
+            double sd2 = 0;
+            auto g1 = run_gr_at(12, 0, 1355, sd2);
+            CHECK(g1.size() == 1 && g1[0].sig == OrbSignal::BUY && std::fabs(sd2 - 35.0) < 1e-9, "gr_last_entry 1355 (default): a 12:00 retest is taken, stop 0.35 × ATR");
+            CHECK(run_gr_at(12, 0, 1125, sd2).empty(), "gr_last_entry 1125: the 12:00 retest is after the last entry bar → no trade");
+            CHECK(run_gr_at(11, 25, 1125, sd2).size() == 1, "gr_last_entry 1125: a retest bar starting 11:25 (closing 11:30) still enters");
+            CHECK(run_gr_at(11, 30, 1125, sd2).empty(), "gr_last_entry 1125: a retest bar starting 11:30 does not");
+
+            // sess_cont (eu_close_cont): yesterday flat 20000, ATR 100; the 1-minute closes drift from the 09:30 open to open + mv by 11:29
+            auto run_sc = [&](double mv, double& sd, double vix_chg1 = 0.0, bool vix_known = false) {
+                TrendConfig tc; tc.mode = "sess_cont"; tc.tf_min = 1; tc.win_start = 930; tc.win_end = 1555; tc.sc_at = 1130; tc.sc_min_atr = 0.3; tc.sc_stop_atr = 0.3;
+                tc.vix_size_rise = 0.03; tc.vix_size_fall = -0.03; tc.vix_size_mult = 2;
+                TrendStrategy s(tc, risk_cfg()); std::vector<Rec> out;
+                s.set_signal_callback([&](OrbSignal g, double p, const std::string& w) { out.push_back({g, p, w}); });
+                s.reset_session();
+                for (int mm = 9 * 60 + 30; mm < 16 * 60; ++mm) bar1(s, -1, mm / 60, mm % 60, 20000, 20001, 19999, 20000, 0.5);
+                s.reset_session(); s.set_day_atr(100.0); if (vix_known) s.set_vix(20.0, 0.0, 0.5, true, vix_chg1);
+                const int n = 120;   // 09:30 … 11:29
+                for (int i = 0; i < n; ++i) { const int mm = 9 * 60 + 30 + i; const double c = 20000 + mv * (i + 1) / n, o = 20000 + mv * i / n;
+                    bar1(s, 0, mm / 60, mm % 60, o, std::max(o, c) + 0.25, std::min(o, c) - 0.25, c, 0.5); }
+                for (int mm = 11 * 60 + 30; mm < 11 * 60 + 35; ++mm) bar1(s, 0, mm / 60, mm % 60, 20000 + mv, 20000 + mv + 0.25, 20000 + mv - 0.25, 20000 + mv, 0.5);
+                sd = s.take_stop_dist(); return out;
+            };
+            auto sc1 = run_sc(40.0, sd2);
+            CHECK(sc1.size() == 1 && sc1[0].sig == OrbSignal::BUY && sc1[0].why == "sess_cont_long" && std::fabs(sc1[0].px - 20040.0) < 1e-6 && std::fabs(sd2 - 30.0) < 1e-9,
+                  "sess_cont: +0.4 ATR since the open at the 11:30 close → LONG at that close, stop 0.3 × ATR");
+            auto sc2 = run_sc(-45.0, sd2);
+            CHECK(sc2.size() == 1 && sc2[0].sig == OrbSignal::SELL && sc2[0].why == "sess_cont_short", "sess_cont: −0.45 ATR → SHORT");
+            CHECK(run_sc(20.0, sd2).empty(), "sess_cont: +0.2 ATR < sc_min_atr 0.3 → no trade, and no later decision that day");
+            CHECK(run_sc(40.0, sd2, 0.05, true).empty(), "sess_cont + vix_size_rise: VIX rose 5 % yesterday → skipped");
+            auto sc3 = run_sc(40.0, sd2, -0.05, true);
+            CHECK(sc3.size() == 1, "sess_cont + vix_size_fall: VIX fell 5 % → taken (double size through take_size_mult)");
+
+            // ts_model: a hand-written model file decides the gap retest (take_skip.hpp)
+            const std::string tsdir = std::filesystem::temp_directory_path().string();
+            auto write_model = [&](const std::string& name, const std::string& body) { const std::string pth = tsdir + "/" + name; std::ofstream f(pth); f << body; return pth; };
+            TakeSkipModel tm;
+            CHECK(tm.load(write_model("ts_one_tree.txt", "takeskip v1 t trades 9 verdict PASS\nfeatures move gap\nbase 0.1 shrink 0.5\ntree 0 0.5 -1 0 1 0.2 1 0 -1 -2\n")) && tm.trees.size() == 1
+                  && std::fabs(tm.predict({0.2f, 0.0f}) - 0.6) < 1e-9 && std::fabs(tm.predict({0.9f, 0.1f}) - (-0.4)) < 1e-9
+                  && std::fabs(tm.predict({0.9f, 0.5f}) - (-0.9)) < 1e-9 && std::fabs(tm.predict({std::nanf(""), 0.5f}) - 0.6) < 1e-9,
+                  "take_skip: one depth-2 tree evaluates as the research Gbm (NaN sorts below every threshold)");
+            CHECK(!tm.load(tsdir + "/ts_missing_file.txt") && !tm.ok(), "take_skip: a missing file does not load");
+            const std::string skip_m = write_model("ts_skip.txt", "takeskip v1 g trades 1 verdict PASS\nfeatures move gap\nbase -1 shrink 0.05\n");
+            const std::string take_m = write_model("ts_take.txt", "takeskip v1 g trades 1 verdict PASS\nfeatures move gap\nbase 1 shrink 0.05\n");
+            CHECK(run_gr(20030, 20038, 20045, sd2, false, 0.5, skip_m).empty(), "gap_or_retest + ts_model predicting −1 R → the retest is SKIPPED");
+            CHECK(run_gr(20030, 20038, 20045, sd2, false, 0.5, take_m).size() == 1, "gap_or_retest + ts_model predicting +1 R → taken as before");
+            CHECK(run_gr(20030, 20038, 20045, sd2, false, 0.5, tsdir + "/ts_missing_file.txt").size() == 1, "gap_or_retest + an unloadable ts_model → fail-open, taken");
+        }
+        // gap-side ORB 15 (2026-10-31, orbx15_gap): same prior day (close 20000, ATR 100); range 09:30–09:44, 1-min close beyond it
+        auto run_gorb = [&](double open, const std::vector<double>& after, double& sdist, double gapk = 0.1, double atr = 100.0) {
+            TrendConfig tc; tc.mode = "range_break"; tc.tf_min = 1; tc.rb_from = 930; tc.rb_to = 944; tc.win_start = 930; tc.win_end = 1555;
+            tc.rb_last_entry = 1130; tc.rb_gap_min_atr = gapk; tc.rb_stop_atr = 0.25;
+            TrendStrategy s(tc, risk_cfg()); std::vector<Rec> out;
+            s.set_signal_callback([&](OrbSignal g, double p, const std::string& w) { out.push_back({g, p, w}); if (g == OrbSignal::BUY || g == OrbSignal::SELL) sdist = s.take_stop_dist(); });
+            s.reset_session();
+            for (int mm = 9 * 60 + 30; mm < 16 * 60; ++mm) bar1(s, -1, mm / 60, mm % 60, 20000, 20001, 19999, 20000, 0.5);
+            s.reset_session(); s.set_day_atr(atr);
+            for (int mm = 0; mm < 15; ++mm) bar1(s, 0, 9, 30 + mm, open, open + 5, open - 5, open, 0.5);   // range open-5 .. open+5
+            for (size_t i = 0; i < after.size(); ++i) bar1(s, 0, 9, 45 + (int)i, after[i], after[i] + 1, after[i] - 1, after[i], 0.5);
+            return out;
+        };
+        double gsd = 0;
+        auto go1 = run_gorb(20030, {20031, 20040, 20041}, gsd);
+        CHECK(go1.size() == 1 && go1[0].sig == OrbSignal::BUY && std::fabs(gsd - 25.0) < 1e-9, "gap ORB: gap up + close above the 15-min range → LONG, stop 0.25 × ATR");
+        CHECK(run_gorb(20030, {20031, 20020, 20019}, gsd).empty(), "gap ORB: gap up never takes the downside break");
+        auto go3 = run_gorb(20030, {20031, 20020, 20019, 20031, 20040, 20041}, gsd);
+        CHECK(go3.size() == 1 && go3[0].sig == OrbSignal::BUY, "gap ORB: a skipped wrong-side break does not use up the gap side");
+        CHECK(run_gorb(20005, {20006, 20015, 20016}, gsd).empty(), "gap ORB: gap 0.05 ATR (< 0.1) → no trade");
+        CHECK(run_gorb(20030, {20031, 20040, 20041}, gsd, 0.1, 0.0).empty(), "gap ORB: unknown ATR → no trade");
+        // conviction sizing (2026-11-01): gap ORB with conv_size. Prior close 20000, ATR 100, gap +30 (gap ✓). Overnight open set via an
+        // 18:00 print before the session; the 09:30–09:49 range and 09:49 close decide the other two points.
+        auto run_conv = [&](double on_open, double c949, int& mult) {
+            TrendConfig tc; tc.mode = "range_break"; tc.tf_min = 1; tc.rb_from = 930; tc.rb_to = 944; tc.win_start = 930; tc.win_end = 1555;
+            tc.rb_last_entry = 1130; tc.rb_gap_min_atr = 0.1; tc.rb_stop_atr = 0.25; tc.conv_size = true; tc.conv_mult = 2;
+            TrendStrategy s(tc, risk_cfg()); std::vector<Rec> out; mult = -9;
+            s.set_signal_callback([&](OrbSignal g, double p, const std::string& w) { out.push_back({g, p, w}); if (g == OrbSignal::BUY || g == OrbSignal::SELL) mult = s.take_size_mult(); });
+            s.reset_session();
+            for (int mm = 9 * 60 + 30; mm < 16 * 60; ++mm) bar1(s, -1, mm / 60, mm % 60, 20000, 20001, 19999, 20000, 0.5);
+            s.reset_session(); s.set_day_atr(100.0);
+            if (on_open > 0) bar1(s, -1, 18, 0, on_open, on_open + 1, on_open - 1, on_open, 0.5);              // the 18:00 ET open the evening before
+            const double open = 20030.0;
+            for (int mm = 0; mm < 19; ++mm) bar1(s, 0, 9, 30 + mm, open, open + 5, open - 5, open, 0.5);      // range 20025..20035
+            bar1(s, 0, 9, 49, open, std::max(open + 5, c949), std::min(open - 5, c949), c949, 0.5);           // the 09:49 close decides pos + size
+            const double after[3] = {20036.0, 20045.0, 20046.0};
+            for (int i = 0; i < 3; ++i) bar1(s, 0, 9, 50 + i, after[i], after[i] + 1, after[i] - 1, after[i], 0.5);
+            return out;
+        };
+        int cm = 0;
+        auto cv4 = run_conv(20010.0, 20036.0, cm);   // overnight up (open 20030 > 20010 ✓), close at the range top ✓, |move| 6 ≥ 0.35 × 11 ✓ → score 4
+        CHECK(cv4.size() == 1 && cv4[0].sig == OrbSignal::BUY && cm == 2, "conv_size: score 4 → BUY at double size");
+        auto cv1 = run_conv(0.0, 20026.0, cm);       // no overnight open (0), close at the range bottom (pos ✗), move −4 (big ✗) → score 1
+        CHECK(cv1.empty(), "conv_size: score 1 → no trade");
+        auto cv2 = run_conv(20050.0, 20036.0, cm);   // overnight DOWN ✗, close top ✓, big ✓ → score 3 → base size
+        CHECK(cv2.size() == 1 && cm == 0, "conv_size: score 3 → base size (no multiplier)");
+        // VIX-change sizing (2026-11-01): same gap ORB, conv_size off, vix_size_fall −0.03 ×2, vix_size_rise +0.03
+        auto run_vix = [&](bool known, double chg1, int& mult) {
+            TrendConfig tc; tc.mode = "range_break"; tc.tf_min = 1; tc.rb_from = 930; tc.rb_to = 944; tc.win_start = 930; tc.win_end = 1555;
+            tc.rb_last_entry = 1130; tc.rb_gap_min_atr = 0.1; tc.rb_stop_atr = 0.25; tc.vix_size_fall = -0.03; tc.vix_size_rise = 0.03; tc.vix_size_mult = 2;
+            TrendStrategy s(tc, risk_cfg()); std::vector<Rec> out; mult = -9;
+            s.set_signal_callback([&](OrbSignal g, double p, const std::string& w) { out.push_back({g, p, w}); if (g == OrbSignal::BUY || g == OrbSignal::SELL) mult = s.take_size_mult(); });
+            s.reset_session();
+            for (int mm = 9 * 60 + 30; mm < 16 * 60; ++mm) bar1(s, -1, mm / 60, mm % 60, 20000, 20001, 19999, 20000, 0.5);
+            s.reset_session(); s.set_day_atr(100.0); s.set_vix(18.0, 0.0, 0.5, known, chg1);
+            for (int mm = 0; mm < 15; ++mm) bar1(s, 0, 9, 30 + mm, 20030, 20035, 20025, 20030, 0.5);
+            const double after[3] = {20036.0, 20045.0, 20046.0};
+            for (int i = 0; i < 3; ++i) bar1(s, 0, 9, 45 + i, after[i], after[i] + 1, after[i] - 1, after[i], 0.5);
+            return out;
+        };
+        int vm = 0;
+        CHECK(run_vix(true, -0.05, vm).size() == 1 && vm == 2, "vix sizing: VIX fell 5% → double size");
+        CHECK(run_vix(true, +0.05, vm).empty(), "vix sizing: VIX rose 5% → no trade");
+        CHECK(run_vix(true, +0.01, vm).size() == 1 && vm == 0, "vix sizing: VIX flat → base size (no multiplier)");
+        CHECK(run_vix(false, -0.05, vm).size() == 1 && vm == 0, "vix sizing: VIX unknown → base size, still trades");
         // gr_flow_agree (2026-10-17): the same long needs buyers ahead in the RTH cumulative delta
         CHECK(run_gr(20030, 20038, 20045, sd, true, 0.2).empty(), "gap_or_retest + flow: sellers ahead (RTH delta < 0) → no long");
         auto gf = run_gr(20030, 20038, 20045, sd, true, 0.8);
@@ -393,12 +524,42 @@ int main() {
         CHECK(run_mom(below, false, 99, 0, sd).empty() || run_mom(below, false, 99, 0, sd)[0].sig != OrbSignal::BUY,
               "mom_dir: a straight rise that is still below the 09:30 open → no long");
 
-        // path_dir (2026-10-18, research/preregistered/2026-10-18_path_direction_map.md): ATR 100; yesterday closed 20000; today
-        // opens at `open` and follows `rth` minute closes from 09:30; one look at the 1-minute close ending 10:00
-        auto run_pd = [&](const std::string& src, double open, const std::vector<double>& rth, double& sd) {
-            TrendConfig tc; tc.mode = "path_dir"; tc.tf_min = 1; tc.win_start = 930; tc.win_end = 1555; tc.pd_source = src;
+        // flag5 (2026-11-02, research/ideas/flag5_trend.json): ATR 100, 5-minute bars, flat 20000 from 08:30; from 09:30 a straight
+        //   run of `pole` pts over 30 minutes (the pole), a 25-minute flag of ±2 pts, then a bar closing `brk` pts beyond the flag
+        auto run_f5 = [&](int dir, double pole, double brk, double& sd) {
+            TrendConfig tc; tc.mode = "flag5"; tc.tf_min = 5; tc.win_start = 930; tc.win_end = 1555;
             TrendStrategy s(tc, risk_cfg()); std::vector<Rec> out;
             s.set_signal_callback([&](OrbSignal g, double p, const std::string& w) { out.push_back({g, p, w}); });
+            s.reset_session(); s.set_day_atr(100.0);
+            for (int mm = 8 * 60 + 30; mm < 9 * 60 + 30; ++mm) bar1(s, 0, mm / 60, mm % 60, 20000, 20000.25, 19999.75, 20000, 0.5);
+            std::vector<double> path;
+            for (int i = 0; i < 30; ++i) path.push_back(20000 + dir * pole * (i + 1) / 30.0);                       // 09:30-09:59 pole
+            const double top = 20000 + dir * pole;
+            for (int i = 0; i < 25; ++i) path.push_back(top + ((i % 2) ? 2.0 : -2.0));                              // 10:00-10:24 flag
+            for (int i = 0; i < 5; ++i) path.push_back(top + dir * (2.0 + brk * (i + 1) / 5.0));                    // 10:25-10:29 break
+            for (int i = 0; i < 5; ++i) path.push_back(path.back());                                                  // 10:30 → closes the break bar
+            double prev = 20000; sd = 0;
+            for (size_t i = 0; i < path.size(); ++i) { const int mm = 9 * 60 + 30 + (int)i; const double c = path[i];
+                bar1(s, 0, mm / 60, mm % 60, prev, std::max(prev, c) + 0.25, std::min(prev, c) - 0.25, c, 0.5); prev = c;
+                if (!out.empty() && sd == 0) sd = s.take_stop_dist(); }
+            return out;
+        };
+        auto f5 = run_f5(+1, 60.0, 8.0, sd);
+        CHECK(f5.size() == 1 && f5[0].sig == OrbSignal::BUY && f5[0].why == "flag5_long" && sd > 10.0 && sd < 16.0,
+              "flag5: a 0.6-ATR pole, a tight flag, a close above the flag, above the open and VWAP → LONG once, stop below the flag");
+        f5 = run_f5(-1, 60.0, 8.0, sd);
+        CHECK(f5.size() == 1 && f5[0].sig == OrbSignal::SELL && f5[0].why == "flag5_short", "flag5: the mirror → SHORT");
+        CHECK(run_f5(+1, 6.0, 8.0, sd).empty(), "flag5: a pole under f5_m × ATR (6 < 10 pts) → no trade");
+        CHECK(run_f5(+1, 60.0, -1.0, sd).empty(), "flag5: no close beyond the flag → no trade");
+
+        // path_dir (2026-10-18, research/preregistered/2026-10-18_path_direction_map.md): ATR 100; yesterday closed 20000; today
+        // opens at `open` and follows `rth` minute closes from 09:30; one look at the 1-minute close ending 10:00
+        int pd_units = -1, pd_unit_qty = 0;
+        auto run_pd = [&](const std::string& src, double open, const std::vector<double>& rth, double& sd) {
+            TrendConfig tc; tc.mode = "path_dir"; tc.tf_min = 1; tc.win_start = 930; tc.win_end = 1555; tc.pd_source = src;
+            tc.pd_unit_qty = pd_unit_qty; pd_units = -1;
+            TrendStrategy s(tc, risk_cfg()); std::vector<Rec> out;
+            s.set_signal_callback([&](OrbSignal g, double p, const std::string& w) { out.push_back({g, p, w}); pd_units = s.last_units(); });
             s.reset_session();
             for (int mm = 9 * 60 + 30; mm < 16 * 60; ++mm) bar1(s, -1, mm / 60, mm % 60, 20000, 20000.25, 19999.75, 20000, 0.5);
             s.reset_session(); s.set_day_atr(100.0);
@@ -422,13 +583,91 @@ int main() {
         auto pm = run_pd("mom", 20005, up_small, sd);
         CHECK(pm.size() == 1 && pm[0].sig == OrbSignal::BUY && pm[0].why == "path_dir_long",
               "path_dir mom: no gap, but a straight 45-minute rise above VWAP and the open on a straight path → LONG once");
+        // pd_source "both" (2026-11-01): one entry when either side qualifies; pd_unit_qty × the number of agreeing sides
+        pd_unit_qty = 2;
+        auto pb2 = run_pd("both", 20030, pd_up, sd);
+        CHECK(pb2.size() == 1 && pb2[0].sig == OrbSignal::BUY && pd_units == 4 && std::fabs(sd - 25.0) < 1e-9,
+              "path_dir both: gap up AND a straight 45-min rise → ONE long, 2 sides × 2 = 4 units, stop 0.25 ATR");
+        auto pb1 = run_pd("both", 20005, up_small, sd);
+        CHECK(pb1.size() == 1 && pb1[0].sig == OrbSignal::BUY && pd_units == 2,
+              "path_dir both: no gap, momentum only → one long, 1 side × 2 = 2 units");
+        CHECK(run_pd("both", 20030, zz, sd).empty(), "path_dir both: a choppy path → no trade");
+        auto pbd = run_pd("both", 20030, dn, sd);
+        CHECK(pbd.size() == 1 && pbd[0].sig == OrbSignal::SELL && pd_units == 2,
+              "path_dir both: gap up but a straight fall below the open → the gap side drops out, momentum alone → SHORT, 2 units");
+        pd_unit_qty = 0;
+        auto pb0 = run_pd("both", 20030, pd_up, sd);
+        CHECK(pb0.size() == 1 && pd_units == 0, "path_dir both: pd_unit_qty 0 → last_units 0 (config qty, unchanged behaviour)");
+        // presence trade (2026-11-01, founder: "at least one trade a day"): no path_dir trade at 10:00 → pd_presence_qty contracts in
+        // the direction of the move since the open, stop pd_presence_pts; a qualifying day trades the normal rule instead
+        {
+            auto run_pp = [&](double open, const std::vector<double>& rth, double& sd2, int& units) {
+                TrendConfig tc; tc.mode = "path_dir"; tc.tf_min = 1; tc.win_start = 930; tc.win_end = 1555; tc.pd_source = "both";
+                tc.pd_unit_qty = 2; tc.pd_presence_qty = 1; tc.pd_presence_pts = 10.0; units = -1;
+                TrendStrategy s(tc, risk_cfg()); std::vector<Rec> out;
+                s.set_signal_callback([&](OrbSignal g, double p, const std::string& w) { out.push_back({g, p, w}); units = s.last_units(); });
+                s.reset_session();
+                for (int mm = 9 * 60 + 30; mm < 16 * 60; ++mm) bar1(s, -1, mm / 60, mm % 60, 20000, 20000.25, 19999.75, 20000, 0.5);
+                s.reset_session(); s.set_day_atr(100.0);
+                for (int mm = 8 * 60 + 30; mm < 9 * 60 + 30; ++mm) bar1(s, 0, mm / 60, mm % 60, open, open + 0.25, open - 0.25, open, 0.5);
+                double prev = open; sd2 = 0;
+                for (size_t i = 0; i < rth.size(); ++i) { const int mm = 9 * 60 + 30 + (int)i; const double c = rth[i];
+                    bar1(s, 0, mm / 60, mm % 60, prev, std::max(prev, c) + 0.25, std::min(prev, c) - 0.25, c, 0.5); prev = c;
+                    if (!out.empty() && sd2 == 0) sd2 = s.take_stop_dist(); }
+                return out;
+            };
+            int u = 0; double sd2 = 0;
+            auto p1 = run_pp(20030, zz, sd2, u);   // choppy day: no path_dir trade; 10:00 close 20050 above the 20030 open
+            CHECK(p1.size() == 1 && p1[0].sig == OrbSignal::BUY && p1[0].why == "presence_long" && u == 1 && std::fabs(sd2 - 10.0) < 1e-9,
+                  "presence: a choppy day gives no path_dir trade → ONE presence long, 1 contract, stop 10 pts");
+            auto p2 = run_pp(20030, pd_up, sd2, u);
+            CHECK(p2.size() == 1 && p2[0].why == "path_dir_long" && u == 4 && std::fabs(sd2 - 25.0) < 1e-9,
+                  "presence: a qualifying day trades the path_dir rule (4 units, 0.25 ATR), not the presence trade");
+            std::vector<double> zzd; for (int i = 0; i < 60; ++i) zzd.push_back(20030 + ((i % 2) ? -60.0 : -20.0));
+            auto p3 = run_pp(20030, zzd, sd2, u);
+            CHECK(p3.size() == 1 && p3[0].sig == OrbSignal::SELL && p3[0].why == "presence_short" && u == 1,
+                  "presence: below the open with no path_dir trade → presence SHORT");
+        }
+        // pd_vband_sd (2026-11-01): the entry needs the close beyond VWAP ± k SD on the trade's side
+        {
+            auto run_vb = [&](double k) {
+                TrendConfig tc; tc.mode = "path_dir"; tc.tf_min = 1; tc.win_start = 930; tc.win_end = 1555; tc.pd_source = "mom";
+                tc.pd_vband_sd = k;
+                TrendStrategy s(tc, risk_cfg()); std::vector<Rec> out;
+                s.set_signal_callback([&](OrbSignal g, double p, const std::string& w) { out.push_back({g, p, w}); });
+                s.reset_session();
+                for (int mm = 9 * 60 + 30; mm < 16 * 60; ++mm) bar1(s, -1, mm / 60, mm % 60, 20000, 20000.25, 19999.75, 20000, 0.5);
+                s.reset_session(); s.set_day_atr(100.0);
+                for (int mm = 8 * 60 + 30; mm < 9 * 60 + 30; ++mm) bar1(s, 0, mm / 60, mm % 60, 20005, 20005.25, 20004.75, 20005, 0.5);
+                double prev = 20005;
+                for (size_t i = 0; i < up_small.size(); ++i) { const int mm = 9 * 60 + 30 + (int)i; const double c = up_small[i];
+                    bar1(s, 0, mm / 60, mm % 60, prev, std::max(prev, c) + 0.25, std::min(prev, c) - 0.25, c, 0.5); prev = c; }
+                return out;
+            };
+            CHECK(run_vb(0.5).size() == 1, "path_dir vband: a steady 30-pt rise ends > 0.5 SD above VWAP → trades");
+            CHECK(run_vb(5.0).empty(), "path_dir vband: the same rise is not 5 SD above VWAP → no trade");
+        }
+        // pd_skip_rollwin (2026-11-01): the research roll window — roll Thursday (8 days before the third Friday of the quarter
+        // month) − 3 … + 6 days, by the ET date. Dec 2026: third Friday the 18th → roll Thu the 10th → window Dec 7 … Dec 16.
+        {
+            auto at = [](int y, int m, int d) { struct tm f{}; f.tm_year = y - 1900; f.tm_mon = m - 1; f.tm_mday = d; f.tm_hour = 15;   // 10:00-11:00 ET
+                return (int64_t)timegm(&f) * 1'000'000LL; };
+            CHECK(!TrendStrategy::roll_window_at(at(2026, 12, 6)) && TrendStrategy::roll_window_at(at(2026, 12, 7)) &&
+                  TrendStrategy::roll_window_at(at(2026, 12, 10)) && TrendStrategy::roll_window_at(at(2026, 12, 16)) &&
+                  !TrendStrategy::roll_window_at(at(2026, 12, 17)), "roll window: Dec 2026 = Dec 7 … Dec 16");
+            CHECK(TrendStrategy::roll_window_at(at(2027, 3, 8)) && TrendStrategy::roll_window_at(at(2027, 3, 17)) &&
+                  !TrendStrategy::roll_window_at(at(2027, 3, 18)) && !TrendStrategy::roll_window_at(at(2026, 11, 2)),
+                  "roll window: Mar 2027 (third Friday the 19th) = Mar 8 … Mar 17; an ordinary November day is outside");
+        }
+        auto pg0 = run_pd("gap", 20030, pd_up, sd);
+        CHECK(pg0.size() == 1 && pd_units == 0, "path_dir gap: single source never sets units");
 
         // flag_take (2026-10-20, research/programs/flag_take_opt.cpp, the /flags page's TAKE rule): yesterday RTH flat at 20000, ATR 100,
         // overnight at 20030, today opens 20030 (gap +0.3 ATR). 5-minute chart from 09:30: six drift bars, a three-bar pole to 20090
         // (pole low 20029 → M 61, ≈ 6.9× the average bar, through the overnight high), two flag bars (low 20076, pullback 23 %),
         // registered at the 10:24 close. Then either the first tick above the pole top or the 2m trigger enters.
-        auto run_ft = [&](int variant, double& tgt, double& hint, double gap_open, bool second_flag) {
-            TrendConfig tc; tc.mode = "flag_take"; tc.tf_min = 1; tc.win_start = 930; tc.win_end = 1555; tc.ft_tf = 5;
+        auto run_ft = [&](int variant, double& tgt, double& hint, double gap_open, bool second_flag, double slope_sd = 0.0) {
+            TrendConfig tc; tc.mode = "flag_take"; tc.tf_min = 1; tc.win_start = 930; tc.win_end = 1555; tc.ft_tf = 5; tc.ft_vwap_slope_sd = slope_sd;
             TrendStrategy s(tc, risk_cfg()); std::vector<Rec> out; tgt = hint = 0;
             s.set_signal_callback([&](OrbSignal g, double p, const std::string& w) { out.push_back({g, p, w}); if (g == OrbSignal::BUY) { tgt = s.take_target_px(); hint = s.take_stop_hint(); (void)s.take_stop_dist(); } });
             s.reset_session();
@@ -464,6 +703,11 @@ int main() {
               "flag_take: a lower 2m high, then a 2m close above the previous 2m high under the top → LONG at that 2m close (10:29)");
         auto ft2 = run_ft(0, ft_tgt, ft_hint, 20003, false);
         CHECK(ft2.empty(), "flag_take: the same flag without a gap up (> 0.1 ATR) is not TAKE → no entry");
+        // ft_vwap_slope_sd (2026-11-01, fr_vwd): the flag is armed only when the RTH VWAP rose over the last 30 minutes by ≥ k × its SD
+        auto ft3 = run_ft(0, ft_tgt, ft_hint, 20030, false, 0.01);
+        CHECK(ft3.size() == 1 && ft3[0].why == "flag_take_pole_top", "flag_take + ft_vwap_slope_sd 0.01: the drift up from the open has VWAP rising → armed, entered");
+        auto ft4 = run_ft(0, ft_tgt, ft_hint, 20030, false, 50.0);
+        CHECK(ft4.empty(), "flag_take + ft_vwap_slope_sd 50: a 50-SD rise is impossible → the flag is registered but never armed → no entry");
         // 2026-10-22 tilts (paper only): ft_take=false arms every registered flag; ft_min_pole_atr gates on pole / day ATR (the pole here is
         // 61 pts on a 100-pt ATR = 0.61); ft_flow_max gates on the aggressor-buy share of the two flag bars
         auto run_ft2 = [&](double min_pole, double flow_max, double flag_share) {
@@ -851,6 +1095,126 @@ int main() {
         { std::vector<Rec> o; combo(20000.0, 20050.0, 30.0, true, o);
           CHECK(o.empty(), "hold_combo3: up day closing on its high → no entry even with VIX 30"); }
         (void)DAY;
+    }
+    // ── multi (2026-11-02): pair (path_dir) + cascade (opening_drive) + weak-day (hold) in ONE engine, one position at a time ──
+    {
+        const std::string J = R"({ "mode": "multi", "tf_min": 1, "win_start": 930, "win_end": 1555, "modes": "hold, path_dir,opening_drive",
+            "multi_qty_eval_path_dir": 4, "multi_qty_eval_opening_drive": 2, "multi_qty_eval_hold": 2,
+            "multi_qty_funded_path_dir": 2, "multi_tp_r_path_dir": 1, "multi_tp_r_opening_drive": 3, "multi_tp_r_hold": 0, "multi_stop_hold": 1000,
+            "pd_source": "both", "pd_at": 1000, "pd_min_eff": 0.55, "pd_stop_atr": 0.25, "hold_entry_hhmm": 930, "hold_prev_ibs_max": 0.3, "hold_vix_min": 20 })";
+        TrendConfig mc = TrendConfig::from_json_string(J);
+        CHECK(mc.multi_modes.size() == 3 && mc.multi_modes[0] == "hold" && mc.multi_modes[1] == "path_dir" && mc.multi_qty("path_dir") == 4
+              && mc.multi_qty("hold") == 2 && mc.multi_error().empty(), "multi: parses the mode list (trimmed, in order) and the eval sizes");
+        TrendConfig mf = TrendConfig::from_json_string(J + "");
+        mf.multi_phase = "funded";
+        CHECK(mf.multi_qty("path_dir") == 2 && mf.multi_qty("hold") == 0 && mf.multi_qty("opening_drive") == 0, "multi: funded phase sizes (0 = off)");
+        { TrendConfig e = mc; e.multi_stop["hold"] = 0; CHECK(!e.multi_error().empty(), "multi: hold without multi_stop_hold is refused"); }
+        { TrendConfig e = mc; e.tf_min = 5; CHECK(!e.multi_error().empty(), "multi: tf_min other than 1 is refused"); }
+        { TrendConfig e = mc; e.multi_modes.push_back("flag5"); CHECK(!e.multi_error().empty(), "multi: a mode outside path_dir/opening_drive/hold/gap_or_retest is refused"); }
+        { TrendConfig e = mc; e.multi_phase = "live"; CHECK(!e.multi_error().empty(), "multi: an unknown phase is refused"); }
+        constexpr int64_t DAY = 86400LL * 1'000'000LL;
+        struct Got { OrbSignal sig; std::string why; int units; double stop; double tpr; };
+        // day 1: a weak close (IBS 0.1); day 2: VIX 25, opens 20000 (+0.8 ATR gap over 19920), runs straight up 1 pt / minute
+        auto run_multi = [&](const std::string& phase, std::vector<Got>& got) {
+            TrendConfig tc = mc; tc.multi_phase = phase;
+            OrbConfig rc = risk_cfg(); rc.max_daily_trades = 3;
+            TrendStrategy s(tc, rc);
+            s.set_signal_callback([&](OrbSignal g, double, const std::string& w) {
+                if (g == OrbSignal::BUY || g == OrbSignal::SELL) got.push_back({g, w, s.last_units(), s.take_stop_dist(), s.take_tp_r()}); });
+            s.reset_session(); s.set_day_atr(100.0);
+            for (int m = 0; m <= 390; ++m) { const int tm = 9 * 60 + 30 + m; double p = 20000 + (19920 - 20000) * m / 390.0;
+                if (m == 100) p = 20100; else if (m == 200) p = 19900;
+                for (int k = 0; k < 4; ++k) s.on_tick(OrbTick{at(tm / 60, tm % 60, k * 15), p, 1, k % 2 == 0}); }
+            s.check_eod(15, 55); s.reset_session(); s.set_day_atr(100.0); s.set_vix(25.0, 0.0, 0.9, true);
+            std::vector<double> up; for (int i = 0; i < 60; ++i) up.push_back(20000 + 1.0 * (i + 1));
+            for (size_t i = 0; i < up.size(); ++i) { const int tm = 9 * 60 + 30 + (int)i;
+                for (int k = 0; k < 4; ++k) s.on_tick(OrbTick{at(tm / 60, tm % 60, k * 15) + DAY, up[i], 1, true}); }
+            return s.pos_mode();
+        };
+        { std::vector<Got> g; const std::string pm = run_multi("eval", g);
+          CHECK(g.size() == 1 && g[0].sig == OrbSignal::BUY && pm == "hold" && g[0].units == 2 && std::fabs(g[0].stop - 1000.0) < 1e-9 && g[0].tpr == 0.0,
+                "multi eval: the weak-day hold enters at 09:30 (2 contracts, stop 1000 pts, no target) and blocks the 10:00 pair (one position at a time)"); }
+        // regression (2026-11-02 end-to-end replay, 2020-02-25/26): a day the hold position blocks the cascade's 09:50 entry must not
+        // leave the cascade's stop distance behind for the NEXT day's hold entry (it took a 29-pt stop instead of multi_stop_hold)
+        {
+            TrendConfig tc = mc; tc.drive_market = true; tc.drive_day_atr = true; tc.drive_minutes = 20; tc.drive_min_atr = 0.2;
+            tc.drive_entry_from = 950; tc.drive_entry_to = 955; tc.drive_stop_atr = 0.25;
+            OrbConfig rc = risk_cfg(); rc.max_daily_trades = 3;
+            TrendStrategy s(tc, rc); std::vector<Got> g;
+            s.set_signal_callback([&](OrbSignal sg, double, const std::string& w) {
+                if (sg == OrbSignal::BUY || sg == OrbSignal::SELL) g.push_back({sg, w, s.last_units(), s.take_stop_dist(), s.take_tp_r()}); });
+            auto falling_day = [&](int64_t off) {       // opens 20000, falls 1.5 pt / minute (−30 by 09:50 = 0.3 ATR) to close near its low (IBS ≈ 0)
+                for (int m = 0; m <= 390; ++m) { const int tm = 9 * 60 + 30 + m; const double p = 20000 - 1.5 * m;
+                    for (int k = 0; k < 4; ++k) s.on_tick(OrbTick{at(tm / 60, tm % 60, k * 15) + off, p, 1, false}); }
+                s.check_eod(15, 55);
+                if (!g.empty() && g.back().sig == OrbSignal::BUY) s.notify_trade_filled(OrbSignal::SELL, "eod", 0.0);
+                s.reset_session(); s.set_day_atr(100.0); s.set_vix(25.0, 0.0, 0.9, true); };
+            s.reset_session(); s.set_day_atr(100.0);
+            falling_day(0);                    // day 0: sets up a weak close
+            falling_day(DAY);                  // day 1: hold enters 09:30; at 09:50 the cascade wants SHORT but is blocked
+            falling_day(2 * DAY);              // day 2: hold again
+            bool ok = !g.empty(); for (auto& x : g) if (x.why.rfind("hold", 0) == 0 && std::fabs(x.stop - 1000.0) > 1e-9) ok = false;
+            CHECK(ok && g.size() >= 2, "multi: every hold entry carries multi_stop_hold even after a day the cascade computed a stop it could not use");
+        }
+        { std::vector<Got> g; const std::string pm = run_multi("funded", g);
+          CHECK(g.size() == 1 && g[0].why == "path_dir_long" && pm == "path_dir" && g[0].units == 2 && std::fabs(g[0].stop - 25.0) < 1e-9 && g[0].tpr == 1.0,
+                "multi funded: weak-day off → the 10:00 pair takes the gap-side long (2 contracts, stop 0.25 ATR, 1R target)"); }
+    }
+    // ── multi + gap_or_retest (2026-11-02, funded phase): 5-minute bars built inside multi from the 1-minute stream ──
+    {
+        constexpr int64_t DAY = 86400LL * 1'000'000LL;
+        const std::string J = R"({ "mode": "multi", "tf_min": 1, "win_start": 930, "win_end": 1555, "modes": "path_dir,gap_or_retest",
+            "multi_qty_eval_path_dir": 4, "multi_qty_funded_gap_or_retest": 2, "multi_tp_r_path_dir": 1, "multi_tp_r_gap_or_retest": 0.75,
+            "pd_source": "both", "pd_at": 1000, "pd_min_eff": 0.55, "pd_stop_atr": 0.25, "lf_stop_atr": 0.35, "gr_skip_rollwin": true })";
+        const TrendConfig mc = TrendConfig::from_json_string(J);
+        CHECK(mc.multi_error().empty() && mc.gr_skip_rollwin && mc.multi_tp_r_for("gap_or_retest") == 0.75,
+              "multi: gap_or_retest is an allowed mode; gr_skip_rollwin and its 0.75R target parse");
+        { TrendConfig e = mc; e.conv_size = true; CHECK(!e.multi_error().empty(), "multi: gap_or_retest with conv_size is refused (runs as researched)"); }
+        struct Got { OrbSignal sig; double px; std::string why; int units; double stop; double tpr; };
+        auto b1 = [&](TrendStrategy& s, int64_t off, int h, int m, double o, double hi, double lo, double c) {
+            const double path[4] = {o, hi, lo, c};
+            for (int k = 0; k < 8; ++k) s.on_tick(OrbTick{at(h, m, k * 7) + off, path[std::min(3, k / 2)], 10, k % 2 == 0}); };
+        // the run_gr day: yesterday closed 20000, opens 20030 (+0.3 ATR), opening range 20025-20040, the 09:45-09:49 bar dips to 20038
+        // and closes 20045 → LONG at that bar's close. day0 = days after 2025-04-30 (41 = 2025-06-10, inside the June roll window)
+        auto run = [&](const std::string& phase, int day0, std::vector<Got>& got, bool skip_roll = true, double atr_ref = 0.0) {
+            TrendConfig tc = mc; tc.multi_phase = phase; tc.gr_skip_rollwin = skip_roll; tc.multi_atr_ref = atr_ref;
+            TrendStrategy s(tc, risk_cfg());
+            s.set_signal_callback([&](OrbSignal g, double p, const std::string& w) {
+                if (g == OrbSignal::BUY || g == OrbSignal::SELL) got.push_back({g, p, w, s.last_units(), s.take_stop_dist(), s.take_tp_r()}); });
+            const int64_t y = (day0 - 1) * DAY, d = day0 * DAY;
+            s.reset_session();
+            for (int mm = 9 * 60 + 30; mm < 16 * 60; ++mm) b1(s, y, mm / 60, mm % 60, 20000, 20001, 19999, 20000);
+            s.reset_session(); s.set_day_atr(100.0);
+            for (int mm = 0; mm < 15; ++mm) b1(s, d, 9, 30 + mm, 20030, mm == 7 ? 20040 : 20031, mm == 3 ? 20025 : 20029, 20030);
+            for (int mm = 0; mm < 5; ++mm) b1(s, d, 9, 45 + mm, 20041, 20046, mm == 2 ? 20038 : 20041, mm == 4 ? 20045 : 20042);
+            for (int mm = 50; mm < 56; ++mm) b1(s, d, 9, mm, 20045, 20046, 20044, 20045);
+        };
+        { std::vector<Got> g; run("funded", 0, g);
+          CHECK(g.size() == 1 && g[0].why == "gap_or_retest_long" && g[0].units == 2 && std::fabs(g[0].stop - 35.0) < 1e-9 && g[0].tpr == 0.75
+                && std::fabs(g[0].px - 20045.0) < 1e-9,
+                "multi funded: the gap retest on 5-minute bars built from 1-minute bars → LONG at the 09:45 bar's close, 2 contracts, stop 0.35 ATR, 0.75R"); }
+        { std::vector<Got> g; run("eval", 0, g);
+          CHECK(g.empty(), "multi eval: gap_or_retest has size 0 there → no retest entry (and the 10:00 pair has not fired by 09:55)"); }
+        { std::vector<Got> g; run("funded", 41, g);
+          CHECK(g.empty(), "multi funded: gr_skip_rollwin → no gap retest inside the quarterly roll window (2025-06-10)"); }
+        { std::vector<Got> g; run("funded", 41, g, false);
+          CHECK(g.size() == 1 && g[0].why == "gap_or_retest_long", "multi funded: the same roll-window day trades when gr_skip_rollwin is off"); }
+        // volatility sizing (multi_atr_ref): size × ref / day ATR, nearest contract, ≥ 1; 0 = fixed contracts
+        {
+            TrendConfig v = mc; v.multi_phase = "funded";
+            CHECK(v.multi_units("gap_or_retest", 300.0) == 2, "multi_atr_ref 0 → fixed contracts whatever the ATR");
+            v.multi_atr_ref = 300.0;
+            CHECK(v.multi_units("gap_or_retest", 300.0) == 2 && v.multi_units("gap_or_retest", 600.0) == 1 && v.multi_units("gap_or_retest", 150.0) == 4
+                  && v.multi_units("gap_or_retest", 240.0) == 3 && v.multi_units("gap_or_retest", 2400.0) == 1 && v.multi_units("path_dir", 300.0) == 0,
+                  "multi_atr_ref 300: 2 contracts at ATR 300, 1 at 600, 4 at 150, 3 at 240 (2.5 rounds up), never below 1, a size-0 mode stays 0");
+            CHECK(TrendConfig::from_json_string(R"({ "mode": "multi", "tf_min": 1, "modes": "path_dir", "multi_qty_eval_path_dir": 4, "multi_atr_ref": 307 })").multi_atr_ref == 307.0,
+                  "multi_atr_ref parses");
+            TrendConfig bad = mc; bad.multi_atr_ref = -1; CHECK(!bad.multi_error().empty(), "multi: a negative multi_atr_ref is refused");
+        }
+        { std::vector<Got> g; run("funded", 0, g, true, 200.0);
+          CHECK(g.size() == 1 && g[0].units == 4, "multi funded entry: 2 contracts at ref 200 on a day ATR of 100 → 4 contracts sent"); }
+        { std::vector<Got> g; run("funded", 0, g, true, 50.0);
+          CHECK(g.size() == 1 && g[0].units == 1, "multi funded entry: ref 50 on a day ATR of 100 → 1 contract sent"); }
     }
     // ── hold daily-context filters + multi-day exits (2026-10-11 sweep): IBS, streak, RSI(2), Donchian, hold_days ──
     {
@@ -1949,6 +2313,105 @@ int main() {
         CHECK(ww_run(+1, 20002, 0, sd, why, true, true) == 0, "vwap_wave: skip_fomc_day → no entry on an FOMC decision day");
         CHECK(ww_run(+1, 20002, 0, sd, why, true, false) == 1, "vwap_wave: skip_fomc_day → a normal day still trades");
         CHECK(ww_run(+1, 20002, 0, sd, why, false, true) == 1, "vwap_wave: skip_fomc_day off → an FOMC day trades (default unchanged)");
+    }
+
+    {
+        // vwap_level (2026-10-30, the NY VWAP trend book — research/programs/ny_e2e.cpp): 1-minute bars as 8 ticks of 10 lots; the
+        // harness keeps its own tick VWAP / SD of today's session so the expected stop (level − 0.5 SD) is exact.
+        std::printf("\n[vwap_level]\n");
+        const int64_t DAY = 86'400'000'000LL;
+        struct Vw { double pv = 0, pv2 = 0, v = 0; double vwap() const { return v > 0 ? pv / v : 0; }
+                    double sd() const { const double m = pv / v; return std::sqrt(std::max(0.0, pv2 / v - m * m)); } };
+        // ticks k0 .. 7 of a bar (k0 > 0 = the first ticks were fed by hand)
+        auto vbar = [&](TrendStrategy& s, Vw* w, int day_off, int h, int m, double o, double hi, double lo, double c, int k0 = 0) {
+            const double path[4] = {o, hi, lo, c};
+            for (int k = k0; k < 8; ++k) {
+                const double p = path[std::min(3, k / 2)];
+                s.on_tick(OrbTick{at(h, m, k * 7) + day_off * DAY, p, 10, k % 2 == 0});
+                if (w && h * 60 + m >= 9 * 60 + 30) { w->pv += p * 10; w->pv2 += p * p * 10; w->v += 10; }
+            }
+        };
+        // the engine books a bar on the next minute's first tick, which is already in its session VWAP by then
+        auto first_tick = [&](TrendStrategy& s, Vw& w, int h, int m, double p) {
+            s.on_tick(OrbTick{at(h, m, 0), p, 10, true}); w.pv += p * 10; w.pv2 += p * p * 10; w.v += 10;
+        };
+        auto make = [&](const std::string& cells, std::vector<Rec>& out, double& sd) {
+            TrendConfig tc; tc.mode = "vwap_level"; tc.tf_min = 1; tc.win_start = 930; tc.win_end = 1555; tc.vl_cells = cells;
+            OrbConfig rc = risk_cfg(); rc.max_daily_trades = 5;
+            auto s = std::make_unique<TrendStrategy>(tc, rc);
+            TrendStrategy* sp = s.get();
+            s->set_signal_callback([&out, &sd, sp](OrbSignal g, double p, const std::string& w) { out.push_back({g, p, w}); if (g == OrbSignal::BUY || g == OrbSignal::SELL) sd = sp->take_stop_dist(); });
+            s->reset_session();
+            for (int mm = 9 * 60 + 30; mm < 16 * 60; ++mm) vbar(*s, nullptr, -1, mm / 60, mm % 60, 20000, 20000.25, 19999.75, 20000);   // yesterday: flat, closes 20000
+            s->reset_session(); s->set_day_atr(100.0);
+            return s;
+        };
+        // rising session: close +1 pt/min from `open`; a wick bar at minute `wick_at` (0 = none) dips below VWAP and closes back above
+        auto rising = [&](TrendStrategy& s, Vw& w, double open, int from_min, int to_min, int wick_at, double& wick_close, double& exp_stop) {
+            double prev = open; wick_close = 0; exp_stop = 0; bool pend = false;
+            for (int mm = from_min; mm <= to_min; ++mm) {
+                int k0 = 0;
+                if (pend) {   // the bar after the wick: its first tick books the wick bar — the engine's VWAP / SD then include it
+                    first_tick(s, w, mm / 60, mm % 60, prev); k0 = 1; pend = false;
+                    exp_stop = wick_close - (w.vwap() - 0.5 * w.sd());
+                }
+                if (mm == to_min) { vbar(s, &w, 0, mm / 60, mm % 60, prev, prev + 0.25, prev - 0.25, prev, k0); break; }   // closes the last one
+                const double c = prev + 1.0;
+                if (mm == wick_at) {
+                    const double lo = w.vwap() - 1.0, cl = prev + 0.5;
+                    vbar(s, &w, 0, mm / 60, mm % 60, prev, cl + 0.25, lo, cl, k0); prev = cl; wick_close = cl; pend = true;
+                } else { vbar(s, &w, 0, mm / 60, mm % 60, prev, c + 0.25, prev - 0.25, c, k0); prev = c; }
+            }
+        };
+        std::vector<Rec> out; double sd = 0, wc = 0, es = 0; Vw w;
+        auto s = make("0935:G0:EW,EB", out, sd); rising(*s, w, 20000, 9 * 60 + 30, 9 * 60 + 50, 9 * 60 + 45, wc, es);
+        CHECK(out.size() == 1 && out[0].sig == OrbSignal::BUY && out[0].why == "vwap_level_wick_long" && std::fabs(out[0].px - wc) < 1e-9,
+              "vwap_level: rising VWAP, a wick through VWAP that closes back above → LONG at the wick bar's close (09:35 slot, G0)");
+        CHECK(std::fabs(sd - es) < 1e-6, "vwap_level: stop = the level (VWAP) − 0.5 SD, handed over as the per-trade distance");
+        out.clear(); w = Vw{}; s = make("0935:G0:EW,EB", out, sd); rising(*s, w, 20000, 9 * 60 + 30, 9 * 60 + 50, 0, wc, es);
+        CHECK(out.empty(), "vwap_level: the same rise with no wick → no entry");
+        out.clear(); w = Vw{}; s = make("0935:G0:EW,EB", out, sd);
+        for (int mm = 9 * 60 + 30; mm < 9 * 60 + 45; ++mm) vbar(*s, &w, 0, mm / 60, mm % 60, 20000, 20000.25, 19999.75, 20000);
+        vbar(*s, &w, 0, 9, 45, 20000, 20000.75, 19997, 20000.5); vbar(*s, &w, 0, 9, 46, 20000.5, 20000.75, 20000.25, 20000.5);
+        CHECK(out.empty(), "vwap_level: a wick with no VWAP slope (G0 fails) → no entry");
+        out.clear(); w = Vw{}; s = make("1000:G1:EW", out, sd); rising(*s, w, 20000, 9 * 60 + 30, 9 * 60 + 50, 9 * 60 + 45, wc, es);
+        CHECK(out.empty(), "vwap_level: the 09:35 slot has no cell → the 09:45 wick is ignored");
+        out.clear(); w = Vw{}; s = make("1000:G1:EW", out, sd); rising(*s, w, 20030, 9 * 60 + 30, 10 * 60 + 10, 10 * 60 + 5, wc, es);
+        CHECK(out.size() == 1 && out[0].why == "vwap_level_wick_long" && std::fabs(out[0].px - wc) < 1e-9 && std::fabs(sd - es) < 1e-6,
+              "vwap_level G1: +0.3 ATR gap up, a straight path to 10:00 on the gap side → the 10:05 wick trades");
+        out.clear(); w = Vw{}; s = make("1000:G1:EW", out, sd); rising(*s, w, 20000, 9 * 60 + 30, 10 * 60 + 10, 10 * 60 + 5, wc, es);
+        CHECK(out.empty(), "vwap_level G1: no open gap → the G1 cell stays closed (the same wick, no trade)");
+        // EB: the wick's break, taken on the tick that crosses the wick bar's high + 1 tick
+        out.clear(); w = Vw{}; s = make("0935:G0:EB", out, sd); rising(*s, w, 20000, 9 * 60 + 30, 9 * 60 + 46, 9 * 60 + 45, wc, es);
+        CHECK(out.empty(), "vwap_level EB: the wick bar alone (EW not in the cell) → nothing yet");
+        s->on_tick(OrbTick{at(9, 47, 0), wc, 10, true}); s->on_tick(OrbTick{at(9, 47, 5), wc + 0.5, 10, true});
+        CHECK(out.size() == 1 && out[0].why == "vwap_level_wick_break_long" && std::fabs(out[0].px - (wc + 0.5)) < 1e-9 && sd > es,
+              "vwap_level EB: the next bar trades through the wick high + 1 tick → LONG at that tick, stop from the wick's level");
+        out.clear(); w = Vw{}; s = make("0935:G0:EB", out, sd); rising(*s, w, 20000, 9 * 60 + 30, 9 * 60 + 46, 9 * 60 + 45, wc, es);
+        s->on_tick(OrbTick{at(9, 47, 0), wc - 20.0, 10, false}); s->on_tick(OrbTick{at(9, 47, 5), wc + 0.5, 10, true});
+        CHECK(out.empty(), "vwap_level EB: the wick low gives way first → the pending break is cancelled");
+        // EC: a rise, a four-bar dip that drags EMA 7 under EMA 9, then the recovery bar whose close crosses them back → LONG at that
+        // close (the harness runs the same EMAs to name the bar), stop 0.10 × the prior-day ATR
+        out.clear(); w = Vw{}; s = make("0935:G0:EC", out, sd);
+        std::vector<double> ec; for (int i = 1; i <= 15; ++i) ec.push_back(20000 + i);
+        for (double c : {20012.0, 20009.0, 20006.0, 20003.0, 20010.0, 20014.0, 20018.0, 20022.0}) ec.push_back(c);
+        double e7 = 0, e9 = 0, pd = 0, exp_px = 0, prev = 20000;
+        for (size_t i = 0; i < ec.size(); ++i) {
+            const int mm = 9 * 60 + 30 + (int)i; const double c = ec[i];
+            vbar(*s, &w, 0, mm / 60, mm % 60, prev, std::max(prev, c) + 0.25, std::min(prev, c) - 0.25, c); prev = c;
+            if (i == 0) { e7 = e9 = c; pd = 0; continue; }
+            e7 += (c - e7) * 0.25; e9 += (c - e9) * 0.2; const double d = e7 - e9;
+            if (exp_px == 0 && i >= 5 && d > 0 && pd <= 0) exp_px = c;
+            pd = d;
+        }
+        vbar(*s, &w, 0, 9, 30 + (int)ec.size(), prev, prev + 0.25, prev - 0.25, prev);
+        CHECK(exp_px > 20005 && out.size() == 1 && out[0].why == "vwap_level_ema_cross_long" && std::fabs(out[0].px - exp_px) < 1e-9 && std::fabs(sd - 10.0) < 1e-9,
+              "vwap_level EC: the EMA 7/9 cross after the dip, above a rising VWAP → LONG at that close, stop 0.10 × ATR");
+        out.clear(); w = Vw{}; s = make("0935:G0:EW", out, sd); prev = 20000;
+        for (size_t i = 0; i < ec.size(); ++i) { const int mm = 9 * 60 + 30 + (int)i; const double c = ec[i];
+            vbar(*s, &w, 0, mm / 60, mm % 60, prev, std::max(prev, c) + 0.25, std::min(prev, c) - 0.25, c); prev = c; }
+        vbar(*s, &w, 0, 9, 30 + (int)ec.size(), prev, prev + 0.25, prev - 0.25, prev);
+        CHECK(out.empty(), "vwap_level: the same path with only EW in the cell → the EMA cross alone does not trade");
     }
 
     std::printf(g_fail ? "FAILED (%d)\n" : "ALL PASSED\n", g_fail);

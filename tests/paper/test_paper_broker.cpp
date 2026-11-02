@@ -822,6 +822,29 @@ TEST(stop_dist_sets_stop_and_scales_tp_r) {
     ASSERT_NEAR(b.stop_price(), 20000.25 - 15.0, 1e-9);
 }
 
+// 2026-11-02 trend multi: set_entry_units sizes the NEXT entry and set_tp_r gives it its own R target (0 = none); both are consumed.
+TEST(multi_units_and_tp_r_per_entry) {
+    FakeStore store;
+    OrbConfig cfg = make_cfg(); cfg.tp_r = 1.0; cfg.qty_max = 4;
+    auto b = make_broker(store, cfg);
+    b.on_tick(tick(et_ts(10, 0), 20000.0));
+    b.set_stop_dist(20.0); b.set_entry_units(4); b.set_tp_r(3.0);
+    b.on_signal(OrbSignal::BUY, 20000.0, "multi");
+    b.on_tick(tick(et_ts(10, 0, 1), 20000.0));                  // entry @ 20000.25, 4 contracts
+    b.on_tick(tick(et_ts(10, 0, 5), 20030.0));                  // past 1R (20) — config target would have hit
+    ASSERT(b.in_position());
+    b.on_tick(tick(et_ts(10, 0, 9), 20060.50));                 // 3R → fills AT 20060.25
+    ASSERT(!b.in_position());
+    ASSERT_STREQ(store.trades[0].exit_reason, "take_profit");
+    ASSERT_EQ(store.trades[0].qty, 4);
+    b.on_tick(tick(et_ts(10, 1, 0), 20000.0));
+    b.set_stop_dist(1000.0); b.set_entry_units(2); b.set_tp_r(0.0);
+    b.on_signal(OrbSignal::BUY, 20000.0, "hold");
+    b.on_tick(tick(et_ts(10, 1, 1), 20000.0));
+    b.on_tick(tick(et_ts(10, 1, 5), 20400.0));                  // no target → still in
+    ASSERT(b.in_position());
+}
+
 // set_target_px (2026-10-20, flag_take): an absolute strategy target — a resting limit filled AT the price, exit reason "target";
 // the structural stop (set_stop_hint) is the flag low; the next entry has no target unless given one again.
 TEST(strategy_target_px_fills_at_target) {
