@@ -1,0 +1,4 @@
+{"id":"tb_btc_on_day","name":"Bitcoin's overnight move → NQ 09:30, hold to 15:55","why":"Bitcoin trades through the hours NQ is thin; a risk move priced there overnight may continue in NQ's cash session. Every day (weekends inside Monday's value). Pre-registered 2026-11-02 (research/preregistered/2026-11-02_testA2_btc_preopen_eu.md).","symbol":"NQ","confirm":"ES","pair":"BTCUSDT","to":"2024-12-31","from":"2020-01-06",
+ "params":{"z":[0.01,0.02],"stopk":[0.25,0.5]},
+ "checks":[{"at":"09:30","when":"abs(xr) >= z","dir":"sign(xr)"}],
+ "stop":"stopk*atr","target":"0","flat":"15:55","min_trades":60}
