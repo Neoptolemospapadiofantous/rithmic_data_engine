@@ -1,0 +1,35 @@
+{
+ "id": "gap_go_early",
+ "name": "Gap \u2265 g ATR and the first 5 minutes extend the gap \u2192 follow at 09:35 (wide stop, small target)",
+ "why": "A gap the opening auction extends shows overnight news still being absorbed; the first push continues. Founder 2026-11-01: 'find more high WR trades' (keep mining NQ). Pre-registered research/preregistered/2026-11-01_strong_close_gap_go.md; sealed 2025-26.",
+ "symbol": "NQ",
+ "confirm": "ES",
+ "to": "2024-12-31",
+ "flat": "15:55",
+ "control_pct": 0.99,
+ "control_seeds": 400,
+ "max_trades": 1,
+ "stop": "sk*atr",
+ "target": "tg/sk",
+ "params": {
+  "g": [
+   0.3,
+   0.5
+  ],
+  "sk": [
+   0.3,
+   0.5
+  ],
+  "tg": [
+   0.1,
+   0.2
+  ]
+ },
+ "checks": [
+  {
+   "at": "09:35",
+   "when": "!rollwin && abs(gap) >= g && sign(px - open) == sign(gap) && abs(px - open) >= 0.05",
+   "dir": "sign(gap)"
+  }
+ ]
+}

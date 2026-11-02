@@ -1,0 +1,29 @@
+{
+ "id": "gor_wide",
+ "name": "Gap direction set, then a retest of the opening range",
+ "why": "The overnight gap is repositioning that tends to continue into the cash session (gap-agree cascade). The 15-minute opening range edge holds on the retest. Pre-registered 2026-10-17 (research/preregistered/2026-10-17_direction_sources.md). WIDE-STOP HIGH-WIN-RATE re-spec (founder 2026-11-01: 'find more high WR trades'): same entry, stop 0.4 / 0.5 ATR, target 0.3 / 0.5 R. New id; the base was judged before \u2014 holdout SEEN.",
+ "symbol": "NQ",
+ "confirm": "ES",
+ "params": {
+  "sk": [
+   0.4,
+   0.5
+  ],
+  "rr": [
+   0.3,
+   0.5
+  ]
+ },
+ "scan": {
+  "tf": 5,
+  "from": "09:35",
+  "to": "14:00",
+  "when": "!rollwin && abs(gap) >= 0.1 && ((sign(gap) > 0 && lo(5,1) <= rhi(15) && cl(5,1) > rhi(15)) || (sign(gap) < 0 && hi(5,1) >= rlo(15) && cl(5,1) < rlo(15)))",
+  "dir": "sign(gap)"
+ },
+ "max_trades": 1,
+ "stop": "sk*atr",
+ "target": "rr",
+ "flat": "15:55",
+ "min_trades": 100
+}

@@ -1,0 +1,31 @@
+{
+ "id": "pr_fbo_lvl",
+ "name": "Failed break of yesterday's / overnight high-low (held 1-2 closes), NQ 09:45-14:00",
+ "why": "Stops and breakout orders cluster beyond yesterday's and the overnight extremes; a break that closes beyond but cannot hold two or three bars leaves the breakout buyers trapped, and their exits push price back through the level. Pre-registered 2026-11-02 (research/preregistered/2026-11-02_paste_reversal_range.md) before any run.",
+ "symbol": "NQ",
+ "confirm": "ES",
+ "to": "2024-12-31",
+ "control_pct": 0.99,
+ "control_seeds": 400,
+ "params": {
+  "rr": [
+   1,
+   2
+  ],
+  "sm": [
+   0,
+   1
+  ]
+ },
+ "scan": {
+  "tf": 5,
+  "from": "09:45",
+  "to": "14:00",
+  "when": "((!rollwin && cl(5,1) < ph && (cl(5,2) > ph || cl(5,3) > ph) && cl(5,4) <= ph) || (cl(5,1) < onh && (cl(5,2) > onh || cl(5,3) > onh) && cl(5,4) <= onh)) || ((!rollwin && cl(5,1) > pl && (cl(5,2) < pl || cl(5,3) < pl) && cl(5,4) >= pl) || (cl(5,1) > onl && (cl(5,2) < onl || cl(5,3) < onl) && cl(5,4) >= onl))",
+  "dir": "((!rollwin && cl(5,1) > pl && (cl(5,2) < pl || cl(5,3) < pl) && cl(5,4) >= pl) || (cl(5,1) > onl && (cl(5,2) < onl || cl(5,3) < onl) && cl(5,4) >= onl)) - ((!rollwin && cl(5,1) < ph && (cl(5,2) > ph || cl(5,3) > ph) && cl(5,4) <= ph) || (cl(5,1) < onh && (cl(5,2) > onh || cl(5,3) > onh) && cl(5,4) <= onh))"
+ },
+ "max_trades": 1,
+ "stop": "max(max(0.05*atr, sm*0.15*atr), (((!rollwin && cl(5,1) < ph && (cl(5,2) > ph || cl(5,3) > ph) && cl(5,4) <= ph) || (cl(5,1) < onh && (cl(5,2) > onh || cl(5,3) > onh) && cl(5,4) <= onh))*(max(max(hi(5,1),hi(5,2)),hi(5,3)) - px + 0.02*atr) + ((!rollwin && cl(5,1) > pl && (cl(5,2) < pl || cl(5,3) < pl) && cl(5,4) >= pl) || (cl(5,1) > onl && (cl(5,2) < onl || cl(5,3) < onl) && cl(5,4) >= onl))*(px - min(min(lo(5,1),lo(5,2)),lo(5,3)) + 0.02*atr)))",
+ "target": "rr",
+ "flat": "15:55"
+}

@@ -1,0 +1,9 @@
+{"id": "va_80", "name": "Market Profile 80 % rule: open outside yesterday's value area, two 5m closes back inside → the other side",
+ "why": "An open outside the prior value area that fails to find acceptance leaves the opening-drive buyers (sellers) trapped; once price is back inside the area the path of least resistance is across it to the other edge (Dalton, Market Profile canon; research/preregistered/2026-11-01_value_area.md E2).",
+ "symbol": "NQ", "confirm": "ES", "to": "2024-12-31",
+ "params": {"stopk": [0.25, 0.5], "rr": [0, 2]},
+ "scan": {"tf": 5, "from": "09:35", "to": "13:00",
+          "when": "!rollwin && ((open > pvah && cl(5,1) < pvah && cl(5,2) < pvah && cl(5,1) > pval) || (open < pval && cl(5,1) > pval && cl(5,2) > pval && cl(5,1) < pvah))",
+          "dir": "(open < pval) - (open > pvah)"},
+ "stop": "stopk * atr",
+ "target": "(rr == 0) * ((open > pvah) * (px - pval) + (open < pval) * (pvah - px)) / (stopk * atr) + (rr != 0) * rr", "flat": "15:55"}

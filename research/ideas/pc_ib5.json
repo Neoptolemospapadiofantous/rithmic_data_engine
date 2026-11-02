@@ -1,0 +1,32 @@
+{
+ "id": "pc_ib5",
+ "name": "5m inside-bar breakout after a trending leg",
+ "why": "After an impulse the inside bar is the pause where late buyers wait; its break in the leg's direction triggers their entries plus the stops of faders placed just beyond it. Pre-registered 2026-11-02 (research/preregistered/2026-11-02_paste_continuation.md).",
+ "symbol": "NQ",
+ "confirm": "ES",
+ "to": "2024-12-31",
+ "params": {
+  "m": [
+   0.15,
+   0.3
+  ],
+  "rr": [
+   1.5,
+   2
+  ]
+ },
+ "scan": {
+  "tf": 5,
+  "from": "09:55",
+  "to": "14:30",
+  "when": "!rollwin && ((cl(5,3) - cl(5,7) >= m*atr && cl(5,3) > op(5,3) && hi(5,2) <= hi(5,3) && lo(5,2) >= lo(5,3) && cl(5,1) > hi(5,2) && px > vwap) || (cl(5,7) - cl(5,3) >= m*atr && cl(5,3) < op(5,3) && hi(5,2) <= hi(5,3) && lo(5,2) >= lo(5,3) && cl(5,1) < lo(5,2) && px < vwap))",
+  "dir": "((cl(5,3) - cl(5,7) >= m*atr && cl(5,3) > op(5,3) && hi(5,2) <= hi(5,3) && lo(5,2) >= lo(5,3) && cl(5,1) > hi(5,2) && px > vwap)) - ((cl(5,7) - cl(5,3) >= m*atr && cl(5,3) < op(5,3) && hi(5,2) <= hi(5,3) && lo(5,2) >= lo(5,3) && cl(5,1) < lo(5,2) && px < vwap))"
+ },
+ "max_trades": 2,
+ "stop": "max(0.05*atr, ((cl(5,3) - cl(5,7) >= m*atr && cl(5,3) > op(5,3) && hi(5,2) <= hi(5,3) && lo(5,2) >= lo(5,3) && cl(5,1) > hi(5,2) && px > vwap))*(px - lo(5,2)) + ((cl(5,7) - cl(5,3) >= m*atr && cl(5,3) < op(5,3) && hi(5,2) <= hi(5,3) && lo(5,2) >= lo(5,3) && cl(5,1) < lo(5,2) && px < vwap))*(hi(5,2) - px) + 0.25)",
+ "target": "rr",
+ "flat": "15:55",
+ "min_trades": 100,
+ "control_pct": 0.99,
+ "control_seeds": 400
+}

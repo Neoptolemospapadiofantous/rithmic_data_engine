@@ -1,0 +1,15 @@
+INSTANT-FUNDED, one position a day, ONE account (no re-buy); % of starts
+rules                                                                           k | paid<=1mo <=2mo <=3mo <=6mo <=12mo | blown  open |  1st $     EV | 2025-26: <=2mo <=3mo <=6mo blown EV
+instant 25K (LucidDirect-like): trail $1,000, goal $1,500, 20 %, cap $1,000, k  1 |         8    13    19    25     25 |    55     2 |   1000   +103 |    13    19    25    48   -75
+instant 25K (LucidDirect-like): trail $1,000, goal $1,500, 20 %, cap $1,000, k  2 |         6     6    10    10     10 |    74     1 |   1000    -81 |     6    10    10    75  -234
+instant 25K (LucidDirect-like): trail $1,000, goal $1,500, 20 %, cap $1,000, k  3 |         2     2     2     2      2 |    82     1 |   1000   -159 |     2     2     2    84  -313
+instant 25K, goal $1,500, keep $500 in the account                              1 |         8    13    19    25     25 |    55     2 |   1000   +103 |    13    19    25    48   -75
+instant 25K, goal $1,500, keep $500 in the account                              2 |         6     6    10    10     10 |    74     1 |   1000    -81 |     6    10    10    75  -234
+instant 25K, goal $1,500, keep $500 in the account                              3 |         2     2     2     2      2 |    82     1 |   1000   -159 |     2     2     2    84  -313
+instant 25K, 30 % consistency (looser)                                          1 |        16    35    46    48     48 |    52     1 |   1000   +140 |    35    46    48    40  +147
+instant 25K, 30 % consistency (looser)                                          2 |        11    19    21    21     21 |    70     0 |   1000    -33 |    19    21    21    71  -123
+instant 25K, 30 % consistency (looser)                                          3 |         3     8     8     8      8 |    79     0 |   1000   -122 |     8     8     8    84  -250
+instant 50K (LucidDirect 50K, $515 — over budget): trail $2,000, goal $3,000,   1 |         6    13    14    25     32 |    17    15 |   2000   +846 |    13    14    25    33  +120
+instant 50K (LucidDirect 50K, $515 — over budget): trail $2,000, goal $3,000,   2 |         8    13    19    33     40 |    53     2 |   2000   +376 |    13    19    33    33  +279
+instant 50K (LucidDirect 50K, $515 — over budget): trail $2,000, goal $3,000,   3 |         8     8    11    16     17 |    67     1 |   2000   +124 |     8    11    16    59  -166
+instant 50K (LucidDirect 50K, $515 — over budget): trail $2,000, goal $3,000,   4 |         6     6    10    14     14 |    69     0 |   2000    +97 |     6    10    14    67  -229

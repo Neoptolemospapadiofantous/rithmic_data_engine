@@ -1,0 +1,4 @@
+{"id":"ta_letf_1550_close","name":"Leveraged-ETF close rebalance from 15:50, held to 15:59","why":"Daily-reset leveraged and inverse ETFs (TQQQ/SQQQ …) must buy into the close after an up day and sell after a down day in proportion to today's return; the trades are executed into the close (MOC, imbalances published 15:50), so the flow prints after 15:55. Re-spec of x23_letf_close_1545 held to 15:59. Pre-registered research/preregistered/2026-11-02_testA_letf_news.md.","symbol":"NQ","confirm":"ES","to":"2024-12-31",
+ "params":{"p":[0.5,0.75,1.0]},
+ "checks":[{"at":"15:50","when":"!rollwin && abs(px-pc) >= p*atr","dir":"sign(px-pc)"}],
+ "stop":"0.15*atr","target":"0","flat":"15:59","min_trades":100}

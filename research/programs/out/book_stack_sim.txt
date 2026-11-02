@@ -1,0 +1,29 @@
+Chain of ≤ 4 accounts, fee $100; sessions from the first purchase (21 ≈ 1 month). Trades 2015+ (the take/skip model starts 2015).
+
+=== DAILY 25K (skips on, no size multipliers)
+A  gap retest alone, flat 1→1 (today's baseline) 2015-26  win  48% | paid by 3mo   2%  6mo   7%  12mo  34%  ever  50% | accts 1.59  net/chain   +641  P(net>0)  50% | 1st pay med  202
+A  gap retest alone, flat 1→1 (today's baseline) 2025-26  win  41% | paid by 3mo  17%  6mo  21%  12mo  21%  ever  21% | accts 3.31  net/chain   -230  P(net>0)  21% | 1st pay med   47
+B  + skips (score≤1, VIX rise)                 2015-26  win  52% | paid by 3mo   2%  6mo  10%  12mo  37%  ever  54% | accts 1.20  net/chain   +896  P(net>0)  54% | 1st pay med  192
+B  + skips (score≤1, VIX rise)                 2025-26  win  47% | paid by 3mo   4%  6mo   4%  12mo  25%  ever  25% | accts 1.73  net/chain    +18  P(net>0)  25% | 1st pay med  180
+C  + take/skip model                           2015-26  win  55% | paid by 3mo   2%  6mo   9%  12mo  36%  ever  49% | accts 1.17  net/chain   +763  P(net>0)  49% | 1st pay med  192
+C  + take/skip model                           2025-26  win  50% | paid by 3mo   4%  6mo   4%  12mo  25%  ever  25% | accts 1.73  net/chain    +37  P(net>0)  25% | 1st pay med  180
+D  book: 10:00 pair + gap retest(meta), 2→1    2015-26  win  59% | paid by 3mo   7%  6mo  27%  12mo  52%  ever  60% | accts 1.49  net/chain  +1291  P(net>0)  60% | 1st pay med  138
+D  book: 10:00 pair + gap retest(meta), 2→1    2025-26  win  55% | paid by 3mo  23%  6mo  29%  12mo  29%  ever  29% | accts 3.21  net/chain   -148  P(net>0)  29% | 1st pay med   45
+E  book + 5m flag+slope, 2→1                   2015-26  win  58% | paid by 3mo   7%  6mo  26%  12mo  51%  ever  61% | accts 1.56  net/chain  +1136  P(net>0)  61% | 1st pay med  138
+E  book + 5m flag+slope, 2→1                   2025-26  win  56% | paid by 3mo  23%  6mo  29%  12mo  29%  ever  29% | accts 3.08  net/chain   -148  P(net>0)  29% | 1st pay med   45
+F  E at 3→1                                    2015-26  win  57% | paid by 3mo   9%  6mo  28%  12mo  47%  ever  61% | accts 2.04  net/chain   +939  P(net>0)  60% | 1st pay med  136
+F  E at 3→1                                    2025-26  win  54% | paid by 3mo  35%  6mo  40%  12mo  52%  ever  52% | accts 3.21  net/chain   +114  P(net>0)  50% | 1st pay med   49
+
+=== LUCID 50K (skips on, ×2 multipliers allowed)
+A  gap retest alone, flat 2→2                  2015-26  win  48% | paid by 3mo   0%  6mo   4%  12mo  28%  ever  44% | accts 1.71  net/chain  +1662  P(net>0)  44% | 1st pay med  217
+A  gap retest alone, flat 2→2                  2025-26  win  41% | paid by 3mo   0%  6mo   0%  12mo   0%  ever   0% | accts 3.71  net/chain   -371  P(net>0)   0% | 1st pay med  n/a
+C  gap retest take/skip + sizing, 2→2          2015-26  win  53% | paid by 3mo   4%  6mo  21%  12mo  49%  ever  60% | accts 1.50  net/chain  +3909  P(net>0)  60% | 1st pay med  154
+C  gap retest take/skip + sizing, 2→2          2025-26  win  50% | paid by 3mo   0%  6mo  35%  12mo  69%  ever  69% | accts 1.69  net/chain  +4997  P(net>0)  69% | 1st pay med  126
+D  book pair + gap(meta), 3→2 + sizing         2015-26  win  59% | paid by 3mo  11%  6mo  33%  12mo  55%  ever  68% | accts 1.73  net/chain  +6401  P(net>0)  68% | 1st pay med  130
+D  book pair + gap(meta), 3→2 + sizing         2025-26  win  56% | paid by 3mo  19%  6mo  46%  12mo  83%  ever  83% | accts 2.58  net/chain  +6233  P(net>0)  83% | 1st pay med  121
+E  book + flag, 3→2 + sizing                   2015-26  win  57% | paid by 3mo  13%  6mo  35%  12mo  57%  ever  68% | accts 1.77  net/chain  +6698  P(net>0)  68% | 1st pay med  123
+E  book + flag, 3→2 + sizing                   2025-26  win  55% | paid by 3mo  19%  6mo  56%  12mo  67%  ever  67% | accts 2.77  net/chain  +5888  P(net>0)  67% | 1st pay med  107
+E' book + flag, 3→2 NO multipliers             2015-26  win  58% | paid by 3mo   5%  6mo  29%  12mo  55%  ever  66% | accts 1.29  net/chain  +4780  P(net>0)  66% | 1st pay med  135
+E' book + flag, 3→2 NO multipliers             2025-26  win  56% | paid by 3mo  21%  6mo  54%  12mo  69%  ever  69% | accts 1.65  net/chain  +4605  P(net>0)  69% | 1st pay med   82
+G  book + flag, 5→3 + sizing                   2015-26  win  56% | paid by 3mo  16%  6mo  33%  12mo  51%  ever  56% | accts 2.41  net/chain  +6350  P(net>0)  56% | 1st pay med  104
+G  book + flag, 5→3 + sizing                   2025-26  win  54% | paid by 3mo  19%  6mo  35%  12mo  38%  ever  38% | accts 3.48  net/chain  +6605  P(net>0)  38% | 1st pay med   84

@@ -1,0 +1,98 @@
+MULTIPLE-TESTING AUDIT — NQ/ES strategy research, 2026-09-21 → 2026-10-31
+
+1. EDGE_LAB (data/edge_lab/reports/*.json, = Postgres research_ideas)
+   ideas 468 (NQ/ES/unspecified 466), screen variants summed 10296, ideas with a walk-forward OOS t 444
+   verdicts: FAIL at CONTROLS 203, FAIL at SCREEN 108, FAIL at WALK-FORWARD 83, PASS 56, FAIL — no exit rule passes 8, FAIL at ROBUSTNESS 6, FAIL at RANDOM SKIP 2, FAIL at SHUFFLED LABELS 2
+   OOS t > 2:  94 ideas  (null expectation if all 444 independent and edge-free: 10.10)
+   OOS t > 2.5:  65 ideas  (null expectation if all 444 independent and edge-free: 2.76)
+   OOS t > 3:  38 ideas  (null expectation if all 444 independent and edge-free: 0.60)
+   OOS t > 3.5:  19 ideas  (null expectation if all 444 independent and edge-free: 0.10)
+   OOS t > 4:   7 ideas  (null expectation if all 444 independent and edge-free: 0.01)
+   families of the t > 3 ideas: cascade (09:50 move side) 17; gap retest / gap 10; path x direction / momentum 6; other: cond_trend_nofomc 1; other: cond_trend_none 1; other: cond_trend_vixlow 1; flags 1; other: mobox_sweep_of 1
+   -> the right tail is NOT what independent nulls give (0.6 expected above t 3), but it is ~4 correlated families, not 38 findings.
+
+2. ONE-OFF PROGRAMS + LEDGER (research/README.md, research/preregistered/*.md)
+   pre-registration files 169, README ledger table rows ~416
+   distinct grid sizes quoted (>= 100, deduplicated by size; "candidates" = trades, excluded): 31, summed 429,694 configurations
+     214,227 configurations 2026-10-31_multiple_testing_audit.md
+      55,420 configs        README.md
+      38,880 configs        README.md
+      32,400 configs        README.md
+      31,000 settings       README.md
+      12,000 settings       README.md
+       9,216 combinations   README.md
+       8,144 settings       2026-10-17_momentum_optimize.md
+       5,760 configs        README.md
+       3,332 cells          README.md
+       2,880 combinations   2026-10-17_ema_sweep.md
+       2,816 cells          2026-10-17_ema_sweep.md
+   memory project_prop_account_math.md: tally ~1,240 setups on NQ/ES bars by 2026-10-13 (before edge_lab)
+   research/catalogue/README.md (2026-10-19): 218 ledger/prereg tests, 462 edge_lab ideas, 172 pre-edge_lab studies, 66 desk variants
+   paper fleet (CLAUDE.md): 4,818 forward/replayed strategies + 948 overnight + 12,031 staged combos (+ crypto mirrors, not counted)
+
+3. NUMBER OF INDEPENDENT-ISH HYPOTHESES M
+   low      1,000  one test per study / idea (edge_lab ideas 468 + ledger tests ~330 + pre-edge_lab studies 172 + desk 10);
+                   each idea's own grid paid inside it (walk-forward re-selection or best-of-N already reported)
+   central 10,000  edge_lab ~1,400 (468 ideas x ~3 effective variants of 10,296) + ~1,240 setups (10-13 tally) + paper fleet
+                   ~1,500 effective bases of ~5,800 ids + ~45 one-off grids x ~130 effective cells (~6,000); grids of
+                   neighbouring parameters are strongly correlated, so raw counts overstate M
+   high    350,000  every configuration as independent: 429,694 grid configs + 10,296 edge_lab variants + ~5,800 fleet
+                   + 12,031 combos + 1,240 setups (upper bound — not a realistic effective M)
+   luck bar = expected max |t| of M null tests ~ sqrt(2 ln M); Bonferroni one-sided 5 % critical t = z(0.05/M)
+     low      M   1,000: luck bar 3.72 · Bonferroni/Holm-top t > 3.89 (5 %) / 3.72 (10 %)
+     central  M  10,000: luck bar 4.29 · Bonferroni/Holm-top t > 4.42 (5 %) / 4.26 (10 %)
+     high     M 350,000: luck bar 5.05 · Bonferroni/Holm-top t > 5.13 (5 %) / 5.00 (10 %)
+
+4. READINESS SETUPS — recomputed from data/readiness/reports/*__full.wf_trades.csv (readiness.cpp statistic)
+   setup              mkt  WF n   WF t (scorecard)  holdout n  mean z   t     sealed
+   weak_day_long      NQ    761   1.55 ( 1.55)      63   +0.203   1.96  seen
+   monday_long        NQ    372   1.32 ( 1.32)      48   +0.223   2.51  sealed
+   so_cascade         NQ   2113   2.94 ( 2.94)     209   +0.032   1.22  seen
+   cascade_noon       NQ   3155   1.96 ( 1.96)     299   +0.035   1.67  seen
+   strong_open        NQ    986   2.08 ( 2.08)     129   +0.024   0.71  seen
+   gap_or_retest      NQ   1220   3.93 ( 3.93)     132   +0.015   0.44  sealed
+   gap_breakout       NQ   1268   3.24 ( 3.24)     145   -0.016  -0.54  sealed
+   bdh_opt            NQ   1205   3.40 ( 3.40)     127   +0.009   0.23  sealed
+   flag5_trend        NQ    475   3.20 ( 3.20)      44   -0.016  -0.40  sealed
+   mom_scan_3_pb      NQ   2103   1.91 ( 1.91)     211   +0.050   1.78  sealed
+   bos_ema_gap        NQ   1204   1.15 ( 1.15)     138   +0.014   0.59  sealed
+   ema_cross_vwap     NQ    754   2.18 ( 2.18)     202   +0.045   2.10  seen
+   scalp_m1_1000      NQ    312   2.11 ( 2.11)      50   +0.022   1.67  sealed
+   dir_market         NQ    752   1.06 ( 1.06)     106   +0.018   0.54  sealed
+   pat_3bar           NQ   1461  -0.06 (-0.06)     296   +0.010   0.75  seen
+   es_cascade         ES   1920   2.62 ( 2.62)     211   +0.052   1.90  seen
+   es_weak_day        ES    643   0.97 ( 0.97)      47   +0.240   1.78  seen
+   es_gap_or_retest   ES   1129   1.83 ( 1.83)     129   +0.030   1.06  sealed
+   wave_ldn5          NQ   1198   0.98 ( 0.98)     144   +0.016   0.65  seen
+
+   NQ ATR 2025-26 / 2019-24 (gap_or_retest trade days) = 1.60 — used to scale the path-direction holdout sd
+
+5. CORRECTIONS (one-sided; Holm/BH rank among the M tests treating the unknown rest as weaker — generous to these setups)
+   known p-values used: 454 (edge_lab OOS t of 444 ideas + the named setups)
+   setup                              t         p  low:Bon/Holm/BH10  cent:Bon/Holm/BH10  high:Bon/Holm/BH10   holdout t  p_ho   ho-Bonf(21)  Stouffer t
+   gap_or_retest                   3.93  4.21e-05           Y/Y/Y           n/n/Y           n/n/n      0.44   0.3289           n    3.09
+   pd_gap_1000 (pdm_gap_confirm)   4.26  1.02e-05           Y/Y/Y           n/n/Y           n/n/n      0.96   0.1684           n    3.69
+   pd_mom_1000 (pdm_mom_confirm)   3.36  3.90e-04           n/n/Y           n/n/n           n/n/n      2.45   0.0072           n    4.11
+   weak_day_long (VIX param)       1.55  6.08e-02           n/n/n           n/n/n           n/n/n      1.96   0.0253        seen    2.48
+   monday_long                     1.32  9.35e-02           n/n/n           n/n/n           n/n/n      2.51   0.0060           n    2.71
+   so_cascade                      2.94  1.67e-03           n/n/Y           n/n/n           n/n/n      1.22   0.1110        seen    2.94
+   es_cascade                      2.62  4.40e-03           n/n/Y           n/n/n           n/n/n      1.90   0.0284        seen    3.20
+   flag5_trend                     3.20  6.93e-04           n/n/Y           n/n/n           n/n/n     -0.40   0.6571           n    1.98
+   bdh_opt                         3.40  3.31e-04           n/n/Y           n/n/n           n/n/n      0.23   0.4094           n    2.57
+   VWAP trend book (ny_e2e)        1.88  2.97e-02           n/n/n           n/n/n           n/n/n      -        -            -       -  
+   Bonferroni uses a/M; Holm at the top of the list is the same test; BH at q 10 %. Stouffer = equal-weight combination of the
+   in-sample-era t and the holdout t; compare it to the luck bar only if the holdout is sealed (else it is not independent).
+
+6. FISHER COMBINATION — Bonferroni-adjusted WF p (x central M) and Bonferroni-adjusted holdout p (x 21 looks), sealed only
+   gap_or_retest                  adj p_WF   0.421  adj p_holdout  1.0000  Fisher p  0.7855  -> does not survive
+   pd_gap_1000 (pdm_gap_confirm)  adj p_WF   0.102  adj p_holdout  1.0000  Fisher p  0.3353  -> does not survive
+   pd_mom_1000 (pdm_mom_confirm)  adj p_WF   1.000  adj p_holdout  0.1517  Fisher p  0.4378  -> does not survive
+   monday_long                    adj p_WF   1.000  adj p_holdout  0.1265  Fisher p  0.3881  -> does not survive
+   flag5_trend                    adj p_WF   1.000  adj p_holdout  1.0000  Fisher p  1.0000  -> does not survive
+   bdh_opt                        adj p_WF   1.000  adj p_holdout  1.0000  Fisher p  1.0000  -> does not survive
+
+CAVEATS: (1) "WF t" of the readiness setups is after walk-forward re-selection inside each idea (variant search partly paid),
+but the IDEAS were designed after looking at 2010-26 behaviour maps, so the program-level M still applies. (2) Holdout 2025-26
+was looked at by many related ideas (research/catalogue README "holdout overlap"); "sealed" means only that this spec was cut
+at 2024-12 before its first run. (3) Trades inside a setup overlap days with other setups (gap, cascade, path-direction share
+days), so the families are not independent: the effective number of distinct NY-open direction bets is ~1-2, not 9.

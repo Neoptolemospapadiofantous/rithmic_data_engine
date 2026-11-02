@@ -1,0 +1,85 @@
+sessions with context: 782, candidate bars 14059; A long 86 short 97; A+B long 15 short 24; loc long 165 short 210
+
+test   R | period    n  win%    PF  pts/tr   R/tr      net |  >dir >time
+R1   1.5 | disc    18  27.8  0.45   -8.67 -0.349   -156.0 |  0.26  0.10
+R1   1.5 | conf    19  47.4  1.15    2.02  0.057     38.4 |   nan   nan
+R1   1.5 | coll     2  50.0  2.62   12.56  0.197     25.1 |   nan   nan
+         | disc @1.5pt cost: pts/tr -9.17
+R1   2.0 | disc    18  16.7  0.28  -12.36 -0.532   -222.5 |  0.18  0.03
+R1   2.0 | conf    19  47.4  1.36    4.84  0.187     92.0 |   nan   nan
+R1   2.0 | coll     2  50.0  3.52   19.50  0.447     39.0 |   nan   nan
+         | disc @1.5pt cost: pts/tr -12.86
+R2   1.5 | disc    11  36.4  0.80   -2.77 -0.037    -30.5 |  0.55  0.37
+R2   1.5 | conf     9  55.6  1.12    1.99  0.218     17.9 |   nan   nan
+R2   1.5 | coll     2  50.0  2.62   12.56  0.197     25.1 |   nan   nan
+         | disc @1.5pt cost: pts/tr -3.27
+R2   2.0 | disc    11  18.2  0.46   -8.82 -0.336    -97.0 |  0.34  0.14
+R2   2.0 | conf     9  55.6  1.36    5.89  0.384     53.0 |   nan   nan
+R2   2.0 | coll     2  50.0  3.52   19.50  0.447     39.0 |   nan   nan
+         | disc @1.5pt cost: pts/tr -9.32
+R3   1.5 | disc     0   nan   nan     nan    nan      0.0 |   nan   nan
+R3   1.5 | conf     0   nan   nan     nan    nan      0.0 |   nan   nan
+R3   1.5 | coll     0   nan   nan     nan    nan      0.0 |   nan   nan
+         | disc @1.5pt cost: pts/tr nan
+R3   2.0 | disc     0   nan   nan     nan    nan      0.0 |   nan   nan
+R3   2.0 | conf     0   nan   nan     nan    nan      0.0 |   nan   nan
+R3   2.0 | coll     0   nan   nan     nan    nan      0.0 |   nan   nan
+         | disc @1.5pt cost: pts/tr nan
+R4   1.5 | disc     0   nan   nan     nan    nan      0.0 |   nan   nan
+R4   1.5 | conf     0   nan   nan     nan    nan      0.0 |   nan   nan
+R4   1.5 | coll     0   nan   nan     nan    nan      0.0 |   nan   nan
+         | disc @1.5pt cost: pts/tr nan
+R4   2.0 | disc     0   nan   nan     nan    nan      0.0 |   nan   nan
+R4   2.0 | conf     0   nan   nan     nan    nan      0.0 |   nan   nan
+R4   2.0 | coll     0   nan   nan     nan    nan      0.0 |   nan   nan
+         | disc @1.5pt cost: pts/tr nan
+R5   1.5 | disc     0   nan   nan     nan    nan      0.0 |   nan   nan
+R5   1.5 | conf     0   nan   nan     nan    nan      0.0 |   nan   nan
+R5   1.5 | coll     0   nan   nan     nan    nan      0.0 |   nan   nan
+         | disc @1.5pt cost: pts/tr nan
+R5   2.0 | disc     0   nan   nan     nan    nan      0.0 |   nan   nan
+R5   2.0 | conf     0   nan   nan     nan    nan      0.0 |   nan   nan
+R5   2.0 | coll     0   nan   nan     nan    nan      0.0 |   nan   nan
+         | disc @1.5pt cost: pts/tr nan
+R6   1.5 | disc     0   nan   nan     nan    nan      0.0 |   nan   nan
+R6   1.5 | conf     0   nan   nan     nan    nan      0.0 |   nan   nan
+R6   1.5 | coll     0   nan   nan     nan    nan      0.0 |   nan   nan
+         | disc @1.5pt cost: pts/tr nan
+R6   2.0 | disc     0   nan   nan     nan    nan      0.0 |   nan   nan
+R6   2.0 | conf     0   nan   nan     nan    nan      0.0 |   nan   nan
+R6   2.0 | coll     0   nan   nan     nan    nan      0.0 |   nan   nan
+         | disc @1.5pt cost: pts/tr nan
+R7   1.5 | disc    85  48.2  1.93    5.87  0.078    499.0 |  0.99  1.00
+R7   1.5 | conf    96  30.2  0.92   -1.11 -0.352   -106.1 |   nan   nan
+R7   1.5 | coll     3  33.3  0.08  -48.50 -0.210   -145.5 |   nan   nan
+         | disc @1.5pt cost: pts/tr 5.37
+R7   2.0 | disc    78  39.7  1.47    3.53 -0.015    275.0 |  0.99  1.00
+R7   2.0 | conf    88  26.1  1.02    0.35 -0.319     31.0 |   nan   nan
+R7   2.0 | coll     3  33.3  0.11  -46.92 -0.044   -140.8 |   nan   nan
+         | disc @1.5pt cost: pts/tr 3.03
+R8   1.5 | disc    95  36.8  0.79   -2.50 -0.175   -237.5 |  0.33  0.08
+R8   1.5 | conf    77  41.6  1.06    0.72 -0.069     55.1 |   nan   nan
+R8   1.5 | coll     4  50.0  2.63   13.47  0.199     53.9 |   nan   nan
+         | disc @1.5pt cost: pts/tr -3.00
+R8   2.0 | disc    93  32.3  0.75   -3.31 -0.208   -307.5 |  0.32  0.05
+R8   2.0 | conf    76  36.8  1.11    1.49 -0.029    113.0 |   nan   nan
+R8   2.0 | coll     4  25.0  1.37    5.12 -0.301     20.5 |   nan   nan
+         | disc @1.5pt cost: pts/tr -3.81
+
+verdicts (pass = disc n≥30, net>0, PF≥1.1, >dir≥0.95, >time≥0.95, conf net>0):
+  R1 1.5R: FAIL n<30 net≤0 PF<1.1 dir time
+  R1 2.0R: FAIL n<30 net≤0 PF<1.1 dir time
+  R2 1.5R: FAIL n<30 net≤0 PF<1.1 dir time
+  R2 2.0R: FAIL n<30 net≤0 PF<1.1 dir time
+  R3 1.5R: FAIL n<30 net≤0 dir time conf≤0
+  R3 2.0R: FAIL n<30 net≤0 dir time conf≤0
+  R4 1.5R: FAIL n<30 net≤0 dir time conf≤0
+  R4 2.0R: FAIL n<30 net≤0 dir time conf≤0
+  R5 1.5R: FAIL n<30 net≤0 dir time conf≤0
+  R5 2.0R: FAIL n<30 net≤0 dir time conf≤0
+  R6 1.5R: FAIL n<30 net≤0 dir time conf≤0
+  R6 2.0R: FAIL n<30 net≤0 dir time conf≤0
+  R7 1.5R: FAIL conf≤0
+  R7 2.0R: PASS
+  R8 1.5R: FAIL net≤0 PF<1.1 dir time
+  R8 2.0R: FAIL net≤0 PF<1.1 dir time

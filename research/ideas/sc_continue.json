@@ -1,0 +1,35 @@
+{
+ "id": "sc_continue",
+ "name": "Yesterday closed in its top (bottom) fifth after a \u2265 0.5 ATR move \u2192 same direction at 09:30 (wide stop, small target)",
+ "why": "A close at the extreme after a big day is unfinished institutional demand that continues into the next open. Founder 2026-11-01: 'find more high WR trades' (keep mining NQ). Pre-registered research/preregistered/2026-11-01_strong_close_gap_go.md; sealed 2025-26.",
+ "symbol": "NQ",
+ "confirm": "ES",
+ "to": "2024-12-31",
+ "flat": "15:55",
+ "control_pct": 0.99,
+ "control_seeds": 400,
+ "max_trades": 1,
+ "stop": "sk*atr",
+ "target": "tg/sk",
+ "params": {
+  "r": [
+   0.5,
+   1.0
+  ],
+  "sk": [
+   0.5,
+   0.75
+  ],
+  "tg": [
+   0.15,
+   0.25
+  ]
+ },
+ "checks": [
+  {
+   "at": "09:30",
+   "when": "!rollwin && ((pibs >= 0.8 && pret >= r) || (pibs <= 0.2 && pret <= -r))",
+   "dir": "(pibs >= 0.8 && pret >= r) - (pibs <= 0.2 && pret <= -r)"
+  }
+ ]
+}

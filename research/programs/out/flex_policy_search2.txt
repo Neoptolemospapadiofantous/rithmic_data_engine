@@ -1,0 +1,10 @@
+policy                                       | 2019-24                                                            | 2025-26
+baseline 1/leg all5                          | <=2mo   3 <=3mo  16 <=6mo  50 <=12mo  74 | gone  20 | EV $+495     | <=2mo  16 <=3mo  25 <=6mo  52 <=12mo  52 | gone  17 | EV $+382
+balanced: eval 2 top3, funded 1              | <=2mo   8 <=3mo  28 <=6mo  48 <=12mo  61 | gone  36 | EV $+246     | <=2mo  24 <=3mo  38 <=6mo  54 <=12mo  54 | gone  17 | EV $+353
+P1 two accounts day one (balanced)           | <=2mo   7 <=3mo  21 <=6mo  39 <=12mo  52 | gone  48 | EV $+nan     | <=2mo  24 <=3mo  38 <=6mo  52 <=12mo  52 | gone  48 | EV $+nan
+P2 second account 21 sessions later          | <=2mo   7 <=3mo  24 <=6mo  42 <=12mo  55 | gone  45 | EV $+nan     | <=2mo  24 <=3mo  41 <=6mo  52 <=12mo  52 | gone  48 | EV $+nan
+P3 house-money eval sizing 1→2→3 (top3)      | <=2mo   3 <=3mo  10 <=6mo  42 <=12mo  68 | gone  24 | EV $+298     | <=2mo  11 <=3mo  22 <=6mo  43 <=12mo  49 | gone  21 | EV $+195
+P4 dd-scaled eval 3/1 (top3)                 | <=2mo  11 <=3mo  26 <=6mo  48 <=12mo  60 | gone  38 | EV $+230     | <=2mo  16 <=3mo  25 <=6mo  46 <=12mo  46 | gone  24 | EV $+227
+P5 funded 2/leg until 5 wins (balanced)      | <=2mo   7 <=3mo  19 <=6mo  33 <=12mo  44 | gone  54 | EV $+245     | <=2mo  13 <=3mo  16 <=6mo  16 <=12mo  16 | gone  67 | EV $ +64
+P6 + ES mirrors (balanced)                   | <=2mo  13 <=3mo  27 <=6mo  40 <=12mo  52 | gone  47 | EV $+162     | <=2mo  21 <=3mo  37 <=6mo  46 <=12mo  46 | gone  40 | EV $+275
+P7 model-magnitude gor size (balanced)       | <=2mo  10 <=3mo  27 <=6mo  45 <=12mo  60 | gone  39 | EV $+213     | <=2mo  24 <=3mo  38 <=6mo  54 <=12mo  54 | gone  21 | EV $+320

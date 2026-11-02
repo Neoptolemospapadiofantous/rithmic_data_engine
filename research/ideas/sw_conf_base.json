@@ -1,0 +1,32 @@
+{
+ "id": "sw_conf_base",
+ "name": "Liquidity sweep & reclaim fade, NQ 09:35-12:00 \u2014 no confluence (reference)",
+ "why": "Stops cluster beyond known levels (prior day, overnight, Asia, London, 09:30-09:35 range); a 5-min bar that runs them and closes back inside traps the breakout aggressors, whose exits push price back. Confluence is meant to pick the sweeps where the fade has help. Pre-registered 2026-11-02 (research/preregistered/2026-11-02_sweep_confluence.md) before any run.",
+ "symbol": "NQ",
+ "confirm": "ES",
+ "to": "2024-12-31",
+ "control_pct": 0.99,
+ "control_seeds": 400,
+ "params": {
+  "sm": [
+   1,
+   0
+  ],
+  "tm": [
+   1,
+   2,
+   0
+  ]
+ },
+ "scan": {
+  "tf": 5,
+  "from": "09:35",
+  "to": "12:00",
+  "when": "1",
+  "dir": "((!rollwin && lo(5,1) < pl && cl(5,1) > pl) || (lo(5,1) < onl && cl(5,1) > onl) || (lo(5,1) < wlo(20,0,3,0) && cl(5,1) > wlo(20,0,3,0)) || (lo(5,1) < wlo(3,0,8,30) && cl(5,1) > wlo(3,0,8,30)) || (lo(5,1) < wlo(9,30,9,35) && cl(5,1) > wlo(9,30,9,35))) - ((!rollwin && hi(5,1) > ph && cl(5,1) < ph) || (hi(5,1) > onh && cl(5,1) < onh) || (hi(5,1) > whi(20,0,3,0) && cl(5,1) < whi(20,0,3,0)) || (hi(5,1) > whi(3,0,8,30) && cl(5,1) < whi(3,0,8,30)) || (hi(5,1) > whi(9,30,9,35) && cl(5,1) < whi(9,30,9,35)))"
+ },
+ "max_trades": 1,
+ "stop": "(sm*max(0.05*atr, (((!rollwin && lo(5,1) < pl && cl(5,1) > pl) || (lo(5,1) < onl && cl(5,1) > onl) || (lo(5,1) < wlo(20,0,3,0) && cl(5,1) > wlo(20,0,3,0)) || (lo(5,1) < wlo(3,0,8,30) && cl(5,1) > wlo(3,0,8,30)) || (lo(5,1) < wlo(9,30,9,35) && cl(5,1) > wlo(9,30,9,35))) - ((!rollwin && hi(5,1) > ph && cl(5,1) < ph) || (hi(5,1) > onh && cl(5,1) < onh) || (hi(5,1) > whi(20,0,3,0) && cl(5,1) < whi(20,0,3,0)) || (hi(5,1) > whi(3,0,8,30) && cl(5,1) < whi(3,0,8,30)) || (hi(5,1) > whi(9,30,9,35) && cl(5,1) < whi(9,30,9,35))) > 0)*(px - lo(5,1)) + (((!rollwin && lo(5,1) < pl && cl(5,1) > pl) || (lo(5,1) < onl && cl(5,1) > onl) || (lo(5,1) < wlo(20,0,3,0) && cl(5,1) > wlo(20,0,3,0)) || (lo(5,1) < wlo(3,0,8,30) && cl(5,1) > wlo(3,0,8,30)) || (lo(5,1) < wlo(9,30,9,35) && cl(5,1) > wlo(9,30,9,35))) - ((!rollwin && hi(5,1) > ph && cl(5,1) < ph) || (hi(5,1) > onh && cl(5,1) < onh) || (hi(5,1) > whi(20,0,3,0) && cl(5,1) < whi(20,0,3,0)) || (hi(5,1) > whi(3,0,8,30) && cl(5,1) < whi(3,0,8,30)) || (hi(5,1) > whi(9,30,9,35) && cl(5,1) < whi(9,30,9,35))) < 0)*(hi(5,1) - px) + 0.02*atr) + (1-sm)*0.2*atr)",
+ "target": "(tm > 0)*tm + (tm == 0)*max(1, (((!rollwin && lo(5,1) < pl && cl(5,1) > pl) || (lo(5,1) < onl && cl(5,1) > onl) || (lo(5,1) < wlo(20,0,3,0) && cl(5,1) > wlo(20,0,3,0)) || (lo(5,1) < wlo(3,0,8,30) && cl(5,1) > wlo(3,0,8,30)) || (lo(5,1) < wlo(9,30,9,35) && cl(5,1) > wlo(9,30,9,35))) - ((!rollwin && hi(5,1) > ph && cl(5,1) < ph) || (hi(5,1) > onh && cl(5,1) < onh) || (hi(5,1) > whi(20,0,3,0) && cl(5,1) < whi(20,0,3,0)) || (hi(5,1) > whi(3,0,8,30) && cl(5,1) < whi(3,0,8,30)) || (hi(5,1) > whi(9,30,9,35) && cl(5,1) < whi(9,30,9,35))))*(vwap - px)/(sm*max(0.05*atr, (((!rollwin && lo(5,1) < pl && cl(5,1) > pl) || (lo(5,1) < onl && cl(5,1) > onl) || (lo(5,1) < wlo(20,0,3,0) && cl(5,1) > wlo(20,0,3,0)) || (lo(5,1) < wlo(3,0,8,30) && cl(5,1) > wlo(3,0,8,30)) || (lo(5,1) < wlo(9,30,9,35) && cl(5,1) > wlo(9,30,9,35))) - ((!rollwin && hi(5,1) > ph && cl(5,1) < ph) || (hi(5,1) > onh && cl(5,1) < onh) || (hi(5,1) > whi(20,0,3,0) && cl(5,1) < whi(20,0,3,0)) || (hi(5,1) > whi(3,0,8,30) && cl(5,1) < whi(3,0,8,30)) || (hi(5,1) > whi(9,30,9,35) && cl(5,1) < whi(9,30,9,35))) > 0)*(px - lo(5,1)) + (((!rollwin && lo(5,1) < pl && cl(5,1) > pl) || (lo(5,1) < onl && cl(5,1) > onl) || (lo(5,1) < wlo(20,0,3,0) && cl(5,1) > wlo(20,0,3,0)) || (lo(5,1) < wlo(3,0,8,30) && cl(5,1) > wlo(3,0,8,30)) || (lo(5,1) < wlo(9,30,9,35) && cl(5,1) > wlo(9,30,9,35))) - ((!rollwin && hi(5,1) > ph && cl(5,1) < ph) || (hi(5,1) > onh && cl(5,1) < onh) || (hi(5,1) > whi(20,0,3,0) && cl(5,1) < whi(20,0,3,0)) || (hi(5,1) > whi(3,0,8,30) && cl(5,1) < whi(3,0,8,30)) || (hi(5,1) > whi(9,30,9,35) && cl(5,1) < whi(9,30,9,35))) < 0)*(hi(5,1) - px) + 0.02*atr) + (1-sm)*0.2*atr))",
+ "flat": "15:55"
+}

@@ -1,0 +1,28 @@
+{
+ "id": "pc_engulf_lvl",
+ "name": "engulf 5m candle at a key level, with the trend",
+ "why": "A rejection candle at a level the market remembers (prior-day / overnight H/L/C, VWAP, opening range, round 100) in the trend's direction marks where pullback sellers ran out and the trend's buyers re-entered. Pre-registered 2026-11-02 (research/preregistered/2026-11-02_paste_continuation.md).",
+ "symbol": "NQ",
+ "confirm": "ES",
+ "to": "2024-12-31",
+ "params": {
+  "tr": [
+   0,
+   1
+  ]
+ },
+ "scan": {
+  "tf": 5,
+  "from": "09:45",
+  "to": "14:30",
+  "when": "!rollwin && (((cl(5,2) < op(5,2) && cl(5,1) > op(5,1) && cl(5,1) >= op(5,2) && op(5,1) <= cl(5,2)) && ((min(lo(5,1), lo(5,2)) <= ph + 0.03*atr && cl(5,1) > ph) + (min(lo(5,1), lo(5,2)) <= pl + 0.03*atr && cl(5,1) > pl) + (min(lo(5,1), lo(5,2)) <= pc + 0.03*atr && cl(5,1) > pc) + (min(lo(5,1), lo(5,2)) <= onh + 0.03*atr && cl(5,1) > onh) + (min(lo(5,1), lo(5,2)) <= onl + 0.03*atr && cl(5,1) > onl) + (min(lo(5,1), lo(5,2)) <= vwap + 0.03*atr && cl(5,1) > vwap) + (min(lo(5,1), lo(5,2)) <= rhi(30) + 0.03*atr && cl(5,1) > rhi(30)) + (min(lo(5,1), lo(5,2)) <= rlo(30) + 0.03*atr && cl(5,1) > rlo(30)) + (min(lo(5,1), lo(5,2)) <= floor(cl(5,1)/100)*100 + 0.03*atr && cl(5,1) > floor(cl(5,1)/100)*100)) > 0 && ((tr == 0)*(px > open && px > vwap) + (tr == 1)*(gap >= 0.1)) > 0) || ((cl(5,2) > op(5,2) && cl(5,1) < op(5,1) && cl(5,1) <= op(5,2) && op(5,1) >= cl(5,2)) && ((max(hi(5,1), hi(5,2)) >= ph - 0.03*atr && cl(5,1) < ph) + (max(hi(5,1), hi(5,2)) >= pl - 0.03*atr && cl(5,1) < pl) + (max(hi(5,1), hi(5,2)) >= pc - 0.03*atr && cl(5,1) < pc) + (max(hi(5,1), hi(5,2)) >= onh - 0.03*atr && cl(5,1) < onh) + (max(hi(5,1), hi(5,2)) >= onl - 0.03*atr && cl(5,1) < onl) + (max(hi(5,1), hi(5,2)) >= vwap - 0.03*atr && cl(5,1) < vwap) + (max(hi(5,1), hi(5,2)) >= rhi(30) - 0.03*atr && cl(5,1) < rhi(30)) + (max(hi(5,1), hi(5,2)) >= rlo(30) - 0.03*atr && cl(5,1) < rlo(30)) + (max(hi(5,1), hi(5,2)) >= ceil(cl(5,1)/100)*100 - 0.03*atr && cl(5,1) < ceil(cl(5,1)/100)*100)) > 0 && ((tr == 0)*(px < open && px < vwap) + (tr == 1)*(gap <= -0.1)) > 0))",
+  "dir": "(((cl(5,2) < op(5,2) && cl(5,1) > op(5,1) && cl(5,1) >= op(5,2) && op(5,1) <= cl(5,2)) && ((min(lo(5,1), lo(5,2)) <= ph + 0.03*atr && cl(5,1) > ph) + (min(lo(5,1), lo(5,2)) <= pl + 0.03*atr && cl(5,1) > pl) + (min(lo(5,1), lo(5,2)) <= pc + 0.03*atr && cl(5,1) > pc) + (min(lo(5,1), lo(5,2)) <= onh + 0.03*atr && cl(5,1) > onh) + (min(lo(5,1), lo(5,2)) <= onl + 0.03*atr && cl(5,1) > onl) + (min(lo(5,1), lo(5,2)) <= vwap + 0.03*atr && cl(5,1) > vwap) + (min(lo(5,1), lo(5,2)) <= rhi(30) + 0.03*atr && cl(5,1) > rhi(30)) + (min(lo(5,1), lo(5,2)) <= rlo(30) + 0.03*atr && cl(5,1) > rlo(30)) + (min(lo(5,1), lo(5,2)) <= floor(cl(5,1)/100)*100 + 0.03*atr && cl(5,1) > floor(cl(5,1)/100)*100)) > 0 && ((tr == 0)*(px > open && px > vwap) + (tr == 1)*(gap >= 0.1)) > 0)) - (((cl(5,2) > op(5,2) && cl(5,1) < op(5,1) && cl(5,1) <= op(5,2) && op(5,1) >= cl(5,2)) && ((max(hi(5,1), hi(5,2)) >= ph - 0.03*atr && cl(5,1) < ph) + (max(hi(5,1), hi(5,2)) >= pl - 0.03*atr && cl(5,1) < pl) + (max(hi(5,1), hi(5,2)) >= pc - 0.03*atr && cl(5,1) < pc) + (max(hi(5,1), hi(5,2)) >= onh - 0.03*atr && cl(5,1) < onh) + (max(hi(5,1), hi(5,2)) >= onl - 0.03*atr && cl(5,1) < onl) + (max(hi(5,1), hi(5,2)) >= vwap - 0.03*atr && cl(5,1) < vwap) + (max(hi(5,1), hi(5,2)) >= rhi(30) - 0.03*atr && cl(5,1) < rhi(30)) + (max(hi(5,1), hi(5,2)) >= rlo(30) - 0.03*atr && cl(5,1) < rlo(30)) + (max(hi(5,1), hi(5,2)) >= ceil(cl(5,1)/100)*100 - 0.03*atr && cl(5,1) < ceil(cl(5,1)/100)*100)) > 0 && ((tr == 0)*(px < open && px < vwap) + (tr == 1)*(gap <= -0.1)) > 0))"
+ },
+ "max_trades": 2,
+ "stop": "max(0.05*atr, (((cl(5,2) < op(5,2) && cl(5,1) > op(5,1) && cl(5,1) >= op(5,2) && op(5,1) <= cl(5,2)) && ((min(lo(5,1), lo(5,2)) <= ph + 0.03*atr && cl(5,1) > ph) + (min(lo(5,1), lo(5,2)) <= pl + 0.03*atr && cl(5,1) > pl) + (min(lo(5,1), lo(5,2)) <= pc + 0.03*atr && cl(5,1) > pc) + (min(lo(5,1), lo(5,2)) <= onh + 0.03*atr && cl(5,1) > onh) + (min(lo(5,1), lo(5,2)) <= onl + 0.03*atr && cl(5,1) > onl) + (min(lo(5,1), lo(5,2)) <= vwap + 0.03*atr && cl(5,1) > vwap) + (min(lo(5,1), lo(5,2)) <= rhi(30) + 0.03*atr && cl(5,1) > rhi(30)) + (min(lo(5,1), lo(5,2)) <= rlo(30) + 0.03*atr && cl(5,1) > rlo(30)) + (min(lo(5,1), lo(5,2)) <= floor(cl(5,1)/100)*100 + 0.03*atr && cl(5,1) > floor(cl(5,1)/100)*100)) > 0 && ((tr == 0)*(px > open && px > vwap) + (tr == 1)*(gap >= 0.1)) > 0))*(px - min(lo(5,1), lo(5,2))) + (((cl(5,2) > op(5,2) && cl(5,1) < op(5,1) && cl(5,1) <= op(5,2) && op(5,1) >= cl(5,2)) && ((max(hi(5,1), hi(5,2)) >= ph - 0.03*atr && cl(5,1) < ph) + (max(hi(5,1), hi(5,2)) >= pl - 0.03*atr && cl(5,1) < pl) + (max(hi(5,1), hi(5,2)) >= pc - 0.03*atr && cl(5,1) < pc) + (max(hi(5,1), hi(5,2)) >= onh - 0.03*atr && cl(5,1) < onh) + (max(hi(5,1), hi(5,2)) >= onl - 0.03*atr && cl(5,1) < onl) + (max(hi(5,1), hi(5,2)) >= vwap - 0.03*atr && cl(5,1) < vwap) + (max(hi(5,1), hi(5,2)) >= rhi(30) - 0.03*atr && cl(5,1) < rhi(30)) + (max(hi(5,1), hi(5,2)) >= rlo(30) - 0.03*atr && cl(5,1) < rlo(30)) + (max(hi(5,1), hi(5,2)) >= ceil(cl(5,1)/100)*100 - 0.03*atr && cl(5,1) < ceil(cl(5,1)/100)*100)) > 0 && ((tr == 0)*(px < open && px < vwap) + (tr == 1)*(gap <= -0.1)) > 0))*(max(hi(5,1), hi(5,2)) - px) + 0.25)",
+ "target": "1.5",
+ "flat": "15:55",
+ "min_trades": 100,
+ "control_pct": 0.99,
+ "control_seeds": 400
+}

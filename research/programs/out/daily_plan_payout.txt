@@ -1,0 +1,37 @@
+sessions 20110103 → 20261015 (3717); pair trades 769 (mom 362, gap 495), presence days 1345; 21 sessions ≈ 1 month; % of starts paid within …
+
+A. THE PLAN: 10:00 pair 1R, 2 MNQ flat, WITHOUT the presence trade — one account
+starts         n  1 mo  2 mo  3 mo  4 mo  6 mo  9 mo 12 mo | eval fail  blown  open | median (paid) accts
+2011-26      740     0     0     1     2     4    11    15 |        16     11    58 |        162 ses   1.0
+2019-26      357     0     1     3     4     9    22    32 |        32     22    13 |        162 ses   1.0
+2025-26       63     0     3    14    17    17    24    24 |        25     41    10 |         59 ses   1.0
+
+B. THE PLAN as configured: + the 1-MNQ presence trade every other session (2020+ only, where the presence file exists)
+starts         n  1 mo  2 mo  3 mo  4 mo  6 mo  9 mo 12 mo | eval fail  blown  open | median (paid) accts
+2011-26      308     0     1     2     4    10    26    31 |        42     23     4 |        146 ses   1.0
+2019-26      308     0     1     2     4    10    26    31 |        42     23     4 |        146 ses   1.0
+2025-26       63     0     3    11    14    14    24    24 |        24     43    10 |         67 ses   1.0
+
+C. The plan, re-buying the account after a failure (chain of up to 4 accounts, 12 months)
+starts         n  1 mo  2 mo  3 mo  4 mo  6 mo  9 mo 12 mo | eval fail  blown  open | median (paid) accts
+2011-26      740     0     0     1     2     4    12    19 |         0      0    81 |        173 ses   1.5
+2019-26      357     0     1     3     4     9    25    40 |         0      0    60 |        173 ses   2.0
+2025-26       63     0     3    14    17    17    24    24 |         0      0    76 |         59 ses   2.6
+
+D. The pair at 1 MNQ (half size) — one account
+starts         n  1 mo  2 mo  3 mo  4 mo  6 mo  9 mo 12 mo | eval fail  blown  open | median (paid) accts
+2011-26      740     0     0     0     0     0     1     4 |         0      0    96 |        214 ses   1.0
+2019-26      357     0     0     0     0     0     3     7 |         0      0    93 |        214 ses   1.0
+2025-26       63     0     0     0     0     0     0     6 |         0      0    94 |        244 ses   1.0
+
+E. ALTERNATIVE: gap retest 2R, retests by 11:30 + take/skip model, 1 MNQ (714 trades) — one account
+starts         n  1 mo  2 mo  3 mo  4 mo  6 mo  9 mo 12 mo | eval fail  blown  open | median (paid) accts
+2011-26      740     0     0     1     1     4    14    21 |        12      5    61 |        170 ses   1.0
+2019-26      357     0     0     1     3     9    29    44 |        25     11    20 |        170 ses   1.0
+2025-26       63     0     2     8    11    11    11    11 |        54      8    27 |         58 ses   1.0
+
+F. The same, chain of up to 4 accounts
+starts         n  1 mo  2 mo  3 mo  4 mo  6 mo  9 mo 12 mo | eval fail  blown  open | median (paid) accts
+2011-26      740     0     0     1     2     6    17    24 |         0      0    76 |        164 ses   1.3
+2019-26      357     0     0     1     3    12    36    51 |         0      0    49 |        164 ses   1.6
+2025-26       63     0     2     8    11    11    11    11 |         0      0    89 |         58 ses   1.8

@@ -1,0 +1,39 @@
+# all starts 2020-26, 12 months
+select_daily_25k   pres0 eval2MNQ fund2MNQ | ONE: fail  44% stuck   0% blown  19% | paid 3mo   3% 6mo  23% 12mo  36% | REBUY: paid 6mo  28% 12mo  53% median 11 mo, evals 2.4, $1196 paid/yr
+select_daily_25k   pres1 eval2MNQ fund2MNQ | ONE: fail  62% stuck   0% blown  18% | paid 3mo   1% 6mo  14% 12mo  20% | REBUY: paid 6mo  17% 12mo  40% median >12 mo, evals 3.2, $ 524 paid/yr
+select_daily_25k   pres0 eval3MNQ fund2MNQ | ONE: fail  52% stuck   0% blown  16% | paid 3mo   7% 6mo  27% 12mo  31% | REBUY: paid 6mo  37% 12mo  61% median 8 mo, evals 3.6, $1585 paid/yr
+select_daily_25k   pres0 eval4MNQ fund2MNQ | ONE: fail  51% stuck   0% blown  17% | paid 3mo  12% 6mo  30% 12mo  32% | REBUY: paid 6mo  47% 12mo  69% median 6 mo, evals 3.9, $1828 paid/yr
+select_daily_25k   pres1 eval4MNQ fund2MNQ | ONE: fail  55% stuck   0% blown  23% | paid 3mo   8% 6mo  20% 12mo  21% | REBUY: paid 6mo  36% 12mo  62% median 8 mo, evals 4.9, $1115 paid/yr
+select_daily_25k   pres0 eval6MNQ fund2MNQ | ONE: fail  64% stuck   0% blown  13% | paid 3mo  11% 6mo  22% 12mo  23% | REBUY: paid 6mo  50% 12mo  78% median 6 mo, evals 5.5, $1779 paid/yr
+select_daily_25k   pres0 eval4MNQ fund1MNQ | ONE: fail  51% stuck   0% blown   3% | paid 3mo   1% 6mo  14% 12mo  34% | REBUY: paid 6mo  19% 12mo  57% median 11 mo, evals 2.2, $ 636 paid/yr
+select_daily_25k   pres0 eval4MNQ fund3MNQ | ONE: fail  51% stuck   0% blown  24% | paid 3mo  19% 6mo  24% 12mo  24% | REBUY: paid 6mo  49% 12mo  70% median 6 mo, evals 6.1, $2414 paid/yr
+select_flex_25k    pres0 eval2MNQ fund2MNQ | ONE: fail  44% stuck   0% blown   9% | paid 3mo   7% 6mo  40% 12mo  47% | REBUY: paid 6mo  46% 12mo  77% median 6 mo, evals 2.8, $1163 paid/yr
+select_flex_25k    pres0 eval4MNQ fund2MNQ | ONE: fail  51% stuck   0% blown   8% | paid 3mo  29% 6mo  40% 12mo  40% | REBUY: paid 6mo  73% 12mo  91% median 3 mo, evals 4.8, $1893 paid/yr
+growth_25k         pres0 eval4MNQ fund2MNQ | ONE: fail  48% stuck   0% blown  20% | paid 3mo   8% 6mo  26% 12mo  32% | REBUY: paid 6mo  38% 12mo  63% median 7 mo, evals 4.3, $1667 paid/yr
+select_flex_50k    pres0 eval8MNQ fund4MNQ | ONE: fail  50% stuck   0% blown   9% | paid 3mo  29% 6mo  41% 12mo  41% | REBUY: paid 6mo  73% 12mo  91% median 3 mo, evals 4.7, $3795 paid/yr
+select_daily_50k   pres0 eval8MNQ fund4MNQ | ONE: fail  50% stuck   0% blown  17% | paid 3mo  15% 6mo  31% 12mo  33% | REBUY: paid 6mo  48% 12mo  69% median 6 mo, evals 4.0, $3620 paid/yr
+lucid_flex_50k     pres0 eval8MNQ fund4MNQ | ONE: fail  50% stuck   0% blown  10% | paid 3mo  28% 6mo  40% 12mo  40% | REBUY: paid 6mo  70% 12mo  91% median 4 mo, evals 4.6, $3881 paid/yr
+topstep_50k        pres0 eval8MNQ fund4MNQ | ONE: fail  53% stuck   0% blown   9% | paid 3mo  28% 6mo  38% 12mo  38% | REBUY: paid 6mo  78% 12mo  95% median 3 mo, evals 4.3, $4141 paid/yr
+apex_eod_50k       pres0 eval8MNQ fund4MNQ | ONE: fail  50% stuck   0% blown  17% | paid 3mo  12% 6mo  31% 12mo  33% | REBUY: paid 6mo  48% 12mo  69% median 6 mo, evals 3.9, $3642 paid/yr
+mom05_only: select_daily_25k   pres0 eval4MNQ fund2MNQ | ONE: fail  45% stuck   0% blown   9% | paid 3mo   0% 6mo   0% 12mo  31% | REBUY: paid 6mo   1% 12mo  42% median >12 mo, evals 2.3, $ 390 paid/yr
+mom05_only: select_flex_25k    pres0 eval4MNQ fund2MNQ | ONE: fail  45% stuck   0% blown   6% | paid 3mo   2% 6mo  30% 12mo  48% | REBUY: paid 6mo  37% 12mo  69% median 7 mo, evals 2.4, $ 694 paid/yr
+mom05_gap1: select_daily_25k   pres0 eval4MNQ fund2MNQ | ONE: fail  51% stuck   0% blown   8% | paid 3mo   7% 6mo  30% 12mo  41% | REBUY: paid 6mo  43% 12mo  63% median 7 mo, evals 3.1, $1671 paid/yr
+mom05_gap1: select_flex_25k    pres0 eval4MNQ fund2MNQ | ONE: fail  51% stuck   0% blown   4% | paid 3mo  24% 6mo  45% 12mo  45% | REBUY: paid 6mo  75% 12mo  98% median 3 mo, evals 3.7, $1760 paid/yr
+m1wide_1: select_daily_25k   pres0 eval4MNQ fund2MNQ | ONE: fail  57% stuck   0% blown  18% | paid 3mo   7% 6mo  20% 12mo  25% | REBUY: paid 6mo  33% 12mo  65% median 9 mo, evals 4.9, $1938 paid/yr
+m1wide_1: select_flex_25k    pres0 eval4MNQ fund2MNQ | ONE: fail  57% stuck   0% blown  24% | paid 3mo  12% 6mo  20% 12mo  20% | REBUY: paid 6mo  41% 12mo  69% median 7 mo, evals 5.2, $1586 paid/yr
+# starts 20200101-20221231
+select_daily_25k   pres0 eval4MNQ fund2MNQ | ONE: fail  51% stuck   0% blown  17% | paid 3mo  11% 6mo  31% 12mo  31% | REBUY: paid 6mo  40% 12mo  55% median 9 mo, evals 4.2, $1158 paid/yr
+select_flex_25k    pres0 eval2MNQ fund2MNQ | ONE: fail  48% stuck   0% blown  13% | paid 3mo   2% 6mo  34% 12mo  38% | REBUY: paid 6mo  34% 12mo  59% median 10 mo, evals 2.7, $ 756 paid/yr
+select_flex_25k    pres0 eval4MNQ fund2MNQ | ONE: fail  51% stuck   0% blown  13% | paid 3mo  24% 6mo  36% 12mo  36% | REBUY: paid 6mo  59% 12mo  83% median 4 mo, evals 4.7, $1234 paid/yr
+# starts 20230101-20231231
+select_daily_25k   pres0 eval4MNQ fund2MNQ | ONE: fail  74% stuck   0% blown  18% | paid 3mo   2% 6mo   6% 12mo   8% | REBUY: paid 6mo  27% 12mo  79% median 8 mo, evals 4.8, $1508 paid/yr
+select_flex_25k    pres0 eval2MNQ fund2MNQ | ONE: fail  69% stuck   0% blown   1% | paid 3mo   0% 6mo  28% 12mo  30% | REBUY: paid 6mo  42% 12mo 100% median 6 mo, evals 2.9, $1004 paid/yr
+select_flex_25k    pres0 eval4MNQ fund2MNQ | ONE: fail  74% stuck   0% blown   0% | paid 3mo  23% 6mo  26% 12mo  26% | REBUY: paid 6mo  82% 12mo 100% median 4 mo, evals 6.0, $1644 paid/yr
+# starts 20240101-20241231
+select_daily_25k   pres0 eval4MNQ fund2MNQ | ONE: fail  34% stuck   0% blown   7% | paid 3mo  25% 6mo  51% 12mo  58% | REBUY: paid 6mo  84% 12mo 100% median 3 mo, evals 2.2, $4271 paid/yr
+select_flex_25k    pres0 eval2MNQ fund2MNQ | ONE: fail   9% stuck   0% blown   0% | paid 3mo  29% 6mo  70% 12mo  91% | REBUY: paid 6mo  79% 12mo 100% median 4 mo, evals 2.7, $2672 paid/yr
+select_flex_25k    pres0 eval4MNQ fund2MNQ | ONE: fail  34% stuck   0% blown   2% | paid 3mo  44% 6mo  64% 12mo  64% | REBUY: paid 6mo 100% 12mo 100% median 2 mo, evals 3.2, $4071 paid/yr
+# starts 20250101-20291231
+select_daily_25k   pres0 eval4MNQ fund2MNQ | ONE: fail  38% stuck   0% blown  33% | paid 3mo  11% 6mo  29% 12mo  29% | REBUY: paid 6mo  71% 12mo  71% median 3 mo, evals 3.8, $1449 paid/yr
+select_flex_25k    pres0 eval2MNQ fund2MNQ | ONE: fail  44% stuck   0% blown  13% | paid 3mo  16% 6mo  35% 12mo  43% | REBUY: paid 6mo  71% 12mo 100% median 3 mo, evals 3.3, $ 755 paid/yr
+select_flex_25k    pres0 eval4MNQ fund2MNQ | ONE: fail  38% stuck   0% blown  12% | paid 3mo  43% 6mo  50% 12mo  50% | REBUY: paid 6mo  91% 12mo 100% median 2 mo, evals 6.2, $2026 paid/yr

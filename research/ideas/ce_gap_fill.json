@@ -1,0 +1,31 @@
+{
+ "id": "ce_gap_fill",
+ "name": "Gap not filled by 10:00 on a choppy morning \u2192 trade toward yesterday's close",
+ "why": "A gap the morning could not extend is a failed gap; trapped gap traders unwind toward the prior close. Second edge for the days the 10:00 pair skips (founder 2026-11-01: \\\"find a second edge that trades other days\\\"). Pre-registered research/preregistered/2026-11-01_second_edge_choppy_mornings.md; fixed before the run; cut at 2024-12 (2025-26 sealed).",
+ "symbol": "NQ",
+ "confirm": "ES",
+ "to": "2024-12-31",
+ "flat": "15:55",
+ "control_pct": 0.99,
+ "control_seeds": 400,
+ "max_trades": 1,
+ "params": {
+  "g": [
+   0.2,
+   0.4
+  ],
+  "rr": [
+   1,
+   2
+  ]
+ },
+ "scan": {
+  "tf": 1,
+  "from": "10:00",
+  "to": "10:00",
+  "when": "t == 600 && abs(gap) >= g && !rollwin && abs(px - open) / max(hod - lod, 1) < 0.55 && sign(px - pc) == sign(gap)",
+  "dir": "-sign(gap)"
+ },
+ "stop": "0.25*atr",
+ "target": "rr"
+}

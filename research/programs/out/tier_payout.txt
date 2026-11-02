@@ -1,0 +1,38 @@
+
+== starts 2019-26 (357), whole book, k MNQ per leg (pair 2k), 12-month horizon; % of starts
+tier                k | pass≤2mo pass≤6mo | paid≤2mo  ≤3mo  ≤6mo  ≤12mo | evalfail  blown | median paid 1st payout $  $/start
+Select Daily 25K    1 |       24       31 |        5     8     8     13 |       64     22 |       48 ses          365      -54
+Select Daily 25K    2 |       10       16 |        4     6    10     10 |       83      5 |       55 ses          451      -53
+Select Daily 50K    1 |       20       54 |        3     8    32     47 |       34     11 |       96 ses          550       89
+Select Daily 50K    2 |       24       31 |        6    10    11     15 |       64     19 |       45 ses          590      -79
+Select Daily 50K    3 |       16       22 |        7     8    13     13 |       77      9 |       39 ses          578      -96
+Select Daily 50K    4 |       10       16 |        5     6    11     11 |       83      5 |       50 ses          803      -82
+Select Daily 100K   1 |        2       33 |        1     2    12     39 |       36     11 |      166 ses          504     -105
+Select Daily 100K   2 |       15       24 |        3     6    10     10 |       68     19 |       59 ses          645     -237
+Select Daily 100K   3 |       17       22 |        5     8     8      9 |       76     14 |       34 ses          738     -234
+Select Daily 100K   4 |       12       18 |        4     5     8      9 |       80     10 |       39 ses          844     -227
+Select Daily 100K   6 |        8       13 |        4     5    10     10 |       86      3 |       54 ses          974     -205
+Select Daily 150K   1 |        2       17 |        1     1     5     30 |       22      2 |      178 ses          820     -154
+Select Daily 150K   2 |        5       32 |        2     3    17     32 |       50     10 |      116 ses          784     -152
+Select Daily 150K   3 |       14       22 |        3     5     8      8 |       70     18 |       54 ses          951     -320
+Select Daily 150K   4 |       18       22 |        4     7     7      8 |       75     15 |       42 ses          716     -342
+Select Daily 150K   6 |        9       15 |        3     3     6      6 |       84      8 |       90 ses         1123     -328
+
+== starts 2025-26 (63), whole book, k MNQ per leg (pair 2k), 12-month horizon; % of starts
+tier                k | pass≤2mo pass≤6mo | paid≤2mo  ≤3mo  ≤6mo  ≤12mo | evalfail  blown | median paid 1st payout $  $/start
+Select Daily 25K    1 |       32       35 |        8    10    10     10 |       57     25 |       18 ses          428      -59
+Select Daily 25K    2 |        6        6 |        3     3     3      3 |       87      3 |       16 ses          573      -82
+Select Daily 50K    1 |       37       73 |       14    19    40     46 |       14     13 |       83 ses          616      114
+Select Daily 50K    2 |       32       35 |        8    11    11     11 |       57     24 |       18 ses          760      -86
+Select Daily 50K    3 |       13       13 |        8     8     8      8 |       79      5 |       15 ses          914      -97
+Select Daily 50K    4 |        6        6 |        3     3     3      3 |       87      3 |       16 ses         1246     -130
+Select Daily 100K   1 |       13       38 |        6    11    14     24 |       32     17 |       65 ses          915      -82
+Select Daily 100K   2 |       30       49 |        6    11    21     21 |       41     29 |       60 ses          766     -142
+Select Daily 100K   3 |       11       11 |        5     5     5      5 |       81      6 |       17 ses          964     -254
+Select Daily 100K   4 |       11       11 |        5     5     5      5 |       81      6 |       15 ses         1062     -249
+Select Daily 100K   6 |        5        5 |        3     3     3      3 |       89      2 |       16 ses         1750     -244
+Select Daily 150K   1 |       10       19 |        5     8    13     19 |       48      5 |       68 ses          929     -223
+Select Daily 150K   2 |       13       35 |       10    10    13     13 |       38     22 |       30 ses         1089     -262
+Select Daily 150K   3 |       30       49 |        6    11    21     21 |       41     29 |       60 ses         1145     -164
+Select Daily 150K   4 |       25       30 |       10    10    10     10 |       62     21 |       25 ses          614     -342
+Select Daily 150K   6 |        8        8 |        3     3     3      3 |       86      5 |       16 ses         1419     -355

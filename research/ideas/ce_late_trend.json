@@ -1,0 +1,36 @@
+{
+ "id": "ce_late_trend",
+ "name": "Choppy morning, then a straight move since 10:00 \u2192 follow it",
+ "why": "A morning without a direction is two-sided auction; once one side wins after 10:00 the move continues as late participants chase. Second edge for the days the 10:00 pair skips (founder 2026-11-01: \\\"find a second edge that trades other days\\\"). Pre-registered research/preregistered/2026-11-01_second_edge_choppy_mornings.md; fixed before the run; cut at 2024-12 (2025-26 sealed).",
+ "symbol": "NQ",
+ "confirm": "ES",
+ "to": "2024-12-31",
+ "flat": "15:55",
+ "control_pct": 0.99,
+ "control_seeds": 400,
+ "max_trades": 1,
+ "params": {
+  "T": [
+   660,
+   720,
+   780
+  ],
+  "e": [
+   0.55,
+   0.7
+  ],
+  "rr": [
+   1,
+   0
+  ]
+ },
+ "scan": {
+  "tf": 1,
+  "from": "11:00",
+  "to": "13:00",
+  "when": "t == T && abs(at(10,0) - open) / max(rhi(30) - rlo(30), 1) < 0.55 && abs(px - at(10,0)) / max(hi_since(10,0) - lo_since(10,0), 1) >= e",
+  "dir": "sign(px - at(10,0))"
+ },
+ "stop": "0.25*atr",
+ "target": "rr"
+}

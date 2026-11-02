@@ -1,0 +1,28 @@
+==== DAILY25K — lock none — chain of up to 4 accounts, re-buy after each blow-up, fee $100
+all 4 high-WR on one acct — 5→5 [all]           748           18%     3%     5%       3.37        162    18%      -176                267
+all 4 high-WR on one acct — 5→5 [25-26]          48            6%     6%     6%       3.96         38     6%      -358                 16
+all 4 high-WR — 3→1 [all]                       748            8%     5%     7%       2.59         85     8%      -174                 56
+all 4 high-WR — 3→1 [25-26]                      48           10%    10%    10%       3.85        179    10%      -206                 29
+all 4 high-WR — 2→1 [all]                       748           24%     8%    13%       2.40        253    23%       +13                101
+all 4 high-WR — 2→1 [25-26]                      48           19%    19%    19%       3.60        315    19%       -46                 34
+==== DAILY25K — lock loss1 — chain of up to 4 accounts, re-buy after each blow-up, fee $100
+all 4 high-WR — 5→5 [all]                       748           10%     2%     5%       3.30        125    10%      -205                135
+all 4 high-WR — 5→5 [25-26]                      48            6%     6%     6%       3.96         38     6%      -358                 16
+all 4 high-WR — 3→1 [all]                       748            8%     5%     7%       2.61         86     8%      -175                 56
+all 4 high-WR — 3→1 [25-26]                      48           10%    10%    10%       3.85        179    10%      -206                 29
+all 4 high-WR — 2→1 [all]                       748           24%     8%    14%       2.40        254    23%       +14                110
+all 4 high-WR — 2→1 [25-26]                      48           19%    19%    19%       3.60        315    19%       -46                 34
+==== LUCID50K — lock none — chain of up to 4 accounts, re-buy after each blow-up, fee $100
+all 4 high-WR on one acct — 5→5 [all]           748           22%    10%    12%       3.02       1310    22%     +1008                 80
+all 4 high-WR on one acct — 5→5 [25-26]          48           15%    15%    15%       3.73       2496    15%     +2123                 24
+all 4 high-WR — 3→1 [all]                       748           28%     3%    10%       2.10        865    28%      +655                158
+all 4 high-WR — 3→1 [25-26]                      48           27%    27%    27%       3.33        835    27%      +502                 31
+all 4 high-WR — 2→1 [all]                       748           26%     2%     8%       1.95        829    26%      +634                188
+all 4 high-WR — 2→1 [25-26]                      48           23%    23%    23%       3.29        692    23%      +363                 38
+==== LUCID50K — lock loss1 — chain of up to 4 accounts, re-buy after each blow-up, fee $100
+all 4 high-WR — 5→5 [all]                       748           22%    10%    12%       3.03       1307    22%     +1004                 72
+all 4 high-WR — 5→5 [25-26]                      48           15%    15%    15%       3.73       2496    15%     +2123                 24
+all 4 high-WR — 3→1 [all]                       748           28%     3%    10%       2.11        836    28%      +626                166
+all 4 high-WR — 3→1 [25-26]                      48           27%    27%    27%       3.33        835    27%      +502                 31
+all 4 high-WR — 2→1 [all]                       748           27%     2%     9%       1.95        769    27%      +574                190
+all 4 high-WR — 2→1 [25-26]                      48           23%    23%    23%       3.29        692    23%      +363                 38

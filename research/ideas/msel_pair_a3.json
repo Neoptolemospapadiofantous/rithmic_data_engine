@@ -1,0 +1,25 @@
+{
+ "id": "msel_pair_a3",
+ "name": "Momentum selection: 10:00 path x direction pair 1R, filter A3",
+ "why": "Pre-registered 2026-11-02 (research/preregistered/2026-11-02_momentum_selection.md): same entry as the base, only a day filter added.",
+ "symbol": "NQ",
+ "confirm": "ES",
+ "to": "2024-12-31",
+ "params": {
+  "rr": [
+   1
+  ]
+ },
+ "scan": {
+  "tf": 5,
+  "from": "10:00",
+  "to": "13:00",
+  "when": "t == 600 && sign(px-open) != 0 && (abs(px-open)/max(hod-lod, 1)) >= 0.55 && (((er(1,45) >= 0.3) * sign(cl(1,1) - cl(1,46)) * ((cl(1,1) - cl(1,46)) * (px - vwap) > 0) * ((cl(1,1) - cl(1,46)) * (px - open) > 0)) == sign(px-open) || ((!rollwin && abs(gap) >= 0.1)*sign(gap)) == sign(px-open)) && ((((er(1,45) >= 0.3) * sign(cl(1,1) - cl(1,46)) * ((cl(1,1) - cl(1,46)) * (px - vwap) > 0) * ((cl(1,1) - cl(1,46)) * (px - open) > 0)) == sign(px-open) && ((!rollwin && abs(gap) >= 0.1)*sign(gap)) == sign(px-open)) && abs(at(9,50) - open) > 0.25*atr && sign(at(9,50) - open) == sign(px-open))",
+  "dir": "sign(px-open)"
+ },
+ "max_trades": 1,
+ "stop": "0.25*atr",
+ "target": "rr",
+ "flat": "15:55",
+ "min_trades": 100
+}

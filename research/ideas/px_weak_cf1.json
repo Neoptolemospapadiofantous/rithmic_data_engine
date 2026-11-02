@@ -1,0 +1,20 @@
+{
+ "id": "px_weak_cf1",
+ "name": "Paste context: weak-day long IBS<=0.3 VIX>=20 + >= 1 level within 0.1 ATR (PDH/PDL/ONH/ONL/round 100)",
+ "why": "A weak close forces de-risking (vol-targeting funds, margin, stops); dealers and dip buyers absorb it and the next session mean-reverts, most in fearful (high VIX) regimes where forced selling overshoots.",
+ "symbol": "NQ",
+ "confirm": "ES",
+ "to": "2024-12-31",
+ "params": {},
+ "checks": [
+  {
+   "at": "09:30",
+   "when": "(pibs <= 0.3 && vix >= 20) && (((abs(px-ph) <= 0.1*atr) + (abs(px-pl) <= 0.1*atr) + (abs(px-onh) <= 0.1*atr) + (abs(px-onl) <= 0.1*atr) + (abs(px - 100*floor(px/100 + 0.5)) <= 0.1*atr)) >= 1)",
+   "dir": "1"
+  }
+ ],
+ "stop": "0",
+ "target": "0",
+ "flat": "15:55",
+ "min_trades": 60
+}

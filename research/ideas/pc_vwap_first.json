@@ -1,0 +1,32 @@
+{
+ "id": "pc_vwap_first",
+ "name": "first VWAP pullback after a strong move away (trend day)",
+ "why": "Benchmarked (VWAP) execution desks that fell behind a trend-day move buy the first return to VWAP; the first touch is where that resting demand is largest. Pre-registered 2026-11-02 (research/preregistered/2026-11-02_paste_continuation.md).",
+ "symbol": "NQ",
+ "confirm": "ES",
+ "to": "2024-12-31",
+ "params": {
+  "x": [
+   0.3,
+   0.5
+  ],
+  "stopk": [
+   0.25,
+   0.35
+  ]
+ },
+ "scan": {
+  "tf": 5,
+  "from": "10:00",
+  "to": "14:00",
+  "when": "!rollwin && ((px > open && lag(5, hod) - vwap >= x*atr && lo(5,1) <= vwap + 0.05*atr && cl(5,1) > vwap) || (px < open && vwap - lag(5, lod) >= x*atr && hi(5,1) >= vwap - 0.05*atr && cl(5,1) < vwap))",
+  "dir": "((px > open && lag(5, hod) - vwap >= x*atr && lo(5,1) <= vwap + 0.05*atr && cl(5,1) > vwap)) - ((px < open && vwap - lag(5, lod) >= x*atr && hi(5,1) >= vwap - 0.05*atr && cl(5,1) < vwap))"
+ },
+ "max_trades": 1,
+ "stop": "stopk*atr",
+ "target": "2",
+ "flat": "15:55",
+ "min_trades": 100,
+ "control_pct": 0.99,
+ "control_seeds": 400
+}

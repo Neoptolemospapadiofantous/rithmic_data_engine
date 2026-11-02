@@ -1,0 +1,14 @@
+{
+ "id": "bond_shock_day",
+ "name": "After a big 10-year yield move, trade NQ the next day: s=1 against the yield (yields up → short), s=-1 with it",
+ "why": "Founder 2026-11-01: 'what about correlating with the bond market'. Rate shocks reprice long-duration equity (NQ most of all); dealers and allocators re-hedge the next session. y10c (FRED DGS10 last daily change, bp) was only ever a FILTER here (cascade_rates_move FAIL, weak_day_flight not adopted); the StarNet desk listed macro_shock_follow as never judged. Fixed before the run: thresholds 5/7/10 bp, both sides, entry at the 09:35 close, hold to 15:55, no stop or 0.3 ATR.",
+ "symbol": "NQ",
+ "confirm": "ES",
+ "params": { "thr": [5, 7, 10], "s": [1, -1], "stopk": [0, 0.3] },
+ "checks": [ { "at": "09:35", "when": "abs(y10c) >= thr", "dir": "-s*sign(y10c)" } ],
+ "stop": "stopk*atr",
+ "target": "0",
+ "flat": "15:55",
+ "control_pct": 0.99,
+ "control_seeds": 400
+}

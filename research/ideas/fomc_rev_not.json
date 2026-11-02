@@ -1,0 +1,1 @@
+{"id":"fomc_rev_not","name":"The same 13:50 fade on non-FOMC days (control)","why":"Control for fomc_rev. Pre-registered 2026-11-01 (online_round3 2).","symbol":"NQ","confirm":"ES","to":"2024-12-31","params":{"stopk":[0,0.5]},"checks":[{"at":"13:50","when":"!fomc && abs(px - pc) > 0","dir":"-sign(px - pc)"}],"stop":"stopk*atr","target":"0","flat":"15:55"}

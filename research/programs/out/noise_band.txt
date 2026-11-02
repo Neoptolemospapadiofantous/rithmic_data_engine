@@ -1,0 +1,10 @@
+== NQ (cost 1.0 pt/round trip; $ per day at 1 micro = pts × 2)
+  2011-18: sessions 1919, trades/day 0.88, days with a trade 60%, pts/day  +0.73 ($+1.45/micro), t  1.51, winning days 40% | reversed side  -2.49
+  2019-24: sessions 1468, trades/day 0.87, days with a trade 59%, pts/day  +5.21 ($+10.43/micro), t  2.84, winning days 46% | reversed side  -6.94
+  2025-26: sessions 312, trades/day 0.88, days with a trade 55%, pts/day  +1.84 ($+3.68/micro), t  0.25, winning days 41% | reversed side  -3.60
+  2011-24 t = 3.17
+== ES (cost 0.35 pt/round trip; $ per day at 1 micro = pts × 5)
+  2011-18: sessions 1956, trades/day 0.96, days with a trade 63%, pts/day  +0.01 ($+0.06/micro), t  0.07, winning days 36% | reversed side  -0.68
+  2019-24: sessions 1468, trades/day 0.88, days with a trade 59%, pts/day  +0.90 ($+4.48/micro), t  2.02, winning days 43% | reversed side  -1.51
+  2025-26: sessions 313, trades/day 0.90, days with a trade 59%, pts/day  -0.97 ($-4.87/micro), t -0.73, winning days 40% | reversed side  +0.34
+  2011-24 t = 1.83

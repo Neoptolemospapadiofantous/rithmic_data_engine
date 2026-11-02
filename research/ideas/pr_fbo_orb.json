@@ -1,0 +1,31 @@
+{
+ "id": "pr_fbo_orb",
+ "name": "Failed break of the 15-min opening range (held 1-2 closes) to the other side, NQ 09:55-14:00",
+ "why": "Breakout traders who bought the opening-range break are trapped when it cannot hold two or three bars; their stops sit at the other side of the range they bought into, and the responsive sellers who defended the range edge push through the whole range. Pre-registered 2026-11-02 (research/preregistered/2026-11-02_paste_reversal_range.md) before any run.",
+ "symbol": "NQ",
+ "confirm": "ES",
+ "to": "2024-12-31",
+ "control_pct": 0.99,
+ "control_seeds": 400,
+ "params": {
+  "tg": [
+   0,
+   1
+  ],
+  "sm": [
+   0,
+   1
+  ]
+ },
+ "scan": {
+  "tf": 5,
+  "from": "09:55",
+  "to": "14:00",
+  "when": "(cl(5,1) < rhi(15) && (cl(5,2) > rhi(15) || cl(5,3) > rhi(15)) && cl(5,4) <= rhi(15)) || (cl(5,1) > rlo(15) && (cl(5,2) < rlo(15) || cl(5,3) < rlo(15)) && cl(5,4) >= rlo(15))",
+  "dir": "(cl(5,1) > rlo(15) && (cl(5,2) < rlo(15) || cl(5,3) < rlo(15)) && cl(5,4) >= rlo(15)) - (cl(5,1) < rhi(15) && (cl(5,2) > rhi(15) || cl(5,3) > rhi(15)) && cl(5,4) <= rhi(15))"
+ },
+ "max_trades": 1,
+ "stop": "max(max(0.05*atr, sm*0.15*atr), ((cl(5,1) < rhi(15) && (cl(5,2) > rhi(15) || cl(5,3) > rhi(15)) && cl(5,4) <= rhi(15))*(max(max(hi(5,1),hi(5,2)),hi(5,3)) - px + 0.02*atr) + (cl(5,1) > rlo(15) && (cl(5,2) < rlo(15) || cl(5,3) < rlo(15)) && cl(5,4) >= rlo(15))*(px - min(min(lo(5,1),lo(5,2)),lo(5,3)) + 0.02*atr)))",
+ "target": "(tg == 1) + (tg == 0)*max(0.5, ((cl(5,1) < rhi(15) && (cl(5,2) > rhi(15) || cl(5,3) > rhi(15)) && cl(5,4) <= rhi(15))*(px - rlo(15)) + (cl(5,1) > rlo(15) && (cl(5,2) < rlo(15) || cl(5,3) < rlo(15)) && cl(5,4) >= rlo(15))*(rhi(15) - px))/max(max(0.05*atr, sm*0.15*atr), ((cl(5,1) < rhi(15) && (cl(5,2) > rhi(15) || cl(5,3) > rhi(15)) && cl(5,4) <= rhi(15))*(max(max(hi(5,1),hi(5,2)),hi(5,3)) - px + 0.02*atr) + (cl(5,1) > rlo(15) && (cl(5,2) < rlo(15) || cl(5,3) < rlo(15)) && cl(5,4) >= rlo(15))*(px - min(min(lo(5,1),lo(5,2)),lo(5,3)) + 0.02*atr))))",
+ "flat": "15:55"
+}

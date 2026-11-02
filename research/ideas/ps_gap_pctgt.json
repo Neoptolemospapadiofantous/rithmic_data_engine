@@ -1,0 +1,4 @@
+{"id":"ps_gap_pctgt","name":"Gap >= 0.2 ATR partly filled (>= f) at 09:45/10:00, trade toward the prior close with the prior close as the target","why":"The prior close is the natural magnet on gap days once the fill has started. Pre-registered 2026-11-02 (research/preregistered/2026-11-02_paste_session.md).","symbol":"NQ","confirm":"ES","to":"2024-12-31",
+"params":{"T":[585,600],"f":[0.25,0.5]},
+"scan":{"tf":1,"from":"09:45","to":"10:00","when":"t == T && !rollwin && abs(gap) >= 0.2 && sign(px - pc) == sign(gap) && (open - px) * sign(gap) >= f * abs(open - pc)","dir":"-sign(gap)"},
+"max_trades":1,"stop":"0.25*atr","target":"abs(px - pc) / (0.25*atr)","flat":"15:55"}

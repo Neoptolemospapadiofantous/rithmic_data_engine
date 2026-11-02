@@ -1,0 +1,9 @@
+{"id": "va_break", "name": "Value-area breakout: first 5m close beyond yesterday's VAH / VAL",
+ "why": "Yesterday's 70 % value area is where both sides agreed on price; a close outside it means one side's resting interest is gone and the stops of whoever was positioned for the area to hold are just beyond it (Alqaydi 2026 NQ, Howard 2026 ES, both paywalled — approximated; research/preregistered/2026-11-01_value_area.md E1).",
+ "symbol": "NQ", "confirm": "ES", "to": "2024-12-31",
+ "params": {"rv": [0, 1], "sp": [0, 1], "rr": [0, 2]},
+ "scan": {"tf": 5, "from": "09:35", "to": "14:00",
+          "when": "!rollwin && (rv == 0 || rvol >= 1) && ((cl(5,1) > pvah && cl(5,2) <= pvah) || (cl(5,1) < pval && cl(5,2) >= pval))",
+          "dir": "(cl(5,1) > pvah) - (cl(5,1) < pval)"},
+ "stop": "sp * max(0.1 * atr, (cl(5,1) > pvah) * (px - ppoc) + (cl(5,1) < pval) * (ppoc - px)) + (1 - sp) * 0.25 * atr",
+ "target": "rr", "flat": "15:55"}

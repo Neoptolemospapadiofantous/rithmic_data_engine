@@ -1,0 +1,25 @@
+T3 OVERLAP 20150102–20261013: sessions 2842, GOR days 1131, VWAP days 1615, both 827 (73% of GOR days, 51% of VWAP days); same first direction 527 (64%)
+  daily P&L correlation (all sessions) +0.27; on days both trade +0.43
+  on shared days GOR enters first 158 / VWAP first 669
+  GOR : per day on shared SAME-direction days  +30.72 (n 527), shared OPPOSITE   +6.98 (n 300), own days without the other   -4.16 (n 304)
+        2015-18: same-dir shared  +20.20 (n 135) vs alone  -17.28 (n 136)
+        2019-22: same-dir shared  +32.94 (n 223) vs alone   -1.57 (n 107)
+        2023-24: same-dir shared  +34.03 (n 102) vs alone  +49.85 (n  39)
+        2025-26: same-dir shared  +39.47 (n  67) vs alone  -31.43 (n  22)
+  VWAP: per day on shared SAME-direction days  +21.35 (n 527), shared OPPOSITE  -27.69 (n 300), own days without the other   +9.28 (n 788)
+        2015-18: same-dir shared  +17.13 (n 135) vs alone  +10.32 (n 246)
+        2019-22: same-dir shared  +19.65 (n 223) vs alone   +4.13 (n 272)
+        2023-24: same-dir shared  +19.33 (n 102) vs alone  +10.30 (n 174)
+        2025-26: same-dir shared  +38.61 (n  67) vs alone  +19.39 (n  96)
+
+T4 per session (today's-ATR NQ points, 1 unit per leg, cost incl.)
+book                        /session  mean/sd win days   worst 95% 1y DD |  2015-18  2019-22  2023-24  2025-26
+(a) GOR alone                  +5.99    0.075      48%    -119      1427 |    +1.06   +10.26    +9.68    +1.89
+(b) VWAP alone                 +3.61    0.061      25%    -162      1306 |    +3.44    +1.91    +3.80    +9.19
+(c) GOR + VWAP sleeves         +8.80    0.085      33%    -271      1896 |    +3.94    +8.83   +14.28   +15.02
+(d) first signal only          +4.69    0.062      29%    -162      1787 |    +2.19    +3.65    +8.84    +9.14
+(e) GOR + MON + WEAK          +14.02    0.084      50%   -1264      3256 |    +5.52   +18.61   +15.01   +24.19
+(f) (c) + MON + WEAK          +16.83    0.092      40%   -1296      3434 |    +8.40   +17.17   +19.61   +37.32
+    MON + WEAK only            +8.03    0.056      57%   -1264      3237 |    +4.46    +8.34    +5.33   +22.30
+
+  correlations of daily P&L: GOR–MON +0.06, GOR–WEAK +0.03, VWAP–MON +0.10, VWAP–WEAK +0.04, MON–WEAK +0.23

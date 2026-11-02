@@ -1,0 +1,28 @@
+{
+ "id": "pc_ib15",
+ "name": "15m inside-bar breakout after a trending leg",
+ "why": "Same as pc_ib5 on 15-minute bars: the pause after a 45-minute leg, broken in the leg's direction. Pre-registered 2026-11-02 (research/preregistered/2026-11-02_paste_continuation.md).",
+ "symbol": "NQ",
+ "confirm": "ES",
+ "to": "2024-12-31",
+ "params": {
+  "m": [
+   0.2,
+   0.35
+  ]
+ },
+ "scan": {
+  "tf": 15,
+  "from": "10:30",
+  "to": "14:30",
+  "when": "!rollwin && ((cl(15,3) - cl(15,6) >= m*atr && cl(15,3) > op(15,3) && hi(15,2) <= hi(15,3) && lo(15,2) >= lo(15,3) && cl(15,1) > hi(15,2) && px > vwap) || (cl(15,6) - cl(15,3) >= m*atr && cl(15,3) < op(15,3) && hi(15,2) <= hi(15,3) && lo(15,2) >= lo(15,3) && cl(15,1) < lo(15,2) && px < vwap))",
+  "dir": "((cl(15,3) - cl(15,6) >= m*atr && cl(15,3) > op(15,3) && hi(15,2) <= hi(15,3) && lo(15,2) >= lo(15,3) && cl(15,1) > hi(15,2) && px > vwap)) - ((cl(15,6) - cl(15,3) >= m*atr && cl(15,3) < op(15,3) && hi(15,2) <= hi(15,3) && lo(15,2) >= lo(15,3) && cl(15,1) < lo(15,2) && px < vwap))"
+ },
+ "max_trades": 2,
+ "stop": "max(0.05*atr, ((cl(15,3) - cl(15,6) >= m*atr && cl(15,3) > op(15,3) && hi(15,2) <= hi(15,3) && lo(15,2) >= lo(15,3) && cl(15,1) > hi(15,2) && px > vwap))*(px - lo(15,2)) + ((cl(15,6) - cl(15,3) >= m*atr && cl(15,3) < op(15,3) && hi(15,2) <= hi(15,3) && lo(15,2) >= lo(15,3) && cl(15,1) < lo(15,2) && px < vwap))*(hi(15,2) - px) + 0.25)",
+ "target": "2",
+ "flat": "15:55",
+ "min_trades": 100,
+ "control_pct": 0.99,
+ "control_seeds": 400
+}

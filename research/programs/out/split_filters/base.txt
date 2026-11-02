@@ -1,0 +1,173 @@
+SELECTED CELLS per year (entry, gate, slot, exit):
+  2015: NQ  3 [('EC', 'G1', '1000', 'P1RB'), ('EL', 'G1', '1000', 'P1RB'), ('EW', 'G1', '1000', 'P15B')]
+  2016: NQ  5 [('EB', 'G1', '1000', 'P1RB'), ('EC', 'G1', '1000', 'P1RB'), ('EL', 'G0', '1030', 'P1RB'), ('EL', 'G1', '1000', 'P1RB'), ('EW', 'G1', '1000', 'P1RB')]
+  2017: NQ  5 [('EB', 'G0', '0935', 'P1RB'), ('EB', 'G1', '1000', 'P1RB'), ('EC', 'G1', '1000', 'P1RB'), ('EL', 'G1', '1000', 'P1RB'), ('EW', 'G1', '1000', 'P1RB')]
+  2018: NQ  7 [('EB', 'G0', '0935', 'P1RB'), ('EB', 'G1', '1000', 'P1RB'), ('EB', 'G1', '1030', 'P1RB'), ('EC', 'G1', '1000', 'P1RB'), ('EL', 'G1', '1000', 'P1RB'), ('EW', 'G1', '1000', 'P1RB'), ('EW', 'G1', '1030', 'P15B')]
+  2019: NQ  8 [('EB', 'G0', '0935', 'P1RB'), ('EB', 'G1', '1000', 'P1RB'), ('EB', 'G1', '1030', 'P1RB'), ('EC', 'G1', '1000', 'P1RB'), ('EC', 'G1', '1100', 'P1RB'), ('EL', 'G1', '1000', 'P1RB'), ('EW', 'G1', '1000', 'P1RB'), ('EW', 'G1', '1030', 'P15B')]
+  2020: NQ  8 [('EB', 'G0', '0935', 'P1RB'), ('EB', 'G1', '1030', 'P1RB'), ('EC', 'G1', '1000', 'P1RB'), ('EC', 'G1', '1030', 'P1RB'), ('EC', 'G1', '1100', 'P1RB'), ('EL', 'G1', '1000', 'P1RB'), ('EW', 'G1', '1000', 'P1RB'), ('EW', 'G1', '1030', 'P1RB')]
+  2021: NQ  8 [('EB', 'G1', '1000', 'P1RB'), ('EB', 'G1', '1030', 'P1RB'), ('EC', 'G1', '1000', 'P1RB'), ('EC', 'G1', '1030', 'P1RB'), ('EC', 'G1', '1100', 'P1RB'), ('EL', 'G1', '1000', 'P1RB'), ('EW', 'G1', '1000', 'P1RB'), ('EW', 'G1', '1030', 'P15B')]
+  2022: NQ 10 [('EB', 'G0', '0935', 'P1RB'), ('EB', 'G1', '1000', 'P1RB'), ('EB', 'G1', '1030', 'P1RB'), ('EC', 'G1', '1000', 'P1RB'), ('EC', 'G1', '1030', 'P1RB'), ('EC', 'G1', '1100', 'P1RB'), ('EL', 'G0', '1030', 'P1RB'), ('EL', 'G1', '1000', 'P1RB'), ('EW', 'G1', '1000', 'P1RB'), ('EW', 'G1', '1030', 'P1RB')]
+  2023: NQ  9 [('EB', 'G0', '0935', 'P1RB'), ('EB', 'G1', '1000', 'P1RB'), ('EB', 'G1', '1030', 'P1RB'), ('EC', 'G1', '1000', 'P1RB'), ('EC', 'G1', '1100', 'P1RB'), ('EL', 'G0', '1030', 'P1RB'), ('EL', 'G1', '1000', 'P1RB'), ('EW', 'G1', '1000', 'P1RB'), ('EW', 'G1', '1030', 'P15B')]
+  2024: NQ  8 [('EB', 'G0', '0935', 'P1RB'), ('EB', 'G1', '1000', 'P1RB'), ('EB', 'G1', '1030', 'P1RB'), ('EC', 'G1', '1000', 'P1RB'), ('EL', 'G0', '1030', 'P1RB'), ('EL', 'G1', '1000', 'P1RB'), ('EW', 'G1', '1000', 'P1RB'), ('EW', 'G1', '1030', 'P15B')]
+  2025: NQ 11 [('EB', 'G0', '0935', 'P1RB'), ('EB', 'G1', '1000', 'P1RB'), ('EB', 'G1', '1030', 'P1RB'), ('EB', 'G1', '1100', 'P1RB'), ('EC', 'G1', '1000', 'P1RB'), ('EC', 'G1', '1030', 'P1RB'), ('EC', 'G1', '1100', 'P1RB'), ('EL', 'G1', '1000', 'P1RB'), ('EW', 'G1', '1000', 'P1RB'), ('EW', 'G1', '1030', 'P15B'), ('EW', 'G1', '1100', 'P1RB')]
+  2026: NQ 12 [('EB', 'G0', '0935', 'P1RB'), ('EB', 'G1', '1000', 'P1RB'), ('EB', 'G1', '1030', 'P1RB'), ('EB', 'G1', '1100', 'P1RB'), ('EC', 'G1', '1000', 'P1RB'), ('EC', 'G1', '1030', 'P1RB'), ('EC', 'G1', '1100', 'P1RB'), ('EL', 'G1', '1000', 'P1RB'), ('EL', 'G1', '1100', 'P1RB'), ('EW', 'G1', '1000', 'P1RB'), ('EW', 'G1', '1030', 'P1RB'), ('EW', 'G1', '1100', 'P1RB')]
+  2015: +ES  3
+  2016: +ES  5
+  2017: +ES  4
+  2018: +ES  6
+  2019: +ES  6
+  2020: +ES  6
+  2021: +ES  7
+  2022: +ES  8
+  2023: +ES  7
+  2024: +ES  7
+  2025: +ES  9
+  2026: +ES  9
+
+B. OUT-OF-SAMPLE BOOK 2015-2026 by daily rule (points per unit at today's ATR; per = mean per trading day)
+
+  selection NQ: 2872 candidate trades
+  profit cap loss cap maxpos  days  pts/yr   /day  win%  worst mean/sd  2015-18 2019-22 2023-24 2025-26
+           -        -      1  1310    +366  +3.35    50   -168   0.060    +4.70   +1.09   +4.35   +4.60
+           -        -      3  1310    +703  +6.44    47   -281   0.075    +8.98   +3.10   +7.64   +7.58
+           -      100      1  1310    +364  +3.34    50   -113   0.060    +4.70   +0.98   +4.46   +4.60
+           -      100      3  1310    +663  +6.07    46   -141   0.072    +7.15   +3.38   +8.66   +6.33
+           -      150      1  1310    +367  +3.36    50   -150   0.060    +4.70   +1.09   +4.41   +4.60
+           -      150      3  1310    +699  +6.40    46   -180   0.075    +8.96   +3.10   +8.03   +6.69
+          50        -      1  1310    +587  +5.38    54   -168   0.130    +4.77   +6.06   +3.97   +7.31
+          50        -      3  1310    +575  +5.26    56   -281   0.116    +4.53   +6.10   +3.10   +8.36
+          50      100      1  1310    +586  +5.36    54   -113   0.130    +4.77   +5.95   +4.08   +7.31
+          50      100      3  1310    +520  +4.76    55   -117   0.108    +3.16   +5.60   +2.95   +9.17
+          50      150      1  1310    +588  +5.39    54   -150   0.131    +4.77   +6.06   +4.03   +7.31
+          50      150      3  1310    +558  +5.11    55   -171   0.114    +4.51   +6.10   +2.39   +8.53
+         100        -      1  1310    +936  +8.58    51   -168   0.159    +9.04   +7.10   +7.88  +12.61
+         100        -      3  1310   +1007  +9.22    51   -281   0.150    +8.76   +7.54   +8.97  +15.06
+         100      100      1  1310    +935  +8.57    51   -113   0.159    +9.04   +6.99   +7.99  +12.61
+         100      100      3  1310    +929  +8.51    50   -117   0.142    +6.54   +7.09   +8.59  +16.38
+         100      150      1  1310    +938  +8.59    51   -150   0.159    +9.04   +7.10   +7.94  +12.61
+         100      150      3  1310    +988  +9.05    50   -180   0.148    +8.73   +7.54   +8.04  +15.38
+         150        -      1  1310   +1169 +10.71    50   -168   0.167   +10.67   +8.36  +11.40  +15.70
+         150        -      3  1310   +1220 +11.18    48   -281   0.149   +11.66   +8.48  +10.83  +17.73
+         150      100      1  1310   +1167 +10.69    50   -113   0.166   +10.67   +8.26  +11.51  +15.70
+         150      100      3  1310   +1159 +10.61    47   -141   0.146    +8.78   +8.76  +11.15  +18.49
+         150      150      1  1310   +1170 +10.72    50   -150   0.167   +10.67   +8.36  +11.47  +15.70
+         150      150      3  1310   +1201 +11.00    48   -180   0.148   +11.64   +8.48  +10.60  +16.84
+         250        -      1  1310   +1236 +11.32    50   -168   0.149   +11.74   +8.15  +15.30  +11.84
+         250        -      3  1310   +1597 +14.63    47   -281   0.156   +14.90  +11.29  +17.50  +17.84
+         250      100      1  1310   +1234 +11.31    50   -113   0.149   +11.74   +8.04  +15.41  +11.84
+         250      100      3  1310   +1485 +13.60    46   -141   0.149   +11.87  +11.56  +17.15  +16.61
+         250      150      1  1310   +1237 +11.33    50   -150   0.150   +11.74   +8.15  +15.36  +11.84
+         250      150      3  1310   +1570 +14.38    47   -180   0.154   +14.88  +11.29  +16.94  +16.96
+  WF rule (chosen each year from earlier years, 2018-26): {2018: (150, 0, 3), 2019: (150, 0, 3), 2020: (150, 0, 3), 2021: (250, 0, 3), 2022: (150, 0, 1), 2023: (150, 0, 1), 2024: (150, 0, 1), 2025: (150, 0, 1), 2026: (150, 0, 1)}
+          WF                  1069   +1396 +11.76    50   -180   0.169   +14.83   +9.54  +11.40  +15.70
+
+  selection ES: 1417 candidate trades
+  profit cap loss cap maxpos  days  pts/yr   /day  win%  worst mean/sd  2015-18 2019-22 2023-24 2025-26
+           -        -      1   491    +211  +5.15    52   -168   0.083    +7.09   +4.49   +2.19   +8.32
+           -        -      3   491    +442 +10.81    46   -234   0.096   +14.96   +6.35   +9.59  +15.32
+           -      100      1   491    +209  +5.10    52   -101   0.083    +7.09   +4.49   +2.79   +6.17
+           -      100      3   491    +414 +10.12    45   -120   0.092   +12.78   +8.73   +9.77   +6.25
+           -      150      1   491    +212  +5.18    52   -150   0.084    +7.09   +4.49   +2.35   +8.32
+           -      150      3   491    +405  +9.91    45   -180   0.088   +14.91   +6.43   +8.80   +7.11
+          50        -      1   491    +178  +4.35    56   -168   0.092    +5.71   +4.67   -0.90  +12.35
+          50        -      3   491    +148  +3.61    60   -234   0.061    +4.41   +4.35   -4.32  +19.50
+          50      100      1   491    +171  +4.19    56   -101   0.089    +5.71   +4.67   -0.31   +8.86
+          50      100      3   491    +113  +2.75    58   -120   0.049    +1.88   +5.50   -4.92  +16.64
+          50      150      1   491    +180  +4.39    56   -150   0.093    +5.71   +4.67   -0.75  +12.35
+          50      150      3   491    +128  +3.13    59   -154   0.053    +4.35   +4.43   -4.68  +14.85
+         100        -      1   491    +430 +10.50    53   -168   0.171   +10.98  +12.32   +5.92  +14.25
+         100        -      3   491    +444 +10.85    52   -234   0.135    +8.09  +12.27   +9.91  +18.59
+         100      100      1   491    +428 +10.46    53   -101   0.170   +10.98  +12.32   +6.52  +12.10
+         100      100      3   491    +394  +9.62    50   -120   0.126    +5.88  +13.53   +6.35  +17.98
+         100      150      1   491    +431 +10.54    53   -150   0.172   +10.98  +12.32   +6.08  +14.25
+         100      150      3   491    +392  +9.57    51   -180   0.120    +8.04  +12.35   +7.01  +11.82
+         150        -      1   491    +583 +14.24    52   -168   0.195   +14.58  +15.94   +9.68  +18.96
+         150        -      3   491    +747 +18.27    48   -234   0.186   +15.97  +18.99  +18.82  +22.80
+         150      100      1   491    +581 +14.20    52   -101   0.195   +14.58  +15.94  +10.28  +16.81
+         150      100      3   491    +693 +16.94    47   -120   0.181   +13.15  +21.38  +14.41  +21.45
+         150      150      1   491    +584 +14.28    52   -150   0.196   +14.58  +15.94   +9.84  +18.96
+         150      150      3   491    +687 +16.78    48   -180   0.172   +15.91  +19.07  +15.50  +14.87
+         250        -      1   491    +519 +12.69    52   -168   0.159   +14.30  +15.03   +6.93  +13.34
+         250        -      3   491    +959 +23.44    47   -234   0.194   +25.15  +22.69  +20.68  +27.37
+         250      100      1   491    +517 +12.65    52   -101   0.158   +14.30  +15.03   +7.53  +11.19
+         250      100      3   491    +883 +21.59    45   -120   0.186   +22.50  +25.08  +17.45  +16.07
+         250      150      1   491    +521 +12.73    52   -150   0.159   +14.30  +15.03   +7.09  +13.34
+         250      150      3   491    +890 +21.76    46   -180   0.181   +25.09  +22.77  +17.59  +16.47
+  WF rule (chosen each year from earlier years, 2018-26): {2018: (150, 0, 1), 2019: (150, 0, 1), 2020: (250, 0, 3), 2021: (250, 0, 3), 2022: (150, 0, 1), 2023: (150, 0, 1), 2024: (150, 0, 1), 2025: (250, 0, 3), 2026: (250, 0, 3)}
+          WF                   359    +776 +19.46    50   -180   0.204   +32.61  +21.77   +9.68  +27.37
+
+C. FILTERS on the out-of-sample trades (selection NQ, every trade, no daily rule): mean net per trade agree vs against
+  delta since 09:30          all      agree n   835  +4.25 win  54% | against n   222  +1.74 win  52%
+  delta since 09:30          2023-24  agree n   481  +5.08 win  54% | against n   143  +5.18 win  52%
+  delta since 09:30          2025-26  agree n   354  +3.13 win  53% | against n    79  -4.50 win  51%
+  delta last 5 min           all      agree n   623  +5.00 win  54% | against n   434  +1.90 win  52%
+  delta last 5 min           2023-24  agree n   372  +7.08 win  55% | against n   252  +2.19 win  51%
+  delta last 5 min           2025-26  agree n   251  +1.91 win  52% | against n   182  +1.50 win  54%
+  book imbalance             all      agree n   314  +6.76 win  57% | against n   723  +2.49 win  52%
+  book imbalance             2023-24  agree n   164  +2.93 win  54% | against n   451  +5.57 win  53%
+  book imbalance             2025-26  agree n   150 +10.94 win  59% | against n   272  -2.61 win  51%
+  developing POC side        all      agree n  2473  +2.97 win  54% | against n   399  +3.78 win  55%
+  developing POC side        2015-22  agree n  1457  +2.70 win  54% | against n   294  +2.36 win  57%
+  developing POC side        2023-24  agree n   613  +5.48 win  55% | against n    67  +1.57 win  45%
+  developing POC side        2025-26  agree n   403  +0.16 win  52% | against n    38 +18.66 win  63%
+  outside yday value area    all      agree n  1889  +3.68 win  55% | against n   983  +1.94 win  53%
+  outside yday value area    2015-22  agree n  1153  +2.86 win  55% | against n   598  +2.23 win  53%
+  outside yday value area    2023-24  agree n   417  +8.69 win  55% | against n   263  -0.60 win  52%
+  outside yday value area    2025-26  agree n   319  +0.12 win  52% | against n   122  +6.00 win  56%
+  VIX >= 20                  all      agree n   941  +1.30 win  54% | against n  1931  +3.95 win  54%
+  VIX >= 20                  2015-22  agree n   721  +0.81 win  52% | against n  1030  +3.92 win  56%
+  VIX >= 20                  2023-24  agree n   113  +2.67 win  59% | against n   567  +5.58 win  53%
+  VIX >= 20                  2025-26  agree n   107  +3.16 win  60% | against n   334  +1.30 win  51%
+  news day                   all      agree n   623  +4.89 win  54% | against n  2249  +2.58 win  54%
+  news day                   2015-22  agree n   378  +4.06 win  54% | against n  1373  +2.25 win  55%
+  news day                   2023-24  agree n   170  +9.31 win  52% | against n   510  +3.69 win  54%
+  news day                   2025-26  agree n    75  -0.91 win  55% | against n   366  +2.30 win  53%
+  delta+book both agree      all      agree n   250  +9.15 win  56% | against n   787  +2.08 win  53%
+  delta+book both agree      2023-24  agree n   129  +3.65 win  51% | against n   486  +5.19 win  54%
+  delta+book both agree      2025-26  agree n   121 +15.01 win  60% | against n   301  -2.94 win  51%
+
+D. LUCID PRO 50K on the out-of-sample daily P&L (each trade k MNQ; daily $1,200 loss limit enforced as a flatten)
+  NQ WF                  2 MNQ | eval pass   58% (median 60 days) | first payout   44% (median 116 days from start) | eval fail  13% funded blown  13%
+  NQ WF                  4 MNQ | eval pass   62% (median 28 days) | first payout   36% (median 55 days from start) | eval fail  38% funded blown  26%
+  NQ WF                  6 MNQ | eval pass   52% (median 15 days) | first payout   30% (median 43 days from start) | eval fail  48% funded blown  22%
+  NQ WF                 10 MNQ | eval pass   55% (median 7 days) | first payout   27% (median 34 days from start) | eval fail  45% funded blown  28%
+  NQ (100, 150, 1)       2 MNQ | eval pass   43% (median 72 days) | first payout   34% (median 153 days from start) | eval fail   9% funded blown   1%
+  NQ (100, 150, 1)       4 MNQ | eval pass   65% (median 40 days) | first payout   37% (median 71 days from start) | eval fail  31% funded blown  27%
+  NQ (100, 150, 1)       6 MNQ | eval pass   58% (median 22 days) | first payout   33% (median 48 days from start) | eval fail  40% funded blown  25%
+  NQ (100, 150, 1)      10 MNQ | eval pass   53% (median 11 days) | first payout   22% (median 34 days from start) | eval fail  47% funded blown  31%
+  NQ (250, 150, 1)       2 MNQ | eval pass   60% (median 63 days) | first payout   43% (median 126 days from start) | eval fail  11% funded blown   8%
+  NQ (250, 150, 1)       4 MNQ | eval pass   56% (median 26 days) | first payout   33% (median 62 days from start) | eval fail  40% funded blown  23%
+  NQ (250, 150, 1)       6 MNQ | eval pass   55% (median 16 days) | first payout   26% (median 49 days from start) | eval fail  45% funded blown  29%
+  NQ (250, 150, 1)      10 MNQ | eval pass   49% (median 9 days) | first payout   20% (median 48 days from start) | eval fail  51% funded blown  29%
+  NQ (0, 0, 1)           2 MNQ | eval pass   23% (median 78 days) | first payout    9% (median 240 days from start) | eval fail  15% funded blown   6%
+  NQ (0, 0, 1)           4 MNQ | eval pass   35% (median 38 days) | first payout   14% (median 100 days from start) | eval fail  57% funded blown  19%
+  NQ (0, 0, 1)           6 MNQ | eval pass   38% (median 23 days) | first payout   11% (median 84 days from start) | eval fail  62% funded blown  27%
+  NQ (0, 0, 1)          10 MNQ | eval pass   35% (median 14 days) | first payout    8% (median 58 days from start) | eval fail  65% funded blown  26%
+  NQ (150, 100, 1)       2 MNQ | eval pass   51% (median 64 days) | first payout   41% (median 123 days from start) | eval fail   9% funded blown   4%
+  NQ (150, 100, 1)       4 MNQ | eval pass   61% (median 31 days) | first payout   32% (median 58 days from start) | eval fail  36% funded blown  29%
+  NQ (150, 100, 1)       6 MNQ | eval pass   50% (median 17 days) | first payout   30% (median 48 days from start) | eval fail  49% funded blown  20%
+  NQ (150, 100, 1)      10 MNQ | eval pass   54% (median 9 days) | first payout   25% (median 36 days from start) | eval fail  46% funded blown  29%
+  NQ (100, 100, 3)       2 MNQ | eval pass   47% (median 73 days) | first payout   39% (median 152 days from start) | eval fail   9% funded blown   3%
+  NQ (100, 100, 3)       4 MNQ | eval pass   60% (median 34 days) | first payout   41% (median 76 days from start) | eval fail  40% funded blown  19%
+  NQ (100, 100, 3)       6 MNQ | eval pass   53% (median 19 days) | first payout   24% (median 42 days from start) | eval fail  47% funded blown  29%
+  NQ (100, 100, 3)      10 MNQ | eval pass   43% (median 8 days) | first payout   14% (median 24 days from start) | eval fail  57% funded blown  29%
+  ES WF                  2 MNQ | eval pass   29% (median 82 days) | first payout   14% (median 250 days from start) | eval fail   6% funded blown   4%
+  ES WF                  4 MNQ | eval pass   59% (median 54 days) | first payout   38% (median 145 days from start) | eval fail  29% funded blown  18%
+  ES WF                  6 MNQ | eval pass   60% (median 29 days) | first payout   29% (median 97 days from start) | eval fail  40% funded blown  31%
+  ES WF                 10 MNQ | eval pass   65% (median 13 days) | first payout   29% (median 89 days from start) | eval fail  35% funded blown  37%
+  ES (250, 150, 1)       2 MNQ | eval pass   13% (median 94 days) | first payout    4% (median 290 days from start) | eval fail   6% funded blown   5%
+  ES (250, 150, 1)       4 MNQ | eval pass   50% (median 60 days) | first payout   18% (median 274 days from start) | eval fail  24% funded blown  18%
+  ES (250, 150, 1)       6 MNQ | eval pass   57% (median 34 days) | first payout   20% (median 222 days from start) | eval fail  37% funded blown  28%
+  ES (250, 150, 1)      10 MNQ | eval pass   56% (median 24 days) | first payout   11% (median 176 days from start) | eval fail  42% funded blown  39%
+  ES (150, 150, 1)       2 MNQ | eval pass   12% (median 94 days) | first payout    1% (median 225 days from start) | eval fail   6% funded blown   4%
+  ES (150, 150, 1)       4 MNQ | eval pass   54% (median 62 days) | first payout   31% (median 149 days from start) | eval fail  24% funded blown  14%
+  ES (150, 150, 1)       6 MNQ | eval pass   59% (median 34 days) | first payout   32% (median 127 days from start) | eval fail  39% funded blown  24%
+  ES (150, 150, 1)      10 MNQ | eval pass   63% (median 17 days) | first payout   29% (median 110 days from start) | eval fail  37% funded blown  34%
+  ES (100, 100, 1)       2 MNQ | eval pass    5% (median 102 days) | first payout    1% (median 318 days from start) | eval fail   6% funded blown   3%
+  ES (100, 100, 1)       4 MNQ | eval pass   45% (median 75 days) | first payout   29% (median 165 days from start) | eval fail  25% funded blown  12%
+  ES (100, 100, 1)       6 MNQ | eval pass   50% (median 42 days) | first payout   27% (median 105 days from start) | eval fail  47% funded blown  21%
+  ES (100, 100, 1)      10 MNQ | eval pass   57% (median 27 days) | first payout   31% (median 102 days from start) | eval fail  43% funded blown  26%
+  ES (0, 0, 1)           2 MNQ | eval pass    1% (median 109 days) | first payout    0% (median 0 days from start) | eval fail   6% funded blown   1%
+  ES (0, 0, 1)           4 MNQ | eval pass   23% (median 74 days) | first payout    1% (median 176 days from start) | eval fail  31% funded blown  20%
+  ES (0, 0, 1)           6 MNQ | eval pass   38% (median 50 days) | first payout   10% (median 212 days from start) | eval fail  49% funded blown  25%
+  ES (0, 0, 1)          10 MNQ | eval pass   43% (median 30 days) | first payout    5% (median 167 days from start) | eval fail  55% funded blown  37%

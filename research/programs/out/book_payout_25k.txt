@@ -1,0 +1,40 @@
+  pair 1R                      769 trades,   769 days,  +5.83 pts/trade
+  gap retest 11:30+model       714 trades,   714 days, +16.24 pts/trade
+  eu_close_cont (VIX skip)     722 trades,   722 days,  +9.09 pts/trade
+  flag 5m+slope                375 trades,   372 days, +10.86 pts/trade
+  weak×VIX day                 824 trades,   824 days, +13.20 pts/trade
+
+G. ALL TOGETHER on one 25K: pair 2 MNQ + gap retest 1 + eu_close_cont 1 + flag 1 + weak day 1
+  19.2 trades a month, a trade on 58 % of sessions, mean $+44 per session 2019-26 (the account needs $2,600 to pay the first time)
+  starts         n  1 mo  2 mo  3 mo  4 mo  6 mo  9 mo 12 mo | eval fail  blown  open | median (paid) accts
+  2011-26      740     1     2     5     6     7    10    11 |        45     12    33 |         72 ses   1.0
+  2019-26      357     2     5     8     8     8    11    13 |        64     22     1 |         48 ses   1.0
+  2025-26       63     8     8    10    10    10    10    10 |        57     25     8 |         18 ses   1.0
+
+H. All together, everything 1 MNQ (pair 1)
+  19.2 trades a month, a trade on 58 % of sessions, mean $+39 per session 2019-26 (the account needs $2,600 to pay the first time)
+  starts         n  1 mo  2 mo  3 mo  4 mo  6 mo  9 mo 12 mo | eval fail  blown  open | median (paid) accts
+  2011-26      740     1     2     5     6     8    11    12 |        40     12    36 |         70 ses   1.0
+  2019-26      357     1     4    10    10    10    14    15 |        61     23     1 |         52 ses   1.0
+  2025-26       63     8     8     8     8     8     8     8 |        49     35     8 |         15 ses   1.0
+
+I. All together without the flag (fewest stacked positions)
+  17.1 trades a month, a trade on 56 % of sessions, mean $+40 per session 2019-26 (the account needs $2,600 to pay the first time)
+  starts         n  1 mo  2 mo  3 mo  4 mo  6 mo  9 mo 12 mo | eval fail  blown  open | median (paid) accts
+  2011-26      740     1     2     4     5     6     8     8 |        44     16    33 |         65 ses   1.0
+  2019-26      357     1     4     7     7     7     7     7 |        62     29     1 |         42 ses   1.0
+  2025-26       63     8     8    11    11    11    11    11 |        54     27     8 |         18 ses   1.0
+
+J. All together (G), re-buying after a failure — chain of up to 4 accounts
+  19.2 trades a month, a trade on 58 % of sessions, mean $+44 per session 2019-26 (the account needs $2,600 to pay the first time)
+  starts         n  1 mo  2 mo  3 mo  4 mo  6 mo  9 mo 12 mo | eval fail  blown  open | median (paid) accts
+  2011-26      740     1     4     9    11    14    19    23 |         0     31    46 |         90 ses   2.3
+  2019-26      357     2     8    16    19    22    28    32 |         0     64     4 |         63 ses   3.3
+  2025-26       63     8    13    16    16    16    16    16 |         0     67    17 |         24 ses   3.3
+
+K. All together, everything 2 MNQ (full use of the $500 DLL)
+  19.2 trades a month, a trade on 58 % of sessions, mean $+78 per session 2019-26 (the account needs $2,600 to pay the first time)
+  starts         n  1 mo  2 mo  3 mo  4 mo  6 mo  9 mo 12 mo | eval fail  blown  open | median (paid) accts
+  2011-26      740     2     4     5     7    10    10    10 |        74      9     7 |         60 ses   1.0
+  2019-26      357     3     6     7     8    11    12    12 |        80      7     1 |         44 ses   1.0
+  2025-26       63     5     5     5     5     5     5     5 |        83      6     6 |         15 ses   1.0

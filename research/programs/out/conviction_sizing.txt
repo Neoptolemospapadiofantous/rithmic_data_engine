@@ -1,0 +1,14 @@
+== gap_retest: 1344 trades scored
+  2011-24: score 1: n   42 R -0.120  score 2: n  569 R +0.047  score 3: n  213 R +0.187  score 4: n  389 R +0.248
+  2025-26: score 1: n    2 R +1.987  score 2: n   60 R -0.086  score 3: n   21 R -0.196  score 4: n   48 R +0.184
+  2011-24 rule A: +22.83 pts/traded-day vs flat +14.08; worst day -243; beats shuffled scores 100%
+  2011-24 rule B: +24.46 pts/traded-day vs flat +14.08; worst day -243; beats shuffled scores 100%
+  2025-26 rule A: +7.58 pts/traded-day vs flat +3.48; worst day -218
+  2025-26 rule B: +7.42 pts/traded-day vs flat +3.48; worst day -218
+== orb15_gap: 1325 trades scored
+  2011-24: score 1: n   41 R -0.039  score 2: n  529 R -0.012  score 3: n  233 R +0.151  score 4: n  404 R +0.338
+  2025-26: score 1: n    1 R +2.986  score 2: n   48 R -0.003  score 3: n   20 R -0.121  score 4: n   49 R +0.147
+  2011-24 rule A: +20.27 pts/traded-day vs flat +10.94; worst day -413; beats shuffled scores 100%
+  2011-24 rule B: +21.53 pts/traded-day vs flat +10.94; worst day -413; beats shuffled scores 100%
+  2025-26 rule A: +9.64 pts/traded-day vs flat +6.65; worst day -271
+  2025-26 rule B: +10.20 pts/traded-day vs flat +6.65; worst day -271

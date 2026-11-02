@@ -1,0 +1,33 @@
+{
+ "id": "pc_hl_trail",
+ "name": "higher-low / lower-high pullback entry, structure stop, trailing exit",
+ "why": "In an intraday trend each pullback that holds above the last swing low is where trend followers add; the structure breaks only when that swing low trades, so the stop sits there and the winner is trailed. Pre-registered 2026-11-02 (research/preregistered/2026-11-02_paste_continuation.md).",
+ "symbol": "NQ",
+ "confirm": "ES",
+ "to": "2024-12-31",
+ "params": {
+  "n": [
+   2,
+   3
+  ],
+  "tr": [
+   0.5,
+   1
+  ]
+ },
+ "scan": {
+  "tf": 5,
+  "from": "10:00",
+  "to": "14:30",
+  "when": "!rollwin && ((swl(5,n) > lag(60, swl(5,n)) && swh(5,n) > lag(60, swh(5,n)) && swl(5,n) != lag(5, swl(5,n)) && px > vwap && px > swl(5,n)) || (swh(5,n) < lag(60, swh(5,n)) && swl(5,n) < lag(60, swl(5,n)) && swh(5,n) != lag(5, swh(5,n)) && px < vwap && px < swh(5,n)))",
+  "dir": "((swl(5,n) > lag(60, swl(5,n)) && swh(5,n) > lag(60, swh(5,n)) && swl(5,n) != lag(5, swl(5,n)) && px > vwap && px > swl(5,n))) - ((swh(5,n) < lag(60, swh(5,n)) && swl(5,n) < lag(60, swl(5,n)) && swh(5,n) != lag(5, swh(5,n)) && px < vwap && px < swh(5,n)))"
+ },
+ "max_trades": 2,
+ "stop": "max(0.05*atr, ((swl(5,n) > lag(60, swl(5,n)) && swh(5,n) > lag(60, swh(5,n)) && swl(5,n) != lag(5, swl(5,n)) && px > vwap && px > swl(5,n)))*(px - swl(5,n)) + ((swh(5,n) < lag(60, swh(5,n)) && swl(5,n) < lag(60, swl(5,n)) && swh(5,n) != lag(5, swh(5,n)) && px < vwap && px < swh(5,n)))*(swh(5,n) - px) + 0.25)",
+ "target": "0",
+ "flat": "15:55",
+ "min_trades": 100,
+ "control_pct": 0.99,
+ "control_seeds": 400,
+ "trail_r": "tr"
+}

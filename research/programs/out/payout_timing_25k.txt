@@ -1,0 +1,19 @@
+Chain of up to 4 accounts (re-buy after a blow-up). 21 sessions ≈ 1 month.
+25K · 10:00 mom 1R · 4→2 MNQ           all 2011-26  P(1st payout) by 1mo   0%  2mo   0%  3mo   2%  4mo   5%  6mo  10%  9mo  13%  12mo  15%  ever  38% | when it pays: p25  118 med  313 p75  458 sessions
+25K · 10:00 mom 1R · 4→2 MNQ           2019-26      P(1st payout) by 1mo   0%  2mo   0%  3mo   4%  4mo  10%  6mo  22%  9mo  28%  12mo  32%  ever  65% | when it pays: p25  102 med  255 p75  383 sessions
+25K · 10:00 mom 1R · 4→2 MNQ           2025-26      P(1st payout) by 1mo   0%  2mo   0%  3mo  23%  4mo  46%  6mo  83%  9mo 100%  12mo 100%  ever 100% | when it pays: p25   65 med   88 p75  116 sessions
+25K · 10:00 mom 1R + gap retest · 2→1  all 2011-26  P(1st payout) by 1mo   0%  2mo   1%  3mo   5%  4mo   9%  6mo  20%  9mo  32%  12mo  37%  ever  51% | when it pays: p25  101 med  145 p75  288 sessions
+25K · 10:00 mom 1R + gap retest · 2→1  2019-26      P(1st payout) by 1mo   0%  2mo   2%  3mo  11%  4mo  20%  6mo  42%  9mo  69%  12mo  77%  ever  81% | when it pays: p25   86 med  124 p75  168 sessions
+25K · 10:00 mom 1R + gap retest · 2→1  2025-26      P(1st payout) by 1mo   2%  2mo  10%  3mo  19%  4mo  33%  6mo  50%  9mo  58%  12mo  58%  ever  58% | when it pays: p25   49 med   74 p75  109 sessions
+25K · gap retest 2R · 1→1              all 2011-26  P(1st payout) by 1mo   0%  2mo   1%  3mo   1%  4mo   3%  6mo   5%  9mo  16%  12mo  25%  ever  37% | when it pays: p25  147 med  201 p75  274 sessions
+25K · gap retest 2R · 1→1              2019-26      P(1st payout) by 1mo   0%  2mo   1%  3mo   3%  4mo   6%  6mo  11%  9mo  35%  12mo  53%  ever  74% | when it pays: p25  145 med  196 p75  262 sessions
+25K · gap retest 2R · 1→1              2025-26      P(1st payout) by 1mo   2%  2mo   8%  3mo  17%  4mo  21%  6mo  21%  9mo  21%  12mo  21%  ever  21% | when it pays: p25   29 med   44 p75   54 sessions
+50K · 10:00 mom 0.5R · 5→5 (full port) all 2011-26  P(1st payout) by 1mo   0%  2mo   1%  3mo   3%  4mo   6%  6mo  11%  9mo  13%  12mo  15%  ever  23% | when it pays: p25   81 med  133 p75  342 sessions
+50K · 10:00 mom 0.5R · 5→5 (full port) 2019-26      P(1st payout) by 1mo   0%  2mo   1%  3mo   7%  4mo  13%  6mo  24%  9mo  28%  12mo  32%  ever  49% | when it pays: p25   81 med  133 p75  342 sessions
+50K · 10:00 mom 0.5R · 5→5 (full port) 2025-26      P(1st payout) by 1mo   0%  2mo   2%  3mo  21%  4mo  46%  6mo  98%  9mo 100%  12mo 100%  ever 100% | when it pays: p25   66 med   89 p75  109 sessions
+50K · all 4 high-WR · 5→5              all 2011-26  P(1st payout) by 1mo   2%  2mo   8%  3mo  10%  4mo  11%  6mo  12%  9mo  12%  12mo  14%  ever  22% | when it pays: p25   32 med   75 p75  354 sessions
+50K · all 4 high-WR · 5→5              2019-26      P(1st payout) by 1mo   5%  2mo  16%  3mo  22%  4mo  24%  6mo  25%  9mo  25%  12mo  25%  ever  25% | when it pays: p25   24 med   34 p75   50 sessions
+50K · all 4 high-WR · 5→5              2025-26      P(1st payout) by 1mo   6%  2mo  15%  3mo  15%  4mo  15%  6mo  15%  9mo  15%  12mo  15%  ever  15% | when it pays: p25   14 med   24 p75   26 sessions
+50K · 10:00 mom 1R + gap retest · 3→2  all 2011-26  P(1st payout) by 1mo   0%  2mo   1%  3mo   5%  4mo  10%  6mo  20%  9mo  33%  12mo  40%  ever  51% | when it pays: p25   99 med  145 p75  218 sessions
+50K · 10:00 mom 1R + gap retest · 3→2  2019-26      P(1st payout) by 1mo   0%  2mo   2%  3mo  10%  4mo  21%  6mo  42%  9mo  71%  12mo  85%  ever  89% | when it pays: p25   89 med  129 p75  177 sessions
+50K · 10:00 mom 1R + gap retest · 3→2  2025-26      P(1st payout) by 1mo   2%  2mo  12%  3mo  21%  4mo  33%  6mo  52%  9mo  62%  12mo  62%  ever  62% | when it pays: p25   56 med   79 p75  114 sessions

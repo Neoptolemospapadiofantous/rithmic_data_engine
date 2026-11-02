@@ -1,0 +1,27 @@
+{
+ "id": "td_vwap_pb",
+ "name": "Straight-path day: a 5m bar touches VWAP and closes back on the trend side, 10:30-13:00 \u2192 enter",
+ "why": "On a trend day the first return to VWAP is where the trend's late buyers (sellers) add \u2014 a pullback entry with the day. High-win-rate trades on the 10:00 straight-path day at OTHER times (founder 2026-11-01: 'find more high WR trades' \u2192 'keep mining NQ'). Pre-registered research/preregistered/2026-11-01_trend_day_later_entries.md; sealed 2025-26.",
+ "symbol": "NQ",
+ "confirm": "ES",
+ "to": "2024-12-31",
+ "flat": "15:55",
+ "control_pct": 0.99,
+ "control_seeds": 400,
+ "max_trades": 1,
+ "params": {
+  "rr": [
+   0.5,
+   1.0
+  ]
+ },
+ "scan": {
+  "tf": 5,
+  "from": "10:30",
+  "to": "13:00",
+  "when": "abs(at(10,0) - open) / max(rhi(30) - rlo(30), 1) >= 0.55 && ((sign(at(10,0) - open) > 0) * (lo(5,1) <= vwap + 0.05*atr && cl(5,1) > vwap) + (sign(at(10,0) - open) < 0) * (hi(5,1) >= vwap - 0.05*atr && cl(5,1) < vwap)) > 0",
+  "dir": "sign(at(10,0) - open)"
+ },
+ "stop": "0.25*atr",
+ "target": "rr"
+}

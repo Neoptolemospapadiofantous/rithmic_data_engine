@@ -1,0 +1,36 @@
+POLICY SEARCH on 2019-24 starts, Lucid Flex 50K, $300 (96 policies). Baseline: k_eval 1 k_funded 1 legs all5   every day         cap   0 | <=1mo    0 <=2mo    3 <=3mo   16 <=6mo   50 <=12mo   74 | gone   20 | EV $ +495
+top 8 by P(paid <= 2 months), then by <= 3 months:
+P k_eval 4 k_funded 1 legs top3   every day         cap   0 | <=1mo    1 <=2mo   17 <=3mo   28 <=6mo   36 <=12mo   45 | gone   54 | EV $  +73
+P k_eval 3 k_funded 2 legs all5   every day         cap   0 | <=1mo    1 <=2mo   17 <=3mo   22 <=6mo   29 <=12mo   36 | gone   64 | EV $  +77
+P k_eval 3 k_funded 1 legs top3   every day         cap   0 | <=1mo    0 <=2mo   16 <=3mo   31 <=6mo   42 <=12mo   52 | gone   47 | EV $ +136
+P k_eval 3 k_funded 1 legs all5   every day         cap   0 | <=1mo    0 <=2mo   15 <=3mo   31 <=6mo   40 <=12mo   50 | gone   50 | EV $  +96
+P k_eval 4 k_funded 1 legs all5   every day         cap   0 | <=1mo    0 <=2mo   15 <=3mo   23 <=6mo   31 <=12mo   34 | gone   66 | EV $  -16
+P k_eval 4 k_funded 2 legs top3   every day         cap   0 | <=1mo    2 <=2mo   15 <=3mo   20 <=6mo   26 <=12mo   34 | gone   66 | EV $  +52
+P k_eval 4 k_funded 1 legs gor+eu every day         cap   0 | <=1mo    1 <=2mo   15 <=3mo   34 <=6mo   62 <=12mo   79 | gone   21 | EV $ +363
+P k_eval 2 k_funded 2 legs all5   every day         cap   0 | <=1mo    0 <=2mo   13 <=3mo   26 <=6mo   41 <=12mo   50 | gone   50 | EV $ +257
+top 5 by expected value:
+E k_eval 1 k_funded 2 legs top3   every day         cap   0 | <=1mo    0 <=2mo    1 <=3mo    4 <=6mo   27 <=12mo   64 | gone   23 | EV $ +709
+E k_eval 1 k_funded 2 legs all5   every day         cap   0 | <=1mo    0 <=2mo    2 <=3mo   13 <=6mo   41 <=12mo   66 | gone   30 | EV $ +682
+E k_eval 1 k_funded 2 legs all5   every day         cap 600 | <=1mo    0 <=2mo    1 <=3mo    9 <=6mo   34 <=12mo   61 | gone   32 | EV $ +624
+E k_eval 1 k_funded 2 legs top3   every day         cap 600 | <=1mo    0 <=2mo    0 <=3mo    2 <=6mo   24 <=12mo   63 | gone   22 | EV $ +588
+E k_eval 2 k_funded 2 legs gor+eu every day         cap   0 | <=1mo    0 <=2mo    1 <=3mo    8 <=6mo   37 <=12mo   69 | gone   18 | EV $ +555
+
+READ ON 2025-26 (never used above):
+R baseline      k_eval 1 k_funded 1 legs all5   every day         cap   0 | <=1mo    3 <=2mo   16 <=3mo   25 <=6mo   52 <=12mo   52 | gone   17 | EV $ +382
+R fastest 2-mo  k_eval 4 k_funded 1 legs top3   every day         cap   0 | <=1mo   10 <=2mo   24 <=3mo   37 <=6mo   37 <=12mo   37 | gone   52 | EV $ +128
+R best EV       k_eval 1 k_funded 2 legs top3   every day         cap   0 | <=1mo    5 <=2mo   10 <=3mo   13 <=6mo   13 <=12mo   13 | gone   57 | EV $  -17
+
+FRONTIER (post-hoc read of the eval-size axis; funded always 1 MNQ/leg, every day, no cap) — the price of speed:
+eval legs k_eval | 2019-24                                                                | 2025-26
+all5          1 | <=2mo   3  <=3mo  16  <=6mo  50  <=12mo  74 | $300 gone  20 | EV $+495 | <=2mo  16  <=3mo  25  <=6mo  52  <=12mo  52 | $300 gone  17 | EV $+382
+all5          2 | <=2mo  11  <=3mo  29  <=6mo  47  <=12mo  59 | $300 gone  40 | EV $+182 | <=2mo  22  <=3mo  37  <=6mo  52  <=12mo  52 | $300 gone  25 | EV $+297
+all5          3 | <=2mo  15  <=3mo  31  <=6mo  40  <=12mo  50 | $300 gone  50 | EV $ +96 | <=2mo  30  <=3mo  40  <=6mo  43  <=12mo  43 | $300 gone  44 | EV $+169
+all5          4 | <=2mo  15  <=3mo  23  <=6mo  31  <=12mo  34 | $300 gone  66 | EV $ -16 | <=2mo  17  <=3mo  24  <=6mo  27  <=12mo  27 | $300 gone  65 | EV $ -26
+top3          1 | <=2mo   1  <=3mo   9  <=6mo  41  <=12mo  76 | $300 gone  17 | EV $+443 | <=2mo  10  <=3mo  14  <=6mo  41  <=12mo  46 | $300 gone  24 | EV $+201
+top3          2 | <=2mo   8  <=3mo  28  <=6mo  48  <=12mo  61 | $300 gone  36 | EV $+246 | <=2mo  24  <=3mo  38  <=6mo  54  <=12mo  54 | $300 gone  17 | EV $+353
+top3          3 | <=2mo  16  <=3mo  31  <=6mo  42  <=12mo  52 | $300 gone  47 | EV $+136 | <=2mo  27  <=3mo  40  <=6mo  40  <=12mo  40 | $300 gone  44 | EV $+227
+top3          4 | <=2mo  17  <=3mo  28  <=6mo  36  <=12mo  45 | $300 gone  54 | EV $ +73 | <=2mo  24  <=3mo  37  <=6mo  37  <=12mo  37 | $300 gone  52 | EV $+128
+gor+eu        1 | <=2mo   0  <=3mo   3  <=6mo  19  <=12mo  60 | $300 gone   0 | EV $+343 | <=2mo   6  <=3mo  13  <=6mo  17  <=12mo  17 | $300 gone   8 | EV $ +62
+gor+eu        2 | <=2mo   3  <=3mo  14  <=6mo  51  <=12mo  72 | $300 gone  18 | EV $+355 | <=2mo  16  <=3mo  29  <=6mo  41  <=12mo  48 | $300 gone  24 | EV $+215
+gor+eu        3 | <=2mo   8  <=3mo  24  <=6mo  52  <=12mo  76 | $300 gone  22 | EV $+332 | <=2mo  21  <=3mo  30  <=6mo  33  <=12mo  33 | $300 gone  52 | EV $+148
+gor+eu        4 | <=2mo  15  <=3mo  34  <=6mo  62  <=12mo  79 | $300 gone  21 | EV $+363 | <=2mo  16  <=3mo  25  <=6mo  25  <=12mo  25 | $300 gone  60 | EV $ +31

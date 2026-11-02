@@ -1,0 +1,31 @@
+{
+ "id": "pr_qib_fade",
+ "name": "Range-day fade of first-hour range pokes on days forecast quiet at 09:30, NQ 10:35-15:00",
+ "why": "On a day the open already says will be quiet (small overnight range, no gap) no large participant needs price outside the first-hour value; a poke beyond it is a stop run, and responsive traders and market makers fade it back into the range. Pre-registered 2026-11-02 (research/preregistered/2026-11-02_paste_reversal_range.md) before any run.",
+ "symbol": "NQ",
+ "confirm": "ES",
+ "to": "2024-12-31",
+ "control_pct": 0.99,
+ "control_seeds": 400,
+ "params": {
+  "tg": [
+   0,
+   1
+  ],
+  "sm": [
+   0,
+   1
+  ]
+ },
+ "scan": {
+  "tf": 5,
+  "from": "10:35",
+  "to": "15:00",
+  "when": "(((onh - onl) < 0.55*atr && !rollwin && abs(gap) < 0.3) && hi(5,1) > rhi(60) && cl(5,1) < rhi(60)) || (((onh - onl) < 0.55*atr && !rollwin && abs(gap) < 0.3) && lo(5,1) < rlo(60) && cl(5,1) > rlo(60))",
+  "dir": "(((onh - onl) < 0.55*atr && !rollwin && abs(gap) < 0.3) && lo(5,1) < rlo(60) && cl(5,1) > rlo(60)) - (((onh - onl) < 0.55*atr && !rollwin && abs(gap) < 0.3) && hi(5,1) > rhi(60) && cl(5,1) < rhi(60))"
+ },
+ "max_trades": 1,
+ "stop": "max(max(0.05*atr, sm*0.15*atr), (((onh - onl) < 0.55*atr && !rollwin && abs(gap) < 0.3) && hi(5,1) > rhi(60) && cl(5,1) < rhi(60))*(hi(5,1) - px + 0.03*atr) + (((onh - onl) < 0.55*atr && !rollwin && abs(gap) < 0.3) && lo(5,1) < rlo(60) && cl(5,1) > rlo(60))*(px - lo(5,1) + 0.03*atr))",
+ "target": "max(0.5, ((tg == 0)*((((onh - onl) < 0.55*atr && !rollwin && abs(gap) < 0.3) && hi(5,1) > rhi(60) && cl(5,1) < rhi(60))*(px - ((rhi(60) + rlo(60))/2)) + (((onh - onl) < 0.55*atr && !rollwin && abs(gap) < 0.3) && lo(5,1) < rlo(60) && cl(5,1) > rlo(60))*(((rhi(60) + rlo(60))/2) - px)) + (tg == 1)*((((onh - onl) < 0.55*atr && !rollwin && abs(gap) < 0.3) && hi(5,1) > rhi(60) && cl(5,1) < rhi(60))*(px - rlo(60)) + (((onh - onl) < 0.55*atr && !rollwin && abs(gap) < 0.3) && lo(5,1) < rlo(60) && cl(5,1) > rlo(60))*(rhi(60) - px)))/max(max(0.05*atr, sm*0.15*atr), (((onh - onl) < 0.55*atr && !rollwin && abs(gap) < 0.3) && hi(5,1) > rhi(60) && cl(5,1) < rhi(60))*(hi(5,1) - px + 0.03*atr) + (((onh - onl) < 0.55*atr && !rollwin && abs(gap) < 0.3) && lo(5,1) < rlo(60) && cl(5,1) > rlo(60))*(px - lo(5,1) + 0.03*atr)))",
+ "flat": "15:55"
+}

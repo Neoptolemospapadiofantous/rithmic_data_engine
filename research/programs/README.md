@@ -91,3 +91,5 @@ Never run a replay or rebuild `build/` 09:25–16:05 ET on a weekday (these prog
 | `t2` | — | #include "research/edge_lab.hpp" |
 | `trail` | research/preregistered/2026-10-17_regime_trail.md | 2026-10-17 pre-registered: let winners run when the tape trends (research/preregistered/2026-10-17_regime_trail.md). |
 | `volsize` | — | 2026-10-17 volatility sizing: do the cascade / weak-day / Monday trades earn more per point of risk on quiet or wild day |
+| `video_prop_math` | research/preregistered/2026-10-31_video_prop_math.md | 2026-10-31: the "How to Beat Prop Firms" claims (max-aggression recipe, DD/target ratio, spectrum, DLL, size-up, martingale, near-breach news bet, funded EV) on real NQ paths. |
+| `fp_export` + `video_robbins_orderflow.py` | research/preregistered/2026-10-31_video_robbins_orderflow.md | 2026-10-31: 5-min footprints + RTH value areas from the MBO files, then the Robbins Cup champion's order-flow process (value structure, fib discount, absorption + second failure + imbalance) and its pieces. |

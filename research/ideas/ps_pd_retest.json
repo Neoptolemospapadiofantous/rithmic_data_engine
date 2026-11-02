@@ -1,0 +1,4 @@
+{"id":"ps_pd_retest","name":"Open inside yesterday's range, break of ph/pl by 0.1 ATR, then a 5m retest that closes on the break side, follow","why":"The broken prior-day extreme turns into support/resistance on the retest. Pre-registered 2026-11-02 (research/preregistered/2026-11-02_paste_session.md).","symbol":"NQ","confirm":"ES","to":"2024-12-31",
+"params":{"rr":[0,2]},
+"scan":{"tf":5,"from":"09:40","to":"13:00","when":"!rollwin && open < ph && open > pl && ((lag(5, hi_since(9,30)) > ph + 0.1*atr && lo(5,1) <= ph && cl(5,1) > ph) || (lag(5, lo_since(9,30)) < pl - 0.1*atr && hi(5,1) >= pl && cl(5,1) < pl))","dir":"(lo(5,1) <= ph && cl(5,1) > ph) - (hi(5,1) >= pl && cl(5,1) < pl)"},
+"max_trades":1,"stop":"0.3*atr","target":"rr","flat":"15:55"}

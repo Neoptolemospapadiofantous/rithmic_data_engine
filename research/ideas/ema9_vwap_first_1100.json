@@ -1,0 +1,30 @@
+{
+  "id": "ema9_vwap_first_1100",
+  "name": "First 1-min EMA9 / session-VWAP cross of the day (09:31-10:59), with the cross, held to 11:00",
+  "why": "Founder 2026-10-31: 'test NQ 1m ema 9 cross over vwap only from 9:30 am to 11 am NY'. First look (research/programs/ema9_vwap_cross.cpp, out/ema9_vwap_cross.txt): NQ positive in every period, ES flat; overlap check says it is the opening-momentum bet entered before 10:00. 2025-26 was SEEN in that first look, so the holdout here is not sealed. Scan starts 09:32: at the 09:31 boundary lag(1, vwap) is still the overnight VWAP, which made a fake cross at 09:31 on most days (first run, 2026-10-31).",
+  "symbol": "NQ",
+  "confirm": "ES",
+  "params": {
+    "stopk": [
+      0,
+      0.25
+    ],
+    "rr": [
+      0,
+      2
+    ]
+  },
+  "scan": {
+    "tf": 1,
+    "from": "09:32",
+    "to": "10:59",
+    "when": "(ema(1,9) - vwap) * lag(1, ema(1,9) - vwap) < 0",
+    "dir": "sign(ema(1,9) - vwap)"
+  },
+  "max_trades": 1,
+  "stop": "stopk*atr",
+  "target": "rr",
+  "flat": "11:00",
+  "control_pct": 0.99,
+  "control_seeds": 400
+}

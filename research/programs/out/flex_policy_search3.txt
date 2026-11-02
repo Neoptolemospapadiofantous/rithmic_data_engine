@@ -1,0 +1,21 @@
+TARGET P(paid <= 3 months), chosen on 2019-24. product                k_eval legs     $ | <=2mo <=3mo <=6mo <=12mo  gone     EV
+Lucid Flex 50K              3 all5   400 |    17    35    46     56    44    +94
+Lucid Flex 50K              3 top3   400 |    17    35    48     58    41   +130
+Lucid Flex 50K              2 all5   400 |    12    31    52     67    32   +209
+Lucid Flex 50K              3 all5   300 |    15    31    40     50    50    +96
+Lucid Flex 50K              3 top3   300 |    16    31    42     52    47   +136
+Lucid Flex 50K              2 top3   400 |     8    30    59     75    23   +329
+Lucid Flex 50K              2 all5   300 |    11    29    47     59    40   +182
+Lucid Flex 50K              2 top3   300 |     8    28    48     61    36   +246
+Select Flex 50K             3 top3   400 |    12    24    31     39    60    -57
+Select Flex 25K             1 all5   400 |    11    22    35     45    54    -57
+Lucid Pro 50K (buffer       3 all5   400 |     8    22    43     55    42   +154
+Select Flex 50K             2 top3   400 |     6    21    39     51    47    +16
+
+READ ON 2025-26 (unseen) — the top 5 by 2019-24 P(<=3mo), plus the balanced Lucid Flex pick:
+Lucid Flex 50K              3 all5   400 | 2019-24 <=3mo  35 gone  44 EV   +94 | 2025-26 <=2mo  32 <=3mo  44 <=6mo  48 <=12mo  48 gone  35 EV  +177
+Lucid Flex 50K              3 top3   400 | 2019-24 <=3mo  35 gone  41 EV  +130 | 2025-26 <=2mo  29 <=3mo  44 <=6mo  44 <=12mo  44 gone  33 EV  +235
+Lucid Flex 50K              2 all5   400 | 2019-24 <=3mo  31 gone  32 EV  +209 | 2025-26 <=2mo  22 <=3mo  38 <=6mo  54 <=12mo  54 gone  21 EV  +296
+Lucid Flex 50K              3 all5   300 | 2019-24 <=3mo  31 gone  50 EV   +96 | 2025-26 <=2mo  30 <=3mo  40 <=6mo  43 <=12mo  43 gone  44 EV  +169
+Lucid Flex 50K              3 top3   300 | 2019-24 <=3mo  31 gone  47 EV  +136 | 2025-26 <=2mo  27 <=3mo  40 <=6mo  40 <=12mo  40 gone  44 EV  +227
+Lucid Flex 50K              2 top3   300 | 2019-24 <=3mo  28 gone  36 EV  +246 | 2025-26 <=2mo  24 <=3mo  38 <=6mo  54 <=12mo  54 gone  17 EV  +353

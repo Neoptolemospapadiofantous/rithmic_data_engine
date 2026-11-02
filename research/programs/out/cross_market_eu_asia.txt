@@ -1,0 +1,31 @@
+T1 — NQ 09:30 → 15:55 in the direction of the foreign session (pts at today's ATR, cost 1)
+  DAX 03:00-09:25 ET   |DAX| ≥ 0.3: 2010-18 n1138   -4.1  2019-24 n 820   -1.2  2025-26 n 197  +33.0  | 2010-24 t -0.59
+  DAX 03:00-09:25 ET   |DAX| ≥ 0.5: 2010-18 n 759   -5.3  2019-24 n 516   -2.0  2025-26 n 126  +32.9  | 2010-24 t -0.65
+  FTSE 03:00-09:25 ET  |FTS| ≥ 0.3: 2010-18 n1157   +4.9  2019-24 n 841   -1.9  2025-26 n 188   +4.9  | 2010-24 t  0.42
+  FTSE 03:00-09:25 ET  |FTS| ≥ 0.5: 2010-18 n 779   +4.3  2019-24 n 546   -1.5  2025-26 n 128  +10.6  | 2010-24 t  0.32
+  Nikkei session       |Nik| ≥ 0.3: 2010-18 n 890  +13.1  2019-24 n 859   +0.1  2025-26 n 182  -14.6  | 2010-24 t  1.32
+  Nikkei session       |Nik| ≥ 0.5: 2010-18 n 599  +14.8  2019-24 n 581   -1.7  2025-26 n 125  -14.6  | 2010-24 t  1.07
+
+T2 — filter on the gap retest / 10:00 pair (R per trade, win %):
+  gap retest DAX    2011-24: agree +0.074R  46% (n636)        disagree +0.093R  44% (n205)        flat +0.250R  53% (n308)
+  gap retest DAX    2025-26: agree +0.034R  43% (n61)         disagree +0.208R  46% (n35)         flat -0.121R  42% (n36)
+  gap retest FTSE   2011-24: agree +0.084R  46% (n621)        disagree +0.226R  49% (n245)        flat +0.148R  49% (n299)
+  gap retest FTSE   2025-26: agree +0.088R  45% (n65)         disagree +0.095R  41% (n32)         flat -0.081R  44% (n34)
+  gap retest Nikkei 2011-24: agree +0.166R  49% (n575)        disagree +0.057R  45% (n269)        flat +0.169R  50% (n288)
+  gap retest Nikkei 2025-26: agree +0.162R  46% (n68)         disagree -0.122R  39% (n28)         flat -0.072R  42% (n36)
+  10:00 mom  DAX    2011-24: agree +0.412R  55% (n122)        disagree -0.026R  35% (n82)         flat +0.083R  42% (n88)
+  10:00 mom  DAX    2025-26: agree +0.516R  58% (n26)         disagree +0.658R  59% (n17)         flat +0.449R  50% (n10)
+  10:00 mom  FTSE   2011-24: agree +0.336R  50% (n125)        disagree +0.094R  43% (n94)         flat -0.036R  38% (n71)
+  10:00 mom  FTSE   2025-26: agree +0.736R  63% (n19)         disagree +0.439R  50% (n18)         flat +0.450R  56% (n16)
+  10:00 mom  Nikkei 2011-24: agree +0.057R  43% (n116)        disagree +0.284R  47% (n83)         flat +0.231R  46% (n79)
+  10:00 mom  Nikkei 2025-26: agree +0.254R  50% (n14)         disagree +0.638R  55% (n22)         flat +0.677R  65% (n17)
+  10:00 gap  DAX    2011-24: agree +0.256R  51% (n248)        disagree +0.222R  47% (n70)         flat +0.177R  46% (n104)
+  10:00 gap  DAX    2025-26: agree -0.316R  29% (n24)         disagree +0.410R  47% (n15)         flat +0.074R  50% (n12)
+  10:00 gap  FTSE   2011-24: agree +0.133R  47% (n232)        disagree +0.269R  50% (n88)         flat +0.407R  57% (n106)
+  10:00 gap  FTSE   2025-26: agree -0.233R  28% (n25)         disagree +0.254R  46% (n13)         flat +0.152R  54% (n13)
+  10:00 gap  Nikkei 2011-24: agree +0.250R  50% (n202)        disagree +0.069R  42% (n84)         flat +0.392R  55% (n98)
+  10:00 gap  Nikkei 2025-26: agree +0.070R  41% (n22)         disagree -0.341R  25% (n16)         flat +0.259R  54% (n13)
+
+T3 — European close 11:30 ET: NQ 09:30→11:30 move ≥ 0.3 ATR, then 11:30 → 15:55 with / against (pts, cost 1)
+  with    : 2010-18 n 988   +3.3  2019-24 n 719   +9.1  2025-26 n 166  +23.5  | 2010-24 t  1.51
+  against : 2010-18 n 988   -5.3  2019-24 n 719  -11.1  2025-26 n 166  -25.5  | 2010-24 t -2.03

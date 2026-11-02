@@ -1,0 +1,4 @@
+{"id":"ps_on_accept","name":"Open inside the overnight range, ACCEPTANCE beyond onh/onl (two 5m closes or 30 min held), follow","why":"Acceptance beyond the overnight extreme means the night's range is being repriced. Pre-registered 2026-11-02 (research/preregistered/2026-11-02_paste_session.md).","symbol":"NQ","confirm":"ES","to":"2024-12-31",
+"params":{"acc":[0,1],"rr":[0,2]},
+"scan":{"tf":5,"from":"09:40","to":"12:00","when":"open < onh && open > onl && ((1 - acc) * ((cl(5,1) > onh && cl(5,2) > onh && cl(5,3) <= onh) || (cl(5,1) < onl && cl(5,2) < onl && cl(5,3) >= onl)) + acc * ((ll(1,30) > onh) || (hh(1,30) < onl))) >= 1","dir":"(1 - acc) * ((cl(5,1) > onh) - (cl(5,1) < onl)) + acc * ((ll(1,30) > onh) - (hh(1,30) < onl))"},
+"max_trades":1,"stop":"0.3*atr","target":"rr","flat":"15:55"}

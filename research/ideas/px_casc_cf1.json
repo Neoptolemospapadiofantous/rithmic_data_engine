@@ -1,0 +1,35 @@
+{
+ "id": "px_casc_cf1",
+ "name": "Paste context: so_cascade 3R as the plan runs it + >= 1 level within 0.1 ATR (PDH/PDL/ONH/ONL/round 100)",
+ "why": "Same institutional open flow as strong_open; on days the open is quiet the flow often starts later in the morning (European close, delayed program orders), so re-checking at 10:30-11:30 catches it.",
+ "symbol": "NQ",
+ "confirm": "ES",
+ "to": "2024-12-31",
+ "params": {},
+ "checks": [
+  {
+   "at": "09:50",
+   "when": "(abs(px-open) > 0.2*atr) && (((abs(px-ph) <= 0.1*atr) + (abs(px-pl) <= 0.1*atr) + (abs(px-onh) <= 0.1*atr) + (abs(px-onl) <= 0.1*atr) + (abs(px - 100*floor(px/100 + 0.5)) <= 0.1*atr)) >= 1)",
+   "dir": "sign(px-open)"
+  },
+  {
+   "at": "10:30",
+   "when": "(abs(px-open) > 0.35*atr) && (((abs(px-ph) <= 0.1*atr) + (abs(px-pl) <= 0.1*atr) + (abs(px-onh) <= 0.1*atr) + (abs(px-onl) <= 0.1*atr) + (abs(px - 100*floor(px/100 + 0.5)) <= 0.1*atr)) >= 1)",
+   "dir": "sign(px-open)"
+  },
+  {
+   "at": "11:00",
+   "when": "(abs(px-open) > 0.35*atr) && (((abs(px-ph) <= 0.1*atr) + (abs(px-pl) <= 0.1*atr) + (abs(px-onh) <= 0.1*atr) + (abs(px-onl) <= 0.1*atr) + (abs(px - 100*floor(px/100 + 0.5)) <= 0.1*atr)) >= 1)",
+   "dir": "sign(px-open)"
+  },
+  {
+   "at": "11:30",
+   "when": "(abs(px-open) > 0.35*atr) && (((abs(px-ph) <= 0.1*atr) + (abs(px-pl) <= 0.1*atr) + (abs(px-onh) <= 0.1*atr) + (abs(px-onl) <= 0.1*atr) + (abs(px - 100*floor(px/100 + 0.5)) <= 0.1*atr)) >= 1)",
+   "dir": "sign(px-open)"
+  }
+ ],
+ "stop": "0.25*atr",
+ "target": "3",
+ "flat": "15:55",
+ "min_trades": 100
+}

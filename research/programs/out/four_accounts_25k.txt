@@ -1,0 +1,14 @@
+== 4 different strategies, 4 Select Daily 25K accounts bought the same day (fee $100 each), all starts 2011-26: 748 starts
+   P(at least one account pays)  within 3 mo 2%  within 6 mo 11%  within 12 mo 30%
+   accounts that ever pay: mean 0.73 of 4; first payout (when any) median day 176
+   total paid per 4-pack: mean $965, median $0; P(4-pack net > 0 after $400 fees) 40%
+== 4 different strategies, 4 Select Daily 25K accounts bought the same day (fee $100 each), 2019-24: 305 starts
+   P(at least one account pays)  within 3 mo 1%  within 6 mo 21%  within 12 mo 67%
+   accounts that ever pay: mean 1.61 of 4; first payout (when any) median day 177
+   total paid per 4-pack: mean $2173, median $2134; P(4-pack net > 0 after $400 fees) 87%
+== 4 different strategies, 4 Select Daily 25K accounts bought the same day (fee $100 each), 2025-26: 48 starts
+   P(at least one account pays)  within 3 mo 27%  within 6 mo 40%  within 12 mo 44%
+   accounts that ever pay: mean 0.75 of 4; first payout (when any) median day 55
+   total paid per 4-pack: mean $871, median $0; P(4-pack net > 0 after $400 fees) 44%
+
+== SAME strategy (10:00 mom 1R, 4→2) on 4 accounts bought the same day: outcomes are identical → P(any pays) = P(one pays) = 19%; paid $886 per 4-pack vs $400 fees

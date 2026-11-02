@@ -1,0 +1,23 @@
+tf  filter exit  | trades/day  win%    PF  R/trade      t gross pts | 2025-26 R    n |  >rand
+ 1m none  flip  |       4.21    22  0.44   -0.584 -37.65     -0.08 |    +0.029 1147 |    nan
+ 1m none  2R    |       3.87    32  0.46   -0.558 -44.06     -0.08 |    -0.068 1073 |    nan
+ 1m none  hold  |       2.91     7  0.70   -0.430  -8.41     +0.52 |    +0.028  821 |    nan
+ 1m vwap  flip  |       1.49    22  0.47   -0.545 -20.12     -0.03 |    -0.077  443 |    nan
+ 1m vwap  2R    |       1.45    33  0.48   -0.529 -25.43     -0.02 |    -0.151  435 |    nan
+ 1m vwap  hold  |       1.27     8  0.73   -0.376  -4.76     +1.03 |    +0.057  388 |    nan
+ 1m ema   flip  |       1.80    23  0.47   -0.528 -21.45     +0.04 |    +0.104  506 |    nan
+ 1m ema   2R    |       1.74    32  0.48   -0.531 -28.18     -0.14 |    -0.050  492 |    nan
+ 1m ema   hold  |       1.53     8  0.74   -0.368  -5.17     +0.96 |    -0.197  430 |    nan
+ 5m none  flip  |       0.72    27  0.72   -0.235  -5.59     +0.54 |    +0.006  256 |    nan
+ 5m none  2R    |       0.69    33  0.65   -0.306 -10.38     +0.62 |    -0.047  243 |    nan
+ 5m none  hold  |       0.66    16  0.87   -0.142  -1.92     +2.56 |    -0.100  230 |    nan
+ 5m vwap  flip  |       0.17    32  0.80   -0.144  -1.86     +0.87 |    +0.170   67 |    nan
+ 5m vwap  2R    |       0.17    36  0.79   -0.167  -2.79     +1.47 |    -0.104   67 |    nan
+ 5m vwap  hold  |       0.17    18  0.89   -0.113  -0.80     +3.31 |    +0.134   67 |    nan
+ 5m ema   flip  |       0.31    30  0.76   -0.180  -3.06     +0.47 |    -0.149  119 |    nan
+ 5m ema   2R    |       0.30    35  0.73   -0.228  -5.06     +0.80 |    -0.011  116 |    nan
+ 5m ema   hold  |       0.30    18  0.95   -0.052  -0.48     +2.74 |    -0.007  114 |    nan
+
+ILLUSION CHECK — the 1m no-filter rule filled at the Heikin-Ashi close (prices that never traded):
+  exit flip: win 31%  PF 0.76  R/trade -0.245  gross pts/trade +1.77
+  exit 2R: win 42%  PF 0.61  R/trade -0.378  gross pts/trade +1.27

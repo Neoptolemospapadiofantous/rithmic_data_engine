@@ -1,0 +1,35 @@
+{
+ "id": "td_afternoon",
+ "name": "Straight-path day, price still on the trend side of the open and VWAP at 14:00 / 15:00 \u2192 ride into the close (wide stop, small target)",
+ "why": "Trend days close near their extremes: the session's buyers (sellers) and the close-auction flows keep pushing the same way. High-win-rate trades on the 10:00 straight-path day at OTHER times (founder 2026-11-01: 'find more high WR trades' \u2192 'keep mining NQ'). Pre-registered research/preregistered/2026-11-01_trend_day_later_entries.md; sealed 2025-26.",
+ "symbol": "NQ",
+ "confirm": "ES",
+ "to": "2024-12-31",
+ "flat": "15:55",
+ "control_pct": 0.99,
+ "control_seeds": 400,
+ "max_trades": 1,
+ "params": {
+  "T": [
+   840,
+   900
+  ],
+  "sk": [
+   0.25,
+   0.5
+  ],
+  "tg": [
+   0.1,
+   0.2
+  ]
+ },
+ "scan": {
+  "tf": 1,
+  "from": "14:00",
+  "to": "15:00",
+  "when": "t == T && abs(at(10,0) - open) / max(rhi(30) - rlo(30), 1) >= 0.55 && sign(at(10,0) - open) * (px - open) > 0 && sign(at(10,0) - open) * (px - vwap) > 0",
+  "dir": "sign(at(10,0) - open)"
+ },
+ "stop": "sk*atr",
+ "target": "tg/sk"
+}

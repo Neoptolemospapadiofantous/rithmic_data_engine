@@ -1,0 +1,4 @@
+{"id":"ta_news_open_2r","name":"08:30 release move carried into the open: 2R, flat 11:00","why":"08:30 CPI / NFP / PPI reprice NQ in a thin overnight book; cash-equity participants (open-benchmarked funds, MOO orders, ETF creation) can only act from 09:30, so the 08:30-09:29 move is extended at the cash open. Pre-registered research/preregistered/2026-11-02_testA_letf_news.md.","symbol":"NQ","confirm":"ES","to":"2024-12-31",
+ "params":{"x":[0.1,0.2,0.3],"k":[0.2,0.3]},
+ "checks":[{"at":"09:30","when":"!rollwin && (cpi || nfp || ppi) && abs(px-at(8,30)) >= x*atr","dir":"sign(px-at(8,30))"}],
+ "stop":"k*atr","target":"2","flat":"11:00","min_trades":100}

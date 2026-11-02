@@ -1,0 +1,26 @@
+{
+ "id": "msel_gor_l",
+ "name": "Momentum selection: gap_or_retest + filter L",
+ "why": "Pre-registered 2026-11-02 (research/preregistered/2026-11-02_momentum_selection.md): same entry as the base, only a day filter added.",
+ "symbol": "NQ",
+ "confirm": "ES",
+ "to": "2024-12-31",
+ "params": {
+  "stopk": [
+   0.25,
+   0.35
+  ]
+ },
+ "scan": {
+  "tf": 5,
+  "from": "09:35",
+  "to": "14:00",
+  "when": "(!rollwin && abs(gap) >= 0.1 && ((sign(gap) > 0 && lo(5,1) <= rhi(15) && cl(5,1) > rhi(15)) || (sign(gap) < 0 && hi(5,1) >= rlo(15) && cl(5,1) < rlo(15)))) && (prng*(onh - onl) >= 0.72*atr*atr)",
+  "dir": "sign(gap)"
+ },
+ "max_trades": 1,
+ "stop": "stopk*atr",
+ "target": "2",
+ "flat": "15:55",
+ "min_trades": 100
+}

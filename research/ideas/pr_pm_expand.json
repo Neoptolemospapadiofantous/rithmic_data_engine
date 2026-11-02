@@ -1,0 +1,31 @@
+{
+ "id": "pr_pm_expand",
+ "name": "Afternoon expansion: break of the 11:30-13:30 range after 13:30, NQ 13:35-15:00",
+ "why": "Pension, rebalancing and market-on-close programs start after lunch; the first break of the lunch range is that flow arriving, and the lunch-range faders are trapped on the wrong side. Pre-registered 2026-11-02 (research/preregistered/2026-11-02_paste_reversal_range.md) before any run.",
+ "symbol": "NQ",
+ "confirm": "ES",
+ "to": "2024-12-31",
+ "control_pct": 0.99,
+ "control_seeds": 400,
+ "params": {
+  "sm": [
+   1,
+   0
+  ],
+  "rr": [
+   2,
+   0
+  ]
+ },
+ "scan": {
+  "tf": 5,
+  "from": "13:35",
+  "to": "15:00",
+  "when": "!rollwin && ((cl(5,1) > whi(11,30,13,30) && cl(5,2) <= whi(11,30,13,30)) || (cl(5,1) < wlo(11,30,13,30) && cl(5,2) >= wlo(11,30,13,30)))",
+  "dir": "(cl(5,1) > whi(11,30,13,30) && cl(5,2) <= whi(11,30,13,30)) - (cl(5,1) < wlo(11,30,13,30) && cl(5,2) >= wlo(11,30,13,30))"
+ },
+ "max_trades": 1,
+ "stop": "sm*max(0.08*atr, abs(px - (whi(11,30,13,30) + wlo(11,30,13,30))/2)) + (1 - sm)*0.25*atr",
+ "target": "rr",
+ "flat": "15:55"
+}

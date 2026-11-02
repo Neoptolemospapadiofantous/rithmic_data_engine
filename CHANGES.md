@@ -7,6 +7,381 @@ Dates are in ISO-8601 order (newest first).
 
 ---
 
+## 2026-11-02 (night, 3) — multi: volatility sizing (`multi_atr_ref`)
+
+Founder: "build the volatility sizing". A context-filter audit found every 25K sim scaled history to today's ATR, i.e. constant $
+risk per trade, while `multi` traded fixed contracts.
+
+- `TrendConfig::multi_atr_ref` (> 0): a mode's `multi_qty_*` size holds at that day ATR and is scaled by ref / the day's ATR,
+  rounded to the nearest contract, at least 1 (`multi_units()`); the order manager still caps at `qty_max`. 0 = fixed contracts.
+  The executor logs the setting at startup; `multi_error()` refuses a negative ref.
+- Configs (dry): `prop25k_multi` and `lucid50_multi` set `multi_atr_ref` 307 (the sims' reference), `qty_max` 10 / 16.
+- Tests: 6 new in `tests/execution/test_trend_strategy.cpp` (rounding, the floor of 1, size-0 modes, parse, refusal, the size sent
+  on a real entry). `make hermes` 23/23.
+- Replay on real prices 2020-26 (engine trades, today's measured costs, the 25K rules): fixed contracts → median first payout
+  2.3 months, 62 % ≤ 3 months, $1,396/yr; volatility sizing → **2.0 months, 74 %, $2,105/yr** (uncapped 1.9). The 1.6-month figure
+  quoted earlier assumed fractional, perfectly constant risk. 2025-26 sizes: eval 2-7 contracts (median 4), funded 1-3 (median 2).
+
+---
+
+## 2026-11-02 (night, 2) — multi: the funded phase trades the gap retest at 0.75R
+
+Founder: "getting paid asap is a priority" → "yes build it". Running all 166 readiness-v2 research-ready ideas through the 25K
+account test found one faster funded strategy: the gap retest with a 0.75R target (spec hw_gap_or_retest_rr075_s1, stop fixed at
+0.35 ATR) — median first payout 1.6 months vs 2.1 for the funded pair, 83 % paid within 3 months vs 64 %, faster in every
+start-year group (2022-23: 1.8 vs 3.8 months).
+
+- `src/execution/trend_strategy.hpp`: `gap_or_retest` is an allowed mode inside `multi`; multi builds its 5-minute bars from the
+  1-minute stream on the clock grid (`multi_agg5`, a bucket with a missing minute is dropped); new `gr_skip_rollwin` (default off —
+  existing gap_or_retest configs unchanged) = the research spec's `!rollwin`; multi refuses gap_or_retest with conv_size / ts_model.
+- `config/prop25k_multi_config.json` (dry run): funded = gap retest 2 MNQ, 0.75R, `lf_stop_atr` 0.35; eval unchanged (pair 4 +
+  cascade 4 + weak-day 4).
+- Tests: 6 new in `tests/execution/test_trend_strategy.cpp` (parse, refusal, funded entry from 1-minute bars at the 09:45 bar's
+  close with 2 contracts / 0.35 ATR / 0.75R, eval size 0, roll-window skip on and off).
+- Parity: the engine replayed 2011-26 in the funded phase takes the research trade on 1,604 of 1,605 days (same side and minute);
+  13 extra engine trades sit on days after research data holes (Sept 2015, Sept-Oct 2026). `make hermes` 23/23.
+
+---
+
+## 2026-11-02 (night) — readiness standard v2: the tests were rejecting real strategies
+
+Founder: "launch many agents to see what in the sequence we are doing wrong" → "fix the tests and re-score everything".
+Six independent audits (gate power with planted edges, data, fills/costs from 37 months of MBO + live fills, the account
+simulator, search-space blind spots, every rejected strategy). Fixed:
+
+- **Costs at today's terms** (`research/programs/readiness.cpp`, `docs/readiness_standard.md` v2): every trade is its gross
+  move in ATR units minus TODAY's measured cost — MNQ 0.91 commission + 0.45 + k × ATR (k 0.010 for 10:00-minute entries, 0.002
+  otherwise) + 0.5 on a stop exit. v1 charged a flat 1.5 pts in each era's points, ~8× today's cost in 2011-15 once scaled.
+  R5 now doubles the model (v1's 3.5 pts came from a retracted unsigned slippage figure).
+- **R8 holdout** fails only on evidence of a loss (t < −1); v1's "net > 0" passed ~45 % of zero-edge rules.
+- **edge_lab controls** (`src/research/edge_lab.hpp`): the random-time draw starts at the real entry (earlier bars on a day picked
+  by a later check were look-ahead) and the random-day pool excludes the rule's own signal days. Test in
+  `tests/research/test_edge_lab.cpp` (fails on the old code).
+- **Payout sim** (`src/paper/payout_sim.hpp`): the daily loss limit flattens before the floor is tested (an MAE deeper than the
+  DLL used to fail accounts the DLL would have stopped); tests updated.
+- `scripts/readiness.sh --all` scores every NQ idea → `data/readiness/all/`. v1 scorecard kept as `data/readiness/scorecard_v1.*`.
+
+Result on the 19 scored setups: research-ready 1 → 9 (so_cascade, cascade_noon, strong_open, gap_or_retest, gap_breakout,
+bdh_opt, flag5_trend, mom_scan_3_pb, es_cascade; scalp_m1_1000 still fails — the 10:00 latency cost is real). Most specs were
+designed with 2025-26 visible: research-ready means build and paper-test, not trade.
+
+---
+
+## 2026-11-02 (evening) — trend mode `multi`: one executor runs the 10:00 pair + weak-day long + cascade on one account
+
+Founder: "this looks promising" (evaluation = pair 4 + weak-day 2 + cascade 2 MNQ, funded = pair 2) → "build and validate
+everything. every sequence of the end to end pipeline". Research: research/README.md 2026-11-02 rows ("Making the first payout
+faster", its fixed-setting CORRECTION, and the end-to-end validation row).
+
+- `TrendConfig` mode `multi`: `modes` (comma list, priority order; allowed path_dir, opening_drive, hold — all 1-minute),
+  `multi_phase` eval | funded, per mode `multi_qty_eval_<m>` / `multi_qty_funded_<m>` (0 = off in that phase), `multi_tp_r_<m>`
+  (0 = no target, absent = config tp_r) and `multi_stop_<m>` (fallback stop when the mode sends none — required for hold).
+  Every listed mode runs on each 1-minute bar; ONE position at a time (the shared in_position gate), earliest entry wins.
+  `multi_error()` refuses a bad setup in the executor and the paper runner; the executor also refuses qty_max below the
+  largest size and logs `multi phase=… sizes: …`. `pos_mode()` = the mode that opened the position (the hold-exit checks
+  follow it). 9 tests.
+- Per-trade R target: `TrendStrategy::take_tp_r()` → `OrderManager::set_entry_tp_r()` (live) and `PaperBroker::set_tp_r()` /
+  `set_entry_units()` (paper; only called for multi, so every other paper strategy keeps its size). 3 tests. A position recovered
+  after a restart falls back to the config's tp_r (the configs set 1 = the pair's).
+- BUG found by the end-to-end replay and fixed before anything ran: a mode that computes a stop but cannot enter (the cascade at
+  09:50 while the weak-day hold is in position) left `stop_dist_` set, and the NEXT day's hold entry took that 29-pt stop
+  instead of its no-stop. `multi` clears the per-trade stop before each mode runs (flat only). Regression test proven to fail
+  without the fix.
+- Validation (scratch harnesses, results in research/README.md): mode parity vs edge_lab 2011-26 — weak-day 363/369 days,
+  cascade 2,410/2,419 (stop equal 1,728/1,728), pair 356/358 (stop equal 356/356); differences = threshold ties and the day after a
+  holiday short session. End-to-end replay of `config/prop25k_multi_config.json` 2020-26 through the account sim: median first
+  payout 3.0 months, ≤3 months 50 %, ≤6 months 77 %, net $1,982/yr vs the research trade lists' 3.0 / 51 % / 80 % / $1,814.
+  Paper engine replay of the same setup over the collector's sessions 2026-09-22 … 10-30: sizes / stops / 3R targets carried,
+  11 of 14 trades identical to the replay driver (the 3 are cascade threshold cases on the collector's first weeks, whose
+  session_stats ATR rests on < 14 sessions).
+- `config/prop25k_multi_config.json` (dry run, unit `nq-executor-local@prop25k_multi`, label `prop25k_multi_dry`): eval phase,
+  hold_entry_hhmm 929 (= the research's 09:30 open), broker_room_guard false, existing Tradeify login only because a dry run opens
+  no Rithmic session. Set `multi_phase` to `funded` once the evaluation passes.
+
+## 2026-11-02 — new 25K prep: `broker_room_guard` switch, trend mode `flag5`, three dry runs
+
+Founder: "i want to buy an account and set this up" → "test all" → "add monday long and flag5 as dry runs". Research behind it:
+research/README.md 2026-11-02 rows, research/programs/payout_levers_25k.cpp (+ out/payout_levers_25k.txt).
+
+- `OrbConfig::broker_room_guard` (default true): false skips the broker-room entry gate (an entry whose full stop the room to the
+  prop floor cannot absorb) — for a cheap $59 / $60-reset evaluation a failure costs a reset while a refused trade costs the edge
+  (sim $1,819/yr vs $1,402 with the guard). The broker drawdown halt at the floor is unchanged; the startup risk line logs the state.
+  1 test. Found while preparing it: the path_dir configs carried `sl_points` 1000, which the guard sizes from — every live entry would
+  have been refused; the new configs use 100 (fallback only; path_dir sends its own 0.25-ATR stop).
+- Trend mode `flag5` (`f5_m`, `f5_flag_ratio`, `f5_min_eff`, `f5_from`, `f5_to`) = edge_lab `flag5_trend`: the 5-minute flag WITH the
+  day, stop the far side of the flag + 1 tick, target tp_r, no trade in the roll window. 4 tests; parity vs edge_lab on 2023-24
+  (scratch replay of the 1m cache through TrendStrategy): 108/108 days same first trade and direction, 107 same minute.
+- Configs (all `dry_run`): `prop25k` (the 10:00 pair 1R, eval 4 MNQ → funded 2, presence off, guard off; login/account are
+  placeholders — not started), `prop25k_monday` (monday_long, hold 09:30 → 15:55, 1 MNQ, no stop) and `prop25k_flag5` (flag5, 2 MNQ,
+  1.5R, ≤ 2 a day) — the last two run as `nq-executor-local@` units on the existing Tradeify login (a dry run opens no Rithmic session).
+  Going live with more than the pair needs ONE combined executor (account lock).
+- Golden replay re-frozen for the 2026-11-01 paper-fleet additions (+1 trade, `pd_both_1000__tp1_pres`).
+
+## 2026-11-01 — gap retest: last-entry 11:30 + the take/skip model live; `sess_cont` (eu_close_cont); flag VWAP-slope gate
+
+Founder: "do all" (apply the retest timing, build the passed-but-unbuilt pieces, keep testing). Research behind each piece is in
+research/README.md (2026-11-01 rows) and research/preregistered/2026-11-01_*.md.
+
+- `TrendConfig::gr_last_entry` (ET HHMM of the last 5-minute bar START that may take a gap retest; default 1355 = the old scan).
+  `gor_early` (retests completed before 11:00) PASSES at +8.5 pts/trade vs `gor_late` +3.9 FAIL at controls, so the three gap-retest
+  configs (`lucid_config`, `tradeify_gor_config`, `tradeify_pd25k_gor_config`) carry `gr_last_entry: 1125`. 4 tests.
+- `src/execution/take_skip.hpp` — `TakeSkipModel`: the research take/skip GBM (src/research/meta.hpp) evaluated live from a text model
+  file. `edge_lab meta SPEC --features <names> --export FILE` restricts the model to the named features and writes the fit on every
+  trade; the live-computable set (move gap on_rng on_pos on_break vwap room_pd pullback rng_sofar pret pibs prng vix vixc1 vixpct flow
+  dow) still passes all five meta gates on the gap retest (+16.1 vs +10.5 pts/trade on 788 of 1,131 signals, random skip 99.9 %,
+  shuffled labels 100 %, 3/3 eras, prop fee $4,797 vs $2,565). `TrendConfig::ts_model` names the file; `gap_or_retest` computes the
+  same features at the retest bar (`take_skip_feature`) and skips the day when the prediction is ≤ 0; a file that fails to load is
+  logged and ignored. Model: `config/models/gap_or_retest_takeskip.txt` (150 trees, 1,352 trades 2011-26), on in the three configs.
+  `prev2_close_` and `cum_vol_` added for the `pret` / `flow` features. 5 tests.
+- Trend mode `sess_cont` (`sc_at` 1130, `sc_min_atr` 0.3, `sc_stop_atr` 0.3): at the 1-minute bar closing at sc_at go with the move
+  since the 09:30 open when ≥ sc_min_atr × day ATR, stop sc_stop_atr × ATR, no target, flat at eod_flatten; one decision a day; the
+  conviction / VIX sizing applies. A bar from before today's open is ignored (yesterday's 15:59 bar closes on today's first tick and
+  would otherwise consume the decision — found by the unit test). edge_lab `eu_close_cont` PASS +5.2 pts/trade 2010-24, 2025-26 +23
+  on 140; VIX-fall split +11.5 vs VIX-rise −1.5; 36 % day overlap with the gap retest, P&L corr +0.17, positive on the other days in
+  every era. 5 tests.
+- `TrendConfig::ft_vwap_slope_sd`: a flag is armed only when the RTH VWAP rose over the last 30 minutes by ≥ k × its standard
+  deviation (edge_lab `fr_vwd`, the one flag confluence that held in 2025-26: +9.3 → +29.3 pts/trade). 2 tests.
+- Paper twins (config/paper_fleet.json, previous copy config/archived/paper_fleet.pre-batch1101-20261101.json): `gap_or_retest__early`,
+  `gap_or_retest__ts`, `gap_or_retest__live` (early + model + conviction/VIX sizing, qty_max 4), `eu_close_cont`, `eu_close_cont__vix`,
+  `sig_flag_5m__vwd` (5m flag, no TAKE gate, pole ≥ 0.4 ATR, slope 0.2 SD). `paper-engine-local` restarted; the dry gap-retest
+  executors restarted with the new settings (`--check-config` OK on all three).
+- Research this session, none adopted: online round 2 (Mesfin arXiv 2605.04004 GMM controls, Zarattini ORB-5, pre-FOMC drift,
+  value-area breakout / 80 % rule), batches 3-4 (initial-balance break = the gap trade entered later, big-gap tails, session-move
+  time grid, release-day gap retest, Turnaround Tuesday, overnight-VWAP reference, opex afternoons, IB width), the AI Pathways 4h
+  CHoCH video, the SharpeEdge portfolio video (method only). `make hermes-fast` 21/21.
+
+
+## 2026-11-01 — path_dir `pd_source: "both"` + the Tradeify Select Daily 25K dry run
+
+Founder: "want to take live 25k daily payouts". The payout sim's best series (research/programs/out/payout_hw, the 10:00 path ×
+direction pair at 1R) takes the gap AND the momentum side — both fire at the same 10:00 close in the same direction on 95 of their
+358 days since 2020, i.e. double size on those days. One executor per account, so:
+
+- `TrendStrategy` path_dir: `pd_source: "both"` = one entry when either side qualifies (each side must also have price on its side
+  of the open; a disagreement is logged and skipped — it cannot happen with these rules); `pd_unit_qty` > 0 sizes the entry
+  `pd_unit_qty × agreeing sides` through `last_units()` (the executor caps with `qty_max`; 0 = config qty, unchanged). Single
+  sources never set units. 7 new checks in `tests/execution/test_trend_strategy.cpp`.
+- `config/tradeify_pd25k_config.json` (DRY RUN, label `tradeify_pd25k_dry`, unit `nq-executor-local@tradeify_pd25k`): 2 MNQ per
+  side (2 or 4 MNQ), stop 0.25 ATR, 1R, one trade a day at 10:00, flat 15:55, $1,000 trail / −$500 daily. Account id and env are
+  the EXISTING Tradeify login — replace with the new 25K account before going live.
+- Paper: `pd_mom_1000__tp1`, `pd_gap_1000__tp1`, `pd_both_1000__tp1` (1R twins; paper sizes 1 contract). Backup
+  `config/archived/paper_fleet.pre-tp1-20261101.json`.
+- Presence trade (`pd_presence_qty` / `pd_presence_pts`, founder: "at least one trade a day"): no path_dir trade at 10:00 →
+  1 MNQ in the direction of the move since 09:30, stop/target 10 pts; on in tradeify_pd25k (−4 pts/trade, ≈ −$8/day; 25K sim
+  eval pass 73 % vs 87 %). 3 more checks in test_trend_strategy.
+- `config/tradeify_pd25k_gor_config.json` (DRY RUN, label `tradeify_pd25k_gor_dry`): gap retest at 1 MNQ on the same 25K plan
+  (sim: pass 80 %, $712/month, funded blown 60 %; at 2 MNQ it fails). Going live with two executors on one account needs a
+  combined instance — the account-wide lock refuses a second live executor.
+- Paper twins for the cost test: `__lim1` (1-tick limit entry, paper only) of the pair, the 10:00 scalp (`scalp_m1_1000`, new),
+  gap retest and the cascade, plus 1R gap retest / cascade. Backup `config/archived/paper_fleet.pre-lim1-20261101.json`.
+- 0.5R paper twins (founder: "find more high win rate trades" → "sure test"): `pd_mom_1000__tp05` (readiness pdm_mom_05r
+  RESEARCH-READY, win 80 %) and `m1_10am_all__tp05` (m1_10am_all_05r, win 80 %). The VWAP-band variant (if_mom_vband_05r) has no
+  paper mode yet → added the same day: path_dir `pd_vband_sd` (entry needs the close > k × the session VWAP SD beyond VWAP on the
+  trade side; 0 = off, 2 checks in test_trend_strategy) and paper twin `if_mom_vband__tp05` (pd_vband_sd 1, 0.5R). Backup `config/archived/paper_fleet.pre-tp05-20261101.json`. On the 25K the 0.5R versions fail less but pay
+  slower (research/README.md 2026-11-01).
+- Go-live prep for the 25K (founder: "prepare the 25K to go live"): path_dir `pd_skip_rollwin` (default ON — no gap side from 3 days
+  before to 6 days after the quarterly roll Thursday, the research `!rollwin`; NQ rolls to Z6 on 2026-12-10 → Dec 7-16 off;
+  `TrendStrategy::roll_window_at` + 2 checks), templated safety timers `deploy/{pre-rth-check,execution-watch,execution-audit}@.{service,timer}`
+  (installed, not enabled), checklist `docs/pd25k_go_live.md`. Paper engine and both 25K dry runs restarted on the new binary.
+- Research the same day (research/README.md ledger 2026-10-31 / 11-01): EMA9×VWAP, half-hour periodicity, bond-yield shock — FAIL;
+  1R re-specs of 21 setups — only the 10:00 family survives; daily fill trades lose −6 pts/trade and hurt every prop plan.
+
+## 2026-10-31 — mm: Lighter volume quota modelled; Premium and Extended paper twins started
+
+**Why.** Founder: "go" on the plan after the live AVAX re-evaluation (152 fills: +0.3 bps at the fill, −1.6 bps 10 s later,
+−3.6 at 5 min; 68 % of maker fills arrived while our cancel was in flight) and the Lighter fee page (docs.lighter.xyz/
+trading/trading-fees, read 2026-10-31): Standard 0/0 with a **300 ms** cancel/modify delay, Plus 0.5 bps + 300 ms, Premium
+0.4 bps maker / 2.8 taker with **no** cancel or post-only delay but a **volume quota** (docs.lighter.xyz/developers/
+reference/volume-quota): 1,000 starting credits, +1 per $2 traded, create / modify / cancel-all 1 credit, a single cancel
+free, one free sendTx every 15 s. The simulator's Standard delay was already right (cancel 445 ms = 145 network + 300).
+
+**Built.** `hl::VolumeQuota` + `Simulator::set_volume_quota` (src/dex/hl_mm.hpp; unset = unlimited, every existing run
+unchanged): out of credit a create is not sent (new reason `no_quota`), a modify becomes a free cancel, fills and flattens
+earn credit, a flatten is never refused. `mm_paper --volume-quota N` (one quota per account, shared by every market;
+status.json `volume_quota {credit, paid_txs, free_txs, refused_txs}`). 4 tests (test_hl_mm 50/50).
+`paper_prem100` now runs on the quota instead of Standard's 60/min limit and is installed with `paper_ext_stack`
+(Extended, the stack without the HL guard, $11).
+
+**First finding (minutes in).** paper_prem100 (44 markets, micro fair, $100) spent the whole 1,000-credit start in ~90 s
+(1,050 paid, 489 refused after ~2 min) and is now quota-starved: on Premium the order-create rate, not the fee, is the
+binding constraint at this market count — fewer markets / fewer requotes are needed before Premium can be judged.
+The Tokyo guardian stays off: no guardian API key on this box, and its config's no_deploy_file (NO_DEPLOY_MM) now exists.
+
+## 2026-10-31 — mm: Lighter first (Tokyo-Standard paper copy), Premium's volume quota found binding
+
+**Why.** Founder: make the Lighter edge work first, then move to a maker-protecting venue like Bullet. The only edge on the
+table is speed: Lighter holds takers (Standard 300 ms, Premium 140–160 ms) longer than makers' cancels (Standard 200 ms,
+Premium 0 ms), but from home our cancels take 614 ms, so 81/94 live fills hit while our cancel was in flight.
+
+**Built.** `mm-paper-tokstd100-local` (label `paper_tokstd100`): the stack + modify at $100 on Lighter STANDARD as it would run
+from the Tokyo box — 210/210 ms place/cancel (venue 200 + ~10 network), maker 0, `--rate-limit 300` (60/min × main + 4
+sub-accounts), the 44 screened markets. Lower bound: market data still arrives at home. `mm-paper-prem400-local` started; its
+unit carried Standard's `--rate-limit 60`, now `--volume-quota 1000` like `paper_prem100`. Both in `scripts/mm_twins.sh`.
+
+**Found within minutes of start: Premium's volume quota makes the Premium twins as configured unworkable.** Creates and
+modifies cost 1 credit each (cancels free), a new account has 1,000, earns 1 per $2 filled, gets one free tx per 15 s
+(~5,760/day), and the quota is SHARED by all sub-accounts of one L1 address (docs.lighter.xyz/developers/reference/volume-quota).
+`paper_prem100` spent its 1,000 in ~9 min and then had 28,527 transactions refused; `paper_prem400` spent 758 in 1.5 min.
+The stack asks for thousands of quote changes per minute across 44 markets; a sustainable Premium budget is ~4/min free plus
+filled-$ / 2. The +5 bps "Premium" finding (mm_lab, 10-30) assumed unlimited messages and does not hold as built. Premium
+needs a low-message variant (few markets, cancel-heavy — cancels are free — re-place rarely) before it can be judged.
+
+**Then the Tokyo LIVE journal (mm_live AVAX, Standard, since 2026-10-30 22:44 UTC):** 24 of 32 fills (75 %) were cancel races
+(home: 81/94, 86 %), median 256 ms from our cancel send to the fill. Moving 240 ms closer changed little: the binding wall is
+Standard's own 200 ms cancel delay. **Low-message Premium built for paper:** `hl::Params::min_place_gap_ms` (after a new order
+on a side, the next waits this long; cancels are never held; new reason `throttled`; 0 = unchanged, tests
+`min_place_gap_*`), `mm_paper --min-place-gap-ms MS --requote-ticks T`. Units `mm-paper-premlow60-local` /
+`mm-paper-premlow20-local` (labels `paper_premlow60` / `paper_premlow20`): AVAX, DOGE, SUI at $100, Premium 15/15 ms, 0.4 bps,
+no modify, 3-tick requote band, Binance pull 500 ms / 4 bps / 1 s + HL guard + jump pause, volume quota 1,000.
+New per-market status counter `race_fills` (`hl::Result::race_fills`: a fill of an order whose cancel/modify was already
+sent — the paper twin of the live journal's `cancel_race`), so every paper copy reports the share the live engine measured.
+
+**Live on Premium (2026-10-31 ~11:17 UTC).** `mm_live` gains `engine.strategy.min_place_gap_ms` (0..3,600,000; a quote create
+on a side waits this long after the last; cancels never held; status `place_throttled`, `min_place_gap_ms`, `last_send_msg` =
+Lighter's volume-quota report; tests `min_place_gap_*`, 71/71 here and on Tokyo). Tokyo sequence: KILL → flat after 1 IOC
+(1.31 AVAX), founder switched the account to PREMIUM in the app (Portfolio → the STANDARD badge → Premium Account; the dialog
+pre-selects Plus), `config/mm_live_avax_tokyo.json` += `min_place_gap_ms` 30000 and `requote_ticks` 3 (backup
+`.pre-premium-20261031`), `~/premium_restart.sh` (stop → verify exited → clear KILL + halt_kill → start). First sends report
+"995 volume quota remained" — quota confirmed live. Judge on: share of fills that are cancel races (Standard: 24/32 = 75 %),
+credits/day vs the free 5,760, net $ per fill after 0.4 bps.
+**First 15 min on Premium (run 18): cancels land in 38 ms (median; Standard 334 ms), creates ack in 42 ms — but the 30 s gap
+starved the quotes.** Each create was cancelled within ~1 s by the existing 1-tick jump pause / Binance pull, then the side
+stayed empty for 30 s. The gap was sized from the 44-market paper twins; on ONE market Standard placed ~95 creates/h
+(1,072 in 11.3 h ≈ 2,300/day), inside the free quota without any gap. The real drain was the dead-man re-arm: a scheduled
+cancel-all every 20 s ≈ 4,300 credits/day. New `engine.deadman_rearm_s` (5..window/3, default 20; test
+`deadman_rearm_config_is_bounded`, 72/72). Tokyo config: `min_place_gap_ms` 2000, `deadman_rearm_s` 60 (≈ 3,700 credits/day
+expected, free ≈ 5,760). **Daily record:** `scripts/mm_live_report.sh` (journal over ssh → per run per day: fills, races,
+race share, cancel/ack ms, quota spent/left, collateral change → `data/mm_live_report/{rows.jsonl,report.md}`),
+`deploy/mm-live-report.{service,timer}` (00:20 UTC).
+
+**"Do all" (founder: $50 today, scale after 2 weeks of everything implemented).**
+* **BNB on Premium, ready to start** (BNB = best paper market: 380 fills / 3 days, 10 s markout −0.16 bps; AVAX is BLOCKED by
+  the nightly ranking, mk10 −2.30). Tokyo `config/mm_live_bnb_tokyo.json` (+ `_probe`): market 25, $11 quotes, max 1 quote of
+  inventory, daily stop −$2.50 / total −$5 (5 % / 10 % of $50), leverage 20 (BNB's default IMF 5 % — no app change needed),
+  `max_collateral_usd` 60, own state dir `state_bnb`, status `status_bnb.json`, label `lighter_bnb`; Premium settings as AVAX.
+  `~ubuntu/switch_to_bnb.sh` (founder runs after the deposit): stop + disable AVAX, verify exited and flat on the exchange,
+  probe `--init-risk`, `enable --now mm-live@bnb_tokyo`.
+* **Guardian was never running** (mm-guardian.timer inactive, no guardian key). New on the HOME box with key 5 (free since
+  the home engine is NO_DEPLOY): `config/mm_live_bnb_tokyo.json` (copy of Tokyo's main config) +
+  `config/mm_live_bnb_tokyo_guardian.json` (own state dir, no_deploy elsewhere), `deploy/mm-guardian-bnb.{service,timer}`
+  (GUARD_MAIN_SSH=ubuntu@13.231.28.5); `--check-config` OK, dry run OK. Install is the founder's.
+* **Regime gate in the shared simulator** (`hl::Params::max_trades_per_min`, `min_spread_bps`; reason `busy`): one code path
+  for backtest, paper and live. The live engine now feeds Lighter's public trade stream into the quoter's tape clock
+  (`Simulator::note_trade`; a no-op while the gate is off). Live config keys `engine.strategy.max_trades_per_min` (0..10,000)
+  and `min_spread_bps` (0..100), OFF in live configs until paper decides. `mm_paper --max-trades-per-min --min-spread-bps`.
+  Tests: `busy_tape_gate_*`, `min_spread_bps_gate_*`, `regime_gate_config_*` (hl_mm 55/55, mm_live 73/73, here and Tokyo).
+* **Premium market ranking:** `mm-paper-prem44-local` (label `paper_prem44`: the live setting on Premium latency on 57
+  markets — the 44 screened + 13 paper_opt markets the screen lacked, BNB among them) and its regime-gate twin
+  `mm-paper-prem44rg-local` (≤ 20 trades/min, ≥ 2 bps). `mm_gates.sh` ranks paper_prem44 nightly into
+  `data/mm_gates/premium/markets.{json,md}`. Both in `mm_twins.sh`.
+* `mm-paper-prem100/400-local` STOPPED and disabled: out of quota within minutes, they measured nothing; the box's Lighter
+  subscriptions also appear capped per IP (a fresh 57-market copy received no data until they were stopped).
+* Report: `scripts/mm_live_report.sh` groups by journal label + run (run ids restart per state dir).
+* **Exchange research** (subagent, official docs + venue APIs, 2026-10-31): GRVT is the next venue to record (maker
+  −0.01 bp, 25/50 ms speed bump on non-post-only orders, all five test coins at $1.4–5.9M/day, Cyprus allowed, EIP-712,
+  20 open orders at tier 1). Bullet has the cleanest rule (maker cancels/post-only before takers, 0/0 fees) but of our coins
+  lists only DOGE ($152k/day). RISEx (cancel 0 / maker 10 / taker 100–200 ms) is invite-gated. Hibachi/Reya/Velocity/Orderly:
+  too little volume. Hyperliquid: 1.5 bp maker.
+* **Epoch 3 of the lab judge (Lighter):** `data/mm_lab/holdout_boundaries.json` lighter boundary 26 Oct 23:00 → **30 Oct
+  00:00 UTC** (in-sample 26–29 Oct, 96 coin-days; sealed from 30 Oct). Old values kept under `epoch2`; reason in the file.
+* **Full one-knob screen** (scratch registry, `--scenario`, Premium 15/15 ms, $100, live setting as base; lab charges 0 maker
+  — subtract 0.4 bps): live setting −2.14 bps; Standard-from-Tokyo −6.41 (Premium +4.3 bps better, 10 s markout −0.16 vs
+  −1.41); **max 3 quotes of inventory +2.14** (15/24 units, 12/22 coins); max 2 −0.72; min spread 4 −0.72; frozen pause
+  2/2000 −0.82; Binance 2 bps −2.04; widths 4/6/8 −2.6/−4.6/−4.2; $11/$50 −3.0/−3.5; no pull −2.7; 6 bps −3.7; busy-tape
+  −3.3; spread ≥ 2 bps −4.1; lean −2.7; frozen setting (baseline) +0.70. Combinations on the frozen setting: no pull +0.73,
+  + pull −0.32, + requote 3 +0.21, + inv 2 −0.49, + pull 2 bps +0.20; neighbours fail 11–26 of 16–28 each.
+  **Reading: speed is the only robust lever and it lifts the strategy to about break-even; no setting is robustly
+  profitable on 26–29 Oct.** Trend/VWAP (5 min −4.0 bps), 1-min flow (−7.2), lean, wider quotes and the regime gate all lower it.
+* Paper A/B: `mm-paper-prem44rg-local` STOPPED (the regime gate lost 3.3 bps in the screen); `mm-paper-prem44inv3-local`
+  (label `paper_prem44inv3`, the live setting with `--max-inv 3`) vs `paper_prem44`, pre-registered in its unit file:
+  adopt if net $ is higher on ≥ 7 of 10 complete days AND in total.
+* Live Tokyo AVAX restarted (run 20) with `min_place_gap_ms` 10000 and `deadman_rearm_s` 100: run 19 drained the volume
+  quota 927 → 241 in 10 h (686 paid sends of 2,736) at 2 s / 60 s.
+* **Position stop in the simulator** (`hl::Params::pos_stop_bps`, `pos_max_hold_ms`, `pos_cooldown_ms`; `Result::pos_stops`;
+  lab params of the same names; `mm_paper --pos-stop-bps --pos-max-hold-ms --pos-cooldown-ms`; tests `position_stop_*`,
+  `position_max_hold_*`, hl_mm 57/57). **Screen (26–29 Oct, Premium, $100, live + max 3 quotes = +2.14 bps): every stop
+  loses** — stop 20/50/100 bps −2.0/−3.5/−2.5, max hold 10/30 min −5.1/−2.4, stop+hold −3.7, live max-1 + stop −5.3 — and
+  none lowers the worst 6-h block (−14 → −15…−20): a stopped position is sold at the low and pays 4.5 bps taker, and most
+  losing positions come back. **The big losses sit in a few thin markets**: CRV −$19 (36 fills, −113 bps), AVAX −$18,
+  ONDO −$14, UNI −$11, BERA −$10, PYTH −$9.5; the busy markets win: BNB +$22 (729 fills), TRUMP +$25, WIF +$15, AZTEC +$12,
+  CC/FIL/ASTER/GMX +$6–7. Next test = market choice by liquidity, walk-forward (pick on early days, judge on later).
+* **Walk-forward market choice** (23 one-market lab runs of the candidate, per-6-h P&L; choose on 26–27 Oct, score 28–29):
+  all markets −$23.31 on the test days; "made money on 26–27" −$10.01 (14 mkts); top 8 by 26–27 P&L +$15.21; top 8 by
+  Lighter trade count −$51.73 (train +$9.68); the 15 QUIETER markets +$28.41 (train +$37.66). Day-by-day "yesterday's
+  winners" flips sign (+$16.9, +$3.8, −$78.8). Past P&L does not persist (AZTEC/ETHFI/CC top on 26–27, all negative on
+  28–29; BNB/ASTER/DOT the reverse). The only pattern positive in both halves is AVOIDING the busiest Lighter markets
+  (consistent with the 10-25 regime study: a busy tape loses) — 4 days, 23 markets, could be chance. Pre-registered forward
+  check on the existing paper copies (no new unit): each day, rank markets by the previous day's Lighter trade count; the
+  rule "skip the 8 busiest" is adopted only if, over 10 complete days of paper_prem44inv3, the kept markets' net $ beats all
+  markets' net $ on ≥ 7 days.
+* **Set up (founder: "just set it up"):** `scripts/mm_busy_rule.sh` (the forward check above, trade counts from the recorder
+  archive cached in `data/mm_gates/busy/activity.tsv`; first look on paper_opt's 4 older days: kept better on 3 of 4,
+  −$5.40 vs −$7.55) runs nightly from `mm_gates.sh` for paper_prem44inv3 (`data/mm_gates/busy/`) and paper_prem44
+  (`busy_inv1/`). Installed: `mm-live-report.timer` (00:20 UTC), `mm-guardian-avax.timer` + `mm-guardian-bnb.timer`
+  (home box, key 5, every minute; new `config/mm_live_avax_tokyo{,_guardian}.json` copies; dry runs: AVAX "main up").
+
+## 2026-10-30 — mm: the stack judged, Premium + size curve, market scan, paper twins at $11/$100/$400, recorder on 72 markets
+
+**Findings (mm_lab, judged day 26 Oct, scratch registry — nothing spent α; page `Market Making Findings`).** The registered
+stack ($11 quotes · microprice fair · HL guard hold 1.5 s · 5 s pause · 0.5-tick lean) is +7.7 bps in-sample; of 24 ideas on
+top only **requote by modify** passes every criterion (+7.8, 386 fills vs 282). **Size is the wall on Standard** (+7.7 → −0.1
+bps from $11 to $100, dollars flat at $1–3/day) and **the wall is the 200 ms cancel delay**: on Premium latency (no cancel
+delay, maker 0.4 bps — docs.lighter.xyz/trading/trading-fees) the same stack keeps +5.0 bps at $100 and +5.4 at $400,
+$3 → $35/day on 17 markets. Tokyo alone: +3 bps on the frozen setting, ≈ 0 on the stack (the guard already removes those
+fills), +2 with the Binance pull. One day, 41 looks: haircut by half before planning. $1–2k/month = Premium + Tokyo + modify
++ $200–400 quotes on ~35–70 screened markets, $15–20k collateral, judged over 20 clean days first.
+
+**Built.** `mm_lab run … --scenario` (scratch registry only, never a holdout): an idea may ask for a latency below the venue
+standard; the card carries a `scenario` note and can never PASS for the live setup. `mm_paper` gains the stack's knobs —
+`--fair mid|micro`, `--skew-ticks T`, `--hl-guard-hold MS` (the judge's `hl_basis_ticks` guard: pull the bid when our mid sits
+≥ half_width HL-ticks above the Hyperliquid-implied price, the ask below, held MS; OR-ed with the Binance pull in
+`apply_pulls`; the HL feed starts for the guard as for the anchor; status `guard_pulls_*`). Units (deploy/ + installed, start
+after the 16:10 ET rebuild of build/): `mm-paper-stack11-local` (the stack at $11 from this box, 24 markets — what live would
+do with the stack today), `mm-paper-prem100-local` / `mm-paper-prem400-local` (stack + modify at $100 / $400 on Premium
+latency 15/15 ms, maker 0.4 bps, loss stops $150 / $600, the 44 screened markets). **Market scan** (`research/programs/` → the
+session scratch `market_scan.py`, public API only): 213 active Lighter perps; 44 fit all five screens (≥ $300k/day, 0.5–20
+trades/min, 5 ticks < 10 bps, spread ≥ 4 ticks, Hyperliquid-listed for the guard), 46 fit four. `lighter-recorder-local` now
+records **72 markets** (the 24 + 48 screened; one recorder per archive dir — the lock refuses a second writer; ~2 GB/day more,
+407 GB free). Not built yet: modify in the live engine (`src/dex/live/engine.hpp` sends cancel + create only; the signer and
+scheduler already carry modify), the net-beta line, the Tokyo instance (needs the founder's AWS console), Premium opt-in and
+sub-accounts (founder, in the app).
+
+## 2026-10-30 — vwap_level: the NY VWAP trend book built for paper + dry run; day cap on open P&L
+
+**Why.** Founder: "optimize and launch" the VWAP strategy researched today (research/programs/ny_e2e.cpp + ny_e2e.py,
+memory `ny-trend-e2e`). The research numbers quoted during the day were first found INFLATED ~3× by a day-cap bug that valued an
+open split trade as two full contracts after the first had left (fixed, see memory `feedback-split-cap-bug`); the corrected book is
+small but holds: hold-to-close with the +150/−150-pt day cap, walk-forward by year 2015-26 OUT OF SAMPLE **+3.9 NQ pts/session**
+(2015-18 +6.3 · 2019-22 +2.2 · 2023-24 +3.1 · 2025-26 +3.1), 20 % of trades win, 36 % of days, worst day −170 pts/contract. Controls on
+those trades before the 1.5-pt cost: same entries re-simulated +4.9, **opposite direction +1.3, random minute after the signal +3.4,
+random other day +1.8** (t 4-5) — the edge is mostly the direction (the VWAP slope side), with ~1-1.5 pts from the timing. Uncapped it
+earns more (+6.7) but is negative in 2025-26 (−0.5). The candidate menu was designed with all data visible, so forward paper is the
+only clean test (R12 of docs/readiness_standard.md).
+
+**Engine — `vwap_level`, a new trend mode** (`src/execution/trend_strategy.hpp`, mirrors the research line for line): trend side =
+the session VWAP's slope over the last min(30, minutes since the open) minutes beyond 0.2 VWAP-SD (G0); G1 = G0 and, from 10:01,
+the 10:00 path (|10:00 close − 09:30 open| / the 09:30-10:00 range ≥ 0.55) on the side of the open gap (≥ 0.1 prior-day ATR). Entries
+on closed 1-minute bars at VWAP or the ±1 SD band on the trend side: **EW** wick (poke through, close back, wick ≥ half the bar,
+market at the close), **EB** the same wick on a stop 1 tick past the wick bar within 3 bars (filled on the crossing tick, cancelled
+if the wick's extreme gives way), **EL** leave (level touched in the last 10 bars, close 0.25 SD beyond it, EMA 7 over EMA 9), **EC**
+EMA 7/9 cross with the close on VWAP's side. Stop = the level ∓ 0.5 SD (min 2 pts; EC 0.10 × prior-day ATR), handed to the host as the
+per-trade distance; exit = hold to `win_end`. `vl_cells` picks gate + entries per slot; the default is the walk-forward's selection on
+all years ≤ 2026 for the hold exit (`0935:G0:EW,EB;1000:G1:EB,EC,EL,EW;1030:G1:EB,EC,EW`). EMAs restart at the open; a bar that began
+before the session is ignored. Tests: 12 new cases in `test_trend_strategy` (wick entry + exact stop, no wick / no slope / no cell →
+silent, G1 open and closed by the gap, EB fill and cancel, EC after a dip, EW-only cell ignores the cross).
+
+**Risk — a day cap that counts the open leg** (`OrbConfig::daily_profit_cap` / `daily_loss_flatten`, both 0 = off; `daily_loss_limit`
+stays realised-only, nothing else changes): `RiskManager::update_unrealized` and `on_trade_pnl` halt at either edge
+(`check_day_cap`), the paper broker flattens on the halt with reason `day_cap` / `day_stop`, `reset_daily` clears both. Live mirror in
+the executor's tid=451 block on the broker's own day P&L (which carries the open position): halt + `flatten_now` + grid-notify, once a
+day, reset at the date rollover. 4 new `test_risk_manager` cases. Per-strategy keys parsed in `paper_config.hpp`.
+
+**Fleet + live config.** Paper `vwap_level_hold` (cap ±$300 = 150 pts at 1 MNQ) and the control twin `vwap_level_hold__nocap`
+(config/paper_fleet.json, family `vwap_level`). `config/tradeify_vwap_config.json` = the live twin, **`dry_run: true`**, 2 MNQ, cap
+±$600, label `tradeify_vwap_dry`. Not started; not replayed yet (RTH). Next, in order: backfill replay after the close, parity against
+the research trades, start the dry-run unit, measure the live round-trip cost (every extra point of cost takes ~1.5 pts/session), 40
+forward trades. Prop accounts only after that: at 4 MNQ on Lucid Pro 50K the corrected book reaches a first payout in 12-22 % of
+accounts (eval fail 56-72 %) — the earlier 87-94 % figures were computed on the inflated trades and are void.
 
 ## 2026-10-29 — mm: guardian flatten, market ranking, E2 wider-quotes paper twin, Tokyo launch script
 

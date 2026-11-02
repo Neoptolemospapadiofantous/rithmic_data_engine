@@ -1,0 +1,21 @@
+{
+ "id": "px_gor_h1",
+ "name": "Paste context: gap retest 0.75R stop 0.35 ATR + 1h close vs 1h EMA20 with the trade",
+ "why": "The overnight gap is repositioning that tends to continue into the cash session (gap-agree cascade). The 15-minute opening range edge holds on the retest. Pre-registered 2026-10-17 (research/preregistered/2026-10-17_direction_sources.md). High-WR shape test pre-registered 2026-11-01 (research/preregistered/2026-11-01_high_wr.md).",
+ "symbol": "NQ",
+ "confirm": "ES",
+ "to": "2024-12-31",
+ "params": {},
+ "scan": {
+  "tf": 5,
+  "from": "09:35",
+  "to": "14:00",
+  "when": "(!rollwin && abs(gap) >= 0.1 && ((sign(gap) > 0 && lo(5,1) <= rhi(15) && cl(5,1) > rhi(15)) || (sign(gap) < 0 && hi(5,1) >= rlo(15) && cl(5,1) < rlo(15)))) && (sign(gap)*(cl(60,1) - ema(60,20)) > 0)",
+  "dir": "sign(gap)"
+ },
+ "max_trades": 1,
+ "stop": "0.35*atr",
+ "target": "0.75",
+ "flat": "15:55",
+ "min_trades": 100
+}

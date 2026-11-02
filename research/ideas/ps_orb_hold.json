@@ -1,0 +1,4 @@
+{"id":"ps_orb_hold","name":"ORB 15/30 break that HOLDS two 5-minute closes, follow","why":"A break that holds two bars is acceptance, not a probe. Pre-registered 2026-11-02 (research/preregistered/2026-11-02_paste_session.md).","symbol":"NQ","confirm":"ES","to":"2024-12-31",
+"params":{"m":[15,30],"sr":[0,1],"rr":[0,2]},
+"scan":{"tf":5,"from":"09:55","to":"11:30","when":"t >= 580 + m && ((cl(5,1) > rhi(m) && cl(5,2) > rhi(m) && cl(5,3) <= rhi(m)) || (cl(5,1) < rlo(m) && cl(5,2) < rlo(m) && cl(5,3) >= rlo(m)))","dir":"(cl(5,1) > rhi(m)) - (cl(5,1) < rlo(m))"},
+"max_trades":1,"stop":"sr * max(0.1*atr, (cl(5,1) > rhi(m)) * (px - rlo(m)) + (cl(5,1) < rlo(m)) * (rhi(m) - px)) + (1 - sr) * 0.3*atr","target":"rr","flat":"15:55"}

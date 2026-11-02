@@ -1,0 +1,31 @@
+{
+ "id": "pr_climax_ib",
+ "name": "Climactic wide-range bar at the RTH extreme, then an inside bar, faded on the inside-bar break, NQ 10:00-15:00",
+ "why": "A climactic bar is the last forced buyers (sellers) \u2014 stops and late chasers \u2014 hitting the market at once; when the next bar cannot extend, the supply of forced orders is spent and the chasers are trapped above (below) a market that no longer moves for them. Pre-registered 2026-11-02 (research/preregistered/2026-11-02_paste_reversal_range.md) before any run.",
+ "symbol": "NQ",
+ "confirm": "ES",
+ "to": "2024-12-31",
+ "control_pct": 0.99,
+ "control_seeds": 400,
+ "params": {
+  "cf": [
+   5,
+   15
+  ],
+  "rr": [
+   1,
+   2
+  ]
+ },
+ "scan": {
+  "tf": 1,
+  "from": "10:00",
+  "to": "15:00",
+  "when": "(cl(cf,2) < op(cf,2) && hi(cf,2) - lo(cf,2) >= 2.5*atrb(cf,20) && lo(cf,2) <= lod + 0.02*atr && hi(cf,1) <= hi(cf,2) && lo(cf,1) >= lo(cf,2) && cl(1,1) > hi(cf,1)) || (cl(cf,2) > op(cf,2) && hi(cf,2) - lo(cf,2) >= 2.5*atrb(cf,20) && hi(cf,2) >= hod - 0.02*atr && hi(cf,1) <= hi(cf,2) && lo(cf,1) >= lo(cf,2) && cl(1,1) < lo(cf,1))",
+  "dir": "(cl(cf,2) < op(cf,2) && hi(cf,2) - lo(cf,2) >= 2.5*atrb(cf,20) && lo(cf,2) <= lod + 0.02*atr && hi(cf,1) <= hi(cf,2) && lo(cf,1) >= lo(cf,2) && cl(1,1) > hi(cf,1)) - (cl(cf,2) > op(cf,2) && hi(cf,2) - lo(cf,2) >= 2.5*atrb(cf,20) && hi(cf,2) >= hod - 0.02*atr && hi(cf,1) <= hi(cf,2) && lo(cf,1) >= lo(cf,2) && cl(1,1) < lo(cf,1))"
+ },
+ "max_trades": 1,
+ "stop": "max(0.05*atr, (cl(cf,2) > op(cf,2) && hi(cf,2) - lo(cf,2) >= 2.5*atrb(cf,20) && hi(cf,2) >= hod - 0.02*atr && hi(cf,1) <= hi(cf,2) && lo(cf,1) >= lo(cf,2) && cl(1,1) < lo(cf,1))*(hi(cf,2) - px + 0.02*atr) + (cl(cf,2) < op(cf,2) && hi(cf,2) - lo(cf,2) >= 2.5*atrb(cf,20) && lo(cf,2) <= lod + 0.02*atr && hi(cf,1) <= hi(cf,2) && lo(cf,1) >= lo(cf,2) && cl(1,1) > hi(cf,1))*(px - lo(cf,2) + 0.02*atr))",
+ "target": "rr",
+ "flat": "15:55"
+}

@@ -1,0 +1,34 @@
+
+==== DAILY25K  — chain of up to 4 accounts, re-buy after each blow-up, fee $100
+book / size (eval→funded MNQ)                starts P(any payout) by 3mo by 6mo accts used paid/chain  net>0  mean net 1st payout med day
+10:00 mom 0.5R — full port 5→5 [all]            748           37%     6%    12%       2.55        307    37%       +53                194
+10:00 mom 0.5R — full port 5→5 [25-26]           48           71%    31%    56%       2.79        726    71%      +447                 78
+10:00 mom 0.5R — 5→2 [all]                      748           35%     4%    10%       2.32        254    25%       +22                333
+10:00 mom 0.5R — 5→2 [25-26]                     48           77%    25%    58%       2.48       1252    77%     +1004                 79
+10:00 mom 0.5R — 4→2 [all]                      748           23%     5%    11%       2.11        258    23%       +47                138
+10:00 mom 0.5R — 4→2 [25-26]                     48          100%    38%    85%       1.56       1580   100%     +1423                 79
+all 4 high-WR on one acct — 5→5 [all]           748           18%     3%     5%       3.37        162    18%      -176                267
+all 4 high-WR on one acct — 5→5 [25-26]          48            6%     6%     6%       3.96         38     6%      -358                 16
+all 4 high-WR — 3→1 [all]                       748            8%     5%     7%       2.59         85     8%      -174                 56
+all 4 high-WR — 3→1 [25-26]                      48           10%    10%    10%       3.85        179    10%      -206                 29
+all 4 high-WR — 2→1 [all]                       748           24%     8%    13%       2.40        253    23%       +13                101
+all 4 high-WR — 2→1 [25-26]                      48           19%    19%    19%       3.60        315    19%       -46                 34
+gap retest 0.5R — 5→5 [all]                     748           27%    12%    19%       2.34        211    27%       -23                 72
+gap retest 0.5R — 5→5 [25-26]                    48           15%    15%    15%       3.67        130    15%      -236                 26
+
+==== LUCID50K  — chain of up to 4 accounts, re-buy after each blow-up, fee $100
+book / size (eval→funded MNQ)                starts P(any payout) by 3mo by 6mo accts used paid/chain  net>0  mean net 1st payout med day
+10:00 mom 0.5R — full port 5→5 [all]            748           23%     3%    11%       2.00       1082    23%      +882                133
+10:00 mom 0.5R — full port 5→5 [25-26]           48          100%    21%    98%       1.40       4381   100%     +4241                 89
+10:00 mom 0.5R — 5→2 [all]                      748           20%     0%     4%       1.74        889    20%      +715                237
+10:00 mom 0.5R — 5→2 [25-26]                     48           44%     0%     6%       1.62        820    44%      +658                149
+10:00 mom 0.5R — 4→2 [all]                      748           16%     0%     4%       1.51        693    16%      +542                197
+10:00 mom 0.5R — 4→2 [25-26]                     48           38%     0%     0%       1.60        763    38%      +603                165
+all 4 high-WR on one acct — 5→5 [all]           748           22%    10%    12%       3.02       1310    22%     +1008                 80
+all 4 high-WR on one acct — 5→5 [25-26]          48           15%    15%    15%       3.73       2496    15%     +2123                 24
+all 4 high-WR — 3→1 [all]                       748           28%     3%    10%       2.10        865    28%      +655                158
+all 4 high-WR — 3→1 [25-26]                      48           27%    27%    27%       3.33        835    27%      +502                 31
+all 4 high-WR — 2→1 [all]                       748           26%     2%     8%       1.95        829    26%      +634                188
+all 4 high-WR — 2→1 [25-26]                      48           23%    23%    23%       3.29        692    23%      +363                 38
+gap retest 0.5R — 5→5 [all]                     748           21%     5%    12%       2.05       1055    21%      +850                111
+gap retest 0.5R — 5→5 [25-26]                    48           27%    27%    27%       3.17       1417    27%     +1101                 31

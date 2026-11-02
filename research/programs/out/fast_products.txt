@@ -1,0 +1,22 @@
+product · eval size/leg (funded 1)                         | 2019-24                                                    | 2025-26
+TradeDay Quick Pay 50K ($79, 5 attempts)             ke=2 | <=1mo   1 <=2mo   8 <=3mo  27 | gone   4 | 1st $ 326 | EV $ -71 | <=1mo  14 <=2mo  24 <=3mo  40 | gone  18 | 1st $ 540 | EV $ +25
+TradeDay Quick Pay 50K ($79, 5 attempts)             ke=3 | <=1mo   2 <=2mo  17 <=3mo  37 | gone  19 | 1st $ 322 | EV $ -98 | <=1mo  14 <=2mo  22 <=3mo  26 | gone  36 | 1st $ 596 | EV $-103
+TradeDay Quick Pay 50K ($79, 5 attempts)             ke=4 | <=1mo   2 <=2mo  19 <=3mo  33 | gone  37 | 1st $ 335 | EV $-149 | <=1mo  10 <=2mo  22 <=3mo  28 | gone  42 | 1st $ 744 | EV $ -95
+TradeDay Quick Pay 25K ($54, 7 attempts)             ke=2 | <=1mo   2 <=2mo  19 <=3mo  35 | gone  26 | 1st $ 321 | EV $-122 | <=1mo   6 <=2mo  16 <=3mo  20 | gone  50 | 1st $ 351 | EV $-205
+TradeDay Quick Pay 25K ($54, 7 attempts)             ke=3 | <=1mo   2 <=2mo  11 <=3mo  18 | gone  63 | 1st $ 339 | EV $-245 | <=1mo   4 <=2mo  12 <=3mo  12 | gone  70 | 1st $ 342 | EV $-306
+TradeDay Quick Pay 25K ($54, 7 attempts)             ke=4 | <=1mo   1 <=2mo   7 <=3mo  13 | gone  73 | 1st $ 340 | EV $-277 | <=1mo   0 <=2mo   0 <=3mo   0 | gone 100 | 1st $   0 | EV $-378
+Earn2Trade TCP25 ($150/mo, 1 account, 2 months)      ke=2 | <=1mo   5 <=2mo  22 <=3mo  22 | gone  54 | 1st $ 161 | EV $-265 | <=1mo  14 <=2mo  20 <=3mo  20 | gone  64 | 1st $ 242 | EV $-252
+Earn2Trade TCP25 ($150/mo, 1 account, 2 months)      ke=3 | <=1mo   7 <=2mo  17 <=3mo  17 | gone  67 | 1st $ 155 | EV $-274 | <=1mo   8 <=2mo   8 <=3mo   8 | gone  92 | 1st $ 327 | EV $-274
+Earn2Trade TCP25 ($150/mo, 1 account, 2 months)      ke=4 | <=1mo   6 <=2mo  12 <=3mo  12 | gone  76 | 1st $ 154 | EV $-282 | <=1mo   2 <=2mo   2 <=3mo   2 | gone  98 | 1st $ 326 | EV $-293
+Lucid Flex 50K ($80 promo, 5 attempts)               ke=2 | <=1mo   0 <=2mo   4 <=3mo  15 | gone   3 | 1st $ 627 | EV $ -67 | <=1mo   8 <=2mo  20 <=3mo  34 | gone  12 | 1st $1094 | EV $+186
+Lucid Flex 50K ($80 promo, 5 attempts)               ke=3 | <=1mo   0 <=2mo  12 <=3mo  33 | gone  14 | 1st $ 595 | EV $  -7 | <=1mo  14 <=2mo  30 <=3mo  44 | gone  32 | 1st $1040 | EV $+227
+Lucid Flex 50K ($80 promo, 5 attempts)               ke=4 | <=1mo   1 <=2mo  18 <=3mo  38 | gone  22 | 1st $ 583 | EV $  +1 | <=1mo  12 <=2mo  28 <=3mo  46 | gone  38 | 1st $1079 | EV $+242
+Lucid Flex 50K ($100, 4 attempts) — reference        ke=2 | <=1mo   0 <=2mo   4 <=3mo  15 | gone   5 | 1st $ 627 | EV $-103 | <=1mo   8 <=2mo  20 <=3mo  34 | gone  22 | 1st $1094 | EV $+160
+Lucid Flex 50K ($100, 4 attempts) — reference        ke=3 | <=1mo   0 <=2mo  11 <=3mo  30 | gone  21 | 1st $ 596 | EV $ -55 | <=1mo  14 <=2mo  28 <=3mo  42 | gone  36 | 1st $1064 | EV $+193
+Lucid Flex 50K ($100, 4 attempts) — reference        ke=4 | <=1mo   1 <=2mo  16 <=3mo  35 | gone  27 | 1st $ 585 | EV $ -42 | <=1mo  12 <=2mo  26 <=3mo  44 | gone  40 | 1st $1003 | EV $+163
+Tradeify Select Flex 50K ($165, 2 attempts)          ke=2 | <=1mo   0 <=2mo   6 <=3mo  18 | gone  30 | 1st $ 409 | EV $-183 | <=1mo   8 <=2mo  20 <=3mo  26 | gone  34 | 1st $1228 | EV $ +65
+Tradeify Select Flex 50K ($165, 2 attempts)          ke=3 | <=1mo   1 <=2mo  12 <=3mo  28 | gone  45 | 1st $ 390 | EV $-156 | <=1mo  10 <=2mo  28 <=3mo  44 | gone  46 | 1st $ 859 | EV $ +91
+Tradeify Select Flex 50K ($165, 2 attempts)          ke=4 | <=1mo   1 <=2mo  16 <=3mo  26 | gone  55 | 1st $ 384 | EV $-172 | <=1mo   6 <=2mo  16 <=3mo  32 | gone  62 | 1st $ 737 | EV $ -58
+Bulenox Momentum 50K ($86 promo, 4 attempts; 3P rule ke=2 | <=1mo   0 <=2mo   3 <=3mo  14 | gone   3 | 1st $1272 | EV $ +43 | <=1mo   8 <=2mo  18 <=3mo  22 | gone  22 | 1st $2687 | EV $+428
+Bulenox Momentum 50K ($86 promo, 4 attempts; 3P rule ke=3 | <=1mo   0 <=2mo   7 <=3mo  30 | gone   6 | 1st $1192 | EV $+186 | <=1mo  10 <=2mo  20 <=3mo  30 | gone  30 | 1st $2205 | EV $+460
+Bulenox Momentum 50K ($86 promo, 4 attempts; 3P rule ke=4 | <=1mo   0 <=2mo   8 <=3mo  27 | gone  27 | 1st $1203 | EV $+124 | <=1mo  10 <=2mo  20 <=3mo  32 | gone  36 | 1st $2133 | EV $+443

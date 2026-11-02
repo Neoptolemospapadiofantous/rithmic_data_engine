@@ -1,0 +1,39 @@
+{
+ "id": "pd_weak_stop",
+ "name": "Weak close yesterday (IBS \u2264 x) and VIX \u2265 v \u2192 long at 09:30, with a stop",
+ "why": "Weak closes in a fearful market are forced selling that reverses the next session (the repo's strongest prior-day edge, unstopped). Uncorrelated NQ edge for the 25K (founder 2026-11-01: 'find other uncorrelated ways to trade the NQ where we have a lot of data'): keyed on YESTERDAY, not on the 10:00 opening move, with a STOP so it can live in a prop account. Pre-registered research/preregistered/2026-11-01_prior_day_edges_with_stops.md; cut at 2024-12 (2025-26 sealed).",
+ "symbol": "NQ",
+ "confirm": "ES",
+ "to": "2024-12-31",
+ "flat": "15:55",
+ "control_pct": 0.99,
+ "control_seeds": 400,
+ "max_trades": 1,
+ "stop": "stopk*atr",
+ "target": "rr",
+ "params": {
+  "x": [
+   0.2,
+   0.3
+  ],
+  "v": [
+   15,
+   20
+  ],
+  "stopk": [
+   0.25,
+   0.5
+  ],
+  "rr": [
+   1,
+   2
+  ]
+ },
+ "checks": [
+  {
+   "at": "09:30",
+   "when": "pibs <= x && vix >= v",
+   "dir": "1"
+  }
+ ]
+}

@@ -1,0 +1,71 @@
+# audit_top3 2026-10-31 — independent implementation; own = rule text, pipe = bars.hpp/edge_lab definitions
+## OWN definitions (2011-01-01..2026-10-16)
+sessions {'sessions': 3846, 'skip_roll': 427, 'no0930': 0, 'no1555': 110, 'hole': 14}
+== gap_or_k25
+  2011-18  n= 907 win= 42.3% PF= 1.08 pts/tr=  0.61
+  2019-22  n= 486 win= 46.5% PF= 1.42 pts/tr= 10.56
+  2023-24  n= 219 win= 43.4% PF= 1.26 pts/tr=  7.92
+  2025-26  n= 149 win= 39.6% PF= 1.10 pts/tr=  4.68
+  ALL      n=1761 win= 43.4% PF= 1.25 pts/tr=  4.61
+== gap_or_k35
+  2011-18  n= 907 win= 45.2% PF= 1.14 pts/tr=  1.19
+  2019-22  n= 486 win= 51.4% PF= 1.52 pts/tr= 15.05
+  2023-24  n= 219 win= 48.9% PF= 1.39 pts/tr= 14.22
+  2025-26  n= 149 win= 43.0% PF= 1.06 pts/tr=  3.13
+  ALL      n=1761 win= 47.2% PF= 1.31 pts/tr=  6.80
+== weak
+  2011-18  n= 154 win= 53.2% PF= 1.35 pts/tr=  6.04
+  2019-22  n= 224 win= 60.7% PF= 1.44 pts/tr= 27.25
+  2023-24  n=  37 win= 54.1% PF= 1.44 pts/tr= 22.94
+  2025-26  n=  41 win= 68.3% PF= 2.72 pts/tr=118.49
+  ALL      n= 456 win= 58.3% PF= 1.60 pts/tr= 27.94
+== pd_gap
+  2011-18  n= 255 win= 46.7% PF= 1.45 pts/tr=  2.88
+  2019-22  n= 153 win= 49.0% PF= 1.63 pts/tr= 14.48
+  2023-24  n=  74 win= 43.2% PF= 1.49 pts/tr= 14.20
+  2025-26  n=  57 win= 43.9% PF= 1.36 pts/tr= 15.12
+  ALL      n= 539 win= 46.6% PF= 1.50 pts/tr=  9.02
+## OWN vs pipeline trades
+--- gap_or k35 vs trades.csv: mine 1761 pipe 1659 both 1454 only_mine 307 only_pipe 205
+   both/union 74.0%  same dir 99.3%  same entry min 99.3%  same exit min 87.5%  median|dgross| 0.000  exact(<0.01) 78.4%
+--- wf var0 vs gap_or_k25: mine 1761 pipe 222 both 197 only_mine 1564 only_pipe 25
+   both/union 11.0%  same dir 99.5%  same entry min 99.5%  same exit min 84.3%  median|dgross| 0.000  exact(<0.01) 68.5%
+--- wf var1 vs gap_or_k35: mine 1761 pipe 1130 both 988 only_mine 773 only_pipe 142
+   both/union 51.9%  same dir 99.4%  same entry min 99.4%  same exit min 87.0%  median|dgross| 0.000  exact(<0.01) 78.3%
+--- weak: mine 456 pipe 504 both 387 only_mine 69 only_pipe 117
+   both/union 67.5%  same dir 100.0%  same entry min 100.0%  same exit min 100.0%  median|dgross| 0.000  exact(<0.01) 100.0%
+## PIPE definitions
+sessions {'sessions': 3717, 'skip_roll': 470, 'no0930': 0, 'no1555': 0, 'hole': 28}
+== gap_or_k25
+  2011-18  n= 865 win= 42.0% PF= 1.08 pts/tr=  0.57
+  2019-22  n= 451 win= 46.8% PF= 1.46 pts/tr= 11.78
+  2023-24  n= 208 win= 45.7% PF= 1.37 pts/tr= 11.24
+  2025-26  n= 135 win= 40.7% PF= 1.18 pts/tr=  7.95
+  ALL      n=1659 win= 43.6% PF= 1.30 pts/tr=  5.55
+== gap_or_k35
+  2011-18  n= 865 win= 45.4% PF= 1.13 pts/tr=  1.16
+  2019-22  n= 451 win= 51.9% PF= 1.55 pts/tr= 16.11
+  2023-24  n= 208 win= 51.4% PF= 1.49 pts/tr= 17.60
+  2025-26  n= 135 win= 43.7% PF= 1.13 pts/tr=  7.15
+  ALL      n=1659 win= 47.8% PF= 1.36 pts/tr=  7.78
+== weak
+  2011-18  n= 142 win= 57.7% PF= 1.65 pts/tr= 11.24
+  2019-22  n= 213 win= 59.6% PF= 1.36 pts/tr= 23.14
+  2023-24  n=  35 win= 51.4% PF= 1.21 pts/tr= 12.43
+  2025-26  n=  34 win= 76.5% PF= 3.12 pts/tr=145.83
+  ALL      n= 424 win= 59.7% PF= 1.58 pts/tr= 28.11
+== pd_gap
+  2011-18  n= 261 win= 47.9% PF= 1.46 pts/tr=  3.01
+  2019-22  n= 141 win= 52.5% PF= 1.92 pts/tr= 20.15
+  2023-24  n=  73 win= 52.1% PF= 2.06 pts/tr= 26.98
+  2025-26  n=  50 win= 44.0% PF= 1.42 pts/tr= 18.37
+  ALL      n= 525 win= 49.3% PF= 1.74 pts/tr= 12.41
+--- gap_or k35 vs trades.csv: mine 1659 pipe 1659 both 1659 only_mine 0 only_pipe 0
+   both/union 100.0%  same dir 100.0%  same entry min 100.0%  same exit min 100.0%  median|dgross| 0.000  exact(<0.01) 100.0%
+--- wf var0 vs gap_or_k25: mine 1659 pipe 222 both 222 only_mine 1437 only_pipe 0
+   both/union 13.4%  same dir 100.0%  same entry min 100.0%  same exit min 100.0%  median|dgross| 0.000  exact(<0.01) 100.0%
+--- wf var1 vs gap_or_k35: mine 1659 pipe 1130 both 1130 only_mine 529 only_pipe 0
+   both/union 68.1%  same dir 100.0%  same entry min 100.0%  same exit min 100.0%  median|dgross| 0.000  exact(<0.01) 100.0%
+--- weak: mine 424 pipe 504 both 424 only_mine 0 only_pipe 80
+   both/union 84.1%  same dir 100.0%  same entry min 100.0%  same exit min 100.0%  median|dgross| 0.000  exact(<0.01) 100.0%
+## exact checks from 2010-07: gap_or k35 1710/1710 same dates+gross; weak (no rollwin, pibs<=0.5, vix>=20) 537/537 max|dgross| 0; pd_gap 2010-18 279 net 2.837 PF 1.445 win .473 = pdm_gap 'T=600 b=2 s=1'; 2019-24 214 net 22.48 PF 1.974 = pdm_gap_confirm

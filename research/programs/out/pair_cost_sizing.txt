@@ -1,0 +1,26 @@
+
+=== 10:00 PAIR 1R (one trade a day) — 358 trades 2011-07 → (3594 sessions)
+A LIMIT ENTRY (1 tick better, this minute, needs a trade-through): filled 289 (81 %)
+  gross pts/trade: filled +13.20 | missed +25.51  (missed − filled = what the limit gives up per missed trade)
+  market (3.5): +12.07 pts/trade, +1.20 pts/session, win 65 % | limit (2.0): +11.20 pts/fill, +0.90 pts/session, win 63 % | limit (2.5): +0.86 pts/session
+B REGIME SIZING (walk-forward by year; weight = clip(bucket mean R / mean R, 0, 2) from earlier years; cost 3.5)
+  VIX (prior close)          OOS 263 trades: flat +0.144 R | sized +0.112 R per unit of average size (avg size 1.08) | better in 2/5 years
+  ATR vs its 250-day pct     OOS 263 trades: flat +0.144 R | sized +0.175 R per unit of average size (avg size 0.89) | better in 1/5 years
+  |gap| / ATR                OOS 263 trades: flat +0.144 R | sized +0.175 R per unit of average size (avg size 0.96) | better in 2/5 years
+  path efficiency at entry   OOS 263 trades: flat +0.144 R | sized +0.126 R per unit of average size (avg size 0.97) | better in 3/5 years
+  both pair sides agree      OOS 263 trades: flat +0.144 R | sized +0.155 R per unit of average size (avg size 1.00) | better in 3/5 years
+  weekday                    OOS 263 trades: flat +0.144 R | sized +0.130 R per unit of average size (avg size 0.95) | better in 3/5 years
+  yesterday's IBS            OOS 263 trades: flat +0.144 R | sized +0.133 R per unit of average size (avg size 1.06) | better in 0/5 years
+
+=== 10:00 SCALP (scalp_m1_1000) — 362 trades 2011-07 → (3594 sessions)
+A LIMIT ENTRY (1 tick better, this minute, needs a trade-through): filled 290 (80 %)
+  gross pts/trade: filled +2.09 | missed +11.12  (missed − filled = what the limit gives up per missed trade)
+  market (3.5): +0.39 pts/trade, +0.04 pts/session, win 65 % | limit (2.0): +0.09 pts/fill, +0.01 pts/session, win 70 % | limit (2.5): -0.03 pts/session
+B REGIME SIZING (walk-forward by year; weight = clip(bucket mean R / mean R, 0, 2) from earlier years; cost 3.5)
+  VIX (prior close)          OOS 290 trades: flat -0.014 R | sized -0.014 R per unit of average size (avg size 1.00) | better in 0/11 years
+  ATR vs its 250-day pct     OOS 290 trades: flat -0.014 R | sized -0.014 R per unit of average size (avg size 1.00) | better in 0/11 years
+  |gap| / ATR                OOS 290 trades: flat -0.014 R | sized -0.014 R per unit of average size (avg size 1.00) | better in 0/11 years
+  path efficiency at entry   OOS 290 trades: flat -0.014 R | sized -0.014 R per unit of average size (avg size 1.00) | better in 0/11 years
+  both pair sides agree      OOS 290 trades: flat -0.014 R | sized -0.014 R per unit of average size (avg size 1.00) | better in 0/11 years
+  weekday                    OOS 290 trades: flat -0.014 R | sized -0.014 R per unit of average size (avg size 1.00) | better in 0/11 years
+  yesterday's IBS            OOS 290 trades: flat -0.014 R | sized -0.014 R per unit of average size (avg size 1.00) | better in 0/11 years

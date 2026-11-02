@@ -1,0 +1,7 @@
+{"id": "orb5_zar", "name": "Zarattini-Aziz 5-min ORB as published: first candle's direction at 09:35, stop at its far side, 10R or the close",
+ "why": "The first five minutes absorb the overnight and opening-auction orders; whoever is left on the wrong side of that first candle has to cover during the day (Zarattini & Aziz 2023, SSRN 4416622, QQQ 2016-23). Pre-registered 2026-11-01 (research/preregistered/2026-11-01_online_round2.md A); an independent CFD replication (mql5 776235) found gross +0.13 R and net +0.002 R on NQ.",
+ "symbol": "NQ", "confirm": "ES", "to": "2024-12-31",
+ "params": {"srng": [0, 1], "stopk": [0.05], "rr": [0, 10]},
+ "checks": [{"at": "09:35", "when": "cl(5,1) != op(5,1)", "dir": "sign(cl(5,1) - op(5,1))"}],
+ "stop": "srng * ((cl(5,1) > op(5,1)) * (px - lo(5,1)) + (cl(5,1) < op(5,1)) * (hi(5,1) - px)) + (1 - srng) * stopk * atr",
+ "target": "rr", "flat": "15:55"}

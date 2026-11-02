@@ -1,0 +1,18 @@
+P(at least ONE payout within 2 / 3 months) for PARALLEL accounts bought together (1 account per slot, no re-buy), fee $100 each
+
+daily25k  1 acct: full book                                              2015-26  by 2mo   2%  by 3mo   6%  | mean net after fees   +847  P(net>0)  48%
+daily25k  1 acct: full book                                              2025-26  by 2mo  11%  by 3mo  19%  | mean net after fees    +12  P(net>0)  19%
+daily25k  3 accts: pair | gap retest(meta) | flag  (different strategies, same day) 2015-26  by 2mo   1%  by 3mo   3%  | mean net after fees   +719  P(net>0)  53%
+daily25k  3 accts: pair | gap retest(meta) | flag  (different strategies, same day) 2025-26  by 2mo   3%  by 3mo  11%  | mean net after fees    +96  P(net>0)  39%
+daily25k  3 accts: full book ×3 staggered 1 week apart                   2015-26  by 2mo   3%  by 3mo   7%  | mean net after fees  +2542  P(net>0)  51%
+daily25k  3 accts: full book ×3 staggered 1 week apart                   2025-26  by 2mo  11%  by 3mo  25%  | mean net after fees    +36  P(net>0)  25%
+daily25k  6 accts: 3 strategies × 2 start weeks                          2015-26  by 2mo   1%  by 3mo   4%  | mean net after fees  +1438  P(net>0)  54%
+daily25k  6 accts: 3 strategies × 2 start weeks                          2025-26  by 2mo   6%  by 3mo  17%  | mean net after fees   +176  P(net>0)  36%
+lucid50k  1 acct: full book                                              2015-26  by 2mo   4%  by 3mo  10%  | mean net after fees  +4477  P(net>0)  39%
+lucid50k  1 acct: full book                                              2025-26  by 2mo  14%  by 3mo  14%  | mean net after fees  +1983  P(net>0)  14%
+lucid50k  3 accts: pair | gap retest(meta) | flag  (different strategies, same day) 2015-26  by 2mo   2%  by 3mo   6%  | mean net after fees  +3545  P(net>0)  58%
+lucid50k  3 accts: pair | gap retest(meta) | flag  (different strategies, same day) 2025-26  by 2mo   0%  by 3mo   3%  | mean net after fees  +3687  P(net>0)  39%
+lucid50k  3 accts: full book ×3 staggered 1 week apart                   2015-26  by 2mo   4%  by 3mo  13%  | mean net after fees +13431  P(net>0)  44%
+lucid50k  3 accts: full book ×3 staggered 1 week apart                   2025-26  by 2mo  14%  by 3mo  19%  | mean net after fees  +5949  P(net>0)  19%
+lucid50k  6 accts: 3 strategies × 2 start weeks                          2015-26  by 2mo   2%  by 3mo   7%  | mean net after fees  +7091  P(net>0)  59%
+lucid50k  6 accts: 3 strategies × 2 start weeks                          2025-26  by 2mo   0%  by 3mo   6%  | mean net after fees  +7374  P(net>0)  50%

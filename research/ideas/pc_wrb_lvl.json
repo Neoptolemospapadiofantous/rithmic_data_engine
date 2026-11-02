@@ -1,0 +1,32 @@
+{
+ "id": "pc_wrb_lvl",
+ "name": "wide-range 5m bar closing at its extreme through a key level",
+ "why": "A wide bar that closes at its high through a level everyone watches is forced buying (stops + breakout orders) that has not finished: the level's resting sellers were absorbed. Pre-registered 2026-11-02 (research/preregistered/2026-11-02_paste_continuation.md).",
+ "symbol": "NQ",
+ "confirm": "ES",
+ "to": "2024-12-31",
+ "params": {
+  "w": [
+   1.5,
+   2
+  ],
+  "rr": [
+   1,
+   2
+  ]
+ },
+ "scan": {
+  "tf": 5,
+  "from": "10:00",
+  "to": "14:30",
+  "when": "!rollwin && (((hi(5,1) - lo(5,1)) >= w*atrb(5,20) && cl(5,1) >= hi(5,1) - 0.15*(hi(5,1) - lo(5,1)) && ((op(5,1) <= ph && cl(5,1) > ph) + (op(5,1) <= onh && cl(5,1) > onh) + (op(5,1) <= vwap && cl(5,1) > vwap) + (op(5,1) <= rhi(30) && cl(5,1) > rhi(30)) + (floor(cl(5,1)/100) > floor(op(5,1)/100))) > 0) || ((hi(5,1) - lo(5,1)) >= w*atrb(5,20) && cl(5,1) <= lo(5,1) + 0.15*(hi(5,1) - lo(5,1)) && ((op(5,1) >= pl && cl(5,1) < pl) + (op(5,1) >= onl && cl(5,1) < onl) + (op(5,1) >= vwap && cl(5,1) < vwap) + (op(5,1) >= rlo(30) && cl(5,1) < rlo(30)) + (floor(cl(5,1)/100) < floor(op(5,1)/100))) > 0))",
+  "dir": "(((hi(5,1) - lo(5,1)) >= w*atrb(5,20) && cl(5,1) >= hi(5,1) - 0.15*(hi(5,1) - lo(5,1)) && ((op(5,1) <= ph && cl(5,1) > ph) + (op(5,1) <= onh && cl(5,1) > onh) + (op(5,1) <= vwap && cl(5,1) > vwap) + (op(5,1) <= rhi(30) && cl(5,1) > rhi(30)) + (floor(cl(5,1)/100) > floor(op(5,1)/100))) > 0)) - (((hi(5,1) - lo(5,1)) >= w*atrb(5,20) && cl(5,1) <= lo(5,1) + 0.15*(hi(5,1) - lo(5,1)) && ((op(5,1) >= pl && cl(5,1) < pl) + (op(5,1) >= onl && cl(5,1) < onl) + (op(5,1) >= vwap && cl(5,1) < vwap) + (op(5,1) >= rlo(30) && cl(5,1) < rlo(30)) + (floor(cl(5,1)/100) < floor(op(5,1)/100))) > 0))"
+ },
+ "max_trades": 2,
+ "stop": "max(0.05*atr, 0.5*(hi(5,1) - lo(5,1)) + 0.25)",
+ "target": "rr",
+ "flat": "15:55",
+ "min_trades": 100,
+ "control_pct": 0.99,
+ "control_seeds": 400
+}

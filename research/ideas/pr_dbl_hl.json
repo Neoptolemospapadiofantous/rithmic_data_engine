@@ -1,0 +1,31 @@
+{
+ "id": "pr_dbl_hl",
+ "name": "Double bottom/top with higher-low / lower-high confirmation, 5m, NQ 10:00-15:00",
+ "why": "Sellers failed twice at the same low (a pool of resting buy orders); the higher low after it shows the sellers exhausted, and the close through the neck forces the late shorts who sold the second test to cover. Pre-registered 2026-11-02 (research/preregistered/2026-11-02_paste_reversal_range.md) before any run.",
+ "symbol": "NQ",
+ "confirm": "ES",
+ "to": "2024-12-31",
+ "control_pct": 0.99,
+ "control_seeds": 400,
+ "params": {
+  "d": [
+   0.3,
+   0.6
+  ],
+  "rr": [
+   1,
+   2
+  ]
+ },
+ "scan": {
+  "tf": 5,
+  "from": "10:00",
+  "to": "15:00",
+  "when": "(lag(10, eqlo(5,12,0.08)) > 0 && lo(5,1) > lag(10, eqlo(5,12,0.08)) + 0.03*atr && lo(5,2) > lag(10, eqlo(5,12,0.08)) + 0.03*atr && cl(5,1) > lag(5, hh(5,6)) && lag(10, hh(5,24)) - lag(10, eqlo(5,12,0.08)) >= d*atr) || (lag(10, eqhi(5,12,0.08)) > 0 && hi(5,1) < lag(10, eqhi(5,12,0.08)) - 0.03*atr && hi(5,2) < lag(10, eqhi(5,12,0.08)) - 0.03*atr && cl(5,1) < lag(5, ll(5,6)) && lag(10, eqhi(5,12,0.08)) - lag(10, ll(5,24)) >= d*atr)",
+  "dir": "(lag(10, eqlo(5,12,0.08)) > 0 && lo(5,1) > lag(10, eqlo(5,12,0.08)) + 0.03*atr && lo(5,2) > lag(10, eqlo(5,12,0.08)) + 0.03*atr && cl(5,1) > lag(5, hh(5,6)) && lag(10, hh(5,24)) - lag(10, eqlo(5,12,0.08)) >= d*atr) - (lag(10, eqhi(5,12,0.08)) > 0 && hi(5,1) < lag(10, eqhi(5,12,0.08)) - 0.03*atr && hi(5,2) < lag(10, eqhi(5,12,0.08)) - 0.03*atr && cl(5,1) < lag(5, ll(5,6)) && lag(10, eqhi(5,12,0.08)) - lag(10, ll(5,24)) >= d*atr)"
+ },
+ "max_trades": 1,
+ "stop": "max(0.05*atr, (lag(10, eqlo(5,12,0.08)) > 0 && lo(5,1) > lag(10, eqlo(5,12,0.08)) + 0.03*atr && lo(5,2) > lag(10, eqlo(5,12,0.08)) + 0.03*atr && cl(5,1) > lag(5, hh(5,6)) && lag(10, hh(5,24)) - lag(10, eqlo(5,12,0.08)) >= d*atr)*(px - lag(10, eqlo(5,12,0.08)) + 0.05*atr) + (lag(10, eqhi(5,12,0.08)) > 0 && hi(5,1) < lag(10, eqhi(5,12,0.08)) - 0.03*atr && hi(5,2) < lag(10, eqhi(5,12,0.08)) - 0.03*atr && cl(5,1) < lag(5, ll(5,6)) && lag(10, eqhi(5,12,0.08)) - lag(10, ll(5,24)) >= d*atr)*(lag(10, eqhi(5,12,0.08)) - px + 0.05*atr))",
+ "target": "rr",
+ "flat": "15:55"
+}

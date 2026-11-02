@@ -1,0 +1,15 @@
+policy (Lucid Flex 50K, $400, funded 1/leg)      | 2019-24                                                                | 2025-26
+reference: eval 3 top3, flat sizing              | n 294 | <=2mo  17 <=3mo  35 <=6mo  48 <=12mo  58 | gone  41 | EV $+130 | n  63 | <=2mo  29 <=3mo  44 <=6mo  44 <=12mo  44 | gone  33 | EV $+235
+reference: eval 2 top3, flat                     | n 294 | <=2mo   8 <=3mo  30 <=6mo  59 <=12mo  75 | gone  23 | EV $+329 | n  63 | <=2mo  24 <=3mo  38 <=6mo  57 <=12mo  57 | gone  13 | EV $+355
+(a) conviction+VIX sizing, eval 2 top3           | n 294 | <=2mo  13 <=3mo  27 <=6mo  50 <=12mo  62 | gone  37 | EV $+295 | n  63 | <=2mo  22 <=3mo  37 <=6mo  52 <=12mo  52 | gone  19 | EV $+429
+(a) conviction+VIX sizing, eval 3 top3           | n 294 | <=2mo  12 <=3mo  21 <=6mo  31 <=12mo  41 | gone  59 | EV $  +3 | n  63 | <=2mo  25 <=3mo  43 <=6mo  43 <=12mo  43 | gone  35 | EV $+316
+(a) conviction+VIX sizing, eval 2 all5           | n 294 | <=2mo  15 <=3mo  27 <=6mo  44 <=12mo  50 | gone  50 | EV $+116 | n  63 | <=2mo  25 <=3mo  43 <=6mo  54 <=12mo  54 | gone  33 | EV $+468
+(a) conviction+VIX, eval 1 all5 (funded 1)       | n 294 | <=2mo  10 <=3mo  26 <=6mo  55 <=12mo  75 | gone  24 | EV $+494 | n  63 | <=2mo  16 <=3mo  33 <=6mo  56 <=12mo  56 | gone  21 | EV $+355
+(b) one position a day, eval 3 all5              | n 294 | <=2mo  11 <=3mo  30 <=6mo  63 <=12mo  77 | gone  21 | EV $+206 | n  63 | <=2mo  25 <=3mo  37 <=6mo  49 <=12mo  49 | gone  33 | EV $+160
+(b) one position a day, eval 4 all5              | n 294 | <=2mo  16 <=3mo  35 <=6mo  58 <=12mo  71 | gone  28 | EV $+185 | n  63 | <=2mo  25 <=3mo  44 <=6mo  56 <=12mo  56 | gone  35 | EV $+162
+(b) one position a day, eval 3 all5 + conv       | n 294 | <=2mo  16 <=3mo  27 <=6mo  45 <=12mo  54 | gone  46 | EV $ +45 | n  63 | <=2mo  30 <=3mo  44 <=6mo  54 <=12mo  54 | gone  32 | EV $+167
+(b) one position a day, eval 4 all5 + conv       | n 294 | <=2mo  17 <=3mo  30 <=6mo  41 <=12mo  50 | gone  50 | EV $  +3 | n  63 | <=2mo  22 <=3mo  37 <=6mo  37 <=12mo  37 | gone  49 | EV $ -20
+(c) start only when VIX >= 20 (eval 2 top3)      | n 120 | <=2mo  12 <=3mo  40 <=6mo  57 <=12mo  65 | gone  34 | EV $+229 | n  16 | <=2mo  19 <=3mo  19 <=6mo  62 <=12mo  62 | gone  12 | EV $+371
+(c) start only when VIX >= 25                    | n  62 | <=2mo  16 <=3mo  53 <=6mo  61 <=12mo  61 | gone  39 | EV $+211 | n   5 | <=2mo  20 <=3mo  20 <=6mo  80 <=12mo  80 | gone   0 | EV $+496
+(c) start after a 5-day VIX fall >= 10 %         | n  56 | <=2mo   4 <=3mo  27 <=6mo  59 <=12mo  75 | gone  21 | EV $+377 | n  11 | <=2mo  27 <=3mo  45 <=6mo  82 <=12mo  82 | gone   9 | EV $+616
+(c) start when VIX >= 20, + conv sizing, eval 3  | n 120 | <=2mo  12 <=3mo  21 <=6mo  29 <=12mo  31 | gone  68 | EV $ -64 | n  16 | <=2mo   6 <=3mo   6 <=6mo   6 <=12mo   6 | gone  75 | EV $-272

@@ -1,0 +1,31 @@
+{
+ "id": "qm_band_fade",
+ "name": "Quiet 10:00-10:30, fade a rejected VWAP \u00b1m SD poke back to VWAP",
+ "why": "On a morning with no movement the 10:00-10:30 range is where both sides agreed on value and no large order is pushing; a poke beyond it is short-term liquidity hunting (stops, breakout entries) without a repositioning flow behind it, so the inventory that bought (sold) the poke must unload back toward value. Pre-registered 2026-11-02 (research/preregistered/2026-11-02_quiet_morning_mr.md).",
+ "params": {
+  "q": [
+   1,
+   2,
+   3
+  ],
+  "m": [
+   1,
+   2
+  ]
+ },
+ "scan": {
+  "tf": 5,
+  "from": "10:35",
+  "to": "14:30",
+  "when": "((q==1)*(abs(at(10,30)-at(10,0)) < 0.08*atr) + (q==2)*((whi(10,0,10,30)-wlo(10,0,10,30)) < 0.28*atr) + (q==3)*(abs(at(10,0)-open)/max(whi(9,30,10,0)-wlo(9,30,10,0),1) < 0.55 && abs(at(9,50)-open) <= 0.25*atr && abs(at(10,30)-open) <= 0.30*atr)) > 0 && vsd > 0 && ((hi(5,1) >= vwap + m*vsd && cl(5,1) < vwap + m*vsd && cl(5,1) > vwap) || (lo(5,1) <= vwap - m*vsd && cl(5,1) > vwap - m*vsd && cl(5,1) < vwap))",
+  "dir": "(lo(5,1) <= vwap - m*vsd && cl(5,1) > vwap - m*vsd && cl(5,1) < vwap) - (hi(5,1) >= vwap + m*vsd && cl(5,1) < vwap + m*vsd && cl(5,1) > vwap)"
+ },
+ "max_trades": 2,
+ "stop": "max(0.05*atr, (hi(5,1) >= vwap + m*vsd && cl(5,1) < vwap + m*vsd && cl(5,1) > vwap)*(hi(5,1)-px) + (lo(5,1) <= vwap - m*vsd && cl(5,1) > vwap - m*vsd && cl(5,1) < vwap)*(px-lo(5,1)) + 0.03*atr)",
+ "target": "abs(px-vwap)/(max(0.05*atr, (hi(5,1) >= vwap + m*vsd && cl(5,1) < vwap + m*vsd && cl(5,1) > vwap)*(hi(5,1)-px) + (lo(5,1) <= vwap - m*vsd && cl(5,1) > vwap - m*vsd && cl(5,1) < vwap)*(px-lo(5,1)) + 0.03*atr))",
+ "symbol": "NQ",
+ "confirm": "ES",
+ "to": "2024-12-31",
+ "flat": "15:55",
+ "min_trades": 100
+}

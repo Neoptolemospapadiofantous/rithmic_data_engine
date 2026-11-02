@@ -1,0 +1,75 @@
+SELECTED CELLS per year (entry, gate, slot, exit):
+  2015: NQ  0 []
+  2016: NQ  0 []
+  2017: NQ  0 []
+  2018: NQ  0 []
+  2019: NQ  0 []
+  2020: NQ  0 []
+  2021: NQ  0 []
+  2022: NQ  0 []
+  2023: NQ  0 []
+  2024: NQ  0 []
+  2025: NQ  0 []
+  2026: NQ  1 [('PW', 'GA', '1400', 'X1')]
+  2015: +ES  0
+  2016: +ES  0
+  2017: +ES  0
+  2018: +ES  0
+  2019: +ES  0
+  2020: +ES  0
+  2021: +ES  0
+  2022: +ES  0
+  2023: +ES  0
+  2024: +ES  0
+  2025: +ES  0
+  2026: +ES  0
+
+B. OUT-OF-SAMPLE BOOK 2015-2026 by daily rule (points per unit at today's ATR; per = mean per trading day)
+
+  selection NQ: 5 candidate trades
+  profit cap loss cap maxpos  days  pts/yr   /day  win%  worst mean/sd  2015-18 2019-22 2023-24 2025-26
+           -        -      1     5    -203 -40.64    20    -82  -1.511     +nan    +nan    +nan  -40.64
+           -        -      3     5    -203 -40.64    20    -82  -1.511     +nan    +nan    +nan  -40.64
+           -      100      1     5    -203 -40.64    20    -82  -1.511     +nan    +nan    +nan  -40.64
+           -      100      3     5    -203 -40.64    20    -82  -1.511     +nan    +nan    +nan  -40.64
+           -      150      1     5    -203 -40.64    20    -82  -1.511     +nan    +nan    +nan  -40.64
+           -      150      3     5    -203 -40.64    20    -82  -1.511     +nan    +nan    +nan  -40.64
+          50        -      1     5    -203 -40.64    20    -82  -1.511     +nan    +nan    +nan  -40.64
+          50        -      3     5    -203 -40.64    20    -82  -1.511     +nan    +nan    +nan  -40.64
+          50      100      1     5    -203 -40.64    20    -82  -1.511     +nan    +nan    +nan  -40.64
+          50      100      3     5    -203 -40.64    20    -82  -1.511     +nan    +nan    +nan  -40.64
+          50      150      1     5    -203 -40.64    20    -82  -1.511     +nan    +nan    +nan  -40.64
+          50      150      3     5    -203 -40.64    20    -82  -1.511     +nan    +nan    +nan  -40.64
+         100        -      1     5    -203 -40.64    20    -82  -1.511     +nan    +nan    +nan  -40.64
+         100        -      3     5    -203 -40.64    20    -82  -1.511     +nan    +nan    +nan  -40.64
+         100      100      1     5    -203 -40.64    20    -82  -1.511     +nan    +nan    +nan  -40.64
+         100      100      3     5    -203 -40.64    20    -82  -1.511     +nan    +nan    +nan  -40.64
+         100      150      1     5    -203 -40.64    20    -82  -1.511     +nan    +nan    +nan  -40.64
+         100      150      3     5    -203 -40.64    20    -82  -1.511     +nan    +nan    +nan  -40.64
+         150        -      1     5    -203 -40.64    20    -82  -1.511     +nan    +nan    +nan  -40.64
+         150        -      3     5    -203 -40.64    20    -82  -1.511     +nan    +nan    +nan  -40.64
+         150      100      1     5    -203 -40.64    20    -82  -1.511     +nan    +nan    +nan  -40.64
+         150      100      3     5    -203 -40.64    20    -82  -1.511     +nan    +nan    +nan  -40.64
+         150      150      1     5    -203 -40.64    20    -82  -1.511     +nan    +nan    +nan  -40.64
+         150      150      3     5    -203 -40.64    20    -82  -1.511     +nan    +nan    +nan  -40.64
+         250        -      1     5    -203 -40.64    20    -82  -1.511     +nan    +nan    +nan  -40.64
+         250        -      3     5    -203 -40.64    20    -82  -1.511     +nan    +nan    +nan  -40.64
+         250      100      1     5    -203 -40.64    20    -82  -1.511     +nan    +nan    +nan  -40.64
+         250      100      3     5    -203 -40.64    20    -82  -1.511     +nan    +nan    +nan  -40.64
+         250      150      1     5    -203 -40.64    20    -82  -1.511     +nan    +nan    +nan  -40.64
+         250      150      3     5    -203 -40.64    20    -82  -1.511     +nan    +nan    +nan  -40.64
+  WF rule (chosen each year from earlier years, 2018-26): {2026: (250, 100, 1)}
+          WF                     5    -203 -40.64    20    -82  -1.511     +nan    +nan    +nan  -40.64
+
+  selection ES: 0 candidate trades
+  profit cap loss cap maxpos  days  pts/yr   /day  win%  worst mean/sd  2015-18 2019-22 2023-24 2025-26
+Traceback (most recent call last):
+  File "/home/theone/Desktop/rithmic_engine/research/programs/ny_e2e.py", line 130, in <module>
+    res = book(T, P, L, mp); daily[(v, P, L, mp)] = res; s = summarize(res)
+                                                             ~~~~~~~~~^^^^^
+  File "/home/theone/Desktop/rithmic_engine/research/programs/ny_e2e.py", line 120, in summarize
+    sd = st.pstdev(v) or 1
+         ~~~~~~~~~^^^
+  File "/home/theone/miniconda3/lib/python3.13/statistics.py", line 1225, in pstdev
+    raise StatisticsError('pstdev requires at least one data point')
+statistics.StatisticsError: pstdev requires at least one data point

@@ -1,0 +1,4 @@
+{"id":"ps_fill_cont","name":"Gap >= 0.2 ATR filled >= f in the first hour, fill holds (within 0.15 ATR of pc), then a 5m close beyond the prior bar in the gap direction, follow the gap","why":"A gap whose fill is absorbed at the prior close resumes the gap move. Pre-registered 2026-11-02 (research/preregistered/2026-11-02_paste_session.md).","symbol":"NQ","confirm":"ES","to":"2024-12-31",
+"params":{"f":[0.5,1],"sk":[0,1],"rr":[0,2]},
+"scan":{"tf":5,"from":"09:40","to":"10:30","when":"!rollwin && abs(gap) >= 0.2 && ((gap > 0 && open - lod >= f * (open - pc) && lod >= pc - 0.15*atr && cl(5,1) > hi(5,2)) || (gap < 0 && hod - open >= f * (pc - open) && hod <= pc + 0.15*atr && cl(5,1) < lo(5,2)))","dir":"sign(gap)"},
+"max_trades":1,"stop":"(sk * max(0.1*atr, (gap > 0) * (px - lod) + (gap < 0) * (hod - px) + 0.05*atr) + (1 - sk) * 0.3*atr)","target":"rr","flat":"15:55"}

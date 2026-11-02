@@ -1,0 +1,31 @@
+{
+ "id": "qm_edge_break",
+ "name": "CONTROL: quiet 10:00-10:30, first 5-min close beyond its range, with it",
+ "why": "Control for qm_*_fade (the opposite side): if the quiet range breaks, late repositioning flow (European close, program orders) may still arrive and run. Pre-registered 2026-11-02 (research/preregistered/2026-11-02_quiet_morning_mr.md).",
+ "params": {
+  "q": [
+   1,
+   2,
+   3
+  ],
+  "rr": [
+   1,
+   2
+  ]
+ },
+ "scan": {
+  "tf": 5,
+  "from": "10:35",
+  "to": "14:30",
+  "when": "((q==1)*(abs(at(10,30)-at(10,0)) < 0.08*atr) + (q==2)*((whi(10,0,10,30)-wlo(10,0,10,30)) < 0.28*atr) + (q==3)*(abs(at(10,0)-open)/max(whi(9,30,10,0)-wlo(9,30,10,0),1) < 0.55 && abs(at(9,50)-open) <= 0.25*atr && abs(at(10,30)-open) <= 0.30*atr)) > 0 && ((cl(5,1) > whi(10,0,10,30) && cl(5,2) <= whi(10,0,10,30)) || (cl(5,1) < wlo(10,0,10,30) && cl(5,2) >= wlo(10,0,10,30)))",
+  "dir": "(cl(5,1) > whi(10,0,10,30) && cl(5,2) <= whi(10,0,10,30)) - (cl(5,1) < wlo(10,0,10,30) && cl(5,2) >= wlo(10,0,10,30))"
+ },
+ "max_trades": 1,
+ "stop": "0.15*atr",
+ "target": "rr",
+ "symbol": "NQ",
+ "confirm": "ES",
+ "to": "2024-12-31",
+ "flat": "15:55",
+ "min_trades": 100
+}

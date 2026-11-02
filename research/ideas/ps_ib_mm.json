@@ -1,0 +1,4 @@
+{"id":"ps_ib_mm","name":"Initial-balance break with a measured-move target (break level + ext x IB size)","why":"The IB extension is often quoted as a measured move of the IB's own size. Pre-registered 2026-11-02 (research/preregistered/2026-11-02_paste_session.md).","symbol":"NQ","confirm":"ES","to":"2024-12-31",
+"params":{"ext":[0.5,1],"gs":[0,1]},
+"scan":{"tf":5,"from":"10:35","to":"14:00","when":"!rollwin && (gs == 0 || (abs(gap) >= 0.1 && sign(gap) == ((cl(5,1) > rhi(60)) - (cl(5,1) < rlo(60))))) && (((cl(5,1) > rhi(60)) && cl(5,2) <= rhi(60)) || ((cl(5,1) < rlo(60)) && cl(5,2) >= rlo(60)))","dir":"(cl(5,1) > rhi(60)) - (cl(5,1) < rlo(60))"},
+"max_trades":1,"stop":"0.25*atr","target":"max(0.3, ((cl(5,1) > rhi(60)) * (rhi(60) + ext * (rhi(60) - rlo(60)) - px) + (cl(5,1) < rlo(60)) * (px - rlo(60) + ext * (rhi(60) - rlo(60)))) / (0.25*atr))","flat":"15:55"}

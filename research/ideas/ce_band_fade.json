@@ -1,0 +1,31 @@
+{
+ "id": "ce_band_fade",
+ "name": "Choppy morning: fade price stretched k SD from VWAP (range day)",
+ "why": "A morning with no direction marks a balanced day; stretches to the bands revert to VWAP. Second edge for the days the 10:00 pair skips (founder 2026-11-01: \\\"find a second edge that trades other days\\\"). Pre-registered research/preregistered/2026-11-01_second_edge_choppy_mornings.md; fixed before the run; cut at 2024-12 (2025-26 sealed).",
+ "symbol": "NQ",
+ "confirm": "ES",
+ "to": "2024-12-31",
+ "flat": "15:55",
+ "control_pct": 0.99,
+ "control_seeds": 400,
+ "max_trades": 1,
+ "params": {
+  "k": [
+   1.5,
+   2.0
+  ],
+  "rr": [
+   1,
+   0.5
+  ]
+ },
+ "scan": {
+  "tf": 5,
+  "from": "10:30",
+  "to": "14:00",
+  "when": "abs(at(10,0) - open) / max(rhi(30) - rlo(30), 1) < 0.55 && abs(px - vwap) >= k * vsd",
+  "dir": "-sign(px - vwap)"
+ },
+ "stop": "0.25*atr",
+ "target": "rr"
+}

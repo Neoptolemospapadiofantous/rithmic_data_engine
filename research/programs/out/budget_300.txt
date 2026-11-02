@@ -1,0 +1,21 @@
+$300-400 BUDGET: re-buy the same product until the money is gone (12-month horizon)
+
+== starts 2019-26 (357)
+plan · size/leg · budget                     | paid≤1mo  ≤2mo  ≤3mo  ≤6mo  ≤12mo | budget gone, unpaid still alive unpaid | median paid  1st $ fees used net $/start
+Lucid Flex 50K             1 MNQ/leg  $300 |        1     5    17    51     71 |                  20                 10 |       86 ses    909       166         475
+Lucid Flex 50K             1 MNQ/leg  $400 |        1     5    17    51     71 |                  10                 20 |       86 ses    909       186         455
+Lucid Flex 50K             2 MNQ/leg  $300 |        1    13    24    36     43 |                  54                  3 |       59 ses   1070       252         210
+Select Flex 50K            1 MNQ/leg  $340 |        1     6    19    48     67 |                  26                  8 |       81 ses    786       233         290
+Select Flex 25K            1 MNQ/leg  $300 |        1    11    20    29     37 |                  60                  3 |       62 ses    587       254         -37
+Lucid Pro 50K (buffer $2,1 1 MNQ/leg  $300 |        1     3     8    39     66 |                  24                 10 |      108 ses    774       179         328
+Lucid Pro 50K (buffer $2,1 2 MNQ/leg  $300 |        5    17    29    41     50 |                  46                  3 |       54 ses    989       250         248
+
+== starts 2025-26 (63)
+plan · size/leg · budget                     | paid≤1mo  ≤2mo  ≤3mo  ≤6mo  ≤12mo | budget gone, unpaid still alive unpaid | median paid  1st $ fees used net $/start
+Lucid Flex 50K             1 MNQ/leg  $300 |        3    16    25    52     52 |                  17                 30 |       64 ses    995       140         382
+Lucid Flex 50K             1 MNQ/leg  $400 |        3    16    25    52     52 |                   0                 48 |       64 ses    995       157         364
+Lucid Flex 50K             2 MNQ/leg  $300 |        6    13    13    13     13 |                  75                 13 |       21 ses   1991       262          -9
+Select Flex 50K            1 MNQ/leg  $340 |        3    21    33    59     62 |                  10                 29 |       62 ses    943       194         389
+Select Flex 25K            1 MNQ/leg  $300 |        6    13    13    13     13 |                  75                 13 |       22 ses   1030       262        -131
+Lucid Pro 50K (buffer $2,1 1 MNQ/leg  $300 |        8    16    22    41     41 |                  29                 30 |       58 ses   1043       162         269
+Lucid Pro 50K (buffer $2,1 2 MNQ/leg  $300 |       17    30    44    56     56 |                  32                 13 |       38 ses   1279       219         492

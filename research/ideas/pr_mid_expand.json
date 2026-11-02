@@ -1,0 +1,31 @@
+{
+ "id": "pr_mid_expand",
+ "name": "Comparison: break of the 10:30-11:30 range taken at midday, NQ 11:35-13:30",
+ "why": "Comparison for pr_pm_expand: the same range-break rule taken inside the 11:30-13:30 lunch lull, where the founder's list says not to trade \u2014 if lunch breaks are worse, waiting for the afternoon expansion is the rule. Pre-registered 2026-11-02 (research/preregistered/2026-11-02_paste_reversal_range.md) before any run.",
+ "symbol": "NQ",
+ "confirm": "ES",
+ "to": "2024-12-31",
+ "control_pct": 0.99,
+ "control_seeds": 400,
+ "params": {
+  "sm": [
+   1,
+   0
+  ],
+  "rr": [
+   2,
+   0
+  ]
+ },
+ "scan": {
+  "tf": 5,
+  "from": "11:35",
+  "to": "13:30",
+  "when": "!rollwin && ((cl(5,1) > whi(10,30,11,30) && cl(5,2) <= whi(10,30,11,30)) || (cl(5,1) < wlo(10,30,11,30) && cl(5,2) >= wlo(10,30,11,30)))",
+  "dir": "(cl(5,1) > whi(10,30,11,30) && cl(5,2) <= whi(10,30,11,30)) - (cl(5,1) < wlo(10,30,11,30) && cl(5,2) >= wlo(10,30,11,30))"
+ },
+ "max_trades": 1,
+ "stop": "sm*max(0.08*atr, abs(px - (whi(10,30,11,30) + wlo(10,30,11,30))/2)) + (1 - sm)*0.25*atr",
+ "target": "rr",
+ "flat": "15:55"
+}

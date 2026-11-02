@@ -1,0 +1,27 @@
+{
+ "id": "pr_vwbounce_bal",
+ "name": "Sharp rejection off VWAP on a balanced day, away from VWAP, NQ 10:35-14:30",
+ "why": "On a balanced day VWAP is where the day's two-sided business is done; a fast rejection bar off it shows the side that came to VWAP being absorbed by the responsive side, which carries price back toward the day's range edge. Pre-registered 2026-11-02 (research/preregistered/2026-11-02_paste_reversal_range.md) before any run.",
+ "symbol": "NQ",
+ "confirm": "ES",
+ "to": "2024-12-31",
+ "control_pct": 0.99,
+ "control_seeds": 400,
+ "params": {
+  "tg": [
+   0,
+   1
+  ]
+ },
+ "scan": {
+  "tf": 5,
+  "from": "10:35",
+  "to": "14:30",
+  "when": "(((onh - onl) < 0.55*atr && abs(vwap - lag(60, vwap)) < 0.08*atr && (hod - lod) < 0.6*atr) && lo(5,1) <= vwap && cl(5,1) > vwap && cl(5,2) > vwap && (cl(5,1) - lo(5,1)) >= 0.6*(hi(5,1) - lo(5,1))) || (((onh - onl) < 0.55*atr && abs(vwap - lag(60, vwap)) < 0.08*atr && (hod - lod) < 0.6*atr) && hi(5,1) >= vwap && cl(5,1) < vwap && cl(5,2) < vwap && (hi(5,1) - cl(5,1)) >= 0.6*(hi(5,1) - lo(5,1)))",
+  "dir": "(((onh - onl) < 0.55*atr && abs(vwap - lag(60, vwap)) < 0.08*atr && (hod - lod) < 0.6*atr) && lo(5,1) <= vwap && cl(5,1) > vwap && cl(5,2) > vwap && (cl(5,1) - lo(5,1)) >= 0.6*(hi(5,1) - lo(5,1))) - (((onh - onl) < 0.55*atr && abs(vwap - lag(60, vwap)) < 0.08*atr && (hod - lod) < 0.6*atr) && hi(5,1) >= vwap && cl(5,1) < vwap && cl(5,2) < vwap && (hi(5,1) - cl(5,1)) >= 0.6*(hi(5,1) - lo(5,1)))"
+ },
+ "max_trades": 1,
+ "stop": "max(0.08*atr, (((onh - onl) < 0.55*atr && abs(vwap - lag(60, vwap)) < 0.08*atr && (hod - lod) < 0.6*atr) && lo(5,1) <= vwap && cl(5,1) > vwap && cl(5,2) > vwap && (cl(5,1) - lo(5,1)) >= 0.6*(hi(5,1) - lo(5,1)))*(px - lo(5,1) + 0.03*atr) + (((onh - onl) < 0.55*atr && abs(vwap - lag(60, vwap)) < 0.08*atr && (hod - lod) < 0.6*atr) && hi(5,1) >= vwap && cl(5,1) < vwap && cl(5,2) < vwap && (hi(5,1) - cl(5,1)) >= 0.6*(hi(5,1) - lo(5,1)))*(hi(5,1) - px + 0.03*atr))",
+ "target": "(tg == 0) + (tg == 1)*max(0.5, ((((onh - onl) < 0.55*atr && abs(vwap - lag(60, vwap)) < 0.08*atr && (hod - lod) < 0.6*atr) && lo(5,1) <= vwap && cl(5,1) > vwap && cl(5,2) > vwap && (cl(5,1) - lo(5,1)) >= 0.6*(hi(5,1) - lo(5,1)))*(hod - px) + (((onh - onl) < 0.55*atr && abs(vwap - lag(60, vwap)) < 0.08*atr && (hod - lod) < 0.6*atr) && hi(5,1) >= vwap && cl(5,1) < vwap && cl(5,2) < vwap && (hi(5,1) - cl(5,1)) >= 0.6*(hi(5,1) - lo(5,1)))*(px - lod))/max(0.08*atr, (((onh - onl) < 0.55*atr && abs(vwap - lag(60, vwap)) < 0.08*atr && (hod - lod) < 0.6*atr) && lo(5,1) <= vwap && cl(5,1) > vwap && cl(5,2) > vwap && (cl(5,1) - lo(5,1)) >= 0.6*(hi(5,1) - lo(5,1)))*(px - lo(5,1) + 0.03*atr) + (((onh - onl) < 0.55*atr && abs(vwap - lag(60, vwap)) < 0.08*atr && (hod - lod) < 0.6*atr) && hi(5,1) >= vwap && cl(5,1) < vwap && cl(5,2) < vwap && (hi(5,1) - cl(5,1)) >= 0.6*(hi(5,1) - lo(5,1)))*(hi(5,1) - px + 0.03*atr)))",
+ "flat": "15:55"
+}

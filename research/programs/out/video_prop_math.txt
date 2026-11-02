@@ -1,0 +1,69 @@
+days 3828 (20100722 → 20261015), starts 3768 × 10 seeds
+
+C1 — 50K $2,000 DD / $3,000 target / 50 % consistency / 2 days; recipe: target $1,500, stop = all the room, 1 trade/day
+  STATIC 09:30 stop≈0.25 ATR                               pass  28.97 %  evals/funded  3.45  median days   2  p90   6  (n 37680)
+  EOD trail 09:30 stop≈0.25 ATR                            pass  23.54 %  evals/funded  4.25  median days   2  p90   4  (n 37680)
+  INTRADAY trail 09:30 stop≈0.25 ATR                       pass  16.33 %  evals/funded  6.12  median days   2  p90   4  (n 37680)
+  EOD trail 10:00 stop≈0.10 ATR                            pass  24.06 %  evals/funded  4.16  median days   2  p90   5  (n 11304)
+  EOD trail 10:00 stop≈0.50 ATR                            pass  21.57 %  evals/funded  4.64  median days   3  p90   6  (n 11304)
+  EOD trail 13:00 stop≈0.10 ATR                            pass  20.81 %  evals/funded  4.81  median days   2  p90   7  (n 11304)
+  EOD trail 13:00 stop≈0.50 ATR                            pass  17.03 %  evals/funded  5.87  median days   4  p90  12  (n 11304)
+  Tradeify Select 50K real eval (40 % / 3 days), EOD, $1,200/day pass  21.22 %  evals/funded  4.71  median days   3  p90   5  (n 37680)
+  STATIC, NO COST (checks the video's arithmetic, expect ~32.65) pass  33.47 %  evals/funded  2.99  median days   2  p90   7  (n 37680)
+
+C2 — DD/target ratio (same recipe, per-day target = 50 % of target)
+  STATIC 25K $1,250 / $1,500                                 pass  34.70 %  evals/funded  2.88  median days   3  p90  14  (n 37680)
+  STATIC 150K $4,500 / $9,000                                pass  20.87 %  evals/funded  4.79  median days   2  p90   6  (n 37680)
+  EOD trail 25K $1,250 / $1,500                              pass  29.04 %  evals/funded  3.44  median days   2  p90  10  (n 37680)
+  EOD trail 150K $4,500 / $9,000                             pass  15.69 %  evals/funded  6.37  median days   2  p90   4  (n 37680)
+
+C3 — spectrum, 50K EOD, 1 trade/day 09:30, target 1.5R capped at $1,500/day
+  risk 100 % of DD ($2000)                                   pass  23.54 %  evals/funded  4.25  median days   2  p90   4  (n 37680)
+  risk  50 % of DD ($1000)                                   pass  27.26 %  evals/funded  3.67  median days   4  p90   7  (n 37680)
+  risk  25 % of DD ($500)                                    pass  20.31 %  evals/funded  4.92  median days  12  p90  24  (n 37680)
+  risk  12 % of DD ($250)                                    pass  16.63 %  evals/funded  6.01  median days  47  p90  91  (n 15072)
+  risk   6 % of DD ($125)                                    pass  10.14 %  evals/funded  9.86  median days 156  p90 259  (n 15072)
+
+C4 — daily loss limit, slow trader: $250 risk 1.5R, up to 4 trades/day (09:30 10:30 11:30 13:00), 50K EOD
+  DLL none                                                   pass  15.03 %  evals/funded  6.65  median days  20  p90  41  (n 15072)
+  DLL $1,000                                                 pass  15.03 %  evals/funded  6.65  median days  20  p90  41  (n 15072)
+  DLL $500                                                   pass  15.88 %  evals/funded  6.30  median days  22  p90  46  (n 15072)
+
+C5 — size up once in profit on the day (same slow base)
+  fixed $250                                                 pass  15.03 %  evals/funded  6.65  median days  20  p90  41  (n 15072)
+  2x risk after day P&L >= +$250                             pass  17.18 %  evals/funded  5.82  median days  13  p90  28  (n 15072)
+  house money: risk = $250 + day P&L                         pass  17.71 %  evals/funded  5.64  median days  11  p90  23  (n 15072)
+
+C6 — martingale: base $125 1:1, 4 trades/day, double after each loss until a win or breach (50K EOD)
+  fixed $125 1:1                                             pass   5.12 %  evals/funded 19.52  median days  80  p90 159  (n 15072)
+  martingale from $125 1:1                                   pass  14.03 %  evals/funded  7.13  median days  15  p90  23  (n 15072)
+
+C7 — near breach (50K STATIC, balance = floor + $100, needs +$4,900): one bet into 08:30 CPI/NFP, exit 08:45
+  fair-game bound 100 / 5,000 = 2.00 %
+  10 MNQ cost on  adverse 1st     P(pass)  0.14 %  P(survive)  26.7 %  mean gain if survive $  285  (n 716)
+  10 MNQ cost on  favourable 1st  P(pass)  0.14 %  P(survive)  26.7 %  mean gain if survive $  285  (n 716)
+  10 MNQ cost off adverse 1st     P(pass)  0.28 %  P(survive)  34.2 %  mean gain if survive $  338  (n 716)
+  10 MNQ cost off favourable 1st  P(pass)  0.42 %  P(survive)  34.4 %  mean gain if survive $  356  (n 716)
+  20 MNQ cost on  adverse 1st     P(pass)  0.28 %  P(survive)   9.9 %  mean gain if survive $  478  (n 716)
+  20 MNQ cost on  favourable 1st  P(pass)  0.70 %  P(survive)  10.3 %  mean gain if survive $  657  (n 716)
+  20 MNQ cost off adverse 1st     P(pass)  1.26 %  P(survive)  22.2 %  mean gain if survive $  686  (n 716)
+  20 MNQ cost off favourable 1st  P(pass)  1.82 %  P(survive)  22.8 %  mean gain if survive $  789  (n 716)
+  40 MNQ cost on  adverse 1st     P(pass)  0.00 %  P(survive)   0.0 %  mean gain if survive $    0  (n 716)
+  40 MNQ cost on  favourable 1st  P(pass)  0.00 %  P(survive)   0.0 %  mean gain if survive $    0  (n 716)
+  40 MNQ cost off adverse 1st     P(pass)  1.26 %  P(survive)  12.3 %  mean gain if survive $ 1064  (n 716)
+  40 MNQ cost off favourable 1st  P(pass)  2.23 %  P(survive)  13.3 %  mean gain if survive $ 1347  (n 716)
+  keep trading: $50 risk 1:1 1/day from floor+$100 (no consistency) pass   0.00 %  evals/funded  0.00  median days   0  p90   0  (n 7536)
+
+C8 — funded after the C1 recipe passes (EOD trail eval); zero-edge funded trades, 250 days, take-home = 90 %
+    select_flex_50k  funded after max-aggression eval risk $400 1R: P(any payout)  55.0 %  median 1st payout day   9  take-home/funded $   506  → per eval $  119  EV at $80 fee    +39
+    select_flex_50k  funded after max-aggression eval risk $400 2R: P(any payout)  42.0 %  median 1st payout day  11  take-home/funded $   606  → per eval $  143  EV at $80 fee    +63
+    select_flex_50k  funded after max-aggression eval risk $1000 1R: P(any payout)  22.5 %  median 1st payout day   7  take-home/funded $   507  → per eval $  120  EV at $80 fee    +40
+    select_daily_50k funded after max-aggression eval risk $400 1R: P(any payout)  18.6 %  median 1st payout day  20  take-home/funded $   338  → per eval $   80  EV at $80 fee     -0
+    select_daily_50k funded after max-aggression eval risk $400 2R: P(any payout)  26.1 %  median 1st payout day  12  take-home/funded $   538  → per eval $  127  EV at $80 fee    +47
+    select_daily_50k funded after max-aggression eval risk $1000 1R: P(any payout)  24.6 %  median 1st payout day   5  take-home/funded $   525  → per eval $  124  EV at $80 fee    +44
+    select_flex_50k  funded after $250-risk eval     risk $400 1R: P(any payout)  60.6 %  median 1st payout day   8  take-home/funded $   680  → per eval $  112  EV at $80 fee    +32
+    select_flex_50k  funded after $250-risk eval     risk $400 2R: P(any payout)  48.1 %  median 1st payout day  11  take-home/funded $   699  → per eval $  115  EV at $80 fee    +35
+    select_flex_50k  funded after $250-risk eval     risk $1000 1R: P(any payout)  22.8 %  median 1st payout day   7  take-home/funded $   560  → per eval $   92  EV at $80 fee    +12
+    select_daily_50k funded after $250-risk eval     risk $400 1R: P(any payout)  25.2 %  median 1st payout day  20  take-home/funded $   476  → per eval $   78  EV at $80 fee     -2
+    select_daily_50k funded after $250-risk eval     risk $400 2R: P(any payout)  29.6 %  median 1st payout day  12  take-home/funded $   647  → per eval $  107  EV at $80 fee    +27
+    select_daily_50k funded after $250-risk eval     risk $1000 1R: P(any payout)  23.6 %  median 1st payout day   5  take-home/funded $   598  → per eval $   98  EV at $80 fee    +18

@@ -1,0 +1,31 @@
+{
+ "id": "pr_vwrej_trend",
+ "name": "VWAP rejection with the trend: repeated touches without acceptance on a rising/falling VWAP, NQ 10:35-14:30",
+ "why": "On a trend day institutions benchmarked to VWAP keep buying (selling) every touch; repeated touches that never close through show their resting orders absorbing the counter-trend sellers, who are then trapped. Pre-registered 2026-11-02 (research/preregistered/2026-11-02_paste_reversal_range.md) before any run.",
+ "symbol": "NQ",
+ "confirm": "ES",
+ "to": "2024-12-31",
+ "control_pct": 0.99,
+ "control_seeds": 400,
+ "params": {
+  "s": [
+   0.15,
+   0.3
+  ],
+  "rr": [
+   1.5,
+   0
+  ]
+ },
+ "scan": {
+  "tf": 5,
+  "from": "10:35",
+  "to": "14:30",
+  "when": "(vwap - lag(60, vwap) >= s*atr && lo(5,1) <= vwap && cl(5,1) > vwap && cl(5,2) > vwap && cl(5,3) > vwap && cl(5,4) > vwap && min(min(lo(5,3),lo(5,4)),min(lo(5,5),lo(5,6))) <= vwap + 0.05*atr) || (lag(60, vwap) - vwap >= s*atr && hi(5,1) >= vwap && cl(5,1) < vwap && cl(5,2) < vwap && cl(5,3) < vwap && cl(5,4) < vwap && max(max(hi(5,3),hi(5,4)),max(hi(5,5),hi(5,6))) >= vwap - 0.05*atr)",
+  "dir": "(vwap - lag(60, vwap) >= s*atr && lo(5,1) <= vwap && cl(5,1) > vwap && cl(5,2) > vwap && cl(5,3) > vwap && cl(5,4) > vwap && min(min(lo(5,3),lo(5,4)),min(lo(5,5),lo(5,6))) <= vwap + 0.05*atr) - (lag(60, vwap) - vwap >= s*atr && hi(5,1) >= vwap && cl(5,1) < vwap && cl(5,2) < vwap && cl(5,3) < vwap && cl(5,4) < vwap && max(max(hi(5,3),hi(5,4)),max(hi(5,5),hi(5,6))) >= vwap - 0.05*atr)"
+ },
+ "max_trades": 1,
+ "stop": "max(0.08*atr, (vwap - lag(60, vwap) >= s*atr && lo(5,1) <= vwap && cl(5,1) > vwap && cl(5,2) > vwap && cl(5,3) > vwap && cl(5,4) > vwap && min(min(lo(5,3),lo(5,4)),min(lo(5,5),lo(5,6))) <= vwap + 0.05*atr)*(px - lo(5,1) + 0.03*atr) + (lag(60, vwap) - vwap >= s*atr && hi(5,1) >= vwap && cl(5,1) < vwap && cl(5,2) < vwap && cl(5,3) < vwap && cl(5,4) < vwap && max(max(hi(5,3),hi(5,4)),max(hi(5,5),hi(5,6))) >= vwap - 0.05*atr)*(hi(5,1) - px + 0.03*atr))",
+ "target": "rr",
+ "flat": "15:55"
+}

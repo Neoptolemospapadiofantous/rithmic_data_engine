@@ -1,0 +1,21 @@
+{
+ "id": "px_pair_cf2",
+ "name": "Paste context: 10:00 pair 1R + >= 2 levels within 0.1 ATR (PDH/PDL/ONH/ONL/round 100)",
+ "why": "Pre-registered 2026-11-02 (research/preregistered/2026-11-02_momentum_selection.md): same entry as the base, only a day filter added.",
+ "symbol": "NQ",
+ "confirm": "ES",
+ "to": "2024-12-31",
+ "params": {},
+ "checks": [
+  {
+   "at": "10:00",
+   "when": "(sign(px-open) != 0 && (abs(px-open)/max(hod-lod, 1)) >= 0.55 && (((er(1,45) >= 0.3) * sign(cl(1,1) - cl(1,46)) * ((cl(1,1) - cl(1,46)) * (px - vwap) > 0) * ((cl(1,1) - cl(1,46)) * (px - open) > 0)) == sign(px-open) || ((!rollwin && abs(gap) >= 0.1)*sign(gap)) == sign(px-open))) && (((abs(px-ph) <= 0.1*atr) + (abs(px-pl) <= 0.1*atr) + (abs(px-onh) <= 0.1*atr) + (abs(px-onl) <= 0.1*atr) + (abs(px - 100*floor(px/100 + 0.5)) <= 0.1*atr)) >= 2)",
+   "dir": "sign(px-open)"
+  }
+ ],
+ "max_trades": 1,
+ "stop": "0.25*atr",
+ "target": "1",
+ "flat": "15:55",
+ "min_trades": 100
+}

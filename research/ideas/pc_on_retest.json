@@ -1,0 +1,32 @@
+{
+ "id": "pc_on_retest",
+ "name": "break and retest of the overnight high/low, with the gap or VWAP side",
+ "why": "Stops above a broken prior high are filled on the break; trapped faders who sold the level cover on the first pullback that holds, and the gap/VWAP side says inventory is still repositioning that way. Pre-registered 2026-11-02 (research/preregistered/2026-11-02_paste_continuation.md).",
+ "symbol": "NQ",
+ "confirm": "ES",
+ "to": "2024-12-31",
+ "params": {
+  "s": [
+   0,
+   1
+  ],
+  "stopk": [
+   0.25,
+   0.35
+  ]
+ },
+ "scan": {
+  "tf": 5,
+  "from": "09:40",
+  "to": "14:00",
+  "when": "!rollwin && ((lo(5,1) <= onh + 0.05*atr && cl(5,1) > onh && lag(5, cl(5,1)) > onh && lag(5, hod) >= onh + 0.1*atr && ((s == 0)*(gap >= 0.1) + (s == 1)*(px > vwap)) > 0) || (hi(5,1) >= onl - 0.05*atr && cl(5,1) < onl && lag(5, cl(5,1)) < onl && lag(5, lod) <= onl - 0.1*atr && ((s == 0)*(gap <= -0.1) + (s == 1)*(px < vwap)) > 0))",
+  "dir": "((lo(5,1) <= onh + 0.05*atr && cl(5,1) > onh && lag(5, cl(5,1)) > onh && lag(5, hod) >= onh + 0.1*atr && ((s == 0)*(gap >= 0.1) + (s == 1)*(px > vwap)) > 0)) - ((hi(5,1) >= onl - 0.05*atr && cl(5,1) < onl && lag(5, cl(5,1)) < onl && lag(5, lod) <= onl - 0.1*atr && ((s == 0)*(gap <= -0.1) + (s == 1)*(px < vwap)) > 0))"
+ },
+ "max_trades": 1,
+ "stop": "stopk*atr",
+ "target": "2",
+ "flat": "15:55",
+ "min_trades": 100,
+ "control_pct": 0.99,
+ "control_seeds": 400
+}

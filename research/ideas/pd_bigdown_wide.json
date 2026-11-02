@@ -1,0 +1,35 @@
+{
+ "id": "pd_bigdown_wide",
+ "name": "Yesterday fell \u2265 k ATR (close to close) \u2192 long at 09:30, with a stop",
+ "why": "A large down day leaves dealers and vol-targeters over-hedged; part of it unwinds the next session. Uncorrelated NQ edge for the 25K (founder 2026-11-01: 'find other uncorrelated ways to trade the NQ where we have a lot of data'): keyed on YESTERDAY, not on the 10:00 opening move, with a STOP so it can live in a prop account. Pre-registered research/preregistered/2026-11-01_prior_day_edges_with_stops.md; cut at 2024-12 (2025-26 sealed). WIDE-STOP SMALL-TARGET re-spec (founder 2026-11-01: 'find more high WR trades'): stop sk \u00d7 ATR (0.75 / 1.0), target tg \u00d7 ATR (0.2 / 0.3) \u2192 rr = tg / sk. Sealed to 2024-12.",
+ "symbol": "NQ",
+ "confirm": "ES",
+ "to": "2024-12-31",
+ "flat": "15:55",
+ "control_pct": 0.99,
+ "control_seeds": 400,
+ "max_trades": 1,
+ "stop": "sk*atr",
+ "target": "tg/sk",
+ "params": {
+  "k": [
+   0.5,
+   1.0
+  ],
+  "sk": [
+   0.75,
+   1.0
+  ],
+  "tg": [
+   0.2,
+   0.3
+  ]
+ },
+ "checks": [
+  {
+   "at": "09:30",
+   "when": "pret <= -k && !rollwin",
+   "dir": "1"
+  }
+ ]
+}
