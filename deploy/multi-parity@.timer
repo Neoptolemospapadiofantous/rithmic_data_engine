@@ -1,0 +1,9 @@
+[Unit]
+Description=Weekday multi parity check at 16:20 New York time — account %i
+
+[Timer]
+OnCalendar=Mon..Fri 16:20 America/New_York
+Persistent=false
+
+[Install]
+WantedBy=timers.target

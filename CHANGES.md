@@ -7,6 +7,20 @@ Dates are in ISO-8601 order (newest first).
 
 ---
 
+## 2026-11-02 (night, 4) — monitoring for the multi bot: daily parity, multi-aware audit and readiness
+
+- `scripts/multi_parity.sh <account> [date]` + `research/programs/multi_replay.cpp`: replays the session from a private bars_1m
+  export (never the research cache) through the account's config and phase and compares entries with the executor's
+  `[TREND multi]` lines (mode, side, minute ±1); grid-notify on a mismatch; "not compared" when the executor was not running.
+  Units `deploy/multi-parity@.{service,timer}` (16:20 ET weekdays) — NOT installed (founder installs; command in
+  docs/pd25k_go_live.md).
+- `scripts/execution_audit.sh`: accounts other than tradeify write `<account>-<date>.json` (a test run on prop25k_multi had
+  overwritten tradeify's 2026-10-30.json — regenerated from the same logs); multi checks qty within 1 … qty_max.
+- `scripts/pre_rth_check.sh`: multi summary shows phase, per-mode sizes, the volatility reference and the cap.
+- docs/pd25k_go_live.md: monitoring table, go-live enables, the 2026-12-10 roll to MNQH7.
+
+---
+
 ## 2026-11-02 (night, 3) — multi: volatility sizing (`multi_atr_ref`)
 
 Founder: "build the volatility sizing". A context-filter audit found every 25K sim scaled history to today's ATR, i.e. constant $

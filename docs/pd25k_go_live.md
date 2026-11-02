@@ -73,3 +73,17 @@ Go-live steps (same as above, applied to this config):
 5. The day the evaluation passes: `"multi_phase": "funded"`, `--check-config`, restart (after 16:05 ET).
 6. Open question before step 4: does touching the $600 daily loss limit FAIL the account? The weak-day hold has no stop and a
    4-MNQ pair stop is ~$640 — if it fails the account, lower the eval sizes (pair 3).
+
+## Monitoring for the multi bot (2026-11-02)
+
+| Check | What | Install (founder — a recurring job) |
+|---|---|---|
+| Daily parity, 16:20 ET | `scripts/multi_parity.sh <acct>`: replays the session through `research/programs/multi_replay.cpp` and compares the executor's entries (mode, side, minute ±1); alerts on a mismatch, report `data/multi_parity/<acct>-<date>.txt` | `cp deploy/multi-parity@.{service,timer} ~/.config/systemd/user/ && systemctl --user daemon-reload && systemctl --user enable --now multi-parity@prop25k_multi.timer` — useful NOW, during the dry run |
+| Readiness, 09:00 ET | `scripts/pre_rth_check.sh <acct>` (multi-aware summary; flags a contract past its roll date) | at go-live: `systemctl --user enable --now pre-rth-check@<acct>.timer` (red every day while dry — by design) |
+| Watch, every 2 min in RTH | `scripts/execution_watch.sh <acct>` | at go-live: `systemctl --user enable --now execution-watch@<acct>.timer` |
+| Audit, 16:10 ET | `scripts/execution_audit.sh <acct>` (multi: qty checked within 1 … qty_max; report `data/execution_audit/<acct>-<date>.json`) | at go-live: `systemctl --user enable --now execution-audit@<acct>.timer` |
+| Trade alerts | `live-trade-alerts` already watches every `config/*_config.json` with `dry_run` false — nothing to install | — |
+
+**Contract roll: NQ/MNQ roll to the March contract on 2026-12-10.** Before the 2026-12-10 session set `"trade_contract": "MNQH7"` in
+`config/prop25k_multi_config.json` (and `lucid50_multi`), run `--check-config`, restart after 16:05 ET the day before. The 09:00 ET
+readiness check reports "past roll date" if this was missed.

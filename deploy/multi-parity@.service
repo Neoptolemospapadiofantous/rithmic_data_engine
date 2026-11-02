@@ -1,0 +1,11 @@
+[Unit]
+Description=Daily parity of a trend-mode multi executor vs a replay of the session (scripts/multi_parity.sh) — account %i (2026-11-02)
+
+[Service]
+Type=oneshot
+WorkingDirectory=/home/theone/Desktop/rithmic_engine
+ExecStart=/home/theone/Desktop/rithmic_engine/scripts/multi_parity.sh %i
+# exit 1 = mismatch (alerted via grid-notify), 3 = the executor was not running that day — neither is a unit failure
+SuccessExitStatus=1 3
+StandardOutput=append:/home/theone/Desktop/rithmic_engine/data/logs/multi_parity.log
+StandardError=append:/home/theone/Desktop/rithmic_engine/data/logs/multi_parity.log

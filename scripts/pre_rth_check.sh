@@ -41,6 +41,10 @@ room=$(tail -n +"${start_line:-1}" "$L" 2>/dev/null | grep -a 'BROKER-HWM\] bala
 stop_usd=$(python3 -c "print(round(float('$(cj sl_points)')*float('${pv:-0}')*float('${qty:-0}'),2))" 2>/dev/null)
 [[ -n "$room" ]] && python3 -c "import sys; sys.exit(0 if float('$room') >= float('${stop_usd:-0}') else 1)" || { [[ -n "$room" ]] && problems+=("drawdown room \$$room < one stop \$$stop_usd"); }
 summary="$sym $ct qty=$qty stop=\$$stop_usd room=\$${room:-?} trades<=$(cj max_daily_trades) entries<$(cj last_entry_hour):$(printf %02d "$(cj last_entry_min 2>/dev/null || echo 0)") ET"
+if [[ "$(cj mode)" == multi ]]; then   # 2026-11-02: multi sizes per mode and per day ATR — report that, not qty × sl_points
+  ph=$(cj multi_phase); sz=$(python3 -c "import json; c=json.load(open('$CFGF')); p=c.get('multi_phase','eval'); print(' '.join(f\"{m}={c.get(f'multi_qty_{p}_{m}',0)}\" for m in c.get('modes','').split(',') if m.strip()))" 2>/dev/null)
+  summary="$sym $ct multi phase=$ph sizes: $sz (x $(cj multi_atr_ref) / day ATR, cap $(cj qty_max)) room=\$${room:-?} trades<=$(cj max_daily_trades)"
+fi
 read -r avail < <(awk '/^MemAvailable:/{print int($2/1024)}' /proc/meminfo)
 (( avail < 3072 )) && problems+=("only ${avail} MB RAM available — close browser tabs")
 if (( ${#problems[@]} )); then

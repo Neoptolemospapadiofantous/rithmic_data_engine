@@ -4,7 +4,7 @@
 # execution process". It reads the day's executor log block, live_trades / live_order_events and the
 # tick feed, and answers one question per check: did the executor do what the config says, on the
 # broker, with the numbers reconciling. Verdict lines are FAIL / WARN / OK; the JSON report lands in
-# data/execution_audit/<date>.json, one Telegram line goes out via grid-notify, exit 1 on any FAIL.
+# data/execution_audit/<date>.json (other accounts: <account>-<date>.json), one Telegram line goes out via grid-notify, exit 1 on any FAIL.
 #
 #   scripts/execution_audit.sh [account] [YYYY-MM-DD]      (defaults: tradeify, today's ET date)
 set -uo pipefail
@@ -12,6 +12,9 @@ REPO="$(cd "$(dirname "$0")/.." && pwd)"; cd "$REPO"
 ACC="${1:-tradeify}"; DAY="${2:-$(TZ=America/New_York date +%F)}"
 CFG="config/${ACC}_config.json"; L="data/logs/nq_executor_${ACC}.log"
 OUTD="data/execution_audit"; mkdir -p "$OUTD"; OUT="$OUTD/${DAY}.json"
+# 2026-11-02: one report per account — any account other than tradeify writes <account>-<date>.json (a second account's
+# audit used to overwrite tradeify's <date>.json)
+[[ "$ACC" != tradeify ]] && OUT="$OUTD/${ACC}-${DAY}.json"
 set -a; . ./.env 2>/dev/null; set +a; export PGPASSWORD="${PG_PASSWORD:-}"
 PSQL=(psql -X -Atq -h "${PG_HOST:-127.0.0.1}" -U "${PG_USER:-rithmic_user}" -d "${PG_DB:-rithmic}")
 notify() { for b in "$HOME/.local/bin/grid-notify" "$HOME/.config/ecosystem/bin/grid-notify"; do
@@ -87,8 +90,15 @@ rows=$("${PSQL[@]}" -c "select count(*) from live_trades where account_label='$A
 open_rows=$("${PSQL[@]}" -c "select count(*) from live_trades where account_label='$ACC' and trade_date='$DAY' and exit_time is null" 2>/dev/null); open_rows=${open_rows:-0}
 if (( rows == fill_x )); then ok "live_trades rows ($rows) = exit fills"; else fail "live_trades rows ($rows) != exit fills in log ($fill_x)"; fi
 (( open_rows == 0 )) && ok "no open live_trades row at audit time" || fail "$open_rows live_trades row(s) still open after the session"
-qty_cfg=$(j qty); bad_qty=$("${PSQL[@]}" -c "select count(*) from live_trades where account_label='$ACC' and trade_date='$DAY' and qty <> ${qty_cfg:-0}" 2>/dev/null)   # rota strategies trade 1 lot like the home config
-[[ "${bad_qty:-0}" == 0 ]] && ok "every row qty = config qty ($qty_cfg)" || fail "$bad_qty row(s) with qty != config $qty_cfg"
+qty_cfg=$(j qty)
+if [[ "$(j mode)" == multi ]]; then   # 2026-11-02: multi sizes each mode (and scales by volatility) — check 1 … qty_max instead
+  qmax=$(j qty_max); qmax=${qmax:-0}; (( qmax > 0 )) || qmax=99
+  bad_qty=$("${PSQL[@]}" -c "select count(*) from live_trades where account_label='$ACC' and trade_date='$DAY' and (qty < 1 or qty > $qmax)" 2>/dev/null)
+  [[ "${bad_qty:-0}" == 0 ]] && ok "every row qty within 1 … qty_max ($qmax) (multi sizing)" || fail "$bad_qty row(s) with qty outside 1 … $qmax"
+else
+  bad_qty=$("${PSQL[@]}" -c "select count(*) from live_trades where account_label='$ACC' and trade_date='$DAY' and qty <> ${qty_cfg:-0}" 2>/dev/null)   # rota strategies trade 1 lot like the home config
+  [[ "${bad_qty:-0}" == 0 ]] && ok "every row qty = config qty ($qty_cfg)" || fail "$bad_qty row(s) with qty != config $qty_cfg"
+fi
 net=$("${PSQL[@]}" -c "select coalesce(round(sum(pnl_usd)::numeric,2),0) from live_trades where account_label='$ACC' and trade_date='$DAY'" 2>/dev/null); net=${net:-0}
 cts=$("${PSQL[@]}" -c "select coalesce(sum(qty),0) from live_trades where account_label='$ACC' and trade_date='$DAY'" 2>/dev/null); cts=${cts:-0}
 broker=$(grep -a '\[BROKER\]' "$DAYLOG" | tail -1 | grep -oE 'day_pnl=-?[0-9.]+' | cut -d= -f2)
