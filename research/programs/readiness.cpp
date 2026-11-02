@@ -41,8 +41,10 @@ int main(int argc, char** argv) {
         Tr t{}; t.date = std::atoi(v[0].c_str());
         if (wave) { t.net = std::atof(v[5].c_str()) - cost; t.stop = std::atof(v[4].c_str()); t.atr = std::atof(v[7].c_str()); }
         else { t.net = std::atof(v[5].c_str()); t.stop = std::atof(v[9].c_str()); t.atr = std::atof(v[10].c_str());
-               t.hm = (int)(std::atoll(v[1].c_str()) % 86400 / 60); }   // edge_lab epochs are NY wall clock stored as UTC
-        t.gross = t.net + cost;
+               t.hm = (int)(std::atoll(v[1].c_str()) % 86400 / 60);   // edge_lab epochs are NY wall clock stored as UTC
+               t.gross = std::atof(v[4].c_str()); }   // gross_pts as written (edge_lab's own cost is 1.0 pt, not this program's
+                                                      // 1.5 — rebuilding gross as net + 1.5 gave every trade +0.5 pt; fixed 2026-11-02)
+        if (wave) t.gross = t.net + cost;
         if (t.atr > 0 && t.date >= 20110701 && t.date <= 20261023) tr.push_back(t); } }
     int zero = 0; for (auto& t : tr) zero += !(t.stop > 0); const bool nostop = zero > (int)tr.size() / 2;
     auto Rof = [&](const Tr& t) { return nostop || !(t.stop > 0) ? 0.5 * t.atr : t.stop; };

@@ -7,6 +7,31 @@ Dates are in ISO-8601 order (newest first).
 
 ---
 
+## 2026-11-02 — mm_live: Premium quota lives on the free slot; guardian alerts on "up but not quoting"
+
+- **What happened (run 20, Tokyo AVAX):** the Premium volume quota ran from ~1,000 to 0 by 01:32 UTC 2026-11-01 (each
+  create and each dead-man re-arm costs a credit; 1 fill/day earned ~5 back). Lighter then answered 429, the
+  `rate_limit_burst` sticky halt fired, and the engine sat up-but-idle for ~33 h. The guardian kept logging "main up".
+- `engine.quota_free_gap_s` (0 = off; 15..60 and ≤ deadman_rearm_s/2): every quota-priced tx (create, modify,
+  cancel-all incl. the dead-man re-arm) is spaced at least this far apart, one at a time, and creates give the re-arm
+  the slot when it falls due — so quoting runs on Lighter's free one-tx-per-15-s. Cancels and the position-stop flatten
+  are never held. Status: `quota_held`, `quota_free_gap_ms`. Tests `quota_free_gap_spaces_every_paid_tx_and_keeps_the_deadman`
+  (fails with the gap off) and `quota_free_gap_config_is_bounded`; test_mm_live 75/75 home, 74/74 Tokyo (soak skipped there).
+- Tokyo `config/mm_live_{avax,bnb,bnb_probe}_tokyo.json` set `quota_free_gap_s: 16` (backups `*.pre-quotagap-20261102`);
+  binary rebuilt on Tokyo. Takes effect on the next restart (`/home/ubuntu/premium_restart.sh`), which also clears the halt.
+- `scripts/mm_guardian.sh`: while the main is up, reads its status; `quoting=false` for `GUARD_IDLE_MAX` s (1800)
+  → one Telegram alert naming `quoting_block`, one "quoting again" when it clears. Never acts on it.
+- deploy/mm-guardian-avax.service: header comment said bnb/BNB (copy slip) — fixed and reinstalled.
+
+## 2026-11-02 (night, 5) — readiness v2 fix: gross points read as written
+
+`research/programs/readiness.cpp` rebuilt each edge_lab trade's gross as net + 1.5 while edge_lab charges 1.0 pt per NQ trade, so
+every trade carried +0.5 pt of phantom profit (found by the web-ideas research agent). It now reads `gross_pts`. Re-scored:
+142 of 848 NQ ideas RESEARCH-READY (was 166); the book list 9 → 7 (cascade_noon and mom_scan_3_pb drop); the funded gap retest
+0.75R misses R2 by a hair (0.0799 R vs 0.08). The 25K account sims used gross_pts directly and are unchanged.
+
+---
+
 ## 2026-11-02 (night, 4) — monitoring for the multi bot: daily parity, multi-aware audit and readiness
 
 - `scripts/multi_parity.sh <account> [date]` + `research/programs/multi_replay.cpp`: replays the session from a private bars_1m
