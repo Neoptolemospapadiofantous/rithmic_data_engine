@@ -1,0 +1,41 @@
+# mm-paper-tyo — the paper_tokstd100 setting run ON THE TOKYO SERVER (2026-11-04, founder "yes" to testing it where the
+# latency is real). PAPER ONLY: no keys, no orders, no Postgres (--no-db).
+#
+# Why: paper_tokstd100 (home box) is the only Lighter paper engine in profit (+$85.44 / $266k, +3.2 bps, 31 Oct–2 Nov),
+# but (a) all of it came on 2 Nov, a day with a 202-min home feed outage, and (b) it SIMULATES Tokyo latency on a box that
+# receives Lighter ~240 ms later than Tokyo (Tokyo → Lighter RTT 1.8 ms), so it acts on information a Tokyo bot could
+# not have. Same arguments as the home twin; only the box changes. Label paper_tokstd100_tyo.
+#
+# Install on Tokyo (user ubuntu), with the live engine left untouched:
+#   (from the HOME box — Tokyo's tree is uncommitted on 498ebe4, so copy the two headers rather than git pull:)
+#   scp src/dex/lighter_ws.hpp src/dex/lighter_feed.hpp ubuntu@13.231.28.5:rithmic_engine/src/dex/   # 90 s data watchdog + liquidation dedupe
+#   ssh ubuntu@13.231.28.5 ; cd ~/rithmic_engine
+#   nice -n 19 cmake --build build --target mm_paper -j1          # -j1 + nice: the box has 2 cores and runs the LIVE bot
+#   mkdir -p data/mm_paper data/logs
+#   cp deploy/mm-paper-tyo.service ~/.config/systemd/user/ && systemctl --user daemon-reload
+#   systemctl --user enable --now mm-paper-tyo
+# Read results (per market per UTC day, mark-to-market):
+#   grep -a '] day ' ~/rithmic_engine/data/logs/mm_paper_tyo.log
+# Stop: systemctl --user disable --now mm-paper-tyo   (or touch data/mm_paper/KILL_tyo)
+# Guard rails: Nice 15 + CPUQuota 60% + MemoryMax 768M so the live mm-live@* instance keeps the CPU and RAM; ONE Lighter
+# websocket from this IP (+ HL feed for the guard) — on 2026-11-01 Lighter blocked the home IP with ~15 of them, so do not
+# add a second paper engine here.
+[Unit]
+Description=Lighter paper MM on Tokyo: the paper_tokstd100 setting at real Tokyo latency (label paper_tokstd100_tyo, no orders, no DB)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+WorkingDirectory=/home/ubuntu/rithmic_engine
+ExecStart=/home/ubuntu/rithmic_engine/build/mm_paper --no-db --label paper_tokstd100_tyo --order-usd 100 --daily-loss 150 --latency-ms 300 --place-latency-ms 210 --cancel-latency-ms 210 --modify --fair micro --skew-ticks 0.5 --pause-move-ticks 2 --pause-ms 5000 --hl-guard-hold 1500 --tick-rule hl --rate-limit 300 --kill-file data/mm_paper/KILL_tyo --status data/mm_paper/status_paper_tokstd100_tyo.json --symbols ETHFI,CC,XLM,USELESS,FARTCOIN,PENGU,PENDLE,TIA,ADA,CASHCAT,LINK,ZRO,ICP,LTC,AERO,DOT,HBAR,MORPHO,OP,GRAM,TAO,CRV,XMR,JUP,XPL,SPX,MET,ASTER,PAXG,ARB,WLD,PONS,BCH,AVAX,DOGE,SUI,AAVE,VVV,UNI,GRASS,ONDO,ENA,TRX,VIRTUAL
+StandardOutput=append:/home/ubuntu/rithmic_engine/data/logs/mm_paper_tyo.log
+StandardError=append:/home/ubuntu/rithmic_engine/data/logs/mm_paper_tyo.log
+Restart=on-failure
+RestartSec=30
+Nice=15
+CPUQuota=60%
+MemoryMax=768M
+
+[Install]
+WantedBy=default.target

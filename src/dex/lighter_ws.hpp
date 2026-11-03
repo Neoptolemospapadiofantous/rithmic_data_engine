@@ -146,8 +146,12 @@ inline asio::awaitable<void> sleep_s(int s) {
 using MsgFn = std::function<void(const nlohmann::json&, const std::string&, int64_t)>;
 
 // `extra` = further per-market channel prefixes to subscribe as well (lighter_recorder adds "market_stats/").
+// `data_timeout_s` (audit 2026-11-03): on 1 Nov Lighter declined this box's handshakes, then the reconnected sessions
+// stayed open (websocket pings answered) with NO market data for ~12 h — every paper engine and the recorder sat
+// silent and never reconnected. A session that receives no "update/*" message for data_timeout_s is closed, so the
+// caller's backoff loop opens a fresh one. 0 = off.
 inline asio::awaitable<void> session(ssl::context& ctx, const std::vector<int>& market_ids, MsgFn on_msg,
-                                     std::vector<std::string> extra = {}) {
+                                     std::vector<std::string> extra = {}, int data_timeout_s = 90) {
     auto ws = co_await ws_connect(ctx);
     std::vector<std::string> prefixes{"order_book/", "trade/"};
     prefixes.insert(prefixes.end(), extra.begin(), extra.end());
@@ -165,6 +169,22 @@ inline asio::awaitable<void> session(ssl::context& ctx, const std::vector<int>& 
             }
         } catch (const std::exception&) {}
     }, asio::detached);
+    auto last_data = std::make_shared<std::atomic<int64_t>>(now_us());
+    auto starved = std::make_shared<std::atomic<bool>>(false);
+    if (data_timeout_s > 0)
+        asio::co_spawn(co_await asio::this_coro::executor, [ws, alive, last_data, starved, data_timeout_s]() -> asio::awaitable<void> {
+            try {
+                while (*alive) {
+                    co_await sleep_s(5);
+                    if (*alive && now_us() - last_data->load() > int64_t(data_timeout_s) * 1'000'000) {
+                        *starved = true;
+                        beast::error_code ec;
+                        beast::get_lowest_layer(*ws).socket().close(ec);   // the read below fails → the session ends
+                        co_return;
+                    }
+                }
+            } catch (const std::exception&) {}
+        }, asio::detached);
     beast::flat_buffer buf;
     try {
         while (true) {
@@ -174,10 +194,12 @@ inline asio::awaitable<void> session(ssl::context& ctx, const std::vector<int>& 
             std::string msg = beast::buffers_to_string(buf.data());
             auto j = nlohmann::json::parse(msg, nullptr, false);
             if (j.is_discarded() || !j.is_object()) continue;
+            if (j.value("type", "").rfind("update/", 0) == 0) last_data->store(recv);
             on_msg(j, msg, recv);
         }
     } catch (...) {
         *alive = false;
+        if (*starved) throw std::runtime_error("no market data for " + std::to_string(data_timeout_s) + " s — reconnecting");
         throw;
     }
 }
