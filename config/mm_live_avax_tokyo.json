@@ -44,6 +44,7 @@
       "min_place_gap_ms": 10000,
       "requote_ticks": 3
     },
-    "deadman_rearm_s": 100
+    "deadman_rearm_s": 100,
+    "quota_free_gap_s": 16
   }
 }

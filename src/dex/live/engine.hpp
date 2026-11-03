@@ -171,6 +171,12 @@ struct EngineConfig {
     // so the REST equity the loss stops run on can never go stale. 0 = off.
     int reconcile_fast_timeout_ms = 800, reconcile_fast_max_fails = 3;
     int64_t deadman_rearm_ms = 20'000;
+    // Lighter Premium free slot (2026-11-02): every create / modify / cancel-all costs one volume-quota credit, except
+    // one tx per 15 s. Run 20 spent the account's credits to 0 in a day (1 fill earns ~5 back), Lighter then answered
+    // 429 and the burst halt stopped quoting for 33 h. > 0: paid-type txs (creates, the dead-man re-arm) are spaced at
+    // least this far apart, one at a time, the re-arm first when it is due — so quoting lives on the free slot.
+    // Cancels are free and never held; the position-stop flatten is never held. 0 = off.
+    int64_t quota_free_gap_ms = 0;
     int64_t deadman_window_ms = 315'000;                // ≥ Lighter's 5 min MinOrderCancelAllPeriod + margin
     int64_t order_expiry_ms = 600'000;                  // post-only quotes expire after 10 min (2nd dead-man layer)
     int64_t feed_silence_ms = 15'000, stale_ms = 120'000;
@@ -717,6 +723,8 @@ private:
             nm_.mark_sent(txs[k].nonce);
             apply_before_send(i, now);
         }
+        for (const Intent& i : used)
+            if (i.kind != IntentKind::Cancel) last_paid_tx_ms_ = now;   // create / modify / cancel-all: quota-priced
         SendTxResult res = sender_.send(txs);
         last_send_msg_ = res.message;   // Lighter reports the volume quota here ("didn't use volume quota" / remaining)
         if (journal_it) jrec_soft({{"ev", "send"}, {"first_nonce", txs.front().nonce}, {"n", txs.size()},
@@ -994,6 +1002,13 @@ private:
     // only way left to extend, at the cost that a failed schedule there leaves nothing armed — the confirmed deadline
     // is then cleared by the abort's result and quoting stops at once (deadman_ok). The probe reports which mode the
     // exchange needed.
+    bool quota_slot_free(int64_t now) const {
+        return cfg_.quota_free_gap_ms <= 0 || last_paid_tx_ms_ == 0 || now >= last_paid_tx_ms_ + cfg_.quota_free_gap_ms;
+    }
+    // the dead-man re-arm falls due within `ahead` ms: creates leave it the next free slot
+    bool deadman_due_within(int64_t now, int64_t ahead) const {
+        return last_arm_try_ms_ != 0 && now - last_arm_try_ms_ >= cfg_.deadman_rearm_ms - ahead;
+    }
     void arm_deadman(int64_t now) {
         Intent ab; ab.kind = IntentKind::CancelAll; ab.market = kNilMarketIndex; ab.ca_tif = CancelAllTif::Abort;
         Intent sc; sc.kind = IntentKind::CancelAll; sc.market = kNilMarketIndex; sc.ca_tif = CancelAllTif::Scheduled;
@@ -1228,12 +1243,19 @@ private:
                 ++place_throttled_;
                 continue;
             }
+            if (cfg_.quota_free_gap_ms > 0 && (!quota_slot_free(now) || deadman_due_within(now, cfg_.quota_free_gap_ms))) {
+                ++quota_held_;
+                continue;
+            }
             Intent i; i.kind = IntentKind::Create; i.market = m; i.is_ask = is_ask; i.slot = slot_key(m, is_ask);
             i.order_ref = alloc_.next(); i.base = q.base; i.price = target; i.tif = TimeInForce::PostOnly;
             i.expiry_ms = now + cfg_.order_expiry_ms;
             std::string bad = batcher_.submit(i, now);
             if (!bad.empty()) log("[ORD] create refused: " + bad);
-            else { (is_ask ? pend_ask : pend_bid) += q.base; last_create_ms_[s] = now; }
+            else {
+                (is_ask ? pend_ask : pend_bid) += q.base; last_create_ms_[s] = now;
+                if (cfg_.quota_free_gap_ms > 0) last_paid_tx_ms_ = now;   // reserve the slot until the batch goes out
+            }
         }
     }
     void flush_batcher(int64_t now) {
@@ -1548,7 +1570,8 @@ private:
         // position watch on the streamed exchange position
         if (have_ws_pos_ && feed_.live()) observe_exchange_position(ws_pos_, now, "stream");
         // dead-man
-        if (feed_.live() && now - last_arm_try_ms_ >= cfg_.deadman_rearm_ms && !limiter_.backing_off(now) && !nm_.frozen()) arm_deadman(now);
+        if (feed_.live() && now - last_arm_try_ms_ >= cfg_.deadman_rearm_ms && !limiter_.backing_off(now) && !nm_.frozen() &&
+            quota_slot_free(now)) arm_deadman(now);
         {   // quoting needs a confirmed deadline ≥ 60 s ahead; one halt/alert per episode (after a 30 s grace once live)
             bool due = deadman_deadline_ms_ != 0 || (live_since_ms_ && now - live_since_ms_ > 30'000);
             set_condition("deadman", due && !deadman_ok(now), false, Pull::Quotes,
@@ -1589,6 +1612,7 @@ private:
         int64_t coi = 0;
         int64_t rearm_nonce = -1;
         bool retried = false;
+        bool slot_ready = false;   // step 4: the free quota slot for the re-arm was reached (REST is queried only after)
         bool done = false, ok = false;
         nlohmann::json report = nlohmann::json::object();
     } probe_;
@@ -1620,7 +1644,9 @@ private:
                 i.expiry_ms = c.order_expiry_ms;
                 p.report["order"] = {{"coi", p.coi}, {"price", format_decimal(c.price, cfg_.spec.price_decimals)},
                                      {"size", format_decimal(c.base_amount, cfg_.spec.size_decimals)}, {"best_bid", format_decimal(bb, cfg_.spec.price_decimals)}};
+                if (!quota_slot_free(now) || (cfg_.quota_free_gap_ms > 0 && deadman_due_within(now, cfg_.quota_free_gap_ms))) { if (p.step_ms == 0) p.step_ms = now; if (now - p.step_ms > 60'000) probe_fail("no free quota slot within 60 s", now); return; }
                 if (!dispatch({i}, now, Origin::Probe, false)) { probe_fail("create not accepted by the API", now); return; }
+                if (cfg_.quota_free_gap_ms > 0) last_paid_tx_ms_ = now;
                 step_to(1);
                 return;
             }
@@ -1646,6 +1672,13 @@ private:
                 return;
             }
             case 4: {   // REST: no open orders
+                if (!p.slot_ready) {   // Premium at 0 credits (2026-11-03): the re-arm below needs the free slot — wait first,
+                    if (!quota_slot_free(now)) {   // so REST is not polled (and its budget spent) while waiting
+                        if (now - p.step_ms > 30'000) probe_fail("no free quota slot for the re-arm within 30 s", now);
+                        return;
+                    }
+                    p.slot_ready = true; p.step_ms = now;
+                }
                 auto open = rest_.active_orders(mkt());
                 if (!open) { if (now - p.step_ms > 15'000) probe_fail("active orders unavailable", now); return; }
                 if (!open->empty()) { if (now - p.step_ms > 10'000) probe_fail(std::to_string(open->size()) + " open order(s) remain", now); return; }
@@ -1717,7 +1750,8 @@ private:
                 {"fills", fills_}, {"fills_today", fills_day_}, {"reconciles", reconciles_}, {"mismatch_acts", mismatch_acts_},
                 {"unknown_orders_cancelled", foreign_cancels_}, {"sequencer_rejects", seq_rejects_}, {"cancel_races", cancel_races_}, {"gaps", gaps_},
                 {"risk_refusals", risk_refusals_}, {"last_risk_refusal", last_risk_refusal_}, {"size_refusals", size_refusals_},
-                {"place_throttled", place_throttled_}, {"min_place_gap_ms", cfg_.strategy.min_place_gap_ms}, {"last_send_msg", last_send_msg_},
+                {"place_throttled", place_throttled_}, {"min_place_gap_ms", cfg_.strategy.min_place_gap_ms},
+                {"quota_held", quota_held_}, {"quota_free_gap_ms", cfg_.quota_free_gap_ms}, {"last_send_msg", last_send_msg_},
                 {"journal", d_.journal.path()}, {"journal_bytes", d_.journal.bytes()}, {"journal_failed", journal_failed_},
                 {"alerts_sent", d_.alerts.sent()},
                 {"bn_pull", bn_status(now)}};
@@ -1808,7 +1842,9 @@ private:
     int64_t quiet_since_ms_ = 0;
     int fast_rec_fails_ = 0;
     int64_t gaps_ = 0, books_ = 0, risk_refusals_ = 0, size_refusals_ = 0;
-    int64_t place_throttled_ = 0;              // quote creates held by strategy.min_place_gap_ms
+    int64_t place_throttled_ = 0;
+    int64_t quota_held_ = 0;                   // quote creates held for the free volume-quota slot (quota_free_gap_ms)
+    int64_t last_paid_tx_ms_ = 0;              // last create / modify / cancel-all sent (or create queued)              // quote creates held by strategy.min_place_gap_ms
     int64_t last_create_ms_[2] = {0, 0};       // time of the last quote create per side (0 = bid, 1 = ask)
     std::string last_send_msg_;                // the last sendTx response message (volume-quota report)
     std::string last_risk_refusal_, last_block_, day_;

@@ -7,6 +7,24 @@ Dates are in ISO-8601 order (newest first).
 
 ---
 
+## 2026-11-03 — mm_live audit fixes: guardian alerts a flat-dead main, Lighter liquidations parsed once, live code into git
+
+- **Guardian (`scripts/mm_guardian.sh`)**: a main engine that died FLAT was silent everywhere (`mm_live_watch.sh` only checks
+  local instances and is skipped under `NO_DEPLOY_MM`; the guardian logged "nothing to do"). It now alerts once
+  "🔴 mm_live <name> DOWN … flat" when the Tokyo unit is ENABLED (meant to run) and once "✅ back up" — a unit disabled on
+  purpose (AVAX, BNB parked) stays quiet; unreadable unit state counts as enabled. Dry-run checked on tia/bnb/avax; the
+  down and back-up paths exercised against a missing status file and a stubbed notifier.
+- **`lighter::parse_trades` (`src/dex/lighter_feed.hpp`)**: Lighter lists every liquidation in BOTH `trades` (type
+  "liquidation") and `liquidation_trades` with the same `trade_id` (verified on the 29 Oct archive), so mm_lab, mm_sim,
+  mm_paper and the recorder replay counted each liquidation twice (0.1–0.5 % of volume). One print per `trade_id` now;
+  test `a_liquidation_listed_in_both_lists_is_one_print` (36/36). Live mm_live only uses it for trade timestamps — no
+  behaviour change there. The paper engines (`build/mm_paper`) pick it up at their next rebuild + restart (not done).
+- **Live code in git**: the engine as deployed on Tokyo (`src/dex/live/engine.hpp`, `mm_live_config.hpp`,
+  `tests/dex/test_mm_live.cpp` — checksums identical to Tokyo), `config/mm_live_{tia,bnb,avax}_tokyo.json` (BNB taken
+  from Tokyo: the local copy lacked the 11-02 quota settings `min_place_gap_ms 10000`, `deadman_rearm_s 100`),
+  `config/mm_live_tia_tokyo_guardian.json`, `deploy/mm-guardian-tia.{service,timer}` (were only installed, not in
+  `deploy/`). Tokyo itself still runs an uncommitted tree on 498ebe4 — pull this commit there at the next restart.
+
 ## 2026-11-02 — mm_live: Premium quota lives on the free slot; guardian alerts on "up but not quoting"
 
 - **What happened (run 20, Tokyo AVAX):** the Premium volume quota ran from ~1,000 to 0 by 01:32 UTC 2026-11-01 (each

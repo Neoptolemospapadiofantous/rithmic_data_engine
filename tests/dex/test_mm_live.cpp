@@ -1054,6 +1054,31 @@ TEST(probe_runs_end_to_end_against_the_fake) {
     ASSERT_EQ(r.ex.trades().size(), size_t{0});               // the probe never trades
 }
 
+// 2026-11-03: with Premium quota at 0 the probe's back-to-back paid txs (dead-man arm, create, re-arm) 429'd; with
+// quota_free_gap_ms set it must space every paid tx onto the free slot and still PASS.
+TEST(probe_honours_the_quota_free_gap) {
+    Rig r("probegap", Mode::Probe);
+    r.cfg.quota_free_gap_ms = 16'000;
+    r.cfg.deadman_rearm_ms = 40'000;                       // the config requires rearm >= 2 x gap (Tokyo: 100 s / 16 s)
+    ASSERT(r.start());
+    for (int k = 0; k < 1'200 && !r.eng->probe_done(); ++k) r.step(100);
+    ASSERT(r.eng->probe_done());
+    ASSERT(r.eng->probe_ok());
+    std::vector<int64_t> paid;
+    for (const auto& f : fs::directory_iterator(r.cfg.journal_dir)) {
+        std::ifstream in(f.path()); std::string line;
+        while (std::getline(in, line)) {
+            json j = json::parse(line);
+            if (j.value("ev", "") == "tx" && j.value("kind", "") != "cancel") paid.push_back(j.value("t", int64_t{0}));
+        }
+    }
+    std::sort(paid.begin(), paid.end());
+    ASSERT(paid.size() >= 4);                              // startup cancel-all, dead-man arm, create, re-arm
+    for (size_t k = 1; k < paid.size(); ++k) ASSERT(paid[k] - paid[k - 1] >= 16'000);
+    ASSERT(r.eng->shutdown("probe finished"));
+    ASSERT_EQ(r.ex.open_orders(), 0);
+}
+
 // ═════════════════════════════════ config, alerts, journal ═════════════════════════════════
 
 static json gw_json(const std::string& mode) {
@@ -1209,6 +1234,57 @@ TEST(min_place_gap_holds_the_recreate_but_not_the_pull) {
     ASSERT_EQ(st["min_place_gap_ms"].get<int64_t>(), int64_t{10'000});
     for (int i = 0; i < 70; ++i) { r.bws.push(bn_ticker(134.90, 134.92)); r.step(100); }   // gap over
     ASSERT(r.resting(false));
+}
+
+// 2026-11-02: run 20 spent the Premium volume quota to 0 (creates + re-arms, 1 fill/day earns ~5 back); Lighter then
+// answered 429 and the burst halt stopped quoting for 33 h. quota_free_gap_ms keeps every quota-priced tx (create,
+// modify, cancel-all) at least the gap apart so quoting lives on the free one-tx-per-15-s slot; cancels stay free.
+TEST(quota_free_gap_spaces_every_paid_tx_and_keeps_the_deadman) {
+    Rig r("quotagap");
+    r.cfg.quota_free_gap_ms = 16'000;
+    r.cfg.deadman_rearm_ms = 40'000;
+    ASSERT(r.start());
+    for (int i = 0; i < 1'800; ++i) {                      // 3 min, the book moves every 6 s (requotes)
+        if (i % 60 == 0) { r.bid += (i / 60) % 2 ? 100 : -100; r.ask = r.bid + 100; }
+        r.step(100);
+    }
+    std::vector<int64_t> paid;
+    int cancels = 0, rearms = 0;
+    for (const auto& f : fs::directory_iterator(r.cfg.journal_dir)) {
+        std::ifstream in(f.path()); std::string line;
+        while (std::getline(in, line)) {
+            json j = json::parse(line);
+            if (j.value("ev", "") != "tx") continue;
+            const std::string k = j.value("kind", "");
+            if (k == "cancel") { ++cancels; continue; }
+            if (k == "cancel_all") ++rearms;
+            paid.push_back(j.value("t", int64_t{0}));
+        }
+    }
+    std::sort(paid.begin(), paid.end());
+    ASSERT(paid.size() >= 6);
+    for (size_t k = 1; k < paid.size(); ++k) ASSERT(paid[k] - paid[k - 1] >= 16'000);
+    ASSERT(rearms >= 4);                                   // the dead-man kept being re-armed (≈ every 40 s)
+    auto st = r.eng->status(r.clock.now_ms());
+    ASSERT(st["quota_held"].get<int64_t>() > 0);
+    ASSERT_EQ(st["quota_free_gap_ms"].get<int64_t>(), int64_t{16'000});
+    ASSERT(st["quoting"].get<bool>());
+    ASSERT(st["halts"].empty());
+    (void)cancels;
+}
+
+TEST(quota_free_gap_config_is_bounded) {
+    ASSERT_EQ(build_mm_live_config(parse_config(gw_json("offline"), Mode::Offline, 1'793'000'000)).engine.quota_free_gap_ms, int64_t{0});
+    auto j = gw_json("offline");
+    j["engine"]["deadman_rearm_s"] = 100;
+    j["engine"]["quota_free_gap_s"] = 16;
+    ASSERT_EQ(build_mm_live_config(parse_config(j, Mode::Offline, 1'793'000'000)).engine.quota_free_gap_ms, int64_t{16'000});
+    for (int bad : {5, 61, 51}) {                          // 51: more than half the 100 s re-arm
+        j["engine"]["quota_free_gap_s"] = bad;
+        bool threw = false;
+        try { build_mm_live_config(parse_config(j, Mode::Offline, 1'793'000'000)); } catch (const ConfigError&) { threw = true; }
+        ASSERT(threw);
+    }
 }
 
 TEST(deadman_rearm_config_is_bounded) {
@@ -1866,6 +1942,7 @@ int main(int, char** argv) {
     RUN(public_feed_silence_cancels_all);
     RUN(single_instance_lock);
     RUN(probe_runs_end_to_end_against_the_fake);
+    RUN(probe_honours_the_quota_free_gap);
     RUN(mm_live_config_is_strict);
     RUN(mm_live_strategy_overrides_are_bounded_and_reach_the_quoter);
     RUN(bn_lead_matches_the_lab_rule_threshold_hold_warmup_and_staleness);
@@ -1874,6 +1951,8 @@ int main(int, char** argv) {
     RUN(min_place_gap_holds_the_recreate_but_not_the_pull);
     RUN(min_place_gap_config_is_bounded);
     RUN(deadman_rearm_config_is_bounded);
+    RUN(quota_free_gap_spaces_every_paid_tx_and_keeps_the_deadman);
+    RUN(quota_free_gap_config_is_bounded);
     RUN(regime_gate_config_is_bounded_and_reaches_the_quoter);
     RUN(no_bn_pull_config_means_no_reference_stream_and_unchanged_quotes);
     RUN(slow_book_stream_reopen_is_not_a_stall_but_a_slow_reference_open_is);

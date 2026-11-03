@@ -31,7 +31,10 @@
 #   4. build/mm_live --config config/mm_live_avax_guardian.json --mode live --check-config   (opens no socket)
 #   5. install deploy/mm-guardian.{service,timer}.
 #
-# Env (defaults): GUARD_INSTANCE (avax), GUARD_MAX_AGE (120), GUARD_STRIKES (3), GUARD_FLATTEN_WAIT (90),
+# Also (2026-11-02): while the main is up, alerts once when its status shows quoting=false for GUARD_IDLE_MAX s
+# (default 1800) — a sticky halt otherwise sits unseen — and once when it quotes again. Never acts on it.
+#
+# Env (defaults): GUARD_INSTANCE (avax), GUARD_MAX_AGE (120), GUARD_IDLE_MAX (1800), GUARD_STRIKES (3), GUARD_FLATTEN_WAIT (90),
 # GUARD_MAIN_SSH (""), GUARD_MAIN_STATUS (main config's engine.status_file), GUARD_STATE (data/mm_guardian/state.json),
 # GRID_NOTIFY (~/.local/bin/grid-notify), GUARD_API (https://mainnet.zklighter.elliot.ai). Tests: GUARD_ACCOUNT_FILE = read
 # the account JSON from a file instead of the exchange (heartbeat check only; use with --dry-run). Always exits 0.
@@ -48,6 +51,7 @@ GUARD_CFG="$ROOT/config/mm_live_${NAME}_guardian.json"
 MAX_AGE="${GUARD_MAX_AGE:-120}"
 STRIKES="${GUARD_STRIKES:-3}"
 WAIT="${GUARD_FLATTEN_WAIT:-90}"
+IDLE_MAX="${GUARD_IDLE_MAX:-1800}"
 SSH_TARGET="${GUARD_MAIN_SSH:-}"
 STATE="${GUARD_STATE:-$ROOT/data/mm_guardian/state.json}"
 PAUSE="$(dirname "$STATE")/PAUSE"
@@ -81,7 +85,30 @@ NOW=$(date +%s)
 if [ -n "$MT" ]; then AGE=$(( NOW - MT )); else AGE=-1; fi
 if [ "$AGE" -ge 0 ] && [ "$AGE" -le "$MAX_AGE" ]; then
     [ "$(jq -r '.strikes' "$STATE")" != 0 ] && log "main healthy again (status ${AGE}s)"
-    setstate '.strikes=0'; log "main up (status ${AGE}s old)"; exit 0
+    setstate '.strikes=0'
+    if [ "$(jq -r '.down_alerted // false' "$STATE")" = true ]; then
+        send "✅ mm_live $NAME back up (status ${AGE}s old)"; setstate '.down_alerted=false'
+    fi
+    # up is not the same as quoting (2026-11-02: a sticky rate_limit_burst halt sat 33 h unseen while this said "up").
+    # Alert once when the engine has not been quoting for GUARD_IDLE_MAX s, once more when it quotes again.
+    if [ -z "$SSH_TARGET" ]; then ST=$(cat "$STATUS_PATH" 2>/dev/null)
+    else ST=$(ssh -o BatchMode=yes -o ConnectTimeout=10 "$SSH_TARGET" "cat '$STATUS_PATH'" 2>/dev/null); fi
+    Q=$(echo "$ST" | jq -r 'if .quoting == true then "yes" elif .quoting == false then "no" else "" end' 2>/dev/null)
+    BLOCK=$(echo "$ST" | jq -r '.quoting_block // ""' 2>/dev/null)
+    if [ "$Q" = no ]; then
+        SINCE=$(jq -r '.idle_since // 0' "$STATE"); [ "$SINCE" = 0 ] && { SINCE=$NOW; setstate ".idle_since=$NOW"; }
+        IDLE=$(( NOW - SINCE ))
+        if [ "$IDLE" -ge "$IDLE_MAX" ] && [ "$(jq -r '.idle_alerted // false' "$STATE")" != true ]; then
+            send "⚠️ mm_live $NAME is up but NOT QUOTING for $(( IDLE / 60 )) min: ${BLOCK:-no reason in status}. A sticky halt needs a restart."
+            setstate '.idle_alerted=true'
+        fi
+        log "main up (status ${AGE}s old) but not quoting for ${IDLE}s: ${BLOCK:-?}"; exit 0
+    fi
+    if [ "$Q" = yes ] && [ "$(jq -r '.idle_since // 0' "$STATE")" != 0 ]; then
+        [ "$(jq -r '.idle_alerted // false' "$STATE")" = true ] && send "✅ mm_live $NAME quoting again"
+        setstate '.idle_since=0 | .idle_alerted=false'
+    fi
+    log "main up (status ${AGE}s old)${Q:+, quoting $Q}"; exit 0
 fi
 
 # 2 + 3. exchange view (public, no key)
@@ -94,7 +121,17 @@ fi
 POS=$(echo "$ROW" | jq -r 'if .position then ((.position|tonumber) * (if .sign == -1 then -1 else 1 end)) else 0 end')
 OPEN=$(echo "$ROW" | jq -r '.open_order_count // 0')
 if [ "$(echo "$POS" | jq 'if . == 0 then 1 else 0 end')" = 1 ]; then
-    log "main silent (status ${AGE}s) but no $SYM position on the exchange — nothing to do"; setstate '.strikes=0'; exit 0
+    # 2026-11-03 audit: a main that dies FLAT used to be silent everywhere (mm_live_watch only knows local instances and
+    # skips under NO_DEPLOY_MM). Alert once — but only when the unit is ENABLED, i.e. it is meant to be running; a unit
+    # disabled on purpose (AVAX/BNB parked) stays quiet. Unit state unreadable = treated as enabled (fail loud).
+    UNIT="mm-live@${NAME}"
+    if [ -z "$SSH_TARGET" ]; then EN=$(systemctl --user is-enabled "$UNIT" 2>/dev/null)
+    else EN=$(ssh -o BatchMode=yes -o ConnectTimeout=10 "$SSH_TARGET" "systemctl --user is-enabled '$UNIT'" 2>/dev/null); fi
+    if [ "$EN" != disabled ] && [ "$(jq -r '.down_alerted // false' "$STATE")" != true ]; then
+        send "🔴 mm_live $NAME DOWN: status file ${AGE}s old, $UNIT ${EN:-state unknown}, flat on $SYM (no position, orders cancelled by the dead-man switch). Restart it by hand."
+        setstate '.down_alerted=true'
+    fi
+    log "main silent (status ${AGE}s) but no $SYM position on the exchange — nothing to do (unit ${EN:-?})"; setstate '.strikes=0'; exit 0
 fi
 if [ "$OPEN" != 0 ]; then
     log "main silent from here (status ${AGE}s) but $OPEN order(s) resting — engine probably alive, not acting"; setstate '.strikes=0'; exit 0

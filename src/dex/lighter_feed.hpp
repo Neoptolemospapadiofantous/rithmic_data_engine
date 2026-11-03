@@ -14,6 +14,7 @@
 //   order was the ask, i.e. the taker BOUGHT. Types "deleverage" and "market-settlement" are not market
 //   trades and are skipped.
 
+#include <algorithm>
 #include "dex/hl_mm.hpp"
 
 #include <map>
@@ -110,11 +111,20 @@ private:
 inline std::vector<hl::Trade> parse_trades(const json& m) {
     std::vector<hl::Trade> out;
     if (!m.is_object() || m.value("type", "") != "update/trade") return out;
+    // Lighter lists every liquidation in BOTH "trades" (type "liquidation") and "liquidation_trades", same trade_id
+    // (verified on the 29 Oct archive, audit 2026-11-03) — reading both replayed each liquidation twice. One print per
+    // trade_id; a trade without an id is kept as before.
+    std::vector<int64_t> seen;
     for (const char* key : {"trades", "liquidation_trades"}) {
         if (!m.contains(key) || !m[key].is_array()) continue;
         for (const auto& t : m[key]) {
             const std::string type = t.value("type", "trade");
             if (type != "trade" && type != "liquidation") continue;
+            const int64_t id = t.contains("trade_id") && t["trade_id"].is_number_integer() ? t["trade_id"].get<int64_t>() : 0;
+            if (id != 0) {
+                if (std::find(seen.begin(), seen.end(), id) != seen.end()) continue;
+                seen.push_back(id);
+            }
             hl::Trade tr{"", t.value("timestamp", int64_t{0}), hl::num(t["price"]), hl::num(t["size"]), t.value("is_maker_ask", false)};
             if (tr.px > 0 && tr.sz > 0) out.push_back(tr);
         }

@@ -109,6 +109,22 @@ TEST(trades_skip_the_replay_and_map_the_aggressor) {
     ASSERT_EQ(t[0].t_ms, int64_t{1700});
 }
 
+TEST(a_liquidation_listed_in_both_lists_is_one_print) {
+    // live shape (29 Oct archive): the liquidation sits in "trades" AND "liquidation_trades" with the same trade_id
+    auto m = json::parse(R"({"channel":"trade:9","type":"update/trade",
+        "trades":[{"trade_id":11,"price":"10.0","size":"1.0","timestamp":5,"is_maker_ask":true,"type":"trade"},
+                  {"trade_id":12,"price":"9.9","size":"2.0","timestamp":6,"is_maker_ask":false,"type":"liquidation"}],
+        "liquidation_trades":[{"trade_id":12,"price":"9.9","size":"2.0","timestamp":6,"is_maker_ask":false,"type":"liquidation"}]})");
+    auto t = lighter::parse_trades(m);
+    ASSERT_EQ(t.size(), size_t{2});
+    ASSERT_NEAR(t[1].sz, 2.0, 1e-12);
+    // two different trades with the same price/size/time are NOT merged
+    auto two = json::parse(R"({"type":"update/trade","trades":[
+        {"trade_id":21,"price":"10","size":"1","timestamp":7,"is_maker_ask":true,"type":"trade"},
+        {"trade_id":22,"price":"10","size":"1","timestamp":7,"is_maker_ask":true,"type":"trade"}]})");
+    ASSERT_EQ(lighter::parse_trades(two).size(), size_t{2});
+}
+
 TEST(lighter_archive_replays_through_the_shared_loader) {
     namespace fs = std::filesystem;
     fs::path dir = fs::temp_directory_path() / ("test_lighter_" + std::to_string(::getpid()));

@@ -14,6 +14,7 @@
         "send_budget_per_min": 30,      // sendTx/sendTxBatch requests alone (6 of them reserved for cancels / dead-man)
         "deadman_window_s": 315,        // scheduled cancel-all deadline ahead of server time (≥ 305: Lighter's min is 5 min)
         "deadman_rearm_s": 20,          // re-arm that deadline this often (5..window/3; Premium: each re-arm costs a quota credit)
+        "quota_free_gap_s": 0,          // Premium: space creates + re-arms ≥ this apart (0 = off, else 15..60; < deadman_rearm_s)
         "order_expiry_s": 600,          // post-only quote expiry (Lighter: 5 min .. 30 days)
         "offline_collateral_usd": 20    // offline soak only: the fake account's cash
       }
@@ -40,7 +41,7 @@ inline MmLiveConfig build_mm_live_config(const GatewayConfig& gw) {
     out.gw = gw;
     const nlohmann::json& e = gw.engine;
     static const std::set<std::string> keys = {"market_spec", "hl_sz_decimals", "journal_dir", "status_file", "max_collateral_usd",
-                                               "rate_reserve", "send_budget_per_min", "deadman_window_s", "deadman_rearm_s", "order_expiry_s", "offline_collateral_usd", "label", "max_margin_pct",
+                                               "rate_reserve", "send_budget_per_min", "deadman_window_s", "deadman_rearm_s", "quota_free_gap_s", "order_expiry_s", "offline_collateral_usd", "label", "max_margin_pct",
                                                "strategy"};
     for (auto& [k, v] : e.items()) if (!keys.count(k)) throw ConfigError("unknown engine key '" + k + "'");
     if (!e.contains("market_spec") || !e.at("market_spec").is_object()) throw ConfigError("engine.market_spec required");
@@ -65,6 +66,7 @@ inline MmLiveConfig build_mm_live_config(const GatewayConfig& gw) {
         // 2026-10-31 (Premium): every re-arm is a scheduled cancel-all, which costs one volume-quota credit — at the
         // 20 s default that is ~4,300 credits/day of the ~5,760 free. Bounded so a re-arm always lands well inside the window.
         c.deadman_rearm_ms = int64_t(e.value("deadman_rearm_s", 20)) * 1000;
+        c.quota_free_gap_ms = int64_t(e.value("quota_free_gap_s", 0)) * 1000;
         c.order_expiry_ms = int64_t(e.value("order_expiry_s", 600)) * 1000;
         out.offline_collateral_micro = int64_t(std::llround(e.value("offline_collateral_usd", 20.0) * kMicro));
         c.label = e.value("label", "");
@@ -105,6 +107,8 @@ inline MmLiveConfig build_mm_live_config(const GatewayConfig& gw) {
         throw ConfigError("engine.deadman_window_s must be 305..3600 (Lighter's scheduled cancel-all minimum is 5 min)");
     if (c.deadman_rearm_ms < 5'000 || c.deadman_rearm_ms * 3 > c.deadman_window_ms)
         throw ConfigError("engine.deadman_rearm_s must be 5..deadman_window_s/3 (three re-arm tries inside one window)");
+    if (c.quota_free_gap_ms != 0 && (c.quota_free_gap_ms < 15'000 || c.quota_free_gap_ms > 60'000 || c.quota_free_gap_ms * 2 > c.deadman_rearm_ms))
+        throw ConfigError("engine.quota_free_gap_s must be 0 or 15..60 and at most deadman_rearm_s/2 (Lighter's free slot is one tx per 15 s)");
     if (c.order_expiry_ms < kMinOrderExpiryAheadMs + 60'000 || c.order_expiry_ms > 86'400'000)
         throw ConfigError("engine.order_expiry_s must be 360..86400");
     if (c.rate_reserve < 6 || c.rate_reserve >= gw.rate_budget_per_min) throw ConfigError("engine.rate_reserve must be 6..rate_budget_per_min-1");
