@@ -1,0 +1,42 @@
+Energy / compression / session reads on the two hand trades — research/preregistered/2026-11-24_energy_battery.md
+HOLD 468 trades, R/trade 2011-19 +0.110, 2020-24 +0.762, 2025-26 +0.621
+FLAGS 3064 trades, R/trade 2010-19 +0.368, 2020-24 +0.463, 2025-26 +0.533
+
+== 12 cells (mean R per trade; counts in brackets)
+  HOLD  E1 range used RTH / ATR            cuts 0.511 / 0.710  HIGH − LOW   | 2011-19 +0.148 (77) vs +0.137 (77) Δ +0.011 | 2020-24 +1.247 (37) vs +0.675 (66) Δ +0.573 | 2025-26 +0.054 (33) vs +1.181 (24) Δ -1.127 | t(2020-26) -0.31 | Holm p 1.00 | same sign no → FAIL
+  HOLD  E1b range used since 18:00 / ATR   cuts 0.828 / 1.087  HIGH − LOW   | 2011-19 +0.133 (77) vs -0.146 (76) Δ +0.279 | 2020-24 +1.095 (49) vs +0.585 (67) Δ +0.510 | 2025-26 +0.652 (30) vs +1.090 (23) Δ -0.438 | t(2020-26) +0.56 | Holm p 1.00 | same sign no → FAIL
+  HOLD  E2 overnight range / ATR           cuts 0.514 / 0.747  HIGH − LOW   | 2011-19 +0.153 (77) vs -0.010 (77) Δ +0.162 | 2020-24 +0.820 (59) vs +0.477 (52) Δ +0.343 | 2025-26 +0.452 (31) vs +0.432 (19) Δ +0.021 | t(2020-26) +0.67 | Holm p 1.00 | same sign yes → FAIL
+  HOLD  E3a prior-day range / ATR          cuts 0.786 / 1.049  HIGH − LOW   | 2011-19 -0.202 (77) vs +0.395 (77) Δ -0.597 | 2020-24 +1.512 (53) vs +0.386 (65) Δ +1.125 | 2025-26 +0.854 (36) vs +0.299 (23) Δ +0.555 | t(2020-26) +2.55 | Holm p 0.13 | same sign no → FAIL
+  HOLD  E3b NR7 yesterday                  YES − NO                         | 2011-19 +0.137 (35) vs +0.105 (194) Δ +0.032 | 2020-24 +0.318 (32) vs +0.869 (133) Δ -0.551 | 2025-26 -0.479 (8) vs +0.754 (66) Δ -1.233 | t(2020-26) -1.99 | Holm p 0.47 | same sign no → FAIL
+  HOLD  E6 London agrees                   YES − NO                         | 2011-19 +0.201 (111) vs +0.045 (116) Δ +0.156 | 2020-24 +1.116 (86) vs +0.377 (79) Δ +0.739 | 2025-26 +0.926 (31) vs +0.435 (42) Δ +0.490 | t(2020-26) +2.28 | Holm p 0.25 | same sign yes → FAIL
+  HOLD  E7 NQ leads ES (30 min)            YES − NO                         | 2011-19 +0.128 (220) vs -0.329 (9) Δ +0.456 | 2020-24 +0.773 (161) vs +0.355 (4) Δ +0.418 | 2025-26 +0.621 (74) vs +0.000 (0) Δ +0.000 | t(2020-26) +0.44 | Holm p 1.00 | same sign no → FAIL
+  FLAGS E1 range used RTH / ATR            cuts 0.364 / 0.516  HIGH − LOW   | 2010-19 +0.610 (575) vs +0.113 (575) Δ +0.497 | 2020-24 +0.428 (312) vs +0.231 (326) Δ +0.197 | 2025-26 +0.323 (147) vs +0.903 (93) Δ -0.580 | t(2020-26) +0.05 | Holm p 1.00 | same sign no → FAIL
+  FLAGS E1b range used since 18:00 / ATR   cuts 0.634 / 0.911  HIGH − LOW   | 2010-19 +0.586 (575) vs +0.233 (574) Δ +0.353 | 2020-24 +0.636 (317) vs +0.171 (313) Δ +0.465 | 2025-26 +0.430 (163) vs +1.251 (76) Δ -0.821 | t(2020-26) +0.63 | Holm p 1.00 | same sign no → FAIL
+  FLAGS E3a prior-day range / ATR          cuts 0.764 / 1.104  HIGH − LOW   | 2010-19 +0.416 (576) vs +0.198 (575) Δ +0.218 | 2020-24 +0.490 (347) vs +0.227 (300) Δ +0.263 | 2025-26 +0.298 (130) vs +0.899 (93) Δ -0.601 | t(2020-26) +0.18 | Holm p 1.00 | same sign no → FAIL
+  FLAGS E3b NR7 yesterday                  YES − NO                         | 2010-19 +0.034 (302) vs +0.439 (1421) Δ -0.405 | 2020-24 +0.242 (145) vs +0.500 (855) Δ -0.258 | 2025-26 +0.132 (51) vs +0.603 (290) Δ -0.471 | t(2020-26) -1.12 | Holm p 1.00 | same sign yes → FAIL
+  FLAGS E7 NQ leads ES (30 min)            YES − NO                         | 2010-19 +0.386 (1294) vs +0.314 (429) Δ +0.072 | 2020-24 +0.524 (826) vs +0.170 (174) Δ +0.354 | 2025-26 +0.581 (290) vs +0.257 (51) Δ +0.324 | t(2020-26) +1.25 | Holm p 1.00 | same sign yes → FAIL
+
+== D1 does compression release? NQ RTH days — today range / ATR14 (mean, median) and 10:00-16:00 range / ATR14 (mean)
+  all days                       2010-19 n 2288 day 1.03 / 0.92  rest 0.92 | 2020-24 n 1227 day 1.03 / 0.94  rest 0.92 | 2025-26 n  452 day 1.04 / 0.92  rest 0.90
+  after NR7                      2010-19 n  369 day 0.88 / 0.79  rest 0.78 | 2020-24 n  186 day 0.93 / 0.84  rest 0.82 | 2025-26 n   76 day 0.88 / 0.84  rest 0.78
+  prior range low third          2010-19 n  763 day 0.89 / 0.80  rest 0.80 | 2020-24 n  375 day 0.93 / 0.83  rest 0.83 | 2025-26 n  141 day 0.89 / 0.78  rest 0.78
+  overnight range low third      2010-19 n  763 day 0.86 / 0.77  rest 0.77 | 2020-24 n  358 day 0.89 / 0.81  rest 0.80 | 2025-26 n   99 day 0.81 / 0.69  rest 0.71
+  overnight range high third     2010-19 n  763 day 1.21 / 1.09  rest 1.07 | 2020-24 n  459 day 1.20 / 1.11  rest 1.06 | 2025-26 n  234 day 1.18 / 1.03  rest 1.04
+  09:30-09:59 range low third    2010-19 n  763 day 0.81 / 0.71  rest 0.76 | 2020-24 n  422 day 0.85 / 0.77  rest 0.80 | 2025-26 n  122 day 0.76 / 0.68  rest 0.70
+  09:30-09:59 range high third   2010-19 n  763 day 1.30 / 1.19  rest 1.10 | 2020-24 n  387 day 1.28 / 1.19  rest 1.08 | 2025-26 n  187 day 1.29 / 1.16  rest 1.07
+
+== D2 gap-fill odds by time — |gap| ≥ 0.10 ATR14, 09:30 open vs prior RTH close; filled = price trades back to the prior close
+  2010-19
+    0.10-0.25 ATR  n  572 | filled by 10:00  51 %  12:00  71 %  16:00  76 % | still open at 10:00 → filled by 16:00  51 % (n 278) | open at 12:00 →  19 % (n 168)
+    0.25-0.50 ATR  n  662 | filled by 10:00  23 %  12:00  49 %  16:00  58 % | still open at 10:00 → filled by 16:00  45 % (n 508) | open at 12:00 →  17 % (n 337)
+    > 0.50 ATR     n  586 | filled by 10:00   4 %  12:00  18 %  16:00  29 % | still open at 10:00 → filled by 16:00  26 % (n 565) | open at 12:00 →  13 % (n 480)
+  2020-24
+    0.10-0.25 ATR  n  287 | filled by 10:00  56 %  12:00  74 %  16:00  79 % | still open at 10:00 → filled by 16:00  53 % (n 127) | open at 12:00 →  20 % (n 75)
+    0.25-0.50 ATR  n  352 | filled by 10:00  22 %  12:00  45 %  16:00  55 % | still open at 10:00 → filled by 16:00  43 % (n 276) | open at 12:00 →  19 % (n 194)
+    > 0.50 ATR     n  342 | filled by 10:00   3 %  12:00  18 %  16:00  30 % | still open at 10:00 → filled by 16:00  28 % (n 333) | open at 12:00 →  15 % (n 282)
+  2025-26
+    0.10-0.25 ATR  n  109 | filled by 10:00  52 %  12:00  67 %  16:00  72 % | still open at 10:00 → filled by 16:00  42 % (n 52) | open at 12:00 →  17 % (n 36)
+    0.25-0.50 ATR  n  111 | filled by 10:00  25 %  12:00  41 %  16:00  52 % | still open at 10:00 → filled by 16:00  36 % (n 83) | open at 12:00 →  20 % (n 66)
+    > 0.50 ATR     n  160 | filled by 10:00   3 %  12:00  18 %  16:00  28 % | still open at 10:00 → filled by 16:00  25 % (n 155) | open at 12:00 →  12 % (n 132)
+
+VERDICT: 0 of 12 cells PASS — every energy / compression / session read FAILS on the hold and the flags · D1, D2 description
