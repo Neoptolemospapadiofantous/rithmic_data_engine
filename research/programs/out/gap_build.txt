@@ -1,0 +1,49 @@
+How the gap was built, on the current trades — research/preregistered/2026-11-24_gap_build.md
+Only trades WITH the gap on days with |gap| ≥ 0.10 ATR14. Mean R per trade, counts in brackets.
+
+== HOLD: 209 of 468 trades are with a gap ≥ 0.10 ATR — R/trade 2010-19 +0.434, 2020-24 +1.092, 2025-26 +0.891 | with aggressor data: 48
+
+== FLAGS: 2401 of 3178 trades are with a gap ≥ 0.10 ATR — R/trade 2010-19 +0.447, 2020-24 +0.503, 2025-26 +0.584 | with aggressor data: 459
+
+== GOR: 1352 of 1352 trades are with a gap ≥ 0.10 ATR — R/trade 2010-19 +0.042, 2020-24 +0.236, 2025-26 +0.038 | with aggressor data: 317
+
+== CASC: 907 of 2322 trades are with a gap ≥ 0.10 ATR — R/trade 2010-19 +0.164, 2020-24 +0.277, 2025-26 +0.003 | with aggressor data: 212
+
+== 28 cells
+HOLD V1    V1 gap acceptance (ON volume)    cuts +0.591 / +0.784 HIGH − LOW    | 2010-19 -0.051 (33) vs +0.936 (33) Δ -0.987 | 2020-24 +1.276 (24) vs +1.150 (33) Δ +0.125 | 2025-26 +0.512 (10) vs +0.388 (17) Δ +0.124 | t +0.32 | Holm p 1.00 | sign flips → FAIL
+HOLD V2    V2 overnight POC place           cuts +0.778 / +0.998 HIGH − LOW    | 2010-19 +0.237 (33) vs +0.587 (33) Δ -0.349 | 2020-24 +1.309 (19) vs +0.965 (35) Δ +0.343 | 2025-26 +1.388 (7) vs +0.852 (19) Δ +0.536 | t +0.65 | Holm p 1.00 | too few → FAIL
+HOLD V3    V3 pre-market relative volume    cuts +0.743 / +1.147 HIGH − LOW    | 2010-19 +0.468 (32) vs +0.208 (32) Δ +0.260 | 2020-24 +0.892 (21) vs +1.372 (27) Δ -0.480 | 2025-26 +0.428 (5) vs +1.058 (7) Δ -0.630 | t -0.90 | Holm p 1.00 | too few → FAIL
+HOLD V4    V4 late gap (after 08:00)        cuts +0.083 / +0.292 HIGH − LOW    | 2010-19 +1.052 (33) vs -0.233 (33) Δ +1.286 | 2020-24 +1.212 (26) vs +0.576 (31) Δ +0.636 | 2025-26 +1.261 (13) vs +0.998 (16) Δ +0.263 | t +0.96 | Holm p 1.00 | same sign → FAIL
+HOLD O1    O1 overnight delta agrees        YES − NO                           | 2023-24 +1.170 (18) vs +1.355 (7) Δ -0.185 | 2025-26 +0.613 (18) vs +2.967 (5) Δ -2.354 | t -1.12 | Holm p 1.00 | too few → FAIL
+HOLD O2    O2 pre-market delta with gap     cuts -0.013 / +0.034 HIGH − LOW    | 2023-24 +1.199 (9) vs +1.074 (8) Δ +0.125 | 2025-26 -1.016 (1) vs -0.299 (4) Δ -0.717 | t +0.34 | Holm p 1.00 | too few → FAIL
+HOLD O3    O3 opening 5-min delta with gap  cuts +0.013 / +0.039 HIGH − LOW    | 2023-24 +0.655 (9) vs +1.789 (8) Δ -1.133 | 2025-26 -0.026 (9) vs +1.360 (8) Δ -1.387 | t -1.83 | Holm p 1.00 | too few → FAIL
+FLAGS V1   V1 gap acceptance (ON volume)    cuts +0.614 / +0.814 HIGH − LOW    | 2010-19 +0.519 (449) vs +0.564 (448) Δ -0.045 | 2020-24 +0.566 (212) vs +0.586 (360) Δ -0.020 | 2025-26 +0.580 (83) vs +0.433 (113) Δ +0.147 | t +0.06 | Holm p 1.00 | sign flips → FAIL
+FLAGS V2   V2 overnight POC place           cuts +0.832 / +1.024 HIGH − LOW    | 2010-19 +0.237 (449) vs +0.776 (448) Δ -0.539 | 2020-24 +0.337 (207) vs +0.911 (341) Δ -0.574 | 2025-26 +0.486 (81) vs +0.699 (116) Δ -0.214 | t -1.45 | Holm p 1.00 | same sign → FAIL
+FLAGS V3   V3 pre-market relative volume    cuts +0.719 / +1.131 HIGH − LOW    | 2010-19 +0.841 (436) vs +0.258 (436) Δ +0.583 | 2020-24 +0.165 (233) vs +0.796 (255) Δ -0.631 | 2025-26 -0.152 (83) vs +0.451 (68) Δ -0.604 | t -2.01 | Holm p 1.00 | sign flips → FAIL
+FLAGS V4   V4 late gap (after 08:00)        cuts -0.033 / +0.255 HIGH − LOW    | 2010-19 +0.706 (448) vs +0.199 (447) Δ +0.508 | 2020-24 +0.746 (277) vs +0.200 (239) Δ +0.546 | 2025-26 +0.937 (86) vs +0.628 (95) Δ +0.309 | t +1.46 | Holm p 1.00 | same sign → FAIL
+FLAGS O1   O1 overnight delta agrees        YES − NO                           | 2023-24 +0.705 (195) vs -0.511 (74) Δ +1.215 | 2025-26 +0.753 (146) vs +0.269 (44) Δ +0.484 | t +2.66 | Holm p 0.22 | same sign → FAIL
+FLAGS O2   O2 pre-market delta with gap     cuts -0.007 / +0.022 HIGH − LOW    | 2023-24 +0.678 (90) vs +0.221 (90) Δ +0.457 | 2025-26 +0.725 (49) vs +0.440 (64) Δ +0.285 | t +0.74 | Holm p 1.00 | same sign → FAIL
+FLAGS O3   O3 opening 5-min delta with gap  cuts -0.006 / +0.026 HIGH − LOW    | 2023-24 +0.241 (90) vs +0.762 (90) Δ -0.521 | 2025-26 +1.424 (63) vs +0.518 (72) Δ +0.906 | t +0.14 | Holm p 1.00 | sign flips → FAIL
+GOR V1     V1 gap acceptance (ON volume)    cuts +0.615 / +0.824 HIGH − LOW    | 2010-19 +0.079 (224) vs -0.013 (224) Δ +0.092 | 2020-24 +0.346 (152) vs +0.183 (246) Δ +0.163 | 2025-26 -0.039 (43) vs +0.001 (53) Δ -0.040 | t +0.98 | Holm p 1.00 | sign flips → FAIL
+GOR V2     V2 overnight POC place           cuts +0.805 / +1.033 HIGH − LOW    | 2010-19 +0.022 (224) vs +0.067 (224) Δ -0.045 | 2020-24 +0.252 (142) vs +0.286 (218) Δ -0.034 | 2025-26 +0.166 (33) vs +0.092 (57) Δ +0.074 | t -0.08 | Holm p 1.00 | sign flips → FAIL
+GOR V3     V3 pre-market relative volume    cuts +0.787 / +1.181 HIGH − LOW    | 2010-19 +0.106 (219) vs -0.045 (219) Δ +0.151 | 2020-24 +0.170 (173) vs +0.345 (187) Δ -0.174 | 2025-26 +0.108 (37) vs +0.280 (37) Δ -0.172 | t -1.50 | Holm p 1.00 | sign flips → FAIL
+GOR V4     V4 late gap (after 08:00)        cuts -0.030 / +0.264 HIGH − LOW    | 2010-19 -0.086 (224) vs +0.004 (224) Δ -0.090 | 2020-24 +0.200 (200) vs +0.213 (176) Δ -0.013 | 2025-26 +0.413 (45) vs -0.058 (50) Δ +0.470 | t +0.76 | Holm p 1.00 | sign flips → FAIL
+GOR O1     O1 overnight delta agrees        YES − NO                           | 2023-24 +0.227 (139) vs +0.360 (48) Δ -0.134 | 2025-26 +0.053 (104) vs -0.058 (26) Δ +0.112 | t -0.35 | Holm p 1.00 | sign flips → FAIL
+GOR O2     O2 pre-market delta with gap     cuts -0.006 / +0.022 HIGH − LOW    | 2023-24 +0.315 (63) vs +0.339 (62) Δ -0.024 | 2025-26 +0.033 (33) vs -0.023 (47) Δ +0.056 | t +0.20 | Holm p 1.00 | sign flips → FAIL
+GOR O3     O3 opening 5-min delta with gap  cuts -0.013 / +0.020 HIGH − LOW    | 2023-24 +0.128 (63) vs +0.294 (63) Δ -0.165 | 2025-26 +0.312 (39) vs -0.044 (48) Δ +0.356 | t +0.30 | Holm p 1.00 | sign flips → FAIL
+CASC V1    V1 gap acceptance (ON volume)    cuts +0.612 / +0.827 HIGH − LOW    | 2010-19 +0.073 (160) vs +0.241 (160) Δ -0.169 | 2020-24 +0.301 (89) vs +0.300 (162) Δ +0.001 | 2025-26 -0.280 (25) vs +0.223 (35) Δ -0.503 | t -0.67 | Holm p 1.00 | sign flips → FAIL
+CASC V2    V2 overnight POC place           cuts +0.814 / +1.019 HIGH − LOW    | 2010-19 +0.094 (160) vs +0.223 (159) Δ -0.129 | 2020-24 +0.317 (87) vs +0.358 (159) Δ -0.042 | 2025-26 -0.195 (26) vs +0.362 (35) Δ -0.557 | t -0.91 | Holm p 1.00 | same sign → FAIL
+CASC V3    V3 pre-market relative volume    cuts +0.767 / +1.214 HIGH − LOW    | 2010-19 +0.297 (154) vs +0.089 (154) Δ +0.207 | 2020-24 +0.315 (96) vs +0.267 (115) Δ +0.048 | 2025-26 -0.209 (23) vs +0.244 (25) Δ -0.453 | t -0.26 | Holm p 1.00 | sign flips → FAIL
+CASC V4    V4 late gap (after 08:00)        cuts +0.000 / +0.269 HIGH − LOW    | 2010-19 +0.268 (160) vs +0.041 (161) Δ +0.227 | 2020-24 +0.318 (122) vs +0.142 (118) Δ +0.176 | 2025-26 +0.329 (29) vs -0.342 (33) Δ +0.671 | t +1.69 | Holm p 1.00 | same sign → FAIL
+CASC O1    O1 overnight delta agrees        YES − NO                           | 2023-24 +0.117 (94) vs +0.110 (35) Δ +0.007 | 2025-26 +0.001 (67) vs +0.077 (16) Δ -0.076 | t -0.13 | Holm p 1.00 | sign flips → FAIL
+CASC O2    O2 pre-market delta with gap     cuts -0.013 / +0.023 HIGH − LOW    | 2023-24 +0.079 (43) vs +0.112 (43) Δ -0.033 | 2025-26 -0.196 (18) vs -0.411 (19) Δ +0.216 | t +0.18 | Holm p 1.00 | sign flips → FAIL
+CASC O3    O3 opening 5-min delta with gap  cuts +0.005 / +0.032 HIGH − LOW    | 2023-24 -0.150 (43) vs +0.121 (43) Δ -0.271 | 2025-26 +0.272 (27) vs -0.243 (33) Δ +0.515 | t +0.21 | Holm p 1.00 | sign flips → FAIL
+
+== Description — gap days (|gap| ≥ 0.10 ATR): gap filled by 16:00 / closes beyond the open on the gap side / mean (close − open) × gap sign ÷ ATR
+  all gap days                                               2010-19 n 1820 fill  54 % side  50 % drift +0.002 | 2020-24 n  981 fill  53 % side  51 % drift +0.006 | 2025-26 n  380 fill  48 % side  48 % drift -0.014
+  V1 low third (≤ 0.60) — volume near the prior close        2010-19 n  606 fill  62 % side  48 % drift -0.013 | 2020-24 n  455 fill  57 % side  48 % drift -0.015 | 2025-26 n  167 fill  49 % side  46 % drift -0.003
+  V1 high third (≥ 0.82) — volume out in the gap             2010-19 n  606 fill  49 % side  52 % drift -0.001 | 2020-24 n  264 fill  55 % side  54 % drift +0.009 | 2025-26 n  110 fill  49 % side  46 % drift -0.124
+  O1 overnight delta WITH the gap                            2010-19 n    0 | 2020-24 n  270 fill  50 % side  47 % drift +0.024 | 2025-26 n  211 fill  49 % side  47 % drift -0.070
+  O1 overnight delta AGAINST the gap                         2010-19 n    0 | 2020-24 n   79 fill  59 % side  54 % drift +0.047 | 2025-26 n   60 fill  47 % side  47 % drift -0.013
+
+VERDICT: 0 of 28 cells PASS — no gap-build read (overnight volume distribution, overnight / pre-market / opening order flow) sorts the current trades · description printed
