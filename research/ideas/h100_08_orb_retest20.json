@@ -1,0 +1,27 @@
+{
+ "id": "h100_08_orb_retest20",
+ "name": "ORB 5/15/30 break, then a retest of the boundary within 20 bars that holds; stop opposite side, 1R",
+ "why": "The opening range is where overnight and opening-auction orders settle; a close beyond it means one side's resting orders are used up and the stops parked beyond the range add fuel in the break's direction. Pasted hypothesis list 2026-11-03, pre-registered research/preregistered/2026-11-03_h100_opening_range.md (H8).",
+ "symbol": "NQ",
+ "confirm": "ES",
+ "to": "2024-12-31",
+ "params": {
+  "m": [
+   5,
+   15,
+   30
+  ]
+ },
+ "scan": {
+  "tf": 1,
+  "from": "09:35",
+  "to": "12:00",
+  "when": "(!(lag(21, hi_since(9,30)) > rhi(m)) && lag(1, hi_since(9,30)) > rhi(m) && lo_since(9,30) >= rlo(m) && lo(1,1) <= rhi(m) && cl(1,1) > rhi(m)) || (!(lag(21, lo_since(9,30)) < rlo(m)) && lag(1, lo_since(9,30)) < rlo(m) && hi_since(9,30) <= rhi(m) && hi(1,1) >= rlo(m) && cl(1,1) < rlo(m))",
+  "dir": "(!(lag(21, hi_since(9,30)) > rhi(m)) && lag(1, hi_since(9,30)) > rhi(m) && lo_since(9,30) >= rlo(m) && lo(1,1) <= rhi(m) && cl(1,1) > rhi(m)) - (!(lag(21, lo_since(9,30)) < rlo(m)) && lag(1, lo_since(9,30)) < rlo(m) && hi_since(9,30) <= rhi(m) && hi(1,1) >= rlo(m) && cl(1,1) < rlo(m))"
+ },
+ "max_trades": 1,
+ "stop": "max(0.05*atr, (!(lag(21, hi_since(9,30)) > rhi(m)) && lag(1, hi_since(9,30)) > rhi(m) && lo_since(9,30) >= rlo(m) && lo(1,1) <= rhi(m) && cl(1,1) > rhi(m)) * (px - rlo(m)) + (!(lag(21, lo_since(9,30)) < rlo(m)) && lag(1, lo_since(9,30)) < rlo(m) && hi_since(9,30) <= rhi(m) && hi(1,1) >= rlo(m) && cl(1,1) < rlo(m)) * (rhi(m) - px))",
+ "target": "1",
+ "flat": "15:55",
+ "min_trades": 100
+}

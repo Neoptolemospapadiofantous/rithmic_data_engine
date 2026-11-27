@@ -1,0 +1,38 @@
+Session-story tests — research/preregistered/2026-11-11_session_story_tests.md · NQ 1m, 1 NQ, $5 a round trip
+
+== T1 extreme already in: 10:00 momentum entry, stop 40; A take +40, B hold, C hold (stop to entry) if P(extreme in) >= 0.7
+momentum days 596; reached +40 first 217 (FIT 62)
+JUDGE model: AUC 0.536, mean P 0.96 vs actual 0.83, base rate FIT 0.97
+FIT    n  324 (+40 62, held 62) $/tr A   +24.6  B   +40.2  C   +29.7 (t +0.86)
+JUDGE  n  190 (+40 108, held 108) $/tr A  +154.7  B  +521.3  C  +458.4 (t +3.68)
+        random-hold control p95 +458.4 $/tr
+RECENT n   82 (+40 47, held 47) $/tr A  +128.5  B  +582.3  C  +109.3 (t +0.64)
+T1 FAIL
+
+== T2 analog days: 20 nearest earlier mornings at 10:30, trade the sign of their afternoon, hold to 15:54
+FIT    n 2093 analog   -27.8 $/tr t -1.77 hit 48.1% | follow-the-morning    -0.3 | random-neighbours p95 +16.9
+JUDGE  n 1269 analog   +80.2 $/tr t +1.11 hit 51.9% | follow-the-morning  +169.9 | random-neighbours p95 +113.8
+RECENT n  468 analog  -112.3 $/tr t -0.59 hit 48.1% | follow-the-morning  +147.7 | random-neighbours p95 +297.0
+T2 FAIL
+
+== T3 order of levels: overnight high/low broken first while yesterday's high/low still untouched → touched by 15:54?
+ON high → PDH FIT    n  793 real  45.8%  control  48.3%  diff  -2.5 pp [-5.3, +0.2]
+ON high → PDH JUDGE  n  442 real  44.3%  control  48.4%  diff  -4.1 pp [-8.0, -0.2]
+ON high → PDH RECENT n  122 real  45.9%  control  45.2%  diff  +0.7 pp [-7.8, +9.0]
+  ON high → PDH: FAIL
+ON low → PDL FIT    n  918 real  44.0%  control  43.3%  diff  +0.7 pp [-2.0, +3.6]
+ON low → PDL JUDGE  n  474 real  44.9%  control  42.3%  diff  +2.6 pp [-1.2, +6.3]
+ON low → PDL RECENT n  159 real  44.7%  control  45.1%  diff  -0.5 pp [-7.0, +6.2]
+  ON low → PDL: FAIL
+T3 FAIL (see sides)
+
+== T4 one-sided morning: VWAP crossings 09:30-10:00 <= 1 as a filter on the 10:00 momentum trade
+plan $300/30   FIT    kept 144 (44%)   +41.2 $/tr | rest 180   +14.2 | all   +26.2  kept $ / all $ 0.70
+plan $300/30   JUDGE  kept  86 (45%)  +169.8 $/tr | rest 104   +48.4 | all  +103.3  kept $ / all $ 0.74
+plan $300/30   RECENT kept  36 (44%)    -1.7 $/tr | rest  46  +103.3 | all   +57.2  kept $ / all $ -0.01
+  plan $300/30: FAIL
+hold, stop 40  FIT    kept 144 (44%)   +74.0 $/tr | rest 180   +13.1 | all   +40.2  kept $ / all $ 0.82
+hold, stop 40  JUDGE  kept  86 (45%)  +785.2 $/tr | rest 104  +303.0 | all  +521.3  kept $ / all $ 0.68
+hold, stop 40  RECENT kept  36 (44%)  +626.0 $/tr | rest  46  +548.0 | all  +582.3  kept $ / all $ 0.47
+  hold, stop 40: FAIL
+

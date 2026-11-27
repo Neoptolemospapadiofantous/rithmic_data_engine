@@ -1,0 +1,22 @@
+hold_unfilled_gap.py — research/preregistered/2026-11-27_hold_unfilled_gap.md. The 10:00 trade on the side of an unfilled gap: confirmation on RTY (unseen),
+
+A — RTY (unseen): 198 trades 20180815 → 20261105 · kept 95 -0.06 R (win 32%) · rest 103 +0.28 R (win 37%)
+    kept − rest -0.34 R · first half +0.04 · second half -0.74 · random-drop p 0.193 → NOT CONFIRMED [sp]
+
+B — what the lead is made of (descriptive):
+  NQ 2010-19: UNFILLED 108 trades +0.39 R win 34% · FILLED 8 trades -0.40 R win 25% · AGAINST 113 trades +0.03 R win 19%
+  NQ 2020-26: UNFILLED 117 trades +1.03 R win 49% · FILLED 11 trades +0.02 R win 36% · AGAINST 111 trades +0.50 R win 31%
+  NQ by year: kept beat rest in 12 of 16 years · 2011:+1.5 2012:+1.4 2013:-0.3 2014:+0.5 2015:+0.4 2016:+0.3 2017:-0.1 2018:+1.4 2019:-0.3 2020:-2.1 2021:+2.2 2022:+0.2 2023:+0.5 2024:+1.5 2025:+1.3 2026:+0.0
+  NQ with a minimum gap of 0.1 ATR: kept 200 +0.79 R · rest 268 +0.22 R · 2010-19 +0.59 · 2020-26 +0.52
+  ES 2010-19: UNFILLED 90 trades +0.23 R win 31% · FILLED 5 trades +0.17 R win 40% · AGAINST 92 trades +0.14 R win 26%
+  ES 2020-26: UNFILLED 96 trades +0.58 R win 41% · FILLED 10 trades +0.38 R win 40% · AGAINST 93 trades +0.10 R win 30%
+
+C — what it would do to the plan (descriptive; 895 starts, 1 tick, fee $103.20; funded = flags 1 + cascade 1 + weak-day 1 + the 10:00 trade as stated):
+  BASE 1 MNQ always                              first cash ≤6 mo  61% (→ 2023 35%, 2024-25 92%) · median 4.7 mo · evaluations 3.2 · 12-month net $+3,775 · below zero 2% · 2020-26 $10,610 a year, drawdown $4,577
+  SKIP 1 MNQ only on unfilled-gap days           first cash ≤6 mo  53% (→ 2023 18%, 2024-25 96%) · median 5.1 mo · evaluations 3.2 · 12-month net $+3,340 · below zero 9% · 2020-26 $9,904 a year, drawdown $4,633
+  TILT 2 MNQ on unfilled-gap days, 1 otherwise   first cash ≤6 mo  60% (→ 2023 36%, 2024-25 89%) · median 4.7 mo · evaluations 3.1 · 12-month net $+4,187 · below zero 6% · 2020-26 $12,306 a year, drawdown $5,187
+  2 MNQ always                                   first cash ≤6 mo  66% (→ 2023 47%, 2024-25 89%) · median 4.6 mo · evaluations 2.7 · 12-month net $+4,120 · below zero 0% · 2020-26 $13,012 a year, drawdown $5,131
+
+D — forward test registered: tag every 10:00 dry signal G / not-G from 2026-11-30; judge at 40 tagged trades (≥ 12 a side).
+
+VERDICT: FAIL — the unfilled-gap read is NOT CONFIRMED on RTY (kept − rest -0.34 R, p 0.193)

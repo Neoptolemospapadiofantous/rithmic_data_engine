@@ -1,0 +1,50 @@
+trades 2989: discovery 2010-22 2342 (+0.142 R), confirmation 2023-26 647 (+0.040 R)
+
+C1 TRIPLES: 6821 cells with ≥ 40 trades; discovery t ≥ 3: 4, ≥ 4: 0
+
+C1 TRIPLES — top 10 on 2010-22, read once on 2023-26 (bar: n ≥ 40, net > 0 at t ≥ 2, ≥ 0.1 R over the rest)
+  flag_bars low & wick mid & vwap_dist low                                       disc +1.535 n  51 t+3.2 | conf +0.874 n 18 t+1.3 vs rest +0.016 → FAIL
+  tf=2m & close_pos mid & risk_x_bar high                                        disc +1.401 n  56 t+3.2 | conf +0.267 n 12 t+0.4 vs rest +0.035 → FAIL
+  close_pos mid & vwap_dist low & risk_x_bar high                                disc +1.062 n  83 t+3.1 | conf +0.350 n 22 t+0.7 vs rest +0.029 → FAIL
+  flag_bars low & straight mid & vwap_dist low                                   disc +1.351 n  57 t+3.1 | conf +1.206 n 19 t+1.7 vs rest +0.004 → FAIL
+  pole_x_bar low & straight mid & vwap_dist low                                  disc +0.780 n 127 t+3.0 | conf +0.286 n 33 t+0.6 vs rest +0.027 → FAIL
+  flag_bars mid & close_pos mid & straight high                                  disc +1.056 n  94 t+2.9 | conf -0.122 n 27 t-0.2 vs rest +0.047 → FAIL
+  flag_bars mid & straight high & risk_x_bar mid                                 disc +1.175 n  89 t+2.9 | conf -0.943 n 26 t-6.5 vs rest +0.081 → FAIL
+  pole_up high & vwap_dist low & risk_x_bar high                                 disc +0.969 n  83 t+2.9 | conf -0.248 n 25 t-0.6 vs rest +0.051 → FAIL
+  flag_bars mid & pole_up mid & straight high                                    disc +1.120 n  92 t+2.9 | conf +0.011 n 26 t+0.0 vs rest +0.041 → FAIL
+  pole_up mid & straight high & risk_x_bar mid                                   disc +1.161 n  94 t+2.9 | conf -0.151 n 24 t-0.3 vs rest +0.047 → FAIL
+
+C2 QUINTILES: 1771 cells; discovery t ≥ 3: 0
+
+C2 QUINTILES — top 10 on 2010-22, read once on 2023-26 (bar: n ≥ 40, net > 0 at t ≥ 2, ≥ 0.1 R over the rest)
+  close_pos q2 & pole_up q3                                                      disc +1.042 n 111 t+2.9 | conf +0.206 n 40 t+0.4 vs rest +0.029 → FAIL
+  flag_bars q3 & straight q5                                                     disc +0.863 n 145 t+2.9 | conf -0.190 n 41 t-0.4 vs rest +0.055 → FAIL
+  straight q5                                                                    disc +0.407 n 470 t+2.8 | conf +0.224 n156 t+0.9 vs rest -0.019 → FAIL
+  vwap_dist q1                                                                   disc +0.392 n 469 t+2.7 | conf +0.074 n113 t+0.3 vs rest +0.033 → FAIL
+  close_pos q2 & straight q5                                                     disc +0.964 n  94 t+2.6 | conf +0.816 n 44 t+1.4 vs rest -0.017 → FAIL
+  wick q3 & vwap_dist q2                                                         disc +0.938 n  88 t+2.6 | conf +0.394 n 35 t+0.9 vs rest +0.019 → FAIL
+  wick q4 & risk_x_bar q4                                                        disc +0.827 n  94 t+2.5 | conf +0.611 n 20 t+0.9 vs rest +0.021 → FAIL
+  flag_range q4 & close_pos q3                                                   disc +0.856 n  91 t+2.5 | conf +0.722 n 25 t+0.9 vs rest +0.012 → FAIL
+  flag_bars q2 & vwap_dist q1                                                    disc +0.941 n  69 t+2.5 | conf +0.171 n 20 t+0.3 vs rest +0.036 → FAIL
+  straight q2 & vwap_dist q1                                                     disc +0.661 n 146 t+2.5 | conf -0.291 n 31 t-0.8 vs rest +0.056 → FAIL
+
+C3 WALK-FORWARD (each year judged by rules learned only from earlier years)
+  year  all flags        best-pair cell    ridge (pred > 0)
+  2016  +0.348 n 190    -0.641 n  22    +0.326 n 185
+  2017  -0.282 n 182    -0.196 n  18    -0.282 n 182
+  2018  +0.314 n 199    -0.052 n  12    +0.328 n 197
+  2019  +0.471 n 192    -0.134 n  10    +0.471 n 192
+  2020  +0.000 n 170    -0.109 n  16    +0.000 n 170
+  2021  +0.261 n 187    -0.797 n  13    +0.261 n 187
+  2022  +0.279 n 212    -0.065 n  15    +0.279 n 212
+  2023  -0.106 n 189    -0.167 n  18    -0.106 n 189
+  2024  +0.117 n 216    +0.179 n  27    +0.117 n 216
+  2025  -0.017 n 183    +0.676 n  17    -0.017 n 183
+  2026  +0.400 n  59    +3.111 n   8    +0.400 n  59
+  pooled cell  : taken 176 of 1979 flags; taken − all -0.121 R (2023-26 +0.506); taken alone t +0.2
+  pooled ridge : taken 1972 of 1979 flags; taken − all -0.001 R (2023-26 +0.000); taken alone t +2.2
+
+CHANCE CHECK — 20 shuffles of the outcomes within each year
+  best discovery TRIPLE t on shuffled data: median +3.2, max +3.7  (real best +3.2)
+  walk-forward cell   taken − all on shuffles: median -0.084, max +0.184  (real -0.121; beats 9/20)
+  walk-forward ridge  taken − all on shuffles: median -0.000, max +0.008  (real -0.001; beats 9/20)

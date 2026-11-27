@@ -1,0 +1,6 @@
+# candidates test 2026-11-11 — preregistered/2026-11-11_candidates_test.md
+cand_fear_A: PASS  (oos 300 trades, 27.63 pts/trade net, PF 1.57)
+cand_fear_extra: FAIL at SCREEN  (oos 227 trades, -13.12 pts/trade net, PF 0.81)
+cand_fear_union: FAIL at PROP FIT  (oos 705 trades, 9.99 pts/trade net, PF 1.18)
+cascade (abk_cascade dry config): 2023: all   +5.0 $/tr (156) kept   +7.4 $/tr (121) | 2024: all  +65.4 $/tr (161) kept  +57.3 $/tr (135) | 2025: all  +31.5 $/tr (158) kept  +33.3 $/tr (137) | kept trades earn 81% of the $ · fail
+cascade_noon (leg config): 2023: all   +4.7 $/tr (244) kept  +10.9 $/tr (188) | 2024: all  +42.3 $/tr (245) kept  +41.4 $/tr (195) | 2025: all  +19.2 $/tr (243) kept  +25.7 $/tr (199) | kept trades earn 94% of the $ · fail

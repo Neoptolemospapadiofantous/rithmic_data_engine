@@ -1,0 +1,36 @@
+GAP RETEST SWAP — funded book with the gap retest instead of cascade + weak-day long (1 micro a leg; Lucid Pro 50K pipeline, evaluation on the NY flags at 2 NQ)
+trades: flags 3178 · hold 468 (20110805 → 20261105) · cascade 2429 (20110701 → 20261105) · weak 839 (20110715 → 20261103) · gapretest 1436 (20110707 → 20261105) · es_gapretest 1344 (20110705 → 20261105) · pipeline starts 940
+
+BASE flags + 10:00 + cascade + weak-day
+  U unseen 2011-08 → 2019: $1,168 a year · largest drawdown $1,302 · ratio 0.90 · winning days 35% · positive years 7 of 9
+  D 2020 → 2026-11: largest drawdown $4,577 · $10,610 a year · ratio 2.32 · winning days 39%
+  P pipeline:
+    1 tick, 1 micro a leg  first cash ≤3 mo  21% · ≤6 mo  62% · never   2% · median  4.7 mo · evaluations 3.2 · 12-month net $+3,789 · below zero 2%
+    starts → 2023          first cash ≤3 mo   4% · ≤6 mo  36% · never   4% · median  6.9 mo · evaluations 2.8 · 12-month net $+1,787 · below zero 4%
+    starts 2024-25         first cash ≤3 mo  40% · ≤6 mo  92% · never   0% · median  3.4 mo · evaluations 3.8 · 12-month net $+6,133 · below zero 0%
+    2 ticks                first cash ≤3 mo  20% · ≤6 mo  61% · never   3% · median  4.7 mo · evaluations 3.8 · 12-month net $+3,570 · below zero 3%
+    1 tick, 2 micros a leg first cash ≤3 mo  29% · ≤6 mo  71% · never   4% · median  4.0 mo · evaluations 4.0 · 12-month net $+5,348 · below zero 4%
+
+S1 flags + 10:00 + gap retest
+  U unseen 2011-08 → 2019: $778 a year · largest drawdown $878 · ratio 0.89 · winning days 31% · positive years 8 of 9
+  D 2020 → 2026-11: largest drawdown $2,868 · $8,299 a year · ratio 2.89 · winning days 37%
+  P pipeline:
+    1 tick, 1 micro a leg  first cash ≤3 mo  20% · ≤6 mo  65% · never   0% · median  4.6 mo · evaluations 2.1 · 12-month net $+3,268 · below zero 0%
+    starts → 2023          first cash ≤3 mo  11% · ≤6 mo  59% · never   0% · median  5.0 mo · evaluations 2.2 · 12-month net $+3,135 · below zero 0%
+    starts 2024-25         first cash ≤3 mo  31% · ≤6 mo  72% · never   0% · median  4.4 mo · evaluations 2.0 · 12-month net $+3,424 · below zero 0%
+    2 ticks                first cash ≤3 mo  19% · ≤6 mo  63% · never   0% · median  4.7 mo · evaluations 2.1 · 12-month net $+3,087 · below zero 0%
+    1 tick, 2 micros a leg first cash ≤3 mo  41% · ≤6 mo  80% · never   0% · median  3.6 mo · evaluations 3.9 · 12-month net $+5,216 · below zero 0%
+  vs BASE: 1 unseen ratio NO (0.89 vs 0.90) · 2 faster NO (+3 pts, -0.0 mo) · 3 both eras NO (+23 / -20) · 4 drawdown ok ($2,868 vs $4,577) · 5 2 ticks ok (+2) → NOT BETTER
+
+S2 flags + 10:00 + gap retest + ES gap retest
+  U unseen 2011-08 → 2019: $600 a year · largest drawdown $1,323 · ratio 0.45 · winning days 31% · positive years 7 of 9
+  D 2020 → 2026-11: largest drawdown $3,320 · $9,839 a year · ratio 2.96 · winning days 37%
+  P pipeline:
+    1 tick, 1 micro a leg  first cash ≤3 mo  39% · ≤6 mo  73% · never   0% · median  3.7 mo · evaluations 2.8 · 12-month net $+3,892 · below zero 0%
+    starts → 2023          first cash ≤3 mo  33% · ≤6 mo  75% · never   0% · median  3.8 mo · evaluations 2.5 · 12-month net $+3,672 · below zero 0%
+    starts 2024-25         first cash ≤3 mo  45% · ≤6 mo  71% · never   0% · median  3.4 mo · evaluations 3.1 · 12-month net $+4,150 · below zero 1%
+    2 ticks                first cash ≤3 mo  37% · ≤6 mo  73% · never   0% · median  3.8 mo · evaluations 3.1 · 12-month net $+3,362 · below zero 5%
+    1 tick, 2 micros a leg first cash ≤3 mo  52% · ≤6 mo  88% · never   0% · median  2.9 mo · evaluations 4.2 · 12-month net $+5,840 · below zero 0%
+  vs BASE: 1 unseen ratio NO (0.45 vs 0.90) · 2 faster ok (+11 pts, -1.0 mo) · 3 both eras NO (+39 / -21) · 4 drawdown ok ($3,320 vs $4,577) · 5 2 ticks ok (+12) → NOT BETTER
+
+VERDICT: FAIL — 0 of 2 swaps are better than the current book on all five checks

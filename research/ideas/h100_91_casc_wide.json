@@ -1,0 +1,54 @@
+{
+ "id": "h100_91_casc_wide",
+ "name": "so_cascade, re-checks \u226510:00 only (entries \u226510:00) on a wide 30-min opening (F91)",
+ "why": "Pasted hypothesis 91 (trend vs range day): a wide 30-minute opening (> the median 0.41 ATR) marks a trend day, where the opening flow (the leg's own counterparty) keeps pushing. Pre-registered research/preregistered/2026-11-03_h100_filters_earnings.md.",
+ "params": {
+  "k1": [
+   0.2,
+   0.25,
+   0.3
+  ],
+  "k2": [
+   0.25,
+   0.3,
+   0.35
+  ],
+  "stopk": [
+   0.2,
+   0.25,
+   0.35
+  ],
+  "rr": [
+   2,
+   3
+  ]
+ },
+ "checks": [
+  {
+   "at": "09:50",
+   "when": "(abs(px-open) > k1*atr) && (t >= 600 && rhi(30) - rlo(30) > 0.41*atr)",
+   "dir": "sign(px-open)"
+  },
+  {
+   "at": "10:30",
+   "when": "(abs(px-open) > k2*atr) && (t >= 600 && rhi(30) - rlo(30) > 0.41*atr)",
+   "dir": "sign(px-open)"
+  },
+  {
+   "at": "11:00",
+   "when": "(abs(px-open) > k2*atr) && (t >= 600 && rhi(30) - rlo(30) > 0.41*atr)",
+   "dir": "sign(px-open)"
+  },
+  {
+   "at": "11:30",
+   "when": "(abs(px-open) > k2*atr) && (t >= 600 && rhi(30) - rlo(30) > 0.41*atr)",
+   "dir": "sign(px-open)"
+  }
+ ],
+ "stop": "stopk*atr",
+ "target": "rr",
+ "flat": "15:55",
+ "to": "2024-12-31",
+ "symbol": "NQ",
+ "confirm": "ES"
+}

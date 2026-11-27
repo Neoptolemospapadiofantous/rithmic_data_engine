@@ -1,0 +1,35 @@
+straight_at_entry_battery.py — research/preregistered/2026-11-27_straight_at_entry_battery.md. Seven measures of how straight the session has been
+
+FLAGS — NQ 3178 trades · ES twin 2647 trades · trend days among NQ trade days 37%
+  EFF path efficiency (benchmark)  kept/rest P1 782/781 +0.43/+0.32 R · P2 650/630 +0.59/+0.24 R · kept−rest +0.11 / +0.35 / L2 -0.04 · p1 0.569 (Holm 1.000) · p2 0.119 · FAIL [s12]
+      trend days kept / rest: P1 43% / 25% · P2 47% / 29% · ES twin kept−rest -0.02 / +0.25 R (p 0.398)
+  VR variance ratio                kept/rest P1 694/694 +0.36/+0.41 R · P2 661/497 +0.38/+0.48 R · kept−rest -0.04 / -0.10 / L2 -0.31 · p1 0.833 (Holm 1.000) · p2 0.670 · FAIL [12]
+      trend days kept / rest: P1 30% / 38% · P2 36% / 40% · ES twin kept−rest +0.23 / +0.12 R (p 0.168) · inside the straight half 2020-26: -0.20 R
+  NEWX new extremes                kept/rest P1 874/689 +0.24/+0.54 R · P2 722/558 +0.54/+0.27 R · kept−rest -0.29 / +0.27 / L2 -0.29 · p1 0.155 (Holm 0.932) · p2 0.262 · FAIL [s12]
+      trend days kept / rest: P1 41% / 26% · P2 45% / 30% · ES twin kept−rest +0.14 / +0.19 R (p 0.209) · inside the straight half 2020-26: -0.07 R
+  PULL shallow pullbacks           kept/rest P1 794/769 +0.34/+0.41 R · P2 624/656 +0.62/+0.23 R · kept−rest -0.06 / +0.39 / L2 +0.34 · p1 0.749 (Holm 1.000) · p2 0.101 · FAIL [s12]
+      trend days kept / rest: P1 43% / 25% · P2 44% / 33% · ES twin kept−rest +0.13 / +0.40 R (p 0.044) · inside the straight half 2020-26: +0.13 R
+  VSIDE time on VWAP side          kept/rest P1 783/780 +0.35/+0.39 R · P2 661/619 +0.58/+0.24 R · kept−rest -0.04 / +0.34 / L2 +0.06 · p1 0.853 (Holm 1.000) · p2 0.152 · FAIL [s12]
+      trend days kept / rest: P1 42% / 26% · P2 46% / 30% · ES twin kept−rest +0.08 / +0.10 R (p 0.483) · inside the straight half 2020-26: +0.33 R
+  VX few VWAP crossings            kept/rest P1 784/779 +0.57/+0.18 R · P2 732/548 +0.45/+0.39 R · kept−rest +0.39 / +0.06 / L2 +0.03 · p1 0.055 (Holm 0.383) · p2 0.810 · FAIL [12]
+      trend days kept / rest: P1 34% / 34% · P2 38% / 39% · ES twin kept−rest +0.11 / -0.15 R (p 0.894) · inside the straight half 2020-26: +0.21 R
+  GAP unfilled, on the side        kept/rest P1 1024/539 +0.35/+0.41 R · P2 886/394 +0.40/+0.46 R · kept−rest -0.05 / -0.06 / L2 -0.02 · p1 0.815 (Holm 1.000) · p2 0.811 · FAIL [12]
+      trend days kept / rest: P1 39% / 25% · P2 43% / 28% · ES twin kept−rest -0.01 / -0.04 R (p 0.895) · inside the straight half 2020-26: -0.27 R
+
+HOLD — NQ 468 trades · ES twin 386 trades · trend days among NQ trade days 54%
+  EFF path efficiency (benchmark)  kept/rest P1 115/114 +0.47/-0.10 R · P2 118/121 +0.65/+0.82 R · kept−rest +0.58 / -0.16 / L2 -0.30 · p1 0.007 (Holm 0.049) · p2 0.586 · FAIL [s2]
+      trend days kept / rest: P1 57% / 43% · P2 67% / 50% · ES twin kept−rest +1.02 / -0.03 R (p 0.009)
+  VR variance ratio                kept/rest P1 115/114 +0.14/+0.23 R · P2 122/117 +0.68/+0.79 R · kept−rest -0.09 / -0.11 / L2 -0.20 · p1 0.693 (Holm 1.000) · p2 0.698 · FAIL [12]
+      trend days kept / rest: P1 50% / 50% · P2 57% / 61% · ES twin kept−rest +0.04 / +0.64 R (p 0.055) · inside the straight half 2020-26: -0.34 R
+  NEWX new extremes                kept/rest P1 163/66 +0.13/+0.32 R · P2 161/78 +0.81/+0.58 R · kept−rest -0.19 / +0.23 / L2 +0.11 · p1 0.445 (Holm 1.000) · p2 0.465 · FAIL [s12]
+      trend days kept / rest: P1 54% / 41% · P2 63% / 50% · ES twin kept−rest +0.15 / +0.01 R (p 0.654) · inside the straight half 2020-26: +0.01 R
+  PULL shallow pullbacks           kept/rest P1 115/114 +0.07/+0.31 R · P2 99/140 +0.77/+0.71 R · kept−rest -0.24 / +0.06 / L2 -0.26 · p1 0.285 (Holm 1.000) · p2 0.851 · FAIL [s12]
+      trend days kept / rest: P1 51% / 49% · P2 68% / 52% · ES twin kept−rest +0.61 / -0.14 R (p 0.240) · inside the straight half 2020-26: +0.35 R
+  VSIDE time on VWAP side          kept/rest P1 117/112 +0.23/+0.14 R · P2 119/120 +1.04/+0.43 R · kept−rest +0.09 / +0.61 / L2 +0.29 · p1 0.685 (Holm 1.000) · p2 0.039 · FAIL [1]
+      trend days kept / rest: P1 53% / 47% · P2 66% / 51% · ES twin kept−rest +0.38 / -0.46 R (p 0.703) · inside the straight half 2020-26: +1.07 R
+  VX few VWAP crossings            kept/rest P1 165/64 +0.26/-0.01 R · P2 175/64 +0.77/+0.65 R · kept−rest +0.27 / +0.11 / L2 -0.22 · p1 0.288 (Holm 1.000) · p2 0.717 · FAIL [s12]
+      trend days kept / rest: P1 48% / 55% · P2 59% / 56% · ES twin kept−rest +0.66 / -0.46 R (p 0.907) · inside the straight half 2020-26: +0.66 R
+  GAP unfilled, on the side        kept/rest P1 108/121 +0.39/+0.01 R · P2 117/122 +1.03/+0.46 R · kept−rest +0.38 / +0.57 / L2 +0.65 · p1 0.088 (Holm 0.528) · p2 0.049 · FAIL [1]
+      trend days kept / rest: P1 54% / 47% · P2 62% / 55% · ES twin kept−rest +0.09 / +0.45 R (p 0.129) · inside the straight half 2020-26: +0.91 R
+
+VERDICT: FAIL — 0 of 14 reads are candidates, 0 confirmed on ES

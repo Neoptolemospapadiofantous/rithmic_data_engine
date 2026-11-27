@@ -1,0 +1,25 @@
+h100 #69 — first-hour VWAP acceptance vs the close side (NQ RTH, 1-min, RTH-anchored VWAP of typical price)
+
+2010-07 → 2024-12: 3526 sessions
+  unconditional: close above VWAP 58.1 %, close above the 10:30 price 55.1 %
+  base rate: close on the SAME side of VWAP as at 10:29  56.9 %
+  first-hour share above VWAP | sessions | close above VWAP | close above 10:30 price | close on the majority side
+    0- 20 %                    |      621 |            46.5 % |                   47.7 % | 53.5 %
+   20- 40 %                    |      624 |            56.2 % |                   56.4 % | 43.8 %
+   40- 60 %                    |      656 |            57.2 % |                   54.4 % | 50.2 %
+   60- 80 %                    |      747 |            62.1 % |                   56.5 % | 62.1 %
+   80-100 %                    |      878 |            64.8 % |                   58.9 % | 64.8 %
+  10:29 above VWAP: same-side close when the first hour was ≥ 80 % on that side 64.8 % (n 815) vs 20-80 % 63.1 % (n 1053)
+  10:29 below VWAP: same-side close when the first hour was ≥ 80 % on that side 54.8 % (n 560) vs 20-80 % 46.0 % (n 974)
+
+2025-01 → 2026-10 (holdout era): 313 sessions
+  unconditional: close above VWAP 55.3 %, close above the 10:30 price 56.5 %
+  base rate: close on the SAME side of VWAP as at 10:29  58.8 %
+  first-hour share above VWAP | sessions | close above VWAP | close above 10:30 price | close on the majority side
+    0- 20 %                    |       59 |            44.1 % |                   57.6 % | 55.9 %
+   20- 40 %                    |       60 |            46.7 % |                   51.7 % | 53.3 %
+   40- 60 %                    |       51 |            51.0 % |                   51.0 % | 56.9 %
+   60- 80 %                    |       64 |            57.8 % |                   56.2 % | 57.8 %
+   80-100 %                    |       79 |            70.9 % |                   63.3 % | 70.9 %
+  10:29 above VWAP: same-side close when the first hour was ≥ 80 % on that side 69.7 % (n 76) vs 20-80 % 57.6 % (n 85)
+  10:29 below VWAP: same-side close when the first hour was ≥ 80 % on that side 58.0 % (n 50) vs 20-80 % 53.3 % (n 90)

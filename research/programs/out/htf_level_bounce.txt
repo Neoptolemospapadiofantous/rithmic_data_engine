@@ -1,0 +1,13 @@
+events per k: {0.1: 99838, 0.2: 99838}
+
+===== barrier ± 0.1 ATR
+  A bounce with DAILY trend      n/yr  569.6 bounce 49.4% net  -8.86 (v2  -1.99) t -24.36 PF 0.56 11-18 -12.94 19-24  -3.73 ctrl  12 | hold  -0.41 n 738  fail
+  B bounce with 60m trend        n/yr  720.4 bounce 50.0% net  -8.25 (v2  -1.56) t -25.57 PF 0.59 11-18 -12.09 19-24  -3.23 ctrl  56 | hold  -2.33 n 925  fail
+  C bounce with BOTH             n/yr  382.3 bounce 50.3% net  -8.39 (v2  -1.46) t -18.92 PF 0.58 11-18 -12.71 19-24  -3.07 ctrl  68 | hold  -1.00 n 472  fail
+  mirror: bounce AGAINST both    n/yr  337.4 bounce 51.6% net  -7.52 (v2  -0.61) t -16.05 PF 0.61 11-18 -11.65 19-24  -2.37 ctrl  99 | hold  +0.94 n 420  fail
+
+===== barrier ± 0.2 ATR
+  A bounce with DAILY trend      n/yr  561.8 bounce 50.2% net  -8.31 (v2  -1.64) t -12.92 PF 0.73 11-18 -12.75 19-24  -2.71 ctrl  41 | hold  -1.96 n 731  fail
+  B bounce with 60m trend        n/yr  708.7 bounce 50.5% net  -7.93 (v2  -1.43) t -13.96 PF 0.74 11-18 -12.55 19-24  -1.88 ctrl  60 | hold  -3.05 n 907  fail
+  C bounce with BOTH             n/yr  356.3 bounce 51.2% net  -8.23 (v2  -1.51) t -10.41 PF 0.73 11-18 -13.18 19-24  -2.12 ctrl  52 | hold  -0.37 n 440  fail
+  mirror: bounce AGAINST both    n/yr  309.8 bounce 48.5% net  -8.69 (v2  -2.05) t -10.38 PF 0.71 11-18 -12.31 19-24  -4.19 ctrl  25 | hold  -3.74 n 380  fail

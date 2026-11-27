@@ -1,0 +1,16 @@
+[edge_lab] NQ: 5238192 bars, 4061 days, 1058329 order-book minutes
+[edge_lab] ES: 5483551 bars, 4083 days, 0 order-book minutes
+casc_flow_r4: PASS  (oos 400 trades, 19.00 pts/trade net, PF 1.49)  → research/programs/specs_20261110_round4/out/reports/casc_flow_r4.md
+casc_flow_twin_r4: PASS  (oos 442 trades, 14.87 pts/trade net, PF 1.36)  → research/programs/specs_20261110_round4/out/reports/casc_flow_twin_r4.md
+es_g_base__full: PASS  (oos 1268 trades, 1.65 pts/trade net, PF 1.26)  → research/programs/specs_20261110_round4/out/reports/es_g_base__full.md
+es_g_side5__full: PASS  (oos 1168 trades, 1.54 pts/trade net, PF 1.25)  → research/programs/specs_20261110_round4/out/reports/es_g_side5__full.md
+es_g_side5_not__full: FAIL at CONTROLS  (oos 204 trades, 1.20 pts/trade net, PF 1.15)  → research/programs/specs_20261110_round4/out/reports/es_g_side5_not__full.md
+g_base__full: PASS  (oos 1356 trades, 8.67 pts/trade net, PF 1.36)  → research/programs/specs_20261110_round4/out/reports/g_base__full.md
+g_eff__full: PASS  (oos 762 trades, 13.51 pts/trade net, PF 1.63)  → research/programs/specs_20261110_round4/out/reports/g_eff__full.md
+g_nofomc__full: PASS  (oos 1348 trades, 9.08 pts/trade net, PF 1.38)  → research/programs/specs_20261110_round4/out/reports/g_nofomc__full.md
+gor_flow_r4: PASS  (oos 217 trades, 14.82 pts/trade net, PF 1.35)  → research/programs/specs_20261110_round4/out/reports/gor_flow_r4.md
+gor_flow_twin_r4: FAIL at CONTROLS  (oos 256 trades, 12.74 pts/trade net, PF 1.29)  → research/programs/specs_20261110_round4/out/reports/gor_flow_twin_r4.md
+g_side5_eff__full: PASS  (oos 745 trades, 14.20 pts/trade net, PF 1.67)  → research/programs/specs_20261110_round4/out/reports/g_side5_eff__full.md
+g_side5_eff_nofomc__full: PASS  (oos 735 trades, 14.24 pts/trade net, PF 1.68)  → research/programs/specs_20261110_round4/out/reports/g_side5_eff_nofomc__full.md
+g_side5__full: PASS  (oos 1352 trades, 9.15 pts/trade net, PF 1.39)  → research/programs/specs_20261110_round4/out/reports/g_side5__full.md
+g_side5_nofomc__full: PASS  (oos 1367 trades, 8.94 pts/trade net, PF 1.39)  → research/programs/specs_20261110_round4/out/reports/g_side5_nofomc__full.md

@@ -1,0 +1,27 @@
+base 1452 trades: 2010-18 +0.262  2019-22 +0.443  2023-26 +0.341
+
+B1 ATTEMPT CAP — per SESSION R vs the base (≤ 5, stop once green)
+  first 1: 2010-18 -0.0410  2019-22 -0.0548  2023-26 -0.0158  | 2019-26 -0.0373 p 0.9428 → FAIL
+  first 2: 2010-18 -0.0079  2019-22 +0.0022  2023-26 -0.0169  | 2019-26 -0.0064 p 0.7262 → FAIL
+  first 3: 2010-18 -0.0007  2019-22 +0.0000  2023-26 +0.0000  | 2019-26 +0.0000 p 1.0000 → FAIL
+  trades per flag-day: 1: 596, 2: 279, 3: 83, 4: 11, 5: 1
+
+B2 WINDOW THIRDS — R per trade
+  09:45-09:59    2010-18 +0.204  2019-22 +0.739  2023-26 +1.056  (n 404; others +0.28/+0.30/+0.12)  worse-than-others p 0.987 → keep
+  10:00-10:29    2010-18 +0.222  2019-22 +0.226  2023-26 +0.105  (n 608; others +0.29/+0.58/+0.52)  worse-than-others p 0.042 → keep
+  10:30-11:00    2010-18 +0.373  2019-22 +0.402  2023-26 +0.149  (n 440; others +0.21/+0.46/+0.44)  worse-than-others p 0.372 → keep
+
+B3 WEEKDAY — R per trade
+  Monday         2010-18 +0.177  2019-22 +1.281  2023-26 +0.143  (n 321; others +0.29/+0.24/+0.40)  worse-than-others p 0.912 → keep
+  Tue-Thu        2010-18 +0.283  2019-22 +0.327  2023-26 +0.349  (n 871; others +0.23/+0.64/+0.33)  worse-than-others p 0.384 → keep
+  Friday         2010-18 +0.304  2019-22 -0.076  2023-26 +0.516  (n 260; others +0.25/+0.56/+0.29)  worse-than-others p 0.142 → keep
+
+FILTERS (kept vs dropped)
+B4 fast pole (≤ median bars)          2010-18 kept +0.338 (n 390) drop +0.181 (n 366)  2019-22 kept +0.457 (n 199) drop +0.427 (n 175)  2023-26 kept +0.197 (n 147) drop +0.461 (n 175)
+      2019-26 kept − dropped -0.097, p 0.7378, dropped total +155.5 R → FAIL
+B5 nested 1-2 m flag in the pole      2010-18 kept +0.206 (n 651) drop +0.611 (n 105)  2019-22 kept +0.504 (n 322) drop +0.066 (n 52)  2023-26 kept +0.373 (n 286) drop +0.089 (n 36)
+      2019-26 kept − dropped +0.367, p 0.1834, dropped total +6.7 R → FAIL
+B6 gap not half filled before entry   2010-18 kept +0.344 (n 558) drop +0.042 (n 196)  2019-22 kept +0.545 (n 273) drop +0.167 (n 101)  2023-26 kept +0.155 (n 239) drop +0.925 (n 81)
+      2019-26 kept − dropped -0.142, p 0.7568, dropped total +91.9 R → FAIL
+B7 small yesterday (range < median)   2010-18 kept +0.234 (n 374) drop +0.297 (n 380)  2019-22 kept +0.515 (n 182) drop +0.375 (n 192)  2023-26 kept +0.361 (n 146) drop +0.324 (n 176)
+      2019-26 kept − dropped +0.096, p 0.3120, dropped total +129.1 R → FAIL

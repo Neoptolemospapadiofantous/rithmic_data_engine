@@ -1,0 +1,34 @@
+Enter 1 NQ at the 10:00 open; P(+40 pts before -stop) by 15:55; "neither" = no hit by 15:55. Stop-first if both in one bar.
+
+2010-19: 2344 days, median NY range 42 pts -> 40 pts = 0.95 of a day
+  stop 20: momentum side            n   324  +40 first  15.4%  stop first  42.0%  neither 42.6%   (coin breakeven win 33% of decided)
+  stop 20: random side              n  2344  +40 first  11.9%  stop first  38.3%  neither 49.7%   (coin breakeven win 33% of decided)
+  stop 20: right side (hindsight)   n  2344  +40 first  20.6%  stop first  16.1%  neither 63.2%   (coin breakeven win 33% of decided)
+  stop 40: momentum side            n   324  +40 first  19.1%  stop first  15.1%  neither 65.7%   (coin breakeven win 50% of decided)
+  stop 40: random side              n  2344  +40 first  15.1%  stop first  13.7%  neither 71.3%   (coin breakeven win 50% of decided)
+  stop 40: right side (hindsight)   n  2344  +40 first  24.7%  stop first   4.0%  neither 71.3%   (coin breakeven win 50% of decided)
+  stop 60: momentum side            n   324  +40 first  19.4%  stop first   5.9%  neither 74.7%   (coin breakeven win 60% of decided)
+  stop 60: random side              n  2344  +40 first  14.4%  stop first   6.9%  neither 78.7%   (coin breakeven win 60% of decided)
+  stop 60: right side (hindsight)   n  2344  +40 first  25.9%  stop first   1.6%  neither 72.5%   (coin breakeven win 60% of decided)
+
+2020-24: 1269 days, median NY range 210 pts -> 40 pts = 0.19 of a day
+  stop 20: momentum side            n   190  +40 first  43.2%  stop first  54.7%  neither  2.1%   (coin breakeven win 33% of decided)
+  stop 20: random side              n  1269  +40 first  32.3%  stop first  66.0%  neither  1.7%   (coin breakeven win 33% of decided)
+  stop 20: right side (hindsight)   n  1269  +40 first  42.9%  stop first  54.8%  neither  2.2%   (coin breakeven win 33% of decided)
+  stop 40: momentum side            n   190  +40 first  56.8%  stop first  36.8%  neither  6.3%   (coin breakeven win 50% of decided)
+  stop 40: random side              n  1269  +40 first  48.3%  stop first  47.9%  neither  3.8%   (coin breakeven win 50% of decided)
+  stop 40: right side (hindsight)   n  1269  +40 first  62.9%  stop first  33.3%  neither  3.8%   (coin breakeven win 50% of decided)
+  stop 60: momentum side            n   190  +40 first  65.3%  stop first  26.3%  neither  8.4%   (coin breakeven win 60% of decided)
+  stop 60: random side              n  1269  +40 first  58.4%  stop first  36.0%  neither  5.6%   (coin breakeven win 60% of decided)
+  stop 60: right side (hindsight)   n  1269  +40 first  75.9%  stop first  19.5%  neither  4.6%   (coin breakeven win 60% of decided)
+
+2025-26: 468 days, median NY range 323 pts -> 40 pts = 0.12 of a day
+  stop 20: momentum side            n    82  +40 first  39.0%  stop first  61.0%  neither  0.0%   (coin breakeven win 33% of decided)
+  stop 20: random side              n   468  +40 first  32.9%  stop first  66.5%  neither  0.6%   (coin breakeven win 33% of decided)
+  stop 20: right side (hindsight)   n   468  +40 first  41.0%  stop first  58.3%  neither  0.6%   (coin breakeven win 33% of decided)
+  stop 40: momentum side            n    82  +40 first  57.3%  stop first  41.5%  neither  1.2%   (coin breakeven win 50% of decided)
+  stop 40: random side              n   468  +40 first  47.2%  stop first  51.5%  neither  1.3%   (coin breakeven win 50% of decided)
+  stop 40: right side (hindsight)   n   468  +40 first  62.8%  stop first  35.9%  neither  1.3%   (coin breakeven win 50% of decided)
+  stop 60: momentum side            n    82  +40 first  64.6%  stop first  34.1%  neither  1.2%   (coin breakeven win 60% of decided)
+  stop 60: random side              n   468  +40 first  59.2%  stop first  39.1%  neither  1.7%   (coin breakeven win 60% of decided)
+  stop 60: right side (hindsight)   n   468  +40 first  72.6%  stop first  25.9%  neither  1.5%   (coin breakeven win 60% of decided)

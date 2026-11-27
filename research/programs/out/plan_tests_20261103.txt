@@ -1,0 +1,45 @@
+== BASELINE: the plan on Lucid Flex 50K (eval 4/leg, funded 1/leg, 4 attempts); % of starts paid within N months; "nothing" = no payout in 12 mo
+plan, LFlex50 4/1                            2019-24: ≤2mo  19 ≤3mo  46 ≤6mo  75 nothing  12 EV +1305 | 2025-26: ≤2mo  27 ≤3mo  51 ≤6mo  73 nothing  27 EV +2576
+
+== T1 funded day stop (P2) / eval day cap (P1)
+funded: close at +$150 once the day qualifies 2019-24: ≤2mo   1 ≤3mo   8 ≤6mo  27 nothing  54 EV   -37 | 2025-26: ≤2mo  15 ≤3mo  17 ≤6mo  17 nothing  83 EV  -284
+funded: close at +$300 once the day qualifies 2019-24: ≤2mo  14 ≤3mo  36 ≤6mo  63 nothing  13 EV +1321 | 2025-26: ≤2mo  22 ≤3mo  32 ≤6mo  68 nothing  32 EV  +356
+funded 2/leg + close at +$150                2019-24: ≤2mo   1 ≤3mo   2 ≤6mo   6 nothing  85 EV  -236 | 2025-26: ≤2mo   0 ≤3mo   0 ≤6mo   0 nothing 100 EV  -361
+funded 2/leg + close at +$300                2019-24: ≤2mo  17 ≤3mo  35 ≤6mo  54 nothing  36 EV  +269 | 2025-26: ≤2mo  20 ≤3mo  20 ≤6mo  20 nothing  80 EV  -262
+funded 2/leg, no stop (reference)            2019-24: ≤2mo  34 ≤3mo  52 ≤6mo  65 nothing  27 EV +2084 | 2025-26: ≤2mo  34 ≤3mo  49 ≤6mo  56 nothing  44 EV +4749
+eval day cap +$1500                          2019-24: ≤2mo  21 ≤3mo  48 ≤6mo  76 nothing  12 EV +1612 | 2025-26: ≤2mo  27 ≤3mo  51 ≤6mo  73 nothing  27 EV +2570
+eval day cap +$1200                          2019-24: ≤2mo  17 ≤3mo  45 ≤6mo  74 nothing  13 EV +1477 | 2025-26: ≤2mo  24 ≤3mo  49 ≤6mo  73 nothing  27 EV +2347
+
+== T2 cascade_noon / mom_scan_3_pb: wf expectancy (R) under three cost views (wf = dates ≤ 2024; holdout 2025+)
+  cascade_noon                as written (1.0 pt)    wf ≤2024  n  3155  exp +0.0404 R  t +1.77  PF 1.076  (2010-18 -0.0256)
+  cascade_noon                as written (1.0 pt)    holdout   n   299  exp +0.1101 R  t +1.60  PF 1.251
+  cascade_noon                1.5 pt flat (live)     wf ≤2024  n  3155  exp +0.0125 R  t +0.55  PF 1.023  (2010-18 -0.0688)
+  cascade_noon                1.5 pt flat (live)     holdout   n   299  exp +0.1048 R  t +1.53  PF 1.237
+  cascade_noon                ATR units 1.5×ATR/307  wf ≤2024  n  3155  exp +0.0787 R  t +3.45  PF 1.155  (2010-18 +0.0429)
+  cascade_noon                ATR units 1.5×ATR/307  holdout   n   299  exp +0.1048 R  t +1.53  PF 1.237
+  mom_scan_3_pb               as written (1.0 pt)    wf ≤2024  n  2103  exp +0.0478 R  t +1.84  PF 1.095  (2010-18 +0.0045)
+  mom_scan_3_pb               as written (1.0 pt)    holdout   n   211  exp +0.1419 R  t +1.78  PF 1.325
+  mom_scan_3_pb               1.5 pt flat (live)     wf ≤2024  n  2103  exp +0.0248 R  t +0.95  PF 1.048  (2010-18 -0.0313)
+  mom_scan_3_pb               1.5 pt flat (live)     holdout   n   211  exp +0.1370 R  t +1.72  PF 1.312
+  mom_scan_3_pb               ATR units 1.5×ATR/307  wf ≤2024  n  2103  exp +0.0789 R  t +3.04  PF 1.162  (2010-18 +0.0614)
+  mom_scan_3_pb               ATR units 1.5×ATR/307  holdout   n   211  exp +0.1376 R  t +1.72  PF 1.313
+  hw_gap_or_retest_rr075_s1   as written (1.0 pt)    wf ≤2024  n   873  exp +0.0733 R  t +2.69  PF 1.208  (2010-18 +0.0616)
+  hw_gap_or_retest_rr075_s1   as written (1.0 pt)    holdout   n   132  exp +0.0509 R  t +0.71  PF 1.138
+  hw_gap_or_retest_rr075_s1   1.5 pt flat (live)     wf ≤2024  n   873  exp +0.0585 R  t +2.14  PF 1.164  (2010-18 +0.0311)
+  hw_gap_or_retest_rr075_s1   1.5 pt flat (live)     holdout   n   132  exp +0.0461 R  t +0.65  PF 1.125
+  hw_gap_or_retest_rr075_s1   ATR units 1.5×ATR/307  wf ≤2024  n   873  exp +0.0882 R  t +3.24  PF 1.255  (2010-18 +0.1085)
+  hw_gap_or_retest_rr075_s1   ATR units 1.5×ATR/307  holdout   n   132  exp +0.0464 R  t +0.65  PF 1.125
+
+== T3 contract-roll days (Mon+Tue after quarterly expiry Friday)
+  gor   roll-day trades   25 mean  +2.74 pts | other days   689 mean +16.73 pts
+  pair  roll-day trades   25 mean  +3.03 pts | other days   744 mean  +5.93 pts
+  funded gap retest rr075 all wf days       : n 873  exp +0.0733 R (R2 bar 0.08)  t +2.69
+  funded gap retest rr075 roll days dropped : n 836  exp +0.0850 R (R2 bar 0.08)  t +3.06
+plan, gap legs skip roll days                2019-24: ≤2mo  19 ≤3mo  47 ≤6mo  77 nothing  12 EV +1278 | 2025-26: ≤2mo  27 ≤3mo  51 ≤6mo  73 nothing  27 EV +2283
+
+== T4 the plan on Lucid Flex 25K (rules partly ASSUMED, see pre-registration)
+LFlex25 eval 1/leg, funded 1                 2019-24: ≤2mo   9 ≤3mo  29 ≤6mo  65 nothing  12 EV +2011 | 2025-26: ≤2mo  20 ≤3mo  29 ≤6mo  51 nothing  49 EV +2123
+LFlex25 eval 2/leg, funded 1                 2019-24: ≤2mo  20 ≤3mo  40 ≤6mo  67 nothing  23 EV +1530 | 2025-26: ≤2mo  20 ≤3mo  37 ≤6mo  56 nothing  44 EV +2629
+LFlex25 eval 3/leg, funded 1                 2019-24: ≤2mo  26 ≤3mo  46 ≤6mo  59 nothing  34 EV  +851 | 2025-26: ≤2mo  12 ≤3mo  24 ≤6mo  32 nothing  68 EV +1209
+LFlex25 eval 4/leg, funded 1                 2019-24: ≤2mo  24 ≤3mo  38 ≤6mo  48 nothing  43 EV  +580 | 2025-26: ≤2mo  12 ≤3mo  27 ≤6mo  32 nothing  68 EV +1402
+LFlex25 eval 2, funded 1, close at +$100     2019-24: ≤2mo   0 ≤3mo   0 ≤6mo   4 nothing  87 EV  -143 | 2025-26: ≤2mo   0 ≤3mo   0 ≤6mo   0 nothing 100 EV  -240

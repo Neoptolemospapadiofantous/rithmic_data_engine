@@ -1,0 +1,71 @@
+
+######## edge kept 50 %
+== 2019-24
+  L0  M · M · C · F (reference)    paid ≤3 mo  29%  ≤6 mo  65%  NEVER   6%  first payout median  4.2 mo  net med $  +946  (153)
+  L1  M · M · C · F+               paid ≤3 mo  29%  ≤6 mo  63%  NEVER   9%  first payout median  4.0 mo  net med $  +974  (153)
+  L2  M+E · M+E · C+E · F+         paid ≤3 mo  18%  ≤6 mo  62%  NEVER  10%  first payout median  4.4 mo  net med $  +755  (153)
+  L3  M · M · W · F+               paid ≤3 mo  29%  ≤6 mo  62%  NEVER  12%  first payout median  3.9 mo  net med $  +841  (153)
+  L4  M · C · W · F+               paid ≤3 mo  31%  ≤6 mo  67%  NEVER   9%  first payout median  3.9 mo  net med $  +877  (153)
+  L5  M · M · M · M                paid ≤3 mo  29%  ≤6 mo  63%  NEVER  16%  first payout median  3.7 mo  net med $ +1204  (153)
+  L6  M · M · C · C                paid ≤3 mo  29%  ≤6 mo  65%  NEVER  10%  first payout median  3.8 mo  net med $ +1224  (153)
+  L7  2 accounts: M · F+           paid ≤3 mo  24%  ≤6 mo  52%  NEVER  22%  first payout median  4.1 mo  net med $  +600  (153)
+  L8  M · M · C · W                paid ≤3 mo  30%  ≤6 mo  69%  NEVER   9%  first payout median  3.7 mo  net med $ +1193  (153)
+  L9  M+E ×4                       paid ≤3 mo  18%  ≤6 mo  51%  NEVER  31%  first payout median  4.3 mo  net med $  +691  (153)
+  L10 M+E · M+E · C+E · W+E        paid ≤3 mo  19%  ≤6 mo  61%  NEVER  13%  first payout median  4.3 mo  net med $  +710  (153)
+== 2025-26
+  L0  M · M · C · F (reference)    paid ≤3 mo  50%  ≤6 mo  78%  NEVER  22%  first payout median  2.7 mo  net med $  +977  (36)
+  L1  M · M · C · F+               paid ≤3 mo  50%  ≤6 mo  78%  NEVER  22%  first payout median  2.7 mo  net med $ +1221  (36)
+  L2  M+E · M+E · C+E · F+         paid ≤3 mo  50%  ≤6 mo  86%  NEVER  14%  first payout median  2.7 mo  net med $  +968  (36)
+  L3  M · M · W · F+               paid ≤3 mo  44%  ≤6 mo  78%  NEVER  22%  first payout median  2.7 mo  net med $ +1219  (36)
+  L4  M · C · W · F+               paid ≤3 mo  53%  ≤6 mo  78%  NEVER  22%  first payout median  2.6 mo  net med $  +897  (36)
+  L5  M · M · M · M                paid ≤3 mo  44%  ≤6 mo  75%  NEVER  25%  first payout median  2.7 mo  net med $ +1163  (36)
+  L6  M · M · C · C                paid ≤3 mo  50%  ≤6 mo  81%  NEVER  19%  first payout median  2.7 mo  net med $ +1324  (36)
+  L7  2 accounts: M · F+           paid ≤3 mo  44%  ≤6 mo  78%  NEVER  22%  first payout median  2.7 mo  net med $  +719  (36)
+  L8  M · M · C · W                paid ≤3 mo  50%  ≤6 mo  78%  NEVER  22%  first payout median  2.7 mo  net med $ +1358  (36)
+  L9  M+E ×4                       paid ≤3 mo  44%  ≤6 mo  75%  NEVER  25%  first payout median  2.7 mo  net med $ +1208  (36)
+  L10 M+E · M+E · C+E · W+E        paid ≤3 mo  50%  ≤6 mo  86%  NEVER  14%  first payout median  2.7 mo  net med $  +905  (36)
+
+######## edge kept 0 %  (zero-edge control)
+== 2019-24
+  L0  M · M · C · F (reference)    paid ≤3 mo  17%  ≤6 mo  43%  NEVER  27%  first payout median  4.8 mo  net med $  +191  (153)
+  L1  M · M · C · F+               paid ≤3 mo  17%  ≤6 mo  43%  NEVER  29%  first payout median  4.7 mo  net med $  +246  (153)
+  L2  M+E · M+E · C+E · F+         paid ≤3 mo  11%  ≤6 mo  42%  NEVER  38%  first payout median  4.7 mo  net med $  -177  (153)
+  L3  M · M · W · F+               paid ≤3 mo  16%  ≤6 mo  41%  NEVER  33%  first payout median  4.8 mo  net med $  -180  (153)
+  L4  M · C · W · F+               paid ≤3 mo  18%  ≤6 mo  48%  NEVER  23%  first payout median  4.8 mo  net med $  -112  (153)
+  L5  M · M · M · M                paid ≤3 mo  16%  ≤6 mo  41%  NEVER  46%  first payout median  3.8 mo  net med $  -206  (153)
+  L6  M · M · C · C                paid ≤3 mo  18%  ≤6 mo  46%  NEVER  34%  first payout median  4.3 mo  net med $  +272  (153)
+  L7  2 accounts: M · F+           paid ≤3 mo  14%  ≤6 mo  33%  NEVER  47%  first payout median  4.8 mo  net med $   +94  (153)
+  L8  M · M · C · W                paid ≤3 mo  17%  ≤6 mo  47%  NEVER  29%  first payout median  4.6 mo  net med $  -180  (153)
+  L9  M+E ×4                       paid ≤3 mo  10%  ≤6 mo  34%  NEVER  54%  first payout median  4.3 mo  net med $  -722  (153)
+  L10 M+E · M+E · C+E · W+E        paid ≤3 mo  11%  ≤6 mo  41%  NEVER  42%  first payout median  4.5 mo  net med $  -227  (153)
+== 2025-26
+  L0  M · M · C · F (reference)    paid ≤3 mo  33%  ≤6 mo  56%  NEVER  44%  first payout median  2.7 mo  net med $  -137  (36)
+  L1  M · M · C · F+               paid ≤3 mo  33%  ≤6 mo  56%  NEVER  44%  first payout median  2.7 mo  net med $  -138  (36)
+  L2  M+E · M+E · C+E · F+         paid ≤3 mo  28%  ≤6 mo  50%  NEVER  50%  first payout median  2.7 mo  net med $  -348  (36)
+  L3  M · M · W · F+               paid ≤3 mo  33%  ≤6 mo  53%  NEVER  47%  first payout median  2.7 mo  net med $  -200  (36)
+  L4  M · C · W · F+               paid ≤3 mo  31%  ≤6 mo  58%  NEVER  42%  first payout median  2.7 mo  net med $  -131  (36)
+  L5  M · M · M · M                paid ≤3 mo  33%  ≤6 mo  39%  NEVER  61%  first payout median  2.3 mo  net med $  -655  (36)
+  L6  M · M · C · C                paid ≤3 mo  33%  ≤6 mo  64%  NEVER  36%  first payout median  2.9 mo  net med $   +35  (36)
+  L7  2 accounts: M · F+           paid ≤3 mo  31%  ≤6 mo  36%  NEVER  64%  first payout median  2.2 mo  net med $  -271  (36)
+  L8  M · M · C · W                paid ≤3 mo  33%  ≤6 mo  58%  NEVER  42%  first payout median  2.7 mo  net med $  -114  (36)
+  L9  M+E ×4                       paid ≤3 mo  31%  ≤6 mo  31%  NEVER  69%  first payout median  2.2 mo  net med $  -632  (36)
+  L10 M+E · M+E · C+E · W+E        paid ≤3 mo  28%  ≤6 mo  56%  NEVER  44%  first payout median  3.0 mo  net med $  -203  (36)
+
+RANKING at 50 % edge by P(never), mean of the two periods:
+  L2  M+E · M+E · C+E · F+         never  10% /  14%  ≤6 mo  62% /  86%   (zero edge never  38% /  50%)
+  L10 M+E · M+E · C+E · W+E        never  13% /  14%  ≤6 mo  61% /  86%   (zero edge never  42% /  44%)
+  L0  M · M · C · F (reference)    never   6% /  22%  ≤6 mo  65% /  78%   (zero edge never  27% /  44%)
+  L6  M · M · C · C                never  10% /  19%  ≤6 mo  65% /  81%   (zero edge never  34% /  36%)
+  L1  M · M · C · F+               never   9% /  22%  ≤6 mo  63% /  78%   (zero edge never  29% /  44%)
+  L4  M · C · W · F+               never   9% /  22%  ≤6 mo  67% /  78%   (zero edge never  23% /  42%)
+  L8  M · M · C · W                never   9% /  22%  ≤6 mo  69% /  78%   (zero edge never  29% /  42%)
+  L3  M · M · W · F+               never  12% /  22%  ≤6 mo  62% /  78%   (zero edge never  33% /  47%)
+  L5  M · M · M · M                never  16% /  25%  ≤6 mo  63% /  75%   (zero edge never  46% /  61%)
+  L7  2 accounts: M · F+           never  22% /  22%  ≤6 mo  52% /  78%   (zero edge never  47% /  64%)
+  L9  M+E ×4                       never  31% /  25%  ≤6 mo  51% /  75%   (zero edge never  54% /  69%)
+
+per-trade (descriptive), $ per MNQ at today's cost, 2010-26: earnings sessions vs others
+  pair     earnings n   88  +31.09   others n  681   +9.18
+  cascade  earnings n  254  +19.08   others n 2068   +9.15
+  weak     earnings n   80  -16.76   others n  744  +35.22
+  gor      earnings n  114   -5.62   others n  891  +13.36

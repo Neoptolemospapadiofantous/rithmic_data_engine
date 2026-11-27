@@ -1,0 +1,74 @@
+SPX 2000-01-03 → 2026-10-23. Entry: short put delta 0.15, 45 DTE, 1 spread at a time, checked at the close.
+
+================ $1 wide (max risk ≈ $100), account $200
+H0 hold to expiry                  n= 214 net=$    101 /yr=$    4 win=93% avg=$  0.5 credit=$   8 worst=$ -95 maxDD=$ 303 months+=93% stops=0 ≥$80 losses=13
+    2000-09                            n=  80 net=$   -114 /yr=$  -11 win=91% avg=$ -1.4 credit=$   8 worst=$ -95 maxDD=$ 303 months+=91% stops=0 ≥$80 losses=6
+    2010-18                            n=  71 net=$    -55 /yr=$   -6 win=93% avg=$ -0.8 credit=$   8 worst=$ -95 maxDD=$ 192 months+=93% stops=0 ≥$80 losses=5
+    2019-26                            n=  62 net=$   -115 /yr=$  -15 win=90% avg=$ -1.8 credit=$   9 worst=$ -94 maxDD=$ 250 months+=90% stops=0 ≥$80 losses=5
+    pessimistic                        n= 212 net=$   -633 /yr=$  -24 win=91% avg=$ -3.0 credit=$   7 worst=$ -96 maxDD=$ 845 months+=91% stops=0 ≥$80 losses=17
+    PASS: net ✓  eras ✗  pessimistic ✗  DD≤$100 ✗  → FAIL
+    P&L by greek: theta $+2,254  delta $+925  gamma $-1,666  vega $+84  residual $-363  costs $-1,134  = $+101
+G1 delta stop 0.30                 n= 267 net=$  -1386 /yr=$  -52 win=67% avg=$ -5.2 credit=$   9 worst=$ -52 maxDD=$1441 months+=69% stops=0 ≥$80 losses=0
+    2000-09                            n= 101 net=$   -669 /yr=$  -68 win=62% avg=$ -6.6 credit=$   9 worst=$ -42 maxDD=$ 726 months+=64% stops=0 ≥$80 losses=0
+    2010-18                            n=  88 net=$   -493 /yr=$  -55 win=67% avg=$ -5.6 credit=$   8 worst=$ -52 maxDD=$ 493 months+=70% stops=0 ≥$80 losses=0
+    2019-26                            n=  75 net=$   -235 /yr=$  -31 win=73% avg=$ -3.1 credit=$   9 worst=$ -50 maxDD=$ 317 months+=74% stops=0 ≥$80 losses=0
+    pessimistic                        n= 290 net=$  -2821 /yr=$ -106 win=61% avg=$ -9.7 credit=$   8 worst=$ -58 maxDD=$2846 months+=63% stops=0 ≥$80 losses=0
+    PASS: net ✗  eras ✗  pessimistic ✗  DD≤$100 ✗  → FAIL
+G2 delta stop + 21 DTE exit        n= 455 net=$  -4135 /yr=$ -155 win=23% avg=$ -9.1 credit=$   8 worst=$ -52 maxDD=$4135 months+=19% stops=0 ≥$80 losses=0
+    2000-09                            n= 170 net=$  -1741 /yr=$ -175 win=21% avg=$-10.2 credit=$   9 worst=$ -52 maxDD=$1744 months+=15% stops=0 ≥$80 losses=0
+    2010-18                            n= 150 net=$  -1295 /yr=$ -145 win=18% avg=$ -8.6 credit=$   8 worst=$ -47 maxDD=$1295 months+=15% stops=0 ≥$80 losses=0
+    2019-26                            n= 132 net=$  -1078 /yr=$ -140 win=33% avg=$ -8.2 credit=$   9 worst=$ -44 maxDD=$1082 months+=29% stops=0 ≥$80 losses=0
+    pessimistic                        n= 463 net=$  -6252 /yr=$ -234 win=6% avg=$-13.5 credit=$   7 worst=$ -58 maxDD=$6252 months+=5% stops=0 ≥$80 losses=0
+    PASS: net ✗  eras ✗  pessimistic ✗  DD≤$100 ✗  → FAIL
+    P&L by greek: theta $+1,974  delta $+556  gamma $-1,404  vega $+30  residual $-469  costs $-4,823  = $-4,135
+G3 delta stop + VIX > realised vol n= 261 net=$  -1210 /yr=$  -45 win=69% avg=$ -4.6 credit=$   9 worst=$ -52 maxDD=$1265 months+=70% stops=0 ≥$80 losses=0
+    2000-09                            n= 100 net=$   -683 /yr=$  -69 win=62% avg=$ -6.8 credit=$   9 worst=$ -52 maxDD=$ 709 months+=62% stops=0 ≥$80 losses=0
+    2010-18                            n=  86 net=$   -387 /yr=$  -43 win=71% avg=$ -4.5 credit=$   8 worst=$ -52 maxDD=$ 387 months+=72% stops=0 ≥$80 losses=0
+    2019-26                            n=  74 net=$   -187 /yr=$  -25 win=74% avg=$ -2.5 credit=$   9 worst=$ -50 maxDD=$ 255 months+=77% stops=0 ≥$80 losses=0
+    pessimistic                        n= 284 net=$  -2708 /yr=$ -102 win=62% avg=$ -9.5 credit=$   7 worst=$ -58 maxDD=$2733 months+=63% stops=0 ≥$80 losses=0
+    PASS: net ✗  eras ✗  pessimistic ✗  DD≤$100 ✗  → FAIL
+G4 G2 + VIX > realised vol         n= 420 net=$  -3666 /yr=$ -138 win=24% avg=$ -8.7 credit=$   8 worst=$ -48 maxDD=$3666 months+=21% stops=0 ≥$80 losses=0
+    2000-09                            n= 155 net=$  -1535 /yr=$ -156 win=22% avg=$ -9.9 credit=$   9 worst=$ -48 maxDD=$1535 months+=19% stops=0 ≥$80 losses=0
+    2010-18                            n= 143 net=$  -1211 /yr=$ -135 win=20% avg=$ -8.5 credit=$   8 worst=$ -47 maxDD=$1211 months+=19% stops=0 ≥$80 losses=0
+    2019-26                            n= 119 net=$   -910 /yr=$ -119 win=30% avg=$ -7.6 credit=$   9 worst=$ -44 maxDD=$ 912 months+=27% stops=0 ≥$80 losses=0
+    pessimistic                        n= 436 net=$  -5949 /yr=$ -223 win=7% avg=$-13.6 credit=$   7 worst=$ -59 maxDD=$5949 months+=6% stops=0 ≥$80 losses=0
+    PASS: net ✗  eras ✗  pessimistic ✗  DD≤$100 ✗  → FAIL
+
+================ $10 wide (max risk ≈ $1000), account $2500
+H0 hold to expiry                  n= 215 net=$   8428 /yr=$  315 win=94% avg=$ 39.2 credit=$  72 worst=$-932 maxDD=$1147 months+=94% stops=0 ≥$80 losses=10
+    2000-09                            n=  80 net=$    949 /yr=$   95 win=91% avg=$ 11.9 credit=$  58 worst=$-912 maxDD=$1147 months+=91% stops=0 ≥$80 losses=6
+    2010-18                            n=  72 net=$     -5 /yr=$   -1 win=92% avg=$ -0.1 credit=$  64 worst=$-945 maxDD=$1579 months+=92% stops=0 ≥$80 losses=6
+    2019-26                            n=  62 net=$    862 /yr=$  111 win=92% avg=$ 13.9 credit=$  97 worst=$-923 maxDD=$2357 months+=92% stops=0 ≥$80 losses=5
+    pessimistic                        n= 215 net=$   5689 /yr=$  212 win=94% avg=$ 26.5 credit=$  67 worst=$-933 maxDD=$1801 months+=94% stops=0 ≥$80 losses=12
+    PASS: net ✓  eras ✗  pessimistic ✓  DD≤$1250 ✓  → FAIL
+    P&L by greek: theta $+16,543  delta $+6,998  gamma $-12,235  vega $+416  residual $-2,153  costs $-1,139  = $+8,428
+G1 delta stop 0.30                 n= 267 net=$   1049 /yr=$   39 win=69% avg=$  3.9 credit=$  76 worst=$-400 maxDD=$1658 months+=71% stops=0 ≥$80 losses=70
+    2000-09                            n= 100 net=$   -488 /yr=$  -49 win=65% avg=$ -4.9 credit=$  64 worst=$-281 maxDD=$1335 months+=68% stops=0 ≥$80 losses=26
+    2010-18                            n=  89 net=$   -122 /yr=$  -14 win=69% avg=$ -1.4 credit=$  67 worst=$-400 maxDD=$ 630 months+=71% stops=0 ≥$80 losses=22
+    2019-26                            n=  75 net=$   1484 /yr=$  193 win=73% avg=$ 19.8 credit=$ 104 worst=$-374 maxDD=$1114 months+=74% stops=0 ≥$80 losses=20
+    pessimistic                        n= 290 net=$  -3536 /yr=$ -132 win=62% avg=$-12.2 credit=$  72 worst=$-423 maxDD=$4708 months+=65% stops=0 ≥$80 losses=98
+    PASS: net ✓  eras ✗  pessimistic ✗  DD≤$1250 ✗  → FAIL
+G2 delta stop + 21 DTE exit        n= 458 net=$   -737 /yr=$  -28 win=69% avg=$ -1.6 credit=$  75 worst=$-351 maxDD=$2540 months+=68% stops=0 ≥$80 losses=101
+    2000-09                            n= 172 net=$  -1731 /yr=$ -174 win=66% avg=$-10.1 credit=$  62 worst=$-327 maxDD=$2334 months+=63% stops=0 ≥$80 losses=40
+    2010-18                            n= 151 net=$    -87 /yr=$  -10 win=74% avg=$ -0.6 credit=$  65 worst=$-351 maxDD=$ 646 months+=73% stops=0 ≥$80 losses=30
+    2019-26                            n= 132 net=$   1138 /yr=$  148 win=68% avg=$  8.6 credit=$ 102 worst=$-283 maxDD=$ 883 months+=69% stops=0 ≥$80 losses=29
+    pessimistic                        n= 473 net=$  -5779 /yr=$ -216 win=65% avg=$-12.2 credit=$  70 worst=$-461 maxDD=$6386 months+=63% stops=0 ≥$80 losses=125
+    PASS: net ✗  eras ✗  pessimistic ✗  DD≤$1250 ✗  → FAIL
+    P&L by greek: theta $+14,619  delta $+3,826  gamma $-9,310  vega $+896  residual $-5,912  costs $-4,855  = $-737
+G3 delta stop + VIX > realised vol n= 260 net=$   2052 /yr=$   77 win=70% avg=$  7.9 credit=$  76 worst=$-374 maxDD=$1299 months+=72% stops=0 ≥$80 losses=65
+    2000-09                            n=  99 net=$   -604 /yr=$  -61 win=65% avg=$ -6.1 credit=$  63 worst=$-327 maxDD=$1299 months+=66% stops=0 ≥$80 losses=27
+    2010-18                            n=  86 net=$    598 /yr=$   67 win=71% avg=$  7.0 credit=$  67 worst=$-280 maxDD=$ 528 months+=72% stops=0 ≥$80 losses=19
+    2019-26                            n=  74 net=$   1785 /yr=$  233 win=74% avg=$ 24.1 credit=$ 104 worst=$-374 maxDD=$1015 months+=77% stops=0 ≥$80 losses=19
+    pessimistic                        n= 284 net=$  -2980 /yr=$ -112 win=63% avg=$-10.5 credit=$  71 worst=$-423 maxDD=$4427 months+=65% stops=0 ≥$80 losses=94
+    PASS: net ✓  eras ✗  pessimistic ✗  DD≤$1250 ✗  → FAIL
+G4 G2 + VIX > realised vol         n= 423 net=$    595 /yr=$   22 win=70% avg=$  1.4 credit=$  74 worst=$-338 maxDD=$1766 months+=69% stops=0 ≥$80 losses=83
+    2000-09                            n= 157 net=$  -1143 /yr=$ -116 win=65% avg=$ -7.3 credit=$  61 worst=$-285 maxDD=$1553 months+=61% stops=0 ≥$80 losses=35
+    2010-18                            n= 144 net=$     73 /yr=$    8 win=74% avg=$  0.5 credit=$  65 worst=$-338 maxDD=$ 766 months+=76% stops=0 ≥$80 losses=26
+    2019-26                            n= 119 net=$   1615 /yr=$  211 win=71% avg=$ 13.6 credit=$ 102 worst=$-283 maxDD=$ 961 months+=71% stops=0 ≥$80 losses=21
+    pessimistic                        n= 444 net=$  -5357 /yr=$ -201 win=64% avg=$-12.1 credit=$  69 worst=$-461 maxDD=$6274 months+=63% stops=0 ≥$80 losses=115
+    PASS: net ✓  eras ✗  pessimistic ✗  DD≤$1250 ✗  → FAIL
+
+== START-DATE LUCK (one spread at a time → which crashes you hold depends on the first entry day)
+$10 wide H0: 22 start days 2000-01-03 … +43 trading days → net min $3,270  median $5,005  max $8,703  negative in 0/22
+$10 wide G3: 22 start days 2000-01-03 … +43 trading days → net min $2,044  median $2,052  max $2,301  negative in 0/22
+$1 wide H0: 22 start days 2000-01-03 … +43 trading days → net min $-332  median $-54  max $266  negative in 14/22

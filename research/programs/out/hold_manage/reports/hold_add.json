@@ -1,0 +1,295 @@
+{
+  "controls": {
+    "claimed": "dir + (time or day)",
+    "day_mean": -60.41596899270173,
+    "day_pct": 1.0,
+    "dir_mean": 3058.8254993724836,
+    "dir_pct": 1.0,
+    "need_pct": 0.99,
+    "real_net": 11993.589285714279,
+    "seeds": 400,
+    "time_mean": 1911.0937694132333,
+    "time_pct": 1.0
+  },
+  "corr": {},
+  "cost": 1.0,
+  "data": {
+    "from": "2010-07-01",
+    "symbol": "NQ",
+    "to": "2026-11-05"
+  },
+  "gates": [
+    {
+      "gate": "screen",
+      "pass": true,
+      "rule": "best variant with >= min_trades nets > 0 after cost"
+    },
+    {
+      "gate": "walk_forward",
+      "pass": true,
+      "rule": ">= 30 out-of-sample trades, net > 0, PF >= 1.05"
+    },
+    {
+      "gate": "controls",
+      "pass": true,
+      "rule": "beats random direction AND (random time or random day) in >= need_pct of seeds"
+    },
+    {
+      "gate": "robustness",
+      "pass": true,
+      "rule": ">= need of the checks, and the latest era positive"
+    },
+    {
+      "gate": "prop_fit",
+      "pass": true,
+      "rule": "break-even eval fee > prop_fee with payouts > 0"
+    }
+  ],
+  "id": "hold_add",
+  "name": "10:00 hold, managed (hold_add)",
+  "oos": {
+    "avg_pts": 28.353638973319807,
+    "gross_pts": 29.353638973319807,
+    "months_positive_pct": 0.366120218579235,
+    "months_positive_pct_2019": 0.5473684210526316,
+    "n": 423,
+    "pf": 2.056551552942373,
+    "t": 3.9756871867832935,
+    "trades_per_year": 25.636363636363637,
+    "years": 16,
+    "years_positive": 12
+  },
+  "prop": [
+    {
+      "be_fee": 7388.507142857137,
+      "evals": 4,
+      "mnq": 2,
+      "paid": 29554.02857142855,
+      "passes": 3,
+      "payouts": 33,
+      "years": 14.718253968253968
+    },
+    {
+      "be_fee": 17276.41190476189,
+      "evals": 3,
+      "mnq": 4,
+      "paid": 51829.23571428568,
+      "passes": 2,
+      "payouts": 44,
+      "years": 14.718253968253968
+    },
+    {
+      "be_fee": 5988.3482142857065,
+      "evals": 8,
+      "mnq": 6,
+      "paid": 47906.78571428565,
+      "passes": 4,
+      "payouts": 40,
+      "years": 14.718253968253968
+    }
+  ],
+  "quick": false,
+  "robust": {
+    "checks": [
+      {
+        "detail": "+0.96 pts/trade, n 145",
+        "name": "era 2010-18",
+        "ok": true,
+        "ran": true
+      },
+      {
+        "detail": "+42.46 pts/trade, n 137",
+        "name": "era 2019-22",
+        "ok": true,
+        "ran": true
+      },
+      {
+        "detail": "+42.82 pts/trade, n 141",
+        "name": "era 2023-26",
+        "ok": true,
+        "ran": true
+      },
+      {
+        "detail": "+11797 pts total",
+        "name": "cost × 1.5",
+        "ok": true,
+        "ran": true
+      },
+      {
+        "detail": "+10145 pts total, n 413",
+        "name": "entry 1 bar late",
+        "ok": true,
+        "ran": true
+      },
+      {
+        "detail": "+1562 pts total, n 333",
+        "name": "confirm on ES",
+        "ok": true,
+        "ran": true
+      },
+      {
+        "detail": "100% of 2",
+        "name": "plateau (variants net > 0)",
+        "ok": true,
+        "ran": true
+      }
+    ],
+    "eras": [
+      {
+        "avg_pts": 0.958669950738903,
+        "era": "2010-18",
+        "n": 145
+      },
+      {
+        "avg_pts": 42.45500521376429,
+        "era": "2019-22",
+        "n": 137
+      },
+      {
+        "avg_pts": 42.82444275582575,
+        "era": "2023-26",
+        "n": 141
+      }
+    ],
+    "need": 5,
+    "ok": 7,
+    "ran": 7,
+    "recent_ok": true
+  },
+  "screen": {
+    "best": "ar=1 s=0.25",
+    "best_avg": 25.555653041563414,
+    "best_t": 4.2338540663355255,
+    "plateau": 1.0,
+    "t_needed": 2.241402727604945,
+    "variants": 2
+  },
+  "seconds": 2.932355222,
+  "spec": {
+    "add_r": "ar",
+    "be_r": "1",
+    "checks": [
+      {
+        "at": "10:00",
+        "dir": "((er(1,45) >= 0.3) * sign(cl(1,1) - cl(1,46)) * ((cl(1,1) - cl(1,46)) * (px - vwap) > 0) * ((cl(1,1) - cl(1,46)) * (px - open) > 0))",
+        "when": "!rollwin && ((er(1,45) >= 0.3) * sign(cl(1,1) - cl(1,46)) * ((cl(1,1) - cl(1,46)) * (px - vwap) > 0) * ((cl(1,1) - cl(1,46)) * (px - open) > 0)) != 0"
+      }
+    ],
+    "confirm": "ES",
+    "control_pct": 0.99,
+    "control_seeds": 400,
+    "flat": "15:55",
+    "id": "hold_add",
+    "max_trades": 1,
+    "min_trades": 100,
+    "name": "10:00 hold, managed (hold_add)",
+    "params": {
+      "ar": [
+        1
+      ],
+      "s": [
+        0.15,
+        0.25
+      ]
+    },
+    "stop": "s*atr",
+    "symbol": "NQ",
+    "target": "50",
+    "why": "Pre-registered 2026-11-12 (research/preregistered/2026-11-12_manage_the_hold.md M2)."
+  },
+  "spec_path": "research/programs/inputs_hold/hold_add.json",
+  "stage_reached": 5,
+  "verdict": "PASS",
+  "walk": {
+    "blind_net": 12116.743749999996,
+    "by_year": [
+      {
+        "n": 11,
+        "net_pts": -71.85446428571368,
+        "year": 2011
+      },
+      {
+        "n": 7,
+        "net_pts": 15.991964285713948,
+        "year": 2012
+      },
+      {
+        "n": 19,
+        "net_pts": -140.375,
+        "year": 2013
+      },
+      {
+        "n": 13,
+        "net_pts": 24.30803571428578,
+        "year": 2014
+      },
+      {
+        "n": 15,
+        "net_pts": -56.416964285715494,
+        "year": 2015
+      },
+      {
+        "n": 38,
+        "net_pts": 15.372321428571468,
+        "year": 2016
+      },
+      {
+        "n": 10,
+        "net_pts": -82.78214285714239,
+        "year": 2017
+      },
+      {
+        "n": 32,
+        "net_pts": 434.7633928571413,
+        "year": 2018
+      },
+      {
+        "n": 39,
+        "net_pts": 527.8526785714312,
+        "year": 2019
+      },
+      {
+        "n": 27,
+        "net_pts": 949.8937499999975,
+        "year": 2020
+      },
+      {
+        "n": 32,
+        "net_pts": 2014.0008928571424,
+        "year": 2021
+      },
+      {
+        "n": 39,
+        "net_pts": 2324.5883928571366,
+        "year": 2022
+      },
+      {
+        "n": 27,
+        "net_pts": 1830.7767857142862,
+        "year": 2023
+      },
+      {
+        "n": 40,
+        "net_pts": 564.2285714285717,
+        "year": 2024
+      },
+      {
+        "n": 37,
+        "net_pts": 532.4955357142862,
+        "year": 2025
+      },
+      {
+        "n": 37,
+        "net_pts": 3110.7455357142862,
+        "year": 2026
+      }
+    ],
+    "hindsight_net": 17948.74107142856,
+    "months_positive": 67,
+    "months_tested": 184,
+    "months_traded": 155,
+    "oos_net": 11993.589285714279,
+    "train_months": 12,
+    "win": 0.2647754137115839
+  }
+}

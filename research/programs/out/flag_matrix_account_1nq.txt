@@ -1,0 +1,24 @@
+
+edge 50 % 2019-24
+  alone    every flag 1 NQ        paid ≤3 mo   0%  ≤6 mo   1%  never  99%  median net $  -361
+  alone    M1 kept 1 NQ           paid ≤3 mo   0%  ≤6 mo   5%  never  92%  median net $  -361
+  M·M·C·F  every flag 1 NQ        paid ≤3 mo  29%  ≤6 mo  63%  never  13%  median net $  +185
+  M·M·C·F  M1 kept 1 NQ           paid ≤3 mo  29%  ≤6 mo  64%  never  10%  median net $  +180
+
+edge 50 % 2025-26
+  alone    every flag 1 NQ        paid ≤3 mo   0%  ≤6 mo   0%  never 100%  median net $  -361
+  alone    M1 kept 1 NQ           paid ≤3 mo   0%  ≤6 mo   0%  never 100%  median net $  -361
+  M·M·C·F  every flag 1 NQ        paid ≤3 mo  43%  ≤6 mo  73%  never  27%  median net $  +141
+  M·M·C·F  M1 kept 1 NQ           paid ≤3 mo  43%  ≤6 mo  73%  never  27%  median net $  +192
+
+edge 0 % 2019-24
+  alone    every flag 1 NQ        paid ≤3 mo   0%  ≤6 mo   0%  never 100%  median net $  -361
+  alone    M1 kept 1 NQ           paid ≤3 mo   0%  ≤6 mo   0%  never 100%  median net $  -361
+  M·M·C·F  every flag 1 NQ        paid ≤3 mo  17%  ≤6 mo  44%  never  37%  median net $  -876
+  M·M·C·F  M1 kept 1 NQ           paid ≤3 mo  17%  ≤6 mo  44%  never  37%  median net $  -537
+
+edge 0 % 2025-26
+  alone    every flag 1 NQ        paid ≤3 mo   0%  ≤6 mo   0%  never 100%  median net $  -361
+  alone    M1 kept 1 NQ           paid ≤3 mo   0%  ≤6 mo   0%  never 100%  median net $  -361
+  M·M·C·F  every flag 1 NQ        paid ≤3 mo  27%  ≤6 mo  50%  never  50%  median net $ -1117
+  M·M·C·F  M1 kept 1 NQ           paid ≤3 mo  27%  ≤6 mo  50%  never  50%  median net $ -1117

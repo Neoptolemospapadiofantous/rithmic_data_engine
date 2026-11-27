@@ -1,0 +1,174 @@
+sessions 20100701 → 20261015 (3842); Nikkei dates 3559 (residual 2980); trades gap retest 1352, 10:00 mom 362, 10:00 gap 495
+
+S1 — gap sign (gap retest: long = up-gap day, short = down-gap day)
+    2011-24:      long n 723 +0.170R  53%       short n 497 +0.070R  41%
+    2025-26:      long n  78 +0.023R  45%       short n  54 +0.059R  41%
+    Welch t (long − short, 2011-24) = +1.39
+
+S2 — prior-day sign × gap (gap retest): rebound = gap against the prior RTH day, news = gap with it
+  gap_retest:
+    2011-24:      news n 611 +0.030R  44%     rebound n 605 +0.224R  51%
+    2025-26:      news n  65 +0.002R  43%     rebound n  67 +0.073R  43%
+    Welch t (news − rebound, 2011-24) = -2.80
+  pdm_gap:
+    2011-24:      news n 223 +0.094R  45%     rebound n 218 +0.372R  54%
+    2025-26:      news n  27 -0.227R  33%     rebound n  24 +0.232R  46%
+    Welch t (news − rebound, 2011-24) = -2.26
+
+S3 — dealer-gamma proxy: RSI-5 of RTH closes at the prior close (< 50 = recent declines = presumed short gamma)
+  gap_retest:
+    2011-24:    rsi<50 n 525 +0.206R  49%     rsi>=50 n 695 +0.071R  47%
+    2025-26:    rsi<50 n  60 -0.009R  40%     rsi>=50 n  72 +0.077R  46%
+    Welch t (rsi<50 − rsi>=50, 2011-24) = +1.89
+  pdm_mom:
+    2011-24:    rsi<50 n 118 +0.154R  43%     rsi>=50 n 191 +0.185R  46%
+    2025-26:    rsi<50 n  17 +0.365R  47%     rsi>=50 n  36 +0.636R  61%
+    Welch t (rsi<50 − rsi>=50, 2011-24) = -0.20
+  pdm_gap:
+    2011-24:    rsi<50 n 202 +0.352R  53%     rsi>=50 n 242 +0.124R  47%
+    2025-26:    rsi<50 n  23 -0.119R  35%     rsi>=50 n  28 +0.078R  43%
+    Welch t (rsi<50 − rsi>=50, 2011-24) = +1.84
+
+S4 — illiquidity: prior-day Amihud (|RTH return| / RTH volume) above its trailing 20-day median
+  gap_retest:
+    2011-24:     illiq n 552 +0.088R  46%      liquid n 668 +0.163R  49%
+    2025-26:     illiq n  62 +0.081R  45%      liquid n  70 -0.001R  41%
+    Welch t (illiq − liquid, 2011-24) = -1.07
+  pdm_mom:
+    2011-24:     illiq n 150 +0.230R  46%      liquid n 159 +0.120R  43%
+    2025-26:     illiq n  26 +0.606R  62%      liquid n  27 +0.494R  52%
+    Welch t (illiq − liquid, 2011-24) = +0.71
+  pdm_gap:
+    2011-24:     illiq n 199 +0.295R  52%      liquid n 245 +0.174R  47%
+    2025-26:     illiq n  25 +0.109R  44%      liquid n  26 -0.127R  35%
+    Welch t (illiq − liquid, 2011-24) = +0.98
+
+S5 — Nikkei residual vs raw (gap retest; |x| < 0.3 ATR = flat; residual = Nikkei session − β·prior US close-to-close, β rolling 250 d)
+  raw (same days as the residual is defined):
+    2011-24:     agree n 482 +0.182R  49%    disagree n 204 +0.098R  47%        flat n 403 +0.130R  49%
+    2025-26:     agree n  63 +0.160R  46%    disagree n  19 -0.095R  37%        flat n  50 -0.066R  42%
+    Welch t (agree − disagree, 2011-24) = +0.82
+  residual, |res| ≥ 0.3:
+    2011-24:     agree n 479 +0.185R  49%    disagree n 203 +0.056R  45%        flat n 407 +0.147R  50%
+    2025-26:     agree n  63 +0.112R  44%    disagree n  19 -0.253R  32%        flat n  50 +0.055R  46%
+    Welch t (agree − disagree, 2011-24) = +1.28
+  residual, any size:
+    2011-24:     agree n 695 +0.190R  50%    disagree n 394 +0.071R  46%        flat n   0      —
+    2025-26:     agree n  86 +0.126R  47%    disagree n  46 -0.126R  37%        flat n   0      —
+    Welch t (agree − disagree, 2011-24) = +1.56
+    β (Nikkei on prior US close-to-close, ATR units): median -0.03, range -0.15..0.07
+  raw Nikkei agree, split by whether the US day before was with (echo) or against the Nikkei sign:
+    2011-24:      echo n 221 +0.099R  44%         own n 277 +0.237R  52%
+    2025-26:      echo n  32 +0.477R  62%         own n  31 -0.167R  29%
+    Welch t (echo − own, 2011-24) = -1.25
+
+S6 — Tokyo-open hour: NQ 20:00→21:00 ET of the prior evening (|move| < 0.1 ATR = flat), same days as the Nikkei raw gate
+  Tokyo hour:
+    2011-24:     agree n 218 +0.212R  50%    disagree n 112 +0.087R  44%        flat n 783 +0.135R  49%
+    2025-26:     agree n  33 -0.281R  30%    disagree n  14 +0.088R  43%        flat n  85 +0.154R  48%
+    Welch t (agree − disagree, 2011-24) = +0.85
+  Nikkei raw on the same days:
+    2011-24:     agree n 489 +0.187R  49%    disagree n 209 +0.079R  46%        flat n 415 +0.130R  48%
+    2025-26:     agree n  63 +0.160R  46%    disagree n  19 -0.095R  37%        flat n  50 -0.066R  42%
+    Welch t (agree − disagree, 2011-24) = +1.08
+  Tokyo-hour agree AND Nikkei agree vs Nikkei agree alone:
+    2011-24:      both n 139 +0.284R  53%     nk_only n 350 +0.148R  48%
+    2025-26:      both n  19 -0.316R  37%     nk_only n  44 +0.366R  50%
+    Welch t (both − nk_only, 2011-24) = +1.09
+
+S7 — overnight gap → day-session REVERSAL base rate (fade the gap, pts after 1-pt cost; gap in ATR units)
+  fade up-gap 0.1-0.3 ATR → 15:55              2010-18 n 373   -0.4 2019-24 n 244  -13.0 2025-26 n  63   +0.4 | 2010-24 t -1.43
+  fade down-gap 0.1-0.3 ATR → 15:55            2010-18 n 303   -3.5 2019-24 n 205   -1.2 2025-26 n  40  -12.1 | 2010-24 t -0.60
+  fade up-gap 0.3-0.6 ATR → 15:55              2010-18 n 361   -2.1 2019-24 n 256  -10.4 2025-26 n  43  +23.9 | 2010-24 t -1.47
+  fade down-gap 0.3-0.6 ATR → 15:55            2010-18 n 226   -1.4 2019-24 n 165   +1.5 2025-26 n  34  -31.1 | 2010-24 t -0.04
+  fade up-gap 0.6-∞ ATR → 15:55                2010-18 n 182   -4.3 2019-24 n 174   -4.8 2025-26 n  43  +61.4 | 2010-24 t -0.79
+  fade down-gap 0.6-∞ ATR → 15:55              2010-18 n 165  +10.0 2019-24 n 147   -9.6 2025-26 n  37  +86.1 | 2010-24 t +0.11
+  fade up-gap 0.1-0.3 ATR → 10:00              2010-18 n 373   +0.8 2019-24 n 244   -1.9 2025-26 n  63   -2.8 | 2010-24 t -0.17
+  fade down-gap 0.1-0.3 ATR → 10:00            2010-18 n 303   -0.3 2019-24 n 205   +7.0 2025-26 n  40  -24.1 | 2010-24 t +1.44
+  fade up-gap 0.3-0.6 ATR → 10:00              2010-18 n 361   -1.0 2019-24 n 256   -3.0 2025-26 n  43  +17.7 | 2010-24 t -1.21
+  fade down-gap 0.3-0.6 ATR → 10:00            2010-18 n 226   -0.1 2019-24 n 165   +1.2 2025-26 n  34  -22.2 | 2010-24 t +0.22
+  fade up-gap 0.6-∞ ATR → 10:00                2010-18 n 182   -1.8 2019-24 n 174   -0.0 2025-26 n  43   -8.1 | 2010-24 t -0.45
+  fade down-gap 0.6-∞ ATR → 10:00              2010-18 n 165   +3.2 2019-24 n 147   +2.2 2025-26 n  37  +39.3 | 2010-24 t +0.85
+
+S8 — gamma-gated close momentum: side = sign(prior 16:00 close → 10:00), hold 15:30 → 15:55 (pts after 1-pt cost)
+  all days                                     2010-18 n2045   -1.0 2019-24 n1471   -1.3 2025-26 n 313   -1.7 | 2010-24 t -2.67
+      random-direction control (2010-24): 39 % of twins below the real mean
+  RSI5 < 50                                    2010-18 n 800   -0.5 2019-24 n 566   -1.1 2025-26 n 126   +6.2 | 2010-24 t -0.92
+      random-direction control (2010-24): 61 % of twins below the real mean
+  VIX ≥ 20                                     2010-18 n 388   -1.5 2019-24 n 604   -0.3 2025-26 n  81   -1.2 | 2010-24 t -0.60
+      random-direction control (2010-24): 62 % of twins below the real mean
+  RSI5 < 50 and VIX ≥ 20                       2010-18 n 229   -0.8 2019-24 n 308   -0.2 2025-26 n  60   +8.3 | 2010-24 t -0.26
+      random-direction control (2010-24): 61 % of twins below the real mean
+  |gap| ≥ 0.3 ATR                              2010-18 n 930   -1.3 2019-24 n 741   -0.4 2025-26 n 157   -2.5 | 2010-24 t -1.36
+      random-direction control (2010-24): 56 % of twins below the real mean
+
+S9 — S8 long side only (first-half-hour return positive)
+  all days (long only)                         2010-18 n1102   -1.1 2019-24 n 835   -2.4 2025-26 n 168   +2.7 | 2010-24 t -3.06
+      random-direction control (2010-24): 11 %
+  RSI5 < 50 (long only)                        2010-18 n 453   -0.8 2019-24 n 322   -2.9 2025-26 n  72   +7.5 | 2010-24 t -1.71
+      random-direction control (2010-24): 26 %
+  VIX ≥ 20 (long only)                         2010-18 n 209   -0.8 2019-24 n 344   -1.4 2025-26 n  46  +10.0 | 2010-24 t -0.78
+      random-direction control (2010-24): 42 %
+  RSI5 < 50 and VIX ≥ 20 (long only)           2010-18 n 125   -0.0 2019-24 n 175   -1.6 2025-26 n  36  +14.8 | 2010-24 t -0.42
+      random-direction control (2010-24): 48 %
+  |gap| ≥ 0.3 ATR (long only)                  2010-18 n 531   -0.8 2019-24 n 430   +0.6 2025-26 n  85   +1.7 | 2010-24 t -0.19
+      random-direction control (2010-24): 88 %
+
+S10 — VIX-spike next-day premium, day-session share only: VIX_t − EWMA(0.3) ≥ cutoff → long NEXT session 09:30→15:55 (pts after cost)
+  VIX spike ≥ 2.0 → next-day long              2010-18 n 132   +6.0 2019-24 n 122  +17.0 2025-26 n  32 +169.1 | 2010-24 t +1.35
+      random-direction control (2010-24): 92 %
+      149 of 286 signal days are also weak-close × VIX ≥ 20 days
+     … excluding those                         2010-18 n  69   -1.4 2019-24 n  55  +31.5 2025-26 n  13  +55.7 | 2010-24 t +1.40
+  VIX spike ≥ 3.0 → next-day long              2010-18 n  69  +14.7 2019-24 n  68  +24.2 2025-26 n  15 +243.6 | 2010-24 t +1.75
+      random-direction control (2010-24): 97 %
+      98 of 152 signal days are also weak-close × VIX ≥ 20 days
+     … excluding those                         2010-18 n  29   +7.9 2019-24 n  19  +72.1 2025-26 n   6  -12.8 | 2010-24 t +2.16
+  VIX spike ≥ 4.0 → next-day long              2010-18 n  36  +16.7 2019-24 n  41  +40.5 2025-26 n   9 +264.4 | 2010-24 t +2.03
+      random-direction control (2010-24): 99 %
+      56 of 86 signal days are also weak-close × VIX ≥ 20 days
+     … excluding those                         2010-18 n  14  +20.4 2019-24 n  12  +92.1 2025-26 n   4 -103.7 | 2010-24 t +2.35
+
+S11 — daily index reversal, day-session share: MAC(5) = 4r1+3r2+2r3+r4 of RTH-close returns; trade AGAINST its sign 09:30→15:55
+  both sides                                   2010-18 n2051   -0.3 2019-24 n1472   +1.9 2025-26 n 313   +7.2 | 2010-24 t +0.36
+      random-direction control (2010-24): 79 %
+  long after down-weeks                        2010-18 n 808   +1.0 2019-24 n 589   +5.9 2025-26 n 123  +12.9 | 2010-24 t +1.02
+      random-direction control (2010-24): 91 %
+  SHORT after up-weeks                         2010-18 n1243   -1.2 2019-24 n 883   -0.8 2025-26 n 190   +3.4 | 2010-24 t -0.52
+      random-direction control (2010-24): 47 %
+  both, |MAC| ≥ 2 % (strong weeks)             2010-18 n1423   -0.7 2019-24 n1159   +4.2 2025-26 n 221  +15.2 | 2010-24 t +0.74
+      random-direction control (2010-24): 90 %
+  SHORT, MAC ≥ 2 %                             2010-18 n 892   -1.3 2019-24 n 714   -1.4 2025-26 n 135  +12.1 | 2010-24 t -0.59
+      random-direction control (2010-24): 46 %
+  lag-1 only (Hu-Jin-Wang asymmetry): fade yesterday, split by yesterday's sign
+  long after a DOWN day                        2010-18 n 903   +0.2 2019-24 n 637   +8.8 2025-26 n 138  +48.0 | 2010-24 t +1.39
+      random-direction control (2010-24): 97 %
+  short after an UP day                        2010-18 n1141   -1.7 2019-24 n 833   +1.9 2025-26 n 175  +32.6 | 2010-24 t -0.08
+      random-direction control (2010-24): 68 %
+
+S12 — same-half-hour periodicity: sign of half-hour k one day ago (lag 1) / mean of 1-5 days ago (lag 1-5) → trade half-hour k today (pts after cost)
+  lag 1:
+  half-hour 0570: 09:30 → +30                  2010-18 n2034   -1.2 2019-24 n1469   -5.5 2025-26 n 313   +2.1 | 2010-24 t -4.33
+  half-hour 0600: 10:00 → +30                  2010-18 n2029   -1.3 2019-24 n1469   -1.5 2025-26 n 313   +0.7 | 2010-24 t -2.47
+  half-hour 0630: 10:30 → +30                  2010-18 n2029   -1.3 2019-24 n1466   +0.2 2025-26 n 313   -1.7 | 2010-24 t -1.32
+  half-hour 0660: 11:00 → +30                  2010-18 n2031   -0.7 2019-24 n1467   -0.9 2025-26 n 311   -3.0 | 2010-24 t -1.87
+  half-hour 0690: 11:30 → +30                  2010-18 n2033   -1.2 2019-24 n1469   +0.2 2025-26 n 311   -2.4 | 2010-24 t -1.43
+  half-hour 0720: 12:00 → +30                  2010-18 n2003   -1.2 2019-24 n1466   -1.5 2025-26 n 313   -1.7 | 2010-24 t -3.51
+  half-hour 0750: 12:30 → +30                  2010-18 n2007   -0.9 2019-24 n1461   -0.4 2025-26 n 312   +2.0 | 2010-24 t -2.00
+  half-hour 0780: 13:00 → +30                  2010-18 n2022   -1.0 2019-24 n1464   +0.1 2025-26 n 310  -10.4 | 2010-24 t -1.54
+  half-hour 0810: 13:30 → +30                  2010-18 n2008   -1.2 2019-24 n1461   -0.4 2025-26 n 312   -2.9 | 2010-24 t -2.49
+  half-hour 0840: 14:00 → +30                  2010-18 n2018   -1.1 2019-24 n1465   -1.0 2025-26 n 313   +0.3 | 2010-24 t -2.67
+  half-hour 0870: 14:30 → +30                  2010-18 n2013   -1.0 2019-24 n1464   -0.4 2025-26 n 311   -0.0 | 2010-24 t -1.85
+  half-hour 0900: 15:00 → +30                  2010-18 n2024   -1.4 2019-24 n1461   -1.3 2025-26 n 312   -6.8 | 2010-24 t -3.49
+  lag 1-5:
+  half-hour 0570: 09:30 → +30                  2010-18 n2047   -1.1 2019-24 n1469   -3.8 2025-26 n 313   -3.0 | 2010-24 t -3.23
+  half-hour 0600: 10:00 → +30                  2010-18 n2044   -1.2 2019-24 n1469   -0.9 2025-26 n 312   +5.2 | 2010-24 t -1.83
+  half-hour 0630: 10:30 → +30                  2010-18 n2046   -1.4 2019-24 n1471   +0.7 2025-26 n 313   -2.8 | 2010-24 t -1.05
+  half-hour 0660: 11:00 → +30                  2010-18 n2039   -0.9 2019-24 n1468   -2.0 2025-26 n 313   -4.2 | 2010-24 t -3.09
+  half-hour 0690: 11:30 → +30                  2010-18 n2033   -0.9 2019-24 n1470   -1.9 2025-26 n 313   -0.9 | 2010-24 t -3.34
+  half-hour 0720: 12:00 → +30                  2010-18 n2031   -1.0 2019-24 n1468   +0.3 2025-26 n 313   -5.4 | 2010-24 t -1.12
+  half-hour 0750: 12:30 → +30                  2010-18 n2032   -1.0 2019-24 n1471   -1.7 2025-26 n 312   -1.7 | 2010-24 t -3.72
+  half-hour 0780: 13:00 → +30                  2010-18 n2033   -1.1 2019-24 n1469   -1.7 2025-26 n 313   -4.3 | 2010-24 t -3.86
+  half-hour 0810: 13:30 → +30                  2010-18 n2031   -1.3 2019-24 n1467   +0.5 2025-26 n 313   +1.3 | 2010-24 t -1.52
+  half-hour 0840: 14:00 → +30                  2010-18 n2035   -1.2 2019-24 n1469   -0.2 2025-26 n 313   +0.8 | 2010-24 t -1.91
+  half-hour 0870: 14:30 → +30                  2010-18 n2038   -1.1 2019-24 n1469   -0.4 2025-26 n 313   -2.5 | 2010-24 t -1.98
+  half-hour 0900: 15:00 → +30                  2010-18 n2021   -1.5 2019-24 n1472   -0.8 2025-26 n 313   -7.3 | 2010-24 t -3.08

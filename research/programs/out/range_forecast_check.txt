@@ -1,0 +1,13 @@
+range_forecast_check.py — addendum of research/preregistered/2026-11-11_implied_vol_forecast.md. Read-only.
+
+judge 2019-01 → 2026-11, 1924 sessions, yearly refit; mean range 245 pts
+  ATR14 yardstick        : R² 0.347 | mean absolute error   83.5 pts | median forecast/actual 1.08
+  HAR on range           : R² 0.421 | mean absolute error   77.2 pts | median forecast/actual 0.99
+  HAR on range + VIX9D   : R² 0.462 | mean absolute error   74.6 pts | median forecast/actual 0.97
+  error saved vs ATR14: +8.9 pts per session (t +5.21) | vs HAR alone: +2.5 pts (t +3.12)
+  bands: 25-75 % band holds 51% of sessions (target 50) | 10-90 % band holds 81% (target 80)
+  2019-22: error saved vs ATR14 +6.5 pts (t +4.24); 50 % band holds 51%, 80 % band 80%
+  2023-26: error saved vs ATR14 +11.3 pts (t +3.68); 50 % band holds 51%, 80 % band 82%
+  2025-26: error saved vs ATR14 +17.8 pts (t +3.09); 50 % band holds 50%, 80 % band 81%
+  full-sample fit (for reference): const -3.8998 h1 +0.1150 h5 +0.2749 h22 +0.0795 log VIX9D +0.5586 | residual quantiles 10/25/75/90: -0.484 -0.274 +0.252 +0.508
+VERDICT: SHOW IT on /flags

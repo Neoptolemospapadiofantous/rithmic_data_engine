@@ -1,0 +1,50 @@
+M_OPEN (09:30): R² in-sample 2010-18 0.220, OUT-OF-SAMPLE 2019-26 0.184 (n 1785); top-tercile cut 0.99 × ATR
+M_EVE (16:00 → next day): R² in-sample 2010-18 0.161, OUT-OF-SAMPLE 2019-26 0.134 (n 1785); top-tercile cut 0.98 × ATR
+
+G1 GATE — per trade, forecast-BIG days (top tercile) vs the rest
+  FLAGS         2010-18: BIG +0.436 (n 266)  rest +0.119 (n 479)  diff +0.317
+  FLAGS         2019-22: BIG -0.014 (n 146)  rest +0.673 (n 228)  diff -0.687
+  FLAGS         2023-26: BIG +0.084 (n 128)  rest +0.465 (n 187)  diff -0.382
+  FLAGS         2019-26 diff -0.548, one-sided p 0.9908 → FAIL
+  PAIR          2010-18: BIG +0.071 (n 141)  rest -0.039 (n 223)  diff +0.110
+  PAIR          2019-22: BIG +0.193 (n 101)  rest +0.154 (n 169)  diff +0.039
+  PAIR          2023-26: BIG +0.105 (n 82)  rest +0.320 (n 140)  diff -0.215
+  PAIR          2019-26 diff -0.076, one-sided p 0.8658 → FAIL
+  CASCADE       2010-18: BIG +0.184 (n 409)  rest -0.050 (n 674)  diff +0.234
+  CASCADE       2019-22: BIG +0.158 (n 277)  rest +0.202 (n 390)  diff -0.044
+  CASCADE       2023-26: BIG +0.047 (n 244)  rest +0.167 (n 325)  diff -0.120
+  CASCADE       2019-26 diff -0.080, one-sided p 0.8618 → FAIL
+  GOR           2010-18: BIG +0.066 (n 95)  rest +0.059 (n 152)  diff +0.007
+  GOR           2019-22: BIG +0.039 (n 176)  rest +0.083 (n 242)  diff -0.044
+  GOR           2023-26: BIG +0.106 (n 147)  rest +0.068 (n 193)  diff +0.037
+  GOR           2019-26 diff -0.007, one-sided p 0.5046 → FAIL
+  WEAK          2010-18: BIG +0.314 (n 234)  rest -0.263 (n 139)  diff +0.577
+  WEAK          2019-22: BIG +0.477 (n 168)  rest +0.350 (n 100)  diff +0.127
+  WEAK          2023-26: BIG +0.301 (n 108)  rest +0.455 (n 73)  diff -0.154
+  WEAK          2019-26 diff +0.014, one-sided p 0.3288 → FAIL
+  HOLD ($/MNQ)  2010-18: BIG +11.752 (n 362)  rest +4.406 (n 84)  diff +7.346
+  HOLD ($/MNQ)  2019-22: BIG +55.028 (n 217)  rest +100.479 (n 97)  diff -45.451
+  HOLD ($/MNQ)  2023-26: BIG +117.481 (n 153)  rest +111.494 (n 35)  diff +5.986
+  HOLD ($/MNQ)  2019-26 diff -22.547, one-sided p 0.6284 → FAIL
+
+G2 SIZE BY THE FORECAST — Lucid Flex 50K (50 % add-on, DLL on, fee $90.20)
+  edge 50 % 2019-24:
+    L8 M·M·C·W fixed       paid ≤3 mo  30%  ≤6 mo  69%  never   9%  median net $  +472
+    L8 M·M·C·W scaled      paid ≤3 mo  29%  ≤6 mo  70%  never   7%  median net $  +721
+    M·M·C·H(2) fixed       paid ≤3 mo  33%  ≤6 mo  71%  never  10%  median net $  +468
+    M·M·C·H(2) scaled      paid ≤3 mo  31%  ≤6 mo  72%  never   8%  median net $  +721
+  edge 50 % 2025-26:
+    L8 M·M·C·W fixed       paid ≤3 mo  43%  ≤6 mo  73%  never  27%  median net $  +753
+    L8 M·M·C·W scaled      paid ≤3 mo  37%  ≤6 mo  70%  never  30%  median net $  +191
+    M·M·C·H(2) fixed       paid ≤3 mo  47%  ≤6 mo  83%  never  17%  median net $  +658
+    M·M·C·H(2) scaled      paid ≤3 mo  37%  ≤6 mo  80%  never  20%  median net $  +399
+  edge 0 % 2019-24:
+    L8 M·M·C·W fixed       paid ≤3 mo  17%  ≤6 mo  47%  never  29%  median net $  -856
+    L8 M·M·C·W scaled      paid ≤3 mo  18%  ≤6 mo  52%  never  22%  median net $  -413
+    M·M·C·H(2) fixed       paid ≤3 mo  21%  ≤6 mo  52%  never  27%  median net $  -654
+    M·M·C·H(2) scaled      paid ≤3 mo  21%  ≤6 mo  54%  never  28%  median net $  -490
+  edge 0 % 2025-26:
+    L8 M·M·C·W fixed       paid ≤3 mo  27%  ≤6 mo  53%  never  47%  median net $  -921
+    L8 M·M·C·W scaled      paid ≤3 mo  37%  ≤6 mo  60%  never  40%  median net $  -665
+    M·M·C·H(2) fixed       paid ≤3 mo  27%  ≤6 mo  57%  never  43%  median net $  -784
+    M·M·C·H(2) scaled      paid ≤3 mo  37%  ≤6 mo  60%  never  40%  median net $  -618

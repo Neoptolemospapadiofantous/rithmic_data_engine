@@ -1,0 +1,24 @@
+##### NQ LONDON
+  NQ LONDON G1 1.5R: n 1364 (80/yr) net R/trade -0.376 t -10.49 PF 0.56 win 41% | -12.8 pts/trade at today's size | 2010-18 -0.609 (n 781) 2019-22 -0.117 (n 327) 2023-26 +0.002 (n 256)
+      fake-level net R/trade -0.387 (n 2465); real − fake per session -0.0095 R, p 0.7330
+  NQ LONDON G1 2.0R: n 1344 (79/yr) net R/trade -0.409 t -10.07 PF 0.57 win 34% | -14.0 pts/trade at today's size | 2010-18 -0.646 (n 768) 2019-22 -0.143 (n 322) 2023-26 -0.027 (n 254)
+      fake-level net R/trade -0.433 (n 2439); real − fake per session -0.0055 R, p 0.6168
+  NQ LONDON G2 1.5R: n 708 (42/yr) net R/trade -0.350 t -6.98 PF 0.58 win 43% | -12.1 pts/trade at today's size | 2010-18 -0.536 (n 412) 2019-22 -0.164 (n 154) 2023-26 -0.011 (n 142)
+      fake-level net R/trade -0.439 (n 1387); real − fake per session +0.0151 R, p 0.1025
+  NQ LONDON G2 2.0R: n 705 (41/yr) net R/trade -0.343 t -6.01 PF 0.63 win 37% | -11.5 pts/trade at today's size | 2010-18 -0.519 (n 410) 2019-22 -0.133 (n 154) 2023-26 -0.060 (n 141)
+      fake-level net R/trade -0.463 (n 1376); real − fake per session +0.0202 R, p 0.0712
+  NQ LONDON ALL 1.5R: n 7530 (443/yr) net R/trade -0.457 t -29.48 PF 0.50 win 39% | -13.5 pts/trade at today's size | 2010-18 -0.726 (n 3972) 2019-22 -0.170 (n 1957) 2023-26 -0.139 (n 1601)
+  NQ LONDON ALL 2.0R: n 7506 (442/yr) net R/trade -0.465 t -26.45 PF 0.54 win 33% | -14.0 pts/trade at today's size | 2010-18 -0.763 (n 3959) 2019-22 -0.159 (n 1955) 2023-26 -0.096 (n 1592)
+##### ES LONDON
+  ES LONDON G1 1.5R: n 1815 (107/yr) net R/trade -0.349 t -11.45 PF 0.58 win 41% | -14.3 pts/trade at today's size | 2010-18 -0.432 (n 1031) 2019-22 -0.221 (n 460) 2023-26 -0.264 (n 324)
+  ES LONDON G1 2.0R: n 1783 (105/yr) net R/trade -0.380 t -10.94 PF 0.59 win 34% | -15.8 pts/trade at today's size | 2010-18 -0.467 (n 1012) 2019-22 -0.262 (n 448) 2023-26 -0.271 (n 323)
+  ES LONDON G2 1.5R: n 983 (58/yr) net R/trade -0.423 t -10.31 PF 0.51 win 38% | -18.0 pts/trade at today's size | 2010-18 -0.521 (n 559) 2019-22 -0.300 (n 274) 2023-26 -0.284 (n 150)
+  ES LONDON G2 2.0R: n 978 (58/yr) net R/trade -0.444 t -9.58 PF 0.54 win 32% | -19.2 pts/trade at today's size | 2010-18 -0.552 (n 557) 2019-22 -0.337 (n 273) 2023-26 -0.232 (n 148)
+  ES LONDON ALL 1.5R: n 7667 (451/yr) net R/trade -0.435 t -28.82 PF 0.51 win 39% | -15.4 pts/trade at today's size | 2010-18 -0.602 (n 4105) 2019-22 -0.244 (n 1958) 2023-26 -0.241 (n 1604)
+  ES LONDON ALL 2.0R: n 7649 (450/yr) net R/trade -0.455 t -26.61 PF 0.54 win 33% | -16.1 pts/trade at today's size | 2010-18 -0.642 (n 4097) 2019-22 -0.243 (n 1952) 2023-26 -0.236 (n 1600)
+
+VERDICT LONDON (NQ cells; ES confirmation = ES 2019-26 net R > 0)
+  G1 1.5R: FAIL (eras [-0.609, -0.117, 0.002], t -10.49, PF 0.56, 80/yr, control p 0.7330, ES 2019-26 -0.239)
+  G1 2.0R: FAIL (eras [-0.646, -0.143, -0.027], t -10.07, PF 0.57, 79/yr, control p 0.6168, ES 2019-26 -0.266)
+  G2 1.5R: FAIL (eras [-0.536, -0.164, -0.011], t -6.98, PF 0.58, 42/yr, control p 0.1025, ES 2019-26 -0.295)
+  G2 2.0R: FAIL (eras [-0.519, -0.133, -0.06], t -6.01, PF 0.63, 41/yr, control p 0.0712, ES 2019-26 -0.300)

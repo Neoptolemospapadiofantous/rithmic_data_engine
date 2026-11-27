@@ -1,0 +1,33 @@
+{
+ "symbol": "NQ",
+ "confirm": "ES",
+ "cost": {
+  "NQ": 0.25,
+  "ES": 0.1
+ },
+ "to": "2024-12-31",
+ "max_trades": 1,
+ "flat": "15:55",
+ "stop": "sk*atr",
+ "target": "0.1/sk",
+ "id": "mac_vixcrush",
+ "name": "VIX crushed yesterday \u2192 long",
+ "why": "vol-control funds re-lever after a vol drop",
+ "params": {
+  "k": [
+   0.05,
+   0.08
+  ],
+  "sk": [
+   0.2,
+   0.3
+  ]
+ },
+ "checks": [
+  {
+   "at": "09:30",
+   "when": "vixc1 <= -k",
+   "dir": "1"
+  }
+ ]
+}

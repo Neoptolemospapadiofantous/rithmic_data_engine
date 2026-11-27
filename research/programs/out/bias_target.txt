@@ -1,0 +1,87 @@
+decision rows 84,634 over 3,847 days (20100701 → 20261105)
+  30m 2015 done
+  30m 2016 done
+  30m 2017 done
+  30m 2018 done
+  30m 2019 done
+  30m 2020 done
+  30m 2021 done
+  30m 2022 done
+  30m 2023 done
+  30m 2024 done
+  30m 2025 done
+  30m 2026 done
+
+[30m] calibration (test years 2015-26): predicted bin → n, mean p, realised up-rate, mean signed fwd move (pts)
+                  n      p     up    fwd
+bin                                     
+(0.0, 0.4]       83  0.384  0.554  2.527
+(0.4, 0.45]    1011  0.436  0.524 -0.667
+(0.45, 0.48]   4571  0.469  0.504 -0.257
+(0.48, 0.5]    8779  0.491  0.508 -0.018
+(0.5, 0.52]   15389  0.511  0.520  0.187
+(0.52, 0.55]  23907  0.533  0.527 -0.093
+(0.55, 0.6]    6547  0.565  0.543  0.925
+(0.6, 1.0]      477  0.619  0.585  3.689
+  60m 2015 done
+  60m 2016 done
+  60m 2017 done
+  60m 2018 done
+  60m 2019 done
+  60m 2020 done
+  60m 2021 done
+  60m 2022 done
+  60m 2023 done
+  60m 2024 done
+  60m 2025 done
+  60m 2026 done
+
+[60m] calibration (test years 2015-26): predicted bin → n, mean p, realised up-rate, mean signed fwd move (pts)
+                  n      p     up    fwd
+bin                                     
+(0.0, 0.4]      657  0.372  0.510  1.505
+(0.4, 0.45]    2569  0.431  0.510 -0.624
+(0.45, 0.48]   4661  0.467  0.506 -1.676
+(0.48, 0.5]    6241  0.491  0.532  0.379
+(0.5, 0.52]   10240  0.511  0.522  0.626
+(0.52, 0.55]  18411  0.535  0.531 -0.025
+(0.55, 0.6]   14316  0.569  0.547  0.885
+(0.6, 1.0]     3669  0.631  0.560 -0.238
+  close 2015 done
+  close 2016 done
+  close 2017 done
+  close 2018 done
+  close 2019 done
+  close 2020 done
+  close 2021 done
+  close 2022 done
+  close 2023 done
+  close 2024 done
+  close 2025 done
+  close 2026 done
+
+[close] calibration (test years 2015-26): predicted bin → n, mean p, realised up-rate, mean signed fwd move (pts)
+                  n      p     up    fwd
+bin                                     
+(0.0, 0.4]     2586  0.351  0.540 -4.341
+(0.4, 0.45]    4186  0.429  0.550  0.755
+(0.45, 0.48]   4652  0.466  0.563  1.319
+(0.48, 0.5]    4967  0.490  0.560  2.099
+(0.5, 0.52]    6857  0.511  0.546  1.545
+(0.52, 0.55]  12448  0.535  0.520  0.030
+(0.55, 0.6]   13562  0.572  0.538  0.977
+(0.6, 1.0]    11506  0.656  0.566  1.113
+logistic coefficients (all years, to-close, standardized): mv_open +0.205, gap +0.190, pdl -0.100, volr +0.048, tod -0.041, pdh -0.029, vwap_d -0.028, onl -0.027, pos +0.018, onh -0.016, es_rel -0.016, mv60 +0.013, eff -0.012, mv15 -0.007, vwap_sl +0.004
+
+    h  period   auc  auc_lr  auc_shuffled  auc_mom  auc_vwap  top_dec_conf  top_dec_real  tgt_hit  tgt_pts  pin_model  pin_naive  trades  tr_per_day   win  R_1pt  t_1pt  R_025  R_rand  pts_avg
+  30m 2015-19 0.512   0.517         0.500    0.500     0.493         0.581         0.531    0.481    7.326      0.070      0.073    2091       1.732 0.501 -0.117 -5.738  0.006  -0.151    0.380
+  30m 2020-26 0.514   0.518         0.501    0.523     0.516         0.567         0.542    0.480   26.791      0.068      0.071    2463       1.584 0.519 -0.006 -0.344  0.026  -0.059    0.944
+  60m 2015-19 0.515   0.506         0.494    0.505     0.500         0.634         0.550    0.473   10.334      0.098      0.103    1413       1.171 0.507 -0.072 -2.912  0.015  -0.118    0.446
+  60m 2020-26 0.514   0.524         0.507    0.533     0.525         0.608         0.558    0.476   37.555      0.095      0.099    1662       1.069 0.538  0.036  1.616  0.059  -0.005    2.254
+close 2015-19 0.496   0.501         0.488    0.510     0.510         0.718         0.549    0.444   18.629      0.177      0.182     532       0.441 0.519 -0.005 -0.126  0.039  -0.064    1.517
+close 2020-26 0.506   0.534         0.499    0.551     0.544         0.682         0.598    0.460   66.801      0.171      0.177     646       0.415 0.546  0.062  1.709  0.073  -0.023    4.454
+
+GRADES (preregistered/2026-11-09_bias_target.md)
+  30m    B1 fail  B2 fail  B3 PASS  B4 fail  → FAIL
+  60m    B1 fail  B2 fail  B3 PASS  B4 fail  → FAIL
+  close  B1 fail  B2 fail  B3 fail  B4 fail  → FAIL

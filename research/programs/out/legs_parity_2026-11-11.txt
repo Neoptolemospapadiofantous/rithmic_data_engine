@@ -1,0 +1,7 @@
+strong_open   trades research 300, engine 302 · same day + side + entry ±1 min 300 (100%) · gross pts research +2888 engine +3074 (106%)
+cascade_noon  trades research 732, engine 732 · same day + side + entry ±1 min 729 (100%) · gross pts research +8437 engine +8753 (104%)
+gap_breakout  trades research 349, engine 349 · same day + side + entry ±1 min 349 (100%) · gross pts research +2517 engine +2282 (91%)
+bdh           trades research 347, engine 347 · same day + side + entry ±1 min 347 (100%) · gross pts research +2011 engine +1762 (88%)
+flag5         trades research 156, engine 156 · same day + side + entry ±1 min 155 (99%) · gross pts research +2169 engine +2116 (98%)
+mom_pullback  trades research 676, engine 677 · same day + side + entry ±1 min 675 (100%) · gross pts research +6888 engine +6794 (99%)
+fear300       days research 48, engine 47, both 46 · gross pts research +61 engine +46 · only research [20230221, 20250619] · only engine [20250623]

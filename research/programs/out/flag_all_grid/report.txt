@@ -1,0 +1,349 @@
+flag_all_grid — every /flags 'all flags' shape, NQ 1m 20100721-20261105, cost 0.25 pt/round trip, points per 1 NQ contract (×$20; MNQ ×$2)
+
+RAW: every triggered flag (no daily cap, overlaps allowed), mean net R by era, measured-move | 1R | trail 0.5R
+  ASIA_open 18:10-19:30       2010-19 n= 29219 -0.269 -0.209 -0.179  2020-24 n= 23042 -0.050 -0.053 -0.021  2025-26 n=  7871 +0.032 -0.029 +0.010
+  ASIA_all 18:10-02:50        2010-19 n=244594 -0.264 -0.188 -0.157  2020-24 n=164861 -0.083 -0.049 -0.024  2025-26 n= 53050 -0.064 -0.036 -0.017
+  CHINA 21:40-02:50           2010-19 n=140157 -0.293 -0.199 -0.166  2020-24 n= 93699 -0.115 -0.056 -0.032  2025-26 n= 30199 -0.101 -0.043 -0.017
+  LONDON_open 03:10-05:00     2010-19 n= 73959 -0.163 -0.134 -0.110  2020-24 n= 46254 -0.016 -0.013 -0.007  2025-26 n= 13372 +0.003 -0.021 -0.008
+  LONDON_all 03:10-09:15      2010-19 n=249272 -0.218 -0.145 -0.128  2020-24 n=155879 -0.116 -0.036 -0.025  2025-26 n= 43898 -0.129 -0.044 -0.014
+  PRE 07:10-09:15             2010-19 n= 85649 -0.244 -0.144 -0.138  2020-24 n= 54320 -0.141 -0.024 -0.023  2025-26 n= 15126 -0.198 -0.067 -0.014
+  DATA 08:40-09:20            2010-19 n= 24779 -0.307 -0.152 -0.165  2020-24 n= 15602 -0.264 -0.057 -0.061  2025-26 n=  4430 -0.290 -0.086 -0.058
+  NY_open 09:40-10:30         2010-19 n= 40889 -0.020 -0.062 -0.061  2020-24 n= 24318 +0.034 -0.016 -0.019  2025-26 n=  6814 +0.074 +0.032 +0.016
+  NY_am 09:40-11:30           2010-19 n= 91913 -0.047 -0.064 -0.066  2020-24 n= 54946 -0.027 -0.037 -0.022  2025-26 n= 14996 -0.070 -0.007 -0.015
+  NY_mid 11:30-15:00          2010-19 n=158895 -0.206 -0.124 -0.110  2020-24 n=101773 -0.104 -0.042 -0.035  2025-26 n= 25315 -0.203 -0.053 -0.028
+  NY_last 15:00-15:45         2010-19 n= 38003 -0.334 -0.126 -0.125  2020-24 n= 22559 -0.292 -0.049 -0.034  2025-26 n=  5178 -0.223 -0.005 -0.016
+  NY_all 09:40-15:45          2010-19 n=288811 -0.172 -0.105 -0.098  2020-24 n=179278 -0.104 -0.041 -0.031  2025-26 n= 45489 -0.161 -0.032 -0.022
+
+PER WINDOW — plain automation (any chart, both sides, no rank, measured move): 1 / 2 / 3 trades a session
+  ASIA_open 18:10-19:30    tf=any both rank>=0 max=1 mm   gs=0 | tr/sess 0.91 WR 29% PF 0.96 avgR -0.117 | pts/sess 10-19 -0.34 20-24 +0.23 25-26 -0.21 | total -587 DD 1166 t -0.8
+  ASIA_open 18:10-19:30    tf=any both rank>=0 max=2 mm   gs=0 | tr/sess 1.55 WR 28% PF 0.92 avgR -0.129 | pts/sess 10-19 -0.49 20-24 -0.38 25-26 -0.84 | total -1963 DD 2506 t -1.8
+  ASIA_open 18:10-19:30    tf=any both rank>=0 max=3 mm   gs=0 | tr/sess 1.90 WR 28% PF 0.91 avgR -0.132 | pts/sess 10-19 -0.59 20-24 -0.70 25-26 -1.33 | total -2790 DD 3410 t -2.2
+  ASIA_all 18:10-02:50     tf=any both rank>=0 max=1 mm   gs=0 | tr/sess 1.00 WR 30% PF 0.95 avgR -0.107 | pts/sess 10-19 -0.35 20-24 +0.24 25-26 -0.28 | total -629 DD 1229 t -0.8
+  ASIA_all 18:10-02:50     tf=any both rank>=0 max=2 mm   gs=0 | tr/sess 2.00 WR 29% PF 0.93 avgR -0.124 | pts/sess 10-19 -0.60 20-24 -0.39 25-26 +0.19 | total -1865 DD 2486 t -1.7
+  ASIA_all 18:10-02:50     tf=any both rank>=0 max=3 mm   gs=0 | tr/sess 2.98 WR 29% PF 0.93 avgR -0.134 | pts/sess 10-19 -0.92 20-24 -0.99 25-26 +1.28 | total -3041 DD 4063 t -2.1
+  CHINA 21:40-02:50        tf=any both rank>=0 max=1 mm   gs=0 | tr/sess 1.00 WR 32% PF 0.92 avgR -0.147 | pts/sess 10-19 -0.42 20-24 +0.47 25-26 -1.60 | total -928 DD 1074 t -1.7
+  CHINA 21:40-02:50        tf=any both rank>=0 max=2 mm   gs=0 | tr/sess 1.98 WR 30% PF 0.92 avgR -0.163 | pts/sess 10-19 -0.80 20-24 +0.16 25-26 -0.84 | total -1975 DD 2308 t -2.3
+  CHINA 21:40-02:50        tf=any both rank>=0 max=3 mm   gs=0 | tr/sess 2.93 WR 29% PF 0.88 avgR -0.195 | pts/sess 10-19 -1.40 20-24 -0.19 25-26 -2.39 | total -4401 DD 4726 t -4.2
+  LONDON_open 03:10-05:00  tf=any both rank>=0 max=1 mm   gs=0 | tr/sess 1.00 WR 33% PF 0.95 avgR -0.091 | pts/sess 10-19 -0.30 20-24 +0.49 25-26 -1.83 | total -725 DD 840 t -1.0
+  LONDON_open 03:10-05:00  tf=any both rank>=0 max=2 mm   gs=0 | tr/sess 1.96 WR 31% PF 0.97 avgR -0.090 | pts/sess 10-19 -0.55 20-24 +1.61 25-26 -4.61 | total -815 DD 1808 t -0.7
+  LONDON_open 03:10-05:00  tf=any both rank>=0 max=3 mm   gs=0 | tr/sess 2.82 WR 30% PF 0.93 avgR -0.115 | pts/sess 10-19 -0.94 20-24 +0.64 25-26 -5.90 | total -3468 DD 3471 t -2.4
+  LONDON_all 03:10-09:15   tf=any both rank>=0 max=1 mm   gs=0 | tr/sess 1.00 WR 33% PF 0.95 avgR -0.092 | pts/sess 10-19 -0.30 20-24 +0.49 25-26 -1.84 | total -736 DD 848 t -1.0
+  LONDON_all 03:10-09:15   tf=any both rank>=0 max=2 mm   gs=0 | tr/sess 2.00 WR 31% PF 0.97 avgR -0.093 | pts/sess 10-19 -0.56 20-24 +1.56 25-26 -4.56 | total -904 DD 1830 t -0.8
+  LONDON_all 03:10-09:15   tf=any both rank>=0 max=3 mm   gs=0 | tr/sess 2.99 WR 30% PF 0.92 avgR -0.123 | pts/sess 10-19 -1.04 20-24 +0.51 25-26 -6.32 | total -4016 DD 4019 t -2.8
+  PRE 07:10-09:15          tf=any both rank>=0 max=1 mm   gs=0 | tr/sess 1.00 WR 34% PF 1.01 avgR -0.078 | pts/sess 10-19 -0.22 20-24 +0.20 25-26 +1.00 | total +76 DD 719 t 0.1
+  PRE 07:10-09:15          tf=any both rank>=0 max=2 mm   gs=0 | tr/sess 1.98 WR 32% PF 0.92 avgR -0.110 | pts/sess 10-19 -0.46 20-24 -0.22 25-26 -2.05 | total -2103 DD 2326 t -2.2
+  PRE 07:10-09:15          tf=any both rank>=0 max=3 mm   gs=0 | tr/sess 2.93 WR 30% PF 0.86 avgR -0.158 | pts/sess 10-19 -1.00 20-24 -1.38 25-26 -6.18 | total -6322 DD 6542 t -5.1
+  DATA 08:40-09:20         tf=any both rank>=0 max=1 mm   gs=0 | tr/sess 0.94 WR 25% PF 0.61 avgR -0.343 | pts/sess 10-19 -0.73 20-24 -2.71 25-26 -4.17 | total -6680 DD 6681 t -9.2
+  DATA 08:40-09:20         tf=any both rank>=0 max=2 mm   gs=0 | tr/sess 1.61 WR 22% PF 0.52 avgR -0.416 | pts/sess 10-19 -1.58 20-24 -5.71 25-26 -9.89 | total -14582 DD 14602 t -15.6
+  DATA 08:40-09:20         tf=any both rank>=0 max=3 mm   gs=0 | tr/sess 1.90 WR 21% PF 0.49 avgR -0.455 | pts/sess 10-19 -1.99 20-24 -7.42 25-26 -13.48 | total -19002 DD 19006 t -18.5
+  NY_open 09:40-10:30      tf=any both rank>=0 max=1 mm   gs=0 | tr/sess 1.00 WR 31% PF 1.04 avgR -0.008 | pts/sess 10-19 -0.25 20-24 +1.18 25-26 +1.65 | total +1469 DD 1995 t 0.8
+  NY_open 09:40-10:30      tf=any both rank>=0 max=2 mm   gs=0 | tr/sess 1.87 WR 30% PF 1.12 avgR +0.017 | pts/sess 10-19 -0.41 20-24 +4.79 25-26 +8.55 | total +8035 DD 2427 t 2.7
+  NY_open 09:40-10:30      tf=any both rank>=0 max=3 mm   gs=0 | tr/sess 2.43 WR 30% PF 1.07 avgR +0.000 | pts/sess 10-19 -0.59 20-24 +3.86 25-26 +8.07 | total +6272 DD 2889 t 1.8
+  NY_am 09:40-11:30        tf=any both rank>=0 max=1 mm   gs=0 | tr/sess 1.00 WR 31% PF 1.04 avgR -0.007 | pts/sess 10-19 -0.25 20-24 +1.18 25-26 +1.65 | total +1479 DD 1995 t 0.8
+  NY_am 09:40-11:30        tf=any both rank>=0 max=2 mm   gs=0 | tr/sess 1.97 WR 30% PF 1.12 avgR +0.023 | pts/sess 10-19 -0.31 20-24 +4.70 25-26 +9.60 | total +8500 DD 2115 t 2.8
+  NY_am 09:40-11:30        tf=any both rank>=0 max=3 mm   gs=0 | tr/sess 2.85 WR 29% PF 1.06 avgR +0.002 | pts/sess 10-19 -0.53 20-24 +3.36 25-26 +10.08 | total +6465 DD 2513 t 1.8
+  NY_mid 11:30-15:00       tf=any both rank>=0 max=1 mm   gs=0 | tr/sess 1.00 WR 27% PF 0.87 avgR -0.080 | pts/sess 10-19 -0.26 20-24 -1.51 25-26 -4.46 | total -4062 DD 4343 t -2.3
+  NY_mid 11:30-15:00       tf=any both rank>=0 max=2 mm   gs=0 | tr/sess 1.97 WR 26% PF 0.87 avgR -0.095 | pts/sess 10-19 -0.72 20-24 -2.77 25-26 -7.23 | total -7674 DD 7792 t -3.4
+  NY_mid 11:30-15:00       tf=any both rank>=0 max=3 mm   gs=0 | tr/sess 2.90 WR 26% PF 0.88 avgR -0.107 | pts/sess 10-19 -1.07 20-24 -3.91 25-26 -8.19 | total -10277 DD 10754 t -3.8
+  NY_last 15:00-15:45      tf=any both rank>=0 max=1 mm   gs=0 | tr/sess 0.97 WR 25% PF 0.73 avgR -0.236 | pts/sess 10-19 -0.97 20-24 -3.27 25-26 -1.85 | total -7083 DD 7251 t -5.5
+  NY_last 15:00-15:45      tf=any both rank>=0 max=2 mm   gs=0 | tr/sess 1.77 WR 23% PF 0.64 avgR -0.315 | pts/sess 10-19 -2.18 20-24 -7.75 25-26 -6.95 | total -17376 DD 17459 t -10.9
+  NY_last 15:00-15:45      tf=any both rank>=0 max=3 mm   gs=0 | tr/sess 2.25 WR 22% PF 0.62 avgR -0.336 | pts/sess 10-19 -2.98 20-24 -10.62 25-26 -7.95 | total -23250 DD 23275 t -13.2
+  NY_all 09:40-15:45       tf=any both rank>=0 max=1 mm   gs=0 | tr/sess 1.00 WR 31% PF 1.04 avgR -0.006 | pts/sess 10-19 -0.25 20-24 +1.18 25-26 +1.74 | total +1510 DD 1995 t 0.8
+  NY_all 09:40-15:45       tf=any both rank>=0 max=2 mm   gs=0 | tr/sess 2.00 WR 30% PF 1.12 avgR +0.022 | pts/sess 10-19 -0.31 20-24 +4.70 25-26 +9.68 | total +8542 DD 2124 t 2.8
+  NY_all 09:40-15:45       tf=any both rank>=0 max=3 mm   gs=0 | tr/sess 2.99 WR 29% PF 1.06 avgR -0.006 | pts/sess 10-19 -0.60 20-24 +3.25 25-26 +10.24 | total +6205 DD 2752 t 1.7
+
+CELLS POSITIVE IN ALL THREE ERAS (pts/session > 0 in 2010-19, 2020-24, 2025-26) and >= 0.3 trades/session, by window — count / of
+  ASIA_open 18:10-19:30          0 / 2592
+  ASIA_all 18:10-02:50           0 / 2592
+  CHINA 21:40-02:50              0 / 2592
+  LONDON_open 03:10-05:00        0 / 2592
+  LONDON_all 03:10-09:15         0 / 2592
+  PRE 07:10-09:15                0 / 2592
+  DATA 08:40-09:20               0 / 2592
+  NY_open 09:40-10:30          363 / 2592
+  NY_am 09:40-11:30            382 / 2592
+  NY_mid 11:30-15:00             4 / 2592
+  NY_last 15:00-15:45            4 / 2592
+  NY_all 09:40-15:45           269 / 2592
+
+SELECTED ON 2010-19 ONLY (top 25 cells by 2010-19 pts/session, >= 0.3 trades/session) → what they did after (2020-24, 2025-26)
+  NY_all 09:40-15:45       tf=5 ctx  rank>=4 max=3 r1   gs=0 | tr/sess 1.81 WR 52% PF 1.07 avgR +0.005 | pts/sess 10-19 +0.68 20-24 +0.04 25-26 +9.88 | total +5037 DD 2886 t 1.8
+  NY_all 09:40-15:45       tf=5 ctx  rank>=4 max=2 r1   gs=0 | tr/sess 1.47 WR 52% PF 1.07 avgR +0.006 | pts/sess 10-19 +0.53 20-24 +0.83 25-26 +6.77 | total +4620 DD 2056 t 1.9
+  NY_am 09:40-11:30        tf=5 gap  rank>=3 max=3 r1   gs=0 | tr/sess 0.95 WR 53% PF 1.08 avgR +0.037 | pts/sess 10-19 +0.51 20-24 +1.51 25-26 +0.22 | total +3204 DD 1642 t 1.5
+  NY_am 09:40-11:30        tf=4 gap  rank>=4 max=2 mmbe gs=1 | tr/sess 0.61 WR 25% PF 1.16 avgR +0.061 | pts/sess 10-19 +0.50 20-24 +1.86 25-26 +1.57 | total +4080 DD 2230 t 2.0
+  NY_am 09:40-11:30        tf=4 gap  rank>=4 max=3 mmbe gs=1 | tr/sess 0.61 WR 25% PF 1.14 avgR +0.057 | pts/sess 10-19 +0.49 20-24 +1.70 25-26 +1.28 | total +3748 DD 2435 t 1.8
+  NY_am 09:40-11:30        tf=5 ctx  rank>=4 max=3 r1   gs=0 | tr/sess 1.13 WR 52% PF 1.11 avgR +0.020 | pts/sess 10-19 +0.47 20-24 +1.63 25-26 +6.05 | total +5250 DD 1213 t 2.5
+  NY_am 09:40-11:30        tf=5 gap  rank>=3 max=2 r1   gs=0 | tr/sess 0.88 WR 53% PF 1.07 avgR +0.033 | pts/sess 10-19 +0.47 20-24 +1.38 25-26 -1.27 | total +2425 DD 1796 t 1.2
+  NY_all 09:40-15:45       tf=5 ctx  rank>=0 max=3 r1   gs=0 | tr/sess 2.56 WR 51% PF 1.02 avgR -0.017 | pts/sess 10-19 +0.46 20-24 -1.18 25-26 +6.35 | total +1753 DD 3672 t 0.6
+  NY_am 09:40-11:30        tf=5 gap  rank>=0 max=3 r1   gs=0 | tr/sess 1.01 WR 53% PF 1.09 avgR +0.031 | pts/sess 10-19 +0.46 20-24 +1.76 25-26 +0.55 | total +3513 DD 1642 t 1.7
+  NY_all 09:40-15:45       tf=5 gap  rank>=4 max=3 r1   gs=0 | tr/sess 1.25 WR 52% PF 1.06 avgR +0.005 | pts/sess 10-19 +0.45 20-24 +1.55 25-26 +0.50 | total +3218 DD 1727 t 1.3
+  NY_am 09:40-11:30        tf=5 gap  rank>=3 max=2 mmbe gs=1 | tr/sess 0.73 WR 25% PF 1.01 avgR +0.039 | pts/sess 10-19 +0.45 20-24 +1.18 25-26 -6.38 | total +384 DD 3023 t 0.2
+  NY_am 09:40-11:30        tf=3 gap  rank>=4 max=2 mmbe gs=1 | tr/sess 0.69 WR 24% PF 1.10 avgR +0.041 | pts/sess 10-19 +0.44 20-24 +1.04 25-26 +0.93 | total +2683 DD 2374 t 1.3
+  NY_am 09:40-11:30        tf=3 gap  rank>=4 max=3 mmbe gs=1 | tr/sess 0.70 WR 24% PF 1.09 avgR +0.038 | pts/sess 10-19 +0.43 20-24 +0.99 25-26 +1.11 | total +2662 DD 2494 t 1.3
+  NY_am 09:40-11:30        tf=4 gap  rank>=4 max=2 mm   gs=1 | tr/sess 0.59 WR 30% PF 1.06 avgR +0.037 | pts/sess 10-19 +0.43 20-24 +0.67 25-26 +0.67 | total +2102 DD 3600 t 0.9
+  NY_all 09:40-15:45       tf=5 both rank>=4 max=3 r1   gs=0 | tr/sess 2.12 WR 51% PF 1.03 avgR -0.007 | pts/sess 10-19 +0.43 20-24 +0.34 25-26 +4.09 | total +2836 DD 2960 t 0.9
+  NY_all 09:40-15:45       tf=5 gap  rank>=4 max=2 r1   gs=0 | tr/sess 1.06 WR 52% PF 1.05 avgR +0.011 | pts/sess 10-19 +0.43 20-24 +1.03 25-26 -0.68 | total +2089 DD 1700 t 1.0
+  NY_all 09:40-15:45       tf=5 ctx  rank>=3 max=3 r1   gs=0 | tr/sess 2.35 WR 51% PF 1.02 avgR -0.011 | pts/sess 10-19 +0.43 20-24 -1.04 25-26 +6.04 | total +1747 DD 3792 t 0.6
+  NY_am 09:40-11:30        tf=5 gap  rank>=3 max=3 mmbe gs=1 | tr/sess 0.73 WR 24% PF 1.01 avgR +0.037 | pts/sess 10-19 +0.42 20-24 +1.10 25-26 -6.38 | total +219 DD 3125 t 0.1
+  NY_mid 11:30-15:00       tf=5 ctx  rank>=4 max=1 r1   gs=1 | tr/sess 0.54 WR 53% PF 1.03 avgR +0.023 | pts/sess 10-19 +0.41 20-24 -0.70 25-26 +1.75 | total +688 DD 1819 t 0.5
+  NY_mid 11:30-15:00       tf=5 ctx  rank>=4 max=1 r1   gs=0 | tr/sess 0.54 WR 53% PF 1.03 avgR +0.023 | pts/sess 10-19 +0.41 20-24 -0.70 25-26 +1.75 | total +688 DD 1819 t 0.5
+  NY_am 09:40-11:30        tf=4 gap  rank>=4 max=3 r2   gs=0 | tr/sess 0.69 WR 36% PF 1.09 avgR +0.060 | pts/sess 10-19 +0.41 20-24 +2.14 25-26 -0.76 | total +3427 DD 1926 t 1.6
+  NY_am 09:40-11:30        tf=4 gap  rank>=4 max=3 mm   gs=1 | tr/sess 0.59 WR 30% PF 1.05 avgR +0.030 | pts/sess 10-19 +0.41 20-24 +0.52 25-26 +0.28 | total +1720 DD 3766 t 0.8
+  NY_am 09:40-11:30        tf=5 gap  rank>=4 max=3 r1   gs=0 | tr/sess 0.72 WR 54% PF 1.13 avgR +0.045 | pts/sess 10-19 +0.40 20-24 +1.88 25-26 +1.51 | total +3852 DD 1456 t 2.0
+  NY_am 09:40-11:30        tf=5 ctx  rank>=3 max=3 r1   gs=0 | tr/sess 1.35 WR 52% PF 1.07 avgR +0.010 | pts/sess 10-19 +0.40 20-24 +1.01 25-26 +5.13 | total +3974 DD 1902 t 1.8
+  NY_am 09:40-11:30        tf=4 gap  rank>=4 max=2 r2   gs=0 | tr/sess 0.66 WR 36% PF 1.11 avgR +0.060 | pts/sess 10-19 +0.40 20-24 +2.25 25-26 +0.61 | total +4000 DD 1943 t 1.9
+
+TOP 30 BY FULL-PERIOD t (in-sample over everything — read as the ceiling of the grid, not a result)
+  NY_open 09:40-10:30      tf=any gap  rank>=5 max=2 r2   gs=0 | tr/sess 0.44 WR 39% PF 1.35 avgR +0.138 | pts/sess 10-19 +0.14 20-24 +3.46 25-26 +6.91 | total +7080 DD 558 t 4.2
+  NY_open 09:40-10:30      tf=any gap  rank>=5 max=3 r2   gs=1 | tr/sess 0.40 WR 39% PF 1.36 avgR +0.129 | pts/sess 10-19 +0.08 20-24 +3.18 25-26 +6.73 | total +6536 DD 558 t 4.1
+  NY_open 09:40-10:30      tf=any gap  rank>=5 max=2 r2   gs=1 | tr/sess 0.39 WR 39% PF 1.36 avgR +0.132 | pts/sess 10-19 +0.10 20-24 +2.98 25-26 +7.09 | total +6431 DD 558 t 4.1
+  NY_open 09:40-10:30      tf=1 gap  rank>=4 max=3 mm   gs=1 | tr/sess 0.60 WR 31% PF 1.31 avgR +0.145 | pts/sess 10-19 +0.33 20-24 +3.31 25-26 +6.80 | total +7295 DD 558 t 4.0
+  NY_open 09:40-10:30      tf=1 gap  rank>=4 max=3 mm   gs=0 | tr/sess 0.67 WR 30% PF 1.33 avgR +0.132 | pts/sess 10-19 +0.10 20-24 +4.35 25-26 +9.09 | total +8868 DD 558 t 3.9
+  NY_open 09:40-10:30      tf=any gap  rank>=5 max=3 mm   gs=1 | tr/sess 0.39 WR 32% PF 1.36 avgR +0.190 | pts/sess 10-19 +0.18 20-24 +3.77 25-26 +5.65 | total +7152 DD 558 t 3.9
+  NY_open 09:40-10:30      tf=any gap  rank>=5 max=3 r2   gs=0 | tr/sess 0.45 WR 39% PF 1.33 avgR +0.135 | pts/sess 10-19 +0.14 20-24 +3.71 25-26 +5.73 | total +7004 DD 566 t 3.8
+  NY_open 09:40-10:30      tf=1 gap  rank>=4 max=2 mm   gs=1 | tr/sess 0.59 WR 31% PF 1.30 avgR +0.147 | pts/sess 10-19 +0.34 20-24 +3.21 25-26 +5.72 | total +6820 DD 508 t 3.8
+  NY_open 09:40-10:30      tf=any gap  rank>=5 max=2 mm   gs=1 | tr/sess 0.39 WR 32% PF 1.36 avgR +0.191 | pts/sess 10-19 +0.17 20-24 +3.57 25-26 +6.01 | total +6991 DD 558 t 3.8
+  NY_open 09:40-10:30      tf=1 gap  rank>=4 max=2 mm   gs=0 | tr/sess 0.65 WR 30% PF 1.32 avgR +0.139 | pts/sess 10-19 +0.17 20-24 +3.94 25-26 +8.21 | total +8210 DD 510 t 3.8
+  NY_open 09:40-10:30      tf=any gap  rank>=5 max=1 r2   gs=0 | tr/sess 0.34 WR 39% PF 1.36 avgR +0.125 | pts/sess 10-19 +0.04 20-24 +2.33 25-26 +6.12 | total +5137 DD 628 t 3.7
+  NY_open 09:40-10:30      tf=any gap  rank>=5 max=1 r2   gs=1 | tr/sess 0.34 WR 39% PF 1.36 avgR +0.125 | pts/sess 10-19 +0.04 20-24 +2.33 25-26 +6.12 | total +5137 DD 628 t 3.7
+  NY_open 09:40-10:30      tf=any gap  rank>=5 max=3 mm   gs=0 | tr/sess 0.41 WR 31% PF 1.33 avgR +0.173 | pts/sess 10-19 +0.12 20-24 +3.94 25-26 +4.78 | total +6924 DD 572 t 3.7
+  NY_open 09:40-10:30      tf=any gap  rank>=4 max=3 r2   gs=0 | tr/sess 1.00 WR 36% PF 1.20 avgR +0.046 | pts/sess 10-19 +0.06 20-24 +3.87 25-26 +9.19 | total +8186 DD 669 t 3.6
+  NY_open 09:40-10:30      tf=any gap  rank>=5 max=1 mmbe gs=1 | tr/sess 0.34 WR 25% PF 1.43 avgR +0.152 | pts/sess 10-19 +0.07 20-24 +2.10 25-26 +7.13 | total +5258 DD 678 t 3.6
+  NY_open 09:40-10:30      tf=any gap  rank>=5 max=1 mmbe gs=0 | tr/sess 0.34 WR 25% PF 1.43 avgR +0.152 | pts/sess 10-19 +0.07 20-24 +2.10 25-26 +7.13 | total +5258 DD 678 t 3.6
+  NY_open 09:40-10:30      tf=any gap  rank>=4 max=3 mm   gs=0 | tr/sess 0.95 WR 31% PF 1.23 avgR +0.069 | pts/sess 10-19 +0.08 20-24 +4.27 25-26 +10.96 | total +9358 DD 719 t 3.6
+  NY_open 09:40-10:30      tf=any gap  rank>=5 max=2 mm   gs=0 | tr/sess 0.41 WR 31% PF 1.32 avgR +0.178 | pts/sess 10-19 +0.13 20-24 +3.81 25-26 +4.56 | total +6716 DD 572 t 3.6
+  NY_open 09:40-10:30      tf=1 gap  rank>=4 max=3 mmbe gs=1 | tr/sess 0.62 WR 25% PF 1.32 avgR +0.105 | pts/sess 10-19 +0.22 20-24 +2.00 25-26 +8.74 | total +6052 DD 819 t 3.6
+  NY_all 09:40-15:45       tf=2 gap  rank>=5 max=2 r2   gs=0 | tr/sess 0.32 WR 40% PF 1.37 avgR +0.160 | pts/sess 10-19 +0.15 20-24 +2.27 25-26 +6.51 | total +5456 DD 602 t 3.6
+  NY_am 09:40-11:30        tf=any gap  rank>=5 max=2 r2   gs=1 | tr/sess 0.48 WR 38% PF 1.28 avgR +0.117 | pts/sess 10-19 +0.24 20-24 +2.59 25-26 +7.37 | total +6361 DD 838 t 3.6
+  NY_open 09:40-10:30      tf=1 gap  rank>=4 max=3 r2   gs=0 | tr/sess 0.72 WR 37% PF 1.23 avgR +0.059 | pts/sess 10-19 +0.09 20-24 +2.88 25-26 +6.38 | total +6047 DD 744 t 3.6
+  NY_all 09:40-15:45       tf=2 gap  rank>=5 max=3 r2   gs=0 | tr/sess 0.32 WR 40% PF 1.37 avgR +0.162 | pts/sess 10-19 +0.14 20-24 +2.55 25-26 +6.17 | total +5664 DD 602 t 3.6
+  NY_open 09:40-10:30      tf=1 gap  rank>=4 max=3 r2   gs=1 | tr/sess 0.60 WR 37% PF 1.25 avgR +0.062 | pts/sess 10-19 +0.17 20-24 +2.03 25-26 +6.58 | total +5214 DD 566 t 3.6
+  NY_open 09:40-10:30      tf=any gap  rank>=5 max=3 mmbe gs=1 | tr/sess 0.41 WR 25% PF 1.38 avgR +0.141 | pts/sess 10-19 +0.11 20-24 +2.59 25-26 +7.64 | total +6153 DD 584 t 3.6
+  NY_am 09:40-11:30        tf=any gap  rank>=5 max=3 r2   gs=1 | tr/sess 0.49 WR 38% PF 1.27 avgR +0.113 | pts/sess 10-19 +0.22 20-24 +2.76 25-26 +6.83 | total +6354 DD 747 t 3.5
+  NY_open 09:40-10:30      tf=1 gap  rank>=4 max=3 mmbe gs=0 | tr/sess 0.68 WR 24% PF 1.34 avgR +0.098 | pts/sess 10-19 +0.08 20-24 +2.62 25-26 +11.16 | total +7326 DD 855 t 3.5
+  NY_open 09:40-10:30      tf=any gap  rank>=5 max=1 mm   gs=1 | tr/sess 0.34 WR 31% PF 1.35 avgR +0.190 | pts/sess 10-19 +0.11 20-24 +2.78 25-26 +5.60 | total +5697 DD 554 t 3.5
+  NY_open 09:40-10:30      tf=any gap  rank>=5 max=1 mm   gs=0 | tr/sess 0.34 WR 31% PF 1.35 avgR +0.190 | pts/sess 10-19 +0.11 20-24 +2.78 25-26 +5.60 | total +5697 DD 554 t 3.5
+  NY_open 09:40-10:30      tf=any gap  rank>=4 max=3 mmbe gs=0 | tr/sess 0.98 WR 26% PF 1.25 avgR +0.058 | pts/sess 10-19 -0.02 20-24 +3.47 25-26 +12.40 | total +8582 DD 772 t 3.5
+
+WALK-FORWARD ALL WINDOWS — each year trades the cell with the best t over all earlier years (>= 0.3 trades/session)
+  2013    -133.5 pts   248 sess  -0.54 pts/sess  ← NY_am 09:40-11:30        tf=3 gap  rank>=0 max=3 r1   gs=0
+  2014     -99.0 pts   246 sess  -0.40 pts/sess  ← NY_open 09:40-10:30      tf=5 ctx  rank>=4 max=1 tr05 gs=0
+  2015    -148.0 pts   233 sess  -0.64 pts/sess  ← NY_am 09:40-11:30        tf=2 gap  rank>=4 max=3 mmbe gs=0
+  2016     +70.0 pts   254 sess  +0.28 pts/sess  ← NY_all 09:40-15:45       tf=5 gap  rank>=5 max=3 r1   gs=0
+  2017     +54.5 pts   253 sess  +0.22 pts/sess  ← NY_all 09:40-15:45       tf=5 gap  rank>=5 max=3 r1   gs=0
+  2018    +263.5 pts   253 sess  +1.04 pts/sess  ← NY_all 09:40-15:45       tf=5 gap  rank>=5 max=3 r1   gs=0
+  2019    +135.8 pts   254 sess  +0.53 pts/sess  ← NY_all 09:40-15:45       tf=5 gap  rank>=5 max=3 r1   gs=1
+  2020    +241.5 pts   255 sess  +0.95 pts/sess  ← NY_all 09:40-15:45       tf=5 gap  rank>=5 max=3 r1   gs=1
+  2021     +68.8 pts   254 sess  +0.27 pts/sess  ← NY_all 09:40-15:45       tf=5 gap  rank>=5 max=3 r1   gs=1
+  2022    -255.8 pts   254 sess  -1.01 pts/sess  ← NY_all 09:40-15:45       tf=5 gap  rank>=5 max=3 r1   gs=1
+  2023    -240.0 pts   253 sess  -0.95 pts/sess  ← NY_all 09:40-15:45       tf=5 gap  rank>=5 max=3 r1   gs=0
+  2024   +2271.0 pts   255 sess  +8.91 pts/sess  ← NY_open 09:40-10:30      tf=1 gap  rank>=4 max=2 mm   gs=1
+  2025    -152.5 pts   253 sess  -0.60 pts/sess  ← NY_am 09:40-11:30        tf=5 gap  rank>=4 max=3 r1   gs=0
+  2026   +1133.2 pts    88 sess  +12.88 pts/sess  ← NY_open 09:40-10:30      tf=1 gap  rank>=4 max=1 mm   gs=0
+  TOTAL +3210 pts (= $+64190 per NQ, $+6419 per MNQ) over 3353 sessions, +0.96 pts/session, year-end DD 496 pts | 2013-19 +0.08  2020-24 +1.64  2025-26 +2.88 pts/sess
+
+WALK-FORWARD ASIA_open 18:10-19:30 — each year trades the cell with the best t over all earlier years (>= 0.3 trades/session)
+  2013      +0.0 pts     0 sess  +0.00 pts/sess  ← (stand aside)
+  2014      +0.0 pts     0 sess  +0.00 pts/sess  ← (stand aside)
+  2015      +0.0 pts     0 sess  +0.00 pts/sess  ← (stand aside)
+  2016      +0.0 pts     0 sess  +0.00 pts/sess  ← (stand aside)
+  2017      +0.0 pts     0 sess  +0.00 pts/sess  ← (stand aside)
+  2018      +0.0 pts     0 sess  +0.00 pts/sess  ← (stand aside)
+  2019      +0.0 pts     0 sess  +0.00 pts/sess  ← (stand aside)
+  2020      +0.0 pts     0 sess  +0.00 pts/sess  ← (stand aside)
+  2021     -32.6 pts   259 sess  -0.13 pts/sess  ← ASIA_open 18:10-19:30    tf=any gap  rank>=4 max=1 tr05 gs=0
+  2022     -52.0 pts   258 sess  -0.20 pts/sess  ← ASIA_open 18:10-19:30    tf=2 gap  rank>=3 max=1 r3   gs=0
+  2023     -20.0 pts   258 sess  -0.08 pts/sess  ← ASIA_open 18:10-19:30    tf=any gap  rank>=4 max=1 tr05 gs=0
+  2024    +104.5 pts   259 sess  +0.40 pts/sess  ← ASIA_open 18:10-19:30    tf=2 gap  rank>=3 max=1 r3   gs=0
+  2025     -60.2 pts   258 sess  -0.23 pts/sess  ← ASIA_open 18:10-19:30    tf=any gap  rank>=4 max=1 tr05 gs=0
+  2026    -122.0 pts    89 sess  -1.37 pts/sess  ← ASIA_open 18:10-19:30    tf=2 gap  rank>=3 max=1 r3   gs=0
+  TOTAL -182 pts (= $-3648 per NQ, $-365 per MNQ) over 1381 sessions, -0.13 pts/session, year-end DD 182 pts | 2013-19 +0.00  2020-24 -0.00  2025-26 -0.53 pts/sess
+
+WALK-FORWARD ASIA_all 18:10-02:50 — each year trades the cell with the best t over all earlier years (>= 0.3 trades/session)
+  2013      +1.2 pts   250 sess  +0.01 pts/sess  ← ASIA_all 18:10-02:50     tf=any both rank>=5 max=1 r1   gs=0
+  2014      -9.5 pts   248 sess  -0.04 pts/sess  ← ASIA_all 18:10-02:50     tf=any both rank>=5 max=1 r1   gs=0
+  2015     -34.5 pts   238 sess  -0.14 pts/sess  ← ASIA_all 18:10-02:50     tf=any both rank>=5 max=2 r1   gs=1
+  2016     -82.5 pts   258 sess  -0.32 pts/sess  ← ASIA_all 18:10-02:50     tf=any both rank>=5 max=2 r1   gs=0
+  2017      +0.0 pts     0 sess  +0.00 pts/sess  ← (stand aside)
+  2018      +0.0 pts     0 sess  +0.00 pts/sess  ← (stand aside)
+  2019      +0.0 pts     0 sess  +0.00 pts/sess  ← (stand aside)
+  2020      +0.0 pts     0 sess  +0.00 pts/sess  ← (stand aside)
+  2021     -44.9 pts   259 sess  -0.17 pts/sess  ← ASIA_all 18:10-02:50     tf=1 gap  rank>=4 max=1 tr05 gs=0
+  2022     -98.5 pts   258 sess  -0.38 pts/sess  ← ASIA_all 18:10-02:50     tf=1 gap  rank>=4 max=3 tr05 gs=1
+  2023    +146.2 pts   258 sess  +0.57 pts/sess  ← ASIA_all 18:10-02:50     tf=any ctx  rank>=5 max=3 r1   gs=0
+  2024    -297.8 pts   259 sess  -1.15 pts/sess  ← ASIA_all 18:10-02:50     tf=any ctx  rank>=5 max=3 r1   gs=0
+  2025    +142.5 pts   258 sess  +0.55 pts/sess  ← ASIA_all 18:10-02:50     tf=any gap  rank>=4 max=1 tr05 gs=0
+  2026     -35.9 pts    89 sess  -0.40 pts/sess  ← ASIA_all 18:10-02:50     tf=4 ctx  rank>=4 max=3 tr05 gs=0
+  TOTAL -314 pts (= $-6270 per NQ, $-627 per MNQ) over 2375 sessions, -0.13 pts/session, year-end DD 421 pts | 2013-19 -0.13  2020-24 -0.29  2025-26 +0.31 pts/sess
+
+WALK-FORWARD CHINA 21:40-02:50 — each year trades the cell with the best t over all earlier years (>= 0.3 trades/session)
+  2013      +0.0 pts     0 sess  +0.00 pts/sess  ← (stand aside)
+  2014      +0.0 pts     0 sess  +0.00 pts/sess  ← (stand aside)
+  2015      +0.0 pts     0 sess  +0.00 pts/sess  ← (stand aside)
+  2016      +0.0 pts     0 sess  +0.00 pts/sess  ← (stand aside)
+  2017      +0.0 pts     0 sess  +0.00 pts/sess  ← (stand aside)
+  2018      +0.0 pts     0 sess  +0.00 pts/sess  ← (stand aside)
+  2019      +0.0 pts     0 sess  +0.00 pts/sess  ← (stand aside)
+  2020      +0.0 pts     0 sess  +0.00 pts/sess  ← (stand aside)
+  2021    +129.2 pts   259 sess  +0.50 pts/sess  ← CHINA 21:40-02:50        tf=any ctx  rank>=5 max=2 r1   gs=0
+  2022     -65.2 pts   258 sess  -0.25 pts/sess  ← CHINA 21:40-02:50        tf=any ctx  rank>=5 max=3 r1   gs=0
+  2023     +36.0 pts   258 sess  +0.14 pts/sess  ← CHINA 21:40-02:50        tf=any ctx  rank>=5 max=2 r1   gs=0
+  2024    +209.8 pts   259 sess  +0.81 pts/sess  ← CHINA 21:40-02:50        tf=any ctx  rank>=5 max=2 r1   gs=0
+  2025    -311.2 pts   257 sess  -1.21 pts/sess  ← CHINA 21:40-02:50        tf=any ctx  rank>=5 max=2 r1   gs=0
+  2026     -92.5 pts    86 sess  -1.08 pts/sess  ← CHINA 21:40-02:50        tf=5 ctx  rank>=4 max=3 r1   gs=0
+  TOTAL -94 pts (= $-1880 per NQ, $-188 per MNQ) over 1377 sessions, -0.07 pts/session, year-end DD 404 pts | 2013-19 +0.00  2020-24 +0.30  2025-26 -1.18 pts/sess
+
+WALK-FORWARD LONDON_open 03:10-05:00 — each year trades the cell with the best t over all earlier years (>= 0.3 trades/session)
+  2013    -100.2 pts   252 sess  -0.40 pts/sess  ← LONDON_open 03:10-05:00  tf=any both rank>=5 max=2 r2   gs=0
+  2014      +0.0 pts     0 sess  +0.00 pts/sess  ← (stand aside)
+  2015      +0.0 pts     0 sess  +0.00 pts/sess  ← (stand aside)
+  2016      +0.0 pts     0 sess  +0.00 pts/sess  ← (stand aside)
+  2017      +0.0 pts     0 sess  +0.00 pts/sess  ← (stand aside)
+  2018      +0.0 pts     0 sess  +0.00 pts/sess  ← (stand aside)
+  2019     +27.8 pts   258 sess  +0.11 pts/sess  ← LONDON_open 03:10-05:00  tf=2 gap  rank>=4 max=1 r3   gs=0
+  2020    +181.5 pts   258 sess  +0.70 pts/sess  ← LONDON_open 03:10-05:00  tf=2 gap  rank>=4 max=1 r3   gs=0
+  2021    +320.2 pts   259 sess  +1.24 pts/sess  ← LONDON_open 03:10-05:00  tf=2 gap  rank>=4 max=1 r3   gs=0
+  2022    -445.8 pts   258 sess  -1.73 pts/sess  ← LONDON_open 03:10-05:00  tf=2 gap  rank>=4 max=1 r3   gs=0
+  2023    +126.0 pts   258 sess  +0.49 pts/sess  ← LONDON_open 03:10-05:00  tf=2 gap  rank>=3 max=1 r2   gs=0
+  2024    +291.5 pts   259 sess  +1.13 pts/sess  ← LONDON_open 03:10-05:00  tf=2 gap  rank>=3 max=1 r2   gs=0
+  2025     -19.0 pts   258 sess  -0.07 pts/sess  ← LONDON_open 03:10-05:00  tf=2 gap  rank>=0 max=1 r2   gs=0
+  2026    -519.2 pts    87 sess  -5.97 pts/sess  ← LONDON_open 03:10-05:00  tf=2 gap  rank>=4 max=2 r2   gs=1
+  TOTAL -137 pts (= $-2745 per NQ, $-274 per MNQ) over 2147 sessions, -0.06 pts/session, year-end DD 566 pts | 2013-19 -0.14  2020-24 +0.37  2025-26 -1.56 pts/sess
+
+WALK-FORWARD LONDON_all 03:10-09:15 — each year trades the cell with the best t over all earlier years (>= 0.3 trades/session)
+  2013     -44.5 pts   252 sess  -0.18 pts/sess  ← LONDON_all 03:10-09:15   tf=5 ctx  rank>=5 max=2 r2   gs=0
+  2014      +0.0 pts     0 sess  +0.00 pts/sess  ← (stand aside)
+  2015      +0.0 pts     0 sess  +0.00 pts/sess  ← (stand aside)
+  2016      +0.0 pts     0 sess  +0.00 pts/sess  ← (stand aside)
+  2017      +0.0 pts     0 sess  +0.00 pts/sess  ← (stand aside)
+  2018      +0.0 pts     0 sess  +0.00 pts/sess  ← (stand aside)
+  2019      +0.0 pts     0 sess  +0.00 pts/sess  ← (stand aside)
+  2020      +0.0 pts     0 sess  +0.00 pts/sess  ← (stand aside)
+  2021     -21.0 pts   259 sess  -0.08 pts/sess  ← LONDON_all 03:10-09:15   tf=5 ctx  rank>=5 max=2 r1   gs=1
+  2022     -18.6 pts   258 sess  -0.07 pts/sess  ← LONDON_all 03:10-09:15   tf=5 ctx  rank>=5 max=2 tr05 gs=1
+  2023    -187.2 pts   258 sess  -0.73 pts/sess  ← LONDON_all 03:10-09:15   tf=5 ctx  rank>=5 max=2 tr05 gs=0
+  2024     +97.2 pts   259 sess  +0.38 pts/sess  ← LONDON_all 03:10-09:15   tf=1 gap  rank>=0 max=1 r3   gs=0
+  2025    +104.8 pts   258 sess  +0.41 pts/sess  ← LONDON_all 03:10-09:15   tf=1 gap  rank>=0 max=1 r3   gs=0
+  2026    -436.8 pts    87 sess  -5.02 pts/sess  ← LONDON_all 03:10-09:15   tf=1 gap  rank>=0 max=1 r3   gs=0
+  TOTAL -506 pts (= $-10122 per NQ, $-1012 per MNQ) over 1631 sessions, -0.31 pts/session, year-end DD 506 pts | 2013-19 -0.18  2020-24 -0.13  2025-26 -0.96 pts/sess
+
+WALK-FORWARD PRE 07:10-09:15 — each year trades the cell with the best t over all earlier years (>= 0.3 trades/session)
+  2013      +0.0 pts     0 sess  +0.00 pts/sess  ← (stand aside)
+  2014      +0.0 pts     0 sess  +0.00 pts/sess  ← (stand aside)
+  2015      +0.0 pts     0 sess  +0.00 pts/sess  ← (stand aside)
+  2016      +0.0 pts     0 sess  +0.00 pts/sess  ← (stand aside)
+  2017      +0.0 pts     0 sess  +0.00 pts/sess  ← (stand aside)
+  2018      +0.0 pts     0 sess  +0.00 pts/sess  ← (stand aside)
+  2019      +0.0 pts     0 sess  +0.00 pts/sess  ← (stand aside)
+  2020      +0.0 pts     0 sess  +0.00 pts/sess  ← (stand aside)
+  2021      +0.0 pts     0 sess  +0.00 pts/sess  ← (stand aside)
+  2022      +0.0 pts     0 sess  +0.00 pts/sess  ← (stand aside)
+  2023    -131.8 pts   258 sess  -0.51 pts/sess  ← PRE 07:10-09:15          tf=3 ctx  rank>=4 max=3 r1   gs=1
+  2024      +0.0 pts     0 sess  +0.00 pts/sess  ← (stand aside)
+  2025    +111.2 pts   258 sess  +0.43 pts/sess  ← PRE 07:10-09:15          tf=1 gap  rank>=4 max=3 r2   gs=1
+  2026    -306.8 pts    87 sess  -3.53 pts/sess  ← PRE 07:10-09:15          tf=3 gap  rank>=4 max=3 r1   gs=1
+  TOTAL -327 pts (= $-6545 per NQ, $-654 per MNQ) over 603 sessions, -0.54 pts/session, year-end DD 327 pts | 2013-19 +0.00  2020-24 -0.51  2025-26 -0.57 pts/sess
+
+WALK-FORWARD DATA 08:40-09:20 — each year trades the cell with the best t over all earlier years (>= 0.3 trades/session)
+  2013      +0.0 pts     0 sess  +0.00 pts/sess  ← (stand aside)
+  2014      +0.0 pts     0 sess  +0.00 pts/sess  ← (stand aside)
+  2015      +0.0 pts     0 sess  +0.00 pts/sess  ← (stand aside)
+  2016      +0.0 pts     0 sess  +0.00 pts/sess  ← (stand aside)
+  2017      +0.0 pts     0 sess  +0.00 pts/sess  ← (stand aside)
+  2018      +0.0 pts     0 sess  +0.00 pts/sess  ← (stand aside)
+  2019      +0.0 pts     0 sess  +0.00 pts/sess  ← (stand aside)
+  2020      +0.0 pts     0 sess  +0.00 pts/sess  ← (stand aside)
+  2021      +0.0 pts     0 sess  +0.00 pts/sess  ← (stand aside)
+  2022      +0.0 pts     0 sess  +0.00 pts/sess  ← (stand aside)
+  2023      +0.0 pts     0 sess  +0.00 pts/sess  ← (stand aside)
+  2024      +0.0 pts     0 sess  +0.00 pts/sess  ← (stand aside)
+  2025      +0.0 pts     0 sess  +0.00 pts/sess  ← (stand aside)
+  2026     +79.6 pts    87 sess  +0.92 pts/sess  ← DATA 08:40-09:20         tf=1 gap  rank>=4 max=1 tr05 gs=0
+  TOTAL +80 pts (= $+1592 per NQ, $+159 per MNQ) over 87 sessions, +0.92 pts/session, year-end DD 0 pts | 2013-19 +0.00  2020-24 +0.00  2025-26 +0.92 pts/sess
+
+WALK-FORWARD NY_open 09:40-10:30 — each year trades the cell with the best t over all earlier years (>= 0.3 trades/session)
+  2013     -30.0 pts   248 sess  -0.12 pts/sess  ← NY_open 09:40-10:30      tf=3 both rank>=5 max=2 mmbe gs=1
+  2014     -99.0 pts   246 sess  -0.40 pts/sess  ← NY_open 09:40-10:30      tf=5 ctx  rank>=4 max=1 tr05 gs=0
+  2015    -196.2 pts   233 sess  -0.84 pts/sess  ← NY_open 09:40-10:30      tf=3 both rank>=5 max=1 mmbe gs=0
+  2016     -90.5 pts   254 sess  -0.36 pts/sess  ← NY_open 09:40-10:30      tf=any gap  rank>=5 max=1 r3   gs=0
+  2017     +56.0 pts   253 sess  +0.22 pts/sess  ← NY_open 09:40-10:30      tf=any gap  rank>=4 max=1 mmbe gs=0
+  2018    -344.5 pts   253 sess  -1.36 pts/sess  ← NY_open 09:40-10:30      tf=any gap  rank>=4 max=1 mmbe gs=0
+  2019     -32.9 pts   254 sess  -0.13 pts/sess  ← NY_open 09:40-10:30      tf=4 gap  rank>=4 max=1 tr05 gs=0
+  2020    +304.5 pts   255 sess  +1.19 pts/sess  ← NY_open 09:40-10:30      tf=1 gap  rank>=4 max=2 mm   gs=1
+  2021    +679.8 pts   254 sess  +2.68 pts/sess  ← NY_open 09:40-10:30      tf=1 gap  rank>=4 max=2 mm   gs=1
+  2022    +293.2 pts   254 sess  +1.15 pts/sess  ← NY_open 09:40-10:30      tf=2 gap  rank>=4 max=2 mm   gs=1
+  2023    -487.2 pts   253 sess  -1.93 pts/sess  ← NY_open 09:40-10:30      tf=2 gap  rank>=4 max=2 mm   gs=1
+  2024   +2271.0 pts   255 sess  +8.91 pts/sess  ← NY_open 09:40-10:30      tf=1 gap  rank>=4 max=2 mm   gs=1
+  2025    +481.0 pts   253 sess  +1.90 pts/sess  ← NY_open 09:40-10:30      tf=1 gap  rank>=4 max=1 mm   gs=0
+  2026   +1133.2 pts    88 sess  +12.88 pts/sess  ← NY_open 09:40-10:30      tf=1 gap  rank>=4 max=1 mm   gs=0
+  TOTAL +3938 pts (= $+78768 per NQ, $+7877 per MNQ) over 3353 sessions, +1.17 pts/session, year-end DD 737 pts | 2013-19 -0.42  2020-24 +2.41  2025-26 +4.73 pts/sess
+
+WALK-FORWARD NY_am 09:40-11:30 — each year trades the cell with the best t over all earlier years (>= 0.3 trades/session)
+  2013    -133.5 pts   248 sess  -0.54 pts/sess  ← NY_am 09:40-11:30        tf=3 gap  rank>=0 max=3 r1   gs=0
+  2014    -102.8 pts   246 sess  -0.42 pts/sess  ← NY_am 09:40-11:30        tf=5 ctx  rank>=3 max=1 r1   gs=0
+  2015    -148.0 pts   233 sess  -0.64 pts/sess  ← NY_am 09:40-11:30        tf=2 gap  rank>=4 max=3 mmbe gs=0
+  2016     -32.5 pts   254 sess  -0.13 pts/sess  ← NY_am 09:40-11:30        tf=3 gap  rank>=5 max=3 r1   gs=0
+  2017    -107.8 pts   253 sess  -0.43 pts/sess  ← NY_am 09:40-11:30        tf=5 both rank>=5 max=3 r1   gs=1
+  2018     +56.0 pts   253 sess  +0.22 pts/sess  ← NY_am 09:40-11:30        tf=5 gap  rank>=5 max=3 r1   gs=0
+  2019    +142.5 pts   254 sess  +0.56 pts/sess  ← NY_am 09:40-11:30        tf=5 gap  rank>=5 max=3 r1   gs=0
+  2020    +360.5 pts   255 sess  +1.41 pts/sess  ← NY_am 09:40-11:30        tf=5 gap  rank>=5 max=3 r1   gs=0
+  2021    +487.8 pts   254 sess  +1.92 pts/sess  ← NY_am 09:40-11:30        tf=5 gap  rank>=5 max=2 r1   gs=0
+  2022    -205.8 pts   254 sess  -0.81 pts/sess  ← NY_am 09:40-11:30        tf=5 gap  rank>=3 max=2 r1   gs=0
+  2023    -118.0 pts   253 sess  -0.47 pts/sess  ← NY_am 09:40-11:30        tf=5 gap  rank>=4 max=2 r1   gs=0
+  2024   +1288.5 pts   255 sess  +5.05 pts/sess  ← NY_am 09:40-11:30        tf=5 gap  rank>=4 max=3 r1   gs=0
+  2025    -152.5 pts   253 sess  -0.60 pts/sess  ← NY_am 09:40-11:30        tf=5 gap  rank>=4 max=3 r1   gs=0
+  2026    +460.6 pts    88 sess  +5.23 pts/sess  ← NY_am 09:40-11:30        tf=5 both rank>=4 max=3 tr05 gs=1
+  TOTAL +1795 pts (= $+35902 per NQ, $+3590 per MNQ) over 3353 sessions, +0.54 pts/session, year-end DD 524 pts | 2013-19 -0.19  2020-24 +1.43  2025-26 +0.90 pts/sess
+
+WALK-FORWARD NY_mid 11:30-15:00 — each year trades the cell with the best t over all earlier years (>= 0.3 trades/session)
+  2013     -74.2 pts   248 sess  -0.30 pts/sess  ← NY_mid 11:30-15:00       tf=2 gap  rank>=4 max=2 r2   gs=0
+  2014     -48.8 pts   246 sess  -0.20 pts/sess  ← NY_mid 11:30-15:00       tf=4 gap  rank>=4 max=1 r1   gs=0
+  2015     +49.0 pts   233 sess  +0.21 pts/sess  ← NY_mid 11:30-15:00       tf=5 gap  rank>=4 max=1 r1   gs=0
+  2016     -52.0 pts   254 sess  -0.20 pts/sess  ← NY_mid 11:30-15:00       tf=5 gap  rank>=4 max=1 r1   gs=0
+  2017      +1.8 pts   253 sess  +0.01 pts/sess  ← NY_mid 11:30-15:00       tf=4 gap  rank>=4 max=2 r1   gs=0
+  2018    +309.2 pts   253 sess  +1.22 pts/sess  ← NY_mid 11:30-15:00       tf=4 gap  rank>=4 max=2 r1   gs=0
+  2019    -146.8 pts   254 sess  -0.58 pts/sess  ← NY_mid 11:30-15:00       tf=4 gap  rank>=4 max=2 r1   gs=0
+  2020    +661.0 pts   255 sess  +2.59 pts/sess  ← NY_mid 11:30-15:00       tf=5 ctx  rank>=4 max=1 r1   gs=0
+  2021    -139.8 pts   254 sess  -0.55 pts/sess  ← NY_mid 11:30-15:00       tf=5 ctx  rank>=4 max=1 r1   gs=0
+  2022    -390.2 pts   254 sess  -1.54 pts/sess  ← NY_mid 11:30-15:00       tf=5 gap  rank>=4 max=1 r1   gs=0
+  2023    -851.5 pts   253 sess  -3.37 pts/sess  ← NY_mid 11:30-15:00       tf=any gap  rank>=4 max=1 r1   gs=0
+  2024    +328.4 pts   255 sess  +1.29 pts/sess  ← NY_mid 11:30-15:00       tf=any both rank>=5 max=2 tr05 gs=0
+  2025    -315.9 pts   253 sess  -1.25 pts/sess  ← NY_mid 11:30-15:00       tf=any both rank>=5 max=2 tr05 gs=0
+  2026      -0.9 pts    88 sess  -0.01 pts/sess  ← NY_mid 11:30-15:00       tf=1 gap  rank>=4 max=2 tr05 gs=0
+  TOTAL -671 pts (= $-13412 per NQ, $-1341 per MNQ) over 3353 sessions, -0.20 pts/session, year-end DD 1382 pts | 2013-19 +0.02  2020-24 -0.31  2025-26 -0.93 pts/sess
+
+WALK-FORWARD NY_last 15:00-15:45 — each year trades the cell with the best t over all earlier years (>= 0.3 trades/session)
+  2013     -32.8 pts   248 sess  -0.13 pts/sess  ← NY_last 15:00-15:45      tf=4 gap  rank>=3 max=2 r1   gs=0
+  2014     +39.8 pts   246 sess  +0.16 pts/sess  ← NY_last 15:00-15:45      tf=4 ctx  rank>=3 max=1 r1   gs=0
+  2015     +45.2 pts   233 sess  +0.19 pts/sess  ← NY_last 15:00-15:45      tf=4 ctx  rank>=3 max=1 r1   gs=0
+  2016     -86.5 pts   254 sess  -0.34 pts/sess  ← NY_last 15:00-15:45      tf=4 ctx  rank>=3 max=1 r1   gs=0
+  2017     +45.2 pts   253 sess  +0.18 pts/sess  ← NY_last 15:00-15:45      tf=any ctx  rank>=4 max=2 r1   gs=0
+  2018    +325.2 pts   253 sess  +1.29 pts/sess  ← NY_last 15:00-15:45      tf=any ctx  rank>=4 max=2 r1   gs=0
+  2019     -84.8 pts   254 sess  -0.33 pts/sess  ← NY_last 15:00-15:45      tf=any ctx  rank>=4 max=2 r1   gs=0
+  2020     +30.2 pts   255 sess  +0.12 pts/sess  ← NY_last 15:00-15:45      tf=any ctx  rank>=4 max=2 r1   gs=0
+  2021     +26.2 pts   254 sess  +0.10 pts/sess  ← NY_last 15:00-15:45      tf=any ctx  rank>=4 max=2 r1   gs=0
+  2022    +354.5 pts   254 sess  +1.40 pts/sess  ← NY_last 15:00-15:45      tf=any ctx  rank>=4 max=2 r1   gs=0
+  2023    -367.8 pts   253 sess  -1.45 pts/sess  ← NY_last 15:00-15:45      tf=any ctx  rank>=4 max=2 r1   gs=0
+  2024    -433.2 pts   255 sess  -1.70 pts/sess  ← NY_last 15:00-15:45      tf=any ctx  rank>=3 max=1 r1   gs=0
+  2025    -305.0 pts   253 sess  -1.21 pts/sess  ← NY_last 15:00-15:45      tf=any ctx  rank>=3 max=1 r1   gs=0
+  2026     -56.2 pts    88 sess  -0.64 pts/sess  ← NY_last 15:00-15:45      tf=4 ctx  rank>=3 max=3 r1   gs=0
+  TOTAL -500 pts (= $-9995 per NQ, $-1000 per MNQ) over 3353 sessions, -0.15 pts/session, year-end DD 1162 pts | 2013-19 +0.14  2020-24 -0.31  2025-26 -1.06 pts/sess
+
+WALK-FORWARD NY_all 09:40-15:45 — each year trades the cell with the best t over all earlier years (>= 0.3 trades/session)
+  2013     -50.5 pts   248 sess  -0.20 pts/sess  ← NY_all 09:40-15:45       tf=5 ctx  rank>=0 max=3 tr05 gs=1
+  2014    +131.2 pts   246 sess  +0.53 pts/sess  ← NY_all 09:40-15:45       tf=3 gap  rank>=5 max=3 r1   gs=0
+  2015     -22.5 pts   233 sess  -0.10 pts/sess  ← NY_all 09:40-15:45       tf=3 gap  rank>=5 max=3 r1   gs=0
+  2016     +70.0 pts   254 sess  +0.28 pts/sess  ← NY_all 09:40-15:45       tf=5 gap  rank>=5 max=3 r1   gs=0
+  2017     +54.5 pts   253 sess  +0.22 pts/sess  ← NY_all 09:40-15:45       tf=5 gap  rank>=5 max=3 r1   gs=0
+  2018    +263.5 pts   253 sess  +1.04 pts/sess  ← NY_all 09:40-15:45       tf=5 gap  rank>=5 max=3 r1   gs=0
+  2019    +135.8 pts   254 sess  +0.53 pts/sess  ← NY_all 09:40-15:45       tf=5 gap  rank>=5 max=3 r1   gs=1
+  2020    +241.5 pts   255 sess  +0.95 pts/sess  ← NY_all 09:40-15:45       tf=5 gap  rank>=5 max=3 r1   gs=1
+  2021     +68.8 pts   254 sess  +0.27 pts/sess  ← NY_all 09:40-15:45       tf=5 gap  rank>=5 max=3 r1   gs=1
+  2022    -255.8 pts   254 sess  -1.01 pts/sess  ← NY_all 09:40-15:45       tf=5 gap  rank>=5 max=3 r1   gs=1
+  2023    -240.0 pts   253 sess  -0.95 pts/sess  ← NY_all 09:40-15:45       tf=5 gap  rank>=5 max=3 r1   gs=0
+  2024   +1441.0 pts   255 sess  +5.65 pts/sess  ← NY_all 09:40-15:45       tf=5 gap  rank>=5 max=3 r1   gs=0
+  2025      +0.5 pts   253 sess  +0.00 pts/sess  ← NY_all 09:40-15:45       tf=1 gap  rank>=4 max=1 mm   gs=0
+  2026    +732.8 pts    88 sess  +8.33 pts/sess  ← NY_all 09:40-15:45       tf=5 gap  rank>=5 max=3 r1   gs=0
+  TOTAL +2571 pts (= $+51415 per NQ, $+5142 per MNQ) over 3353 sessions, +0.77 pts/session, year-end DD 496 pts | 2013-19 +0.33  2020-24 +0.99  2025-26 +2.15 pts/sess
+
+31104 cells, 1959757 triggered flags

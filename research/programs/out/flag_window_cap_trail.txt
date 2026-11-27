@@ -1,0 +1,13 @@
+today ATR 479 | TRAIL base 1462 trades | per-session R: 2010-18 -0.0056  2019-22 -0.0100  2023-26 +0.0555
+W1_window1130  n  945/ 441/ 388  vs trail-base/session 2019-22 -0.0039  2023-26 +0.0050  p 0.4966
+W2_cap2        n  674/ 338/ 292  vs trail-base/session 2019-22 +0.0099  2023-26 -0.0171  p 0.6090
+W3_cap3        n  741/ 366/ 315  vs trail-base/session 2019-22 -0.0025  2023-26 +0.0013  p 0.5252
+W4_win_cap2    n  790/ 382/ 333  vs trail-base/session 2019-22 +0.0090  2023-26 -0.0186  p 0.6100
+W5_win_cap3    n  889/ 423/ 375  vs trail-base/session 2019-22 -0.0061  2023-26 +0.0084  p 0.4714
+
+verdicts (vs the trail base; the measured move already beats the trail)
+  W1_window1130  FAIL
+  W2_cap2        FAIL
+  W3_cap3        FAIL
+  W4_win_cap2    FAIL
+  W5_win_cap3    FAIL

@@ -1,0 +1,12 @@
+pdm_mom @10:00                 USDJPY       2011-24: agree +0.049 (n 121)  disagree +0.111 (n  87)  flat +0.119 (n  86)  diff -0.062 t -0.45
+pdm_mom @10:00                 USDJPY       2025-26: agree +0.301 (n  28)  disagree +0.206 (n  12)  flat +0.749 (n  13)  diff +0.095 t +0.29
+pdm_mom @10:00                 EURUSD(neg)  2011-24: agree +0.191 (n 109)  disagree +0.091 (n 100)  flat -0.049 (n  85)  diff +0.100 t +0.75
+pdm_mom @10:00                 EURUSD(neg)  2025-26: agree +0.187 (n  20)  disagree +0.586 (n  15)  flat +0.451 (n  18)  diff -0.399 t -1.28
+pdm_gap @10:00                 USDJPY       2011-24: agree +0.165 (n 157)  disagree +0.107 (n 145)  flat +0.077 (n 130)  diff +0.058 t +0.53
+pdm_gap @10:00                 USDJPY       2025-26: agree +0.169 (n  22)  disagree -0.106 (n  11)  flat +0.071 (n  18)  diff +0.274 t +0.72
+pdm_gap @10:00                 EURUSD(neg)  2011-24: agree +0.156 (n 135)  disagree +0.060 (n 185)  flat +0.175 (n 110)  diff +0.096 t +0.89
+pdm_gap @10:00                 EURUSD(neg)  2025-26: agree +0.321 (n  18)  disagree -0.081 (n  15)  flat -0.041 (n  18)  diff +0.401 t +1.14
+gap_or_retest (09:29 feature)  USDJPY       2011-24: agree +0.085 (n 402)  disagree +0.158 (n 373)  flat +0.132 (n 400)  diff -0.074 t -0.84
+gap_or_retest (09:29 feature)  USDJPY       2025-26: agree +0.057 (n  45)  disagree -0.173 (n  49)  flat +0.288 (n  38)  diff +0.230 t +0.96
+gap_or_retest (09:29 feature)  EURUSD(neg)  2011-24: agree +0.167 (n 391)  disagree +0.130 (n 412)  flat +0.072 (n 370)  diff +0.037 t +0.43
+gap_or_retest (09:29 feature)  EURUSD(neg)  2025-26: agree +0.005 (n  37)  disagree -0.053 (n  48)  flat +0.157 (n  47)  diff +0.059 t +0.23

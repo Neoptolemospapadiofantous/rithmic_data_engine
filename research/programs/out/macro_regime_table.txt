@@ -1,0 +1,31 @@
+NQ RTH 2011-04-21 .. 2026-11-18, 3665 sessions. Everything on the left is known BEFORE the open (prior closes).
+regime                                n  share | open->close                              | first hour
+ALL                                3665 100.0% | up-day 54.3%  avg +0.028%  range 1.41% | straight 37.1% (up 54.1%)  holds 83.6%  trend-day 48.3%
+-- daily trend
+above 200-day avg                  3082  84.1% | up-day 54.3%  avg +0.005%  range 1.24% | straight 37.1% (up 53.8%)  holds 82.9%  trend-day 47.0%
+below 200-day avg                   583  15.9% | up-day 54.5%  avg +0.150%  range 2.30% | straight 37.0% (up 56.0%)  holds 87.0%  trend-day 54.7%
+above 200 and above 50             2489  67.9% | up-day 53.9%  avg -0.003%  range 1.14% | straight 36.0% (up 53.3%)  holds 83.1%  trend-day 45.3%
+above 200, below 50 (pullback)      593  16.2% | up-day 56.0%  avg +0.036%  range 1.68% | straight 41.3% (up 55.5%)  holds 82.4%  trend-day 54.3%
+below 200, above 50 (bounce)        131   3.6% | up-day 58.0%  avg +0.158%  range 1.66% | straight 37.4% (up 61.2%)  holds 89.8%  trend-day 51.1%
+below 200 and below 50              452  12.3% | up-day 53.5%  avg +0.148%  range 2.49% | straight 36.9% (up 54.5%)  holds 86.2%  trend-day 55.8%
+-- fear (prior VIX close)
+VIX 0-15                           1394  38.0% | up-day 54.5%  avg +0.024%  range 0.94% | straight 36.2% (up 55.0%)  holds 83.5%  trend-day 43.0%
+VIX 15-20                          1292  35.3% | up-day 52.8%  avg -0.017%  range 1.33% | straight 37.8% (up 51.1%)  holds 85.9%  trend-day 51.6%
+VIX 20-30                           757  20.7% | up-day 56.8%  avg +0.056%  range 1.96% | straight 38.3% (up 56.2%)  holds 79.3%  trend-day 51.8%
+VIX 30-99                           222   6.1% | up-day 53.6%  avg +0.224%  range 2.96% | straight 33.8% (up 60.0%)  holds 85.3%  trend-day 50.0%
+-- prior day's VIX change
+VIX fell > 1                        680  18.6% | up-day 55.0%  avg -0.055%  range 1.63% | straight 38.7% (up 52.1%)  holds 84.4%  trend-day 49.7%
+VIX about flat                     2376  64.8% | up-day 54.0%  avg +0.031%  range 1.22% | straight 37.2% (up 54.2%)  holds 83.9%  trend-day 47.9%
+VIX rose > 1                        609  16.6% | up-day 54.7%  avg +0.109%  range 1.91% | straight 34.8% (up 56.1%)  holds 81.1%  trend-day 47.9%
+VIX rose > 3                        140   3.8% | up-day 57.1%  avg +0.347%  range 2.71% | straight 32.9% (up 58.7%)  holds 91.3%  trend-day 48.6%
+-- last 5 sessions
+down > 3%                           356   9.7% | up-day 56.7%  avg +0.162%  range 2.51% | straight 37.9% (up 60.0%)  holds 77.8%  trend-day 48.3%
+down 1-3%                           595  16.2% | up-day 53.8%  avg +0.019%  range 1.60% | straight 42.0% (up 56.4%)  holds 84.0%  trend-day 53.9%
+flat ±1%                           1210  33.0% | up-day 54.5%  avg +0.033%  range 1.24% | straight 41.6% (up 50.7%)  holds 84.5%  trend-day 49.3%
+up 1-3%                            1020  27.8% | up-day 54.2%  avg +0.002%  range 1.11% | straight 34.1% (up 53.4%)  holds 83.3%  trend-day 45.8%
+up > 3%                             484  13.2% | up-day 53.1%  avg -0.017%  range 1.39% | straight 25.2% (up 59.0%)  holds 86.1%  trend-day 43.8%
+-- combined
+above 200 + VIX < 20               2538  69.2% | up-day 53.3%  avg -0.007%  range 1.11% | straight 37.3% (up 52.6%)  holds 84.4%  trend-day 46.7%
+above 200 + VIX >= 20               544  14.8% | up-day 58.8%  avg +0.059%  range 1.85% | straight 36.0% (up 59.2%)  holds 76.0%  trend-day 48.5%
+below 200 + VIX < 20                148   4.0% | up-day 60.1%  avg +0.187%  range 1.40% | straight 31.8% (up 61.7%)  holds 91.5%  trend-day 54.1%
+below 200 + VIX >= 20               435  11.9% | up-day 52.6%  avg +0.137%  range 2.61% | straight 38.9% (up 54.4%)  holds 85.8%  trend-day 54.9%

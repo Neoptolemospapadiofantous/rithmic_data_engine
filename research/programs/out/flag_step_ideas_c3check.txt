@@ -1,0 +1,9 @@
+C3 look-ahead check (drive measured at the ENTRY bar, not at 10:00)
+  C3b drive at entry ≥ 0.25 ATR (all flags)    | 2010-18: +0.297 n 672 Δ+0.038 rnd 86% | 2019-24: +0.497 n 534 Δ+0.064 rnd 96% | 2025-26: +0.328 n 103 Δ+0.149 rnd 95% | yrs 14/17 fail
+  C3c flags ≥ 10:00 only: 10:00 drive ≥ 0.25 (pre-10 kept) | 2010-18: +0.382 n 513 Δ+0.123 rnd 98% | 2019-24: +0.605 n 416 Δ+0.173 rnd 97% | 2025-26: +0.341 n  78 Δ+0.162 rnd 85% | yrs 12/17 PASS
+  C3d pre-10 flags: drive at entry ≥ 0.25 (≥10:00 kept) | 2010-18: +0.283 n 717 Δ+0.024 rnd 83% | 2019-24: +0.462 n 564 Δ+0.029 rnd 84% | 2025-26: +0.223 n 115 Δ+0.045 rnd 89% | yrs 11/17 fail
+  C3b neighbour: drive at entry ≥ 0.15 ATR     | 2010-18: +0.262 n 748 Δ+0.003 rnd 59% | 2019-24: +0.443 n 589 Δ+0.010 rnd 95% | 2025-26: +0.202 n 117 Δ+0.023 rnd 98% | yrs 7/17 fail
+  C3b neighbour: drive at entry ≥ 0.25 ATR     | 2010-18: +0.297 n 672 Δ+0.038 rnd 86% | 2019-24: +0.497 n 534 Δ+0.064 rnd 95% | 2025-26: +0.328 n 103 Δ+0.149 rnd 94% | yrs 14/17 fail
+  C3b neighbour: drive at entry ≥ 0.35 ATR     | 2010-18: +0.529 n 485 Δ+0.271 rnd100% | 2019-24: +0.527 n 376 Δ+0.095 rnd 80% | 2025-26: +0.112 n  74 Δ-0.067 rnd 42% | yrs 12/17 fail
+  C3b neighbour: drive at entry ≥ 0.5 ATR      | 2010-18: +0.355 n 243 Δ+0.097 rnd 78% | 2019-24: +0.658 n 167 Δ+0.225 rnd 79% | 2025-26: +0.194 n  30 Δ+0.015 rnd 52% | yrs 8/17 fail
+  C3b + drop non-A after 10:00                 | 2010-18: +0.375 n 495 Δ+0.116 rnd 96% | 2019-24: +0.662 n 407 Δ+0.229 rnd 99% | 2025-26: +0.417 n  86 Δ+0.238 rnd 95% | yrs 15/17 PASS

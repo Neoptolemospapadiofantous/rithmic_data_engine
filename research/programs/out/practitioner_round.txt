@@ -1,0 +1,28 @@
+sessions 20100701 → 20261015 (3842); morning OFI days 743 (20230301 → 20260318)
+
+P1 — morning OFI (09:30-09:59) declining k days → long the NEXT session 09:30 → 15:55 (pts after 1-pt cost); 2023-03+ only
+  raw Σ(buy−sell), 1 declining day(s)    | 2023-24 n  231  -0.26  54% | 2025-26 n  146 -23.63  53% | fit t -0.98 PF 0.87 ctrl  18% [pts]
+  raw Σ(buy−sell), 2 declining day(s)    | 2023-24 n   72 -20.88  49% | 2025-26 n   51 -20.47  51% | fit t -1.21 PF 0.74 ctrl  11% [pts]
+  raw Σ(buy−sell), 3 declining day(s)    | 2023-24 n   21 -15.60  48% | 2025-26 n   13 -80.37  38% | fit t -1.18 PF 0.59 ctrl  12% [pts]
+  normalised delta/volume, 1 declining day(s) | 2023-24 n  229  +0.89  54% | 2025-26 n  149 -23.30  53% | fit t -0.87 PF 0.88 ctrl  19% [pts]
+  normalised delta/volume, 2 declining day(s) | 2023-24 n   69 -10.49  51% | 2025-26 n   55 -18.60  53% | fit t -0.74 PF 0.82 ctrl  24% [pts]
+  normalised delta/volume, 3 declining day(s) | 2023-24 n   16  -3.11  44% | 2025-26 n   17 -74.56  41% | fit t -0.84 PF 0.65 ctrl  21% [pts]
+  base rate: long every day 2023-03+     | 2023-24 n  450  +1.39  56% | 2025-26 n  313  +0.91  54% | fit t +0.16 PF 1.02 ctrl  57% [pts]
+
+P2 — 14:00 continuation: |prior close → 14:00| ≥ k % → continue 14:00 → 15:55 (pts after cost)
+  |move to 14:00| >= 1.0 %               | 2010-18 n  485  +0.18  52% | 2019-24 n  532  +4.68  53% | 2025-26 n   95  -6.27  49% | fit t +1.36 PF 1.16 ctrl  89% [pts]
+  |move to 14:00| >= 1.5 %               | 2010-18 n  223  +1.50  50% | 2019-24 n  328 +10.33  57% | 2025-26 n   59 +11.81  54% | fit t +2.40 PF 1.39 ctrl  99% [pts]
+  |move to 14:00| >= 2.0 %               | 2010-18 n  115  -0.08  50% | 2019-24 n  181 +12.14  61% | 2025-26 n   28 +15.69  54% | fit t +1.71 PF 1.35 ctrl  94% [pts]
+
+P3 — midnight open (00:00 ET price of the session day)
+  open above midnight: retraced to it  67 % of 915 days (2010-18)
+  open above midnight: retraced to it  66 % of 793 days (2019-24)
+  open above midnight: retraced to it  66 % of 169 days (2025-26)
+  open below midnight: retraced to it  74 % of 766 days (2010-18)
+  open below midnight: retraced to it  68 % of 673 days (2019-24)
+  open below midnight: retraced to it  68 % of 142 days (2025-26)
+  trade: fade toward the midnight open, 1:1 | 2010-18 n  879  -0.10  49% | 2019-24 n  819  -0.00  51% | 2025-26 n  174  +0.06  53% | fit t -2.37 PF 0.88 ctrl   0% [R]
+
+P4 — 5m engulfing candle at the close, stop = bar extreme (floor 0.1 ATR), 09:35-14:00, ≤ 3/day (R after cost)
+  engulfing, target 1R                   | 2010-18 n 6042  -0.22  50% | 2019-24 n 4323  -0.08  48% | 2025-26 n  923  -0.11  46% | fit t -16.17 PF 0.72 ctrl   0% [R]
+  engulfing, target 2R                   | 2010-18 n 5680  -0.21  34% | 2019-24 n 4043  -0.06  33% | 2025-26 n  852  -0.10  32% | fit t -10.62 PF 0.80 ctrl   0% [R]

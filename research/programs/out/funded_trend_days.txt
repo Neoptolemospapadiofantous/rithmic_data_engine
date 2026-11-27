@@ -1,0 +1,193 @@
+sessions 3787 20100722..20260305 · trades per strategy (days with a trade, all years): gor075 1005, cascade 2312, pair 768, weak 819, T1 3295, T5 2391, T6 3295, T7 3283, flag 1101
+trade-file days not in the day calendar (dropped): cascade 10, pair 1, weak 5
+filter pass rate on each strategy's trades (2014-03..2024-12):
+  gor075   n   862  E_mod   34% E_mod_al   34% E_str    7% E_str_al    7% G1030    5% G1030_al    1% M   34% M_al   34%
+  cascade  n  1678  E_mod   75% E_mod_al   75% E_str   14% E_str_al   14% G1030   25% G1030_al   25% M   33% M_al   33%
+  pair     n   557  E_mod   81% E_mod_al   77% E_str   33% E_str_al   32% G1030   38% G1030_al   34% M   49% M_al   46%
+  weak     n   628  E_mod    0% E_mod_al    0% E_str    0% E_str_al    0% G1030    0% G1030_al    0% M   40% M_al    0%
+  T1       n  2277  E_mod   37% E_mod_al   37% E_str   13% E_str_al   13% G1030   37% G1030_al   37% M   33% M_al   33%
+  T5       n  1646  E_mod   61% E_mod_al   61% E_str   25% E_str_al   25% G1030   41% G1030_al   41% M   39% M_al   39%
+  T6       n  2276  E_mod   41% E_mod_al   41% E_str   20% E_str_al   20% G1030   37% G1030_al   33% M   33% M_al   33%
+  T7       n  2272  E_mod   31% E_mod_al   31% E_str    8% E_str_al    8% G1030    0% G1030_al    0% M   32% M_al   32%
+  flag     n   748  E_mod   88% E_mod_al   88% E_str   22% E_str_al   22% G1030   25% G1030_al   24% M   39% M_al   39%
+
+== CHOICE window starts 524 (2014-03 → 2024-12, paths capped 2024-12-31), edge 50 %: payouts $/yr to the trader per funded account
+   per strategy: rows = filter, cells = 1 / 2 / 3 MNQ  ($/yr | blown before 1st payout %)
+  gor075
+    none         425 |   6%      482 |  31%      640 |  44%
+    E_mod         57 |   0%      434 |   6%      541 |  15%
+    E_mod_al      57 |   0%      434 |   6%      541 |  15%
+    E_str          0 |   0%       89 |   0%      172 |  13%
+    E_str_al       0 |   0%       89 |   0%      172 |  13%
+    G1030          0 |   0%       82 |   0%      129 |   4%
+    G1030_al       0 |   0%        0 |   0%        0 |   0%
+    M             17 |   0%      394 |  10%      425 |  23%
+    M_al          17 |   0%      394 |  10%      425 |  23%
+  cascade
+    none         638 |  18%      681 |  35%      655 |  53%
+    E_mod        678 |  22%      716 |  37%      771 |  49%
+    E_mod_al     678 |  22%      716 |  37%      771 |  49%
+    E_str        174 |   5%      296 |  34%      284 |  69%
+    E_str_al     174 |   5%      296 |  34%      284 |  69%
+    G1030        159 |   6%      473 |  39%      574 |  54%
+    G1030_al     160 |   7%      474 |  39%      578 |  53%
+    M            387 |   3%      545 |  39%      645 |  58%
+    M_al         387 |   3%      545 |  39%      645 |  58%
+  pair
+    none           6 |   0%      563 |  16%      546 |  32%
+    E_mod          0 |   0%      493 |   8%      569 |  25%
+    E_mod_al       4 |   0%      483 |   8%      564 |  21%
+    E_str         12 |   0%      252 |   7%      359 |  29%
+    E_str_al      12 |   0%      254 |   8%      378 |  24%
+    G1030          0 |   0%      256 |   5%      433 |  16%
+    G1030_al       0 |   0%      237 |   5%      415 |  15%
+    M              0 |   0%      339 |   8%      474 |  28%
+    M_al           0 |   0%      343 |   4%      466 |  22%
+  weak
+    none         802 |  41%      684 |  70%      579 |  77%
+    E_mod          0 |   0%        0 |   0%        0 |   0%
+    E_mod_al       0 |   0%        0 |   0%        0 |   0%
+    E_str          0 |   0%        0 |   0%        0 |   0%
+    E_str_al       0 |   0%        0 |   0%        0 |   0%
+    G1030          0 |   0%        0 |   0%        0 |   0%
+    G1030_al       0 |   0%        0 |   0%        0 |   0%
+    M            383 |  27%      513 |  61%      564 |  71%
+    M_al           0 |   0%        0 |   0%        0 |   0%
+  T1
+    none         597 |  31%      649 |  45%      722 |  62%
+    E_mod        601 |   6%      721 |  38%      815 |  54%
+    E_mod_al     601 |   6%      721 |  38%      815 |  54%
+    E_str        262 |   0%      617 |  25%      684 |  52%
+    E_str_al     262 |   0%      617 |  25%      684 |  52%
+    G1030        601 |   6%      721 |  38%      815 |  54%
+    G1030_al     601 |   6%      721 |  38%      815 |  54%
+    M            599 |   2%      795 |  36%      864 |  52%
+    M_al         599 |   2%      795 |  36%      864 |  52%
+  T5
+    none         603 |  21%      752 |  42%      841 |  56%
+    E_mod        500 |  10%      640 |  40%      792 |  53%
+    E_mod_al     500 |  10%      640 |  40%      792 |  53%
+    E_str        221 |   0%      490 |  28%      529 |  56%
+    E_str_al     221 |   0%      490 |  28%      529 |  56%
+    G1030        400 |   3%      658 |  38%      709 |  56%
+    G1030_al     400 |   3%      658 |  38%      709 |  56%
+    M            412 |   2%      666 |  39%      793 |  51%
+    M_al         412 |   2%      666 |  39%      793 |  51%
+  T6
+    none         399 |  28%      492 |  46%      567 |  52%
+    E_mod        354 |   5%      665 |  29%      804 |  41%
+    E_mod_al     354 |   5%      665 |  29%      804 |  41%
+    E_str        174 |   0%      605 |  14%      749 |  44%
+    E_str_al     174 |   0%      605 |  14%      749 |  44%
+    G1030        322 |  14%      590 |  38%      644 |  55%
+    G1030_al     334 |  17%      652 |  35%      658 |  54%
+    M            273 |  12%      653 |  37%      674 |  55%
+    M_al         273 |  12%      653 |  37%      674 |  55%
+  T7
+    none         554 |  21%      531 |  50%      588 |  63%
+    E_mod        589 |  18%      823 |  47%      915 |  60%
+    E_mod_al     589 |  18%      823 |  47%      915 |  60%
+    E_str         80 |   0%      166 |  14%      224 |  62%
+    E_str_al      80 |   0%      166 |  14%      224 |  62%
+    G1030          0 |   0%        0 |   0%        0 |   0%
+    G1030_al       0 |   0%        0 |   0%        0 |   0%
+    M            491 |   9%      591 |  51%      571 |  67%
+    M_al         491 |   9%      591 |  51%      571 |  67%
+  flag
+    none         600 |   0%      883 |  29%      978 |  44%
+    E_mod        585 |   0%      945 |  25%     1098 |  44%
+    E_mod_al     585 |   0%      945 |  25%     1098 |  44%
+    E_str        185 |   0%      392 |   6%      480 |  32%
+    E_str_al     185 |   0%      392 |   6%      480 |  32%
+    G1030         74 |   0%      316 |   7%      470 |  22%
+    G1030_al      69 |   0%      314 |   7%      464 |  22%
+    M            147 |   0%      410 |  19%      575 |  47%
+    M_al         147 |   0%      410 |  19%      575 |  47%
+  bookM
+    none         599 |  30%      635 |  42%      645 |  56%
+    E_mod        578 |  24%      623 |  41%      778 |  53%
+    E_mod_al     570 |  25%      622 |  41%      776 |  53%
+    E_str        187 |   0%      487 |  27%      545 |  49%
+    E_str_al     202 |   0%      485 |  26%      531 |  51%
+    G1030        350 |   6%      635 |  32%      693 |  51%
+    G1030_al     342 |   4%      554 |  32%      661 |  48%
+    M            492 |   2%      677 |  24%      635 |  46%
+    M_al         509 |   2%      690 |  24%      647 |  46%
+  bookAll
+    none         565 |  41%      685 |  55%      758 |  66%
+    E_mod        541 |  42%      645 |  44%      804 |  56%
+    E_mod_al     559 |  38%      659 |  43%      813 |  55%
+    E_str        407 |  12%      599 |  38%      661 |  48%
+    E_str_al     406 |  11%      609 |  38%      640 |  48%
+    G1030        551 |  19%      787 |  36%      843 |  53%
+    G1030_al     596 |  18%      827 |  35%      883 |  52%
+    M            713 |  20%      821 |  42%      782 |  58%
+    M_al         470 |  20%      587 |  42%      684 |  52%
+  incumbent gor075 none 2 MNQ: $482/yr, blown 31 %, paid ≤3 mo 39 %, median first payout 6.2 wk
+
+== WALK-FORWARD: each test year traded with the spec chosen on starts 2014-03 → the year before (edge 50 %)
+  2017: gor075 / none / 3 MNQ
+  2018: flag / E_mod / 3 MNQ
+  2019: flag / none / 3 MNQ
+  2020: flag / none / 3 MNQ
+  2021: flag / E_mod / 3 MNQ
+  2022: flag / E_mod / 3 MNQ
+  2023: flag / E_mod / 3 MNQ
+  2024: flag / E_mod / 3 MNQ
+ edge  50 %: track $   724/yr blown  42% · incumbent $   342/yr blown  34% · track − incumbent   +382 [ +140,  +635]
+   by year (track / incumbent $/yr, blown %): 2017: 0/0 (0/0)  2018: 413/0 (59/49)  2019: 1190/215 (35/57)  2020: 464/438 (57/29)  2021: 1390/512 (40/38)  2022: 496/484 (49/29)  2023: 1757/594 (31/35)  2024: 71/489 (69/35)
+ edge 100 %: track $  1716/yr blown  28% · incumbent $   527/yr blown  23% · track − incumbent  +1189 [ +603, +1821]
+   by year (track / incumbent $/yr, blown %): 2017: 0/0 (0/0)  2018: 1457/0 (59/49)  2019: 3197/326 (10/45)  2020: 1220/756 (29/16)  2021: 2469/896 (0/22)  2022: 1819/655 (47/20)  2023: 3479/737 (8/24)  2024: 73/838 (69/6)
+ edge   0 %: track $   475/yr blown  51% · incumbent $   217/yr blown  45% · track − incumbent   +258 [  +88,  +431]
+   by year (track / incumbent $/yr, blown %): 2017: 0/0 (0/0)  2018: 294/0 (73/49)  2019: 862/184 (49/63)  2020: 467/206 (59/61)  2021: 981/284 (52/52)  2022: 461/362 (49/45)  2023: 653/380 (53/47)  2024: 69/318 (69/45)
+
+== FINAL spec (all choice starts): flag / E_mod / 3 MNQ — $1098/yr, blown 44 %, paid ≤3 mo 35 %, median first payout 10.2 wk
+
+== Does "trend days only" add money? per strategy (choice window, edge 50 %): best size unfiltered vs its best trend filter vs a random filter at the same rate
+   strategy   none (best size)            best filter (size)                  random same rate (mean / 90th pct)  verdict
+  gor075   $  640 (3) blown  44%   E_mod     $  541 (3) blown  15%   $  469 / $  674   only trades less
+  cascade  $  681 (2) blown  35%   E_mod     $  771 (3) blown  49%   $  715 / $  849   only trades less
+  pair     $  563 (2) blown  16%   E_mod     $  569 (3) blown  25%   $  570 / $  642   only trades less
+  weak     $  802 (1) blown  41%   M         $  564 (3) blown  71%   $  433 / $  627   only trades less
+  T1       $  722 (3) blown  62%   M         $  864 (3) blown  52%   $  592 / $  700   filter adds
+  T5       $  841 (3) blown  56%   M         $  793 (3) blown  51%   $  612 / $  775   filter loses
+  T6       $  567 (3) blown  52%   E_mod     $  804 (3) blown  41%   $  534 / $  656   filter adds
+  T7       $  588 (3) blown  63%   E_mod     $  915 (3) blown  60%   $  583 / $  794   filter adds
+  flag     $  978 (3) blown  44%   E_mod     $ 1098 (3) blown  44%   $  935 / $ 1012   filter adds
+  bookM    $  645 (3) blown  56%   E_mod     $  778 (3) blown  53%   $  709 / $  822   only trades less
+  bookAll  $  758 (3) blown  66%   G1030_al  $  883 (3) blown  52%   $  667 / $  835   filter adds
+
+== ACCOUNT TABLE, choice window (edge 50 %): $/yr [90 % quarter-block CI] · payouts/yr · paid at all % · paid ≤3 mo % · median weeks to 1st payout · blown before 1st % · P(day≥$150) · trades/yr · worst day $ (DLL hits) · best day % of profit
+  gor075   none      2 MNQ  $  482 [  364,   615] · 0.86 ·  52% ·  39% ·   6.2 wk ·  31% ·  59% ·  78.4 ·   -488 (0) ·    2%
+  flag     E_mod     3 MNQ  $ 1098 [  838,  1376] · 0.93 ·  54% ·  35% ·  10.2 wk ·  44% ·  32% ·  59.7 ·   -994 (0) ·    6%
+  gor075   E_mod     3 MNQ  $  541 [  441,   648] · 0.86 ·  68% ·  32% ·  13.2 wk ·  15% ·  63% ·  26.5 ·   -744 (0) ·    4%
+  cascade  E_mod     3 MNQ  $  771 [  604,   980] · 0.70 ·  50% ·  44% ·   4.2 wk ·  49% ·  38% · 114.4 ·   -753 (0) ·    4%
+  pair     E_mod     3 MNQ  $  569 [  482,   656] · 0.91 ·  74% ·  42% ·  11.6 wk ·  25% ·  57% ·  41.1 ·   -548 (0) ·    3%
+  weak     M         3 MNQ  $  564 [  273,   881] · 0.33 ·  22% ·   5% ·  21.2 wk ·  71% ·  43% ·  23.1 ·  -1200 (94) ·   26%
+  T1       M         3 MNQ  $  864 [  633,  1141] · 0.69 ·  47% ·  37% ·   8.8 wk ·  52% ·  28% ·  68.8 ·   -356 (0) ·   15%
+  T5       M         3 MNQ  $  793 [  563,  1070] · 0.68 ·  47% ·  32% ·  10.6 wk ·  51% ·  29% ·  58.0 ·   -367 (0) ·   16%
+  T6       E_mod     3 MNQ  $  804 [  611,  1041] · 0.89 ·  58% ·  48% ·   7.6 wk ·  41% ·  32% ·  83.8 ·   -371 (0) ·   19%
+  T7       E_mod     3 MNQ  $  915 [  617,  1253] · 0.63 ·  38% ·  31% ·   8.8 wk ·  60% ·  26% ·  64.8 ·   -419 (0) ·   13%
+  bookM    E_mod     3 MNQ  $  778 [  594,   981] · 0.73 ·  46% ·  45% ·   3.4 wk ·  53% ·  43% · 128.2 ·   -753 (0) ·    4%
+  bookAll  G1030_al  3 MNQ  $  883 [  626,  1199] · 0.74 ·  48% ·  45% ·   6.8 wk ·  52% ·  35% ·  80.5 ·   -739 (0) ·   13%
+  gor075   none      1 MNQ  $  425 [  268,   610] · 0.63 ·  42% ·   7% ·  29.0 wk ·   6% ·  26% ·  78.4 ·   -244 (0) ·    2%
+  gor075   E_mod_al  2 MNQ  $  434 [  346,   526] · 0.83 ·  62% ·  19% ·  18.8 wk ·   6% ·  63% ·  26.5 ·   -496 (0) ·    4%
+  gor075   M         2 MNQ  $  394 [  315,   474] · 0.75 ·  62% ·  17% ·  20.2 wk ·  10% ·  62% ·  26.7 ·   -494 (0) ·    5%
+  bookM    none      2 MNQ  $  635 [  495,   798] · 0.84 ·  58% ·  56% ·   3.0 wk ·  42% ·  43% · 185.5 ·   -492 (0) ·    4%
+  T1       G1030_al  2 MNQ  $  721 [  559,   902] · 0.82 ·  59% ·  41% ·  10.2 wk ·  38% ·  27% ·  75.9 ·   -256 (0) ·   14%
+
+== SEALED HOLDOUT (looked at once): starts 36 2025-01-02 → 2025-09-30, paths to 20260305 (truncated: ≤ 14 months, no NQ 2026-03-20 … 09-18)
+ edge 100 %: final $  1768 blown  11% paid≤3mo  61% · incumbent $  1139 blown   0% paid≤3mo  78% · diff   +629 [ +154, +1053]
+ edge  50 %: final $  1280 blown  11% paid≤3mo  61% · incumbent $  1050 blown  11% paid≤3mo  67% · diff   +230 [ -300,  +705]
+
+== VERDICT (pre-registered): 1 WF diff CI > 0: True · 2 WF blow-up not higher: False (42 vs 34 %) · 3 beats random filter: True · 4 ≥ 5 of 8 years: True (7/8) · 5 holdout: True → FAIL
+
+== CONTEXT (not a choice): choice window $/yr | blown % at edge 100 / 50 / 0 % (0 % = each year centred to zero = the lottery shape alone)
+  gor075   none      2 MNQ     812 |  23%      482 |  31%      282 |  41%
+  gor075   none      3 MNQ    1122 |  37%      640 |  44%      436 |  49%
+  flag     E_mod     2 MNQ    1846 |  12%      945 |  25%      488 |  47%
+  flag     E_mod     3 MNQ    2225 |  26%     1098 |  44%      600 |  55%
+  flag     none      3 MNQ    2319 |  28%      978 |  44%      605 |  56%
+  flag / E_mod pts per MNQ per trade (today size, measured cost) by year: 2010:-11.8(25) 2011:+18.4(65) 2012:+30.4(59) 2013:+9.6(70) 2014:+29.6(56) 2015:+9.5(44) 2016:+13.5(62) 2017:+14.4(66) 2018:+4.0(66) 2019:+35.8(59) 2020:+10.4(70) 2021:+22.2(63) 2022:+1.1(56) 2023:+30.0(69) 2024:+1.0(60) 2025:+6.6(56) 2026:+15.5(15) · all +15.12 PF 1.53
+  flag / none pts per MNQ per trade (today size, measured cost) by year: 2010:-13.2(28) 2011:+16.6(80) 2012:+25.9(65) 2013:+8.8(79) 2014:+25.1(67) 2015:+10.5(53) 2016:+9.2(67) 2017:+20.2(75) 2018:+6.6(81) 2019:+33.0(64) 2020:+5.7(82) 2021:+20.7(71) 2022:-1.0(63) 2023:+26.9(74) 2024:-3.4(66) 2025:+0.7(71) 2026:+15.5(15) · all +12.96 PF 1.45
+  gor075 / none pts per MNQ per trade (today size, measured cost) by year: 2014:+13.0(32) 2015:+25.4(93) 2016:-0.4(111) 2017:-0.9(11) 2019:+1.2(78) 2020:+12.4(108) 2021:+7.1(115) 2022:+5.8(117) 2023:+7.7(105) 2024:+12.6(103) 2025:+7.1(112) 2026:-7.2(20) · all +8.36 PF 1.23

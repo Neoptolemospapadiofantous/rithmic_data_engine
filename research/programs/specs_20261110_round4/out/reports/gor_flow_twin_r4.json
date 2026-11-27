@@ -1,0 +1,230 @@
+{
+  "controls": {
+    "claimed": "dir + (time or day)",
+    "day_mean": -8711.900426072069,
+    "day_pct": 1.0,
+    "dir_mean": 515.0983421516419,
+    "dir_pct": 0.935,
+    "need_pct": 0.95,
+    "real_net": 3260.24107142857,
+    "seeds": 200,
+    "time_mean": 829.9775418472294,
+    "time_pct": 0.995
+  },
+  "corr": {},
+  "cost": 1.0,
+  "data": {
+    "from": "2023-03-01",
+    "symbol": "NQ",
+    "to": "2026-11-05"
+  },
+  "gates": [
+    {
+      "gate": "screen",
+      "pass": true,
+      "rule": "best variant with >= min_trades nets > 0 after cost"
+    },
+    {
+      "gate": "walk_forward",
+      "pass": true,
+      "rule": ">= 30 out-of-sample trades, net > 0, PF >= 1.05"
+    },
+    {
+      "gate": "controls",
+      "pass": false,
+      "rule": "beats random direction AND (random time or random day) in >= need_pct of seeds"
+    },
+    {
+      "gate": "robustness",
+      "pass": true,
+      "rule": ">= need of the checks, and the latest era positive"
+    },
+    {
+      "gate": "prop_fit",
+      "pass": true,
+      "rule": "break-even eval fee > prop_fee with payouts > 0"
+    }
+  ],
+  "id": "gor_flow_twin_r4",
+  "name": "Gap direction set, then a retest of the opening range — order-flow days only (twin)",
+  "oos": {
+    "avg_pts": 12.735316685267852,
+    "gross_pts": 13.735316685267863,
+    "months_positive_pct": 0.5588235294117647,
+    "months_positive_pct_2019": 0.5588235294117647,
+    "n": 256,
+    "pf": 1.2860373610241813,
+    "t": 1.7172888446284984,
+    "trades_per_year": 73.14285714285714,
+    "years": 4,
+    "years_positive": 3
+  },
+  "prop": [
+    {
+      "be_fee": 1248.81785714286,
+      "evals": 7,
+      "mnq": 2,
+      "paid": 8741.72500000002,
+      "passes": 2,
+      "payouts": 17,
+      "years": 2.5555555555555554
+    },
+    {
+      "be_fee": 275.695454545455,
+      "evals": 22,
+      "mnq": 4,
+      "paid": 6065.30000000001,
+      "passes": 5,
+      "payouts": 8,
+      "years": 2.5555555555555554
+    },
+    {
+      "be_fee": 182.9268292682927,
+      "evals": 41,
+      "mnq": 6,
+      "paid": 7500.0,
+      "passes": 7,
+      "payouts": 6,
+      "years": 2.5555555555555554
+    }
+  ],
+  "quick": false,
+  "robust": {
+    "checks": [
+      {
+        "detail": "no trades",
+        "name": "era 2010-18",
+        "ok": false,
+        "ran": false
+      },
+      {
+        "detail": "no trades",
+        "name": "era 2019-22",
+        "ok": false,
+        "ran": false
+      },
+      {
+        "detail": "+12.74 pts/trade, n 256",
+        "name": "era 2023-26",
+        "ok": true,
+        "ran": true
+      },
+      {
+        "detail": "+3272 pts total",
+        "name": "cost × 1.5",
+        "ok": true,
+        "ran": true
+      },
+      {
+        "detail": "+3096 pts total, n 266",
+        "name": "entry 1 bar late",
+        "ok": true,
+        "ran": true
+      },
+      {
+        "detail": "+0 pts total, n 0",
+        "name": "confirm on ES",
+        "ok": false,
+        "ran": true
+      },
+      {
+        "detail": "100% of 2",
+        "name": "plateau (variants net > 0)",
+        "ok": true,
+        "ran": true
+      }
+    ],
+    "eras": [
+      {
+        "avg_pts": null,
+        "era": "2010-18",
+        "n": 0
+      },
+      {
+        "avg_pts": null,
+        "era": "2019-22",
+        "n": 0
+      },
+      {
+        "avg_pts": 12.735316685267852,
+        "era": "2023-26",
+        "n": 256
+      }
+    ],
+    "need": 4,
+    "ok": 4,
+    "ran": 5,
+    "recent_ok": true
+  },
+  "screen": {
+    "best": "stopk=0.35",
+    "best_avg": 15.261083836858006,
+    "best_t": 2.3260937872804868,
+    "plateau": 1.0,
+    "t_needed": 2.241402727604945,
+    "variants": 2
+  },
+  "seconds": 0.086345391,
+  "spec": {
+    "confirm": "ES",
+    "flat": "15:55",
+    "from": "2023-03-01",
+    "id": "gor_flow_twin_r4",
+    "max_trades": 1,
+    "min_trades": 60,
+    "name": "Gap direction set, then a retest of the opening range — order-flow days only (twin)",
+    "params": {
+      "stopk": [
+        0.25,
+        0.35
+      ]
+    },
+    "scan": {
+      "dir": "sign(gap)",
+      "from": "09:35",
+      "tf": 5,
+      "to": "14:00",
+      "when": "flow && (!rollwin && abs(gap) >= 0.1 && ((sign(gap) > 0 && lo(5,1) <= rhi(15) && cl(5,1) > rhi(15)) || (sign(gap) < 0 && hi(5,1) >= rlo(15) && cl(5,1) < rlo(15))))"
+    },
+    "stop": "stopk*atr",
+    "symbol": "NQ",
+    "target": "2",
+    "train_months": 6,
+    "why": "The overnight gap is repositioning that tends to continue into the cash session (gap-agree cascade). The 15-minute opening range edge holds on the retest. Pre-registered 2026-10-17 (research/preregistered/2026-10-17_direction_sources.md). D twin, pre-registered 2026-10-17."
+  },
+  "spec_path": "research/programs/specs_20261110_round4/gor_flow_twin_r4.json",
+  "stage_reached": 2,
+  "verdict": "FAIL at CONTROLS",
+  "walk": {
+    "blind_net": 3545.041517857144,
+    "by_year": [
+      {
+        "n": 29,
+        "net_pts": 652.0187500000001,
+        "year": 2023
+      },
+      {
+        "n": 103,
+        "net_pts": 2389.968749999999,
+        "year": 2024
+      },
+      {
+        "n": 112,
+        "net_pts": 459.1258928571424,
+        "year": 2025
+      },
+      {
+        "n": 12,
+        "net_pts": -240.87232142857147,
+        "year": 2026
+      }
+    ],
+    "hindsight_net": 5843.220535714285,
+    "months_positive": 19,
+    "months_tested": 39,
+    "months_traded": 33,
+    "oos_net": 3260.2410714285716,
+    "train_months": 6,
+    "win": 0.47265625
+  }
+}

@@ -1,0 +1,23 @@
+Web day-type models — Part W of research/preregistered/2026-11-12_false_discovery_audit_and_hold.md · NQ 1m, 1 NQ, $5
+
+== W1 Crabel narrow range: NR7 / NR4 / inside day (yesterday's RTH range)
+  FIT    nr7    days  374: range/ATR 0.87 vs 1.06, trend days 22% vs 28%
+  FIT    nr     days  621: range/ATR 0.95 vs 1.06, trend days 26% vs 27%
+  FIT    inside days  250: range/ATR 1.08 vs 1.02, trend days 26% vs 27%
+  JUDGE  nr7    days  197: range/ATR 0.92 vs 1.05, trend days 36% vs 33%
+  JUDGE  nr     days  330: range/ATR 0.97 vs 1.06, trend days 33% vs 34%
+  JUDGE  inside days  142: range/ATR 1.05 vs 1.03, trend days 28% vs 34%
+  RECENT nr7    days   80: range/ATR 0.85 vs 1.08, trend days 19% vs 26%
+  RECENT nr     days  126: range/ATR 0.94 vs 1.08, trend days 22% vs 26%
+  RECENT inside days   47: range/ATR 1.21 vs 1.02, trend days 26% vs 25%
+  hold on NR4/NR7 days FIT    n  92   +58.7 t +1.32 | other days n 232   +48.4
+  hold on NR4/NR7 days JUDGE  n  59  +535.8 t +2.46 | other days n 131  +508.4
+  hold on NR4/NR7 days RECENT n  14  +626.1 t +1.03 | other days n  68  +364.4
+W1 PASS
+
+== W2 Dalton open types at 10:00, trade the direction of the 10:00 close, 0.15 ATR + break-even, hold to 15:54
+  test drive         FIT n 337   +16.2 t +0.98 | JUDGE n 208  +105.0 t +1.11 | RECENT n  79  -354.8 t -2.32 | coin p95 +160.7 | FAIL
+  rejection reverse  FIT n  55   -48.4 t -1.45 | JUDGE n  21   -53.3 t -0.28 | RECENT n  14  -352.0 t -2.67 | coin p95 +203.1 | FAIL
+
+== W3 Liu-Tse: sign of the overnight return (09:30 open − prior close) traded 15:30 → 15:59
+  FIT n 2277   -3.3 t -0.66 | JUDGE n 1223  -21.1 t -0.75 | RECENT n  451  -14.0 t -0.23 | FAIL

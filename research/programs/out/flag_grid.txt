@@ -1,0 +1,48 @@
+R per session (units of the full $130 risk)
+  break alone            | 2010-18 +0.0976 | 2019-22 +0.1686 | 2023-26 +0.1369  | 2019-26 day sd 1.96 R, worst day -3.51 R, max drawdown 32.8 R
+  G1 three-level grid    | 2010-18 +0.1282 | 2019-22 +0.2191 | 2023-26 +0.0988
+                         vs break +0.0504 / -0.0381  p 0.3166 → FAIL  | 2019-26 day sd 2.02 R, worst day -3.57 R, max drawdown 29.3 R
+  G2 two limits          | 2010-18 +0.1435 | 2019-22 +0.2443 | 2023-26 +0.0798
+                         vs break +0.0757 / -0.0571  p 0.3246 → FAIL  | 2019-26 day sd 2.22 R, worst day -3.98 R, max drawdown 44.3 R
+  G3 break + wickmid     | 2010-18 +0.1514 | 2019-22 +0.2583 | 2023-26 +0.1269
+                         vs break +0.0896 / -0.0100  p 0.0542 → FAIL  | 2019-26 day sd 2.37 R, worst day -3.73 R, max drawdown 32.9 R
+
+Lucid Flex 50K, edge 50 % 2019-24
+  alone    break alone            paid ≤6 mo   5%  never  76%  median net $  -180
+  M·M·C·F  break alone            paid ≤6 mo  65%  never   6%  median net $  +420
+  alone    G1 three-level grid    paid ≤6 mo   8%  never  82%  median net $  -271
+  M·M·C·F  G1 three-level grid    paid ≤6 mo  65%  never   6%  median net $  +449
+  alone    G2 two limits          paid ≤6 mo   8%  never  69%  median net $  -271
+  M·M·C·F  G2 two limits          paid ≤6 mo  63%  never  11%  median net $  +225
+  alone    G3 break + wickmid     paid ≤6 mo   4%  never  85%  median net $  -271
+  M·M·C·F  G3 break + wickmid     paid ≤6 mo  63%  never  10%  median net $  +421
+
+Lucid Flex 50K, edge 50 % 2025-26
+  alone    break alone            paid ≤6 mo   0%  never 100%  median net $   -90
+  M·M·C·F  break alone            paid ≤6 mo  73%  never  27%  median net $  +457
+  alone    G1 three-level grid    paid ≤6 mo   0%  never 100%  median net $  -180
+  M·M·C·F  G1 three-level grid    paid ≤6 mo  73%  never  27%  median net $  +322
+  alone    G2 two limits          paid ≤6 mo   0%  never 100%  median net $  -271
+  M·M·C·F  G2 two limits          paid ≤6 mo  73%  never  27%  median net $  +252
+  alone    G3 break + wickmid     paid ≤6 mo   0%  never 100%  median net $  -180
+  M·M·C·F  G3 break + wickmid     paid ≤6 mo  73%  never  27%  median net $  +347
+
+Lucid Flex 50K, edge 0 % 2019-24
+  alone    break alone            paid ≤6 mo   0%  never  99%  median net $  -271
+  M·M·C·F  break alone            paid ≤6 mo  43%  never  29%  median net $  -695
+  alone    G1 three-level grid    paid ≤6 mo   2%  never  96%  median net $  -361
+  M·M·C·F  G1 three-level grid    paid ≤6 mo  43%  never  37%  median net $  -770
+  alone    G2 two limits          paid ≤6 mo   1%  never  97%  median net $  -361
+  M·M·C·F  G2 two limits          paid ≤6 mo  43%  never  31%  median net $  -492
+  alone    G3 break + wickmid     paid ≤6 mo   1%  never  99%  median net $  -361
+  M·M·C·F  G3 break + wickmid     paid ≤6 mo  43%  never  37%  median net $  -770
+
+Lucid Flex 50K, edge 0 % 2025-26
+  alone    break alone            paid ≤6 mo   0%  never 100%  median net $  -180
+  M·M·C·F  break alone            paid ≤6 mo  50%  never  50%  median net $  -937
+  alone    G1 three-level grid    paid ≤6 mo   0%  never 100%  median net $  -180
+  M·M·C·F  G1 three-level grid    paid ≤6 mo  50%  never  50%  median net $  -937
+  alone    G2 two limits          paid ≤6 mo   0%  never 100%  median net $  -180
+  M·M·C·F  G2 two limits          paid ≤6 mo  50%  never  50%  median net $ -1027
+  alone    G3 break + wickmid     paid ≤6 mo   0%  never 100%  median net $  -180
+  M·M·C·F  G3 break + wickmid     paid ≤6 mo  50%  never  50%  median net $  -937

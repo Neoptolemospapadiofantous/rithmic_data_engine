@@ -1,0 +1,30 @@
+
+=== ES (cost 0.1 pt, 1 contract = $50/pt)
+set                         period    trades  win%   R/tr     t   $/day   yrs+
+V first hour, 1-5m, gap     2010-19     1340  14.8 -0.087  -1.2   -2.90   4/10
+V first hour, 1-5m, gap     2020-26     1002  13.6 +0.157   1.5  +20.33   6/7
+V first hour, 1-5m, gap     2025-26      214  16.4 +0.437   1.7  +58.00   2/2
+V first hour, 1-5m, gap     pooled      2342  14.3 +0.017   0.3   +6.45  10/17
+B arm F (1m, to 11:30)      2010-19     1381  13.4 -0.039  -0.5   -1.21   5/10
+B arm F (1m, to 11:30)      2020-26     1266  11.3 +0.067   0.7   +8.99   5/7
+B arm F (1m, to 11:30)      2025-26      252  14.3 +0.357   1.5  +43.67   2/2
+B arm F (1m, to 11:30)      pooled      2647  12.4 +0.012   0.2   +2.90  10/17
+C V against the gap         2010-19     1333   9.8 -0.380  -6.2  -19.02   0/10
+C V against the gap         2020-26     1024  12.0 -0.011  -0.1   -4.17   4/7
+C V against the gap         2025-26      226  15.5 +0.239   1.1   +7.49   1/2
+C V against the gap         pooled      2357  10.7 -0.220  -4.0  -13.04   4/17
+
+=== NQ (cost 0.25 pt, 1 contract = $20/pt)
+set                         period    trades  win%   R/tr     t   $/day   yrs+
+V first hour, 1-5m, gap     2010-19     1527  14.2 +0.189   2.0  +10.75   8/10
+V first hour, 1-5m, gap     2020-26     1072  14.9 +0.434   3.6  +98.72   7/7
+V first hour, 1-5m, gap     2025-26      218  16.5 +0.550   2.0 +181.32   2/2
+V first hour, 1-5m, gap     pooled      2599  14.5 +0.290   3.9  +46.32  15/17
+B arm F (1m, to 11:30)      2010-19     1775  14.8 +0.372   4.0  +20.00   9/10
+B arm F (1m, to 11:30)      2020-26     1293  13.6 +0.431   3.7 +104.61   7/7
+B arm F (1m, to 11:30)      2025-26      251  13.9 +0.416   1.6 +164.27   2/2
+B arm F (1m, to 11:30)      pooled      3068  14.3 +0.397   5.5  +54.21  16/17
+C V against the gap         2010-19     1507  11.1 -0.153  -2.0   -9.33   2/10
+C V against the gap         2020-26     1111   9.5 -0.129  -1.4  -19.08   3/7
+C V against the gap         2025-26      229  13.5 +0.059   0.3  +16.89   1/2
+C V against the gap         pooled      2618  10.4 -0.142  -2.4  -13.27   5/17

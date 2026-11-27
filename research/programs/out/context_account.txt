@@ -1,0 +1,23 @@
+first walk-forward prediction year per filter: {'pair': 2018, 'weak': 2017, 'cascade': 2014, 'gor075': 2017, 'gor075_by_gor': 2015}
+Lucid Flex 50K × book M, eval 3 / funded 2, start every 5th session, 12 months: ≤3mo % / never % / EV $
+
+== edge kept 100 %
+  book M, no filter                                    2019-24:  47 /  15 /  +1082 | 2025-26:  59 /   6 /   +747
+  eval legs filtered (pair, cascade, weak)             2019-24:  41 /  14 /  +1074 | 2025-26:  65 /   3 /   +721
+  funded filtered by its own model                     2019-24:  39 /  14 /   +826 | 2025-26:  53 /  47 /   +383
+  funded filtered by the PASSING gap-retest model      2019-24:  48 /  13 /  +1520 | 2025-26:  53 /  47 /    -13
+  everything filtered (funded by the passing model)    2019-24:  43 /  12 /  +1685 | 2025-26:  71 /  18 /   +376
+
+== edge kept 50 %
+  book M, no filter                                    2019-24:  35 /  34 /   +461 | 2025-26:  47 /  24 /   +405
+  eval legs filtered (pair, cascade, weak)             2019-24:  29 /  33 /   +212 | 2025-26:  47 /  18 /   +439
+  funded filtered by its own model                     2019-24:  24 /  34 /   +314 | 2025-26:  47 /  38 /    +49
+  funded filtered by the PASSING gap-retest model      2019-24:  34 /  29 /   +646 | 2025-26:  44 /  38 /     -2
+  everything filtered (funded by the passing model)    2019-24:  32 /  26 /   +741 | 2025-26:  44 /  32 /    +89
+
+== edge kept 0 %  (zero-edge control)
+  book M, no filter                                    2019-24:  19 /  64 /     -8 | 2025-26:  41 /  59 /   +159
+  eval legs filtered (pair, cascade, weak)             2019-24:  12 /  58 /    +85 | 2025-26:  41 /  38 /   +223
+  funded filtered by its own model                     2019-24:  14 /  56 /    -66 | 2025-26:  41 /  59 /    -86
+  funded filtered by the PASSING gap-retest model      2019-24:  17 /  55 /    +91 | 2025-26:  38 /  62 /   -144
+  everything filtered (funded by the passing model)    2019-24:  17 /  39 /   +244 | 2025-26:  35 /  50 /    -15

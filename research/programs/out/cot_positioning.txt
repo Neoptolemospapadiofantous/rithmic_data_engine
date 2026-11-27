@@ -1,0 +1,14 @@
+
+DAY: unconditional long per week 2011-24 +7.71 pts gross over 725 weeks
+  LF contrarian weeks/yr 12.6 (long 114/177) net/week   -9.33 (v2   -4.54) t -0.53 | excess vs drift   -4.44 t -0.25 | 11-18  +10.97 19-24  -31.80 | hold  +17.58 n 18  fail
+  LF with crowd weeks/yr 12.6 (long 63/177) net/week   -4.89 (v2   -0.10) t -0.28 | excess vs drift   +4.44 t +0.25 | 11-18  -25.19 19-24  +17.59 | hold  -31.75 n 18  fail
+  AM contrarian weeks/yr 20.6 (long 111/289) net/week   -2.59 (v2   +2.75) t -0.24 | excess vs drift   +6.22 t +0.57 | 11-18   -1.06 19-24   -6.09 | hold    +nan n 0  fail
+  AM with crowd weeks/yr 20.6 (long 178/289) net/week  -11.45 (v2   -6.11) t -1.06 | excess vs drift   -6.22 t -0.57 | 11-18  -12.98 19-24   -7.96 | hold    +nan n 0  fail
+
+WEEK: unconditional long per week 2011-24 +28.08 pts gross over 725 weeks
+  LF contrarian weeks/yr 12.6 (long 114/177) net/week  +17.63 (v2  +18.64) t +0.94 | excess vs drift  +11.04 t +0.59 | 11-18  +22.30 19-24  +12.47 | hold  +57.69 n 18  fail
+  LF with crowd weeks/yr 12.6 (long 63/177) net/week  -20.63 (v2  -19.63) t -1.10 | excess vs drift  -11.04 t -0.59 | 11-18  -25.30 19-24  -15.47 | hold  -60.69 n 18  fail
+  AM contrarian weeks/yr 20.6 (long 111/289) net/week  -10.44 (v2   -9.30) t -0.80 | excess vs drift   -2.43 t -0.19 | 11-18   +3.18 19-24  -41.55 | hold    +nan n 0  fail
+  AM with crowd weeks/yr 20.6 (long 178/289) net/week   +7.44 (v2   +8.58) t +0.57 | excess vs drift   +2.43 t +0.19 | 11-18   -6.18 19-24  +38.55 | hold    +nan n 0  fail
+
+latest reports: [('2026-10-13', -0.041, 0.269), ('2026-10-20', 0.003, 0.286), ('2026-10-27', 0.009, 0.243)]

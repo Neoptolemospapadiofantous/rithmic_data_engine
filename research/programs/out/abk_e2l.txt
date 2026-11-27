@@ -1,0 +1,18 @@
+abk_monthly.py — 2026-11-09 (founder: "find the best one so we run whichever would give us at least once a month"). Research only.
+
+plan      flags/W/K 2010-19:  %mo bonus/yr tries/yr  net$/yr gap yr1 n yr1 0 yr1 net yr1 lose | 2020-26:  %mo bonus/yr tries/yr  net$/yr gap yr1 n yr1 0 yr1 net yr1 lose | 2025-26:  %mo bonus/yr tries/yr  net$/yr gap yr1 n yr1 0 yr1 net yr1 lose
+E2L 25K   2/0/2     2010-19:  89%     27.5    123.4   +10456   2    28    0%  +10457       0% | 2020-26:  86%     26.3    112.4   +10762   2    26    0%  +10544       0% | 2025-26:  78%     25.4    101.0   +11500   2    26    0%  +12338       0%
+E2L 50K   3/0/3     2010-19:  88%     24.9    124.7    +9318   3    25    0%   +9310       3% | 2020-26:  85%     22.9    115.1    +8450   2    23    0%   +8654       8% | 2025-26:  78%     24.7    107.1   +14129   2    25    0%  +15674       0%
+E2L 100K  6/2/3     2010-19:  80%     19.2    125.6   +10419   3    19    0%  +10901       1% | 2020-26:  81%     20.4    117.1   +16648   1    22    0%  +19330      13% | 2025-26:  72%     19.3     99.4   +19312   1    20    0%  +21032       0%
+E2L 150K  6/2/3     2010-19:  75%     17.6    102.6   +21282   3    18    0%  +21259       0% | 2020-26:  77%     18.6     94.1   +28213   3    19    0%  +29602       1% | 2025-26:  67%     17.0     71.7   +31102   3    17    0%  +31920       0%
+
+E2L 25K: break-even fee per attempt = bonus × passes ÷ attempts = $223 / $234 / $252 (2010-19 / 2020-26 / 2025-26) vs $138 assumed
+E2L 50K: break-even fee per attempt = bonus × passes ÷ attempts = $369 / $367 / $426 (2010-19 / 2020-26 / 2025-26) vs $294 assumed
+E2L 100K: break-even fee per attempt = bonus × passes ÷ attempts = $412 / $471 / $523 (2010-19 / 2020-26 / 2025-26) vs $329 assumed
+E2L 150K: break-even fee per attempt = bonus × passes ÷ attempts = $601 / $694 / $828 (2010-19 / 2020-26 / 2025-26) vs $394 assumed
+
+OWN ACCOUNT, withdraw each positive month (worst drawdown = minute-path worst within the period):
+  1/1/1     2010-19:  60% months +, avg month  +1159, $/yr  +14337, DD   8679 | 2020-26:  71% months +, avg month  +1415, $/yr  +17898, DD   6847 | 2025-26:  78% months +, avg month  +1746, $/yr  +24223, DD   3063
+  3/1/3     2010-19:  61% months +, avg month  +3000, $/yr  +37123, DD  26038 | 2020-26:  69% months +, avg month  +3339, $/yr  +42239, DD  15018 | 2025-26:  78% months +, avg month  +3466, $/yr  +48077, DD  10156
+  5/1/3     2010-19:  65% months +, avg month  +3926, $/yr  +48580, DD  29471 | 2020-26:  72% months +, avg month  +4040, $/yr  +51097, DD  17314 | 2025-26:  72% months +, avg month  +4036, $/yr  +55984, DD  12136
+  10/2/1    2010-19:  62% months +, avg month  +5563, $/yr  +68840, DD  45258 | 2020-26:  69% months +, avg month  +5019, $/yr  +63485, DD  27857 | 2025-26:  78% months +, avg month  +5198, $/yr  +72100, DD  12016

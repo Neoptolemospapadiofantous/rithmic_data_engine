@@ -1,0 +1,33 @@
+{
+ "symbol": "NQ",
+ "confirm": "ES",
+ "cost": {
+  "NQ": 0.25,
+  "ES": 0.1
+ },
+ "to": "2024-12-31",
+ "max_trades": 1,
+ "flat": "15:55",
+ "stop": "sk*atr",
+ "target": "0.1/sk",
+ "id": "mac_y10",
+ "name": "against the 10-year yield move",
+ "why": "rate-sensitive growth stocks repriced by bond moves (duration)",
+ "params": {
+  "k": [
+   5,
+   8
+  ],
+  "sk": [
+   0.2,
+   0.3
+  ]
+ },
+ "checks": [
+  {
+   "at": "09:30",
+   "when": "abs(y10c) >= k",
+   "dir": "-sign(y10c)"
+  }
+ ]
+}

@@ -1,0 +1,63 @@
+##### NQ: 62 post-roll sessions; prior-close→reopen jump (16:00 close → 18:00 reopen): post-roll median -3.6 pts, normal median +0.5, normal |p95| 58.8
+   20220919 (prior 20220915): gap  -111.75  reopen→open  -100.25  close→reopen jump   -11.50  (-4 % ATR)
+   20221219 (prior 20221215): gap    +5.75  reopen→open   +25.25  close→reopen jump   -19.50  (-7 % ATR)
+   20230320 (prior 20230316): gap   +39.00  reopen→open   -67.00  close→reopen jump  +106.00  (+45 % ATR)
+   20230619 (prior 20230615): gap   +60.50  reopen→open   -52.25  close→reopen jump  +112.75  (+nan % ATR)
+   20230918 (prior 20230914): gap  -120.75  reopen→open   -26.50  close→reopen jump   -94.25  (-51 % ATR)
+   20231218 (prior 20231214): gap  +301.75  reopen→open   +26.25  close→reopen jump  +275.50  (+150 % ATR)
+   20240318 (prior 20240314): gap  +254.50  reopen→open  +210.50  close→reopen jump   +44.00  (+21 % ATR)
+   20240624 (prior 20240620): gap  +155.75  reopen→open   -92.25  close→reopen jump  +248.00  (+112 % ATR)
+   20240923 (prior 20240919): gap  +233.25  reopen→open   +37.25  close→reopen jump  +196.00  (+58 % ATR)
+   20241223 (prior 20241219): gap  +508.50  reopen→open   +53.25  close→reopen jump  +455.25  (+180 % ATR)
+   20250324 (prior 20250320): gap  +575.25  reopen→open  +205.75  close→reopen jump  +369.50  (+78 % ATR)
+   20250623 (prior 20250619): gap  +384.50  reopen→open  +221.00  close→reopen jump  +163.50  (+68 % ATR)
+   20250922 (prior 20250918): gap  +361.25  reopen→open   -34.50  close→reopen jump  +395.75  (+187 % ATR)
+   20251222 (prior 20251218): gap  +762.75  reopen→open  +145.50  close→reopen jump  +617.25  (+200 % ATR)
+   arm D trades on post-roll sessions: 32; of them on a session whose gap sign flips once the jump is removed: 10
+     20100920 LONG stop -48.20  gap +11.5 true-ish +9.5
+     20100920 LONG stop -58.20  gap +11.5 true-ish +9.5
+     20110321 LONG stop -68.20  gap +27.0 true-ish +28.0
+     20110321 LONG stop -43.20  gap +27.0 true-ish +28.0
+     20110321 LONG stop -78.20  gap +27.0 true-ish +28.0
+     20110321 LONG stop -83.20  gap +27.0 true-ish +28.0
+     20120618 LONG target 426.80  gap +14.8 true-ish -26.5
+     20130624 SHORT stop -93.20  gap -43.2 true-ish -20.2
+     20130923 SHORT stop -58.20  gap -2.8 true-ish +11.0
+     20140324 SHORT stop -93.20  gap -40.0 true-ish +13.8
+     20140324 SHORT target 706.80  gap -40.0 true-ish +13.8
+     20140922 SHORT stop -98.20  gap -20.5 true-ish -9.2
+     20141222 LONG stop -73.20  gap +16.5 true-ish -1.5
+     20141222 LONG stop -73.20  gap +16.5 true-ish -1.5
+     20141222 LONG stop -78.20  gap +16.5 true-ish -1.5
+     20160919 LONG stop -73.20  gap +4.0 true-ish +9.8
+     20170619 LONG stop -118.20  gap +34.2 true-ish +41.0
+     20170619 LONG target 516.80  gap +34.2 true-ish +41.0
+     20180319 SHORT stop -88.20  gap -59.8 true-ish -71.0
+     20180319 SHORT target 636.80  gap -59.8 true-ish -71.0
+     20190318 LONG stop -103.20  gap +90.5 true-ish -2.8
+     20190318 LONG stop -133.20  gap +90.5 true-ish -2.8
+     20201221 SHORT stop -133.92  gap -167.8 true-ish -178.5
+     20201221 SHORT stop -108.64  gap -167.8 true-ish -178.5
+     20210322 LONG stop -151.92  gap +131.0 true-ish +121.2
+     20231218 LONG stop -135.24  gap +301.8 true-ish +26.2
+     20231218 LONG stop -131.60  gap +301.8 true-ish +26.2
+     20240318 LONG stop -141.60  gap +254.5 true-ish +210.5
+     20250324 LONG stop -135.24  gap +575.2 true-ish +205.8
+     20250324 LONG stop -146.60  gap +575.2 true-ish +205.8
+     20250324 LONG stop -150.96  gap +575.2 true-ish +205.8
+     20250922 LONG target 931.80  gap +361.2 true-ish -34.5
+##### ES: 62 post-roll sessions; prior-close→reopen jump (16:00 close → 18:00 reopen): post-roll median -4.4 pts, normal median +0.0, normal |p95| 14.0
+   20220919 (prior 20220915): gap   -47.50  reopen→open   -35.50  close→reopen jump   -12.00  (-16 % ATR)
+   20221219 (prior 20221215): gap   -16.75  reopen→open    +6.00  close→reopen jump   -22.75  (-33 % ATR)
+   20230320 (prior 20230316): gap    -6.25  reopen→open    -9.25  close→reopen jump    +3.00  (+5 % ATR)
+   20230619 (prior 20230616): gap    -4.25  reopen→open    -9.75  close→reopen jump    +5.50  (+nan % ATR)
+   20230918 (prior 20230914): gap   -11.75  reopen→open    -5.00  close→reopen jump    -6.75  (-19 % ATR)
+   20231218 (prior 20231214): gap   +59.25  reopen→open   +11.50  close→reopen jump   +47.75  (+134 % ATR)
+   20240318 (prior 20240314): gap   +69.50  reopen→open   +39.75  close→reopen jump   +29.75  (+73 % ATR)
+   20240624 (prior 20240620): gap   +54.00  reopen→open    -7.50  close→reopen jump   +61.50  (+129 % ATR)
+   20240923 (prior 20240919): gap   +57.25  reopen→open   +12.50  close→reopen jump   +44.75  (+62 % ATR)
+   20241223 (prior 20241219): gap  +129.50  reopen→open    -3.00  close→reopen jump  +132.50  (+302 % ATR)
+   20250324 (prior 20250320): gap  +118.25  reopen→open   +42.50  close→reopen jump   +75.75  (+72 % ATR)
+   20250623 (prior 20250619): gap   +99.00  reopen→open   +61.00  close→reopen jump   +38.00  (+73 % ATR)
+   20250922 (prior 20250918): gap   +72.00  reopen→open   -10.00  close→reopen jump   +82.00  (+183 % ATR)
+   20251222 (prior 20251218): gap  +145.50  reopen→open   +15.50  close→reopen jump  +130.00  (+221 % ATR)

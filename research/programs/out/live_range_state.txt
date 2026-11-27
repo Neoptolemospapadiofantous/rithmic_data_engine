@@ -1,0 +1,18 @@
+live_range_state.py — research/preregistered/2026-11-19_live_range_state.md. Read-only. → out/live_range_state.txt
+range age = longest run of 1-minute bars inside a band of 0.20 × ATR14 · periods 2010-19 | 2020-24 | 2025-26
+
+1. SHARE OF RTH MINUTES IN EACH STATE
+   MOVING <10       22.4 % | 22.1 % | 24.0 %
+   FORMING 10-19    22.8 % | 22.5 % | 20.2 %
+   IN RANGE 20-39   25.8 % | 26.8 % | 23.1 %
+   OLD RANGE 40+    29.0 % | 28.6 % | 32.7 %
+   WHEN A RANGE OF 20+ MINUTES BREAKS (a close outside the box): move over the next 30 minutes in the break's direction, in ATR
+   breaks  +0.0009 (n 17625, t +0.8, up 47 %) | +0.0017 (n 10294, t +1.2, up 49 %) | -0.0017 (n 3218, t -0.6, up 50 %)
+   random  +0.0017 (n 13728, up 49 %) | +0.0005 (n 7362, up 50 %) | +0.0000 (n 2712, up 49 %)
+
+2. FLAGS BY THE STATE ONE MINUTE BEFORE THE ENTRY (3064 flags): R per flag (n) per period · winners %
+   MOVING <10       +0.42 (856) | +0.30 (470) | +0.43 (191) · winners 13.6 % · the other flags +0.32 | +0.61 | +0.66   → read only
+   FORMING 10-19    +0.33 (684) | +0.65 (432) | +0.56 (115) · winners 14.9 % · the other flags +0.39 | +0.32 | +0.52   → read only
+   IN RANGE 20-39   +0.20 (151) | +0.51 (76) | +1.26 (31) · winners 15.9 % · the other flags +0.38 | +0.46 | +0.46   → read only
+   OLD RANGE 40+    +0.58 (32) | +0.06 (22) | -1.02 (4) · winners 15.5 % · the other flags +0.36 | +0.47 | +0.55   → read only
+   all "in range" (20+): +0.27 (183) | +0.41 (98) | +1.00 (35) · flags in a range are 10 % of all flags

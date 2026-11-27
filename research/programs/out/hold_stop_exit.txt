@@ -1,0 +1,62 @@
+T2 / T3 — $ per MNQ after $4.82 RT
+  exit 15:55, no stop          avg  +50.4  PF 1.55  t +4.2 | 2010-18   +10.2  2019-22   +69.1  2023-26  +116.4 | MAE median -113  p90 -566  p99 -1214
+  exit 15:55, stop 0.5×ATR     avg  +22.6  PF 1.26  t +2.4 | 2010-18    +4.6  2019-22   +34.0  2023-26   +47.0 | MAE median -73  p90 -291  p99 -444
+  exit 15:55, stop 1.0×ATR     avg  +38.2  PF 1.39  t +3.3 | 2010-18    +6.8  2019-22   +52.8  2023-26   +89.8 | MAE median -102  p90 -467  p99 -805
+  exit 15:55, stop 1.5×ATR     avg  +43.4  PF 1.45  t +3.6 | 2010-18    +8.5  2019-22   +59.6  2023-26  +100.7 | MAE median -112  p90 -529  p99 -1073
+  exit 09:30, no stop          avg  +14.5  PF 1.25  t +2.1 | 2010-18    +1.6  2019-22   +13.2  2023-26   +47.8 | MAE median -61  p90 -347  p99 -774
+  exit 09:30, stop 0.5×ATR     avg   +7.5  PF 1.13  t +1.2 | 2010-18    -0.2  2019-22    +3.9  2023-26   +32.2 | MAE median -55  p90 -271  p99 -432
+  exit 09:30, stop 1.0×ATR     avg  +13.8  PF 1.24  t +2.0 | 2010-18    +1.2  2019-22   +14.1  2023-26   +43.8 | MAE median -61  p90 -326  p99 -690
+  exit 09:30, stop 1.5×ATR     avg  +14.4  PF 1.25  t +2.0 | 2010-18    +2.0  2019-22   +13.4  2023-26   +45.9 | MAE median -61  p90 -342  p99 -769
+
+LUCID FLEX 50K (50 % add-on, DLL on, fee $90.20) — booked on the exit day, worst = MAE, ATR-scaled like the plan legs
+  edge 50 % 2019-24:
+    exit 15:55, no stop          alone ≤6mo/never 1:  18%/ 59%  2:  18%/ 82%  3:  17%/ 82%  5:   0%/100% | M·M·C·H ≤3/≤6/never net 4th@1:  31/ 68/  8% $+472  4th@2:  33/ 71/ 10% $+468  4th@3:  35/ 71/ 10% $+398
+    exit 15:55, stop 0.5×ATR     alone ≤6mo/never 1:   9%/ 73%  2:  12%/ 85%  3:  10%/ 90%  5:   0%/100% | M·M·C·H ≤3/≤6/never net 4th@1:  29/ 64/  8% $+470  4th@2:  33/ 70/ 12% $+470  4th@3:  33/ 69/ 11% $+452
+    exit 15:55, stop 1.0×ATR     alone ≤6mo/never 1:  17%/ 52%  2:  20%/ 80%  3:  20%/ 79%  5:   0%/100% | M·M·C·H ≤3/≤6/never net 4th@1:  31/ 65/ 11% $+561  4th@2:  33/ 69/ 10% $+449  4th@3:  33/ 69/ 11% $+449
+    exit 15:55, stop 1.5×ATR     alone ≤6mo/never 1:  21%/ 50%  2:  20%/ 80%  3:  20%/ 79%  5:   0%/100% | M·M·C·H ≤3/≤6/never net 4th@1:  31/ 68/  7% $+471  4th@2:  33/ 70/ 10% $+449  4th@3:  35/ 70/ 10% $+449
+    exit 09:30, no stop          alone ≤6mo/never 1:   0%/100%  2:  16%/ 56%  3:  11%/ 84%  5:   0%/100% | M·M·C·H ≤3/≤6/never net 4th@1:  29/ 64/ 12% $+315  4th@2:  30/ 68/ 10% $+471  4th@3:  32/ 68/ 12% $+454
+    exit 09:30, stop 0.5×ATR     alone ≤6mo/never 1:   0%/100%  2:  11%/ 59%  3:  12%/ 76%  5:   7%/ 92% | M·M·C·H ≤3/≤6/never net 4th@1:  29/ 63/ 13% $+271  4th@2:  30/ 70/  7% $+508  4th@3:  33/ 69/ 12% $+454
+    exit 09:30, stop 1.0×ATR     alone ≤6mo/never 1:   0%/100%  2:  16%/ 56%  3:  11%/ 84%  5:   0%/100% | M·M·C·H ≤3/≤6/never net 4th@1:  29/ 63/ 12% $+271  4th@2:  30/ 68/ 10% $+471  4th@3:  32/ 68/ 12% $+454
+    exit 09:30, stop 1.5×ATR     alone ≤6mo/never 1:   0%/100%  2:  16%/ 56%  3:  11%/ 84%  5:   0%/100% | M·M·C·H ≤3/≤6/never net 4th@1:  29/ 63/ 13% $+271  4th@2:  30/ 68/ 10% $+471  4th@3:  32/ 69/ 12% $+464
+  edge 50 % 2025-26:
+    exit 15:55, no stop          alone ≤6mo/never 1:  17%/ 83%  2:  17%/ 83%  3:  10%/ 90%  5:   0%/100% | M·M·C·H ≤3/≤6/never net 4th@1:  43/ 77/ 23% $+843  4th@2:  47/ 83/ 17% $+658  4th@3:  43/ 93/  7% $+753
+    exit 15:55, stop 0.5×ATR     alone ≤6mo/never 1:  10%/ 90%  2:  40%/ 60%  3:  23%/ 77%  5:   3%/ 97% | M·M·C·H ≤3/≤6/never net 4th@1:  43/ 80/ 20% $+773  4th@2:  47/ 97/  3% $+753  4th@3:  43/ 90/ 10% $+753
+    exit 15:55, stop 1.0×ATR     alone ≤6mo/never 1:  17%/ 83%  2:  13%/ 87%  3:  17%/ 83%  5:   0%/100% | M·M·C·H ≤3/≤6/never net 4th@1:  43/ 73/ 27% $+753  4th@2:  47/ 77/ 23% $+669  4th@3:  47/ 93/  7% $+753
+    exit 15:55, stop 1.5×ATR     alone ≤6mo/never 1:  17%/ 83%  2:  13%/ 87%  3:  13%/ 87%  5:   0%/100% | M·M·C·H ≤3/≤6/never net 4th@1:  43/ 77/ 23% $+843  4th@2:  47/ 77/ 23% $+658  4th@3:  43/ 93/  7% $+753
+    exit 09:30, no stop          alone ≤6mo/never 1:   0%/100%  2:  20%/ 80%  3:  43%/ 57%  5:   0%/100% | M·M·C·H ≤3/≤6/never net 4th@1:  43/ 77/ 23% $+412  4th@2:  60/100/  0% $+753  4th@3:  60/100/  0% $+302
+    exit 09:30, stop 0.5×ATR     alone ≤6mo/never 1:   0%/100%  2:  30%/ 70%  3:  43%/ 57%  5:  10%/ 90% | M·M·C·H ≤3/≤6/never net 4th@1:  43/ 73/ 27% $+412  4th@2:  47/100/  0% $+347  4th@3:  53/ 97/  3% $+302
+    exit 09:30, stop 1.0×ATR     alone ≤6mo/never 1:   0%/100%  2:  20%/ 80%  3:  43%/ 57%  5:   0%/100% | M·M·C·H ≤3/≤6/never net 4th@1:  43/ 73/ 27% $+412  4th@2:  60/100/  0% $+753  4th@3:  60/100/  0% $+302
+    exit 09:30, stop 1.5×ATR     alone ≤6mo/never 1:   0%/100%  2:  20%/ 80%  3:  43%/ 57%  5:   0%/100% | M·M·C·H ≤3/≤6/never net 4th@1:  43/ 80/ 20% $+412  4th@2:  60/100/  0% $+753  4th@3:  63/100/  0% $+302
+  edge 0 % 2019-24:
+    exit 15:55, no stop          alone ≤6mo/never 1:   6%/ 86%  2:   5%/ 95%  3:   7%/ 93%  5:   0%/100% | M·M·C·H ≤3/≤6/never net 4th@1:  18/ 48/ 30% $-868  4th@2:  21/ 52/ 27% $-654  4th@3:  20/ 48/ 29% $-475
+    exit 15:55, stop 0.5×ATR     alone ≤6mo/never 1:   8%/ 74%  2:   5%/ 95%  3:   0%/100%  5:   0%/100% | M·M·C·H ≤3/≤6/never net 4th@1:  18/ 48/ 24% $-494  4th@2:  22/ 53/ 30% $-458  4th@3:  20/ 50/ 33% $-924
+    exit 15:55, stop 1.0×ATR     alone ≤6mo/never 1:   5%/ 78%  2:   8%/ 92%  3:   8%/ 92%  5:   0%/100% | M·M·C·H ≤3/≤6/never net 4th@1:  18/ 51/ 24% $-473  4th@2:  21/ 51/ 28% $-654  4th@3:  20/ 49/ 33% $-786
+    exit 15:55, stop 1.5×ATR     alone ≤6mo/never 1:  12%/ 68%  2:   7%/ 93%  3:   7%/ 93%  5:   0%/100% | M·M·C·H ≤3/≤6/never net 4th@1:  20/ 52/ 25% $-428  4th@2:  22/ 52/ 24% $-493  4th@3:  20/ 50/ 28% $-475
+    exit 09:30, no stop          alone ≤6mo/never 1:   0%/100%  2:  12%/ 69%  3:   7%/ 91%  5:   0%/100% | M·M·C·H ≤3/≤6/never net 4th@1:  17/ 42/ 39% $-856  4th@2:  18/ 54/ 20% $-840  4th@3:  24/ 56/ 27% $-455
+    exit 09:30, stop 0.5×ATR     alone ≤6mo/never 1:   0%/100%  2:   8%/ 67%  3:   7%/ 90%  5:   7%/ 92% | M·M·C·H ≤3/≤6/never net 4th@1:  17/ 42/ 39% $-766  4th@2:  18/ 52/ 18% $-458  4th@3:  24/ 58/ 18% $-449
+    exit 09:30, stop 1.0×ATR     alone ≤6mo/never 1:   0%/100%  2:  11%/ 70%  3:   7%/ 91%  5:   0%/100% | M·M·C·H ≤3/≤6/never net 4th@1:  17/ 43/ 33% $-675  4th@2:  18/ 53/ 20% $-840  4th@3:  24/ 56/ 26% $-455
+    exit 09:30, stop 1.5×ATR     alone ≤6mo/never 1:   0%/100%  2:  11%/ 71%  3:   3%/ 97%  5:   0%/100% | M·M·C·H ≤3/≤6/never net 4th@1:  17/ 44/ 39% $-766  4th@2:  18/ 53/ 23% $-843  4th@3:  24/ 55/ 26% $-449
+  edge 0 % 2025-26:
+    exit 15:55, no stop          alone ≤6mo/never 1:  13%/ 87%  2:  23%/ 77%  3:   0%/100%  5:   0%/100% | M·M·C·H ≤3/≤6/never net 4th@1:  27/ 57/ 43% $-679  4th@2:  27/ 57/ 43% $-784  4th@3:  27/ 50/ 50% $-1026
+    exit 15:55, stop 0.5×ATR     alone ≤6mo/never 1:   0%/100%  2:  33%/ 67%  3:  17%/ 83%  5:   0%/100% | M·M·C·H ≤3/≤6/never net 4th@1:  27/ 50/ 50% $-846  4th@2:  30/ 57/ 43% $-694  4th@3:  30/ 57/ 43% $-739
+    exit 15:55, stop 1.0×ATR     alone ≤6mo/never 1:  13%/ 87%  2:  23%/ 77%  3:   3%/ 97%  5:   0%/100% | M·M·C·H ≤3/≤6/never net 4th@1:  27/ 57/ 43% $-694  4th@2:  27/ 57/ 43% $-443  4th@3:  27/ 53/ 47% $-921
+    exit 15:55, stop 1.5×ATR     alone ≤6mo/never 1:  13%/ 87%  2:  23%/ 77%  3:   7%/ 93%  5:   0%/100% | M·M·C·H ≤3/≤6/never net 4th@1:  27/ 57/ 43% $-679  4th@2:  27/ 57/ 43% $-443  4th@3:  27/ 53/ 47% $-921
+    exit 09:30, no stop          alone ≤6mo/never 1:   0%/100%  2:   7%/ 93%  3:   7%/ 93%  5:   0%/100% | M·M·C·H ≤3/≤6/never net 4th@1:  27/ 50/ 50% $-937  4th@2:  30/ 60/ 40% $-880  4th@3:  30/ 67/ 33% $-877
+    exit 09:30, stop 0.5×ATR     alone ≤6mo/never 1:   0%/100%  2:   3%/ 97%  3:  33%/ 67%  5:   0%/100% | M·M·C·H ≤3/≤6/never net 4th@1:  27/ 50/ 50% $-846  4th@2:  30/ 63/ 37% $-790  4th@3:  30/ 70/ 30% $-787
+    exit 09:30, stop 1.0×ATR     alone ≤6mo/never 1:   0%/100%  2:   7%/ 93%  3:  17%/ 83%  5:   0%/100% | M·M·C·H ≤3/≤6/never net 4th@1:  27/ 50/ 50% $-846  4th@2:  30/ 60/ 40% $-880  4th@3:  43/ 83/ 17% $-663
+    exit 09:30, stop 1.5×ATR     alone ≤6mo/never 1:   0%/100%  2:   7%/ 93%  3:  20%/ 80%  5:   0%/100% | M·M·C·H ≤3/≤6/never net 4th@1:  27/ 50/ 50% $-846  4th@2:  30/ 63/ 37% $-791  4th@3:  43/ 83/ 17% $-663
+
+DECISION (a variant improves the hold: $ ≥ 80 % of the base in 2019-22 AND 2023-26, and on Lucid a higher 4th-account ≤6 mo at the
+same size or the base's P(never) at a larger size; judged at 50 % edge in both periods)
+  exit 15:55, stop 0.5×ATR     $ vs base 2019-22   49%  2023-26   40%  Lucid better somewhere: True → no
+  exit 15:55, stop 1.0×ATR     $ vs base 2019-22   76%  2023-26   77%  Lucid better somewhere: True → no
+  exit 15:55, stop 1.5×ATR     $ vs base 2019-22   86%  2023-26   87%  Lucid better somewhere: True → IMPROVES
+  exit 09:30, no stop          $ vs base 2019-22   19%  2023-26   41%  Lucid better somewhere: True → no
+  exit 09:30, stop 0.5×ATR     $ vs base 2019-22    6%  2023-26   28%  Lucid better somewhere: True → no
+  exit 09:30, stop 1.0×ATR     $ vs base 2019-22   20%  2023-26   38%  Lucid better somewhere: True → no
+  exit 09:30, stop 1.5×ATR     $ vs base 2019-22   19%  2023-26   39%  Lucid better somewhere: True → no
+
+T4 DEFLATED SHARPE — monthly $ per MNQ, base hold 2010-26
+  T 197 months, SR +0.349, skew +3.01, kurt 21.41; PSR(SR>0) 1.0000
+  V_null: V 0.00510  N30 1.000  N100 0.999  N300 0.996  N1000 0.985  N3000 0.961  → DSR < 0.95 from N = 4230
+  V_emp (8 stop/exit variants — near-copies, a LOWER bound on the true spread): V 0.00721  N30 0.999  N100 0.994  N300 0.972  N1000 0.911  N3000 0.810  → DSR < 0.95 from N = 525

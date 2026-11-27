@@ -1,0 +1,66 @@
+regime_battery_vrp_turbulence_jump.py — research/preregistered/2026-11-27_regime_battery_vrp_turbulence_jump.md. Variance risk premium, turbulence /
+sessions 4096 (20100701 → 20261105) · regime ON share P1 / P2: V1 47/48% · V2 10/13% · V3 54/54% · T1 21/22% · T2 51/51% · A1 35/25% · J1 25/24% · jump-model switches 62 (4.7 a year), from 20130715
+
+HOLD — 468 trades
+  V1 premium above its 1-yr median   kept/rest P1 108/120 +0.22/+0.16 R · P2 117/122 +0.98/+0.50 R · kept−rest +0.06 / +0.49 / L2 +0.05 · p1 0.798 (Holm 1.000) · p2 0.098 · FAIL [1]
+  V2 premium negative                kept/rest P1 28/201 +0.20/+0.18 R · P2 21/218 +0.59/+0.75 R · kept−rest +0.02 / -0.16 / L2 +0.46 · p1 0.965 (Holm 1.000) · p2 0.751 · FAIL [ns12]
+  V3 premium rising                  kept/rest P1 128/101 +0.27/+0.08 R · P2 131/108 +0.74/+0.73 R · kept−rest +0.19 / +0.00 / L2 -0.59 · p1 0.407 (Holm 1.000) · p2 0.989 · FAIL [s12]
+  T1 turbulence top fifth            kept/rest P1 41/168 +0.21/+0.24 R · P2 55/184 +1.19/+0.60 R · kept−rest -0.02 / +0.59 / L2 +0.30 · p1 0.929 (Holm 1.000) · p2 0.091 · FAIL [s1]
+  T2 turbulence 5-day high           kept/rest P1 90/118 +0.12/+0.30 R · P2 115/124 +1.03/+0.47 R · kept−rest -0.18 / +0.56 / L2 +0.58 · p1 0.436 (Holm 1.000) · p2 0.062 · FAIL [s1]
+  A1 absorption shift > 1            kept/rest P1 84/125 +0.44/+0.09 R · P2 57/182 +0.92/+0.68 R · kept−rest +0.34 / +0.24 / L2 +0.42 · p1 0.148 (Holm 1.000) · p2 0.492 · FAIL [12]
+  J1 jump model BULL                 kept/rest P1 48/141 +0.22/+0.27 R · P2 62/177 +1.00/+0.64 R · kept−rest -0.06 / +0.36 / L2 -0.23 · p1 0.861 (Holm 1.000) · p2 0.293 · FAIL [s12]
+  SV1 side by the premium            kept/rest P1 113/115 +0.18/+0.20 R · P2 111/128 +0.56/+0.88 R · kept−rest -0.02 / -0.32 / L2 -0.24 · p1 0.912 (Holm 1.000) · p2 0.275 · FAIL [12]
+  SJ1 side by the jump model         kept/rest P1 89/100 +0.13/+0.37 R · P2 108/131 +0.59/+0.85 R · kept−rest -0.23 / -0.26 / L2 +0.14 · p1 0.356 (Holm 1.000) · p2 0.393 · FAIL [s12]
+
+CASC — 2429 trades
+  V1 premium above its 1-yr median   kept/rest P1 633/599 +0.15/+0.09 R · P2 607/570 +0.20/+0.06 R · kept−rest +0.06 / +0.14 / L2 -0.06 · p1 0.500 (Holm 1.000) · p2 0.092 · FAIL [s1]
+  V2 premium negative                kept/rest P1 110/1142 +0.17/+0.12 R · P2 113/1064 -0.02/+0.15 R · kept−rest +0.05 / -0.17 / L2 -0.33 · p1 0.700 (Holm 1.000) · p2 0.230 · FAIL [s12]
+  V3 premium rising                  kept/rest P1 738/514 +0.16/+0.06 R · P2 680/497 +0.11/+0.16 R · kept−rest +0.10 / -0.05 / L2 -0.26 · p1 0.213 (Holm 1.000) · p2 0.554 · FAIL [s12]
+  T1 turbulence top fifth            kept/rest P1 260/831 +0.09/+0.13 R · P2 280/897 +0.17/+0.12 R · kept−rest -0.04 / +0.05 / L2 +0.09 · p1 0.685 (Holm 1.000) · p2 0.621 · FAIL [s12]
+  T2 turbulence 5-day high           kept/rest P1 570/519 +0.06/+0.18 R · P2 603/574 +0.16/+0.11 R · kept−rest -0.11 / +0.04 / L2 +0.12 · p1 0.199 (Holm 1.000) · p2 0.600 · FAIL [s12]
+  A1 absorption shift > 1            kept/rest P1 426/668 +0.08/+0.14 R · P2 302/875 +0.06/+0.16 R · kept−rest -0.06 / -0.10 / L2 -0.12 · p1 0.474 (Holm 1.000) · p2 0.320 · FAIL [12]
+  J1 jump model BULL                 kept/rest P1 237/697 -0.02/+0.16 R · P2 305/872 +0.19/+0.12 R · kept−rest -0.18 / +0.07 / L2 +0.21 · p1 0.090 (Holm 0.723) · p2 0.463 · FAIL [s12]
+  SV1 side by the premium            kept/rest P1 655/577 +0.06/+0.19 R · P2 571/606 +0.12/+0.15 R · kept−rest -0.13 / -0.03 / L2 -0.10 · p1 0.116 (Holm 0.814) · p2 0.697 · FAIL [12]
+  SJ1 side by the jump model         kept/rest P1 465/469 +0.21/+0.02 R · P2 573/604 +0.14/+0.13 R · kept−rest +0.19 / +0.02 / L2 +0.24 · p1 0.049 (Holm 0.444) · p2 0.839 · FAIL [12]
+
+FLAGS — 3171 trades
+  V1 premium above its 1-yr median   kept/rest P1 726/839 +0.61/+0.15 R · P2 658/745 +0.38/+0.49 R · kept−rest +0.47 / -0.11 / L2 -0.69 · p1 0.023 (Holm 0.187) · p2 0.619 · FAIL [s12]
+  V2 premium negative                kept/rest P1 181/1568 +0.27/+0.38 R · P2 152/1251 +0.68/+0.41 R · kept−rest -0.12 / +0.28 / L2 +0.42 · p1 0.703 (Holm 1.000) · p2 0.446 · FAIL [s12]
+  V3 premium rising                  kept/rest P1 907/839 +0.60/+0.14 R · P2 768/635 +0.32/+0.57 R · kept−rest +0.46 / -0.25 / L2 -0.98 · p1 0.014 (Holm 0.126) · p2 0.255 · FAIL [s12]
+  T1 turbulence top fifth            kept/rest P1 304/1073 +0.32/+0.44 R · P2 307/1096 +0.80/+0.33 R · kept−rest -0.12 / +0.47 / L2 +0.08 · p1 0.662 (Holm 1.000) · p2 0.084 · FAIL [s1]
+  T2 turbulence 5-day high           kept/rest P1 705/670 +0.42/+0.41 R · P2 713/690 +0.56/+0.31 R · kept−rest +0.00 / +0.26 / L2 +0.19 · p1 0.994 (Holm 1.000) · p2 0.238 · FAIL [12]
+  A1 absorption shift > 1            kept/rest P1 528/854 +0.31/+0.47 R · P2 333/1070 +0.57/+0.40 R · kept−rest -0.16 / +0.17 / L2 -0.06 · p1 0.495 (Holm 1.000) · p2 0.513 · FAIL [s12]
+  J1 jump model BULL                 kept/rest P1 290/919 +0.37/+0.55 R · P2 321/1082 +0.27/+0.49 R · kept−rest -0.18 / -0.22 / L2 -0.80 · p1 0.539 (Holm 1.000) · p2 0.427 · FAIL [12]
+  SV1 side by the premium            kept/rest P1 741/824 +0.41/+0.32 R · P2 724/679 +0.16/+0.73 R · kept−rest +0.09 / -0.58 / L2 -0.78 · p1 0.673 (Holm 1.000) · p2 0.012 · FAIL [s1]
+  SJ1 side by the jump model         kept/rest P1 531/678 +0.72/+0.34 R · P2 651/752 +0.25/+0.60 R · kept−rest +0.37 / -0.34 / L2 +0.02 · p1 0.132 (Holm 0.926) · p2 0.128 · FAIL [s12]
+
+GAPR — 1436 trades
+  V1 premium above its 1-yr median   kept/rest P1 332/329 +0.13/+0.03 R · P2 372/392 +0.22/+0.16 R · kept−rest +0.09 / +0.06 / L2 +0.01 · p1 0.309 (Holm 1.000) · p2 0.527 · FAIL [12]
+  V2 premium negative                kept/rest P1 82/590 +0.08/+0.09 R · P2 94/670 +0.22/+0.18 R · kept−rest -0.01 / +0.04 / L2 -0.07 · p1 0.971 (Holm 1.000) · p2 0.755 · FAIL [s12]
+  V3 premium rising                  kept/rest P1 383/289 +0.09/+0.08 R · P2 432/332 +0.23/+0.13 R · kept−rest +0.01 / +0.10 / L2 -0.07 · p1 0.908 (Holm 1.000) · p2 0.230 · FAIL [s12]
+  T1 turbulence top fifth            kept/rest P1 142/485 +0.10/+0.10 R · P2 173/591 +0.29/+0.16 R · kept−rest +0.00 / +0.13 / L2 +0.11 · p1 0.970 (Holm 1.000) · p2 0.226 · FAIL [12]
+  T2 turbulence 5-day high           kept/rest P1 310/317 +0.14/+0.06 R · P2 407/357 +0.25/+0.11 R · kept−rest +0.07 / +0.15 / L2 +0.13 · p1 0.447 (Holm 1.000) · p2 0.104 · FAIL [12]
+  A1 absorption shift > 1            kept/rest P1 257/370 +0.11/+0.09 R · P2 178/586 +0.21/+0.18 R · kept−rest +0.02 / +0.04 / L2 +0.04 · p1 0.822 (Holm 1.000) · p2 0.732 · FAIL [12]
+  J1 jump model BULL                 kept/rest P1 131/458 +0.15/+0.08 R · P2 190/574 +0.28/+0.16 R · kept−rest +0.08 / +0.13 / L2 +0.18 · p1 0.491 (Holm 1.000) · p2 0.213 · FAIL [12]
+  SV1 side by the premium            kept/rest P1 325/336 +0.05/+0.11 R · P2 391/373 +0.13/+0.25 R · kept−rest -0.07 / -0.12 / L2 -0.08 · p1 0.468 (Holm 1.000) · p2 0.178 · FAIL [12]
+  SJ1 side by the jump model         kept/rest P1 263/326 +0.18/+0.03 R · P2 367/397 +0.12/+0.25 R · kept−rest +0.15 / -0.14 / L2 -0.05 · p1 0.131 (Holm 1.000) · p2 0.116 · FAIL [s12]
+
+WEAK — 839 trades
+  V1 premium above its 1-yr median   kept/rest P1 244/149 +0.05/+0.03 R · P2 257/182 +0.11/+0.06 R · kept−rest +0.02 / +0.04 / L2 +0.21 · p1 0.816 (Holm 1.000) · p2 0.577 · FAIL [12]
+  V2 premium negative                kept/rest P1 22/378 -0.11/+0.04 R · P2 40/399 +0.14/+0.08 R · kept−rest -0.15 / +0.06 / L2 -0.02 · p1 0.367 (Holm 1.000) · p2 0.658 · FAIL [ns12]
+  V3 premium rising                  kept/rest P1 279/121 +0.07/-0.05 R · P2 277/162 +0.11/+0.05 R · kept−rest +0.12 / +0.06 / L2 +0.18 · p1 0.154 (Holm 0.926) · p2 0.444 · FAIL [12]
+  T1 turbulence top fifth            kept/rest P1 129/215 +0.05/+0.04 R · P2 135/304 +0.09/+0.08 R · kept−rest +0.00 / +0.01 / L2 +0.11 · p1 0.974 (Holm 1.000) · p2 0.905 · FAIL [12]
+  T2 turbulence 5-day high           kept/rest P1 221/123 +0.07/-0.00 R · P2 247/192 +0.10/+0.07 R · kept−rest +0.07 / +0.02 / L2 +0.26 · p1 0.443 (Holm 1.000) · p2 0.714 · FAIL [12]
+  A1 absorption shift > 1            kept/rest P1 87/257 +0.03/+0.05 R · P2 72/367 +0.12/+0.08 R · kept−rest -0.02 / +0.04 / L2 +0.12 · p1 0.860 (Holm 1.000) · p2 0.703 · FAIL [s12]
+  J1 jump model BULL                 kept/rest P1 57/231 +0.23/-0.00 R · P2 116/323 +0.03/+0.11 R · kept−rest +0.23 / -0.08 / L2 +0.12 · p1 0.049 (Holm 0.341) · p2 0.336 · FAIL [s12]
+
+NQ own session 09:30 → 16:00 by regime (no verdict; ATR units: mean ON / OFF, t of the difference; and the range ÷ ATR ON / OFF):
+  V1 premium above its 1-yr median   P1 move +0.027 / +0.013 (t +0.5) range 1.05 / 0.80 · P2 move -0.013 / +0.033 (t -1.5) range 1.03 / 0.80
+  V2 premium negative                P1 move +0.007 / +0.022 (t -0.5) range 0.69 / 0.94 · P2 move +0.019 / +0.010 (t +0.3) range 0.70 / 0.94
+  V3 premium rising                  P1 move +0.021 / +0.019 (t +0.1) range 1.02 / 0.80 · P2 move +0.014 / +0.008 (t +0.2) range 1.01 / 0.79
+  T1 turbulence top fifth            P1 move -0.008 / +0.026 (t -0.8) range 1.03 / 0.89 · P2 move +0.022 / +0.008 (t +0.4) range 1.01 / 0.88
+  T2 turbulence 5-day high           P1 move +0.022 / +0.015 (t +0.2) range 0.93 / 0.91 · P2 move +0.014 / +0.007 (t +0.2) range 0.92 / 0.89
+  A1 absorption shift > 1            P1 move +0.029 / +0.014 (t +0.5) range 0.90 / 0.93 · P2 move +0.031 / +0.004 (t +0.8) range 0.91 / 0.91
+  J1 jump model BULL                 P1 move +0.098 / -0.006 (t +2.9) range 0.93 / 0.92 · P2 move -0.018 / +0.020 (t -1.0) range 0.97 / 0.89
+
+VERDICT: FAIL — 0 of 43 reads are candidates

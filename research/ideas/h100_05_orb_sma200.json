@@ -1,0 +1,27 @@
+{
+ "id": "h100_05_orb_sma200",
+ "name": "ORB 5/15/30, opposite-side stop, 1R, only on the side of the 200-day SMA",
+ "why": "The opening range is where overnight and opening-auction orders settle; a close beyond it means one side's resting orders are used up and the stops parked beyond the range add fuel in the break's direction. Pasted hypothesis list 2026-11-03, pre-registered research/preregistered/2026-11-03_h100_opening_range.md (H5).",
+ "symbol": "NQ",
+ "confirm": "ES",
+ "to": "2024-12-31",
+ "params": {
+  "m": [
+   5,
+   15,
+   30
+  ]
+ },
+ "scan": {
+  "tf": 1,
+  "from": "09:35",
+  "to": "12:00",
+  "when": "((cl(1,1) > rhi(m)) || (cl(1,1) < rlo(m))) && ((cl(1,1) > rhi(m)) - (cl(1,1) < rlo(m))) * (px - sma200) > 0",
+  "dir": "((cl(1,1) > rhi(m)) - (cl(1,1) < rlo(m)))"
+ },
+ "max_trades": 1,
+ "stop": "max(0.05*atr, (cl(1,1) > rhi(m)) * (px - rlo(m)) + (cl(1,1) < rlo(m)) * (rhi(m) - px))",
+ "target": "1",
+ "flat": "15:55",
+ "min_trades": 100
+}

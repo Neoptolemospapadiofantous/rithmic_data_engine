@@ -1,0 +1,1 @@
+{"symbol": "NQ", "confirm": "ES", "cost": {"NQ": 0.91, "ES": 0.36}, "max_trades": 1, "flat": "15:55", "stop": "0", "target": "0", "claims": ["dir", "day"], "params": {"k": [0]}, "id": "cand_fear_A", "name": "weak close + VIX >= 20", "why": "the known fear-day long", "checks": [{"at": "09:30", "when": "pibs <= 0.3 && vix >= 20 && k == 0", "dir": "1"}]}

@@ -1,0 +1,8 @@
+[edge_lab] NQ: 5238192 bars, 4061 days, 1058329 order-book minutes
+[edge_lab] ES: 5483551 bars, 4083 days, 0 order-book minutes
+casc_rr0_s20__full: PASS  (oos 1687 trades, 7.25 pts/trade net, PF 1.34)  → research/programs/specs_20261110_cascade_hold/out/reports/casc_rr0_s20__full.md
+casc_rr0_s25__full: PASS  (oos 1713 trades, 7.71 pts/trade net, PF 1.32)  → research/programs/specs_20261110_cascade_hold/out/reports/casc_rr0_s25__full.md
+casc_rr0_s35__full: PASS  (oos 1600 trades, 7.52 pts/trade net, PF 1.27)  → research/programs/specs_20261110_cascade_hold/out/reports/casc_rr0_s35__full.md
+casc_rr3_s20__full: PASS  (oos 1850 trades, 6.18 pts/trade net, PF 1.31)  → research/programs/specs_20261110_cascade_hold/out/reports/casc_rr3_s20__full.md
+casc_rr3_s25__full: PASS  (oos 1745 trades, 7.93 pts/trade net, PF 1.35)  → research/programs/specs_20261110_cascade_hold/out/reports/casc_rr3_s25__full.md
+casc_rr3_s35__full: PASS  (oos 1660 trades, 6.57 pts/trade net, PF 1.24)  → research/programs/specs_20261110_cascade_hold/out/reports/casc_rr3_s35__full.md

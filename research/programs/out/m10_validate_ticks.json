@@ -1,0 +1,1 @@
+{"line": "stop 30: 128 days (missing 2) ticks +111 $/day t +3.55 win 80% vs bars +114 same days; ratio 0.98 | stop 45: 128 days (missing 2) ticks +149 $/day t +4.46 win 88% vs bars +159 same days; ratio 0.94 \u2192 PASS", "pass": true}

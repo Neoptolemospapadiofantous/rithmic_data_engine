@@ -1,0 +1,387 @@
+5 Lucid Flex 50K accounts, a week apart, 12 months (2025-26: 6) — portfolio reads; edge kept 50 % and 0 % (control)
+
+######## edge kept 50 %
+
+== 2019-24 (125 starts)  STAGE 1, R0 (same book on all 5)
+  eval 3 MNQ cap - stop -            plan G2              any paid ≤2/≤3/≤6 mo  18/ 41/ 74  none  12  net mean $ +3096 median $ +1864  accts paid 3.44
+  eval 3 MNQ cap - stop -            G4 cap600 stop600    any paid ≤2/≤3/≤6 mo  23/ 42/ 62  none  38  net mean $ +2320 median $  +530  accts paid 2.24
+  eval 3 MNQ cap - stop -            G6 cap1000 stop900   any paid ≤2/≤3/≤6 mo  18/ 30/ 42  none  58  net mean $ +4016 median $  -903  accts paid 1.56
+  eval 3 MNQ cap - stop 600          plan G2              any paid ≤2/≤3/≤6 mo  14/ 35/ 70  none  22  net mean $ +2593 median $  +998  accts paid 2.84
+  eval 3 MNQ cap - stop 600          G4 cap600 stop600    any paid ≤2/≤3/≤6 mo  16/ 34/ 51  none  49  net mean $ +2194 median $  -393  accts paid 1.63
+  eval 3 MNQ cap - stop 600          G6 cap1000 stop900   any paid ≤2/≤3/≤6 mo  14/ 24/ 38  none  61  net mean $ +4228 median $  -903  accts paid 1.38
+  eval 3 MNQ cap 750 stop -          plan G2              any paid ≤2/≤3/≤6 mo   9/ 26/ 56  none  31  net mean $ +2456 median $  +918  accts paid 2.50
+  eval 3 MNQ cap 750 stop -          G4 cap600 stop600    any paid ≤2/≤3/≤6 mo  14/ 31/ 50  none  48  net mean $ +1277 median $  -246  accts paid 1.79
+  eval 3 MNQ cap 750 stop -          G6 cap1000 stop900   any paid ≤2/≤3/≤6 mo  14/ 26/ 44  none  55  net mean $ +2540 median $  -903  accts paid 1.37
+  eval 3 MNQ cap 750 stop 600        plan G2              any paid ≤2/≤3/≤6 mo   5/ 21/ 50  none  44  net mean $ +1088 median $    +7  accts paid 2.14
+  eval 3 MNQ cap 750 stop 600        G4 cap600 stop600    any paid ≤2/≤3/≤6 mo   8/ 18/ 34  none  64  net mean $  +738 median $  -903  accts paid 1.22
+  eval 3 MNQ cap 750 stop 600        G6 cap1000 stop900   any paid ≤2/≤3/≤6 mo   6/ 14/ 26  none  72  net mean $ +2415 median $  -903  accts paid 0.98
+  eval 3 MNQ cap 1000 stop -         plan G2              any paid ≤2/≤3/≤6 mo  14/ 30/ 63  none  24  net mean $ +2429 median $ +1387  accts paid 2.86
+  eval 3 MNQ cap 1000 stop -         G4 cap600 stop600    any paid ≤2/≤3/≤6 mo  17/ 36/ 54  none  46  net mean $ +1766 median $  -271  accts paid 1.85
+  eval 3 MNQ cap 1000 stop -         G6 cap1000 stop900   any paid ≤2/≤3/≤6 mo  18/ 30/ 46  none  54  net mean $ +3354 median $  -903  accts paid 1.57
+  eval 3 MNQ cap 1000 stop 600       plan G2              any paid ≤2/≤3/≤6 mo   9/ 25/ 53  none  35  net mean $ +1757 median $  +615  accts paid 2.44
+  eval 3 MNQ cap 1000 stop 600       G4 cap600 stop600    any paid ≤2/≤3/≤6 mo   8/ 20/ 37  none  63  net mean $ +1084 median $  -903  accts paid 1.26
+  eval 3 MNQ cap 1000 stop 600       G6 cap1000 stop900   any paid ≤2/≤3/≤6 mo   6/ 12/ 22  none  76  net mean $  +809 median $  -903  accts paid 0.86
+  eval 3 MNQ cap 1500 stop -         plan G2              any paid ≤2/≤3/≤6 mo  22/ 38/ 73  none  11  net mean $ +3643 median $ +2092  accts paid 3.42
+  eval 3 MNQ cap 1500 stop -         G4 cap600 stop600    any paid ≤2/≤3/≤6 mo  26/ 45/ 67  none  33  net mean $ +2660 median $ +1307  accts paid 2.48
+  eval 3 MNQ cap 1500 stop -         G6 cap1000 stop900   any paid ≤2/≤3/≤6 mo  23/ 37/ 52  none  48  net mean $ +4209 median $  -144  accts paid 1.86
+  eval 3 MNQ cap 1500 stop 600       plan G2              any paid ≤2/≤3/≤6 mo  18/ 36/ 69  none  22  net mean $ +2937 median $ +1373  accts paid 3.04
+  eval 3 MNQ cap 1500 stop 600       G4 cap600 stop600    any paid ≤2/≤3/≤6 mo  18/ 37/ 55  none  45  net mean $ +2120 median $  -288  accts paid 1.86
+  eval 3 MNQ cap 1500 stop 600       G6 cap1000 stop900   any paid ≤2/≤3/≤6 mo  17/ 27/ 40  none  59  net mean $ +3322 median $  -903  accts paid 1.38
+  eval 6 MNQ cap - stop -            plan G2              any paid ≤2/≤3/≤6 mo  18/ 37/ 54  none  40  net mean $  +878 median $    +7  accts paid 1.67
+  eval 6 MNQ cap - stop -            G4 cap600 stop600    any paid ≤2/≤3/≤6 mo  19/ 36/ 43  none  57  net mean $  +549 median $  -903  accts paid 1.08
+  eval 6 MNQ cap - stop -            G6 cap1000 stop900   any paid ≤2/≤3/≤6 mo  26/ 35/ 36  none  64  net mean $ +1366 median $  -903  accts paid 0.85
+  eval 6 MNQ cap - stop 600          plan G2              any paid ≤2/≤3/≤6 mo  16/ 26/ 42  none  57  net mean $  +236 median $  -903  accts paid 1.18
+  eval 6 MNQ cap - stop 600          G4 cap600 stop600    any paid ≤2/≤3/≤6 mo  16/ 26/ 31  none  69  net mean $  +384 median $  -903  accts paid 0.93
+  eval 6 MNQ cap - stop 600          G6 cap1000 stop900   any paid ≤2/≤3/≤6 mo  17/ 22/ 22  none  78  net mean $  +231 median $  -903  accts paid 0.53
+  eval 6 MNQ cap 750 stop -          plan G2              any paid ≤2/≤3/≤6 mo   6/ 14/ 28  none  66  net mean $  +114 median $  -903  accts paid 0.88
+  eval 6 MNQ cap 750 stop -          G4 cap600 stop600    any paid ≤2/≤3/≤6 mo  10/ 19/ 24  none  76  net mean $  +359 median $  -903  accts paid 0.56
+  eval 6 MNQ cap 750 stop -          G6 cap1000 stop900   any paid ≤2/≤3/≤6 mo   7/ 10/ 12  none  88  net mean $  -128 median $  -903  accts paid 0.25
+  eval 6 MNQ cap 750 stop 600        plan G2              any paid ≤2/≤3/≤6 mo   0/  0/  0  none 100  net mean $  -903 median $  -903  accts paid 0.00
+  eval 6 MNQ cap 750 stop 600        G4 cap600 stop600    any paid ≤2/≤3/≤6 mo   0/  0/  0  none 100  net mean $  -903 median $  -903  accts paid 0.00
+  eval 6 MNQ cap 750 stop 600        G6 cap1000 stop900   any paid ≤2/≤3/≤6 mo   0/  0/  0  none 100  net mean $  -903 median $  -903  accts paid 0.00
+  eval 6 MNQ cap 1000 stop -         plan G2              any paid ≤2/≤3/≤6 mo  10/ 24/ 47  none  51  net mean $  +408 median $  -903  accts paid 1.30
+  eval 6 MNQ cap 1000 stop -         G4 cap600 stop600    any paid ≤2/≤3/≤6 mo  12/ 29/ 34  none  66  net mean $   -11 median $  -903  accts paid 0.76
+  eval 6 MNQ cap 1000 stop -         G6 cap1000 stop900   any paid ≤2/≤3/≤6 mo  11/ 18/ 18  none  82  net mean $  -215 median $  -903  accts paid 0.46
+  eval 6 MNQ cap 1000 stop 600       plan G2              any paid ≤2/≤3/≤6 mo   3/  7/ 21  none  76  net mean $  -283 median $  -903  accts paid 0.61
+  eval 6 MNQ cap 1000 stop 600       G4 cap600 stop600    any paid ≤2/≤3/≤6 mo   4/ 10/ 18  none  82  net mean $  -407 median $  -903  accts paid 0.46
+  eval 6 MNQ cap 1000 stop 600       G6 cap1000 stop900   any paid ≤2/≤3/≤6 mo   4/  9/ 11  none  89  net mean $  -245 median $  -903  accts paid 0.30
+  eval 6 MNQ cap 1500 stop -         plan G2              any paid ≤2/≤3/≤6 mo  28/ 49/ 62  none  34  net mean $  +944 median $  +484  accts paid 2.13
+  eval 6 MNQ cap 1500 stop -         G4 cap600 stop600    any paid ≤2/≤3/≤6 mo  30/ 47/ 53  none  47  net mean $  +765 median $  -296  accts paid 1.50
+  eval 6 MNQ cap 1500 stop -         G6 cap1000 stop900   any paid ≤2/≤3/≤6 mo  28/ 39/ 41  none  59  net mean $ +1109 median $  -903  accts paid 1.00
+  eval 6 MNQ cap 1500 stop 600       plan G2              any paid ≤2/≤3/≤6 mo  16/ 26/ 48  none  52  net mean $  +371 median $  -903  accts paid 1.49
+  eval 6 MNQ cap 1500 stop 600       G4 cap600 stop600    any paid ≤2/≤3/≤6 mo  18/ 32/ 38  none  62  net mean $  +611 median $  -903  accts paid 1.21
+  eval 6 MNQ cap 1500 stop 600       G6 cap1000 stop900   any paid ≤2/≤3/≤6 mo  16/ 22/ 22  none  78  net mean $  +183 median $  -903  accts paid 0.56
+  eval 9 MNQ cap - stop -            plan G2              any paid ≤2/≤3/≤6 mo  13/ 26/ 35  none  65  net mean $  -115 median $  -903  accts paid 0.78
+  eval 9 MNQ cap - stop -            G4 cap600 stop600    any paid ≤2/≤3/≤6 mo  14/ 23/ 24  none  76  net mean $  -217 median $  -903  accts paid 0.51
+  eval 9 MNQ cap - stop -            G6 cap1000 stop900   any paid ≤2/≤3/≤6 mo  15/ 19/ 19  none  81  net mean $  -239 median $  -903  accts paid 0.38
+  eval 9 MNQ cap - stop 600          plan G2              any paid ≤2/≤3/≤6 mo   5/ 12/ 18  none  82  net mean $  -386 median $  -903  accts paid 0.43
+  eval 9 MNQ cap - stop 600          G4 cap600 stop600    any paid ≤2/≤3/≤6 mo   5/ 11/ 11  none  89  net mean $  -460 median $  -903  accts paid 0.27
+  eval 9 MNQ cap - stop 600          G6 cap1000 stop900   any paid ≤2/≤3/≤6 mo   6/ 10/ 11  none  89  net mean $  -401 median $  -903  accts paid 0.28
+  eval 9 MNQ cap 750 stop -          plan G2              any paid ≤2/≤3/≤6 mo   2/  3/  8  none  92  net mean $  -749 median $  -903  accts paid 0.16
+  eval 9 MNQ cap 750 stop -          G4 cap600 stop600    any paid ≤2/≤3/≤6 mo   2/  4/  6  none  94  net mean $  -654 median $  -903  accts paid 0.10
+  eval 9 MNQ cap 750 stop -          G6 cap1000 stop900   any paid ≤2/≤3/≤6 mo   4/  6/  6  none  94  net mean $  -677 median $  -903  accts paid 0.10
+  eval 9 MNQ cap 750 stop 600        plan G2              any paid ≤2/≤3/≤6 mo   0/  0/  0  none 100  net mean $  -903 median $  -903  accts paid 0.00
+  eval 9 MNQ cap 750 stop 600        G4 cap600 stop600    any paid ≤2/≤3/≤6 mo   0/  0/  0  none 100  net mean $  -903 median $  -903  accts paid 0.00
+  eval 9 MNQ cap 750 stop 600        G6 cap1000 stop900   any paid ≤2/≤3/≤6 mo   0/  0/  0  none 100  net mean $  -903 median $  -903  accts paid 0.00
+  eval 9 MNQ cap 1000 stop -         plan G2              any paid ≤2/≤3/≤6 mo   2/  5/ 18  none  81  net mean $  -636 median $  -903  accts paid 0.36
+  eval 9 MNQ cap 1000 stop -         G4 cap600 stop600    any paid ≤2/≤3/≤6 mo   3/  7/  9  none  91  net mean $  -619 median $  -903  accts paid 0.18
+  eval 9 MNQ cap 1000 stop -         G6 cap1000 stop900   any paid ≤2/≤3/≤6 mo   4/  6/  6  none  94  net mean $  -677 median $  -903  accts paid 0.10
+  eval 9 MNQ cap 1000 stop 600       plan G2              any paid ≤2/≤3/≤6 mo   0/  1/  4  none  94  net mean $  -850 median $  -903  accts paid 0.10
+  eval 9 MNQ cap 1000 stop 600       G4 cap600 stop600    any paid ≤2/≤3/≤6 mo   0/  0/  0  none 100  net mean $  -903 median $  -903  accts paid 0.00
+  eval 9 MNQ cap 1000 stop 600       G6 cap1000 stop900   any paid ≤2/≤3/≤6 mo   0/  0/  0  none 100  net mean $  -903 median $  -903  accts paid 0.00
+  eval 9 MNQ cap 1500 stop -         plan G2              any paid ≤2/≤3/≤6 mo  18/ 33/ 46  none  48  net mean $  +174 median $  -445  accts paid 1.18
+  eval 9 MNQ cap 1500 stop -         G4 cap600 stop600    any paid ≤2/≤3/≤6 mo  17/ 30/ 33  none  67  net mean $   +33 median $  -903  accts paid 0.71
+  eval 9 MNQ cap 1500 stop -         G6 cap1000 stop900   any paid ≤2/≤3/≤6 mo  21/ 27/ 27  none  73  net mean $   -92 median $  -903  accts paid 0.50
+  eval 9 MNQ cap 1500 stop 600       plan G2              any paid ≤2/≤3/≤6 mo   2/  8/ 22  none  76  net mean $  -327 median $  -903  accts paid 0.52
+  eval 9 MNQ cap 1500 stop 600       G4 cap600 stop600    any paid ≤2/≤3/≤6 mo   2/  9/ 12  none  88  net mean $  -530 median $  -903  accts paid 0.26
+  eval 9 MNQ cap 1500 stop 600       G6 cap1000 stop900   any paid ≤2/≤3/≤6 mo   3/  5/  5  none  95  net mean $  -806 median $  -903  accts paid 0.08
+  -- funded only on amazing days (eval = plan 3 MNQ)
+  eval 3 MNQ (plan)                  A1 model take 2 MNQ  any paid ≤2/≤3/≤6 mo  18/ 42/ 71  none  15  net mean $ +3502 median $ +2390  accts paid 3.43
+  eval 3 MNQ (plan)                  A1 model take 4 MNQ  any paid ≤2/≤3/≤6 mo  30/ 54/ 72  none  28  net mean $ +4093 median $ +2221  accts paid 2.73
+  eval 3 MNQ (plan)                  A2 VIX fell 2 MNQ    any paid ≤2/≤3/≤6 mo  10/ 28/ 62  none  12  net mean $ +3459 median $ +2584  accts paid 3.53
+  eval 3 MNQ (plan)                  A2 VIX fell 4 MNQ    any paid ≤2/≤3/≤6 mo  12/ 30/ 50  none  49  net mean $ +3560 median $  -452  accts paid 1.83
+  eval 3 MNQ (plan)                  A3 both 2 MNQ        any paid ≤2/≤3/≤6 mo   9/ 22/ 60  none  15  net mean $ +3256 median $ +1715  accts paid 3.43
+  eval 3 MNQ (plan)                  A3 both 4 MNQ        any paid ≤2/≤3/≤6 mo  10/ 28/ 54  none  31  net mean $ +4438 median $ +1618  accts paid 2.42
+
+== 2025-26 (21 starts)  STAGE 1, R0 (same book on all 5)
+  eval 3 MNQ cap - stop -            plan G2              any paid ≤2/≤3/≤6 mo  38/ 43/ 90  none  10  net mean $ +3165 median $ +1795  accts paid 3.71
+  eval 3 MNQ cap - stop -            G4 cap600 stop600    any paid ≤2/≤3/≤6 mo  38/ 43/ 57  none  43  net mean $ +4604 median $  +322  accts paid 1.95
+  eval 3 MNQ cap - stop -            G6 cap1000 stop900   any paid ≤2/≤3/≤6 mo  38/ 43/ 43  none  57  net mean $+10846 median $  -903  accts paid 1.67
+  eval 3 MNQ cap - stop 600          plan G2              any paid ≤2/≤3/≤6 mo  19/ 24/ 62  none  38  net mean $ +1175 median $  +161  accts paid 1.48
+  eval 3 MNQ cap - stop 600          G4 cap600 stop600    any paid ≤2/≤3/≤6 mo  19/ 24/ 24  none  76  net mean $ +2383 median $  -903  accts paid 0.71
+  eval 3 MNQ cap - stop 600          G6 cap1000 stop900   any paid ≤2/≤3/≤6 mo  19/ 24/ 24  none  76  net mean $ +5316 median $  -903  accts paid 0.71
+  eval 3 MNQ cap 750 stop -          plan G2              any paid ≤2/≤3/≤6 mo  33/ 38/ 76  none  24  net mean $ +2227 median $ +1404  accts paid 2.62
+  eval 3 MNQ cap 750 stop -          G4 cap600 stop600    any paid ≤2/≤3/≤6 mo  57/ 76/ 76  none  24  net mean $ +2919 median $ +1647  accts paid 3.10
+  eval 3 MNQ cap 750 stop -          G6 cap1000 stop900   any paid ≤2/≤3/≤6 mo  33/ 38/ 38  none  62  net mean $ +8556 median $  -903  accts paid 1.43
+  eval 3 MNQ cap 750 stop 600        plan G2              any paid ≤2/≤3/≤6 mo  14/ 19/ 43  none  57  net mean $  +469 median $  -632  accts paid 1.00
+  eval 3 MNQ cap 750 stop 600        G4 cap600 stop600    any paid ≤2/≤3/≤6 mo  33/ 62/ 76  none  24  net mean $  +740 median $  +912  accts paid 2.38
+  eval 3 MNQ cap 750 stop 600        G6 cap1000 stop900   any paid ≤2/≤3/≤6 mo  14/ 19/ 19  none  81  net mean $ +3025 median $  -903  accts paid 0.48
+  eval 3 MNQ cap 1000 stop -         plan G2              any paid ≤2/≤3/≤6 mo  33/ 38/ 67  none  33  net mean $ +2343 median $  +371  accts paid 2.19
+  eval 3 MNQ cap 1000 stop -         G4 cap600 stop600    any paid ≤2/≤3/≤6 mo  57/ 76/100  none   0  net mean $ +6048 median $ +2284  accts paid 4.52
+  eval 3 MNQ cap 1000 stop -         G6 cap1000 stop900   any paid ≤2/≤3/≤6 mo  33/ 38/ 38  none  62  net mean $ +9599 median $  -903  accts paid 1.43
+  eval 3 MNQ cap 1000 stop 600       plan G2              any paid ≤2/≤3/≤6 mo  19/ 24/ 67  none  33  net mean $ +1477 median $  +191  accts paid 1.90
+  eval 3 MNQ cap 1000 stop 600       G4 cap600 stop600    any paid ≤2/≤3/≤6 mo  43/ 67/ 95  none   5  net mean $ +4040 median $ +1647  accts paid 3.33
+  eval 3 MNQ cap 1000 stop 600       G6 cap1000 stop900   any paid ≤2/≤3/≤6 mo  19/ 24/ 24  none  76  net mean $ +5320 median $  -903  accts paid 0.71
+  eval 3 MNQ cap 1500 stop -         plan G2              any paid ≤2/≤3/≤6 mo  38/ 43/ 90  none  10  net mean $ +3291 median $ +1810  accts paid 3.76
+  eval 3 MNQ cap 1500 stop -         G4 cap600 stop600    any paid ≤2/≤3/≤6 mo  57/ 76/ 90  none  10  net mean $ +5502 median $ +1640  accts paid 3.38
+  eval 3 MNQ cap 1500 stop -         G6 cap1000 stop900   any paid ≤2/≤3/≤6 mo  38/ 43/ 43  none  57  net mean $+10846 median $  -903  accts paid 1.67
+  eval 3 MNQ cap 1500 stop 600       plan G2              any paid ≤2/≤3/≤6 mo  19/ 24/ 71  none  29  net mean $ +1268 median $  +206  accts paid 1.62
+  eval 3 MNQ cap 1500 stop 600       G4 cap600 stop600    any paid ≤2/≤3/≤6 mo  38/ 48/ 48  none  52  net mean $ +2534 median $  -903  accts paid 0.95
+  eval 3 MNQ cap 1500 stop 600       G6 cap1000 stop900   any paid ≤2/≤3/≤6 mo  19/ 24/ 24  none  76  net mean $ +5316 median $  -903  accts paid 0.71
+  eval 6 MNQ cap - stop -            plan G2              any paid ≤2/≤3/≤6 mo  38/ 38/ 71  none  29  net mean $ +2720 median $  +603  accts paid 2.33
+  eval 6 MNQ cap - stop -            G4 cap600 stop600    any paid ≤2/≤3/≤6 mo  57/ 81/ 81  none  19  net mean $ +5303 median $ +1640  accts paid 2.57
+  eval 6 MNQ cap - stop -            G6 cap1000 stop900   any paid ≤2/≤3/≤6 mo  33/ 38/ 38  none  62  net mean $+10831 median $  -903  accts paid 1.38
+  eval 6 MNQ cap - stop 600          plan G2              any paid ≤2/≤3/≤6 mo  33/ 38/ 38  none  62  net mean $ +1633 median $  -903  accts paid 1.38
+  eval 6 MNQ cap - stop 600          G4 cap600 stop600    any paid ≤2/≤3/≤6 mo  33/ 38/ 38  none  62  net mean $ +3416 median $  -903  accts paid 1.38
+  eval 6 MNQ cap - stop 600          G6 cap1000 stop900   any paid ≤2/≤3/≤6 mo  33/ 38/ 38  none  62  net mean $ +9131 median $  -903  accts paid 1.38
+  eval 6 MNQ cap 750 stop -          plan G2              any paid ≤2/≤3/≤6 mo  33/ 38/ 62  none  38  net mean $ +1711 median $  +151  accts paid 2.10
+  eval 6 MNQ cap 750 stop -          G4 cap600 stop600    any paid ≤2/≤3/≤6 mo  52/ 76/ 76  none  24  net mean $ +2423 median $ +1004  accts paid 2.38
+  eval 6 MNQ cap 750 stop -          G6 cap1000 stop900   any paid ≤2/≤3/≤6 mo  33/ 38/ 38  none  62  net mean $ +8467 median $  -903  accts paid 1.43
+  eval 6 MNQ cap 750 stop 600        plan G2              any paid ≤2/≤3/≤6 mo   0/  0/  0  none 100  net mean $  -903 median $  -903  accts paid 0.00
+  eval 6 MNQ cap 750 stop 600        G4 cap600 stop600    any paid ≤2/≤3/≤6 mo   0/  0/  0  none 100  net mean $  -903 median $  -903  accts paid 0.00
+  eval 6 MNQ cap 750 stop 600        G6 cap1000 stop900   any paid ≤2/≤3/≤6 mo   0/  0/  0  none 100  net mean $  -903 median $  -903  accts paid 0.00
+  eval 6 MNQ cap 1000 stop -         plan G2              any paid ≤2/≤3/≤6 mo  33/ 38/ 67  none  33  net mean $ +2155 median $  +487  accts paid 2.14
+  eval 6 MNQ cap 1000 stop -         G4 cap600 stop600    any paid ≤2/≤3/≤6 mo  57/ 76/ 76  none  24  net mean $ +5911 median $ +1009  accts paid 2.38
+  eval 6 MNQ cap 1000 stop -         G6 cap1000 stop900   any paid ≤2/≤3/≤6 mo  33/ 38/ 38  none  62  net mean $+10210 median $  -903  accts paid 1.43
+  eval 6 MNQ cap 1000 stop 600       plan G2              any paid ≤2/≤3/≤6 mo  19/ 24/ 24  none  76  net mean $  +757 median $  -903  accts paid 0.71
+  eval 6 MNQ cap 1000 stop 600       G4 cap600 stop600    any paid ≤2/≤3/≤6 mo  19/ 24/ 24  none  76  net mean $ +2383 median $  -903  accts paid 0.71
+  eval 6 MNQ cap 1000 stop 600       G6 cap1000 stop900   any paid ≤2/≤3/≤6 mo  19/ 24/ 24  none  76  net mean $ +5299 median $  -903  accts paid 0.71
+  eval 6 MNQ cap 1500 stop -         plan G2              any paid ≤2/≤3/≤6 mo  38/ 38/ 71  none  29  net mean $ +2730 median $  +602  accts paid 2.38
+  eval 6 MNQ cap 1500 stop -         G4 cap600 stop600    any paid ≤2/≤3/≤6 mo  62/ 81/ 81  none  19  net mean $ +6257 median $ +1647  accts paid 2.81
+  eval 6 MNQ cap 1500 stop -         G6 cap1000 stop900   any paid ≤2/≤3/≤6 mo  33/ 38/ 38  none  62  net mean $+10909 median $  -903  accts paid 1.38
+  eval 6 MNQ cap 1500 stop 600       plan G2              any paid ≤2/≤3/≤6 mo  38/ 38/ 38  none  62  net mean $ +1561 median $  -903  accts paid 1.38
+  eval 6 MNQ cap 1500 stop 600       G4 cap600 stop600    any paid ≤2/≤3/≤6 mo  33/ 38/ 38  none  62  net mean $ +3811 median $  -903  accts paid 1.38
+  eval 6 MNQ cap 1500 stop 600       G6 cap1000 stop900   any paid ≤2/≤3/≤6 mo  33/ 38/ 38  none  62  net mean $ +8713 median $  -903  accts paid 1.38
+  eval 9 MNQ cap - stop -            plan G2              any paid ≤2/≤3/≤6 mo  33/ 38/ 38  none  62  net mean $ +1066 median $  -903  accts paid 1.05
+  eval 9 MNQ cap - stop -            G4 cap600 stop600    any paid ≤2/≤3/≤6 mo  33/ 38/ 38  none  62  net mean $ +3572 median $  -903  accts paid 1.05
+  eval 9 MNQ cap - stop -            G6 cap1000 stop900   any paid ≤2/≤3/≤6 mo  33/ 38/ 38  none  62  net mean $ +7332 median $  -903  accts paid 1.05
+  eval 9 MNQ cap - stop 600          plan G2              any paid ≤2/≤3/≤6 mo  24/ 24/ 24  none  76  net mean $  +696 median $  -903  accts paid 0.57
+  eval 9 MNQ cap - stop 600          G4 cap600 stop600    any paid ≤2/≤3/≤6 mo  19/ 24/ 24  none  76  net mean $ +1856 median $  -903  accts paid 0.57
+  eval 9 MNQ cap - stop 600          G6 cap1000 stop900   any paid ≤2/≤3/≤6 mo  19/ 24/ 24  none  76  net mean $ +4613 median $  -903  accts paid 0.57
+  eval 9 MNQ cap 750 stop -          plan G2              any paid ≤2/≤3/≤6 mo  24/ 29/ 29  none  71  net mean $  -423 median $  -903  accts paid 0.48
+  eval 9 MNQ cap 750 stop -          G4 cap600 stop600    any paid ≤2/≤3/≤6 mo  24/ 29/ 29  none  71  net mean $  +479 median $  -903  accts paid 0.48
+  eval 9 MNQ cap 750 stop -          G6 cap1000 stop900   any paid ≤2/≤3/≤6 mo  24/ 29/ 29  none  71  net mean $ +1423 median $  -903  accts paid 0.48
+  eval 9 MNQ cap 750 stop 600        plan G2              any paid ≤2/≤3/≤6 mo   0/  0/  0  none 100  net mean $  -903 median $  -903  accts paid 0.00
+  eval 9 MNQ cap 750 stop 600        G4 cap600 stop600    any paid ≤2/≤3/≤6 mo   0/  0/  0  none 100  net mean $  -903 median $  -903  accts paid 0.00
+  eval 9 MNQ cap 750 stop 600        G6 cap1000 stop900   any paid ≤2/≤3/≤6 mo   0/  0/  0  none 100  net mean $  -903 median $  -903  accts paid 0.00
+  eval 9 MNQ cap 1000 stop -         plan G2              any paid ≤2/≤3/≤6 mo  33/ 38/ 38  none  62  net mean $ +1066 median $  -903  accts paid 1.05
+  eval 9 MNQ cap 1000 stop -         G4 cap600 stop600    any paid ≤2/≤3/≤6 mo  33/ 38/ 38  none  62  net mean $ +3572 median $  -903  accts paid 1.05
+  eval 9 MNQ cap 1000 stop -         G6 cap1000 stop900   any paid ≤2/≤3/≤6 mo  33/ 38/ 38  none  62  net mean $ +7332 median $  -903  accts paid 1.05
+  eval 9 MNQ cap 1000 stop 600       plan G2              any paid ≤2/≤3/≤6 mo  14/ 19/ 19  none  81  net mean $  -128 median $  -903  accts paid 0.33
+  eval 9 MNQ cap 1000 stop 600       G4 cap600 stop600    any paid ≤2/≤3/≤6 mo  14/ 19/ 19  none  81  net mean $  +630 median $  -903  accts paid 0.33
+  eval 9 MNQ cap 1000 stop 600       G6 cap1000 stop900   any paid ≤2/≤3/≤6 mo  14/ 19/ 19  none  81  net mean $ +1990 median $  -903  accts paid 0.33
+  eval 9 MNQ cap 1500 stop -         plan G2              any paid ≤2/≤3/≤6 mo  43/ 43/ 48  none  52  net mean $ +1796 median $  -903  accts paid 1.33
+  eval 9 MNQ cap 1500 stop -         G4 cap600 stop600    any paid ≤2/≤3/≤6 mo  38/ 43/ 43  none  57  net mean $ +4487 median $  -903  accts paid 1.29
+  eval 9 MNQ cap 1500 stop -         G6 cap1000 stop900   any paid ≤2/≤3/≤6 mo  38/ 43/ 43  none  57  net mean $ +9447 median $  -903  accts paid 1.29
+  eval 9 MNQ cap 1500 stop 600       plan G2              any paid ≤2/≤3/≤6 mo  24/ 24/ 48  none  52  net mean $ +1083 median $  -903  accts paid 1.29
+  eval 9 MNQ cap 1500 stop 600       G4 cap600 stop600    any paid ≤2/≤3/≤6 mo  19/ 24/ 24  none  76  net mean $ +1856 median $  -903  accts paid 0.57
+  eval 9 MNQ cap 1500 stop 600       G6 cap1000 stop900   any paid ≤2/≤3/≤6 mo  19/ 24/ 24  none  76  net mean $ +4613 median $  -903  accts paid 0.57
+  -- funded only on amazing days (eval = plan 3 MNQ)
+  eval 3 MNQ (plan)                  A1 model take 2 MNQ  any paid ≤2/≤3/≤6 mo  38/ 43/ 43  none  57  net mean $  +187 median $  -903  accts paid 1.67
+  eval 3 MNQ (plan)                  A1 model take 4 MNQ  any paid ≤2/≤3/≤6 mo  38/ 43/ 57  none  43  net mean $ +1320 median $   +70  accts paid 1.95
+  eval 3 MNQ (plan)                  A2 VIX fell 2 MNQ    any paid ≤2/≤3/≤6 mo  29/ 67/ 95  none   5  net mean $ +2618 median $ +2405  accts paid 3.81
+  eval 3 MNQ (plan)                  A2 VIX fell 4 MNQ    any paid ≤2/≤3/≤6 mo  29/ 67/ 95  none   5  net mean $ +5555 median $ +4771  accts paid 3.52
+  eval 3 MNQ (plan)                  A3 both 2 MNQ        any paid ≤2/≤3/≤6 mo  14/ 67/ 95  none   5  net mean $ +1484 median $ +1934  accts paid 3.81
+  eval 3 MNQ (plan)                  A3 both 4 MNQ        any paid ≤2/≤3/≤6 mo  24/ 67/ 95  none   5  net mean $ +4061 median $ +4768  accts paid 3.52
+
+######## edge kept 0 %  (zero-edge control)
+
+== 2019-24 (125 starts)  STAGE 1, R0 (same book on all 5)
+  eval 3 MNQ cap - stop -            plan G2              any paid ≤2/≤3/≤6 mo  10/ 23/ 42  none  46  net mean $  +814 median $  -386  accts paid 1.84
+  eval 3 MNQ cap - stop -            G4 cap600 stop600    any paid ≤2/≤3/≤6 mo  14/ 27/ 42  none  58  net mean $  +730 median $  -903  accts paid 1.34
+  eval 3 MNQ cap - stop -            G6 cap1000 stop900   any paid ≤2/≤3/≤6 mo  13/ 21/ 30  none  70  net mean $ +1089 median $  -903  accts paid 1.04
+  eval 3 MNQ cap - stop 600          plan G2              any paid ≤2/≤3/≤6 mo   6/ 14/ 42  none  47  net mean $  +560 median $  -428  accts paid 1.72
+  eval 3 MNQ cap - stop 600          G4 cap600 stop600    any paid ≤2/≤3/≤6 mo   7/ 13/ 20  none  80  net mean $  -211 median $  -903  accts paid 0.73
+  eval 3 MNQ cap - stop 600          G6 cap1000 stop900   any paid ≤2/≤3/≤6 mo   6/ 10/ 14  none  86  net mean $   -18 median $  -903  accts paid 0.43
+  eval 3 MNQ cap 750 stop -          plan G2              any paid ≤2/≤3/≤6 mo   6/ 13/ 28  none  62  net mean $  +543 median $  -903  accts paid 1.22
+  eval 3 MNQ cap 750 stop -          G4 cap600 stop600    any paid ≤2/≤3/≤6 mo   6/ 17/ 34  none  66  net mean $   -24 median $  -903  accts paid 0.95
+  eval 3 MNQ cap 750 stop -          G6 cap1000 stop900   any paid ≤2/≤3/≤6 mo   6/ 11/ 17  none  83  net mean $   -81 median $  -903  accts paid 0.42
+  eval 3 MNQ cap 750 stop 600        plan G2              any paid ≤2/≤3/≤6 mo   3/  6/ 19  none  76  net mean $  +112 median $  -903  accts paid 0.73
+  eval 3 MNQ cap 750 stop 600        G4 cap600 stop600    any paid ≤2/≤3/≤6 mo   4/ 10/ 17  none  83  net mean $  -538 median $  -903  accts paid 0.52
+  eval 3 MNQ cap 750 stop 600        G6 cap1000 stop900   any paid ≤2/≤3/≤6 mo   4/  7/  8  none  92  net mean $  -539 median $  -903  accts paid 0.18
+  eval 3 MNQ cap 1000 stop -         plan G2              any paid ≤2/≤3/≤6 mo   7/ 14/ 30  none  62  net mean $  +391 median $  -903  accts paid 1.15
+  eval 3 MNQ cap 1000 stop -         G4 cap600 stop600    any paid ≤2/≤3/≤6 mo  10/ 20/ 33  none  66  net mean $  +374 median $  -903  accts paid 1.14
+  eval 3 MNQ cap 1000 stop -         G6 cap1000 stop900   any paid ≤2/≤3/≤6 mo  12/ 18/ 21  none  79  net mean $  +152 median $  -903  accts paid 0.62
+  eval 3 MNQ cap 1000 stop 600       plan G2              any paid ≤2/≤3/≤6 mo   4/  7/ 22  none  76  net mean $  +117 median $  -903  accts paid 0.78
+  eval 3 MNQ cap 1000 stop 600       G4 cap600 stop600    any paid ≤2/≤3/≤6 mo   4/  8/ 11  none  89  net mean $  -334 median $  -903  accts paid 0.45
+  eval 3 MNQ cap 1000 stop 600       G6 cap1000 stop900   any paid ≤2/≤3/≤6 mo   4/  6/  8  none  92  net mean $  -186 median $  -903  accts paid 0.26
+  eval 3 MNQ cap 1500 stop -         plan G2              any paid ≤2/≤3/≤6 mo  13/ 22/ 48  none  35  net mean $ +1037 median $  +135  accts paid 2.18
+  eval 3 MNQ cap 1500 stop -         G4 cap600 stop600    any paid ≤2/≤3/≤6 mo  14/ 26/ 41  none  59  net mean $  +771 median $  -903  accts paid 1.33
+  eval 3 MNQ cap 1500 stop -         G6 cap1000 stop900   any paid ≤2/≤3/≤6 mo  14/ 21/ 29  none  70  net mean $ +1260 median $  -903  accts paid 1.04
+  eval 3 MNQ cap 1500 stop 600       plan G2              any paid ≤2/≤3/≤6 mo   7/ 14/ 37  none  49  net mean $  +506 median $  -448  accts paid 1.61
+  eval 3 MNQ cap 1500 stop 600       G4 cap600 stop600    any paid ≤2/≤3/≤6 mo   8/ 12/ 17  none  83  net mean $  -183 median $  -903  accts paid 0.62
+  eval 3 MNQ cap 1500 stop 600       G6 cap1000 stop900   any paid ≤2/≤3/≤6 mo   7/ 11/ 18  none  82  net mean $  +256 median $  -903  accts paid 0.58
+  eval 6 MNQ cap - stop -            plan G2              any paid ≤2/≤3/≤6 mo  13/ 25/ 39  none  61  net mean $   +12 median $  -903  accts paid 0.98
+  eval 6 MNQ cap - stop -            G4 cap600 stop600    any paid ≤2/≤3/≤6 mo  14/ 26/ 32  none  68  net mean $   +65 median $  -903  accts paid 0.75
+  eval 6 MNQ cap - stop -            G6 cap1000 stop900   any paid ≤2/≤3/≤6 mo  14/ 21/ 23  none  77  net mean $  +295 median $  -903  accts paid 0.57
+  eval 6 MNQ cap - stop 600          plan G2              any paid ≤2/≤3/≤6 mo  11/ 16/ 26  none  72  net mean $  -108 median $  -903  accts paid 0.71
+  eval 6 MNQ cap - stop 600          G4 cap600 stop600    any paid ≤2/≤3/≤6 mo  11/ 19/ 21  none  79  net mean $  -201 median $  -903  accts paid 0.64
+  eval 6 MNQ cap - stop 600          G6 cap1000 stop900   any paid ≤2/≤3/≤6 mo  13/ 15/ 15  none  85  net mean $  -104 median $  -903  accts paid 0.34
+  eval 6 MNQ cap 750 stop -          plan G2              any paid ≤2/≤3/≤6 mo   3/  8/ 20  none  80  net mean $  -433 median $  -903  accts paid 0.44
+  eval 6 MNQ cap 750 stop -          G4 cap600 stop600    any paid ≤2/≤3/≤6 mo   3/  6/ 10  none  90  net mean $  -275 median $  -903  accts paid 0.23
+  eval 6 MNQ cap 750 stop -          G6 cap1000 stop900   any paid ≤2/≤3/≤6 mo   3/  6/  7  none  93  net mean $  -568 median $  -903  accts paid 0.14
+  eval 6 MNQ cap 750 stop 600        plan G2              any paid ≤2/≤3/≤6 mo   0/  0/  0  none 100  net mean $  -903 median $  -903  accts paid 0.00
+  eval 6 MNQ cap 750 stop 600        G4 cap600 stop600    any paid ≤2/≤3/≤6 mo   0/  0/  0  none 100  net mean $  -903 median $  -903  accts paid 0.00
+  eval 6 MNQ cap 750 stop 600        G6 cap1000 stop900   any paid ≤2/≤3/≤6 mo   0/  0/  0  none 100  net mean $  -903 median $  -903  accts paid 0.00
+  eval 6 MNQ cap 1000 stop -         plan G2              any paid ≤2/≤3/≤6 mo   6/ 10/ 26  none  73  net mean $  -348 median $  -903  accts paid 0.57
+  eval 6 MNQ cap 1000 stop -         G4 cap600 stop600    any paid ≤2/≤3/≤6 mo   7/ 14/ 18  none  82  net mean $  -443 median $  -903  accts paid 0.34
+  eval 6 MNQ cap 1000 stop -         G6 cap1000 stop900   any paid ≤2/≤3/≤6 mo   7/ 12/ 12  none  88  net mean $  -483 median $  -903  accts paid 0.23
+  eval 6 MNQ cap 1000 stop 600       plan G2              any paid ≤2/≤3/≤6 mo   2/  3/  5  none  95  net mean $  -821 median $  -903  accts paid 0.16
+  eval 6 MNQ cap 1000 stop 600       G4 cap600 stop600    any paid ≤2/≤3/≤6 mo   2/  3/  5  none  95  net mean $  -701 median $  -903  accts paid 0.16
+  eval 6 MNQ cap 1000 stop 600       G6 cap1000 stop900   any paid ≤2/≤3/≤6 mo   2/  3/  5  none  95  net mean $  -527 median $  -903  accts paid 0.16
+  eval 6 MNQ cap 1500 stop -         plan G2              any paid ≤2/≤3/≤6 mo  16/ 27/ 41  none  59  net mean $   -18 median $  -903  accts paid 0.95
+  eval 6 MNQ cap 1500 stop -         G4 cap600 stop600    any paid ≤2/≤3/≤6 mo  16/ 27/ 31  none  69  net mean $  +240 median $  -903  accts paid 0.71
+  eval 6 MNQ cap 1500 stop -         G6 cap1000 stop900   any paid ≤2/≤3/≤6 mo  18/ 25/ 26  none  74  net mean $   -76 median $  -903  accts paid 0.60
+  eval 6 MNQ cap 1500 stop 600       plan G2              any paid ≤2/≤3/≤6 mo  10/ 15/ 26  none  71  net mean $  -101 median $  -903  accts paid 0.73
+  eval 6 MNQ cap 1500 stop 600       G4 cap600 stop600    any paid ≤2/≤3/≤6 mo  10/ 16/ 17  none  83  net mean $  -275 median $  -903  accts paid 0.50
+  eval 6 MNQ cap 1500 stop 600       G6 cap1000 stop900   any paid ≤2/≤3/≤6 mo  13/ 17/ 18  none  82  net mean $   +31 median $  -903  accts paid 0.42
+  eval 9 MNQ cap - stop -            plan G2              any paid ≤2/≤3/≤6 mo  10/ 20/ 29  none  71  net mean $  -338 median $  -903  accts paid 0.59
+  eval 9 MNQ cap - stop -            G4 cap600 stop600    any paid ≤2/≤3/≤6 mo  11/ 18/ 18  none  82  net mean $  -499 median $  -903  accts paid 0.37
+  eval 9 MNQ cap - stop -            G6 cap1000 stop900   any paid ≤2/≤3/≤6 mo  13/ 17/ 17  none  83  net mean $  -352 median $  -903  accts paid 0.30
+  eval 9 MNQ cap - stop 600          plan G2              any paid ≤2/≤3/≤6 mo   5/  9/ 18  none  82  net mean $  -481 median $  -903  accts paid 0.39
+  eval 9 MNQ cap - stop 600          G4 cap600 stop600    any paid ≤2/≤3/≤6 mo   5/ 10/ 10  none  90  net mean $  -711 median $  -903  accts paid 0.20
+  eval 9 MNQ cap - stop 600          G6 cap1000 stop900   any paid ≤2/≤3/≤6 mo   6/ 10/ 10  none  90  net mean $  -532 median $  -903  accts paid 0.24
+  eval 9 MNQ cap 750 stop -          plan G2              any paid ≤2/≤3/≤6 mo   0/  0/  6  none  94  net mean $  -850 median $  -903  accts paid 0.10
+  eval 9 MNQ cap 750 stop -          G4 cap600 stop600    any paid ≤2/≤3/≤6 mo   0/  0/  0  none 100  net mean $  -903 median $  -903  accts paid 0.00
+  eval 9 MNQ cap 750 stop -          G6 cap1000 stop900   any paid ≤2/≤3/≤6 mo   0/  0/  0  none 100  net mean $  -903 median $  -903  accts paid 0.00
+  eval 9 MNQ cap 750 stop 600        plan G2              any paid ≤2/≤3/≤6 mo   0/  0/  0  none 100  net mean $  -903 median $  -903  accts paid 0.00
+  eval 9 MNQ cap 750 stop 600        G4 cap600 stop600    any paid ≤2/≤3/≤6 mo   0/  0/  0  none 100  net mean $  -903 median $  -903  accts paid 0.00
+  eval 9 MNQ cap 750 stop 600        G6 cap1000 stop900   any paid ≤2/≤3/≤6 mo   0/  0/  0  none 100  net mean $  -903 median $  -903  accts paid 0.00
+  eval 9 MNQ cap 1000 stop -         plan G2              any paid ≤2/≤3/≤6 mo   0/  2/  9  none  91  net mean $  -812 median $  -903  accts paid 0.18
+  eval 9 MNQ cap 1000 stop -         G4 cap600 stop600    any paid ≤2/≤3/≤6 mo   0/  0/  0  none 100  net mean $  -903 median $  -903  accts paid 0.00
+  eval 9 MNQ cap 1000 stop -         G6 cap1000 stop900   any paid ≤2/≤3/≤6 mo   0/  0/  0  none 100  net mean $  -903 median $  -903  accts paid 0.00
+  eval 9 MNQ cap 1000 stop 600       plan G2              any paid ≤2/≤3/≤6 mo   0/  0/  0  none 100  net mean $  -903 median $  -903  accts paid 0.00
+  eval 9 MNQ cap 1000 stop 600       G4 cap600 stop600    any paid ≤2/≤3/≤6 mo   0/  0/  0  none 100  net mean $  -903 median $  -903  accts paid 0.00
+  eval 9 MNQ cap 1000 stop 600       G6 cap1000 stop900   any paid ≤2/≤3/≤6 mo   0/  0/  0  none 100  net mean $  -903 median $  -903  accts paid 0.00
+  eval 9 MNQ cap 1500 stop -         plan G2              any paid ≤2/≤3/≤6 mo  10/ 16/ 25  none  75  net mean $  -350 median $  -903  accts paid 0.51
+  eval 9 MNQ cap 1500 stop -         G4 cap600 stop600    any paid ≤2/≤3/≤6 mo   6/ 11/ 14  none  86  net mean $  -517 median $  -903  accts paid 0.26
+  eval 9 MNQ cap 1500 stop -         G6 cap1000 stop900   any paid ≤2/≤3/≤6 mo   8/ 12/ 12  none  88  net mean $  -394 median $  -903  accts paid 0.26
+  eval 9 MNQ cap 1500 stop 600       plan G2              any paid ≤2/≤3/≤6 mo   2/  6/ 12  none  88  net mean $  -790 median $  -903  accts paid 0.23
+  eval 9 MNQ cap 1500 stop 600       G4 cap600 stop600    any paid ≤2/≤3/≤6 mo   0/  1/  2  none  98  net mean $  -884 median $  -903  accts paid 0.04
+  eval 9 MNQ cap 1500 stop 600       G6 cap1000 stop900   any paid ≤2/≤3/≤6 mo   2/  4/  4  none  96  net mean $  -843 median $  -903  accts paid 0.09
+  -- funded only on amazing days (eval = plan 3 MNQ)
+  eval 3 MNQ (plan)                  A1 model take 2 MNQ  any paid ≤2/≤3/≤6 mo   9/ 24/ 53  none  35  net mean $ +1095 median $  +179  accts paid 2.21
+  eval 3 MNQ (plan)                  A1 model take 4 MNQ  any paid ≤2/≤3/≤6 mo  22/ 42/ 58  none  40  net mean $ +1558 median $  +491  accts paid 2.02
+  eval 3 MNQ (plan)                  A2 VIX fell 2 MNQ    any paid ≤2/≤3/≤6 mo   6/ 19/ 50  none  34  net mean $ +1622 median $  +836  accts paid 2.42
+  eval 3 MNQ (plan)                  A2 VIX fell 4 MNQ    any paid ≤2/≤3/≤6 mo  10/ 25/ 38  none  62  net mean $ +1211 median $  -903  accts paid 1.10
+  eval 3 MNQ (plan)                  A3 both 2 MNQ        any paid ≤2/≤3/≤6 mo   6/ 18/ 42  none  31  net mean $ +1326 median $  +453  accts paid 2.45
+  eval 3 MNQ (plan)                  A3 both 4 MNQ        any paid ≤2/≤3/≤6 mo   9/ 22/ 43  none  47  net mean $ +1705 median $  -222  accts paid 1.66
+
+== 2025-26 (21 starts)  STAGE 1, R0 (same book on all 5)
+  eval 3 MNQ cap - stop -            plan G2              any paid ≤2/≤3/≤6 mo  33/ 38/ 38  none  62  net mean $ +1560 median $  -858  accts paid 1.43
+  eval 3 MNQ cap - stop -            G4 cap600 stop600    any paid ≤2/≤3/≤6 mo  33/ 38/ 52  none  48  net mean $ +2921 median $  -430  accts paid 1.71
+  eval 3 MNQ cap - stop -            G6 cap1000 stop900   any paid ≤2/≤3/≤6 mo  33/ 38/ 38  none  62  net mean $ +5756 median $  -903  accts paid 1.43
+  eval 3 MNQ cap - stop 600          plan G2              any paid ≤2/≤3/≤6 mo  19/ 24/ 24  none  76  net mean $  +662 median $  -903  accts paid 0.71
+  eval 3 MNQ cap - stop 600          G4 cap600 stop600    any paid ≤2/≤3/≤6 mo  19/ 24/ 24  none  76  net mean $ +1541 median $  -903  accts paid 0.71
+  eval 3 MNQ cap - stop 600          G6 cap1000 stop900   any paid ≤2/≤3/≤6 mo  19/ 24/ 24  none  76  net mean $ +3785 median $  -903  accts paid 0.71
+  eval 3 MNQ cap 750 stop -          plan G2              any paid ≤2/≤3/≤6 mo  19/ 24/ 24  none  76  net mean $  +530 median $  -903  accts paid 0.71
+  eval 3 MNQ cap 750 stop -          G4 cap600 stop600    any paid ≤2/≤3/≤6 mo  38/ 67/ 76  none  24  net mean $  +683 median $  +970  accts paid 2.62
+  eval 3 MNQ cap 750 stop -          G6 cap1000 stop900   any paid ≤2/≤3/≤6 mo  19/ 24/ 24  none  76  net mean $   +73 median $  -903  accts paid 0.71
+  eval 3 MNQ cap 750 stop 600        plan G2              any paid ≤2/≤3/≤6 mo   0/  0/  0  none 100  net mean $  -903 median $  -903  accts paid 0.00
+  eval 3 MNQ cap 750 stop 600        G4 cap600 stop600    any paid ≤2/≤3/≤6 mo  19/ 43/ 57  none  43  net mean $   -34 median $  -382  accts paid 1.67
+  eval 3 MNQ cap 750 stop 600        G6 cap1000 stop900   any paid ≤2/≤3/≤6 mo   0/  0/  0  none 100  net mean $  -903 median $  -903  accts paid 0.00
+  eval 3 MNQ cap 1000 stop -         plan G2              any paid ≤2/≤3/≤6 mo  29/ 33/ 33  none  67  net mean $  +969 median $  -858  accts paid 1.19
+  eval 3 MNQ cap 1000 stop -         G4 cap600 stop600    any paid ≤2/≤3/≤6 mo  52/ 76/ 76  none  24  net mean $ +3850 median $ +1710  accts paid 3.33
+  eval 3 MNQ cap 1000 stop -         G6 cap1000 stop900   any paid ≤2/≤3/≤6 mo  29/ 33/ 33  none  67  net mean $ +5361 median $  -903  accts paid 1.19
+  eval 3 MNQ cap 1000 stop 600       plan G2              any paid ≤2/≤3/≤6 mo  19/ 24/ 24  none  76  net mean $  +673 median $  -903  accts paid 0.71
+  eval 3 MNQ cap 1000 stop 600       G4 cap600 stop600    any paid ≤2/≤3/≤6 mo  43/ 67/ 76  none  24  net mean $ +2659 median $ +1183  accts paid 2.86
+  eval 3 MNQ cap 1000 stop 600       G6 cap1000 stop900   any paid ≤2/≤3/≤6 mo  19/ 24/ 24  none  76  net mean $ +3785 median $  -903  accts paid 0.71
+  eval 3 MNQ cap 1500 stop -         plan G2              any paid ≤2/≤3/≤6 mo  33/ 38/ 38  none  62  net mean $ +1560 median $  -858  accts paid 1.43
+  eval 3 MNQ cap 1500 stop -         G4 cap600 stop600    any paid ≤2/≤3/≤6 mo  33/ 38/ 52  none  48  net mean $ +2921 median $  -430  accts paid 1.71
+  eval 3 MNQ cap 1500 stop -         G6 cap1000 stop900   any paid ≤2/≤3/≤6 mo  33/ 38/ 38  none  62  net mean $ +5756 median $  -903  accts paid 1.43
+  eval 3 MNQ cap 1500 stop 600       plan G2              any paid ≤2/≤3/≤6 mo  19/ 24/ 24  none  76  net mean $  +662 median $  -903  accts paid 0.71
+  eval 3 MNQ cap 1500 stop 600       G4 cap600 stop600    any paid ≤2/≤3/≤6 mo  19/ 24/ 24  none  76  net mean $ +1541 median $  -903  accts paid 0.71
+  eval 3 MNQ cap 1500 stop 600       G6 cap1000 stop900   any paid ≤2/≤3/≤6 mo  19/ 24/ 24  none  76  net mean $ +3785 median $  -903  accts paid 0.71
+  eval 6 MNQ cap - stop -            plan G2              any paid ≤2/≤3/≤6 mo  38/ 38/ 38  none  62  net mean $ +1589 median $  -903  accts paid 1.29
+  eval 6 MNQ cap - stop -            G4 cap600 stop600    any paid ≤2/≤3/≤6 mo  57/ 81/ 81  none  19  net mean $ +3031 median $ +1182  accts paid 2.48
+  eval 6 MNQ cap - stop -            G6 cap1000 stop900   any paid ≤2/≤3/≤6 mo  33/ 38/ 38  none  62  net mean $ +5320 median $  -903  accts paid 1.29
+  eval 6 MNQ cap - stop 600          plan G2              any paid ≤2/≤3/≤6 mo  33/ 38/ 38  none  62  net mean $ +1288 median $  -903  accts paid 1.38
+  eval 6 MNQ cap - stop 600          G4 cap600 stop600    any paid ≤2/≤3/≤6 mo  33/ 38/ 38  none  62  net mean $ +2515 median $  -903  accts paid 1.38
+  eval 6 MNQ cap - stop 600          G6 cap1000 stop900   any paid ≤2/≤3/≤6 mo  33/ 38/ 38  none  62  net mean $ +5374 median $  -903  accts paid 1.38
+  eval 6 MNQ cap 750 stop -          plan G2              any paid ≤2/≤3/≤6 mo  19/ 24/ 24  none  76  net mean $  +502 median $  -903  accts paid 0.71
+  eval 6 MNQ cap 750 stop -          G4 cap600 stop600    any paid ≤2/≤3/≤6 mo  33/ 57/ 57  none  43  net mean $   +63 median $  -382  accts paid 1.43
+  eval 6 MNQ cap 750 stop -          G6 cap1000 stop900   any paid ≤2/≤3/≤6 mo  19/ 24/ 24  none  76  net mean $   +73 median $  -903  accts paid 0.71
+  eval 6 MNQ cap 750 stop 600        plan G2              any paid ≤2/≤3/≤6 mo   0/  0/  0  none 100  net mean $  -903 median $  -903  accts paid 0.00
+  eval 6 MNQ cap 750 stop 600        G4 cap600 stop600    any paid ≤2/≤3/≤6 mo   0/  0/  0  none 100  net mean $  -903 median $  -903  accts paid 0.00
+  eval 6 MNQ cap 750 stop 600        G6 cap1000 stop900   any paid ≤2/≤3/≤6 mo   0/  0/  0  none 100  net mean $  -903 median $  -903  accts paid 0.00
+  eval 6 MNQ cap 1000 stop -         plan G2              any paid ≤2/≤3/≤6 mo  33/ 38/ 38  none  62  net mean $ +1454 median $  -903  accts paid 1.43
+  eval 6 MNQ cap 1000 stop -         G4 cap600 stop600    any paid ≤2/≤3/≤6 mo  57/ 76/ 76  none  24  net mean $ +3447 median $  +666  accts paid 2.38
+  eval 6 MNQ cap 1000 stop -         G6 cap1000 stop900   any paid ≤2/≤3/≤6 mo  33/ 38/ 38  none  62  net mean $ +6905 median $  -903  accts paid 1.43
+  eval 6 MNQ cap 1000 stop 600       plan G2              any paid ≤2/≤3/≤6 mo  19/ 24/ 24  none  76  net mean $  -386 median $  -903  accts paid 0.24
+  eval 6 MNQ cap 1000 stop 600       G4 cap600 stop600    any paid ≤2/≤3/≤6 mo  19/ 24/ 24  none  76  net mean $   -88 median $  -903  accts paid 0.24
+  eval 6 MNQ cap 1000 stop 600       G6 cap1000 stop900   any paid ≤2/≤3/≤6 mo  19/ 24/ 24  none  76  net mean $  +660 median $  -903  accts paid 0.24
+  eval 6 MNQ cap 1500 stop -         plan G2              any paid ≤2/≤3/≤6 mo  38/ 38/ 38  none  62  net mean $ +1758 median $  -903  accts paid 1.43
+  eval 6 MNQ cap 1500 stop -         G4 cap600 stop600    any paid ≤2/≤3/≤6 mo  67/ 81/ 81  none  19  net mean $ +4027 median $ +1187  accts paid 2.62
+  eval 6 MNQ cap 1500 stop -         G6 cap1000 stop900   any paid ≤2/≤3/≤6 mo  38/ 38/ 38  none  62  net mean $ +7211 median $  -903  accts paid 1.43
+  eval 6 MNQ cap 1500 stop 600       plan G2              any paid ≤2/≤3/≤6 mo  38/ 38/ 38  none  62  net mean $ +1132 median $  -903  accts paid 1.38
+  eval 6 MNQ cap 1500 stop 600       G4 cap600 stop600    any paid ≤2/≤3/≤6 mo  33/ 38/ 38  none  62  net mean $ +2857 median $  -903  accts paid 1.38
+  eval 6 MNQ cap 1500 stop 600       G6 cap1000 stop900   any paid ≤2/≤3/≤6 mo  33/ 38/ 38  none  62  net mean $ +5884 median $  -903  accts paid 1.38
+  eval 9 MNQ cap - stop -            plan G2              any paid ≤2/≤3/≤6 mo  33/ 38/ 38  none  62  net mean $  +929 median $  -903  accts paid 1.05
+  eval 9 MNQ cap - stop -            G4 cap600 stop600    any paid ≤2/≤3/≤6 mo  33/ 38/ 38  none  62  net mean $ +2735 median $  -903  accts paid 1.05
+  eval 9 MNQ cap - stop -            G6 cap1000 stop900   any paid ≤2/≤3/≤6 mo  33/ 38/ 38  none  62  net mean $ +5211 median $  -903  accts paid 1.05
+  eval 9 MNQ cap - stop 600          plan G2              any paid ≤2/≤3/≤6 mo  24/ 24/ 24  none  76  net mean $  +583 median $  -903  accts paid 0.57
+  eval 9 MNQ cap - stop 600          G4 cap600 stop600    any paid ≤2/≤3/≤6 mo  19/ 24/ 24  none  76  net mean $ +1151 median $  -903  accts paid 0.57
+  eval 9 MNQ cap - stop 600          G6 cap1000 stop900   any paid ≤2/≤3/≤6 mo  19/ 24/ 24  none  76  net mean $ +2914 median $  -903  accts paid 0.57
+  eval 9 MNQ cap 750 stop -          plan G2              any paid ≤2/≤3/≤6 mo   0/  0/  0  none 100  net mean $  -903 median $  -903  accts paid 0.00
+  eval 9 MNQ cap 750 stop -          G4 cap600 stop600    any paid ≤2/≤3/≤6 mo   0/  0/  0  none 100  net mean $  -903 median $  -903  accts paid 0.00
+  eval 9 MNQ cap 750 stop -          G6 cap1000 stop900   any paid ≤2/≤3/≤6 mo   0/  0/  0  none 100  net mean $  -903 median $  -903  accts paid 0.00
+  eval 9 MNQ cap 750 stop 600        plan G2              any paid ≤2/≤3/≤6 mo   0/  0/  0  none 100  net mean $  -903 median $  -903  accts paid 0.00
+  eval 9 MNQ cap 750 stop 600        G4 cap600 stop600    any paid ≤2/≤3/≤6 mo   0/  0/  0  none 100  net mean $  -903 median $  -903  accts paid 0.00
+  eval 9 MNQ cap 750 stop 600        G6 cap1000 stop900   any paid ≤2/≤3/≤6 mo   0/  0/  0  none 100  net mean $  -903 median $  -903  accts paid 0.00
+  eval 9 MNQ cap 1000 stop -         plan G2              any paid ≤2/≤3/≤6 mo  19/ 29/ 29  none  71  net mean $  -378 median $  -903  accts paid 0.48
+  eval 9 MNQ cap 1000 stop -         G4 cap600 stop600    any paid ≤2/≤3/≤6 mo  24/ 29/ 29  none  71  net mean $   +35 median $  -903  accts paid 0.48
+  eval 9 MNQ cap 1000 stop -         G6 cap1000 stop900   any paid ≤2/≤3/≤6 mo  24/ 29/ 29  none  71  net mean $ +1177 median $  -903  accts paid 0.48
+  eval 9 MNQ cap 1000 stop 600       plan G2              any paid ≤2/≤3/≤6 mo  14/ 19/ 19  none  81  net mean $  -179 median $  -903  accts paid 0.33
+  eval 9 MNQ cap 1000 stop 600       G4 cap600 stop600    any paid ≤2/≤3/≤6 mo  14/ 19/ 19  none  81  net mean $  +238 median $  -903  accts paid 0.33
+  eval 9 MNQ cap 1000 stop 600       G6 cap1000 stop900   any paid ≤2/≤3/≤6 mo  14/ 19/ 19  none  81  net mean $ +1285 median $  -903  accts paid 0.33
+  eval 9 MNQ cap 1500 stop -         plan G2              any paid ≤2/≤3/≤6 mo  43/ 43/ 43  none  57  net mean $ +1485 median $  -903  accts paid 1.29
+  eval 9 MNQ cap 1500 stop -         G4 cap600 stop600    any paid ≤2/≤3/≤6 mo  38/ 43/ 43  none  57  net mean $ +3373 median $  -903  accts paid 1.29
+  eval 9 MNQ cap 1500 stop -         G6 cap1000 stop900   any paid ≤2/≤3/≤6 mo  38/ 43/ 43  none  57  net mean $ +6113 median $  -903  accts paid 1.29
+  eval 9 MNQ cap 1500 stop 600       plan G2              any paid ≤2/≤3/≤6 mo  24/ 24/ 24  none  76  net mean $  +583 median $  -903  accts paid 0.57
+  eval 9 MNQ cap 1500 stop 600       G4 cap600 stop600    any paid ≤2/≤3/≤6 mo  19/ 24/ 24  none  76  net mean $ +1151 median $  -903  accts paid 0.57
+  eval 9 MNQ cap 1500 stop 600       G6 cap1000 stop900   any paid ≤2/≤3/≤6 mo  19/ 24/ 24  none  76  net mean $ +2914 median $  -903  accts paid 0.57
+  -- funded only on amazing days (eval = plan 3 MNQ)
+  eval 3 MNQ (plan)                  A1 model take 2 MNQ  any paid ≤2/≤3/≤6 mo  33/ 38/ 38  none  62  net mean $   -84 median $  -903  accts paid 1.19
+  eval 3 MNQ (plan)                  A1 model take 4 MNQ  any paid ≤2/≤3/≤6 mo  33/ 38/ 52  none  48  net mean $  +930 median $   -49  accts paid 1.71
+  eval 3 MNQ (plan)                  A2 VIX fell 2 MNQ    any paid ≤2/≤3/≤6 mo  24/ 38/ 90  none  10  net mean $ +1546 median $ +1701  accts paid 3.57
+  eval 3 MNQ (plan)                  A2 VIX fell 4 MNQ    any paid ≤2/≤3/≤6 mo  24/ 62/ 90  none  10  net mean $ +4389 median $ +4300  accts paid 3.38
+  eval 3 MNQ (plan)                  A3 both 2 MNQ        any paid ≤2/≤3/≤6 mo  10/ 33/ 90  none  10  net mean $ +1060 median $ +1701  accts paid 3.57
+  eval 3 MNQ (plan)                  A3 both 4 MNQ        any paid ≤2/≤3/≤6 mo  19/ 62/ 90  none  10  net mean $ +3035 median $ +3701  accts paid 3.38
+
+######## STAGE 2 rotations on the top 3: [('eval 6 MNQ cap 1500 stop -', 'plan G2'), ('eval 6 MNQ cap 1500 stop -', 'G4 cap600 stop600'), ('eval 3 MNQ cap 1500 stop -', 'G4 cap600 stop600')]
+
+######## edge kept 50 %
+== 2019-24
+  eval 6 MNQ cap 1500 stop -         plan G2             
+    R0 any paid ≤2/≤3/≤6 mo  28/ 49/ 62  none  34  net mean $  +944 median $  +484  accts paid 2.13
+    R1 any paid ≤2/≤3/≤6 mo  22/ 40/ 86  none   2  net mean $ +2128 median $ +1606  accts paid 2.88
+    R2 any paid ≤2/≤3/≤6 mo   0/  2/ 41  none   8  net mean $  +360 median $  +235  accts paid 1.70
+  eval 6 MNQ cap 1500 stop -         G4 cap600 stop600   
+    R0 any paid ≤2/≤3/≤6 mo  30/ 47/ 53  none  47  net mean $  +765 median $  -296  accts paid 1.50
+    R1 any paid ≤2/≤3/≤6 mo  25/ 46/ 75  none  18  net mean $ +1691 median $  +657  accts paid 1.97
+    R2 any paid ≤2/≤3/≤6 mo   0/  3/ 42  none  24  net mean $  +776 median $    +1  accts paid 1.42
+  eval 3 MNQ cap 1500 stop -         G4 cap600 stop600   
+    R0 any paid ≤2/≤3/≤6 mo  26/ 45/ 67  none  33  net mean $ +2660 median $ +1307  accts paid 2.48
+    R1 any paid ≤2/≤3/≤6 mo  20/ 42/ 81  none   7  net mean $ +1863 median $ +1226  accts paid 1.95
+    R2 any paid ≤2/≤3/≤6 mo   0/  2/ 41  none   2  net mean $ +1131 median $  +406  accts paid 1.86
+== 2025-26
+  eval 6 MNQ cap 1500 stop -         plan G2             
+    R0 any paid ≤2/≤3/≤6 mo  38/ 38/ 71  none  29  net mean $ +2730 median $  +602  accts paid 2.38
+    R1 any paid ≤2/≤3/≤6 mo  43/ 48/ 86  none  14  net mean $ +1172 median $  -266  accts paid 1.57
+    R2 any paid ≤2/≤3/≤6 mo   0/  0/ 33  none  67  net mean $  -501 median $  -587  accts paid 0.33
+  eval 6 MNQ cap 1500 stop -         G4 cap600 stop600   
+    R0 any paid ≤2/≤3/≤6 mo  62/ 81/ 81  none  19  net mean $ +6257 median $ +1647  accts paid 2.81
+    R1 any paid ≤2/≤3/≤6 mo  67/ 76/ 76  none  24  net mean $ +2363 median $  +370  accts paid 1.67
+    R2 any paid ≤2/≤3/≤6 mo   0/  0/ 43  none  57  net mean $  -429 median $  -677  accts paid 0.52
+  eval 3 MNQ cap 1500 stop -         G4 cap600 stop600   
+    R0 any paid ≤2/≤3/≤6 mo  57/ 76/ 90  none  10  net mean $ +5502 median $ +1640  accts paid 3.38
+    R1 any paid ≤2/≤3/≤6 mo  38/ 67/100  none   0  net mean $ +1442 median $  +671  accts paid 1.67
+    R2 any paid ≤2/≤3/≤6 mo   0/  0/ 52  none  48  net mean $   +63 median $  +187  accts paid 0.71
+
+######## edge kept 0 %
+== 2019-24
+  eval 6 MNQ cap 1500 stop -         plan G2             
+    R0 any paid ≤2/≤3/≤6 mo  16/ 27/ 41  none  59  net mean $   -18 median $  -903  accts paid 0.95
+    R1 any paid ≤2/≤3/≤6 mo  10/ 23/ 54  none  25  net mean $  +127 median $  -384  accts paid 1.28
+    R2 any paid ≤2/≤3/≤6 mo   0/  0/ 24  none  27  net mean $   -25 median $  -310  accts paid 1.06
+  eval 6 MNQ cap 1500 stop -         G4 cap600 stop600   
+    R0 any paid ≤2/≤3/≤6 mo  16/ 27/ 31  none  69  net mean $  +240 median $  -903  accts paid 0.71
+    R1 any paid ≤2/≤3/≤6 mo  14/ 26/ 42  none  53  net mean $  +129 median $  -903  accts paid 0.82
+    R2 any paid ≤2/≤3/≤6 mo   0/  3/ 30  none  36  net mean $  +222 median $  -331  accts paid 1.05
+  eval 3 MNQ cap 1500 stop -         G4 cap600 stop600   
+    R0 any paid ≤2/≤3/≤6 mo  14/ 26/ 41  none  59  net mean $  +771 median $  -903  accts paid 1.33
+    R1 any paid ≤2/≤3/≤6 mo  11/ 31/ 62  none  30  net mean $   +72 median $  -263  accts paid 0.98
+    R2 any paid ≤2/≤3/≤6 mo   0/  1/ 31  none  12  net mean $  +542 median $   +98  accts paid 1.42
+== 2025-26
+  eval 6 MNQ cap 1500 stop -         plan G2             
+    R0 any paid ≤2/≤3/≤6 mo  38/ 38/ 38  none  62  net mean $ +1758 median $  -903  accts paid 1.43
+    R1 any paid ≤2/≤3/≤6 mo  38/ 43/ 43  none  57  net mean $  +391 median $  -903  accts paid 1.10
+    R2 any paid ≤2/≤3/≤6 mo   0/  0/  0  none 100  net mean $  -699 median $  -677  accts paid 0.00
+  eval 6 MNQ cap 1500 stop -         G4 cap600 stop600   
+    R0 any paid ≤2/≤3/≤6 mo  67/ 81/ 81  none  19  net mean $ +4027 median $ +1187  accts paid 2.62
+    R1 any paid ≤2/≤3/≤6 mo  67/ 76/ 76  none  24  net mean $ +2193 median $  -380  accts paid 1.67
+    R2 any paid ≤2/≤3/≤6 mo   0/  0/ 19  none  81  net mean $  -676 median $  -768  accts paid 0.19
+  eval 3 MNQ cap 1500 stop -         G4 cap600 stop600   
+    R0 any paid ≤2/≤3/≤6 mo  33/ 38/ 52  none  48  net mean $ +2921 median $  -430  accts paid 1.71
+    R1 any paid ≤2/≤3/≤6 mo  24/ 33/ 81  none  19  net mean $  +589 median $  -205  accts paid 1.10
+    R2 any paid ≤2/≤3/≤6 mo   0/  0/ 29  none  71  net mean $  -394 median $  -542  accts paid 0.29

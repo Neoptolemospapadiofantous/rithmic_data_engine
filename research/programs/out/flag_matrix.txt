@@ -1,0 +1,14 @@
+1369 trades with every feature
+M1 162-cell matrix     per session vs every flag: 2019-22 -0.0556  2023-26 -0.0108  p 0.8870 → FAIL
+                       2019-22: kept +0.579 (n 192)  skipped +0.300 (n 182)
+                       2023-26: kept +0.503 (n 201)  skipped +0.071 (n 121)
+M2 ridge 20 features   per session vs every flag: 2019-22 -0.0217  2023-26 -0.0387  p 0.8462 → FAIL
+                       2019-22: kept +0.628 (n 230)  skipped +0.148 (n 144)
+                       2023-26: kept +0.455 (n 173)  skipped +0.208 (n 149)
+                       2019-22 by grade: A +0.71  B +0.97  C +0.07  D +0.41  E -0.10
+                       2023-26 by grade: A -0.01  B +0.68  C +0.66  D -0.02  E +0.43
+M3 ridge 20 + pairs    per session vs every flag: 2019-22 -0.0469  2023-26 -0.0895  p 0.9924 → FAIL
+                       2019-22: kept +0.498 (n 240)  skipped +0.344 (n 134)
+                       2023-26: kept +0.197 (n 193)  skipped +0.557 (n 129)
+                       2019-22 by grade: A +0.04  B +0.83  C +0.56  D +0.30  E +0.42
+                       2023-26 by grade: A -0.41  B +0.72  C +0.08  D +1.02  E +0.16

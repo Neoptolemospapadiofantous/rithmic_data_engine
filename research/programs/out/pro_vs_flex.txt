@@ -1,0 +1,10 @@
+== edge kept 100 %
+  Lucid PRO  50K 8/6: 2019-24: ≤2mo  43 ≤3mo  47 never  53 EV +1696 | 2025-26: ≤2mo  53 ≤3mo  53 never  47 EV +1952
+  Lucid PRO  50K 5/4: 2019-24: ≤2mo  21 ≤3mo  27 never  68 EV +1215 | 2025-26: ≤2mo  44 ≤3mo  44 never  56 EV +1054
+  Lucid PRO  50K 3/2: 2019-24: ≤2mo   2 ≤3mo  10 never  33 EV +1490 | 2025-26: ≤2mo  12 ≤3mo  26 never  68 EV  +464
+  Lucid FLEX 50K 3/2: 2019-24: ≤2mo  26 ≤3mo  47 never   9 EV +1439 | 2025-26: ≤2mo  44 ≤3mo  59 never   3 EV  +778
+== edge kept 50 %
+  Lucid PRO  50K 8/6: 2019-24: ≤2mo  38 ≤3mo  40 never  60 EV  +996 | 2025-26: ≤2mo  41 ≤3mo  41 never  59 EV +1787
+  Lucid PRO  50K 5/4: 2019-24: ≤2mo  14 ≤3mo  18 never  77 EV  +116 | 2025-26: ≤2mo  44 ≤3mo  44 never  56 EV  +698
+  Lucid PRO  50K 3/2: 2019-24: ≤2mo   0 ≤3mo   3 never  63 EV  +311 | 2025-26: ≤2mo   9 ≤3mo  21 never  76 EV   +98
+  Lucid FLEX 50K 3/2: 2019-24: ≤2mo  17 ≤3mo  39 never  16 EV  +730 | 2025-26: ≤2mo  41 ≤3mo  53 never  18 EV  +440

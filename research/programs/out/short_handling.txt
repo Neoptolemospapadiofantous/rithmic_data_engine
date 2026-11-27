@@ -1,0 +1,44 @@
+descriptive, $ per trade at today's ATR
+  2010-18: flags long $ +33.8 (n 484) short $ +24.8 (n 272) | cascade 1 MNQ long $  -0.7 (n 572) short $  -5.5 (n 514)
+  2019-22: flags long $ +60.8 (n 240) short $ +30.2 (n 134) | cascade 1 MNQ long $ +34.7 (n 341) short $ +12.5 (n 326)
+  2023-26: flags long $ +54.4 (n 175) short $ +21.6 (n 147) | cascade 1 MNQ long $  -0.7 (n 299) short $ +41.7 (n 270)
+
+flags in M · M · C · F (Lucid Flex 50K), edge 50 % 2019-24
+  S0 long $130 / short $130 (now)  paid ≤6 mo  65%  never   6%  median net $  +420
+  S1 short $65                     paid ≤6 mo  64%  never   8%  median net $  +420
+  S2 longs only                    paid ≤6 mo  64%  never   9%  median net $  +330
+  S3 long $195 / short $65         paid ≤6 mo  64%  never   7%  median net $  +248
+
+flags in M · M · C · F (Lucid Flex 50K), edge 50 % 2025-26
+  S0 long $130 / short $130 (now)  paid ≤6 mo  73%  never  27%  median net $  +457
+  S1 short $65                     paid ≤6 mo  73%  never  27%  median net $  +437
+  S2 longs only                    paid ≤6 mo  73%  never  27%  median net $  +412
+  S3 long $195 / short $65         paid ≤6 mo  73%  never  27%  median net $  +793
+
+flags in M · M · C · F (Lucid Flex 50K), edge 0 % 2019-24
+  S0 long $130 / short $130 (now)  paid ≤6 mo  43%  never  29%  median net $  -695
+  S1 short $65                     paid ≤6 mo  42%  never  35%  median net $  -770
+  S2 longs only                    paid ≤6 mo  42%  never  35%  median net $  -729
+  S3 long $195 / short $65         paid ≤6 mo  46%  never  29%  median net $  -537
+
+flags in M · M · C · F (Lucid Flex 50K), edge 0 % 2025-26
+  S0 long $130 / short $130 (now)  paid ≤6 mo  50%  never  50%  median net $  -937
+  S1 short $65                     paid ≤6 mo  50%  never  50%  median net $  -846
+  S2 longs only                    paid ≤6 mo  50%  never  50%  median net $  -846
+  S3 long $195 / short $65         paid ≤6 mo  50%  never  50%  median net $  -937
+
+cascade 1 MNQ, Lucid Pro funded past the buffer, edge 50 % 2019-24
+  C0 both sides (now)    blown  14% | ≥1 payout  59% | cash 6 mo median $  887 mean $  827
+  C1 longs only          blown   5% | ≥1 payout  49% | cash 6 mo median $    0 mean $  729
+
+cascade 1 MNQ, Lucid Pro funded past the buffer, edge 50 % 2025-26
+  C0 both sides (now)    blown  16% | ≥1 payout  64% | cash 6 mo median $ 1049 mean $  869
+  C1 longs only          blown   2% | ≥1 payout  33% | cash 6 mo median $    0 mean $  354
+
+cascade 1 MNQ, Lucid Pro funded past the buffer, edge 0 % 2019-24
+  C0 both sides (now)    blown  32% | ≥1 payout  42% | cash 6 mo median $    0 mean $  459
+  C1 longs only          blown  11% | ≥1 payout  35% | cash 6 mo median $    0 mean $  423
+
+cascade 1 MNQ, Lucid Pro funded past the buffer, edge 0 % 2025-26
+  C0 both sides (now)    blown  34% | ≥1 payout  44% | cash 6 mo median $    0 mean $  533
+  C1 longs only          blown   0% | ≥1 payout  44% | cash 6 mo median $    0 mean $  488

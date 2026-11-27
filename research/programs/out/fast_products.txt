@@ -20,3 +20,31 @@ Tradeify Select Flex 50K ($165, 2 attempts)          ke=4 | <=1mo   1 <=2mo  16 
 Bulenox Momentum 50K ($86 promo, 4 attempts; 3P rule ke=2 | <=1mo   0 <=2mo   3 <=3mo  14 | gone   3 | 1st $1272 | EV $ +43 | <=1mo   8 <=2mo  18 <=3mo  22 | gone  22 | 1st $2687 | EV $+428
 Bulenox Momentum 50K ($86 promo, 4 attempts; 3P rule ke=3 | <=1mo   0 <=2mo   7 <=3mo  30 | gone   6 | 1st $1192 | EV $+186 | <=1mo  10 <=2mo  20 <=3mo  30 | gone  30 | 1st $2205 | EV $+460
 Bulenox Momentum 50K ($86 promo, 4 attempts; 3P rule ke=4 | <=1mo   0 <=2mo   8 <=3mo  27 | gone  27 | 1st $1203 | EV $+124 | <=1mo  10 <=2mo  20 <=3mo  32 | gone  36 | 1st $2133 | EV $+443
+
+BULENOX MOMENTUM 50K SENSITIVITY (verified: $3,000 target, trail up to $2,500, no DLL, no min days; UNVERIFIED: split, consistency, payout cap, automation)
+assumption                                                    k | 2019-24                                | 2025-26
+$105 promo, EOD trail $2,500, 100 % split, 35 % cons, cap $1  3 | <=2mo   0 <=3mo   1 | gone  19 | EV $-183 | <=2mo  16 <=3mo  22 | gone  34 | EV $  +8
+$105 promo, EOD trail $2,500, 100 % split, 35 % cons, cap $1  4 | <=2mo   0 <=3mo   1 | gone  34 | EV $-201 | <=2mo  10 <=3mo  20 | gone  44 | EV $ -46
+$105, trail $2,500, 90/10 split, 40 % cons, cap $1,000        3 | <=2mo   0 <=3mo   3 | gone  18 | EV $-158 | <=2mo  18 <=3mo  22 | gone  34 | EV $ +10
+$105, trail $2,500, 90/10 split, 40 % cons, cap $1,000        4 | <=2mo   0 <=3mo   2 | gone  31 | EV $-188 | <=2mo  14 <=3mo  20 | gone  44 | EV $ -27
+$175 list, trail $2,500, 90/10, 40 % cons                     3 | <=2mo   0 <=3mo   2 | gone  30 | EV $-238 | <=2mo  18 <=3mo  22 | gone  38 | EV $ -64
+$175 list, trail $2,500, 90/10, 40 % cons                     4 | <=2mo   0 <=3mo   1 | gone  39 | EV $-260 | <=2mo  14 <=3mo  20 | gone  48 | EV $ -94
+$105, INTRADAY trail $2,500 modelled as $2,000 EOD, 90/10, 4  3 | <=2mo   0 <=3mo   3 | gone  32 | EV $-191 | <=2mo  18 <=3mo  22 | gone  40 | EV $ -11
+$105, INTRADAY trail $2,500 modelled as $2,000 EOD, 90/10, 4  4 | <=2mo   0 <=3mo   1 | gone  41 | EV $-220 | <=2mo  10 <=3mo  16 | gone  52 | EV $ -92
+Lucid Flex 50K $80 promo, 50 % cons, 50 % share, min $500 (r  3 | <=2mo   0 <=3mo   6 | gone  16 | EV $-143 | <=2mo  22 <=3mo  24 | gone  32 | EV $+139
+Lucid Flex 50K $80 promo, 50 % cons, 50 % share, min $500 (r  4 | <=2mo   0 <=3mo   4 | gone  23 | EV $-174 | <=2mo  18 <=3mo  24 | gone  38 | EV $+165
+
+BULENOX MOMENTUM 50K SENSITIVITY, corrected (the funded consistency check now uses the funded phase's own best day; previous block void)
+assumption                                                      k | 2019-24                                | 2025-26
+$105 promo, EOD trail $2,500, 100 % split, 35 % cons both phas  3 | <=2mo   4 <=3mo  19 | gone  19 | EV $  +1 | <=2mo  16 <=3mo  18 | gone  34 | EV $ -32
+$105 promo, EOD trail $2,500, 100 % split, 35 % cons both phas  4 | <=2mo   4 <=3mo  19 | gone  34 | EV $ -28 | <=2mo  16 <=3mo  18 | gone  44 | EV $ -66
+$105, trail $2,500, 90/10, 40 % cons both phases                3 | <=2mo   6 <=3mo  24 | gone  18 | EV $ +49 | <=2mo  16 <=3mo  22 | gone  34 | EV $ +10
+$105, trail $2,500, 90/10, 40 % cons both phases                4 | <=2mo   7 <=3mo  25 | gone  31 | EV $ +46 | <=2mo  16 <=3mo  26 | gone  44 | EV $ +33
+$175 list, trail $2,500, 90/10, 40 % both                       3 | <=2mo   5 <=3mo  21 | gone  30 | EV $ -51 | <=2mo  16 <=3mo  22 | gone  38 | EV $ -64
+$175 list, trail $2,500, 90/10, 40 % both                       4 | <=2mo   7 <=3mo  21 | gone  39 | EV $ -62 | <=2mo  16 <=3mo  26 | gone  48 | EV $ -34
+$105, intraday trail ≈ $2,000 EOD, 90/10, 40 % both             3 | <=2mo   4 <=3mo  19 | gone  32 | EV $ -27 | <=2mo  16 <=3mo  26 | gone  40 | EV $ +29
+$105, intraday trail ≈ $2,000 EOD, 90/10, 40 % both             4 | <=2mo   8 <=3mo  21 | gone  41 | EV $ -21 | <=2mo  14 <=3mo  22 | gone  52 | EV $ -32
+$105, trail $2,500, 100 % split, 35 % eval only (no funded con  3 | <=2mo   7 <=3mo  28 | gone  17 | EV $ +91 | <=2mo  20 <=3mo  30 | gone  34 | EV $ +88
+$105, trail $2,500, 100 % split, 35 % eval only (no funded con  4 | <=2mo   8 <=3mo  27 | gone  33 | EV $ +51 | <=2mo  20 <=3mo  32 | gone  44 | EV $ +74
+Lucid Flex 50K $80 promo: 50 % eval cons, none funded, 50 % sh  3 | <=2mo  12 <=3mo  33 | gone  14 | EV $  -7 | <=2mo  30 <=3mo  44 | gone  32 | EV $+178
+Lucid Flex 50K $80 promo: 50 % eval cons, none funded, 50 % sh  4 | <=2mo  18 <=3mo  38 | gone  22 | EV $  +1 | <=2mo  28 <=3mo  46 | gone  38 | EV $+183

@@ -1,0 +1,69 @@
+trade level
+  current best (arm D)     | 2019-22 0.38/day, days traded 26 %, R/trade +0.443, R/session +0.1686 | 2023-26 0.40/day, days traded 27 %, R/trade +0.341, R/session +0.1369
+  D1 scored ≤2/day         | 2019-22 0.89/day, days traded 55 %, R/trade +0.298, R/session +0.2647 | 2023-26 1.02/day, days traded 62 %, R/trade +0.026, R/session +0.0269
+  D2 first two             | 2019-22 1.30/day, days traded 72 %, R/trade +0.185, R/session +0.2392 | 2023-26 1.38/day, days traded 77 %, R/trade +0.008, R/session +0.0114
+  D3 first two with gap    | 2019-22 0.66/day, days traded 37 %, R/trade +0.398, R/session +0.2643 | 2023-26 0.69/day, days traded 38 %, R/trade +0.306, R/session +0.2097
+
+edge 50 % 2019-24
+  alone    current best $130    paid ≤3 mo   0%  ≤6 mo   5%  never  75%  median net $  -180
+  alone    D1 $130              paid ≤3 mo   5%  ≤6 mo  16%  never  78%  median net $  -361
+  alone    D1 1 NQ              paid ≤3 mo   1%  ≤6 mo   5%  never  95%  median net $  -361
+  alone    D2 $130              paid ≤3 mo   5%  ≤6 mo  23%  never  69%  median net $  -361
+  alone    D2 1 NQ              paid ≤3 mo   1%  ≤6 mo   1%  never  99%  median net $  -361
+  alone    D3 $130              paid ≤3 mo   3%  ≤6 mo  16%  never  67%  median net $  -361
+  alone    D3 1 NQ              paid ≤3 mo   3%  ≤6 mo   9%  never  88%  median net $  -361
+  M·M·C·F  current best $130    paid ≤3 mo  29%  ≤6 mo  65%  never   6%  median net $  +361
+  M·M·C·F  D1 $130              paid ≤3 mo  30%  ≤6 mo  68%  never   7%  median net $  +157
+  M·M·C·F  D1 1 NQ              paid ≤3 mo  30%  ≤6 mo  67%  never  12%  median net $  +152
+  M·M·C·F  D2 $130              paid ≤3 mo  29%  ≤6 mo  64%  never  11%  median net $  +152
+  M·M·C·F  D2 1 NQ              paid ≤3 mo  29%  ≤6 mo  65%  never  14%  median net $  +135
+  M·M·C·F  D3 $130              paid ≤3 mo  29%  ≤6 mo  67%  never   9%  median net $  +161
+  M·M·C·F  D3 1 NQ              paid ≤3 mo  29%  ≤6 mo  63%  never  14%  median net $  +149
+
+edge 50 % 2025-26
+  alone    current best $130    paid ≤3 mo   0%  ≤6 mo   0%  never 100%  median net $   -90
+  alone    D1 $130              paid ≤3 mo  10%  ≤6 mo  20%  never  80%  median net $  -361
+  alone    D1 1 NQ              paid ≤3 mo   0%  ≤6 mo   0%  never 100%  median net $  -361
+  alone    D2 $130              paid ≤3 mo   0%  ≤6 mo   0%  never 100%  median net $  -361
+  alone    D2 1 NQ              paid ≤3 mo   0%  ≤6 mo   0%  never 100%  median net $  -361
+  alone    D3 $130              paid ≤3 mo   0%  ≤6 mo  10%  never  90%  median net $  -271
+  alone    D3 1 NQ              paid ≤3 mo   0%  ≤6 mo   0%  never 100%  median net $  -361
+  M·M·C·F  current best $130    paid ≤3 mo  43%  ≤6 mo  73%  never  27%  median net $  +457
+  M·M·C·F  D1 $130              paid ≤3 mo  47%  ≤6 mo  80%  never  20%  median net $  +227
+  M·M·C·F  D1 1 NQ              paid ≤3 mo  50%  ≤6 mo  80%  never  20%  median net $  +141
+  M·M·C·F  D2 $130              paid ≤3 mo  47%  ≤6 mo  80%  never  20%  median net $  +629
+  M·M·C·F  D2 1 NQ              paid ≤3 mo  43%  ≤6 mo  73%  never  27%  median net $  +141
+  M·M·C·F  D3 $130              paid ≤3 mo  43%  ≤6 mo  73%  never  27%  median net $  +252
+  M·M·C·F  D3 1 NQ              paid ≤3 mo  53%  ≤6 mo  83%  never  17%  median net $  +141
+
+edge 0 % 2019-24
+  alone    current best $130    paid ≤3 mo   0%  ≤6 mo   0%  never  98%  median net $  -271
+  alone    D1 $130              paid ≤3 mo   0%  ≤6 mo   5%  never  85%  median net $  -361
+  alone    D1 1 NQ              paid ≤3 mo   0%  ≤6 mo   0%  never 100%  median net $  -361
+  alone    D2 $130              paid ≤3 mo   4%  ≤6 mo  17%  never  75%  median net $  -361
+  alone    D2 1 NQ              paid ≤3 mo   1%  ≤6 mo   2%  never  98%  median net $  -361
+  alone    D3 $130              paid ≤3 mo   1%  ≤6 mo  10%  never  73%  median net $  -361
+  alone    D3 1 NQ              paid ≤3 mo   2%  ≤6 mo   7%  never  92%  median net $  -361
+  M·M·C·F  current best $130    paid ≤3 mo  17%  ≤6 mo  43%  never  27%  median net $  -530
+  M·M·C·F  D1 $130              paid ≤3 mo  17%  ≤6 mo  42%  never  39%  median net $  -882
+  M·M·C·F  D1 1 NQ              paid ≤3 mo  20%  ≤6 mo  46%  never  36%  median net $  -946
+  M·M·C·F  D2 $130              paid ≤3 mo  19%  ≤6 mo  50%  never  31%  median net $  -494
+  M·M·C·F  D2 1 NQ              paid ≤3 mo  19%  ≤6 mo  47%  never  35%  median net $  -922
+  M·M·C·F  D3 $130              paid ≤3 mo  17%  ≤6 mo  43%  never  36%  median net $  -494
+  M·M·C·F  D3 1 NQ              paid ≤3 mo  17%  ≤6 mo  43%  never  39%  median net $  -946
+
+edge 0 % 2025-26
+  alone    current best $130    paid ≤3 mo   0%  ≤6 mo   0%  never 100%  median net $  -180
+  alone    D1 $130              paid ≤3 mo  13%  ≤6 mo  43%  never  57%  median net $  -361
+  alone    D1 1 NQ              paid ≤3 mo   0%  ≤6 mo   0%  never 100%  median net $  -361
+  alone    D2 $130              paid ≤3 mo   0%  ≤6 mo   0%  never 100%  median net $  -361
+  alone    D2 1 NQ              paid ≤3 mo   0%  ≤6 mo   0%  never 100%  median net $  -361
+  alone    D3 $130              paid ≤3 mo   0%  ≤6 mo  13%  never  87%  median net $  -271
+  alone    D3 1 NQ              paid ≤3 mo   0%  ≤6 mo  23%  never  77%  median net $  -361
+  M·M·C·F  current best $130    paid ≤3 mo  27%  ≤6 mo  50%  never  50%  median net $  -937
+  M·M·C·F  D1 $130              paid ≤3 mo  30%  ≤6 mo  53%  never  47%  median net $  -971
+  M·M·C·F  D1 1 NQ              paid ≤3 mo  33%  ≤6 mo  60%  never  40%  median net $  -971
+  M·M·C·F  D2 $130              paid ≤3 mo  27%  ≤6 mo  70%  never  30%  median net $  -585
+  M·M·C·F  D2 1 NQ              paid ≤3 mo  27%  ≤6 mo  50%  never  50%  median net $ -1117
+  M·M·C·F  D3 $130              paid ≤3 mo  27%  ≤6 mo  50%  never  50%  median net $ -1027
+  M·M·C·F  D3 1 NQ              paid ≤3 mo  37%  ≤6 mo  60%  never  40%  median net $  -971

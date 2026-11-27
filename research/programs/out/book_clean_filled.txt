@@ -1,0 +1,42 @@
+Book C (audit KEEP set) vs book O (12-leg mix) — research/preregistered/2026-11-12_book_clean.md
+
+== 1. Book C legs ($/day per unit, 2011-19 / 2020-24 / 2025-26) and weights (equal risk on 2011-19)
+  gap_or_retest     +12.6 / +165.8 /  +41.3   weight 0.95
+  cascade_noon      +17.6 / +163.8 / +113.4   weight 0.60
+  so_cascade        +23.4 / +126.1 /  +62.2   weight 0.70
+  gap_breakout      +12.9 / +140.8 /   -8.3   weight 1.01
+  es_cascade        +17.1 /  +56.5 /  +28.9   weight 0.97
+  es_gap_or_retest   +0.2 /  +76.4 /  +61.3   weight 1.29
+  m10_scaleout       +0.6 /   +7.1 /   +3.7   weight 12.74
+  daily correlation (2011-19): median +0.25, max +0.76
+
+== 2. Equal risk (book C scaled ×0.37 to book O's 2011-26 daily sd $1,403)
+  book O (12 legs, $300/day 2020-24):
+     2011-19    +35/day Sharpe 1.17 maxDD   6,495 worst -1,905 losing months  37%
+     2020-24   +300/day Sharpe 2.35 maxDD  25,208 worst -5,163 losing months  27%
+     2025-26   +208/day Sharpe 1.57 maxDD  27,177 worst -5,918 losing months  43%
+  book C (7 legs, same risk):
+     2011-19    +29/day Sharpe 0.97 maxDD   6,349 worst -1,698 losing months  36%
+     2020-24   +274/day Sharpe 2.20 maxDD  24,900 worst -5,248 losing months  18%
+     2025-26   +112/day Sharpe 0.80 maxDD  33,596 worst -4,634 losing months  43%
+  book C at its own $300/day (2020-24): ×0.41 of the unit weights = 7.5 unit-legs in total; risk ×1.10 of book O
+  book C at $300/day:
+     2011-19    +32/day Sharpe 0.97 maxDD   6,955 worst -1,860 losing months  36%
+     2020-24   +300/day Sharpe 2.20 maxDD  27,276 worst -5,749 losing months  18%
+     2025-26   +122/day Sharpe 0.80 maxDD  36,802 worst -5,076 losing months  43%
+
+== 3. Accounts (same size rule; book C at equal risk to book O)
+  book O: per account slot, 12 months, 2020-26 starts (funded size 0.15 × trail / 2,000, eval 2×)
+     Topstep 50K      first payout ≤ 60 sessions 60.4% · evals 5.5 · blow-ups 1.88 · cash $  5,328/yr · slots for $300/day 14.2
+     Topstep 100K     first payout ≤ 60 sessions 54.8% · evals 4.8 · blow-ups 1.43 · cash $  7,786/yr · slots for $300/day  9.7
+     Topstep 150K     first payout ≤ 60 sessions 56.2% · evals 5.1 · blow-ups 1.59 · cash $ 11,170/yr · slots for $300/day  6.8
+     Lucid Flex 50K   first payout ≤ 60 sessions 51.1% · evals 5.6 · blow-ups 1.91 · cash $  5,177/yr · slots for $300/day 14.6
+     Lucid Flex 100K  first payout ≤ 60 sessions 45.6% · evals 4.8 · blow-ups 1.52 · cash $  7,491/yr · slots for $300/day 10.1
+     Lucid Flex 150K  first payout ≤ 60 sessions 49.5% · evals 4.9 · blow-ups 1.45 · cash $ 11,244/yr · slots for $300/day  6.7
+  book C: per account slot, 12 months, 2020-26 starts (funded size 0.15 × trail / 2,000, eval 2×)
+     Topstep 50K      first payout ≤ 60 sessions 59.0% · evals 4.4 · blow-ups 1.45 · cash $  5,380/yr · slots for $300/day 14.1
+     Topstep 100K     first payout ≤ 60 sessions 45.8% · evals 4.5 · blow-ups 1.45 · cash $  7,631/yr · slots for $300/day  9.9
+     Topstep 150K     first payout ≤ 60 sessions 48.5% · evals 4.2 · blow-ups 1.36 · cash $ 11,868/yr · slots for $300/day  6.4
+     Lucid Flex 50K   first payout ≤ 60 sessions 43.2% · evals 4.2 · blow-ups 1.51 · cash $  5,229/yr · slots for $300/day 14.5
+     Lucid Flex 100K  first payout ≤ 60 sessions 38.7% · evals 4.4 · blow-ups 1.51 · cash $  6,910/yr · slots for $300/day 10.9
+     Lucid Flex 150K  first payout ≤ 60 sessions 44.4% · evals 4.3 · blow-ups 1.37 · cash $ 11,758/yr · slots for $300/day  6.4

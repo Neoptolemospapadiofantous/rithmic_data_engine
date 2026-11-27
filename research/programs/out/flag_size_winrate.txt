@@ -1,0 +1,44 @@
+2019-22: hot flags 256 R/trade +0.455 win 18 % | cold 118 R/trade +0.297 win 16 %
+2023-26: hot flags 201 R/trade +0.386 win 15 % | cold 121 R/trade +0.165 win 14 %
+W1 hot $260    $ per session vs flat $195: 2019-22 +6.52  2023-26 +2.79  p 0.0608
+W2 cold $260   $ per session vs flat $195: 2019-22 -5.61  2023-26 -3.93  p 0.9374
+
+edge 50 % 2019-24
+  alone    W1 hot $260    paid ≤3 mo   0%  ≤6 mo   4%  never  91%  median net $  -361
+  alone    W2 cold $260   paid ≤3 mo   1%  ≤6 mo   9%  never  74%  median net $  -271
+  alone    W3 flat $195   paid ≤3 mo   0%  ≤6 mo   7%  never  74%  median net $  -361
+  alone    current $130   paid ≤3 mo   0%  ≤6 mo   5%  never  75%  median net $  -180
+  M·M·C·F  W1 hot $260    paid ≤3 mo  29%  ≤6 mo  63%  never   8%  median net $  +425
+  M·M·C·F  W2 cold $260   paid ≤3 mo  29%  ≤6 mo  64%  never   9%  median net $  +180
+  M·M·C·F  W3 flat $195   paid ≤3 mo  29%  ≤6 mo  64%  never   7%  median net $  +422
+  M·M·C·F  current $130   paid ≤3 mo  29%  ≤6 mo  65%  never   6%  median net $  +361
+
+edge 50 % 2025-26
+  alone    W1 hot $260    paid ≤3 mo   0%  ≤6 mo   0%  never 100%  median net $  -271
+  alone    W2 cold $260   paid ≤3 mo   0%  ≤6 mo   0%  never 100%  median net $   -90
+  alone    W3 flat $195   paid ≤3 mo   0%  ≤6 mo   0%  never 100%  median net $  -271
+  alone    current $130   paid ≤3 mo   0%  ≤6 mo   0%  never 100%  median net $   -90
+  M·M·C·F  W1 hot $260    paid ≤3 mo  43%  ≤6 mo  73%  never  27%  median net $  +711
+  M·M·C·F  W2 cold $260   paid ≤3 mo  43%  ≤6 mo  73%  never  27%  median net $  +708
+  M·M·C·F  W3 flat $195   paid ≤3 mo  43%  ≤6 mo  73%  never  27%  median net $  +683
+  M·M·C·F  current $130   paid ≤3 mo  43%  ≤6 mo  73%  never  27%  median net $  +447
+
+edge 0 % 2019-24
+  alone    W1 hot $260    paid ≤3 mo   0%  ≤6 mo   0%  never 100%  median net $  -361
+  alone    W2 cold $260   paid ≤3 mo   0%  ≤6 mo   0%  never 100%  median net $  -361
+  alone    W3 flat $195   paid ≤3 mo   1%  ≤6 mo   8%  never  84%  median net $  -361
+  alone    current $130   paid ≤3 mo   0%  ≤6 mo   0%  never  98%  median net $  -271
+  M·M·C·F  W1 hot $260    paid ≤3 mo  17%  ≤6 mo  43%  never  33%  median net $  -494
+  M·M·C·F  W2 cold $260   paid ≤3 mo  17%  ≤6 mo  44%  never  27%  median net $  -475
+  M·M·C·F  W3 flat $195   paid ≤3 mo  17%  ≤6 mo  43%  never  25%  median net $  -409
+  M·M·C·F  current $130   paid ≤3 mo  17%  ≤6 mo  43%  never  28%  median net $  -530
+
+edge 0 % 2025-26
+  alone    W1 hot $260    paid ≤3 mo   0%  ≤6 mo   0%  never 100%  median net $  -361
+  alone    W2 cold $260   paid ≤3 mo   0%  ≤6 mo   0%  never 100%  median net $  -180
+  alone    W3 flat $195   paid ≤3 mo   0%  ≤6 mo   0%  never 100%  median net $  -271
+  alone    current $130   paid ≤3 mo   0%  ≤6 mo   0%  never 100%  median net $  -180
+  M·M·C·F  W1 hot $260    paid ≤3 mo  27%  ≤6 mo  57%  never  43%  median net $  -729
+  M·M·C·F  W2 cold $260   paid ≤3 mo  27%  ≤6 mo  50%  never  50%  median net $  -937
+  M·M·C·F  W3 flat $195   paid ≤3 mo  27%  ≤6 mo  63%  never  37%  median net $  -589
+  M·M·C·F  current $130   paid ≤3 mo  27%  ≤6 mo  50%  never  50%  median net $  -937

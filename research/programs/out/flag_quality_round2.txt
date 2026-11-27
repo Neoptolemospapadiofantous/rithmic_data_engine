@@ -1,0 +1,21 @@
+base arm F 1m (CPI + earnings skip, ≤2/day): 3013 flags, R 2010-19 +0.196, 2020-26 +0.305, 2025-26 +0.329
+
+Q1 TARGET (k × pole) — fixed per k, then the walk-forward choice (best prior-5y mean R) from 2016
+  k 1.0 : R 2010-19 +0.175 2020-26 +0.207 | $/yr 1 NQ +8486 / +9526 / +19032 (2016-20 / 2021-24 / 2025-26)
+  k 1.25: R 2010-19 +0.196 2020-26 +0.305 | $/yr 1 NQ +10950 / +14187 / +20180 (2016-20 / 2021-24 / 2025-26)
+  k 1.5 : R 2010-19 +0.243 2020-26 +0.324 | $/yr 1 NQ +12278 / +12709 / +22387 (2016-20 / 2021-24 / 2025-26)
+  k 2.0 : R 2010-19 +0.369 2020-26 +0.416 | $/yr 1 NQ +11743 / +17360 / +24230 (2016-20 / 2021-24 / 2025-26)
+  picks 2016:2.0 2017:2.0 2018:2.0 2019:2.0 2020:2.0 2021:2.0 2022:2.0 2023:2.0 2024:2.0 2025:2.0 2026:2.0
+  walk-forward $/yr +11743 / +17360 / +24230 vs fixed 1.25 +10950 / +14187 / +20180 → ADOPT the walk-forward target
+
+Q2 FIRST vs SECOND FLAG OF THE DAY
+  2010-19: first +0.185 (n 1194), second +0.218 (n 626), $/yr from second flags +1249
+  2020-26: first +0.372 (n 844), second +0.142 (n 349), $/yr from second flags +1547
+  → keep ≤ 2 a day
+
+Q3-Q6 (top/selected − rest, R per flag; Holm over the 6 discovery p-values)
+  Q3a VIX level top vs bottom tercile                  cuts 13.613/17.073 disc +0.197 vs +0.190 (n 607) Δ +0.007 p 0.967 Holm 0.967 | conf +0.322 vs +0.316 (n 755) Δ +0.006 p 0.986 | fail
+  Q3b VIX 1-day change top vs bottom tercile           cuts -0.031/0.018  disc +0.341 vs +0.173 (n 607) Δ +0.168 p 0.364 Holm 0.727 | conf +0.132 vs +0.409 (n 386) Δ -0.277 p 0.236 | fail
+  Q4 weekday Mon (worst in discovery) vs rest                             disc -0.001 vs +0.254 (n 412) Δ -0.255 p 0.121 Holm 0.364 | conf +0.285 vs +0.311 (n 283) Δ -0.026 p 0.908 | fail
+  Q5 window 10:00-10:29 (worst in discovery) vs rest                      disc -0.069 vs +0.322 (n 586) Δ -0.391 p 0.009 Holm 0.034 | conf +0.425 vs +0.242 (n 408) Δ +0.183 p 0.364 | fail
+  Q6 FOMC days vs rest                                                    disc -0.736 vs +0.212 (n 30) Δ -0.948 p 0.001 Holm 0.003 | conf -0.252 vs +0.320 (n 31) Δ -0.572 p 0.197 | fail

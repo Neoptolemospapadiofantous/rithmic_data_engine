@@ -1,0 +1,70 @@
+allflags_1m_book.py — research/preregistered/2026-11-10_allflags_1m_book.md (+ addendum: first hour). Read-only research.
+
+774 sessions 20230301→20260318; 47018 triggered 1m all-flags (both sides); book coverage 99.7%
+
+== full day 09:40-15:30 · all flags (46864 flags with a book reading)
+  every flag independently (primary) — R/trade by book bucket
+    P1 2023-03→2024-12: all n 28333 +0.019R    -0.5$/tr win 16.2% || strongly against n  6800 +0.028R |          against n  5509 +0.020R |          neutral n  4428 -0.019R |             with n  4601 +0.088R |    strongly with n  6995 -0.012R
+    P2 2025-01→2026-03: all n 18531 -0.044R    -9.4$/tr win 15.5% || strongly against n  4663 -0.088R |          against n  3715 -0.010R |          neutral n  2940 +0.015R |             with n  2993 +0.023R |    strongly with n  4220 -0.116R
+  one position at a time (secondary)
+    P1 2023-03→2024-12: all n  3983 -0.021R   -10.3$/tr win 16.8% || strongly against n   841 +0.048R |          against n   768 -0.111R |          neutral n   698 -0.129R |             with n   699 +0.039R |    strongly with n   977 +0.024R
+    P2 2025-01→2026-03: all n  2227 +0.019R   +37.0$/tr win 18.7% || strongly against n   508 +0.077R |          against n   450 +0.049R |          neutral n   383 -0.084R |             with n   412 -0.066R |    strongly with n   474 +0.087R
+  bucket with vs against · P1 2023-03→2024-12: with n 4601 +0.088R (+21.4$/tr) vs against n 5509 +0.020R → diff +0.068R | random same-side median +0.212R, 90th +0.258R, with beats 0% of runs
+  bucket with vs against · P2 2025-01→2026-03: with n 2993 +0.023R (+2.4$/tr) vs against n 3715 -0.010R → diff +0.034R | random same-side median +0.112R, 90th +0.175R, with beats 6% of runs
+  bucket with vs against · pooled: diff +0.055R Welch t +1.26 one-sided p 0.1047
+  > 0 vs < 0 · P1 2023-03→2024-12: with n 12993 +0.027R (+3.3$/tr) vs against n 15340 +0.012R → diff +0.015R | random same-side median +0.201R, 90th +0.235R, with beats 0% of runs
+  > 0 vs < 0 · P2 2025-01→2026-03: with n 8105 -0.067R (-18.4$/tr) vs against n 10421 -0.026R → diff -0.041R | random same-side median +0.089R, 90th +0.130R, with beats 0% of runs
+  > 0 vs < 0 · pooled: diff -0.006R Welch t -0.22 one-sided p 0.5877
+  monotonic: Spearman bucket rank vs R = -0.20 (P1), +0.00 (P2) — needs ≥ 0.6 both
+  VERDICT full day 09:40-15:30 · all flags: FAIL (with-vs-against criteria {'bucket with vs against': False, '> 0 vs < 0': False}, monotonic [np.float64(-0.2), np.float64(0.0)])
+
+== full day 09:40-15:30 · gap-side flags (19900 flags with a book reading)
+  every flag independently (primary) — R/trade by book bucket
+    P1 2023-03→2024-12: all n 11947 +0.111R   +25.6$/tr win 17.6% || strongly against n  2929 +0.074R |          against n  2427 +0.162R |          neutral n  1869 +0.070R |             with n  1843 +0.245R |    strongly with n  2879 +0.050R
+    P2 2025-01→2026-03: all n  7953 -0.124R   -54.3$/tr win 14.4% || strongly against n  2099 -0.156R |          against n  1595 -0.115R |          neutral n  1273 -0.100R |             with n  1259 -0.074R |    strongly with n  1727 -0.149R
+  one position at a time (secondary)
+    P1 2023-03→2024-12: all n  2490 +0.073R   +15.5$/tr win 19.1% || strongly against n   506 +0.037R |          against n   520 -0.066R |          neutral n   396 +0.226R |             with n   424 +0.091R |    strongly with n   644 +0.110R
+    P2 2025-01→2026-03: all n  1582 -0.050R   -35.7$/tr win 17.3% || strongly against n   341 -0.032R |          against n   296 -0.043R |          neutral n   275 +0.086R |             with n   303 -0.017R |    strongly with n   367 -0.202R
+  bucket with vs against · P1 2023-03→2024-12: with n 1843 +0.245R (+64.6$/tr) vs against n 2427 +0.162R → diff +0.083R | random same-side median +0.277R, 90th +0.371R, with beats 32% of runs
+  bucket with vs against · P2 2025-01→2026-03: with n 1259 -0.074R (-69.5$/tr) vs against n 1595 -0.115R → diff +0.041R | random same-side median -0.035R, 90th +0.057R, with beats 28% of runs
+  bucket with vs against · pooled: diff +0.063R Welch t +0.92 one-sided p 0.1796
+  > 0 vs < 0 · P1 2023-03→2024-12: with n 5310 +0.139R (+36.9$/tr) vs against n 6637 +0.089R → diff +0.050R | random same-side median +0.274R, 90th +0.325R, with beats 0% of runs
+  > 0 vs < 0 · P2 2025-01→2026-03: with n 3384 -0.125R (-67.4$/tr) vs against n 4567 -0.124R → diff -0.001R | random same-side median -0.029R, 90th +0.031R, with beats 0% of runs
+  > 0 vs < 0 · pooled: diff +0.034R Welch t +0.86 one-sided p 0.1952
+  monotonic: Spearman bucket rank vs R = -0.30 (P1), +0.40 (P2) — needs ≥ 0.6 both
+  VERDICT full day 09:40-15:30 · gap-side flags: FAIL (with-vs-against criteria {'bucket with vs against': False, '> 0 vs < 0': False}, monotonic [np.float64(-0.3), np.float64(0.4)])
+
+== first hour 09:40-10:30 · all flags (7636 flags with a book reading)
+  every flag independently (primary) — R/trade by book bucket
+    P1 2023-03→2024-12: all n  4509 +0.064R   +20.4$/tr win 15.6% || strongly against n   937 +0.068R |          against n  1089 +0.153R |          neutral n   881 +0.093R |             with n   805 +0.079R |    strongly with n   797 -0.107R
+    P2 2025-01→2026-03: all n  3127 +0.133R   +58.8$/tr win 17.7% || strongly against n   765 +0.004R |          against n   694 +0.242R |          neutral n   593 +0.134R |             with n   521 +0.113R |    strongly with n   554 +0.192R
+  one position at a time (secondary)
+    P1 2023-03→2024-12: all n  1109 +0.081R   +33.1$/tr win 17.9% || strongly against n   206 +0.301R |          against n   248 +0.053R |          neutral n   226 +0.232R |             with n   206 -0.077R |    strongly with n   223 -0.098R
+    P2 2025-01→2026-03: all n   698 +0.123R   +62.4$/tr win 20.5% || strongly against n   136 +0.249R |          against n   152 +0.134R |          neutral n   144 +0.035R |             with n   133 -0.167R |    strongly with n   133 +0.369R
+  bucket with vs against · P1 2023-03→2024-12: with n 805 +0.079R (+42.1$/tr) vs against n 1089 +0.153R → diff -0.074R | random same-side median +0.625R, 90th +0.746R, with beats 0% of runs
+  bucket with vs against · P2 2025-01→2026-03: with n 521 +0.113R (+45.3$/tr) vs against n 694 +0.242R → diff -0.128R | random same-side median +0.563R, 90th +0.714R, with beats 0% of runs
+  bucket with vs against · pooled: diff -0.095R Welch t -0.85 one-sided p 0.8019
+  > 0 vs < 0 · P1 2023-03→2024-12: with n 1866 -0.012R (+0.8$/tr) vs against n 2643 +0.118R → diff -0.130R | random same-side median +0.537R, 90th +0.621R, with beats 0% of runs
+  > 0 vs < 0 · P2 2025-01→2026-03: with n 1254 +0.115R (+57.5$/tr) vs against n 1873 +0.145R → diff -0.030R | random same-side median +0.580R, 90th +0.685R, with beats 0% of runs
+  > 0 vs < 0 · pooled: diff -0.090R Welch t -1.32 one-sided p 0.9060
+  monotonic: Spearman bucket rank vs R = -0.40 (P1), +0.30 (P2) — needs ≥ 0.6 both
+  VERDICT first hour 09:40-10:30 · all flags: FAIL (with-vs-against criteria {'bucket with vs against': False, '> 0 vs < 0': False}, monotonic [np.float64(-0.4), np.float64(0.3)])
+
+== first hour 09:40-10:30 · gap-side flags (3224 flags with a book reading)
+  every flag independently (primary) — R/trade by book bucket
+    P1 2023-03→2024-12: all n  1855 +0.134R   +39.4$/tr win 16.1% || strongly against n   405 -0.062R |          against n   484 +0.369R |          neutral n   365 +0.164R |             with n   287 +0.146R |    strongly with n   314 -0.023R
+    P2 2025-01→2026-03: all n  1369 +0.098R   +29.2$/tr win 16.7% || strongly against n   364 -0.009R |          against n   296 +0.279R |          neutral n   271 -0.016R |             with n   242 +0.059R |    strongly with n   196 +0.226R
+  one position at a time (secondary)
+    P1 2023-03→2024-12: all n   576 +0.075R   +31.0$/tr win 17.5% || strongly against n   111 -0.200R |          against n   147 -0.160R |          neutral n   112 +0.559R |             with n    92 -0.047R |    strongly with n   114 +0.267R
+    P2 2025-01→2026-03: all n   367 +0.008R   +22.3$/tr win 19.1% || strongly against n    75 +0.359R |          against n    77 +0.249R |          neutral n    75 +0.043R |             with n    78 -0.222R |    strongly with n    62 -0.466R
+  bucket with vs against · P1 2023-03→2024-12: with n 287 +0.146R (+105.4$/tr) vs against n 484 +0.369R → diff -0.223R | random same-side median +0.745R, 90th +1.007R, with beats 0% of runs
+  bucket with vs against · P2 2025-01→2026-03: with n 242 +0.059R (-20.6$/tr) vs against n 296 +0.279R → diff -0.220R | random same-side median +0.363R, 90th +0.602R, with beats 4% of runs
+  bucket with vs against · pooled: diff -0.228R Welch t -1.26 one-sided p 0.8970
+  > 0 vs < 0 · P1 2023-03→2024-12: with n 697 +0.080R (+50.6$/tr) vs against n 1158 +0.166R → diff -0.086R | random same-side median +0.588R, 90th +0.705R, with beats 0% of runs
+  > 0 vs < 0 · P2 2025-01→2026-03: with n 518 +0.107R (+16.0$/tr) vs against n 851 +0.092R → diff +0.015R | random same-side median +0.514R, 90th +0.682R, with beats 0% of runs
+  > 0 vs < 0 · pooled: diff -0.043R Welch t -0.39 one-sided p 0.6507
+  monotonic: Spearman bucket rank vs R = +0.00 (P1), +0.20 (P2) — needs ≥ 0.6 both
+  VERDICT first hour 09:40-10:30 · gap-side flags: FAIL (with-vs-against criteria {'bucket with vs against': False, '> 0 vs < 0': False}, monotonic [np.float64(0.0), np.float64(0.2)])
+
+PASS rules apply to "all flags" (primary) per universe; gap-side rows are question 4 (reported, same rules shown).
+VERDICTS: full day 09:40-15:30 / all flags: FAIL; full day 09:40-15:30 / gap-side flags: FAIL; first hour 09:40-10:30 / all flags: FAIL; first hour 09:40-10:30 / gap-side flags: FAIL

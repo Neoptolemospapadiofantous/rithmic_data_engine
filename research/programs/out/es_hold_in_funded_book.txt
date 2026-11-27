@@ -1,0 +1,39 @@
+ES 10:00 HOLD IN THE FUNDED BOOK — and the NQ 10:00 hold at double weight (Lucid Pro 50K pipeline, evaluation on the NY flags at 2 NQ, fee $103.20)
+trades: flags 3178 · hold 468 (20110805 → 20261105) · cascade 2429 (20110701 → 20261105) · weak 839 (20110715 → 20261103) · es_hold 386 (20110720 → 20261105) · pipeline starts 898
+
+BASE flags + NQ 10:00 + cascade + weak-day
+  D 2011-08 → 2019: $1,168 a year · largest drawdown $1,302 · ratio 0.90 · winning days 35%   |   2020 → 2026-11: $10,610 a year · largest drawdown $4,577 · ratio 2.32 · winning days 39%
+  P pipeline:
+    1 tick           first cash ≤3 mo  21% · ≤6 mo  61% · never   2% · median  4.7 mo · evaluations 3.2 · 12-month net $+3,776 · below zero 2%
+    starts → 2023    first cash ≤3 mo   4% · ≤6 mo  35% · never   4% · median  7.0 mo · evaluations 2.8 · 12-month net $+1,785 · below zero 4%
+    starts 2024-25   first cash ≤3 mo  41% · ≤6 mo  92% · never   0% · median  3.4 mo · evaluations 3.7 · 12-month net $+6,199 · below zero 0%
+    2 ticks          first cash ≤3 mo  20% · ≤6 mo  60% · never   3% · median  4.8 mo · evaluations 3.7 · 12-month net $+3,562 · below zero 3%
+
+E1 BASE + ES 10:00
+  D 2011-08 → 2019: $1,180 a year · largest drawdown $1,302 · ratio 0.91 · winning days 35%   |   2020 → 2026-11: $11,320 a year · largest drawdown $4,766 · ratio 2.38 · winning days 39%
+  P pipeline:
+    1 tick           first cash ≤3 mo  21% · ≤6 mo  64% · never   2% · median  4.6 mo · evaluations 2.8 · 12-month net $+3,859 · below zero 2%
+    starts → 2023    first cash ≤3 mo   6% · ≤6 mo  43% · never   4% · median  6.4 mo · evaluations 2.3 · 12-month net $+1,792 · below zero 4%
+    starts 2024-25   first cash ≤3 mo  39% · ≤6 mo  89% · never   0% · median  3.4 mo · evaluations 3.4 · 12-month net $+6,375 · below zero 0%
+    2 ticks          first cash ≤3 mo  21% · ≤6 mo  59% · never   2% · median  4.9 mo · evaluations 2.8 · 12-month net $+3,715 · below zero 2%
+  vs BASE: 1 faster NO (+3 pts, -0.1 mo) · 2 both eras NO (+8 / -2) · 3 profit per drawdown ok (0.91 vs 0.90; 2.38 vs 2.32) · 4 net and losers ok ($+83, +0 pts) · 5 2 ticks NO (-1) → NOT BETTER
+
+E2 BASE, NQ 10:00 ×2
+  D 2011-08 → 2019: $1,342 a year · largest drawdown $1,302 · ratio 1.03 · winning days 35%   |   2020 → 2026-11: $13,012 a year · largest drawdown $5,131 · ratio 2.54 · winning days 39%
+  P pipeline:
+    1 tick           first cash ≤3 mo  24% · ≤6 mo  66% · never   0% · median  4.6 mo · evaluations 2.7 · 12-month net $+4,121 · below zero 0%
+    starts → 2023    first cash ≤3 mo  12% · ≤6 mo  47% · never   0% · median  6.2 mo · evaluations 2.4 · 12-month net $+2,327 · below zero 0%
+    starts 2024-25   first cash ≤3 mo  38% · ≤6 mo  89% · never   0% · median  3.5 mo · evaluations 3.0 · 12-month net $+6,305 · below zero 0%
+    2 ticks          first cash ≤3 mo  23% · ≤6 mo  65% · never   2% · median  4.5 mo · evaluations 2.8 · 12-month net $+3,818 · below zero 2%
+  vs BASE: 1 faster NO (+5 pts, -0.1 mo) · 2 both eras NO (+11 / -3) · 3 profit per drawdown ok (1.03 vs 0.90; 2.54 vs 2.32) · 4 net and losers ok ($+345, -2 pts) · 5 2 ticks ok (+6) → NOT BETTER
+
+E3 BASE, NQ 10:00 ×2 + ES 10:00
+  D 2011-08 → 2019: $1,354 a year · largest drawdown $1,302 · ratio 1.04 · winning days 34%   |   2020 → 2026-11: $13,722 a year · largest drawdown $5,385 · ratio 2.55 · winning days 39%
+  P pipeline:
+    1 tick           first cash ≤3 mo  27% · ≤6 mo  66% · never   0% · median  4.5 mo · evaluations 2.7 · 12-month net $+4,153 · below zero 0%
+    starts → 2023    first cash ≤3 mo  18% · ≤6 mo  48% · never   0% · median  6.2 mo · evaluations 2.5 · 12-month net $+2,166 · below zero 0%
+    starts 2024-25   first cash ≤3 mo  37% · ≤6 mo  87% · never   0% · median  3.7 mo · evaluations 2.9 · 12-month net $+6,572 · below zero 0%
+    2 ticks          first cash ≤3 mo  24% · ≤6 mo  63% · never   4% · median  4.5 mo · evaluations 2.8 · 12-month net $+3,895 · below zero 4%
+  vs BASE: 1 faster NO (+5 pts, -0.2 mo) · 2 both eras NO (+13 / -5) · 3 profit per drawdown ok (1.04 vs 0.90; 2.55 vs 2.32) · 4 net and losers ok ($+377, -2 pts) · 5 2 ticks ok (+4) → NOT BETTER
+
+VERDICT: FAIL — 0 of 3 books are better than the current book on all five checks

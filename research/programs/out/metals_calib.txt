@@ -1,0 +1,4 @@
+xauusd JanFeb top file minutes 06-11: ['08:30 4.7x', '10:00 3.5x', '08:20 3.3x', '08:31 2.9x', '08:32 2.8x'] | daily break (sparse file minutes): 17:01..18:00 60
+xauusd JulAug top file minutes 06-11: ['08:30 5.6x', '10:00 4.0x', '08:20 3.6x', '08:31 2.9x', '09:00 2.8x'] | daily break (sparse file minutes): 17:01..18:00 60
+xagusd JanFeb top file minutes 06-11: ['08:30 4.0x', '10:00 3.3x', '08:25 2.9x', '08:31 2.8x', '08:32 2.6x'] | daily break (sparse file minutes): 17:00..18:00 61
+xagusd JulAug top file minutes 06-11: ['08:30 4.6x', '09:00 3.6x', '10:00 3.2x', '08:25 3.1x', '08:31 2.9x'] | daily break (sparse file minutes): 17:01..18:00 60

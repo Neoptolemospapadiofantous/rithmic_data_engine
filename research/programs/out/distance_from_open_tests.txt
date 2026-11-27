@@ -1,0 +1,27 @@
+Distance-from-the-open tests — research/preregistered/2026-11-11_distance_from_open_tests.md · $ per NQ after $5
+
+== A 10:00 momentum hold to 15:54, stop k × ATR (PRIMARY k 0.15 plain)
+k 0.10 plain                       FIT n  324   +17.5 t +0.88 | JUDGE n  190  +459.7 t +3.62 | RECENT n   82  +260.2 t +1.15 | fail (secondary)
+k 0.10 break-even                  FIT n  324    +3.8 t +0.27 | JUDGE n  190  +381.2 t +3.70 | RECENT n   82  +148.4 t +0.82 | fail (secondary)
+k 0.15 plain                       FIT n  324   +34.0 t +1.38 | JUDGE n  190  +513.1 t +3.74 | RECENT n   82  +825.6 t +2.61 | coin p95 (JUDGE) +281.2 | fail
+    prop read FIT: 1 MNQ +2.1 $/tr, win 24%, max drawdown $476, MNQ for ≤ $2,000 drawdown: 4
+    prop read JUDGE: 1 MNQ +50.0 $/tr, win 36%, max drawdown $678, MNQ for ≤ $2,000 drawdown: 2
+    prop read RECENT: 1 MNQ +81.2 $/tr, win 39%, max drawdown $730, MNQ for ≤ $2,000 drawdown: 2
+k 0.15 break-even                  FIT n  324   +51.3 t +2.32 | JUDGE n  190  +516.9 t +4.22 | RECENT n   82  +409.1 t +1.52 | PASS (secondary)
+k 0.25 plain                       FIT n  324   +45.3 t +1.47 | JUDGE n  190  +564.9 t +3.71 | RECENT n   82  +886.6 t +2.64 | fail (secondary)
+k 0.25 break-even                  FIT n  324   +57.3 t +2.15 | JUDGE n  190  +570.6 t +3.95 | RECENT n   82  +739.5 t +2.38 | PASS (secondary)
+
+== B afternoon stand-aside: skip leg trades entered ≥ 12:00 when |price − 09:30 open| < 0.1 ATR
+FIT    trades  7743 afternoon  933 skipped  295: skipped   -16.9 $/tr (t -0.79) | afternoon kept    +7.1 | total $+274,388 → $+279,382
+JUDGE  trades  5610 afternoon  640 skipped  179: skipped  +146.7 $/tr (t +1.26) | afternoon kept  +259.6 | total $+1,319,699 → $+1,293,436
+        random-skip control p95 $+1,310,827
+RECENT trades  1378 afternoon  167 skipped   57: skipped   +85.1 $/tr (t +0.33) | afternoon kept  +108.0 | total $+366,796 → $+361,943
+per leg, skipped trades $/tr 2010-26 (n): cascade_noon +22 (397), gap_breakout +412 (24), gap_or_retest +278 (31), mom_scan_3_pb -12 (79)
+B FAIL
+
+== C afternoon entry with the day's side when ≥ 0.5 ATR from the open, hold to 15:54, no stop
+12:00 with the side, ≥ 0.5 ATR     FIT n  715   +12.4 t +0.53 | JUDGE n  382  +157.5 t +1.53 | RECENT n  147  +127.8 t +0.52 | coin p95 (JUDGE) +164.1 | fail
+12:00 follow the move, every day   FIT n 2330    -3.7 t -0.32 | JUDGE n 1269  +129.3 t +2.23 | RECENT n  468  +224.6 t +1.44 | fail (secondary)
+13:00 with the side, ≥ 0.5 ATR     FIT n  770   +28.2 t +1.41 | JUDGE n  418  +149.5 t +1.64 | RECENT n  166  +309.3 t +1.03 | coin p95 (JUDGE) +138.9 | fail
+13:00 follow the move, every day   FIT n 2300    -5.7 t -0.58 | JUDGE n 1235   +65.8 t +1.22 | RECENT n  455  +235.0 t +1.74 | fail (secondary)
+

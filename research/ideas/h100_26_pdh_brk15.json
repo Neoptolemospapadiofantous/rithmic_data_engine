@@ -1,0 +1,24 @@
+{
+ "id": "h100_26_pdh_brk15",
+ "name": "H100 #26: yesterday's high broken on a 15-minute close \u2192 long",
+ "why": "Stops of yesterday's sellers sit above yesterday's high; a 15-minute close beyond it (not a wick) is accepted demand and the triggered stops add fuel. Pre-registered 2026-11-03 (research/preregistered/2026-11-03_h100_session_levels.md).",
+ "symbol": "NQ",
+ "confirm": "ES",
+ "to": "2024-12-31",
+ "flat": "15:55",
+ "params": {
+  "rr": [
+   2,
+   0
+  ]
+ },
+ "scan": {
+  "tf": 15,
+  "from": "09:45",
+  "to": "12:00",
+  "when": "!rollwin && open <= ph && cl(15,1) > ph && lag(15, cl(15,1)) <= ph",
+  "dir": "1"
+ },
+ "stop": "0.25 * atr",
+ "target": "rr"
+}

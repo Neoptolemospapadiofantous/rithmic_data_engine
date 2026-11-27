@@ -1,0 +1,30 @@
+{
+ "symbol": "NQ",
+ "confirm": "ES",
+ "to": "2024-12-31",
+ "flat": "15:55",
+ "min_trades": 100,
+ "id": "h100_62_vwap_cross5",
+ "name": "VWAP cross confirmed by 5 consecutive 1-min closes on the new side (h100 #62)",
+ "why": "Benchmarked (VWAP) buyers and sellers switch sides when price is accepted on the other side of the day's average; five straight closes there mean the side that held VWAP has been absorbed and its stops sit behind the cross. Pre-registered 2026-11-03 (research/preregistered/2026-11-03_h100_vwap_reversal_continuation.md).",
+ "params": {
+  "stopk": [
+   0.15,
+   0.25
+  ],
+  "rr": [
+   1.5,
+   2
+  ]
+ },
+ "scan": {
+  "tf": 1,
+  "from": "09:45",
+  "to": "15:00",
+  "when": "!rollwin && ((cl(1,6) < lag(5, vwap) && cl(1,5) > lag(4, vwap) && cl(1,4) > lag(3, vwap) && cl(1,3) > lag(2, vwap) && cl(1,2) > lag(1, vwap) && cl(1,1) > vwap) || (cl(1,6) > lag(5, vwap) && cl(1,5) < lag(4, vwap) && cl(1,4) < lag(3, vwap) && cl(1,3) < lag(2, vwap) && cl(1,2) < lag(1, vwap) && cl(1,1) < vwap))",
+  "dir": "(cl(1,6) < lag(5, vwap) && cl(1,5) > lag(4, vwap) && cl(1,4) > lag(3, vwap) && cl(1,3) > lag(2, vwap) && cl(1,2) > lag(1, vwap) && cl(1,1) > vwap) - (cl(1,6) > lag(5, vwap) && cl(1,5) < lag(4, vwap) && cl(1,4) < lag(3, vwap) && cl(1,3) < lag(2, vwap) && cl(1,2) < lag(1, vwap) && cl(1,1) < vwap)"
+ },
+ "max_trades": 2,
+ "stop": "stopk*atr",
+ "target": "rr"
+}

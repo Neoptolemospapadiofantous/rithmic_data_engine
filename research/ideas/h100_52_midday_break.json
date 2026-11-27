@@ -1,0 +1,54 @@
+{
+ "id": "h100_52_midday_break",
+ "name": "13:30-14:00 break of the 11:30-13:30 midday range (5m close beyond it) (item 52)",
+ "why": "The lunch range is a compression where stops collect on both sides; when afternoon participants return, the first close outside it forces the trapped side out and the break runs. Pre-registered 2026-11-03 (research/preregistered/2026-11-03_h100_time_of_day.md).",
+ "symbol": "NQ",
+ "confirm": "ES",
+ "to": "2024-12-31",
+ "params": {
+  "sk": [
+   0.15,
+   0.25
+  ],
+  "rr": [
+   1,
+   2
+  ]
+ },
+ "checks": [
+  {
+   "at": "13:35",
+   "when": "cl(5,1) > lag(5, hh(5,24)) || cl(5,1) < lag(5, ll(5,24))",
+   "dir": "(cl(5,1) > lag(5, hh(5,24))) - (cl(5,1) < lag(5, ll(5,24)))"
+  },
+  {
+   "at": "13:40",
+   "when": "cl(5,1) > lag(10, hh(5,24)) || cl(5,1) < lag(10, ll(5,24))",
+   "dir": "(cl(5,1) > lag(10, hh(5,24))) - (cl(5,1) < lag(10, ll(5,24)))"
+  },
+  {
+   "at": "13:45",
+   "when": "cl(5,1) > lag(15, hh(5,24)) || cl(5,1) < lag(15, ll(5,24))",
+   "dir": "(cl(5,1) > lag(15, hh(5,24))) - (cl(5,1) < lag(15, ll(5,24)))"
+  },
+  {
+   "at": "13:50",
+   "when": "cl(5,1) > lag(20, hh(5,24)) || cl(5,1) < lag(20, ll(5,24))",
+   "dir": "(cl(5,1) > lag(20, hh(5,24))) - (cl(5,1) < lag(20, ll(5,24)))"
+  },
+  {
+   "at": "13:55",
+   "when": "cl(5,1) > lag(25, hh(5,24)) || cl(5,1) < lag(25, ll(5,24))",
+   "dir": "(cl(5,1) > lag(25, hh(5,24))) - (cl(5,1) < lag(25, ll(5,24)))"
+  },
+  {
+   "at": "14:00",
+   "when": "cl(5,1) > lag(30, hh(5,24)) || cl(5,1) < lag(30, ll(5,24))",
+   "dir": "(cl(5,1) > lag(30, hh(5,24))) - (cl(5,1) < lag(30, ll(5,24)))"
+  }
+ ],
+ "max_trades": 1,
+ "stop": "sk*atr",
+ "target": "rr",
+ "flat": "15:55"
+}

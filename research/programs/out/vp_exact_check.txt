@@ -1,0 +1,17 @@
+sessions compared 743; excluded (exact vs bar high/low differ > 4 ticks: roll / data mismatch) 0
+  session POC: |exact − approx| median 11 ticks, p90 213 ticks; as share of the session range median 1.3 %, p90 18.9 %; same tick 3 %
+  session VAL: |exact − approx| median 4 ticks, p90 81 ticks; as share of the session range median 0.5 %, p90 7.9 %; same tick 10 %
+  session VAH: |exact − approx| median 4 ticks, p90 73 ticks; as share of the session range median 0.5 %, p90 7.2 %; same tick 10 %
+  morning POC (09:30-10:59): median 15 ticks, p90 242 ticks
+
+APPROX profiles (n sessions 742)
+  V1 prior POC touched 56 % vs mirror 52 %
+  V2 above VAH: mean (close−open)/ATR -0.074 n 283 | inside: mean (close−open)/ATR +0.057 n 262 | below VAL: mean (close−open)/ATR +0.044 n 197
+  V3 afternoon ~ P + M: M -0.097 (t -0.85)
+  V4 afternoon ~ P + SHAPE: SHAPE -0.111 (t -1.13)
+
+EXACT profiles (n sessions 742)
+  V1 prior POC touched 56 % vs mirror 51 %
+  V2 above VAH: mean (close−open)/ATR -0.065 n 277 | inside: mean (close−open)/ATR +0.037 n 273 | below VAL: mean (close−open)/ATR +0.054 n 192
+  V3 afternoon ~ P + M: M +0.059 (t +0.52)
+  V4 afternoon ~ P + SHAPE: SHAPE +0.094 (t +0.93)

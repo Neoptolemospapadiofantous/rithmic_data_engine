@@ -1,0 +1,33 @@
+=== T1 tech-led gap: EXCESS = sign(NQ gap) × (NQ gap % − ES gap %)
+  top-tercile cut (2010-18) 0.111 %; 2026-11-05 EXCESS nan % → not top
+  2010-18: in +0.125 (n 672)  out +0.066 (n 1343)  diff +0.058  R/session
+  2019-22: in +0.151 (n 512)  out +0.158 (n 468)  diff -0.007  R/session
+  2023-26: in +0.063 (n 428)  out +0.197 (n 359)  diff -0.133  R/session
+  2019-26: in +0.111 (n 940)  out +0.175 (n 827)  diff -0.064  R/session
+  permutation 2019-26 (within year, by session, 5000): diff -0.064, two-sided p 0.4986
+  → FAIL
+
+=== T2 wider earnings list: sessions reached by one of 15 more NQ members and by none of the 7 mega-caps, vs no release at all
+  sessions: X 659, none 2761; 2026-11-05 in X: None
+  2010-18: in +0.078 (n 114)  out +0.324 (n 576)  diff -0.246  R/trade
+  2019-22: in +0.745 (n 66)  out +0.417 (n 262)  diff +0.328  R/trade
+  2023-26: in +0.794 (n 65)  out +0.245 (n 216)  diff +0.549  R/trade
+  2019-26: in +0.769 (n 131)  out +0.339 (n 478)  diff +0.430  R/trade
+  permutation 2019-26 (within year, by session, 5000): diff +0.430, two-sided p 0.2084
+  n(X trades) 245 → FAIL
+
+=== T3 wide opening: VOLA = 09:30-09:44 range ÷ mean of the previous 20 sessions; W = top 2010-18 tercile
+  top-tercile cut (2010-18) 1.14; 2026-11-05 VOLA nan
+  per TRADE (decisive):
+  2010-18: in +0.552 (n 287)  out +0.035 (n 467)  diff +0.517  R/trade
+  2019-22: in +0.680 (n 142)  out +0.237 (n 232)  diff +0.443  R/trade
+  2023-26: in +0.359 (n 112)  out +0.284 (n 203)  diff +0.075  R/trade
+  2019-26: in +0.538 (n 254)  out +0.259 (n 435)  diff +0.279  R/trade
+  permutation 2019-26 (within year, by session, 5000): diff +0.279, two-sided p 0.2774
+  per SESSION (descriptive):
+  2010-18: in +0.235 (n 675)  out +0.012 (n 1349)  diff +0.223  R/session
+  2019-22: in +0.309 (n 312)  out +0.082 (n 670)  diff +0.227  R/session
+  2023-26: in +0.149 (n 270)  out +0.111 (n 518)  diff +0.038  R/session
+  2019-26: in +0.235 (n 582)  out +0.095 (n 1188)  diff +0.140  R/session
+  permutation 2019-26 (within year, by session, 5000): diff +0.140, two-sided p 0.1528
+  → step 1 FAIL

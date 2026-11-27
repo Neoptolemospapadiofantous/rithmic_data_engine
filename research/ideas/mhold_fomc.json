@@ -1,0 +1,32 @@
+{
+ "symbol": "NQ",
+ "confirm": "ES",
+ "cost": {
+  "NQ": 0.91,
+  "ES": 0.36
+ },
+ "to": "2024-12-31",
+ "max_trades": 1,
+ "flat": "15:55",
+ "stop": "0",
+ "target": "0",
+ "claims": [
+  "dir",
+  "day"
+ ],
+ "id": "mhold_fomc",
+ "name": "FOMC day \u2192 long the day",
+ "why": "risk premium earned into the decision",
+ "params": {
+  "k": [
+   0
+  ]
+ },
+ "checks": [
+  {
+   "at": "09:30",
+   "when": "fomc + k*0 > 0",
+   "dir": "1"
+  }
+ ]
+}

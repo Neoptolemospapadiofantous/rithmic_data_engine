@@ -1,0 +1,72 @@
+
+NQ: 3850 complete day sessions 20100701 → 20261105
+
+=== A. NQ: first close beyond VWAP ± k SD, 09:35-10:00, one trade a day; pts per trade after 0.25 cost ===
+cell  |              2010-18 |              2019-24 |              2025-26 | t 10-24  win%  avg s |   twin   diff t diff | stress 1.0
+F1a   | n 2017   -0.21 t -2.3 | n 1439   -0.38 t -1.0 | n  319   +0.39 t +0.3 |   -1.65  47.8    6.8 |  -0.31  +0.03  +0.14 | -1.03
+F1b   | n 2017   +0.01 t +0.0 | n 1439   +0.84 t +0.7 | n  319   +3.90 t +1.0 |   +0.69  20.2    6.8 |  -0.06  +0.42  +0.71 | -0.40
+R1a   | n 2017   -0.37 t -4.2 | n 1439   -1.04 t -2.7 | n  319   -2.90 t -2.2 |   -3.86  47.8    6.8 |  -0.51  -0.15  -0.76 | -1.40
+R1b   | n 2017   -0.30 t -1.2 | n 1439   -0.46 t -0.4 | n  319   +2.54 t +0.6 |   -0.70  19.6    6.8 |  -0.07  -0.29  -0.49 | -1.11
+F2a   | n 1696   -0.28 t -3.4 | n 1190   +0.13 t +0.3 | n  271   +0.14 t +0.1 |   -0.65  48.6    6.4 |  -0.29  +0.19  +0.91 | -0.86
+F2b   | n 1696   -0.26 t -0.9 | n 1190   -0.74 t -0.6 | n  271   -0.37 t -0.1 |   -0.86  19.3    6.4 |  -0.37  -0.09  -0.15 | -1.21
+R2a   | n 1696   -0.31 t -3.7 | n 1190   -1.33 t -3.4 | n  271   -2.20 t -1.8 |   -4.30  47.5    6.4 |  -0.56  -0.17  -0.85 | -1.48
+R2b   | n 1696   -0.11 t -0.4 | n 1190   +1.02 t +0.8 | n  271   -1.33 t -0.3 |   +0.63  20.5    6.4 |  -0.03  +0.38  +0.59 | -0.40
+
+=== B. NQ: SD at 09:45 ÷ 14-session mean range, tercile vs the previous 250 sessions ===
+1. continuation of the first 15 min to 15:55 (pts)
+   narrow  | n  608    +0.74 t +0.5 | n  507   +16.78 t +2.9 | n   84   +43.84 t +2.3
+   middle  | n  576    +2.16 t +1.3 | n  475    -4.71 t -0.8 | n  119   +10.17 t +0.6
+   wide    | n  609    +2.56 t +1.7 | n  487    +2.26 t +0.3 | n  121   +38.37 t +1.4
+   wide − narrow |    +1.81 t +0.9 |   -14.52 t -1.6 |    -5.47 t -0.2 | 2010-24 -5.61 t-1.3
+2. rest-of-day range ÷ 14-session mean range
+   narrow  | n  608    +0.82 t+49.2 | n  507    +0.83 t+47.1 | n   84    +0.74 t+15.7
+   middle  | n  576    +0.94 t+54.0 | n  475    +0.92 t+50.4 | n  119    +0.94 t+25.1
+   wide    | n  609    +1.10 t+49.1 | n  487    +1.08 t+48.2 | n  121    +1.12 t+18.9
+   wide − narrow |    +0.28 t +9.9 |    +0.24 t +8.5 |    +0.38 t +5.1 | 2010-24 +0.26 t+13.1
+3. 10:00 momentum PROXY, stop/target, after cost (pts)
+   narrow  | n  603    +0.04 t +0.1 | n  505    -1.57 t -1.6 | n   84    -1.16 t -0.5
+   middle  | n  570    +0.33 t +0.5 | n  475    +1.41 t +1.5 | n  119    -0.59 t -0.3
+   wide    | n  606    +0.12 t +0.2 | n  486    +0.88 t +0.9 | n  121    -3.32 t -1.6
+   wide − narrow |    +0.08 t +0.1 |    +2.46 t +1.8 |    -2.16 t -0.7 | 2010-24 +1.16 t+1.4
+
+ES: 3875 complete day sessions 20100701 → 20261105
+
+=== A. ES: first close beyond VWAP ± k SD, 09:35-10:00, one trade a day; pts per trade after 0.1 cost ===
+cell  |              2010-18 |              2019-24 |              2025-26 | t 10-24  win%  avg s |   twin   diff t diff | stress 0.25
+F1a   | n 2060   -0.07 t -1.5 | n 1448   -0.16 t -2.0 | n  315   -0.11 t -0.5 |   -2.50  49.1    2.3 |  -0.16  +0.05  +1.06 | -0.26
+F1b   | n 2060   -0.18 t -1.7 | n 1448   -0.12 t -0.5 | n  315   +0.69 t +0.9 |   -1.32  29.5    2.3 |  -0.18  +0.02  +0.13 | -0.31
+R1a   | n 2060   -0.13 t -2.8 | n 1448   -0.16 t -2.0 | n  315   -0.30 t -1.3 |   -3.31  49.7    2.3 |  -0.14  -0.01  -0.16 | -0.29
+R1b   | n 2060   -0.24 t -2.3 | n 1448   -0.34 t -1.3 | n  315   -0.99 t -1.4 |   -2.30  28.4    2.3 |  -0.19  -0.09  -0.63 | -0.43
+F2a   | n 1768   -0.15 t -3.0 | n 1206   -0.09 t -1.1 | n  297   +0.17 t +0.8 |   -2.80  48.7    2.3 |  -0.10  -0.03  -0.55 | -0.28
+F2b   | n 1768   -0.32 t -3.0 | n 1206   -0.15 t -0.5 | n  297   +1.31 t +1.3 |   -1.98  28.2    2.3 |  -0.09  -0.16  -1.09 | -0.40
+R2a   | n 1768   -0.06 t -1.1 | n 1206   -0.23 t -2.7 | n  297   -0.61 t -2.8 |   -2.79  50.1    2.3 |  -0.15  +0.02  +0.39 | -0.27
+R2b   | n 1768   -0.18 t -1.7 | n 1206   -0.43 t -1.6 | n  297   +0.34 t +0.4 |   -2.26  29.0    2.3 |  -0.02  -0.27  -1.81 | -0.43
+
+=== B. ES: SD at 09:45 ÷ 14-session mean range, tercile vs the previous 250 sessions ===
+1. continuation of the first 15 min to 15:55 (pts)
+   narrow  | n  632    +0.17 t +0.3 | n  507    +2.41 t +1.8 | n   95    +0.75 t +0.2
+   middle  | n  576    +0.89 t +1.7 | n  462    +0.82 t +0.6 | n  103    +3.05 t +0.8
+   wide    | n  609    -0.11 t -0.2 | n  500    -1.21 t -0.8 | n  127    +8.97 t +1.4
+   wide − narrow |    -0.28 t -0.4 |    -3.62 t -1.8 |    +8.22 t +1.1 | 2010-24 -1.78 t-1.8
+2. rest-of-day range ÷ 14-session mean range
+   narrow  | n  632    +0.81 t+48.5 | n  507    +0.83 t+43.5 | n   95    +0.71 t+17.6
+   middle  | n  576    +0.96 t+54.3 | n  462    +0.90 t+40.1 | n  103    +0.96 t+22.5
+   wide    | n  609    +1.14 t+50.4 | n  500    +1.15 t+44.4 | n  127    +1.20 t+19.4
+   wide − narrow |    +0.33 t+11.6 |    +0.32 t+10.0 |    +0.49 t +6.6 | 2010-24 +0.32 t+15.3
+3. 10:00 momentum PROXY, stop/target, after cost (pts)
+   narrow  | n  609    -0.09 t -0.5 | n  503    -0.03 t -0.1 | n   94    +0.54 t +1.0
+   middle  | n  560    +0.18 t +0.9 | n  459    -0.16 t -0.6 | n  103    +0.92 t +1.9
+   wide    | n  602    -0.15 t -0.7 | n  498    +0.62 t +2.8 | n  127    -0.60 t -1.2
+   wide − narrow |    -0.06 t -0.2 |    +0.65 t +2.0 |    -1.14 t -1.6 | 2010-24 +0.26 t+1.2
+
+=== Verdict against the pre-registered rules ===
+A F1a: NQ net -0.28 t -1.7, eras -0.21/-0.38, holdout +0.39, vs twins +0.03 t +0.1, ES net -0.11 → no
+A F1b: NQ net +0.35 t +0.7, eras +0.01/+0.84, holdout +3.90, vs twins +0.42 t +0.7, ES net -0.16 → no
+A R1a: NQ net -0.65 t -3.9, eras -0.37/-1.04, holdout -2.90, vs twins -0.15 t -0.8, ES net -0.14 → no
+A R1b: NQ net -0.36 t -0.7, eras -0.30/-0.46, holdout +2.54, vs twins -0.29 t -0.5, ES net -0.28 → no
+A F2a: NQ net -0.11 t -0.6, eras -0.28/+0.13, holdout +0.14, vs twins +0.19 t +0.9, ES net -0.13 → no
+A F2b: NQ net -0.46 t -0.9, eras -0.26/-0.74, holdout -0.37, vs twins -0.09 t -0.2, ES net -0.25 → no
+A R2a: NQ net -0.73 t -4.3, eras -0.31/-1.33, holdout -2.20, vs twins -0.17 t -0.9, ES net -0.12 → no
+A R2b: NQ net +0.35 t +0.6, eras -0.11/+1.02, holdout -1.33, vs twins +0.38 t +0.6, ES net -0.28 → no
+B continuation: NQ wide−narrow 2010-24 -5.61 t -1.3; same sign in all eras on NQ and ES: False → no
+B 10:00 proxy: NQ wide−narrow 2010-24 +1.16 t +1.4; same sign in all eras on NQ and ES: False → no

@@ -1,0 +1,6 @@
+strategies with S1 data: 354; pass S1: 0
+pass S2: 0; pass S3: 0
+
+S1 passers (top 25 by S1 t): S1 n/PF/t/pts-per-day | S2 PF/sum | S3 PF/sum | S4 forward sum (days) | live_runnable
+
+SURVIVORS (S1-S3):

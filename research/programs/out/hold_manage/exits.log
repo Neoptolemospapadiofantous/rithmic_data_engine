@@ -1,0 +1,2 @@
+[edge_lab] NQ: 5417140 bars, 4192 days, 1058329 order-book minutes
+hold_m1_1000__exits: FAIL — no exit rule passes  (oos 468 trades, 18.45 pts/trade net, PF 1.94)  → research/programs/out/hold_manage/reports/hold_m1_1000__exits.md

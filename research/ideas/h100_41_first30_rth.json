@@ -1,0 +1,28 @@
+{
+ "id": "h100_41_first30_rth",
+ "name": "RTH first half hour (09:30 open -> 10:00) sign predicts the last half hour; rv 1 = only when volume to 10:00 is above its 20-day average (items 41/43)",
+ "why": "Gao-Han-Li-Zhou: traders informed at the open and late-informed / rebalancing traders near the close (leveraged ETFs, dealers hedging the day's move) trade the same way; here the RTH-only first half hour instead of the overnight-inclusive one already tested. Pre-registered 2026-11-03 (research/preregistered/2026-11-03_h100_time_of_day.md).",
+ "symbol": "NQ",
+ "confirm": "ES",
+ "to": "2024-12-31",
+ "params": {
+  "rv": [
+   0,
+   1
+  ],
+  "stopk": [
+   0,
+   0.15
+  ]
+ },
+ "checks": [
+  {
+   "at": "15:30",
+   "when": "(rv == 0 || lag(330, rvol) >= 1) && at(10,0) != open",
+   "dir": "sign(at(10,0) - open)"
+  }
+ ],
+ "stop": "stopk*atr",
+ "target": "0",
+ "flat": "15:59"
+}

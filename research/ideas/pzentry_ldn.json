@@ -1,0 +1,28 @@
+{
+ "id": "pzentry_ldn",
+ "name": "Pullback into the cheap half of the ldn range, gap direction",
+ "why": "With the gap's repositioning flow known, the pullback into the cheap half of the ldn range (a range already accepted) is where late sellers / early profit-takers are filled. Pre-registered research/preregistered/2026-11-05_session_premium_discount.md.",
+ "symbol": "NQ",
+ "confirm": "ES",
+ "to": "2024-12-31",
+ "params": {
+  "stopk": [
+   0.25,
+   0.35
+  ]
+ },
+ "scan": {
+  "tf": 5,
+  "from": "09:45",
+  "to": "14:00",
+  "when": "!rollwin && abs(gap) >= 0.1 && ((whi(2,0,8,0))-(wlo(2,0,8,0))) >= 0.2*atr && cl(5,1) > (wlo(2,0,8,0)) && cl(5,1) < (whi(2,0,8,0)) && sign(gap)*(cl(5,1) - 0.5*((whi(2,0,8,0))+(wlo(2,0,8,0)))) < 0",
+  "dir": "sign(gap)"
+ },
+ "max_trades": 1,
+ "stop": "stopk*atr",
+ "target": "2",
+ "flat": "15:55",
+ "min_trades": 100,
+ "control_pct": 0.9983,
+ "control_seeds": 1000
+}

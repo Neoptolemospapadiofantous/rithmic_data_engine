@@ -1,0 +1,51 @@
+TOP share of D3 picks 2019-26: 34 %; of D2: 27 %
+  D3 2019-22: TOP R/trade +0.297 (n 215)  rest +0.448 (n 437)
+  D3 2023-26: TOP R/trade +0.448 (n 194)  rest +0.229 (n 356)
+
+edge 50 % 2019-24
+  alone    current best $130        paid ≤3 mo   0%  ≤6 mo   5%  never  75%  median net $  -180
+  alone    S1 D3 $260               paid ≤3 mo   3%  ≤6 mo  15%  never  83%  median net $  -361
+  alone    S2 D3 TOP $260 / $130    paid ≤3 mo   2%  ≤6 mo  12%  never  74%  median net $  -361
+  alone    S3 D3 TOP $390 / $130    paid ≤3 mo   3%  ≤6 mo  14%  never  75%  median net $  -361
+  alone    S4 D2 by side            paid ≤3 mo   7%  ≤6 mo  24%  never  59%  median net $  -361
+  M·M·C·F  current best $130        paid ≤3 mo  29%  ≤6 mo  65%  never   6%  median net $  +361
+  M·M·C·F  S1 D3 $260               paid ≤3 mo  29%  ≤6 mo  67%  never  12%  median net $  +152
+  M·M·C·F  S2 D3 TOP $260 / $130    paid ≤3 mo  29%  ≤6 mo  63%  never  10%  median net $  +185
+  M·M·C·F  S3 D3 TOP $390 / $130    paid ≤3 mo  29%  ≤6 mo  63%  never  13%  median net $  +157
+  M·M·C·F  S4 D2 by side            paid ≤3 mo  30%  ≤6 mo  67%  never  11%  median net $  +157
+
+edge 50 % 2025-26
+  alone    current best $130        paid ≤3 mo   0%  ≤6 mo   0%  never 100%  median net $   -90
+  alone    S1 D3 $260               paid ≤3 mo   0%  ≤6 mo  40%  never  60%  median net $  -361
+  alone    S2 D3 TOP $260 / $130    paid ≤3 mo   0%  ≤6 mo  10%  never  90%  median net $  -361
+  alone    S3 D3 TOP $390 / $130    paid ≤3 mo   0%  ≤6 mo   0%  never 100%  median net $  -361
+  alone    S4 D2 by side            paid ≤3 mo  10%  ≤6 mo  40%  never  60%  median net $  -361
+  M·M·C·F  current best $130        paid ≤3 mo  43%  ≤6 mo  73%  never  27%  median net $  +447
+  M·M·C·F  S1 D3 $260               paid ≤3 mo  50%  ≤6 mo  80%  never  20%  median net $  +162
+  M·M·C·F  S2 D3 TOP $260 / $130    paid ≤3 mo  50%  ≤6 mo  80%  never  20%  median net $  +162
+  M·M·C·F  S3 D3 TOP $390 / $130    paid ≤3 mo  50%  ≤6 mo  80%  never  20%  median net $  +162
+  M·M·C·F  S4 D2 by side            paid ≤3 mo  47%  ≤6 mo  77%  never  23%  median net $  +232
+
+edge 0 % 2019-24
+  alone    current best $130        paid ≤3 mo   0%  ≤6 mo   0%  never  98%  median net $  -271
+  alone    S1 D3 $260               paid ≤3 mo   3%  ≤6 mo   8%  never  90%  median net $  -361
+  alone    S2 D3 TOP $260 / $130    paid ≤3 mo   2%  ≤6 mo   9%  never  81%  median net $  -361
+  alone    S3 D3 TOP $390 / $130    paid ≤3 mo   2%  ≤6 mo   7%  never  90%  median net $  -361
+  alone    S4 D2 by side            paid ≤3 mo   7%  ≤6 mo  21%  never  70%  median net $  -361
+  M·M·C·F  current best $130        paid ≤3 mo  17%  ≤6 mo  43%  never  28%  median net $  -530
+  M·M·C·F  S1 D3 $260               paid ≤3 mo  17%  ≤6 mo  43%  never  39%  median net $  -910
+  M·M·C·F  S2 D3 TOP $260 / $130    paid ≤3 mo  17%  ≤6 mo  44%  never  34%  median net $  -458
+  M·M·C·F  S3 D3 TOP $390 / $130    paid ≤3 mo  17%  ≤6 mo  44%  never  37%  median net $  -537
+  M·M·C·F  S4 D2 by side            paid ≤3 mo  19%  ≤6 mo  45%  never  36%  median net $  -537
+
+edge 0 % 2025-26
+  alone    current best $130        paid ≤3 mo   0%  ≤6 mo   0%  never 100%  median net $  -180
+  alone    S1 D3 $260               paid ≤3 mo   0%  ≤6 mo  13%  never  87%  median net $  -361
+  alone    S2 D3 TOP $260 / $130    paid ≤3 mo   0%  ≤6 mo  17%  never  83%  median net $  -361
+  alone    S3 D3 TOP $390 / $130    paid ≤3 mo   0%  ≤6 mo   0%  never 100%  median net $  -361
+  alone    S4 D2 by side            paid ≤3 mo  10%  ≤6 mo  40%  never  60%  median net $  -361
+  M·M·C·F  current best $130        paid ≤3 mo  27%  ≤6 mo  50%  never  50%  median net $  -937
+  M·M·C·F  S1 D3 $260               paid ≤3 mo  33%  ≤6 mo  57%  never  43%  median net $  -971
+  M·M·C·F  S2 D3 TOP $260 / $130    paid ≤3 mo  33%  ≤6 mo  57%  never  43%  median net $  -926
+  M·M·C·F  S3 D3 TOP $390 / $130    paid ≤3 mo  33%  ≤6 mo  57%  never  43%  median net $  -971
+  M·M·C·F  S4 D2 by side            paid ≤3 mo  30%  ≤6 mo  57%  never  43%  median net $  -969

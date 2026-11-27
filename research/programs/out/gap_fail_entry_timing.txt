@@ -1,0 +1,29 @@
+ENTRY TIMING ON THE LARGE-GAP-FAIL LEAD. NQ periods 2010-19 | 2020-24 | 2025-26, then ES period means.
+BASE (10:00-11:29, first close through)      n  562 +0.105 R t +1.74   +9.0 pts win 44.3% | +0.03R(n305)  +0.19R(n192)  +0.24R(n65) | ES +0.04 +0.18 +0.15   fail
+A1 signal on the 10:00 bar                   n  429 +0.106 R t +1.51   +4.8 pts win 44.8% | +0.06R(n230)  +0.18R(n149)  +0.11R(n50) | ES +0.08 +0.25 +0.14   fail
+A2 signal 10:01-10:29                        n  108 +0.065 R t +0.47  +23.9 pts win 38.9% | -0.15R(n59)  +0.21R(n35)  +0.62R(n14) | ES -0.10 -0.16 +0.32   fail
+A3 signal 10:30-11:29                        n   25 +0.265 R t +1.41  +15.4 pts win 60.0% | +0.24R(n16)  +0.16R(n8)  +1.48R(n1) | ES -0.11 +0.74 -0.52   fail
+B  fresh cross (09:59 close on gap side)     n  135 +0.086 R t +0.76  +20.8 pts win 42.2% | -0.04R(n77)  +0.11R(n45)  +0.74R(n13) | ES -0.10 +0.11 +0.20   fail
+C1 window from 09:35                         n  618 +0.073 R t +1.00   +2.4 pts win 32.0% | +0.07R(n345)  +0.08R(n200)  +0.07R(n73) | ES +0.01 +0.09 -0.02   fail
+C2 window from 09:45                         n  622 -0.023 R t -0.39   +1.8 pts win 37.8% | -0.09R(n352)  +0.11R(n203)  -0.06R(n67) | ES -0.02 +0.06 -0.12   fail
+D1 signals to 10:29 only                     n  537 +0.098 R t +1.56   +8.7 pts win 43.6% | +0.01R(n289)  +0.19R(n184)  +0.22R(n64) | ES +0.04 +0.18 +0.17   fail
+D2 signals to 12:59                          n  564 +0.103 R t +1.71   +8.9 pts win 44.1% | +0.02R(n307)  +0.19R(n192)  +0.24R(n65) | ES +0.03 +0.18 +0.15   fail
+E1 five closes through the open              n  496 +0.103 R t +1.70  +10.3 pts win 48.0% | +0.02R(n275)  +0.20R(n162)  +0.23R(n59) | ES +0.04 +0.16 +0.16   fail
+F1 retest limit at the open, filled only     n  244 -0.258 R t -2.78   +4.5 pts win 25.4% | -0.30R(n125)  -0.28R(n94)  +0.03R(n25) | ES -0.04 +0.42 +0.06   fail
+F2 retest, per signal (unfilled = 0)         n  562 -0.112 R t -2.76   +2.0 pts win 11.0% | -0.12R(n305)  -0.14R(n192)  +0.01R(n65) | ES -0.02 +0.17 +0.02   fail
+   retest fill rate NQ 43%  ES 42%
+
+NQ fresh-cross trades since 2025:
+  2025-03-06 10:02 -1.00 R -87.8 pts
+  2025-03-31 11:02 +1.48 R +289.5 pts
+  2025-06-06 10:28 -1.00 R -75.0 pts
+  2025-06-24 10:08 -1.00 R -62.0 pts
+  2025-09-25 10:10 +0.24 R +38.0 pts
+  2025-10-14 10:20 +1.24 R +276.5 pts
+  2026-01-02 10:10 +1.90 R +228.5 pts
+  2026-01-28 10:01 +1.32 R +66.5 pts
+  2026-03-09 10:03 +1.80 R +228.0 pts
+  2026-10-08 10:06 -1.00 R -89.2 pts
+  2026-10-15 10:01 +2.69 R +410.2 pts
+  2026-11-06 10:28 +0.37 R +95.0 pts
+  2026-11-19 10:10 +2.57 R +466.5 pts

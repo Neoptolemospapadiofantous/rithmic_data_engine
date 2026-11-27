@@ -1,0 +1,37 @@
+== T1 strategy momentum: a leg trades only if its own net over the previous L sessions > 0 (equal weight, 1 NQ per leg)
+   always on : fit   +128 $/day Sharpe 1.13 DD  25,270 | judge  +1075 $/day Sharpe 2.15 DD  90,652 | recent   +797 $/day Sharpe 1.53 DD 119,525
+   L = 60    : fit    +84 $/day Sharpe 0.91 DD  32,516 | judge   +823 $/day Sharpe 2.02 DD  66,875 | recent   +458 $/day Sharpe 1.10 DD  86,828
+   L = 120   : fit    +96 $/day Sharpe 0.99 DD  25,440 | judge   +946 $/day Sharpe 2.20 DD  61,564 | recent   +602 $/day Sharpe 1.32 DD 103,865
+   L = 250   : fit   +107 $/day Sharpe 1.06 DD  23,796 | judge   +942 $/day Sharpe 2.09 DD  89,707 | recent   +613 $/day Sharpe 1.24 DD  94,003
+
+== T2 no-gap days off (|gap| < 0.1 ATR) for the momentum legs — net $/trade and total $, kept vs all
+   so_cascade    : fit all   +42/tr (1249) kept   +49/tr (1024) total   96% of $ on  82% of trades | judge all  +186/tr (860) kept  +213/tr (708) total   94% of $ on  82% of trades | recent all  +217/tr (209) kept  +266/tr (180) total  106% of $ on  86% of trades
+   cascade_noon  : fit all   +20/tr (1922) kept   +27/tr (1531) total  105% of $ on  80% of trades | judge all  +170/tr (1226) kept  +201/tr (983) total   95% of $ on  80% of trades | recent all  +230/tr (299) kept  +305/tr (246) total  109% of $ on  82% of trades
+   strong_open   : fit all   +39/tr (570) kept   +56/tr (459) total  117% of $ on  81% of trades | judge all  +179/tr (414) kept  +164/tr (348) total   77% of $ on  84% of trades | recent all  +104/tr (129) kept  +122/tr (112) total  102% of $ on  87% of trades
+   mom_scan_3_pb : fit all   +31/tr (1078) kept   +44/tr (836) total  111% of $ on  78% of trades | judge all  +147/tr (737) kept  +146/tr (592) total   80% of $ on  80% of trades | recent all  +241/tr (183) kept  +391/tr (144) total  128% of $ on  79% of trades
+   flag5_trend   : fit all   +70/tr (240) kept   +76/tr (202) total   92% of $ on  84% of trades | judge all  +296/tr (213) kept  +278/tr (183) total   80% of $ on  86% of trades | recent all  +114/tr (43) kept   -88/tr (35) total  -63% of $ on  81% of trades
+   M10           : fit all   +36/tr (310) kept   +60/tr (261) total  140% of $ on  84% of trades | judge all  +103/tr (190) kept  +125/tr (156) total   99% of $ on  82% of trades | recent all   +57/tr (82) kept   +36/tr (72) total   55% of $ on  88% of trades
+
+== T3 opening print: 09:30 bar direction + relative volume → enter at 09:31 (coin control on the same days; 09:45 lagging twin)
+   rv ≥ 1.5 · |move| ≥ 0.03 ATR · 2R to 15:55: fit n 257    +11/tr t +0.44 | judge n 66   +356/tr t +1.81 | recent n 23   +202/tr t +0.45 | coin p95 +96 | 09:45 twin +20/tr | fail
+   rv ≥ 1.5 · |move| ≥ 0.03 ATR · flat 11:30 : fit n 257    +11/tr t +0.40 | judge n 66   +313/tr t +1.27 | recent n 23   -172/tr t -0.42 | coin p95 +60 | 09:45 twin -31/tr | fail
+   rv ≥ 1.5 · |move| ≥ 0.06 ATR · 2R to 15:55: fit n 190    +13/tr t +0.47 | judge n 52   +488/tr t +2.22 | recent n 19   +232/tr t +0.48 | coin p95 +88 | 09:45 twin +22/tr | fail
+   rv ≥ 1.5 · |move| ≥ 0.06 ATR · flat 11:30 : fit n 190    +21/tr t +0.61 | judge n 52   +567/tr t +1.93 | recent n 19    +90/tr t +0.19 | coin p95 +84 | 09:45 twin -35/tr | fail
+   rv ≥ 2.0 · |move| ≥ 0.03 ATR · 2R to 15:55: fit n 80    +14/tr t +0.38 | judge n 3   -702/tr t -2.82 | recent n 1  +3943/tr t +0.00 | coin p95 +136 | 09:45 twin +21/tr | fail
+   rv ≥ 2.0 · |move| ≥ 0.03 ATR · flat 11:30 : fit n 80     -6/tr t -0.16 | judge n 3   -702/tr t -2.82 | recent n 1  -1979/tr t +0.00 | coin p95 +87 | 09:45 twin +18/tr | fail
+   rv ≥ 2.0 · |move| ≥ 0.06 ATR · 2R to 15:55: fit n 59    +30/tr t +0.67 | judge n 2   -457/tr t +0.00 | recent n 0   +nan/tr t +0.00 | coin p95 +102 | 09:45 twin +0/tr | fail
+   rv ≥ 2.0 · |move| ≥ 0.06 ATR · flat 11:30 : fit n 59    +16/tr t +0.37 | judge n 2   -457/tr t +0.00 | recent n 0   +nan/tr t +0.00 | coin p95 +117 | 09:45 twin -14/tr | fail
+
+== T4 time-of-day map: net $/trade by entry hour (fit / judge / recent; n)
+   so_cascade     9:30   +55(529)/ +244(401)/ +119(127) · 10:00   +26(371)/  +60(261)/ +206(46) · 11:00   +39(352)/ +234(199)/ +574(36) · 12:00    —/   —/   — · 14:00    —/   —/   —
+   gap_or_retest  9:30   +62(258)/ +490(202)/ +180(61) · 10:00   +35(271)/ +276(253)/  -24(50) · 11:00    -4(84)/ +296(56)/ +623(6) · 12:00   +59(58)/ +678(37)/ +315(14) · 14:00  -272(1)/   —/+1120(1)
+   strong_open    9:30   +39(571)/ +179(415)/ +104(129) · 10:00    —/   —/   — · 11:00    —/   —/   — · 12:00    —/   —/   — · 14:00    —/   —/   —
+   gap_breakout   9:30   +50(424)/ +351(349)/  +69(90) · 10:00   +44(150)/ +162(169)/ -270(35) · 11:00   -16(56)/   -2(37)/ -813(3) · 12:00   +66(44)/ +777(37)/ +129(16) · 14:00  -362(2)/   —/+1120(1)
+   bdh_opt        9:30   +74(263)/ +342(154)/ +193(79) · 10:00   +40(449)/ +240(328)/ -219(48) · 11:00  +122(11)/   —/   — · 12:00    —/   —/   — · 14:00    —/   —/   —
+   flag5_trend    9:30    —/ -210(1)/   — · 10:00   +49(95)/ +438(69)/ +336(19) · 11:00  +147(71)/  +97(58)/   -6(10) · 12:00   +48(55)/ +288(64)/ -801(9) · 14:00   -52(19)/ +432(21)/+1152(5)
+   weak_day_long  9:30   +41(400)/ +302(361)/+1660(63) · 10:00    —/   —/   — · 11:00    —/   —/   — · 12:00    —/   —/   — · 14:00    —/   —/   —
+   monday_long    9:30    -8(198)/ +441(174)/+1341(48) · 10:00    —/   —/   — · 11:00    —/   —/   — · 12:00    —/   —/   — · 14:00    —/   —/   —
+   cascade_noon   9:30   +46(623)/ +212(417)/ +217(106) · 10:00   +16(351)/ +281(208)/  +66(57) · 11:00   +36(346)/ +112(184)/ +830(40) · 12:00   -12(608)/  +97(418)/  +93(96) · 14:00    —/   —/   —
+   mom_scan_3_pb  9:30   +56(595)/ +188(431)/ +345(112) · 10:00   -18(244)/   -1(186)/ +341(35) · 11:00   +47(98)/  +55(57)/ -641(11) · 12:00    -1(146)/ +383(63)/  +22(25) · 14:00    —/   —/   —
+   M10            9:30    —/   —/   — · 10:00   +36(311)/ +103(190)/  +57(82) · 11:00    —/   —/   — · 12:00    —/   —/   — · 14:00    —/   —/   —
+   WV             9:30    +6(132)/ +117(218)/  +36(37) · 10:00    —/   —/   — · 11:00    —/   —/   — · 12:00    —/   —/   — · 14:00    —/   —/   —

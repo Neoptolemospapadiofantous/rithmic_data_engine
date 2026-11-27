@@ -1,0 +1,41 @@
+base 1452 trades (158 W2); every-chart 2528 trades
+
+edge 50 % 2019-24
+  alone    flags $130 (base)        paid ≤3 mo   0%  ≤6 mo   5%  never  75%  median net $  -180
+  alone    Z1 tilt W2 $260          paid ≤3 mo   0%  ≤6 mo   6%  never  78%  median net $  -180
+  alone    Z2 every chart $65       paid ≤3 mo   0%  ≤6 mo   5%  never  74%  median net $  -180
+  alone    Z3 flags + hold 1 MNQ    paid ≤3 mo   3%  ≤6 mo  15%  never  83%  median net $  -361
+  M·M·C·F  flags $130 (base)        paid ≤3 mo  29%  ≤6 mo  65%  never   6%  median net $  +361
+  M·M·C·F  Z1 tilt W2 $260          paid ≤3 mo  29%  ≤6 mo  63%  never   9%  median net $  +481
+  M·M·C·F  Z2 every chart $65       paid ≤3 mo  29%  ≤6 mo  63%  never  10%  median net $  +361
+  M·M·C·F  Z3 flags + hold 1 MNQ    paid ≤3 mo  30%  ≤6 mo  64%  never  10%  median net $  +152
+
+edge 50 % 2025-26
+  alone    flags $130 (base)        paid ≤3 mo   0%  ≤6 mo   0%  never 100%  median net $   -90
+  alone    Z1 tilt W2 $260          paid ≤3 mo   0%  ≤6 mo   0%  never 100%  median net $   -90
+  alone    Z2 every chart $65       paid ≤3 mo   0%  ≤6 mo   0%  never 100%  median net $   -90
+  alone    Z3 flags + hold 1 MNQ    paid ≤3 mo  10%  ≤6 mo  73%  never  27%  median net $  +936
+  M·M·C·F  flags $130 (base)        paid ≤3 mo  43%  ≤6 mo  73%  never  27%  median net $  +457
+  M·M·C·F  Z1 tilt W2 $260          paid ≤3 mo  43%  ≤6 mo  73%  never  27%  median net $  +764
+  M·M·C·F  Z2 every chart $65       paid ≤3 mo  43%  ≤6 mo  73%  never  27%  median net $  +412
+  M·M·C·F  Z3 flags + hold 1 MNQ    paid ≤3 mo  43%  ≤6 mo  73%  never  27%  median net $  +741
+
+edge 0 % 2019-24
+  alone    flags $130 (base)        paid ≤3 mo   0%  ≤6 mo   0%  never  98%  median net $  -271
+  alone    Z1 tilt W2 $260          paid ≤3 mo   0%  ≤6 mo   0%  never 100%  median net $  -271
+  alone    Z2 every chart $65       paid ≤3 mo   0%  ≤6 mo   0%  never  99%  median net $  -271
+  alone    Z3 flags + hold 1 MNQ    paid ≤3 mo   2%  ≤6 mo   9%  never  88%  median net $  -361
+  M·M·C·F  flags $130 (base)        paid ≤3 mo  17%  ≤6 mo  43%  never  27%  median net $  -530
+  M·M·C·F  Z1 tilt W2 $260          paid ≤3 mo  17%  ≤6 mo  43%  never  29%  median net $  -449
+  M·M·C·F  Z2 every chart $65       paid ≤3 mo  17%  ≤6 mo  42%  never  37%  median net $  -770
+  M·M·C·F  Z3 flags + hold 1 MNQ    paid ≤3 mo  19%  ≤6 mo  50%  never  29%  median net $  -537
+
+edge 0 % 2025-26
+  alone    flags $130 (base)        paid ≤3 mo   0%  ≤6 mo   0%  never 100%  median net $  -180
+  alone    Z1 tilt W2 $260          paid ≤3 mo   0%  ≤6 mo   0%  never 100%  median net $  -180
+  alone    Z2 every chart $65       paid ≤3 mo   0%  ≤6 mo   0%  never 100%  median net $   -90
+  alone    Z3 flags + hold 1 MNQ    paid ≤3 mo   0%  ≤6 mo  73%  never  27%  median net $  +528
+  M·M·C·F  flags $130 (base)        paid ≤3 mo  27%  ≤6 mo  50%  never  50%  median net $  -937
+  M·M·C·F  Z1 tilt W2 $260          paid ≤3 mo  27%  ≤6 mo  50%  never  50%  median net $  -937
+  M·M·C·F  Z2 every chart $65       paid ≤3 mo  27%  ≤6 mo  50%  never  50%  median net $  -937
+  M·M·C·F  Z3 flags + hold 1 MNQ    paid ≤3 mo  27%  ≤6 mo  57%  never  43%  median net $  -714

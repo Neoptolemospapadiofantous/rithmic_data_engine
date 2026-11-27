@@ -1,0 +1,64 @@
+day_type_markov.py — research/preregistered/2026-11-22_day_type_markov.md. Read-only. → out/day_type_markov.txt
+3967 sessions · 3064 flags · 31137 range breaks · periods 2010-19 | 2020-24 | 2025-26
+
+0. SHARE OF SESSIONS PER TYPE
+   TREND      26.8 % | 34.0 % | 25.7 %
+   SLOW CONT  43.8 % | 39.1 % | 46.5 %
+   RANGE      13.2 % | 12.9 % | 12.8 %
+   CHOPPY     16.1 % | 14.0 % | 15.0 %
+
+1a. FLAGS BY THE DAY'S ACTUAL TYPE: R per flag (n)
+   TREND      +2.00 (483) | +1.54 (341) | +2.19 (101)
+   SLOW CONT  +0.13 (740) | +0.28 (388) | +0.19 (147)
+   RANGE      -0.88 (252) | -0.93 (149) | -0.79 (42)
+   CHOPPY     -0.83 (248) | -0.27 (122) | -0.67 (51)
+   best per period: ['TREND', 'TREND', 'TREND'] · worst: ['RANGE', 'RANGE', 'RANGE'] · best − worst: 2.88 | 2.47 | 2.98   → 1a PASS
+
+1b. RANGE BREAKS BY THE DAY'S ACTUAL TYPE: next 30 min in the break's direction, ATR (n, t)
+   TREND      +0.0102 (4757, t +4.8) | +0.0142 (3653, t +5.9) | +0.0194 (787, t +3.3)   ← passes
+   SLOW CONT  -0.0042 (7691, t -2.4) | -0.0103 (3911, t -4.3) | -0.0055 (1510, t -1.4)
+   RANGE      -0.0138 (2475, t -5.3) | -0.0103 (1331, t -2.9) | -0.0226 (470, t -3.9)
+   CHOPPY     +0.0124 (2702, t +3.6) | +0.0143 (1399, t +3.2) | -0.0041 (451, t -0.5)
+   → 1b PASS
+
+2. TRANSITION MATRIX, DAY TYPE: P(today | yesterday), % (count)
+   2010-19: chi-square p = 0.5546 (n 2287) · base rates TREND 27% SLOW CONT 44% RANGE 13% CHOPPY 16%
+      after TREND      → TREND 25.7% (157)  SLOW CONT 44.1% (270)  RANGE 13.9% (85)  CHOPPY 16.3% (100)
+      after SLOW CONT  → TREND 26.7% (268)  SLOW CONT 45.5% (456)  RANGE 13.5% (135)  CHOPPY 14.4% (144)
+      after RANGE      → TREND 28.7% (87)  SLOW CONT 40.3% (122)  RANGE 12.5% (38)  CHOPPY 18.5% (56)
+      after CHOPPY     → TREND 27.4% (101)  SLOW CONT 41.7% (154)  RANGE 12.2% (45)  CHOPPY 18.7% (69)
+   2020-24: chi-square p = 0.5398 (n 1227) · base rates TREND 34% SLOW CONT 39% RANGE 13% CHOPPY 14%
+      after TREND      → TREND 30.7% (128)  SLOW CONT 39.6% (165)  RANGE 14.1% (59)  CHOPPY 15.6% (65)
+      after SLOW CONT  → TREND 33.5% (161)  SLOW CONT 41.2% (198)  RANGE 11.9% (57)  CHOPPY 13.3% (64)
+      after RANGE      → TREND 39.2% (62)  SLOW CONT 35.4% (56)  RANGE 11.4% (18)  CHOPPY 13.9% (22)
+      after CHOPPY     → TREND 38.4% (66)  SLOW CONT 35.5% (61)  RANGE 14.0% (24)  CHOPPY 12.2% (21)
+   2025-26: chi-square p = 0.2566 (n 452) · base rates TREND 26% SLOW CONT 46% RANGE 13% CHOPPY 15%
+      after TREND      → TREND 22.4% (26)  SLOW CONT 52.6% (61)  RANGE 13.8% (16)  CHOPPY 11.2% (13)
+      after SLOW CONT  → TREND 24.8% (52)  SLOW CONT 43.3% (91)  RANGE 13.3% (28)  CHOPPY 18.6% (39)
+      after RANGE      → TREND 27.6% (16)  SLOW CONT 46.6% (27)  RANGE 17.2% (10)  CHOPPY  8.6% (5)
+      after CHOPPY     → TREND 32.4% (22)  SLOW CONT 45.6% (31)  RANGE  5.9% (4)  CHOPPY 16.2% (11)
+   ALL: chi-square p = 0.4092 (n 3966) · base rates TREND 29% SLOW CONT 43% RANGE 13% CHOPPY 15%
+      after TREND      → TREND 27.2% (311)  SLOW CONT 43.3% (496)  RANGE 14.0% (160)  CHOPPY 15.5% (178)
+      after SLOW CONT  → TREND 28.4% (481)  SLOW CONT 44.0% (745)  RANGE 13.0% (220)  CHOPPY 14.6% (247)
+      after RANGE      → TREND 31.8% (165)  SLOW CONT 39.5% (205)  RANGE 12.7% (66)  CHOPPY 16.0% (83)
+      after CHOPPY     → TREND 31.0% (189)  SLOW CONT 40.4% (246)  RANGE 12.0% (73)  CHOPPY 16.6% (101)
+   cells ≥ 30 % off the base rate in all three periods: none · chi-square p per period 0.5546 | 0.5398 | 0.2566   → FAIL
+
+2w. TRANSITION MATRIX, WIDE (range ≥ ATR14) vs NARROW
+   2010-19: chi-square p = 0.0000 (n 2287) · base rates NARROW 57% WIDE 43%
+      after NARROW     → NARROW 63.7% (836)  WIDE 36.3% (476)
+      after WIDE       → NARROW 48.7% (475)  WIDE 51.3% (500)
+   2020-24: chi-square p = 0.0000 (n 1227) · base rates NARROW 56% WIDE 44%
+      after NARROW     → NARROW 63.0% (436)  WIDE 37.0% (256)
+      after WIDE       → NARROW 47.9% (256)  WIDE 52.1% (279)
+   2025-26: chi-square p = 0.0000 (n 452) · base rates NARROW 58% WIDE 42%
+      after NARROW     → NARROW 67.2% (176)  WIDE 32.8% (86)
+      after WIDE       → NARROW 45.3% (86)  WIDE 54.7% (104)
+   ALL: chi-square p = 0.0000 (n 3966) · base rates NARROW 57% WIDE 43%
+      after NARROW     → NARROW 63.9% (1448)  WIDE 36.1% (818)
+      after WIDE       → NARROW 48.1% (817)  WIDE 51.9% (883)
+   cells ≥ 30 % off the base rate in all three periods: none · chi-square p per period 0.0000 | 0.0000 | 0.0000   → FAIL
+
+3. NOT RUN (needs 1a or 1b, and 2)
+
+VERDICT: step 1a PASS · 1b PASS · step 2 day type FAIL · wide/narrow FAIL · step 3 not run → FAIL

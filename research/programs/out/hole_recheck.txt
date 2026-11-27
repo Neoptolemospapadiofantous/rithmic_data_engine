@@ -1,0 +1,47 @@
+hole_recheck.py — research/preregistered/2026-11-10_hole_recheck.md. Research only; data/edge_lab/cache is never modified.
+
+== 1. Filled cache copies (cache rows unchanged + new rows for minutes the cache lacks; buy_v = 0 on new rows — unknown)
+NQ: cache 5,238,192 rows + 178,948 new = 5,417,140; RTH sessions (≥ 350 bars) added 125 (2026-03-19 → 2026-09-21)
+   overlap 537 minutes, OHLC equal on 497 (92.55 %), max |close diff| 8.50, volume equal 3.5 % — 09-20: 47/57 equal, 09-21: 450/480 equal
+   edges: first new open − last cache close before it = -8.75 (gap of 1.0 min); next cache open − last new close = +1.50 (gap of 1.0 min)
+   hole weekdays with < 350 RTH bars (dropped by the day filter, as elsewhere in the cache): 2026-05-25, 2026-06-19, 2026-07-03, 2026-09-07
+ES: cache 5,483,551 rows + 178,332 new = 5,661,883; RTH sessions (≥ 350 bars) added 124 (2026-03-23 → 2026-09-21)
+   overlap 1,912 minutes, OHLC equal on 1,906 (99.69 %), max |close diff| 1.50, volume equal 71.9 % — 03-18: 240/240 equal, 03-19: 1135/1135 equal, 09-20: 56/57 equal, 09-21: 475/480 equal
+   edges: first new open − last cache close before it = +0.00 (gap of 1.0 min); next cache open − last new close = -0.25 (gap of 1.0 min)
+   hole weekdays with < 350 RTH bars (dropped by the day filter, as elsewhere in the cache): 2026-05-25, 2026-06-19, 2026-07-03, 2026-09-07
+   Convention: Databento NQ.c.0 / ES.c.0 = calendar roll, unadjusted — the same as the cache before 2026-03 (expiry week trades the expiring contract).
+
+== 2. Arm F flags (wick_flag_replay, config/abk_flags_config.json)
+trade list check: unfilled list 3068 trades; filled replay 3178 (3069 outside the hole, 109 inside); identical trades outside the hole 3068 — differing: 0 old / 1 new
+   differing dates: [20260921] (first sessions after the hole: the engine state / prior close now come from real bars)
+2025-26 unfilled           sessions  329 | trades  251 (  192/yr) | win 13.9 % | R/trade +0.416 (t +1.63) | $/trade 1 NQ  +223.8 | $/yr    +43031
+2025-26 filled             sessions  452 | trades  361 (  201/yr) | win 14.4 % | R/trade +0.445 (t +2.02) | $/trade 1 NQ  +228.0 | $/yr    +45898
+hole 2026-03-20 → 09-18    sessions  123 | trades  109 (  223/yr) | win 14.7 % | R/trade +0.226 (t +0.70) | $/trade 1 NQ  +183.2 | $/yr    +40914
+2020-26 filled             sessions 1679 | trades 1403 (  211/yr) | win 13.8 % | R/trade +0.437 (t +3.93) | $/trade 1 NQ  +138.9 | $/yr    +29249
+   hole by month (trades, total R, $ 1 NQ): 202603: 9, +1.3 R, +1355 · 202604: 18, +11.2 R, +7340 · 202605: 20, +5.9 R, +4145 · 202606: 17, +3.7 R, +5365 · 202607: 18, -18.2 R, -13025 · 202608: 17, +26.5 R, +16420 · 202609: 10, -5.8 R, -1630
+
+== 3. Weak-day long and cascade (generators of abk_monthly.py; points unscaled, $ per 1 MNQ at $5)
+weak-day long: 2025-26 unfilled    sessions  327 | trades  29 | win 75.9 % | pts/trade  +200.34 (t +2.45) | $/trade  +395.7 | total $   +11474
+weak-day long: 2025-26 filled      sessions  452 | trades  37 | win 70.3 % | pts/trade  +181.29 (t +2.58) | $/trade  +357.6 | total $   +13230
+weak-day long: hole 03-20 → 09-18  sessions  123 | trades   7 | win 42.9 % | pts/trade  +108.07 (t +0.66) | $/trade  +211.1 | total $    +1478
+cascade: 2025-26 unfilled          sessions  327 | trades 192 | win 41.7 % | pts/trade   +14.54 (t +1.47) | $/trade   +24.1 | total $    +4622
+cascade: 2025-26 filled            sessions  452 | trades 268 | win 41.4 % | pts/trade    +9.95 (t +1.14) | $/trade   +14.9 | total $    +3993
+cascade: hole 03-20 → 09-18        sessions  123 | trades  68 | win 38.2 % | pts/trade    -8.29 (t -0.41) | $/trade   -21.6 | total $    -1468
+   ATR (14-day Wilder) over the first 15 sessions after the hole: unfilled 675 vs filled 422 pts — the unfilled series carried the March ATR across the hole and one true range spanning it; ATR today 680 → 639
+   cascade trades after the hole that differ between the two bar sets: 19 (20260921, 20260923, 20260928, 20260929, 20260930, 20261001, 20261005, 20261009 …)
+
+== 4. Launch sim (launch_real_limits.py logic: MODE=path, deployed per-leg flattens, ETF real rules)
+account                            |   2025-26 UNFILLED: %mo pay/yr blow/yr net$/yr gap |                   2025-26 FILLED |                 hole months only |                   2020-26 FILLED
+lucid_flex_50k 3/1/3 variant 4     |                    61%   10.0     3.9   +17661   3 |  65%    9.5     2.2   +16836   3 |   0%    0.0    24.6    -2144   7 |  58%    8.4     5.7   +14658  13
+etf_eod_50k 2/1/2 variant 3        |                    22%    3.1     3.1    +3538   5 |  26%    3.3     1.7    +5032   3 |   0%    0.0    24.6    -9599   7 |  29%    3.6     0.9    +6588   4
+COMBO Lucid v4 + ETF v3 (PASS test) |                    67%   13.1     6.9   +21199   2 |  70%   12.8     3.9   +21867   2 |   0%    0.0    49.2   -11743   7 |  70%   12.0     6.6   +21246   4
+   (hole column = a fresh evaluation started 2026-03-20, six months — descriptive)
+
+VERDICT (pre-registered): 1. arm F R/trade in the hole months > 0: +0.226 → yes; 2. combo 2025-26 months paid filled 70 % vs unfilled 67 % (within 10 pp): yes; 3. combo 2025-26 net filled +21867 $/yr > 0: yes  ⇒  HOLDS
+
+== 5. The hole months inside the account sims (descriptive)
+lucid_flex_50k: book in the hole months +1404 $ over 123 sessions (mean +11 $/day, sd 1316; 2025-01 → 2026-03 mean +186 $/day) — by month 202603: -233, 202604: +2565, 202605: -781, 202606: +3012, 202607: -5750, 202608: +4697, 202609: -2105
+   continuous 2025-26 account: 3 payout(s) in the hole months ($5400), months [202604, 202605, 202608]; a FRESH evaluation started 20260320: 12 blown, 0 payouts, fees $1046
+etf_eod_50k: book in the hole months +1356 $ over 123 sessions (mean +11 $/day, sd 891; 2025-01 → 2026-03 mean +141 $/day) — by month 202603: -424, 202604: +1710, 202605: -521, 202606: +2456, 202607: -3594, 202608: +3131, 202609: -1403
+   continuous 2025-26 account: 2 payout(s) in the hole months ($4000), months [202605, 202608]; a FRESH evaluation started 20260320: 12 blown, 0 payouts, fees $4685
+   combo: calendar months Apr-Aug 2026 with a payout 3 of 5

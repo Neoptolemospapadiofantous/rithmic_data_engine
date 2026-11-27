@@ -1,0 +1,33 @@
+{
+ "symbol": "NQ",
+ "confirm": "ES",
+ "cost": {
+  "NQ": 0.25,
+  "ES": 0.1
+ },
+ "to": "2024-12-31",
+ "max_trades": 1,
+ "flat": "15:55",
+ "stop": "sk*atr",
+ "target": "0.1/sk",
+ "id": "mac_vts_back",
+ "name": "VIX term structure in backwardation \u2192 long",
+ "why": "fear peak: hedgers and vol sellers forced to cover, rebound",
+ "params": {
+  "k": [
+   1.0,
+   1.05
+  ],
+  "sk": [
+   0.2,
+   0.3
+  ]
+ },
+ "checks": [
+  {
+   "at": "09:30",
+   "when": "vts >= k",
+   "dir": "1"
+  }
+ ]
+}

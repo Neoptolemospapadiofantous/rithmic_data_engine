@@ -1,0 +1,25 @@
+hole_recheck_edge_lab.py — research/preregistered/2026-11-11_hole_recheck_edge_lab.md. Read-only.
+
+18 setups with a report on both data sets. Net pts/trade at the spec's own cost; walk-forward (out-of-sample) trades.
+setup                        | verdict as is → filled | WF n, pts, t as is → filled | 2025-26 n, pts as is → filled | hole months n, pts, t | result
+bdh_opt                      | PASS → FAIL |  1343  +6.21 t +2.90 →  1402  +5.92 t +2.56 |  126  +19.20 →  184  +11.74 |   51   -2.83 t -0.11 | CHANGED (controls)
+bos_ema_gap                  | PASS → PASS |  1353  +5.12 t +2.99 →  1420  +4.47 t +2.56 |  152  +15.99 →  226   +8.71 |   64   -5.42 t -0.35 | HOLDS
+cascade_noon                 | PASS → FAIL |  3468  +3.97 t +3.43 →  3607  +3.38 t +2.76 |  313  +11.93 →  452   +6.70 |  123   -8.00 t -0.56 | CHANGED (controls)
+dir_market                   | PASS → PASS |   862  +5.55 t +2.09 →   906  +5.24 t +1.91 |  112   +7.53 →  167   +5.29 |   47   -3.88 t -0.15 | HOLDS
+ema_cross_vwap               | PASS → PASS |   963  +6.56 t +2.45 →  1060  +5.80 t +2.15 |  212  +13.70 →  306   +8.86 |   86   -1.92 t -0.13 | HOLDS
+es_cascade                   | PASS → PASS |  2143  +1.07 t +2.88 →  2241  +0.84 t +2.29 |  229   +3.26 →  339   +0.74 |   97   -4.38 t -1.73 | HOLDS
+es_gap_or_retest             | PASS → PASS |  1268  +1.65 t +3.19 →  1344  +1.61 t +3.17 |  139   +1.37 →  215   +0.89 |   65   +0.88 t +0.27 | HOLDS
+es_weak_day                  | PASS → PASS |   691  +3.40 t +2.28 →   708  +3.00 t +1.99 |   51  +24.32 →   61  +21.26 |   10   +5.70 t +0.24 | HOLDS
+flag5_trend                  | PASS → PASS |   524  +7.56 t +2.92 →   548  +7.19 t +2.68 |   60   +9.44 →   89  +10.07 |   24   -3.81 t -0.15 | HOLDS
+gap_breakout                 | PASS → PASS |  1413  +6.51 t +3.13 →  1434  +6.35 t +3.05 |  160   +1.37 →  236   -2.84 |   68   -9.23 t -0.49 | CHANGED (2025-26 sign)
+gap_or_retest                | PASS → PASS |  1356  +8.67 t +4.05 →  1436  +8.23 t +3.82 |  146   +9.18 →  216   +4.29 |   63   -4.24 t -0.22 | HOLDS
+mom_scan_3_pb                | PASS → PASS |  2328  +3.86 t +2.58 →  2425  +4.18 t +2.71 |  211  +21.06 →  308  +20.88 |   83  +10.17 t +0.55 | HOLDS
+monday_long                  | PASS → PASS |   423 +14.89 t +2.52 →   447 +14.56 t +2.33 |   51  +55.14 →   75  +40.28 |   21  -20.71 t -0.40 | HOLDS
+pat_3bar                     | PASS → FAIL |  1771  +2.42 t +1.61 →  1863  +1.63 t +1.06 |  310   +5.86 →  447   +3.94 |  121   -6.04 t -0.78 | CHANGED (controls)
+scalp_m1_1000                | PASS → PASS |   365  +2.75 t +2.65 →   371  +1.91 t +1.78 |   53   +9.20 →   74   +2.67 |   18  -19.89 t -1.64 | HOLDS
+so_cascade                   | PASS → PASS |  2333  +4.93 t +3.33 →  2429  +4.18 t +2.77 |  251  +13.00 →  311  +10.37 |   84  -11.53 t -0.72 | HOLDS
+strong_open                  | FAIL → PASS |  1120  +4.28 t +1.90 →  1175  +4.29 t +1.84 |  137  +11.37 →  198   +5.38 |   52  -21.98 t -1.12 | CHANGED (controls)
+weak_day_long                | PASS → PASS |   826 +11.64 t +2.12 →   839 +12.70 t +2.31 |   49 +110.51 →   60 +100.79 |   10  +49.20 t +0.40 | HOLDS
+
+HOLDS: 13 of 18. Verdict PASS as is 17, PASS filled 15; PASS → FAIL: ['bdh_opt', 'cascade_noon', 'pat_3bar']; FAIL → PASS: ['strong_open']
+Hole months, pooled over the NQ setups that pass all gates on filled data: 620 trades, -5.24 pts/trade (t -0.83) — descriptive (setups share days)

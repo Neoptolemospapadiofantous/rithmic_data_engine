@@ -1,0 +1,125 @@
+level_front_run.py — research/preregistered/2026-11-10_level_front_run.md (founder: "test" — targets in front of liquidity,
+Pre-registration: research/preregistered/2026-11-10_level_front_run.md. pp = percentage points; CI = 95 % day-block bootstrap.
+
+PART 1 — touch profile: P(price trades at level + k ticks), negative k = in front of the level (standardised blank)
+  k ticks:     -8     -4     -2     -1      0      1      2      4      8
+NQ 2010-19  60m   liq     16.7   14.1   12.9   12.4   11.9   11.5   11.1   10.3    8.9  n=340960
+NQ 2010-19  60m   blank   18.8   16.3   15.2   14.6   14.1   13.6   13.1   12.2   10.5
+NQ 2010-19  60m   DiD [P(-2)-P(+1)] liq − blank = -0.11 pp  CI [-0.19, -0.03]
+NQ 2010-19  60m   SESS (PDH/PDL/ONH/ONL) DiD -0.07 pp CI [-0.16, +0.03]
+NQ 2010-19  60m   controls: shifted +0.2 ATR DiD -0.08 pp · shuffled labels DiD -0.02 pp (≈ 0 expected)
+NQ 2010-19  close liq     28.4   25.9   24.7   24.2   23.6   23.1   22.7   21.7   20.0  n=340960
+NQ 2010-19  close blank   29.2   26.8   25.7   25.2   24.6   24.1   23.6   22.6   20.8
+NQ 2010-19  close DiD [P(-2)-P(+1)] liq − blank = +0.06 pp  CI [-0.10, +0.21]
+
+NQ 2020-26  60m   liq     12.1   11.8   11.6   11.5   11.4   11.4   11.3   11.2   10.9  n=247385
+NQ 2020-26  60m   blank   14.3   13.9   13.7   13.6   13.5   13.4   13.4   13.2   12.8
+NQ 2020-26  60m   DiD [P(-2)-P(+1)] liq − blank = -0.07 pp  CI [-0.10, -0.04]
+NQ 2020-26  60m   SESS (PDH/PDL/ONH/ONL) DiD -0.10 pp CI [-0.13, -0.08]
+NQ 2020-26  60m   controls: shifted +0.2 ATR DiD -0.00 pp · shuffled labels DiD -0.01 pp (≈ 0 expected)
+NQ 2020-26  close liq     23.5   23.2   22.9   22.9   22.8   22.7   22.6   22.5   22.2  n=247385
+NQ 2020-26  close blank   25.1   24.7   24.5   24.4   24.3   24.2   24.1   23.9   23.6
+NQ 2020-26  close DiD [P(-2)-P(+1)] liq − blank = -0.08 pp  CI [-0.14, -0.02]
+
+NQ 2025-26  60m   liq     11.5   11.2   11.0   11.0   10.9   10.9   10.8   10.8   10.6  n=51754
+NQ 2025-26  60m   blank   14.4   14.1   14.0   13.9   13.9   13.8   13.7   13.6   13.4
+NQ 2025-26  60m   DiD [P(-2)-P(+1)] liq − blank = -0.04 pp  CI [-0.11, +0.01]
+NQ 2025-26  60m   SESS (PDH/PDL/ONH/ONL) DiD -0.07 pp CI [-0.11, -0.02]
+NQ 2025-26  60m   controls: shifted +0.2 ATR DiD -0.00 pp · shuffled labels DiD -0.02 pp (≈ 0 expected)
+NQ 2025-26  close liq     22.0   21.6   21.5   21.4   21.3   21.3   21.2   21.2   21.0  n=51754
+NQ 2025-26  close blank   23.7   23.5   23.3   23.3   23.2   23.1   23.1   22.9   22.7
+NQ 2025-26  close DiD [P(-2)-P(+1)] liq − blank = +0.04 pp  CI [-0.10, +0.17]
+
+ES all      60m   liq     21.1   16.2   13.9   12.9   12.0   11.2   10.6    9.3    7.2  n=547615
+ES all      60m   blank   23.6   18.8   16.4   15.3   14.3   13.3   12.4   10.9    8.5
+ES all      60m   DiD [P(-2)-P(+1)] liq − blank = -0.40 pp  CI [-0.49, -0.31]
+ES all      60m   SESS (PDH/PDL/ONH/ONL) DiD -0.30 pp CI [-0.42, -0.20]
+ES all      60m   controls: shifted +0.2 ATR DiD -0.23 pp · shuffled labels DiD +0.01 pp (≈ 0 expected)
+ES all      close liq     33.4   29.0   26.9   25.8   24.8   24.0   23.2   21.6   18.8  n=547615
+ES all      close blank   34.8   30.4   28.2   27.1   26.1   25.1   24.2   22.4   19.4
+ES all      close DiD [P(-2)-P(+1)] liq − blank = -0.20 pp  CI [-0.38, -0.03]
+
+ES 2010-19  60m   liq     24.9   18.0   14.7   13.2   11.9   10.9   10.0    8.3    5.7  n=313352
+ES 2010-19  60m   blank   26.9   20.2   17.0   15.5   14.2   12.9   11.7    9.7    6.7
+ES 2010-19  60m   DiD [P(-2)-P(+1)] liq − blank = -0.36 pp  CI [-0.48, -0.24]
+ES 2010-19  60m   SESS (PDH/PDL/ONH/ONL) DiD -0.28 pp CI [-0.43, -0.11]
+ES 2010-19  60m   controls: shifted +0.2 ATR DiD -0.25 pp · shuffled labels DiD +0.01 pp (≈ 0 expected)
+ES 2010-19  close liq     36.8   30.5   27.4   25.8   24.4   23.3   22.3   20.0   16.4  n=313352
+ES 2010-19  close blank   37.6   31.6   28.6   27.2   25.8   24.4   23.2   20.8   17.0
+ES 2010-19  close DiD [P(-2)-P(+1)] liq − blank = -0.05 pp  CI [-0.33, +0.21]
+
+ES 2020-26  60m   liq     15.9   13.8   12.9   12.4   12.0   11.7   11.4   10.7    9.3  n=234263
+ES 2020-26  60m   blank   18.4   16.4   15.4   14.9   14.5   14.1   13.7   12.9   11.4
+ES 2020-26  60m   DiD [P(-2)-P(+1)] liq − blank = -0.11 pp  CI [-0.20, -0.02]
+ES 2020-26  60m   SESS (PDH/PDL/ONH/ONL) DiD -0.23 pp CI [-0.32, -0.13]
+ES 2020-26  60m   controls: shifted +0.2 ATR DiD -0.12 pp · shuffled labels DiD +0.03 pp (≈ 0 expected)
+ES 2020-26  close liq     29.0   27.0   26.2   25.7   25.2   24.9   24.5   23.8   22.0  n=234263
+ES 2020-26  close blank   30.4   28.4   27.4   27.0   26.5   26.1   25.6   24.8   23.2
+ES 2020-26  close DiD [P(-2)-P(+1)] liq − blank = -0.13 pp  CI [-0.30, +0.05]
+
+ES 2025-26  60m   liq     14.7   13.2   12.6   12.2   11.9   11.7   11.4   11.0    9.8  n=48812
+ES 2025-26  60m   blank   17.5   16.0   15.3   15.0   14.7   14.3   14.0   13.4   12.3
+ES 2025-26  60m   DiD [P(-2)-P(+1)] liq − blank = -0.10 pp  CI [-0.25, +0.07]
+ES 2025-26  60m   SESS (PDH/PDL/ONH/ONL) DiD -0.27 pp CI [-0.42, -0.10]
+ES 2025-26  60m   controls: shifted +0.2 ATR DiD -0.03 pp · shuffled labels DiD -0.06 pp (≈ 0 expected)
+ES 2025-26  close liq     26.1   24.6   24.1   23.8   23.5   23.4   23.0   22.5   21.1  n=48812
+ES 2025-26  close blank   27.7   26.3   25.5   25.2   24.9   24.5   24.2   23.6   22.4
+ES 2025-26  close DiD [P(-2)-P(+1)] liq − blank = -0.28 pp  CI [-0.51, -0.00]
+
+PART 1 verdict (DiD ≥ 1.5 pp, CI > 0, 60m): NQ/2010-19:no NQ/2020-26:no NQ/2025-26:no ES/all:no  → FAIL
+
+PART 2 — arm F trades re-simulated (R net of $5/contract; $/yr at $130 risk)
+NQ: 2971 trades re-simulated, base exit = CSV exit on 94.7 % (reason match 99.8 %); target-qualifying trades 272 (9.2 %)
+ES: 2587 trades re-simulated, base exit = CSV exit on 96.8 % (reason match 99.9 %); target-qualifying trades 248 (9.6 %)
+sym period   var      n  R/trade    base    diff      t    R/yr     $/yr  (T rows: qualifying trades only shown in brackets)
+NQ  2010-19  S1    1736   +0.378  +0.378  +0.000  +0.00   +69.1    +8977
+NQ  2010-19  T2    1736   +0.360  +0.378  -0.017  -1.88   +65.9    +8565  [qual n=152 +0.311 vs +0.509]
+NQ  2010-19  T4    1736   +0.369  +0.378  -0.009  -1.19   +67.4    +8762  [qual n=152 +0.406 vs +0.509]
+NQ  2010-19  S3    1736   +0.383  +0.378  +0.005  +0.14   +70.0    +9099
+NQ  2010-19  S5    1736   +0.372  +0.378  -0.006  -0.12   +68.0    +8834
+NQ  2010-19  S8    1736   +0.341  +0.378  -0.037  -0.65   +62.3    +8096
+NQ  2020-26  S1    1235   +0.492  +0.492  +0.000  +0.00   +88.8   +11548
+NQ  2020-26  T2    1235   +0.487  +0.492  -0.005  -1.10   +88.0   +11434  [qual n=120 +0.261 vs +0.311]
+NQ  2020-26  T4    1235   +0.487  +0.492  -0.005  -1.19   +87.9   +11425  [qual n=120 +0.257 vs +0.311]
+NQ  2020-26  S3    1235   +0.441  +0.492  -0.051  -4.42   +79.6   +10352
+NQ  2020-26  S5    1235   +0.415  +0.492  -0.077  -3.61   +74.9    +9732
+NQ  2020-26  S8    1235   +0.384  +0.492  -0.108  -3.54   +69.3    +9009
+NQ  2025-26  S1     235   +0.549  +0.549  +0.000  +0.00   +70.2    +9131
+NQ  2025-26  T2     235   +0.549  +0.549  +0.000  +0.00   +70.2    +9131  [qual n=11 -1.016 vs -1.016]
+NQ  2025-26  T4     235   +0.549  +0.549  +0.000  +0.00   +70.2    +9131  [qual n=11 -1.016 vs -1.016]
+NQ  2025-26  S3     235   +0.506  +0.549  -0.043  -3.88   +64.7    +8415
+NQ  2025-26  S5     235   +0.489  +0.549  -0.060  -1.95   +62.5    +8127
+NQ  2025-26  S8     235   +0.502  +0.549  -0.047  -0.71   +64.2    +8347
+NQ wick profile (share of trades where price later trades k ticks past the wick, to 15:55): k=-2:89.9% k=-1:88.9% k=0:87.5% k=1:86.3% k=2:85.5% k=4:84.0% k=8:80.9%
+
+ES  all      S1    2587   +0.009  +0.009  +0.000  +0.00    +1.4     +184
+ES  all      T2    2587   +0.008  +0.009  -0.001  -0.34    +1.3     +170  [qual n=248 -0.175 vs -0.168]
+ES  all      T4    2587   +0.008  +0.009  -0.001  -0.38    +1.2     +162  [qual n=248 -0.179 vs -0.168]
+ES  all      S3    2587   +0.070  +0.009  +0.061  +2.10   +11.1    +1444
+ES  all      S5    2587   +0.058  +0.009  +0.050  +1.42    +9.3    +1203
+ES  all      S8    2587   +0.085  +0.009  +0.076  +1.84   +13.5    +1755
+ES  2010-19  S1    1364   -0.036  -0.036  +0.000  +0.00    -5.2     -676
+ES  2010-19  T2    1364   -0.039  -0.036  -0.003  -0.86    -5.6     -723  [qual n=121 -0.450 vs -0.422]
+ES  2010-19  T4    1364   -0.038  -0.036  -0.002  -0.40    -5.5     -712  [qual n=121 -0.443 vs -0.422]
+ES  2010-19  S3    1364   +0.032  -0.036  +0.068  +1.67    +4.6     +601
+ES  2010-19  S5    1364   +0.036  -0.036  +0.072  +1.46    +5.2     +677
+ES  2010-19  S8    1364   +0.063  -0.036  +0.100  +1.73    +9.1    +1186
+ES  2020-26  S1    1223   +0.059  +0.059  +0.000  +0.00   +10.6    +1380
+ES  2020-26  T2    1223   +0.061  +0.059  +0.001  +0.48   +10.9    +1411  [qual n=127 +0.087 vs +0.074]
+ES  2020-26  T4    1223   +0.059  +0.059  -0.000  -0.06   +10.6    +1376  [qual n=127 +0.072 vs +0.074]
+ES  2020-26  S3    1223   +0.113  +0.059  +0.053  +1.28   +20.2    +2623
+ES  2020-26  S5    1223   +0.083  +0.059  +0.024  +0.49   +14.9    +1941
+ES  2020-26  S8    1223   +0.110  +0.059  +0.050  +0.84   +19.6    +2554
+ES  2025-26  S1     242   +0.350  +0.350  +0.000  +0.00   +46.1    +5993
+ES  2025-26  T2     242   +0.344  +0.350  -0.006  -0.54   +45.3    +5894  [qual n=27 +1.237 vs +1.289]
+ES  2025-26  T4     242   +0.340  +0.350  -0.010  -0.86   +44.8    +5830  [qual n=27 +1.204 vs +1.289]
+ES  2025-26  S3     242   +0.288  +0.350  -0.062  -0.86   +37.9    +4932
+ES  2025-26  S5     242   +0.235  +0.350  -0.115  -1.16   +30.9    +4017
+ES  2025-26  S8     242   +0.240  +0.350  -0.110  -0.87   +31.6    +4106
+ES wick profile (share of trades where price later trades k ticks past the wick, to 15:55): k=-2:95.7% k=-1:93.9% k=0:91.4% k=1:88.6% k=2:86.8% k=4:83.3% k=8:76.3%
+
+PART 2 T2: no no ok no  → FAIL  (NQ 2010-19 t≥3 · NQ 2020-26 · NQ 2025-26 · ES)
+PART 2 T4: no no ok no  → FAIL  (NQ 2010-19 t≥3 · NQ 2020-26 · NQ 2025-26 · ES)
+PART 2 S3: no no no ok  → FAIL  (NQ 2010-19 t≥3 · NQ 2020-26 · NQ 2025-26 · ES)
+PART 2 S5: no no no ok  → FAIL  (NQ 2010-19 t≥3 · NQ 2020-26 · NQ 2025-26 · ES)
+PART 2 S8: no no no ok  → FAIL  (NQ 2010-19 t≥3 · NQ 2020-26 · NQ 2025-26 · ES)

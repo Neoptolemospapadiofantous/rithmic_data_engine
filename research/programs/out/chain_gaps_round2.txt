@@ -1,0 +1,14 @@
+rebalance-proxy leg: 760 days
+
+DP-sized Lucid Flex 50K, one position a day, 4 attempts, 63 sessions
+variant                                                    | fit period                               | unseen
+baseline (DP sizing, cost as researched = 1.0 pt)          | 2019-24: <=2mo  21 <=3mo  46 | all gone  21 | 2025-26: <=2mo  32 <=3mo  52 | all gone  18
+F1 cost 1.5 pts (measured book cost)                       | 2019-24: <=2mo  20 <=3mo  43 | all gone  19 | 2025-26: <=2mo  32 <=3mo  54 | all gone  18
+F1 cost 2.7 pts (book + October latency slippage)          | 2019-24: <=2mo  17 <=3mo  40 | all gone  20 | 2025-26: <=2mo  38 <=3mo  58 | all gone  14
+F2 DP + regime gate N=60, funded phase only                | 2019-24: <=2mo  20 <=3mo  44 | all gone  20 | 2025-26: <=2mo  24 <=3mo  50 | all gone  18
+F2 DP + regime gate N=60, both phases                      | 2019-24: <=2mo  18 <=3mo  40 | all gone  18 | 2025-26: <=2mo  16 <=3mo  32 | all gone  24
+F3 + rebalancing-proxy leg, funded only                    | 2019-24: <=2mo  21 <=3mo  46 | all gone  20 | 2025-26: <=2mo  34 <=3mo  48 | all gone  18
+F3 + rebalancing-proxy leg, both phases                    | 2019-24: <=2mo  22 <=3mo  44 | all gone  20 | 2025-26: <=2mo  38 <=3mo  42 | all gone  26
+F4 pre-armed 10:00 entry: pair trades +5.9 pts             | 2019-24: <=2mo  21 <=3mo  45 | all gone  20 | 2025-26: <=2mo  32 <=3mo  50 | all gone  22
+F4 conservative: pair trades +3 pts                        | 2019-24: <=2mo  21 <=3mo  43 | all gone  21 | 2025-26: <=2mo  32 <=3mo  52 | all gone  20
+F1+F4 realistic: cost 1.5 and pair +3 pts                  | 2019-24: <=2mo  22 <=3mo  44 | all gone  20 | 2025-26: <=2mo  36 <=3mo  58 | all gone  16

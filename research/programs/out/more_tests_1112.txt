@@ -1,0 +1,29 @@
+More tests 2026-11-12 — research/preregistered/2026-11-12_vol_sizing_breadth_rty_caps.md (X = edge_lab, out/hold_xmkt/)
+
+== V volatility-managed sizing of book C (w from the prior session's NQ ATR14 / close; capped 0.25-3)
+  plain             Sharpe 0.97 / 2.20 / 1.19  | 50K eval at $150/day: pass 29%  blown 69%
+  V1 constant risk  Sharpe 1.01 / 2.32 / 1.20  | 50K eval at $150/day: pass 31%  blown 66%
+  V2 variance       Sharpe 0.91 / 2.16 / 1.28  | 50K eval at $150/day: pass 27%  blown 66%
+  V1 constant risk: PASS
+  V2 variance: FAIL
+
+== M mega-cap breadth at 10:00 (09:30 → 09:59, 8 names) on the hold, 2018-05 →
+  trades 301; breadth distribution 1:1, 2:1, 3:3, 4:12, 5:37, 6:79, 7:112, 8:56
+  2018-22: HIGH (≥ 7/8)  83 +0.920R | rest  77 +0.562R
+  2023-26: HIGH (≥ 7/8)  85 +0.594R | rest  56 +0.573R
+  HIGH share 56%, gap +0.188R vs shuffled p95 +0.425 → M FAIL
+
+== C daily caps for book C on a Lucid Flex 50K (eval $150/day → funded $50/day), legs in entry order
+  profit stop none · loss stop none: first payout ≤ 60 sessions, starts 2020-23   60% | 2024-26   50%
+  profit stop none · loss stop  300: first payout ≤ 60 sessions, starts 2020-23   49% | 2024-26   60%
+  profit stop none · loss stop  500: first payout ≤ 60 sessions, starts 2020-23   52% | 2024-26   50%
+  profit stop  300 · loss stop none: first payout ≤ 60 sessions, starts 2020-23   60% | 2024-26   50%
+  profit stop  300 · loss stop  300: first payout ≤ 60 sessions, starts 2020-23   49% | 2024-26   60%
+  profit stop  300 · loss stop  500: first payout ≤ 60 sessions, starts 2020-23   52% | 2024-26   51%
+  profit stop  500 · loss stop none: first payout ≤ 60 sessions, starts 2020-23   60% | 2024-26   50%
+  profit stop  500 · loss stop  300: first payout ≤ 60 sessions, starts 2020-23   50% | 2024-26   60%
+  profit stop  500 · loss stop  500: first payout ≤ 60 sessions, starts 2020-23   52% | 2024-26   50%
+  profit stop  800 · loss stop none: first payout ≤ 60 sessions, starts 2020-23   60% | 2024-26   50%
+  profit stop  800 · loss stop  300: first payout ≤ 60 sessions, starts 2020-23   49% | 2024-26   60%
+  profit stop  800 · loss stop  500: first payout ≤ 60 sessions, starts 2020-23   52% | 2024-26   50%
+  chosen on 2020-23: profit none, loss none → 2024-26 50% vs no caps 50% → C FAIL

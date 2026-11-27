@@ -1,0 +1,26 @@
+232 scored trades (6 without an outcome row), today ATR 479
+discovery 122 trades +0.314 R/trade target 15 % | confirmation 110 +0.334 target 16 %
+
+feature        discovery top−bottom R (p) [lo→hi median]   | confirmation top−bottom (p) | verdict
+  pole_delta      +0.615 (p 0.4363) [0.508 → 0.534] | -0.798 (p 0.2352) | —
+  pole_eff        -0.691 (p 0.3250) [0.109 → 0.377] | -1.272 (p 0.0583) | —
+  pole_exh        +0.323 (p 0.6312) [-0.032 → 0.027] | +0.053 (p 0.9242) | —
+  pole_pull       +0.644 (p 0.4175) [181.550 → 2594.800] | +0.125 (p 0.8391) | —
+  flag_delta      -0.071 (p 0.9305) [0.458 → 0.502] | +0.128 (p 0.8633) | —
+  flag_absorb     +0.880 (p 0.2566) [0.114 → 0.766] | +1.523 (p 0.0280) | —
+  flag_cancel     +0.402 (p 0.6256) [0.423 → 0.492] | -0.470 (p 0.5329) | —
+  flag_imb_drift  +0.818 (p 0.2644) [-0.307 → 0.179] | +0.857 (p 0.2326) | —
+  flag_touch      +0.111 (p 0.8869) [0.652 → 6.109] | +1.058 (p 0.1282) | —
+  flag_speed      -1.325 (p 0.0900) [0.628 → 0.986] | +0.065 (p 0.9327) | —
+
+medians by outcome (target hit vs stopped):
+  pole_delta      target +0.519  stop +0.520
+  pole_eff        target +0.224  stop +0.230
+  pole_exh        target -0.002  stop -0.004
+  pole_pull       target +335.500  stop +425.000
+  flag_delta      target +0.486  stop +0.483
+  flag_absorb     target +0.373  stop +0.293
+  flag_cancel     target +0.478  stop +0.474
+  flag_imb_drift  target +0.008  stop -0.076
+  flag_touch      target +1.708  stop +1.500
+  flag_speed      target +0.752  stop +0.780

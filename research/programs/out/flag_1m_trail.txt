@@ -1,0 +1,5 @@
+1m 09:30-11:30 measured move: 1204 trades | 2019-22 +0.1089  2023-26 +0.1406
+1m 09:30-11:30 TRAIL:         1197 trades | 2019-22 +0.0010  2023-26 +0.0302
+trail base (all charts):      1452 trades | 2019-22 +0.1686  2023-26 +0.1369
+  1m trail vs 1m measured move: 2019-22 -0.1079  2023-26 -0.1104  p 0.9984
+  1m trail vs trail base     : 2019-22 -0.1676  2023-26 -0.1067  p 0.9998

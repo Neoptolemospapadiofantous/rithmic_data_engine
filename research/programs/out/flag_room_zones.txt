@@ -1,0 +1,22 @@
+flag_room_zones.py — 2026-11-10, research/preregistered/2026-11-10_flag_room_zones.md. Read-only. Output out/flag_room_zones.txt.
+2970 trades; net R per trade (0.25 pt cost); median room 0.80 R, target median 11.65 R, no level ahead at all 0 %
+
+Z1 blocked (level < 1R): FAIL
+    2010-19: all 1735 +0.369 (tot +639) | skipped 989 +0.303 | kept 746 +0.456 (tot +340)
+    2020-26: all 1235 +0.473 (tot +584) | skipped 733 +0.514 | kept 502 +0.412 (tot +207)
+    2025-26: all 235 +0.515 (tot +121) | skipped 150 +0.295 | kept 85 +0.904 (tot +77)
+Z2 short room (level before target): FAIL
+    2010-19: all 1735 +0.369 (tot +639) | skipped 1715 +0.376 | kept 20 -0.281 (tot -6)
+    2020-26: all 1235 +0.473 (tot +584) | skipped 1235 +0.473 | kept 0 +nan (tot +0)
+    2025-26: all 235 +0.515 (tot +121) | skipped 235 +0.515 | kept 0 +nan (tot +0)
+Z3 at a zone (< 0.25R): FAIL
+    2010-19: all 1735 +0.369 (tot +639) | skipped 249 +0.137 | kept 1486 +0.407 (tot +605)
+    2020-26: all 1235 +0.473 (tot +584) | skipped 214 +0.411 | kept 1021 +0.486 (tot +496)
+    2025-26: all 235 +0.515 (tot +121) | skipped 44 +0.306 | kept 191 +0.564 (tot +108)
+
+description — net R/trade by room to the nearest level ahead (2010-19 / 2020-26):
+  room    0–0.25 R: +0.137 (n 249) / +0.411 (n 214)
+  room 0.25–1    R: +0.358 (n 740) / +0.557 (n 519)
+  room    1–2    R: +0.701 (n 500) / +0.463 (n 316)
+  room    2–4    R: -0.354 (n 200) / +0.377 (n 160)
+  room    4–inf  R: +1.310 (n 46) / +0.001 (n 26)

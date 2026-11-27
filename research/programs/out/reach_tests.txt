@@ -1,0 +1,27 @@
+Reach odds — research/preregistered/2026-11-12_reach_odds.md
+
+R1 logistic coefficients (log d, log minutes left, range so far, HAR forecast, forecast remaining): [-1.887  1.194  0.694  1.445 -0.237]  intercept -11.174
+== R1 calibration and log-loss (samples = blank prices at fixed distances, both sides, every 30 min 10:00-15:00)
+  FIT    n  303468 touch rate 0.322 | ECE model 0.0269  B1 0.0000 | log-loss model 0.4435  B1 0.4525
+  JUDGE  n  165084 touch rate 0.324 | ECE model 0.0388  B1 0.0052 | log-loss model 0.4489  B1 0.4536
+  RECENT n   60840 touch rate 0.303 | ECE model 0.0237  B1 0.0198 | log-loss model 0.4290  B1 0.4453
+  R1 FAIL
+  reach-odds map (model, median day of 2025-26; rows = time, cols = distance in ATR): P(touch by 15:54)
+    10:00  0.10: 84%  0.20: 58%  0.30: 40%  0.50: 20%  0.75: 10%  1.00:  6%
+    11:00  0.10: 83%  0.20: 58%  0.30: 39%  0.50: 19%  0.75: 10%  1.00:  6%
+    12:00  0.10: 80%  0.20: 53%  0.30: 34%  0.50: 16%  0.75:  8%  1.00:  5%
+    13:00  0.10: 76%  0.20: 46%  0.30: 28%  0.50: 13%  0.75:  6%  1.00:  4%
+    14:00  0.10: 67%  0.20: 35%  0.30: 20%  0.50:  9%  0.75:  4%  1.00:  3%
+    15:00  0.10: 46%  0.20: 19%  0.30: 10%  0.50:  4%  0.75:  2%  1.00:  1%
+
+== R2 adaptive first target (P(touch) = 0.80 at 10:00) vs fixed 15.25 pts, 10:00 scale-out, 2 MNQ
+  FIT    n 323 fixed    +4.0 $/tr (win 38%) | adaptive    +3.8 (win 60%, median target 6.2 pts)
+  JUDGE  n 190 fixed   +47.2 $/tr (win 81%) | adaptive   +70.4 (win 71%, median target 26.6 pts)
+  RECENT n  82 fixed   +21.1 $/tr (win 76%) | adaptive   +62.9 (win 66%, median target 40.2 pts)
+  R2 FAIL
+
+== R3 "the day still owes range" at 11:00 (range so far ≤ 0.5 × HAR forecast): OCO ± k (P = 0.5), stop 2k, hold to 15:54, 1 NQ
+  FIT    owed n  696    +5.0 $/tr t +0.29 | not owed n 1416   +25.2
+  JUDGE  owed n  224  +172.3 $/tr t +1.45 | not owed n  957  +109.5
+  RECENT owed n   55  +538.0 $/tr t +1.08 | not owed n  368   +12.0
+  R3 FAIL

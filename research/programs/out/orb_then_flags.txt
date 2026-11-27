@@ -1,0 +1,14 @@
+1 NQ, $5 a trade · ORB 15 gap side (midpoint stop, hold 15:55) + arm F flags (≤2/day)
+rule                                     period        $/yr   max DD losing months worst day days 2 contracts
+ORB 15 alone                             2010-19      +4832     8042           46%      -768                0
+                                         2020-26     +18470    21588           41%     -4052                 
+flags alone                              2010-19      +3174     4453           46%      -675                0
+                                         2020-26     +18603    13808           35%     -1890                 
+ORB first, flags when ORB not open       2010-19      +7060     6306           48%      -898              282
+                                         2020-26     +26480    20655           36%     -4052                 
+flags only after the ORB trade closed    2010-19      +5337     6484           42%      -872                0
+                                         2020-26     +20069    24724           40%     -4052                 
+first trade owns the day (strict 1 contract) 2010-19      +6183     5055           41%      -872               52
+                                         2020-26     +22987    18158           37%     -4052                 
+both, independently (up to 2 NQ)         2010-19      +8006     6410           45%     -1192              282
+                                         2020-26     +37074    22083           35%     -5762                 

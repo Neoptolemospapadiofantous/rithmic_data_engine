@@ -1,0 +1,47 @@
+ROUND 3 — base (all gap-side flags, wick stop, measured move): see flag_step_ideas.txt (+0.259 / +0.433 / +0.179)
+-- F1 volume (flag ÷ pole per minute; 2010-18 median 0.65)
+  F1a volume ratio < 0.5                       | 2010-18: +0.545 n 142 Δ+0.286 rnd 89% | 2019-24: +0.390 n  23 Δ-0.043 rnd 37% | 2025-26: -1.074 n   3 Δ-1.252 rnd 32% | yrs 8/17 fail
+  F1b volume ratio < median 0.65               | 2010-18: +0.194 n 379 Δ-0.065 rnd 31% | 2019-24: +0.568 n 214 Δ+0.136 rnd 66% | 2025-26: -0.005 n  29 Δ-0.184 rnd 44% | yrs 8/17 fail
+  F1c volume ratio ≥ median (the opposite)     | 2010-18: +0.324 n 379 Δ+0.065 rnd 68% | 2019-24: +0.356 n 379 Δ-0.077 rnd 36% | 2025-26: +0.238 n  90 Δ+0.059 rnd 58% | yrs 9/17 fail
+-- F2 new extreme of the day at entry
+  F2a keep entries beyond the day's extreme    | 2010-18: +0.475 n   8 Δ+0.216 rnd 59% | 2019-24: -1.075 n   1 Δ-1.508 rnd 29% | 2025-26: +nan n   0 Δ+nan rnd  0% | yrs 2/17 fail
+  F2b keep entries inside the range            | 2010-18: +0.256 n 750 Δ-0.002 rnd 45% | 2019-24: +0.435 n 592 Δ+0.003 rnd 66% | 2025-26: +0.179 n 119 Δ+0.000 rnd  0% | yrs 3/17 fail
+-- F3 nth flag of the day
+  F3 2nd+ flags only (after a stop-out)        | 2010-18: +0.333 n 260 Δ+0.074 rnd 64% | 2019-24: +0.276 n 206 Δ-0.157 rnd 18% | 2025-26: +0.616 n  36 Δ+0.438 rnd 89% | yrs 9/17 fail
+  F3b 1st flag only                            | 2010-18: +0.220 n 498 Δ-0.039 rnd 28% | 2019-24: +0.516 n 387 Δ+0.083 rnd 79% | 2025-26: -0.011 n  83 Δ-0.190 rnd 10% | yrs 8/17 fail
+-- F4 target size
+  F4a target ≥ 8 R                             | 2010-18: +0.175 n 229 Δ-0.084 rnd 31% | 2019-24: +0.773 n 233 Δ+0.341 rnd 98% | 2025-26: +0.197 n  44 Δ+0.018 rnd 57% | yrs 9/17 fail
+  F4b target ≥ 6 R                             | 2010-18: +0.206 n 503 Δ-0.052 rnd 26% | 2019-24: +0.485 n 448 Δ+0.053 rnd 76% | 2025-26: +0.308 n  80 Δ+0.129 rnd 77% | yrs 10/17 fail
+-- F5 pole speed (2010-18 median 0.0246 ATR/min)
+  F5 fast poles (≥ median)                     | 2010-18: +0.349 n 379 Δ+0.090 rnd 80% | 2019-24: +0.514 n 272 Δ+0.082 rnd 64% | 2025-26: +0.187 n  56 Δ+0.008 rnd 49% | yrs 9/17 fail
+-- F6 round numbers
+  F6a drop: a 100-level within +1R ahead       | 2010-18: +0.268 n 731 Δ+0.009 rnd 70% | 2019-24: +0.504 n 510 Δ+0.072 rnd 91% | 2025-26: +0.179 n  95 Δ+0.000 rnd 49% | yrs 11/17 fail
+  F6b only: just broke a 100-level             | 2010-18: +1.532 n   8 Δ+1.273 rnd 89% | 2019-24: +0.053 n  22 Δ-0.379 rnd 27% | 2025-26: -1.063 n   6 Δ-1.242 rnd 25% | yrs 5/17 fail
+-- F7 calendar
+  F7 skip month-end (last 2 days)              | 2010-18: +0.289 n 676 Δ+0.030 rnd 76% | 2019-24: +0.381 n 544 Δ-0.052 rnd  7% | 2025-26: +0.142 n 106 Δ-0.037 rnd 32% | yrs 8/17 fail
+  F7 only month-end (last 2 days)              | 2010-18: +0.011 n  82 Δ-0.247 rnd 23% | 2019-24: +1.010 n  49 Δ+0.577 rnd 95% | 2025-26: +0.480 n  13 Δ+0.301 rnd 73% | yrs 9/17 fail
+  F7 skip quarter-end (last 2 days)            | 2010-18: +0.275 n 730 Δ+0.017 rnd 76% | 2019-24: +0.410 n 570 Δ-0.023 rnd 15% | 2025-26: +0.210 n 112 Δ+0.031 rnd 66% | yrs 9/17 fail
+  F7 only quarter-end (last 2 days)            | 2010-18: -0.172 n  28 Δ-0.431 rnd 18% | 2019-24: +0.992 n  23 Δ+0.560 rnd 86% | 2025-26: -0.325 n   7 Δ-0.503 rnd 30% | yrs 8/17 fail
+  F7 skip options expiry (3rd Friday)          | 2010-18: +0.272 n 735 Δ+0.013 rnd 79% | 2019-24: +0.461 n 575 Δ+0.028 rnd 84% | 2025-26: +0.200 n 117 Δ+0.022 rnd 73% | yrs 11/17 fail
+  F7 only options expiry (3rd Friday)          | 2010-18: -0.160 n  23 Δ-0.418 rnd 21% | 2019-24: -0.474 n  18 Δ-0.906 rnd  8% | 2025-26: -1.086 n   2 Δ-1.265 rnd 34% | yrs 3/17 fail
+  F7 skip first day of the month               | 2010-18: +0.257 n 712 Δ-0.002 rnd 48% | 2019-24: +0.437 n 563 Δ+0.004 rnd 63% | 2025-26: +0.169 n 116 Δ-0.010 rnd 39% | yrs 11/17 fail
+  F7 only first day of the month               | 2010-18: +0.292 n  46 Δ+0.033 rnd 55% | 2019-24: +0.349 n  30 Δ-0.083 rnd 38% | 2025-26: +0.546 n   3 Δ+0.368 rnd 61% | yrs 6/17 fail
+-- F8 weekday
+  F8 only Mon                                  | 2010-18: +0.168 n 174 Δ-0.091 rnd 35% | 2019-24: +0.886 n 114 Δ+0.454 rnd 94% | 2025-26: -0.035 n  33 Δ-0.214 rnd 28% | yrs 7/17 fail
+  F8 skip Mon                                  | 2010-18: +0.286 n 584 Δ+0.027 rnd 65% | 2019-24: +0.325 n 479 Δ-0.108 rnd  6% | 2025-26: +0.261 n  86 Δ+0.082 rnd 68% | yrs 10/17 fail
+  F8 only Tue                                  | 2010-18: +0.187 n 166 Δ-0.071 rnd 41% | 2019-24: +0.367 n 127 Δ-0.065 rnd 44% | 2025-26: +1.591 n  17 Δ+1.413 rnd 98% | yrs 9/17 fail
+  F8 skip Tue                                  | 2010-18: +0.279 n 592 Δ+0.020 rnd 66% | 2019-24: +0.450 n 466 Δ+0.018 rnd 52% | 2025-26: -0.057 n 102 Δ-0.235 rnd  2% | yrs 8/17 fail
+  F8 only Wed                                  | 2010-18: +0.366 n 150 Δ+0.108 rnd 70% | 2019-24: +0.191 n 109 Δ-0.241 rnd 26% | 2025-26: -0.292 n  31 Δ-0.471 rnd 19% | yrs 8/17 fail
+  F8 skip Wed                                  | 2010-18: +0.232 n 608 Δ-0.027 rnd 32% | 2019-24: +0.487 n 484 Δ+0.054 rnd 77% | 2025-26: +0.345 n  88 Δ+0.166 rnd 74% | yrs 9/17 fail
+  F8 only Thu                                  | 2010-18: +0.331 n 145 Δ+0.072 rnd 72% | 2019-24: +0.428 n 119 Δ-0.005 rnd 57% | 2025-26: +0.128 n  20 Δ-0.051 rnd 53% | yrs 10/17 fail
+  F8 skip Thu                                  | 2010-18: +0.242 n 613 Δ-0.017 rnd 29% | 2019-24: +0.434 n 474 Δ+0.001 rnd 46% | 2025-26: +0.189 n  99 Δ+0.010 rnd 45% | yrs 7/17 fail
+  F8 only Fri                                  | 2010-18: +0.268 n 123 Δ+0.009 rnd 50% | 2019-24: +0.299 n 124 Δ-0.133 rnd 27% | 2025-26: +0.104 n  18 Δ-0.074 rnd 39% | yrs 8/17 fail
+  F8 skip Fri                                  | 2010-18: +0.257 n 635 Δ-0.002 rnd 51% | 2019-24: +0.468 n 469 Δ+0.035 rnd 82% | 2025-26: +0.192 n 101 Δ+0.013 rnd 67% | yrs 8/17 fail
+
+PIPELINE — Lucid Pro 50K: a $50 evaluation every Monday while < 5 accounts are open; eval = one-bullet first gap-side flag; funded = P3 with risk = room / 12
+  pipelines simulated: 83 (one every 20 sessions 2019 → 2026-04), each 126 sessions
+  evaluations bought: median 10 · passed 5 · funded blown 0
+  first payout: within 63 sessions 6% · within 126 37% · median session 87
+  payouts to you after 3 months: median $0 (p25 $0, p75 $0)
+  payouts to you after 6 months: median $0 (p25 $0, p75 $1,747) · fees median $500
+  NET after 6 months (payouts − fees): median $-400 (p25 $-550, p75 $1,185); losing pipelines 69%

@@ -1,0 +1,20 @@
+small_boxes.py — research/preregistered/2026-11-20_small_boxes.md. Read-only. → out/small_boxes.txt
+net R per trade (trades, per year, winners) in 2010-19 | 2020-24 | 2025-26 · S = ≤ 0.10 ATR for 10+ min · M = ≤ 0.20 ATR for 20+ min
+
+  S every break, its direction -0.042 (n 6447, 679/yr, win 50 %) | +0.019 (n 3554, 711/yr, win 50 %) | -0.003 (n 1222, 661/yr, win 51 %) · 2020-26 +0.013 t +0.71 · long -0.003 short -0.035   (no verdict)
+  S context twin (random min)  +0.051 (n 2396, 252/yr, win 54 %) | +0.151 (n 1313, 263/yr, win 53 %) | +0.063 (n 474, 256/yr, win 51 %) · 2020-26 +0.127 t +3.86 · long +0.121 short +0.022   (no verdict)
+  S breaks not stacked         -0.038 (n 5706, 601/yr, win 50 %) | +0.014 (n 3097, 619/yr, win 50 %) | -0.008 (n 1090, 589/yr, win 50 %) · 2020-26 +0.009 t +0.43 · long -0.002 short -0.035   (no verdict)
+  S T1 break with the day      +0.007 (n 1751, 184/yr, win 52 %) | +0.069 (n 1002, 200/yr, win 50 %) | +0.063 (n 323, 175/yr, win 53 %) · 2020-26 +0.068 t +1.96 · long +0.087 short -0.078 · TWIN 2020-26 +0.127   FAIL
+  S T2 failed break            -0.115 (n 7139, 751/yr, win 50 %) | -0.000 (n 3891, 778/yr, win 50 %) | -0.080 (n 1368, 739/yr, win 49 %) · 2020-26 -0.021 t -1.07 · long -0.055 short -0.094   FAIL
+  S T2c failed break + day     -0.058 (n 1195, 126/yr, win 54 %) | +0.116 (n 687, 137/yr, win 54 %) | -0.054 (n 275, 149/yr, win 49 %) · 2020-26 +0.067 t +1.49 · long +0.004 short -0.018 · TWIN 2020-26 +0.127   FAIL
+  S T3 stacked boxes           -0.050 (n 3426, 361/yr, win 49 %) | +0.015 (n 1939, 388/yr, win 49 %) | -0.034 (n 608, 329/yr, win 50 %) · 2020-26 +0.003 t +0.13 · long -0.003 short -0.058 · NOSTACK 2020-26 +0.009   FAIL
+
+  M every break, its direction +0.001 (n 4442, 468/yr, win 50 %) | +0.038 (n 2432, 486/yr, win 50 %) | +0.021 (n 825, 446/yr, win 50 %) · 2020-26 +0.033 t +1.72 · long +0.027 short +0.002   (no verdict)
+  M context twin (random min)  +0.070 (n 2396, 252/yr, win 53 %) | +0.150 (n 1313, 263/yr, win 56 %) | +0.023 (n 474, 256/yr, win 52 %) · 2020-26 +0.116 t +4.59 · long +0.142 short +0.004   (no verdict)
+  M breaks not stacked         -0.001 (n 4104, 432/yr, win 50 %) | +0.029 (n 2219, 444/yr, win 50 %) | +0.036 (n 760, 411/yr, win 51 %) · 2020-26 +0.031 t +1.51 · long +0.023 short +0.001   (no verdict)
+  M T1 break with the day      +0.051 (n 1391, 146/yr, win 51 %) | +0.105 (n 805, 161/yr, win 52 %) | +0.104 (n 260, 141/yr, win 53 %) · 2020-26 +0.105 t +3.10 · long +0.118 short +0.008 · TWIN 2020-26 +0.116   FAIL
+  M T2 failed break            -0.078 (n 6363, 670/yr, win 51 %) | -0.005 (n 3622, 724/yr, win 50 %) | -0.018 (n 1198, 648/yr, win 49 %) · 2020-26 -0.009 t -0.40 · long -0.016 short -0.074   FAIL
+  M T2c failed break + day     -0.049 (n 645, 68/yr, win 51 %) | -0.036 (n 380, 76/yr, win 46 %) | -0.353 (n 92, 50/yr, win 40 %) · 2020-26 -0.098 t -1.58 · long -0.066 short -0.073 · TWIN 2020-26 +0.116   FAIL
+  M T3 stacked boxes           -0.025 (n 2125, 224/yr, win 49 %) | +0.063 (n 1260, 252/yr, win 53 %) | +0.007 (n 385, 208/yr, win 51 %) · 2020-26 +0.050 t +1.95 · long +0.023 short -0.012 · NOSTACK 2020-26 +0.031   FAIL
+
+0 of 8 cells pass (≈ 0.3 expected by chance)

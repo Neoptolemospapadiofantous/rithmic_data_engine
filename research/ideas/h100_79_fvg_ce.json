@@ -1,0 +1,30 @@
+{
+ "symbol": "NQ",
+ "confirm": "ES",
+ "to": "2024-12-31",
+ "flat": "15:55",
+ "min_trades": 100,
+ "id": "h100_79_fvg_ce",
+ "name": "5m fair value gap, entry on the touch of its 50 % line, stop beyond the gap (h100 #79)",
+ "why": "A one-sided 5-minute displacement leaves a gap with no two-way trade; the side that missed the move rests orders inside it and the first return to the gap's middle (consequent encroachment) is filled by them. Pre-registered 2026-11-03 (research/preregistered/2026-11-03_h100_vwap_reversal_continuation.md).",
+ "params": {
+  "fresh": [
+   0,
+   1
+  ],
+  "rr": [
+   1,
+   2
+  ]
+ },
+ "scan": {
+  "tf": 1,
+  "from": "09:45",
+  "to": "14:30",
+  "when": "!rollwin && ((lag(1, fvgt(5)) == fvgt(5) && fvgt(5) > fvgb(5) && lo(1,2) > ((fvgt(5) + fvgb(5))/2) && lo(1,1) <= ((fvgt(5) + fvgb(5))/2) && cl(1,1) > fvgb(5) && (fresh == 0 || fvgt(5) != lag(15, fvgt(5)))) || (lag(1, fvgbs(5)) == fvgbs(5) && fvgts(5) > fvgbs(5) && hi(1,2) < ((fvgts(5) + fvgbs(5))/2) && hi(1,1) >= ((fvgts(5) + fvgbs(5))/2) && cl(1,1) < fvgts(5) && (fresh == 0 || fvgbs(5) != lag(15, fvgbs(5)))))",
+  "dir": "(lag(1, fvgt(5)) == fvgt(5) && fvgt(5) > fvgb(5) && lo(1,2) > ((fvgt(5) + fvgb(5))/2) && lo(1,1) <= ((fvgt(5) + fvgb(5))/2) && cl(1,1) > fvgb(5) && (fresh == 0 || fvgt(5) != lag(15, fvgt(5)))) - (lag(1, fvgbs(5)) == fvgbs(5) && fvgts(5) > fvgbs(5) && hi(1,2) < ((fvgts(5) + fvgbs(5))/2) && hi(1,1) >= ((fvgts(5) + fvgbs(5))/2) && cl(1,1) < fvgts(5) && (fresh == 0 || fvgbs(5) != lag(15, fvgbs(5))))"
+ },
+ "max_trades": 2,
+ "stop": "max(0.05*atr, (lag(1, fvgt(5)) == fvgt(5) && fvgt(5) > fvgb(5) && lo(1,2) > ((fvgt(5) + fvgb(5))/2) && lo(1,1) <= ((fvgt(5) + fvgb(5))/2) && cl(1,1) > fvgb(5) && (fresh == 0 || fvgt(5) != lag(15, fvgt(5))))*(px - fvgb(5) + 0.25) + (lag(1, fvgbs(5)) == fvgbs(5) && fvgts(5) > fvgbs(5) && hi(1,2) < ((fvgts(5) + fvgbs(5))/2) && hi(1,1) >= ((fvgts(5) + fvgbs(5))/2) && cl(1,1) < fvgts(5) && (fresh == 0 || fvgbs(5) != lag(15, fvgbs(5))))*(fvgts(5) - px + 0.25))",
+ "target": "rr"
+}

@@ -1,0 +1,27 @@
+first cash ≤1 / ≤2 / ≤3 / ≤6 months % | never % | payouts per account | net $ (12 months)
+== edge kept 50 %
+  2019-24 Lucid Flex, funded G2 (plan)           1/ 16/ 35/ 59 never  31 payouts  1.4 net $  +627
+  2019-24 Lucid Flex, funded G2E1                5/ 24/ 43/ 55 never  45 payouts  1.7 net $ +1204
+  2019-24 Tradeify Select DAILY, funded G2       0/  0/  2/ 19 never  73 payouts  1.4 net $  +230
+  2019-24 Tradeify Select DAILY, funded G3       0/  3/  9/ 18 never  81 payouts  1.4 net $  +357
+  2019-24 Tradeify Select DAILY, funded G2E1     0/  5/ 11/ 22 never  76 payouts  3.1 net $  +969
+  2019-24 Tradeify Select FLEX, funded G2        3/ 16/ 33/ 51 never  45 payouts  1.0 net $  +195
+  2025-26 Lucid Flex, funded G2 (plan)           9/ 38/ 47/ 76 never  24 payouts  1.2 net $  +579
+  2025-26 Lucid Flex, funded G2E1               21/ 44/ 56/ 68 never  32 payouts  2.1 net $ +1962
+  2025-26 Tradeify Select DAILY, funded G2       0/ 12/ 21/ 21 never  79 payouts  0.9 net $   +61
+  2025-26 Tradeify Select DAILY, funded G3       3/ 32/ 47/ 53 never  47 payouts  1.7 net $  +536
+  2025-26 Tradeify Select DAILY, funded G2E1    12/ 32/ 41/ 41 never  59 payouts  3.7 net $ +1351
+  2025-26 Tradeify Select FLEX, funded G2        6/ 35/ 50/ 76 never  24 payouts  1.2 net $  +424
+== edge kept 0 %  (zero-edge control)
+  2019-24 Lucid Flex, funded G2 (plan)           1/  8/ 19/ 31 never  63 payouts  0.6 net $  +178
+  2019-24 Lucid Flex, funded G2E1                4/ 18/ 29/ 39 never  61 payouts  0.8 net $  +523
+  2019-24 Tradeify Select DAILY, funded G2       0/  0/  1/  5 never  93 payouts  0.3 net $  -161
+  2019-24 Tradeify Select DAILY, funded G3       0/  1/  4/ 11 never  88 payouts  0.4 net $   -55
+  2019-24 Tradeify Select DAILY, funded G2E1     0/  3/  7/ 13 never  87 payouts  1.2 net $  +237
+  2019-24 Tradeify Select FLEX, funded G2        2/  7/ 19/ 37 never  60 payouts  0.6 net $   -19
+  2025-26 Lucid Flex, funded G2 (plan)           3/ 32/ 41/ 41 never  59 payouts  0.8 net $  +338
+  2025-26 Lucid Flex, funded G2E1               15/ 32/ 47/ 62 never  38 payouts  1.6 net $ +1441
+  2025-26 Tradeify Select DAILY, funded G2       0/  9/ 18/ 18 never  82 payouts  0.6 net $   -17
+  2025-26 Tradeify Select DAILY, funded G3       3/ 26/ 41/ 47 never  53 payouts  1.5 net $  +331
+  2025-26 Tradeify Select DAILY, funded G2E1     9/ 21/ 21/ 21 never  79 payouts  2.4 net $  +856
+  2025-26 Tradeify Select FLEX, funded G2        3/ 29/ 38/ 68 never  32 payouts  1.1 net $  +337

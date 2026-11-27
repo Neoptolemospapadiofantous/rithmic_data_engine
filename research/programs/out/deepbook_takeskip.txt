@@ -1,0 +1,54 @@
+
+=== A_gap_or_retest: 317 trades in 2023-03..2026-03 (masked 03-04/05); missing feature rows: imb5 11, imb10 11, micro 11, res5 11, slope10 11, depthz 11, cancel 38, flow 0
+    all trades: n 317 meanR +0.167 PF 1.35
+  imb5     OOS n  224 | take n  109 (50/yr) R +0.111 win 46% PF 1.22 | skip n  115 R +0.225 win 50% PF 1.51 | all PF 1.36 | diff -0.114 perm p 0.783
+  imb10    OOS n  224 | take n  112 (52/yr) R +0.302 win 53% PF 1.69 | skip n  112 R +0.036 win 44% PF 1.07 | all PF 1.36 | diff +0.266 perm p 0.065
+  micro    OOS n  224 | take n  133 (61/yr) R +0.160 win 49% PF 1.34 | skip n   91 R +0.183 win 47% PF 1.40 | all PF 1.36 | diff -0.024 perm p 0.596
+  res5     OOS n  224 | take n  105 (48/yr) R +0.108 win 48% PF 1.23 | skip n  119 R +0.223 win 49% PF 1.48 | all PF 1.36 | diff -0.115 perm p 0.711
+  slope10  OOS n  224 | take n  113 (52/yr) R +0.271 win 50% PF 1.61 | skip n  111 R +0.066 win 46% PF 1.13 | all PF 1.36 | diff +0.206 perm p 0.115
+  depthz   OOS n  224 | take n  108 (50/yr) R +0.221 win 51% PF 1.50 | skip n  116 R +0.122 win 46% PF 1.25 | all PF 1.36 | diff +0.099 perm p 0.259
+  cancel   OOS n  197 | take n  168 (78/yr) R +0.158 win 48% PF 1.35 | skip n   29 R +0.310 win 48% PF 1.62 | all PF 1.39 | diff -0.152 perm p 0.666
+  flow     OOS n  233 | take n  106 (49/yr) R +0.005 win 43% PF 1.01 | skip n  127 R +0.265 win 50% PF 1.57 | all PF 1.31 | diff -0.260 perm p 0.940
+
+=== A2_hw_gor_rr075: 317 trades in 2023-03..2026-03 (masked 03-04/05); missing feature rows: imb5 11, imb10 11, micro 11, res5 11, slope10 11, depthz 11, cancel 38, flow 0
+    all trades: n 317 meanR +0.087 PF 1.25
+  imb5     OOS n  224 | take n  111 (51/yr) R +0.140 win 66% PF 1.44 | skip n  113 R +0.067 win 59% PF 1.19 | all PF 1.30 | diff +0.072 perm p 0.259
+  imb10    OOS n  224 | take n  112 (52/yr) R +0.117 win 64% PF 1.35 | skip n  112 R +0.089 win 61% PF 1.26 | all PF 1.30 | diff +0.029 perm p 0.404
+  micro    OOS n  224 | take n  102 (47/yr) R +0.056 win 60% PF 1.15 | skip n  122 R +0.142 win 65% PF 1.45 | all PF 1.30 | diff -0.086 perm p 0.766
+  res5     OOS n  224 | take n  105 (48/yr) R +0.166 win 66% PF 1.55 | skip n  119 R +0.048 win 60% PF 1.13 | all PF 1.30 | diff +0.118 perm p 0.130
+  slope10  OOS n  224 | take n  105 (48/yr) R +0.017 win 57% PF 1.04 | skip n  119 R +0.179 win 67% PF 1.61 | all PF 1.30 | diff -0.161 perm p 0.920
+  depthz   OOS n  224 | take n  108 (50/yr) R +0.078 win 62% PF 1.22 | skip n  116 R +0.126 win 63% PF 1.38 | all PF 1.30 | diff -0.048 perm p 0.686
+  cancel   OOS n  197 | take n  135 (63/yr) R +0.063 win 61% PF 1.18 | skip n   62 R +0.120 win 61% PF 1.36 | all PF 1.23 | diff -0.057 perm p 0.439
+  flow     OOS n  233 | take n  115 (53/yr) R +0.088 win 61% PF 1.25 | skip n  118 R +0.077 win 62% PF 1.22 | all PF 1.23 | diff +0.012 perm p 0.484
+
+=== B_so_cascade: 531 trades in 2023-03..2026-03 (masked 03-04/05); missing feature rows: imb5 13, imb10 13, micro 13, res5 13, slope10 13, depthz 13, cancel 64, flow 6
+    all trades: n 531 meanR +0.139 PF 1.25
+  imb5     OOS n  370 | take n  176 (80/yr) R +0.217 win 44% PF 1.42 | skip n  194 R +0.208 win 45% PF 1.42 | all PF 1.42 | diff +0.009 perm p 0.486
+  imb10    OOS n  370 | take n  181 (82/yr) R +0.282 win 46% PF 1.56 | skip n  189 R +0.146 win 43% PF 1.29 | all PF 1.42 | diff +0.136 perm p 0.177
+  micro    OOS n  370 | take n  145 (66/yr) R +0.162 win 46% PF 1.33 | skip n  225 R +0.245 win 44% PF 1.47 | all PF 1.42 | diff -0.083 perm p 0.713
+  res5     OOS n  370 | take n  169 (77/yr) R +0.229 win 46% PF 1.46 | skip n  201 R +0.199 win 44% PF 1.38 | all PF 1.42 | diff +0.031 perm p 0.411
+  slope10  OOS n  370 | take n  183 (83/yr) R +0.221 win 44% PF 1.42 | skip n  187 R +0.204 win 45% PF 1.42 | all PF 1.42 | diff +0.017 perm p 0.476
+  depthz   OOS n  370 | take n  201 (91/yr) R +0.092 win 41% PF 1.17 | skip n  169 R +0.356 win 49% PF 1.78 | all PF 1.42 | diff -0.265 perm p 0.955
+  cancel   OOS n  319 | take n  302 (140/yr) R +0.252 win 46% PF 1.51 | skip n   17 R +0.124 win 41% PF 1.23 | all PF 1.49 | diff +0.127 perm p 0.217
+  flow     OOS n  370 | take n  182 (84/yr) R +0.230 win 47% PF 1.48 | skip n  188 R +0.205 win 44% PF 1.39 | all PF 1.43 | diff +0.025 perm p 0.397
+
+=== C_1000_pair: 213 trades in 2023-03..2026-03 (masked 03-04/05); missing feature rows: imb5 5, imb10 5, micro 5, res5 5, slope10 5, depthz 5, cancel 23, flow 0
+    all trades: n 213 meanR +0.343 PF 1.72
+  imb5     OOS n  163 | take n   75 (35/yr) R +0.142 win 47% PF 1.26 | skip n   88 R +0.537 win 58% PF 2.40 | all PF 1.78 | diff -0.396 perm p 0.983
+  imb10    OOS n  163 | take n   86 (40/yr) R +0.253 win 49% PF 1.51 | skip n   77 R +0.470 win 57% PF 2.13 | all PF 1.78 | diff -0.217 perm p 0.853
+  micro    OOS n  163 | take n   89 (41/yr) R +0.300 win 52% PF 1.66 | skip n   74 R +0.421 win 54% PF 1.93 | all PF 1.78 | diff -0.121 perm p 0.768
+  res5     OOS n  163 | take n   83 (38/yr) R +0.320 win 52% PF 1.72 | skip n   80 R +0.392 win 54% PF 1.83 | all PF 1.78 | diff -0.072 perm p 0.643
+  slope10  OOS n  163 | take n   89 (41/yr) R +0.190 win 46% PF 1.36 | skip n   74 R +0.554 win 61% PF 2.50 | all PF 1.78 | diff -0.364 perm p 0.965
+  depthz   OOS n  163 | take n   95 (44/yr) R +0.321 win 51% PF 1.66 | skip n   68 R +0.403 win 56% PF 1.97 | all PF 1.78 | diff -0.083 perm p 0.661
+  cancel   OOS n  145 | take n   50 (23/yr) R +0.251 win 52% PF 1.52 | skip n   95 R +0.355 win 52% PF 1.78 | all PF 1.69 | diff -0.104 perm p 0.626
+  flow     OOS n  166 | take n   78 (36/yr) R +0.289 win 51% PF 1.62 | skip n   88 R +0.436 win 55% PF 1.98 | all PF 1.81 | diff -0.147 perm p 0.716
+
+=== Bar: diff > 0 with p < 0.05 in >= 2 of 3 families (A, B, C; A2 shown only)
+  imb5     -0.114/p0.78  +0.009/p0.49  -0.396/p0.98  -> passes 0/3 FAIL
+  imb10    +0.266/p0.06  +0.136/p0.18  -0.217/p0.85  -> passes 0/3 FAIL
+  micro    -0.024/p0.60  -0.083/p0.71  -0.121/p0.77  -> passes 0/3 FAIL
+  res5     -0.115/p0.71  +0.031/p0.41  -0.072/p0.64  -> passes 0/3 FAIL
+  slope10  +0.206/p0.11  +0.017/p0.48  -0.364/p0.97  -> passes 0/3 FAIL
+  depthz   +0.099/p0.26  -0.265/p0.96  -0.083/p0.66  -> passes 0/3 FAIL
+  cancel   -0.152/p0.67  +0.127/p0.22  -0.104/p0.63  -> passes 0/3 FAIL
+  flow     -0.260/p0.94  +0.025/p0.40  -0.147/p0.72  -> passes 0/3 FAIL

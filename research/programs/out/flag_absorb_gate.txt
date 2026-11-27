@@ -1,0 +1,6 @@
+flag_absorb      cut +0.167 | kept 177/232 trades, total R +76.4 of +75.1 (102 %) | vs base/session disc -0.0056 conf +0.0099 | p 0.4576
+flag_imb_drift   cut -0.149 | kept 160/232 trades, total R +73.2 of +75.1 (97 %) | vs base/session disc -0.0061 conf +0.0013 | p 0.5256
+
+verdicts (PASS = both halves up AND ≥ 90 % of total R kept AND FDR)
+  flag_absorb      FAIL
+  flag_imb_drift   FAIL

@@ -1,0 +1,30 @@
+{
+ "symbol": "NQ",
+ "confirm": "ES",
+ "to": "2024-12-31",
+ "flat": "15:55",
+ "min_trades": 100,
+ "id": "h100_70_vwap_rsi_fade",
+ "name": "Fade a VWAP stretch > 0.4 % when RSI(14, 5m) is beyond 70/30 (h100 #70)",
+ "why": "A stretch far from VWAP with an exhausted 5-minute RSI is late momentum traders who must be filled by passive liquidity providers; when their buying (selling) is spent, VWAP-benchmarked execution pulls price back. Pre-registered 2026-11-03 (research/preregistered/2026-11-03_h100_vwap_reversal_continuation.md).",
+ "params": {
+  "stopk": [
+   0.2,
+   0.3
+  ],
+  "rr": [
+   1,
+   2
+  ]
+ },
+ "scan": {
+  "tf": 5,
+  "from": "10:00",
+  "to": "15:00",
+  "when": "!rollwin && (((vwap - px) > 0.004*px && rsi(5,14) < 30) || ((px - vwap) > 0.004*px && rsi(5,14) > 70))",
+  "dir": "((vwap - px) > 0.004*px && rsi(5,14) < 30) - ((px - vwap) > 0.004*px && rsi(5,14) > 70)"
+ },
+ "max_trades": 1,
+ "stop": "stopk*atr",
+ "target": "rr"
+}

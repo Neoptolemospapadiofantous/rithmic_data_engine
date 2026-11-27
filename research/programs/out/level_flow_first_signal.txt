@@ -1,0 +1,63 @@
+Levels + order flow, first signal of the day, tuned on one year — research/preregistered/2026-11-24_level_flow_first_signal.md
+flow days: PRE 169 · TUNE 246 · A 328 · B 33 · cost 1.25 pt a trade (MNQ $2.50), stop fills 0.5 pt worse
+
+== All cells with ≥ 60 TUNE trades (86 of 108): how much of the tuned result survives
+  mean R in TUNE: median +0.092, positive in 99 % of cells · on unseen data: median -0.081, positive in 5 %
+  rank correlation TUNE vs unseen +0.17 · mean shrink (unseen − TUNE) -0.175 R
+
+== The 10 best TUNE cells, on unseen data (kept levels in brackets)
+  V1 PD POC · F1 absorb 10% · stop 0.20 ATR · E3 2R                      [ 8] TUNE 157 tr +0.277 R t +2.39 | unseen 332 tr +0.004 R t +0.05
+  V1 PD POC · F1 absorb 10% · stop 0.15 ATR · E3 2R                      [14] TUNE 192 tr +0.234 R t +2.18 | unseen 404 tr -0.067 R t -0.95
+  V1 PD POC · F1 absorb 10% · stop 0.10 ATR · E1 half 0.75R/BE/3R        [ 6] TUNE 127 tr +0.203 R t +2.18 | unseen 259 tr -0.115 R t -1.94
+  V1 PD POC · F1 absorb 10% · stop 0.20 ATR · E1 half 0.75R/BE/3R        [13] TUNE 194 tr +0.155 R t +2.17 | unseen 393 tr -0.096 R t -1.97
+  V1 PD POC · F1 absorb 10% · stop 0.15 ATR · E2 1R                      [13] TUNE 183 tr +0.158 R t +2.16 | unseen 378 tr -0.109 R t -2.10
+  V2 VWAP · F2 initiative 10% · stop 0.20 ATR · E2 1R                    [13] TUNE 234 tr +0.132 R t +2.04 | unseen 497 tr -0.088 R t -1.96
+  V2 VWAP · F1 absorb 10% · stop 0.10 ATR · E3 2R                        [ 7] TUNE 130 tr +0.268 R t +2.03 | unseen 286 tr -0.088 R t -1.05
+  V1 PD POC · F2 initiative 20% · stop 0.20 ATR · E3 2R                  [ 5] TUNE  83 tr +0.321 R t +1.98 | unseen 159 tr -0.041 R t -0.37
+  V1 PD POC · F2 initiative 10% · stop 0.20 ATR · E3 2R                  [12] TUNE 234 tr +0.187 R t +1.97 | unseen 498 tr -0.013 R t -0.21
+  V2 VWAP · F2 initiative 10% · stop 0.20 ATR · E3 2R                    [13] TUNE 240 tr +0.184 R t +1.97 | unseen 501 tr -0.072 R t -1.17
+
+== LOCKED cell: V1 PD POC · F1 absorb 10% · stop 0.20 ATR · E3 2R · kept levels: PD VAL, ON high, ON low, ON VAH, VWAP, VWAP+1, OR5 high, OR5 low
+   seller's claim         trades  632 | R +0.349 | win 66.6 % | PF 2.01 | net $+44,983 | max drawdown $-2,088 | months in profit 86 % | worst day $-1,222 | avg stop 44.8 pts, 3.0 MNQ | median 12 min
+  TUNE (in-sample)       trades  157 | R +0.277 t +2.39 (at 0.25 pt cost +0.300) | win 45.2 % | PF 1.47 | net $+8,290 | max drawdown $-1,901 | months in profit 77 % | worst day $-260 | avg stop 46.2 pts, 2.4 MNQ | median 46 min
+  PRE (unseen)           trades  112 | R -0.112 t -0.86 (at 0.25 pt cost -0.087) | win 31.2 % | PF 0.86 | net $-2,211 | max drawdown $-4,252 | months in profit 22 % | worst day $-260 | avg stop 40.9 pts, 2.6 MNQ | median 37 min
+  A (unseen)             trades  203 | R +0.095 t +0.96 (at 0.25 pt cost +0.112) | win 38.4 % | PF 1.16 | net $+3,854 | max drawdown $-4,092 | months in profit 59 % | worst day $-327 | avg stop 62.4 pts, 1.7 MNQ | median 36 min
+  B (unseen)             trades   17 | R -0.318 t -1.00 (at 0.25 pt cost -0.303) | win 23.5 % | PF 0.51 | net $-1,157 | max drawdown $-1,638 | months in profit 33 % | worst day $-253 | avg stop 70.5 pts, 1.2 MNQ | median 16 min
+  ALL UNSEEN             trades  332 | R +0.004 t +0.05 (at 0.25 pt cost +0.024) | win 35.2 % | PF 1.01 | net $+486 | max drawdown $-7,445 | months in profit 45 % | worst day $-327 | avg stop 55.6 pts, 2.0 MNQ | median 35 min
+
+== Untuned baseline: all 20 levels, F0, V1 PD POC, stop 0.15 ATR, E1
+  PRE                    trades  169 | R -0.226 t -3.01 (at 0.25 pt cost -0.193) | win 47.9 % | PF 0.58 | net $-8,587 | max drawdown $-8,762 | months in profit 11 % | worst day $-267 | avg stop 30.4 pts, 3.7 MNQ | median 10 min
+  TUNE                   trades  246 | R -0.066 t -1.00 (at 0.25 pt cost -0.036) | win 54.1 % | PF 0.86 | net $-3,479 | max drawdown $-6,130 | months in profit 38 % | worst day $-265 | avg stop 35.2 pts, 3.3 MNQ | median 10 min
+  A                      trades  328 | R -0.025 t -0.44 (at 0.25 pt cost -0.003) | win 55.8 % | PF 0.93 | net $-2,148 | max drawdown $-4,223 | months in profit 59 % | worst day $-263 | avg stop 48.8 pts, 2.4 MNQ | median 10 min
+  B                      trades   33 | R -0.277 t -2.02 (at 0.25 pt cost -0.258) | win 51.5 % | PF 0.47 | net $-1,593 | max drawdown $-1,834 | months in profit 33 % | worst day $-251 | avg stop 53.4 pts, 1.8 MNQ | median 4 min
+
+== Each level alone under the locked cell's rules: TUNE vs unseen (trades, mean R)
+  PD high        TUNE  20 -0.106 | unseen  42 -0.157
+  PD low         TUNE  12 -0.231 | unseen  28 -0.292
+  PD close       TUNE  19 -0.547 | unseen  42 -0.481
+  PD POC         TUNE   0 +0.000 | unseen   0 +0.000
+  PD VAH         TUNE  28 -0.139 | unseen  51 +0.050
+  PD VAL    KEPT TUNE  17 +0.731 | unseen  42 -0.171
+  ON high   KEPT TUNE  32 +0.315 | unseen  57 -0.292
+  ON low    KEPT TUNE  21 +0.394 | unseen  42 -0.288
+  ON POC         TUNE  41 -0.518 | unseen  74 -0.047
+  ON VAH    KEPT TUNE  35 +0.162 | unseen  74 +0.079
+  ON VAL         TUNE  31 -0.006 | unseen  65 -0.130
+  PW high        TUNE  11 -0.221 | unseen  19 +0.545
+  PW low         TUNE   1 -1.030 | unseen  11 -0.211
+  VWAP      KEPT TUNE  40 +0.036 | unseen  82 -0.052
+  VWAP+1    KEPT TUNE  49 +0.250 | unseen 107 -0.003
+  VWAP-1         TUNE  43 -0.079 | unseen  76 -0.204
+  VWAP+2         TUNE  36 -0.020 | unseen  67 -0.440
+  VWAP-2         TUNE  31 -0.297 | unseen  60 +0.024
+  OR5 high  KEPT TUNE  46 +0.207 | unseen  98 +0.198
+  OR5 low   KEPT TUNE  40 +0.137 | unseen  78 +0.027
+  kept levels still positive on unseen data: 3 of 8
+
+== Random-minute control (same days, same direction rule, stop and exit; 300 draws): mean +0.013 R, 95th percentile +0.112 R · real +0.004 R beats 44 % of draws
+
+== Locked cell's price-only twin (flow rule off, same levels / VALUE / stop / exit) before the flow data
+  2010-19                trades 2264 | R -0.205 t -6.91 (at 0.25 pt cost -0.083) | win 33.6 % | PF 0.74 | net $-111,517 | max drawdown $-112,100 | months in profit 25 % | worst day $-378 | avg stop 10.6 pts, 14.7 MNQ | median 25 min
+  2020 → 2023-02         trades  763 | R -0.050 t -0.99 (at 0.25 pt cost -0.025) | win 33.6 % | PF 0.93 | net $-7,714 | max drawdown $-13,481 | months in profit 37 % | worst day $-280 | avg stop 47.2 pts, 2.6 MNQ | median 25 min
+
+VERDICT: FAIL — locked cell V1 PD POC · F1 absorb 10% · stop 0.20 ATR · E3 2R: TUNE 157 trades +0.277 R (t +2.39) → unseen 332 trades +0.004 R (t +0.05), PF 1.01 · 1 pooled t ≥ 2 no · 2 PRE and A both positive no · 3 beats 95 % of random minutes no · 4 PF ≥ 1.3 no

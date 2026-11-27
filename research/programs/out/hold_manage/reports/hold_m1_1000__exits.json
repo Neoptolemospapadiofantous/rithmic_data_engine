@@ -1,0 +1,173 @@
+{
+  "id": "hold_m1_1000__exits",
+  "name": "Thesis exits: Hold the 10:00 momentum to the close (ATR stop, break-even)",
+  "oos": {
+    "avg_pts": 18.45054369757318,
+    "base_avg_pts": 18.45054369757318,
+    "n": 468,
+    "pf": 1.9353284386865137,
+    "rule": "base"
+  },
+  "prop": {
+    "base_be_fee": 68325.6035714287
+  },
+  "quick": false,
+  "rules": [
+    {
+      "avg_pts": 15.266969984413212,
+      "be_fee": 52336.092681884766,
+      "pf": 2.043162594435731,
+      "rule": "vwap",
+      "timing_pct": 0.705,
+      "verdict": "FAIL: not better than base"
+    },
+    {
+      "avg_pts": 18.478836587861053,
+      "be_fee": 26901.60721206665,
+      "pf": 1.9381082179408147,
+      "rule": "open",
+      "timing_pct": 0.62,
+      "verdict": "FAIL: timing control"
+    },
+    {
+      "avg_pts": 17.736286607053543,
+      "be_fee": 12308.326791763306,
+      "pf": 1.9182905167166058,
+      "rule": "stall",
+      "timing_pct": 0.41,
+      "verdict": "FAIL: not better than base"
+    },
+    {
+      "avg_pts": 14.424326517643072,
+      "be_fee": 51357.14270019531,
+      "pf": 1.9777199986879976,
+      "rule": "vwap_stall",
+      "timing_pct": 0.61,
+      "verdict": "FAIL: not better than base"
+    },
+    {
+      "avg_pts": 15.266969984413212,
+      "be_fee": 52336.092681884766,
+      "pf": 2.043162594435731,
+      "rule": "vwap_run",
+      "timing_pct": 0.735,
+      "verdict": "FAIL: not better than base"
+    },
+    {
+      "avg_pts": 18.478836587861053,
+      "be_fee": 26901.60721206665,
+      "pf": 1.9381082179408147,
+      "rule": "open_run",
+      "timing_pct": 0.725,
+      "verdict": "FAIL: timing control"
+    },
+    {
+      "avg_pts": 12.523763714692532,
+      "be_fee": 8687.541076660156,
+      "pf": 1.845592453152012,
+      "rule": "trail_run",
+      "timing_pct": 0.225,
+      "verdict": "FAIL: not better than base"
+    },
+    {
+      "avg_pts": 17.43238130441079,
+      "be_fee": 12352.067859649658,
+      "pf": 1.8837139032486683,
+      "rule": "flow",
+      "timing_pct": 0.02,
+      "verdict": "FAIL: not better than base"
+    },
+    {
+      "avg_pts": 24.240260607156998,
+      "be_fee": 12381.6,
+      "pf": 1.9104646167384487,
+      "rule": "mext",
+      "timing_pct": 0.62,
+      "verdict": "FAIL: timing control"
+    },
+    {
+      "avg_pts": 14.677884615384615,
+      "be_fee": 21791.0,
+      "pf": 1.8809554344341135,
+      "rule": "mext_vwap_stall",
+      "timing_pct": 0.105,
+      "verdict": "FAIL: not better than base"
+    },
+    {
+      "avg_pts": 12.076469000588116,
+      "be_fee": 7792.632148742676,
+      "pf": 1.8049015800714663,
+      "rule": "trail_reg",
+      "timing_pct": 0.12,
+      "verdict": "FAIL: not better than base"
+    },
+    {
+      "avg_pts": 16.18729583371399,
+      "be_fee": 16344.300860404968,
+      "pf": 1.872083474574209,
+      "rule": "liq",
+      "timing_pct": 0.6,
+      "verdict": "FAIL: not better than base"
+    },
+    {
+      "avg_pts": 16.18729583371399,
+      "be_fee": 16344.300860404968,
+      "pf": 1.872083474574209,
+      "rule": "liq_run",
+      "timing_pct": 0.495,
+      "verdict": "FAIL: not better than base"
+    },
+    {
+      "avg_pts": 9.527672816545536,
+      "be_fee": 11883.503509521484,
+      "pf": 1.5183666834276683,
+      "rule": "orbt",
+      "timing_pct": 0.01,
+      "verdict": "FAIL: not better than base"
+    },
+    {
+      "avg_pts": 12.568101321530138,
+      "be_fee": 8729.041076660156,
+      "pf": 1.8485860856243908,
+      "rule": "trail_path",
+      "timing_pct": 0.66,
+      "verdict": "FAIL: not better than base"
+    }
+  ],
+  "seconds": 3.954090939,
+  "spec": {
+    "be_r": "b",
+    "checks": [
+      {
+        "at": "10:00",
+        "dir": "((er(1,45) >= 0.3) * sign(cl(1,1) - cl(1,46)) * ((cl(1,1) - cl(1,46)) * (px - vwap) > 0) * ((cl(1,1) - cl(1,46)) * (px - open) > 0))",
+        "when": "!rollwin && ((er(1,45) >= 0.3) * sign(cl(1,1) - cl(1,46)) * ((cl(1,1) - cl(1,46)) * (px - vwap) > 0) * ((cl(1,1) - cl(1,46)) * (px - open) > 0)) != 0"
+      }
+    ],
+    "confirm": "ES",
+    "control_pct": 0.99,
+    "control_seeds": 400,
+    "flat": "15:55",
+    "id": "hold_m1_1000",
+    "max_trades": 1,
+    "min_trades": 100,
+    "name": "Hold the 10:00 momentum to the close (ATR stop, break-even)",
+    "params": {
+      "b": [
+        0,
+        1
+      ],
+      "s": [
+        0.15,
+        0.25
+      ]
+    },
+    "stop": "s*atr",
+    "symbol": "NQ",
+    "target": "50",
+    "why": "Pre-registered 2026-11-12 (research/preregistered/2026-11-12_false_discovery_audit_and_hold.md H2): same side rule as scalp_m1_1000, hold to 15:55."
+  },
+  "spec_path": "research/programs/inputs_hold/hold_m1_1000.json",
+  "stage_reached": 0,
+  "verdict": "FAIL — no exit rule passes"
+}

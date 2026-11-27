@@ -1,0 +1,8 @@
+BTCUSDT zero-fee 0.02 % gap side: | 2020-22 -0.109 R/trade (n 292, 0.27/day, t -0.67) | 2023-26 -0.255 R/trade (n 493, 0.35/day, t -1.18) | 2020-26 -0.201 t -1.35 | target hit 14 % | median stop 0.14 % of price
+   weekdays +0.107 (n 622) weekends -1.377 (n 163) | both-sides run, trades on the side the gap run never took: -0.206 (n 768)
+BTCUSDT taker 0.12 %    gap side: | 2020-22 -0.985 R/trade (n 292, 0.27/day, t -5.01) | 2023-26 -2.429 R/trade (n 493, 0.35/day, t -3.57) | 2020-26 -1.892 t -4.36 | target hit 14 % | median stop 0.14 % of price
+   weekdays -0.713 (n 622) weekends -6.390 (n 163) | both-sides run, trades on the side the gap run never took: -2.144 (n 768)
+ETHUSDT zero-fee 0.02 % gap side: | 2020-22 +0.161 R/trade (n 266, 0.24/day, t +0.90) | 2023-26 +0.080 R/trade (n 402, 0.29/day, t +0.52) | 2020-26 +0.112 t +0.96 | target hit 17 % | median stop 0.21 % of price
+   weekdays +0.320 (n 529) weekends -0.677 (n 139) | both-sides run, trades on the side the gap run never took: +0.203 (n 648)
+ETHUSDT taker 0.12 %    gap side: | 2020-22 -0.314 R/trade (n 266, 0.24/day, t -1.73) | 2023-26 -0.629 R/trade (n 402, 0.29/day, t -3.99) | 2020-26 -0.503 t -4.22 | target hit 17 % | median stop 0.21 % of price
+   weekdays -0.192 (n 529) weekends -1.688 (n 139) | both-sides run, trades on the side the gap run never took: -0.435 (n 648)

@@ -1,0 +1,32 @@
+Test A — intraday direction, NQ, next 30 min, 22 decisions/day, walk-forward 2015-2026, cost 0.25 pt/trade
+rows 84,634; Kalman q,r=(1.0, 1.0)
+
+model                            n  net/tr   15-19   20-26  t(day)    AUC null95   win | top-decile:      n    net  15-19  20-26     t  PASS
+BASELINE move-since-open     60619   0.301  -0.155   0.654    1.54  0.514  0.504 0.497
+linreg                       60764   0.424  -0.101   0.831    2.15  0.502  0.503 0.495 |               6174   1.27   0.83   1.58  1.58  fail
+ma_ar                        60764   0.486  -0.086   0.930    2.75  0.503  0.503 0.491 |               6038  -0.05   0.74  -0.66 -0.05  fail
+kalman                       60763  -0.490  -0.131  -0.769   -3.05  0.496  0.504 0.488 |               5980  -0.89   0.48  -1.97 -1.00  fail
+markov                       60764  -0.235  -0.163  -0.292   -1.52  0.500  0.503 0.495 |               3971  -1.05  -0.38  -1.54 -2.03  fail
+pca                          60764   0.112  -0.063   0.247    0.65  0.504  0.504 0.505 |               5490   0.26   0.06   0.42  0.35  fail
+hmm                          60764  -0.008  -0.088   0.055   -0.04  0.503  0.504 0.502 |               4377  -0.27   0.08  -0.58 -0.31  fail
+trees                        60764   0.596  -0.113   1.147    3.39  0.507  0.504 0.505 |               5996   2.04   0.32   3.32  2.91  fail
+autoenc                      60764  -0.240  -0.210  -0.263   -1.38  0.499  0.504 0.504 |               5804  -0.82  -0.36  -1.21 -1.30  fail
+vae                          60764  -0.111  -0.119  -0.105   -0.57  0.500  0.504 0.510 |               6381   1.06   0.28   1.78  1.85  fail
+transformer                  60763  -0.254  -0.178  -0.313   -1.37  0.503  0.504 0.490 |               6855   0.14  -0.12   0.33  0.20  fail
+
+Leakage check (same model on day-shuffled labels; should be ~0 net, AUC ~0.5):
+  linreg       net -0.287  AUC 0.500  t -1.61
+  trees        net -0.173  AUC 0.502  t -0.97
+  transformer  net -0.391  AUC 0.498  t -2.32
+
+Correlation of scores with move-since-open (does the model just re-learn it?):
+  linreg       +0.313
+  ma_ar        +0.550
+  kalman       +0.301
+  markov       +0.134
+  pca          +0.207
+  hmm          +0.222
+  trees        +0.220
+  autoenc      +0.075
+  vae          +0.072
+  transformer  +0.112

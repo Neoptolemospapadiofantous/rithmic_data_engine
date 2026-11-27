@@ -1,0 +1,93 @@
+132 tests; FDR-significant in 2010-18: 39; REPLICATED (same sign, p ≤ 0.05 in 2019-22 AND 2023-26): 31
+
+--- DIRECTION ---
+--- TREND ---
+--- SIZE ---
+  ASIA     open below prior VAL (vs inside)       top − bottom: 2010-18 +0.075 (p 1e-06)  2019-22 +0.137 (p 4e-07)  2023-26 +0.154 (p 2e-06)
+  ASIA     open − prior POC (signed)              top − bottom: 2010-18 -0.054 (p 2e-03)  2019-22 -0.095 (p 2e-05)  2023-26 -0.095 (p 1e-04)
+  ASIA     |open − prior POC| distance            top − bottom: 2010-18 +0.077 (p 2e-07)  2019-22 +0.143 (p 6e-11)  2023-26 +0.087 (p 6e-05)
+  ASIA     prior value-area width                 top − bottom: 2010-18 +0.091 (p 7e-08)  2019-22 +0.119 (p 1e-07)  2023-26 +0.083 (p 2e-04)
+  ASIA     POC migration (prior vs day before)    top − bottom: 2010-18 -0.055 (p 1e-03)  2019-22 -0.070 (p 1e-03)  2023-26 -0.121 (p 4e-07)
+  ASIA     prior close location in value          top − bottom: 2010-18 -0.044 (p 4e-03)  2019-22 -0.074 (p 5e-04)  2023-26 -0.115 (p 1e-08)
+  LONDON   open below prior VAL (vs inside)       top − bottom: 2010-18 +0.067 (p 7e-05)  2019-22 +0.076 (p 5e-03)  2023-26 +0.111 (p 9e-05)
+  LONDON   open − prior POC (signed)              top − bottom: 2010-18 -0.094 (p 3e-10)  2019-22 -0.102 (p 2e-05)  2023-26 -0.078 (p 2e-03)
+  LONDON   |open − prior POC| distance            top − bottom: 2010-18 +0.075 (p 2e-07)  2019-22 +0.069 (p 3e-03)  2023-26 +0.098 (p 1e-04)
+  LONDON   prior value-area width                 top − bottom: 2010-18 +0.123 (p 1e-17)  2019-22 +0.157 (p 4e-10)  2023-26 +0.114 (p 8e-06)
+  LONDON   POC migration (prior vs day before)    top − bottom: 2010-18 -0.105 (p 4e-13)  2019-22 -0.114 (p 2e-06)  2023-26 -0.151 (p 1e-09)
+  LONDON   prior close location in value          top − bottom: 2010-18 -0.089 (p 3e-10)  2019-22 -0.075 (p 1e-03)  2023-26 -0.068 (p 3e-03)
+  NY OPEN  open below prior VAL (vs inside)       top − bottom: 2010-18 +0.119 (p 3e-11)  2019-22 +0.126 (p 4e-06)  2023-26 +0.109 (p 7e-04)
+  NY OPEN  open − prior POC (signed)              top − bottom: 2010-18 -0.120 (p 3e-13)  2019-22 -0.126 (p 3e-07)  2023-26 -0.092 (p 1e-03)
+  NY OPEN  |open − prior POC| distance            top − bottom: 2010-18 +0.114 (p 2e-11)  2019-22 +0.151 (p 1e-11)  2023-26 +0.117 (p 7e-05)
+  NY OPEN  prior value-area width                 top − bottom: 2010-18 +0.104 (p 1e-10)  2019-22 +0.184 (p 9e-14)  2023-26 +0.123 (p 1e-05)
+  NY OPEN  POC migration (prior vs day before)    top − bottom: 2010-18 -0.156 (p 2e-22)  2019-22 -0.092 (p 9e-05)  2023-26 -0.132 (p 9e-06)
+  NY OPEN  prior close location in value          top − bottom: 2010-18 -0.121 (p 2e-13)  2019-22 -0.067 (p 5e-03)  2023-26 -0.109 (p 1e-04)
+  MIDDAY   open below prior VAL (vs inside)       top − bottom: 2010-18 +0.152 (p 9e-19)  2019-22 +0.101 (p 1e-04)  2023-26 +0.070 (p 1e-02)
+  MIDDAY   open − prior POC (signed)              top − bottom: 2010-18 -0.201 (p 1e-30)  2019-22 -0.145 (p 2e-09)  2023-26 -0.094 (p 3e-04)
+  MIDDAY   |open − prior POC| distance            top − bottom: 2010-18 +0.100 (p 3e-09)  2019-22 +0.103 (p 5e-06)  2023-26 +0.090 (p 2e-04)
+  MIDDAY   prior value-area width                 top − bottom: 2010-18 +0.121 (p 2e-14)  2019-22 +0.147 (p 7e-09)  2023-26 +0.144 (p 4e-08)
+  MIDDAY   POC migration (prior vs day before)    top − bottom: 2010-18 -0.110 (p 3e-12)  2019-22 -0.067 (p 4e-03)  2023-26 -0.078 (p 2e-03)
+  MIDDAY   prior close location in value          top − bottom: 2010-18 -0.098 (p 7e-09)  2019-22 -0.054 (p 2e-02)  2023-26 -0.056 (p 2e-02)
+  MIDDAY   developing POC − session open          top − bottom: 2010-18 +0.111 (p 1e-10)  2019-22 +0.118 (p 1e-06)  2023-26 +0.085 (p 9e-04)
+  CLOSE    open above prior VAH (vs inside)       top − bottom: 2010-18 -0.075 (p 7e-08)  2019-22 -0.108 (p 2e-05)  2023-26 -0.084 (p 7e-03)
+  CLOSE    open − prior POC (signed)              top − bottom: 2010-18 -0.196 (p 2e-33)  2019-22 -0.145 (p 4e-11)  2023-26 -0.130 (p 9e-09)
+  CLOSE    prior value-area width                 top − bottom: 2010-18 +0.112 (p 2e-13)  2019-22 +0.111 (p 2e-06)  2023-26 +0.095 (p 3e-04)
+  CLOSE    POC migration (prior vs day before)    top − bottom: 2010-18 -0.122 (p 2e-14)  2019-22 -0.093 (p 4e-05)  2023-26 -0.112 (p 6e-05)
+  CLOSE    prior close location in value          top − bottom: 2010-18 -0.070 (p 2e-05)  2019-22 -0.061 (p 2e-03)  2023-26 -0.066 (p 6e-03)
+  CLOSE    developing POC − session open          top − bottom: 2010-18 +0.135 (p 2e-16)  2019-22 +0.086 (p 8e-05)  2023-26 +0.117 (p 2e-07)
+
+--- directional tests FDR-significant in 2010-18 that did NOT replicate ---
+  LONDON   prior value-area width                 2010-18 +0.055 (p 0.00)  2019-22 -0.034 (p 0.28)  2023-26 -0.007 (p 0.84)
+
+BEHAVIOUR TABLE (RTH session vs the prior full session's profile)
+== NQ
+  2010-18:
+    above VAH n 794: back in value 59 % (median 15 min), far edge after re-entry 42 % of re-entries (25 % of all; median 92 min), POC 41 %
+    below VAL n 536: back in value 68 % (median 12 min), far edge after re-entry 41 % of re-entries (28 % of all; median 94 min), POC 44 %
+    inside n 699: POC touched 80 % (median 4 min)
+  2019-22:
+    above VAH n 408: back in value 59 % (median 16 min), far edge after re-entry 42 % of re-entries (25 % of all; median 96 min), POC 43 %
+    below VAL n 271: back in value 62 % (median 12 min), far edge after re-entry 40 % of re-entries (25 % of all; median 106 min), POC 43 %
+    inside n 304: POC touched 81 % (median 3 min)
+  2023-26:
+    above VAH n 304: back in value 67 % (median 19 min), far edge after re-entry 44 % of re-entries (29 % of all; median 84 min), POC 46 %
+    below VAL n 226: back in value 64 % (median 16 min), far edge after re-entry 41 % of re-entries (27 % of all; median 83 min), POC 41 %
+    inside n 272: POC touched 75 % (median 4 min)
+  P(session ends inside prior value): ASIA 45/39/45 | LONDON 35/31/34 | NY OPEN 29/28/29 | MIDDAY 27/23/23 | CLOSE 24/20/21  (%, by era)
+== ES
+  2010-18:
+    above VAH n 810: back in value 56 % (median 20 min), far edge after re-entry 44 % of re-entries (25 % of all; median 98 min), POC 40 %
+    below VAL n 591: back in value 64 % (median 16 min), far edge after re-entry 40 % of re-entries (25 % of all; median 132 min), POC 40 %
+    inside n 666: POC touched 77 % (median 6 min)
+  2019-22:
+    above VAH n 408: back in value 51 % (median 23 min), far edge after re-entry 47 % of re-entries (24 % of all; median 119 min), POC 37 %
+    below VAL n 276: back in value 62 % (median 28 min), far edge after re-entry 42 % of re-entries (26 % of all; median 128 min), POC 38 %
+    inside n 299: POC touched 81 % (median 6 min)
+  2023-26:
+    above VAH n 312: back in value 65 % (median 18 min), far edge after re-entry 47 % of re-entries (30 % of all; median 130 min), POC 46 %
+    below VAL n 214: back in value 59 % (median 29 min), far edge after re-entry 43 % of re-entries (25 % of all; median 134 min), POC 37 %
+    inside n 277: POC touched 82 % (median 10 min)
+  P(session ends inside prior value): ASIA 44/37/48 | LONDON 32/30/34 | NY OPEN 31/28/30 | MIDDAY 27/24/24 | CLOSE 23/19/24  (%, by era)
+##### NQ
+  NQ e=0.05 tgt=poc: n 2535 (149/yr) net R/trade -0.091 t -5.19 PF 0.77 win 59% | -7.7 pts/trade at today's size | 2010-18 -0.151 (n 1341) 2019-22 -0.048 (n 641) 2023-26 +0.006 (n 553)
+      fake-level control net R/trade -0.125 (n 4816); real − fake per session +0.0188 R, p 0.0828
+  NQ e=0.05 tgt=far: n 2808 (165/yr) net R/trade -0.098 t -4.26 PF 0.82 win 45% | -9.2 pts/trade at today's size | 2010-18 -0.174 (n 1497) 2019-22 -0.019 (n 705) 2023-26 -0.001 (n 606)
+      fake-level control net R/trade -0.115 (n 5352); real − fake per session +0.0089 R, p 0.3240
+  NQ e=0.15 tgt=poc: n 1939 (114/yr) net R/trade -0.047 t -2.97 PF 0.84 win 64% | -6.2 pts/trade at today's size | 2010-18 -0.090 (n 1030) 2019-22 -0.024 (n 485) 2023-26 +0.029 (n 424)
+      fake-level control net R/trade -0.083 (n 3638); real − fake per session +0.0156 R, p 0.0540
+  NQ e=0.15 tgt=far: n 2112 (124/yr) net R/trade -0.037 t -1.80 PF 0.91 win 51% | -5.2 pts/trade at today's size | 2010-18 -0.085 (n 1123) 2019-22 +0.001 (n 532) 2023-26 +0.034 (n 457)
+      fake-level control net R/trade -0.077 (n 3971); real − fake per session +0.0194 R, p 0.0640
+  NQ e=0.05 tgt=r1 : n 2640 (155/yr) net R/trade -0.087 t -4.84 PF 0.82 win 49% | -11.1 pts/trade at today's size | 2010-18 -0.147 (n 1408) 2019-22 -0.072 (n 666) 2023-26 +0.044 (n 566)
+  NQ e=0.15 tgt=r1 : n 2043 (120/yr) net R/trade -0.061 t -3.17 PF 0.86 win 48% | -11.2 pts/trade at today's size | 2010-18 -0.111 (n 1084) 2019-22 -0.041 (n 522) 2023-26 +0.040 (n 437)
+##### ES
+  ES e=0.05 tgt=poc: n 2519 (148/yr) net R/trade -0.094 t -4.91 PF 0.78 win 56% | -7.9 pts/trade at today's size | 2010-18 -0.147 (n 1357) 2019-22 -0.044 (n 602) 2023-26 -0.019 (n 560)
+  ES e=0.05 tgt=far: n 2748 (162/yr) net R/trade -0.094 t -3.86 PF 0.84 win 45% | -8.2 pts/trade at today's size | 2010-18 -0.163 (n 1480) 2019-22 -0.004 (n 660) 2023-26 -0.022 (n 608)
+  ES e=0.15 tgt=poc: n 1857 (109/yr) net R/trade -0.046 t -2.68 PF 0.85 win 61% | -6.8 pts/trade at today's size | 2010-18 -0.055 (n 1011) 2019-22 -0.052 (n 454) 2023-26 -0.018 (n 392)
+  ES e=0.15 tgt=far: n 2011 (118/yr) net R/trade -0.055 t -2.46 PF 0.88 win 50% | -8.1 pts/trade at today's size | 2010-18 -0.067 (n 1100) 2019-22 -0.020 (n 488) 2023-26 -0.066 (n 423)
+  ES e=0.05 tgt=r1 : n 2596 (153/yr) net R/trade -0.084 t -4.58 PF 0.83 win 50% | -7.2 pts/trade at today's size | 2010-18 -0.131 (n 1393) 2019-22 -0.027 (n 628) 2023-26 -0.035 (n 575)
+  ES e=0.15 tgt=r1 : n 1962 (115/yr) net R/trade -0.048 t -2.42 PF 0.89 win 50% | -6.2 pts/trade at today's size | 2010-18 -0.054 (n 1072) 2019-22 -0.041 (n 480) 2023-26 -0.040 (n 410)
+
+VERDICT (NQ cells; ES confirmation = ES 2019-26 net R > 0)
+  e=0.05 tgt=poc: FAIL (eras [np.float64(-0.151), np.float64(-0.048), np.float64(0.006)], t -5.19, PF 0.77, 149/yr, control p 0.0828, ES 2019-26 -0.032)
+  e=0.05 tgt=far: FAIL (eras [np.float64(-0.174), np.float64(-0.019), np.float64(-0.001)], t -4.26, PF 0.82, 165/yr, control p 0.3240, ES 2019-26 -0.013)
+  e=0.15 tgt=poc: FAIL (eras [np.float64(-0.09), np.float64(-0.024), np.float64(0.029)], t -2.97, PF 0.84, 114/yr, control p 0.0540, ES 2019-26 -0.036)
+  e=0.15 tgt=far: FAIL (eras [np.float64(-0.085), np.float64(0.001), np.float64(0.034)], t -1.80, PF 0.91, 124/yr, control p 0.0640, ES 2019-26 -0.042)

@@ -1,0 +1,24 @@
+== T1 index-rebalance close (third Friday of Mar/Jun/Sep/Dec)
+  NQ: 0 quarterly third Fridays with ≥ 350 RTH bars in the cache (of ~65 in 2010-26) → NOT TESTABLE.
+  ES: 0 quarterly third Fridays with ≥ 350 RTH bars in the cache (of ~65 in 2010-26) → NOT TESTABLE.
+  The caches are Databento NQ.c.0 / ES.c.0 (calendar roll keeps the expiring contract to the Sunday after expiry; it stops at
+  09:30 on expiry Friday). Needs the next contract (NQ.c.1 / volume roll) for those days — the collector has only 2026-09-18.
+
+== T2 VIX expiration Wednesday (Wednesday 30 days before the next month's SPX third Friday; CBOE VIX contract specifications)
+  trade 10:00 → 11:30 with (a) CONTINUE = sign of 09:30→10:00, (b) REVERSE = against it; pts per trade net of cost; vs other Wednesdays
+  NQ: 189 VIX-expiry sessions
+    CONTINUE 2010-17: n  88   +2.18 pts t +1.64 | other Wed  +0.49 (n 285) || 2018-26: n 100   +3.33 pts t +0.42 | other Wed  +4.63 (n 328) || 2010-26: n 188   +2.80 pts t +0.66 | other Wed  +2.70 (n 613)
+    REVERSE  2010-17: n  88   -2.68 pts t -2.01 | other Wed  -0.99 (n 285) || 2018-26: n 100   -3.83 pts t -0.48 | other Wed  -5.13 (n 328) || 2010-26: n 188   -3.30 pts t -0.77 | other Wed  -3.20 (n 613)
+    range 09:30-11:30 / ATR: VIX-expiry 0.636 vs other Wed 0.710
+  ES: 190 VIX-expiry sessions
+    CONTINUE 2010-17: n  86   +0.32 pts t +0.65 | other Wed  +0.17 (n 290) || 2018-26: n 100   -1.76 pts t -1.08 | other Wed  +0.53 (n 321) || 2010-26: n 186   -0.80 pts t -0.88 | other Wed  +0.36 (n 611)
+    REVERSE  2010-17: n  86   -0.52 pts t -1.06 | other Wed  -0.37 (n 290) || 2018-26: n 100   +1.56 pts t +0.96 | other Wed  -0.73 (n 321) || 2010-26: n 186   +0.60 pts t +0.66 | other Wed  -0.56 (n 611)
+    range 09:30-11:30 / ATR: VIX-expiry 0.589 vs other Wed 0.663
+
+== T3 NQ vs ES intraday spread: z = s / sd(same minute, prior 20 sessions); 1 NQ-equivalent (10 MNQ) vs β-dollar MES; cost both legs
+  Z 2.0 MEAN-REV  2010-19: n  2316 $ -13.88/tr t -5.09 ctl90 $-25.15 || 2020-26: n  1102 $ -26.56/tr t -1.43 ctl90 $-65.06 || 2025-26: n   202 $ -11.55/tr t -0.21 ctl90 $-70.97
+  Z 2.0 MOMENTUM  2010-19: n  2316 $  -4.73/tr t -1.74 ctl90 $+13.19 || 2020-26: n  1102 $  +1.05/tr t +0.06 ctl90 $+75.45 || 2025-26: n   202 $ -15.92/tr t -0.29 ctl90 $+130.57
+  Z 2.5 MEAN-REV  2010-19: n  2021 $ -13.61/tr t -5.69 ctl90 $-26.86 || 2020-26: n   929 $ -16.59/tr t -0.97 ctl90 $-66.89 || 2025-26: n   167 $  +8.23/tr t +0.16 ctl90 $-45.40
+  Z 2.5 MOMENTUM  2010-19: n  2021 $  -5.01/tr t -2.09 ctl90 $+14.96 || 2020-26: n   929 $  -8.78/tr t -0.51 ctl90 $+81.77 || 2025-26: n   167 $ -35.62/tr t -0.69 ctl90 $+129.17
+
+PASS rules: see the pre-registration. T3 control = same count of entries per session at random 09:45-15:00 closes, same side rule + exits.

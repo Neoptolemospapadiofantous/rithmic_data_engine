@@ -1,0 +1,36 @@
+
+== M1_gold_pathdir: 12 variants | WF 2010-24 n 1020 (68/yr) WR 44.6% avg $-4.15/micro PF 0.85 net $-4231 | avgR -0.069, net/1R -0.063 | yrs+ 4/15 worst 2022 $-1050
+   by year: 10:-210 11:-928 12:-600 13:+0 14:-179 15:+130 16:-915 17:-261 18:+125 19:-584 20:-351 21:-410 22:-1050 23:+311 24:+690
+   corr with NQ pair: both-traded days -0.019 (n 159), daily zero-filled -0.006
+   controls: rand-dir p=0.623 (mean $-3539), other-day p=0.713 (mean $-2891) | WF gates FAIL
+
+== M2_silver_pathdir: 12 variants | WF 2010-24 n 884 (59/yr) WR 44.6% avg $-8.42/micro PF 0.90 net $-7443 | avgR -0.053, net/1R -0.042 | yrs+ 3/15 worst 2024 $-1904
+   by year: 10:-507 11:+2729 12:-1700 13:-1377 14:+276 15:-1537 16:-314 17:+0 18:-96 19:+0 20:-1119 21:-285 22:-1872 23:+264 24:-1904
+   corr with NQ pair: both-traded days -0.101 (n 171), daily zero-filled -0.021
+   controls: rand-dir p=0.343 (mean $-9930), other-day p=0.530 (mean $-7344) | WF gates FAIL
+
+== M3_gold_pmfix: 16 variants | WF 2010-24 n 1386 (92/yr) WR 44.5% avg $-2.50/micro PF 0.91 net $-3470 | avgR -0.054, net/1R -0.046 | yrs+ 4/15 worst 2024 $-1258
+   by year: 10:-32 11:-175 12:-249 13:+783 14:-451 15:-288 16:-650 17:-752 18:-163 19:+448 20:+670 21:-720 22:+1 23:-635 24:-1258
+   corr with NQ pair: both-traded days -0.084 (n 246), daily zero-filled -0.020
+   controls: rand-dir p=0.347 (mean $-4241), other-day p=0.330 (mean $-4307) | WF gates FAIL
+
+== M4_gold_amfix: 16 variants | WF 2010-24 n 557 (37/yr) WR 40.9% avg $-1.41/micro PF 0.96 net $-784 | avgR -0.048, net/1R -0.025 | yrs+ 5/15 worst 2020 $-599
+   by year: 10:-65 11:+751 12:-506 13:-407 14:+297 15:-207 16:+140 17:-139 18:-58 19:-73 20:-599 21:+38 22:+651 23:-68 24:-539
+   corr with NQ pair: both-traded days -0.253 (n 112), daily zero-filled -0.044
+   controls: rand-dir p=0.127 (mean $-2714), other-day p=0.303 (mean $-1714) | WF gates FAIL
+
+== M5_gold_onbreak: 8 variants | WF 2010-24 n 1023 (68/yr) WR 40.9% avg $-6.52/micro PF 0.82 net $-6673 | avgR -0.101, net/1R -0.087 | yrs+ 2/15 worst 2012 $-1466
+   by year: 10:-651 11:-275 12:-1466 13:-723 14:-930 15:-633 16:-840 17:+0 18:-270 19:-211 20:+152 21:-195 22:-339 23:-1082 24:+790
+   corr with NQ pair: both-traded days +0.059 (n 182), daily zero-filled +0.007
+   controls: rand-dir p=0.973 (mean $-1448), other-day p=0.913 (mean $-3632) | WF gates FAIL
+
+== M6_gold_onfade: 8 variants | WF 2010-24 n 1034 (69/yr) WR 45.5% avg $-4.17/micro PF 0.89 net $-4309 | avgR -0.059, net/1R -0.044 | yrs+ 4/15 worst 2013 $-1671
+   by year: 10:+378 11:-131 12:+72 13:-1671 14:-255 15:-258 16:-381 17:-338 18:+0 19:-160 20:-1497 21:+1365 22:-444 23:+537 24:-1525
+   corr with NQ pair: both-traded days -0.043 (n 173), daily zero-filled -0.010
+   controls: rand-dir p=0.690 (mean $-2603), other-day p=0.637 (mean $-3270) | WF gates FAIL
+
+== M7_gold_silverdiv: 8 variants | WF 2010-24 n 63 (4/yr) WR 33.3% avg $-22.84/micro PF 0.40 net $-1439 | avgR -0.285, net/1R -0.352 | yrs+ 3/15 worst 2024 $-417
+   by year: 10:+2 11:-128 12:+0 13:-78 14:-40 15:+52 16:+43 17:-106 18:-11 19:-107 20:-94 21:-285 22:-137 23:-134 24:-417
+   corr with NQ pair: both-traded days -0.008 (n 11), daily zero-filled -0.005
+   controls: rand-dir p=0.997 (mean $-241), other-day p=0.987 (mean $-237) | WF gates FAIL
+11.59 s 683588 KB

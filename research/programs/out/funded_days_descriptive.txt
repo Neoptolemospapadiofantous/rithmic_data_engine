@@ -1,0 +1,18 @@
+## backtest as is
+  2019-24 Book M (funded leg = gor)  trades on  41% of days | ≥ $150 days 24.1% of days (1.21/week → 5 in ~4 weeks) | red days 15.5% | median red $-439
+  2019-24 cascade (eval leg)         trades on  67% of days | ≥ $150 days 27.0% of days (1.35/week → 5 in ~4 weeks) | red days 38.8% | median red $-473
+  2019-24 Book M (eval leg)          trades on  76% of days | ≥ $150 days 34.6% of days (1.73/week → 5 in ~3 weeks) | red days 38.8% | median red $-475
+  2019-24 flags $130                 trades on  25% of days | ≥ $150 days  7.3% of days (0.36/week → 5 in ~14 weeks) | red days 17.9% | median red $-161
+  2025-26 Book M (funded leg = gor)  trades on  39% of days | ≥ $150 days 22.1% of days (1.11/week → 5 in ~5 weeks) | red days 15.9% | median red $-437
+  2025-26 cascade (eval leg)         trades on  62% of days | ≥ $150 days 23.3% of days (1.17/week → 5 in ~4 weeks) | red days 36.3% | median red $-471
+  2025-26 Book M (eval leg)          trades on  68% of days | ≥ $150 days 30.4% of days (1.52/week → 5 in ~3 weeks) | red days 35.4% | median red $-472
+  2025-26 flags $130                 trades on  25% of days | ≥ $150 days  5.9% of days (0.29/week → 5 in ~17 weeks) | red days 19.2% | median red $-152
+## edge kept 50 %
+  2019-24 Book M (funded leg = gor)  trades on  41% of days | ≥ $150 days 24.1% of days (1.20/week → 5 in ~4 weeks) | red days 15.6% | median red $-452
+  2019-24 cascade (eval leg)         trades on  67% of days | ≥ $150 days 25.7% of days (1.29/week → 5 in ~4 weeks) | red days 39.3% | median red $-473
+  2019-24 Book M (eval leg)          trades on  76% of days | ≥ $150 days 33.2% of days (1.66/week → 5 in ~3 weeks) | red days 39.5% | median red $-515
+  2019-24 flags $130                 trades on  25% of days | ≥ $150 days  7.3% of days (0.36/week → 5 in ~14 weeks) | red days 17.9% | median red $-161
+  2025-26 Book M (funded leg = gor)  trades on  39% of days | ≥ $150 days 22.1% of days (1.11/week → 5 in ~5 weeks) | red days 16.2% | median red $-450
+  2025-26 cascade (eval leg)         trades on  62% of days | ≥ $150 days 22.7% of days (1.14/week → 5 in ~4 weeks) | red days 36.6% | median red $-498
+  2025-26 Book M (eval leg)          trades on  68% of days | ≥ $150 days 28.6% of days (1.43/week → 5 in ~3 weeks) | red days 37.2% | median red $-500
+  2025-26 flags $130                 trades on  25% of days | ≥ $150 days  5.9% of days (0.29/week → 5 in ~17 weeks) | red days 19.2% | median red $-152

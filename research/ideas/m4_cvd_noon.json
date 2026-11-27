@@ -1,0 +1,27 @@
+{
+ "id": "m4_cvd_noon",
+ "name": "Morning cumulative aggressor imbalance at 11:30 predicts the rest of the day (follow)",
+ "why": "Large institutions work orders over the day; a one-sided morning aggressor imbalance is the visible part of an unfinished parent order (early-day order imbalance predicts rest-of-day returns, KAIST KOSPI 200 study; Jin et al. order-flow imbalance forecasts). Pre-registered 2026-11-02 (research/preregistered/2026-11-02_mass_microstructure.md) before any run.",
+ "params": {
+  "x": [
+   0.0134,
+   0.024
+  ]
+ },
+ "from": "2023-03-01",
+ "train_months": 6,
+ "min_trades": 60,
+ "checks": [
+  {
+   "at": "11:30",
+   "when": "flow && abs(cdelta) >= x*cvol",
+   "dir": "sign(cdelta)"
+  }
+ ],
+ "stop": "0.5*atr",
+ "target": "0",
+ "flat": "15:55",
+ "symbol": "NQ",
+ "confirm": "ES",
+ "to": "2024-12-31"
+}

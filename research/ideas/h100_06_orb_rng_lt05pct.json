@@ -1,0 +1,27 @@
+{
+ "id": "h100_06_orb_rng_lt05pct",
+ "name": "ORB 5/15/30, 1R, skipped when the range > 0.5 % of price",
+ "why": "The opening range is where overnight and opening-auction orders settle; a close beyond it means one side's resting orders are used up and the stops parked beyond the range add fuel in the break's direction. Pasted hypothesis list 2026-11-03, pre-registered research/preregistered/2026-11-03_h100_opening_range.md (H6).",
+ "symbol": "NQ",
+ "confirm": "ES",
+ "to": "2024-12-31",
+ "params": {
+  "m": [
+   5,
+   15,
+   30
+  ]
+ },
+ "scan": {
+  "tf": 1,
+  "from": "09:35",
+  "to": "12:00",
+  "when": "((cl(1,1) > rhi(m)) || (cl(1,1) < rlo(m))) && (rhi(m) - rlo(m)) <= 0.005 * open",
+  "dir": "((cl(1,1) > rhi(m)) - (cl(1,1) < rlo(m)))"
+ },
+ "max_trades": 1,
+ "stop": "max(0.05*atr, (cl(1,1) > rhi(m)) * (px - rlo(m)) + (cl(1,1) < rlo(m)) * (rhi(m) - px))",
+ "target": "1",
+ "flat": "15:55",
+ "min_trades": 100
+}

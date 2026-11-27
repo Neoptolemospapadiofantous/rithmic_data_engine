@@ -1,0 +1,30 @@
+{
+ "id": "h100_58_fomc_second",
+ "name": "FOMC: after the 14:00 spike (14:00-14:05) reverses back through the 14:00 price, trade the second move (item 58)",
+ "why": "Algorithms and headline traders take the first move on the statement; when the press conference / digestion reverses it they are trapped and the second move runs as they exit. Pre-registered 2026-11-03 (research/preregistered/2026-11-03_h100_time_of_day.md).",
+ "symbol": "NQ",
+ "confirm": "ES",
+ "to": "2024-12-31",
+ "params": {
+  "k": [
+   0.05,
+   0.1
+  ],
+  "rr": [
+   0,
+   2
+  ]
+ },
+ "scan": {
+  "tf": 1,
+  "from": "14:06",
+  "to": "15:00",
+  "when": "fomc && abs(at(14,5) - at(14,0)) >= k*atr && sign(px - at(14,0)) == -sign(at(14,5) - at(14,0))",
+  "dir": "-sign(at(14,5) - at(14,0))"
+ },
+ "max_trades": 1,
+ "stop": "0.3*atr",
+ "target": "rr",
+ "flat": "15:55",
+ "min_trades": 60
+}

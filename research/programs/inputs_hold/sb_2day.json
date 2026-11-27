@@ -1,0 +1,24 @@
+{
+ "id": "sb_2day",
+ "name": "ICT Silver Bullet, 10:00-11:00 and 14:00-15:00, max 2 a day",
+ "why": "Pre-registered 2026-11-12 (research/preregistered/2026-11-12_silver_bullet_2day.md).",
+ "symbol": "NQ",
+ "confirm": "ES",
+ "params": {
+  "g": [
+   1,
+   5
+  ]
+ },
+ "scan": {
+  "tf": 1,
+  "from": "10:00",
+  "to": "14:59",
+  "when": "((t >= 600 && t <= 659) || (t >= 840 && t <= 899)) && (!rollwin && ((lo_since(9,30) < onl && px <= fvgt(g) && px > fvgb(g) && lag(g, fvgt(g)) == fvgt(g)) || (hi_since(9,30) > onh && px >= fvgbs(g) && px < fvgts(g) && lag(g, fvgbs(g)) == fvgbs(g))))",
+  "dir": "(lo_since(9,30) < onl && px <= fvgt(g) && px > fvgb(g)) - (hi_since(9,30) > onh && px >= fvgbs(g) && px < fvgts(g))"
+ },
+ "stop": "0.25*atr",
+ "target": "2",
+ "flat": "15:55",
+ "max_trades": 2
+}

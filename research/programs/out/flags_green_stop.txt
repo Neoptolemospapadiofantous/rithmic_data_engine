@@ -1,0 +1,55 @@
+per trading day with a flag, 3 MNQ, $ net: mean / % green days / flags a day / days a year
+  trail         H1 ALL    | 2011-18 $ +18.3  45% 1.56   75/yr | 2019-24 $ +12.0  46% 1.58   76/yr | 2025-26 $ +43.1  49% 1.52   47/yr  ← positive all periods
+  trail         H1 FIRST  | 2011-18 $  +6.1  45% 1.00   75/yr | 2019-24 $  +8.7  46% 1.00   76/yr | 2025-26 $ +36.1  49% 1.00   47/yr  ← positive all periods
+  trail         H1 GREEN2 | 2011-18 $  +5.5  50% 1.20   75/yr | 2019-24 $  +7.9  52% 1.20   76/yr | 2025-26 $ +36.8  52% 1.18   47/yr  ← positive all periods
+  trail         H1 GREEN3 | 2011-18 $  +8.8  51% 1.26   75/yr | 2019-24 $  +7.7  52% 1.24   76/yr | 2025-26 $ +41.1  54% 1.22   47/yr  ← positive all periods
+  trail         H2 ALL    | 2011-18 $  -4.3  42% 1.75   86/yr | 2019-24 $ +23.1  49% 1.79   85/yr | 2025-26 $ -32.4  40% 1.61   54/yr
+  trail         H2 FIRST  | 2011-18 $  +3.3  43% 1.00   86/yr | 2019-24 $ +23.5  49% 1.00   85/yr | 2025-26 $ -33.8  40% 1.00   54/yr
+  trail         H2 GREEN2 | 2011-18 $  +3.2  49% 1.29   86/yr | 2019-24 $ +18.1  55% 1.25   85/yr | 2025-26 $ -15.3  50% 1.26   54/yr
+  trail         H2 GREEN3 | 2011-18 $  +1.7  50% 1.36   86/yr | 2019-24 $ +17.2  56% 1.35   85/yr | 2025-26 $ -16.3  51% 1.31   54/yr
+  measured move H1 ALL    | 2011-18 $ +46.1  24% 1.32   75/yr | 2019-24 $ +67.5  26% 1.30   76/yr | 2025-26 $ +43.7  22% 1.33   47/yr  ← positive all periods
+  measured move H1 FIRST  | 2011-18 $ +26.4  18% 1.00   75/yr | 2019-24 $ +48.9  20% 1.00   76/yr | 2025-26 $ +66.2  19% 1.00   47/yr  ← positive all periods
+  measured move H1 GREEN2 | 2011-18 $ +34.3  22% 1.24   75/yr | 2019-24 $ +62.8  25% 1.24   76/yr | 2025-26 $ +50.5  21% 1.22   47/yr  ← positive all periods
+  measured move H1 GREEN3 | 2011-18 $ +44.0  24% 1.29   75/yr | 2019-24 $ +69.1  26% 1.28   76/yr | 2025-26 $ +54.3  22% 1.26   47/yr  ← positive all periods
+  measured move H2 ALL    | 2011-18 $ +21.9  26% 1.41   85/yr | 2019-24 $ +48.3  25% 1.44   84/yr | 2025-26 $  -7.6  24% 1.42   52/yr
+  measured move H2 FIRST  | 2011-18 $  +4.6  17% 1.00   85/yr | 2019-24 $ +32.8  18% 1.00   84/yr | 2025-26 $ -50.2  12% 1.00   52/yr
+  measured move H2 GREEN2 | 2011-18 $ +15.4  24% 1.32   85/yr | 2019-24 $ +39.7  24% 1.32   84/yr | 2025-26 $ -18.2  23% 1.34   52/yr
+  measured move H2 GREEN3 | 2011-18 $ +17.9  25% 1.38   85/yr | 2019-24 $ +44.0  25% 1.40   84/yr | 2025-26 $  -9.7  24% 1.40   52/yr
+
+cells taken to the account test (positive in all periods, top 2 per window by 2019-24): [('H1', 'measured move', 'GREEN3'), ('H1', 'measured move', 'ALL')]
+
+######## edge kept 50 %
+== 2019-24 (125 starts)
+  2 × M (plan)                                         any paid ≤2/≤3/≤6 mo  17/ 36/ 63  none  26  net mean $ +1208 median $  +621  accts paid 1.37
+  2 × H1 measured move GREEN3, funded same             any paid ≤2/≤3/≤6 mo   0/  2/ 24  none  34  net mean $  +708 median $  +704  accts paid 1.26
+  2 × H1 measured move GREEN3, funded gap retest       any paid ≤2/≤3/≤6 mo   2/  5/ 16  none  43  net mean $  +756 median $  +245  accts paid 1.03
+  M + H1 measured move GREEN3                          any paid ≤2/≤3/≤6 mo  18/ 38/ 61  none  18  net mean $  +990 median $  +633  accts paid 1.19
+  2 × H1 measured move ALL, funded same                any paid ≤2/≤3/≤6 mo   0/  2/ 23  none  34  net mean $  +762 median $  +708  accts paid 1.26
+  2 × H1 measured move ALL, funded gap retest          any paid ≤2/≤3/≤6 mo   2/  5/ 16  none  42  net mean $  +781 median $  +314  accts paid 1.02
+  M + H1 measured move ALL                             any paid ≤2/≤3/≤6 mo  18/ 38/ 61  none  19  net mean $ +1015 median $  +675  accts paid 1.19
+== 2025-26 (21 starts)
+  2 × M (plan)                                         any paid ≤2/≤3/≤6 mo  38/ 43/ 81  none  19  net mean $ +1540 median $  +722  accts paid 1.52
+  2 × H1 measured move GREEN3, funded same             any paid ≤2/≤3/≤6 mo   0/  0/  0  none 100  net mean $  -224 median $  -181  accts paid 0.00
+  2 × H1 measured move GREEN3, funded gap retest       any paid ≤2/≤3/≤6 mo  10/ 29/ 29  none  71  net mean $  +262 median $  -181  accts paid 0.38
+  M + H1 measured move GREEN3                          any paid ≤2/≤3/≤6 mo  38/ 43/ 76  none  24  net mean $  +942 median $  +225  accts paid 0.95
+  2 × H1 measured move ALL, funded same                any paid ≤2/≤3/≤6 mo   0/  0/  0  none 100  net mean $  -224 median $  -181  accts paid 0.00
+  2 × H1 measured move ALL, funded gap retest          any paid ≤2/≤3/≤6 mo  10/ 19/ 19  none  81  net mean $   +29 median $  -181  accts paid 0.19
+  M + H1 measured move ALL                             any paid ≤2/≤3/≤6 mo  38/ 43/ 76  none  24  net mean $  +826 median $  +225  accts paid 0.86
+
+######## edge kept 0 %  (zero-edge control)
+== 2019-24 (125 starts)
+  2 × M (plan)                                         any paid ≤2/≤3/≤6 mo  10/ 20/ 33  none  58  net mean $  +297 median $  -361  accts paid 0.73
+  2 × H1 measured move GREEN3, funded same             any paid ≤2/≤3/≤6 mo   0/  0/  5  none  82  net mean $   -32 median $  -271  accts paid 0.33
+  2 × H1 measured move GREEN3, funded gap retest       any paid ≤2/≤3/≤6 mo   0/  2/  9  none  81  net mean $  +210 median $  -361  accts paid 0.34
+  M + H1 measured move GREEN3                          any paid ≤2/≤3/≤6 mo   8/ 18/ 31  none  54  net mean $  +256 median $  -271  accts paid 0.52
+  2 × H1 measured move ALL, funded same                any paid ≤2/≤3/≤6 mo   0/  0/  5  none  82  net mean $   -58 median $  -271  accts paid 0.33
+  2 × H1 measured move ALL, funded gap retest          any paid ≤2/≤3/≤6 mo   0/  2/  9  none  81  net mean $  +224 median $  -271  accts paid 0.34
+  M + H1 measured move ALL                             any paid ≤2/≤3/≤6 mo   8/ 18/ 31  none  54  net mean $  +263 median $  -271  accts paid 0.52
+== 2025-26 (21 starts)
+  2 × M (plan)                                         any paid ≤2/≤3/≤6 mo  33/ 38/ 38  none  62  net mean $  +929 median $  -361  accts paid 0.71
+  2 × H1 measured move GREEN3, funded same             any paid ≤2/≤3/≤6 mo   0/  0/  0  none 100  net mean $  -232 median $  -181  accts paid 0.00
+  2 × H1 measured move GREEN3, funded gap retest       any paid ≤2/≤3/≤6 mo  10/ 24/ 24  none  76  net mean $  +110 median $  -181  accts paid 0.29
+  M + H1 measured move GREEN3                          any paid ≤2/≤3/≤6 mo  33/ 38/ 38  none  62  net mean $  +570 median $  -271  accts paid 0.52
+  2 × H1 measured move ALL, funded same                any paid ≤2/≤3/≤6 mo   0/  0/  0  none 100  net mean $  -232 median $  -181  accts paid 0.00
+  2 × H1 measured move ALL, funded gap retest          any paid ≤2/≤3/≤6 mo  10/ 10/ 10  none  90  net mean $  -112 median $  -181  accts paid 0.10
+  M + H1 measured move ALL                             any paid ≤2/≤3/≤6 mo  33/ 38/ 38  none  62  net mean $  +460 median $  -271  accts paid 0.43

@@ -1,0 +1,14 @@
+halfday_gap.py — research/preregistered/2026-11-10_halfday_gap.md. Read-only.
+
+== NQ: 101 sessions after a half-day; gap side differs F vs H on 30 (30 %)
+  all           n 101 | open→15:55 in gap dir (ATR): F +0.040  H +0.099 | ORB15 gap side (ATR, net): F +0.030  H +0.046 | arm F $/day (built with F) +130 on 57 days
+  sides differ  n  30 | open→15:55 in gap dir (ATR): F -0.098  H +0.098 | ORB15 gap side (ATR, net): F -0.053  H +0.003 | arm F $/day (built with F) +62 on 18 days
+  sides agree   n  71 | open→15:55 in gap dir (ATR): F +0.099  H +0.099 | ORB15 gap side (ATR, net): F +0.065  H +0.065 | arm F $/day (built with F) +161 on 39 days
+  sessions where the sides differ: 20110118 F-1/H+1 retF -1.26, 20110705 F+1/H-1 retF +0.21, 20120221 F+1/H-1 retF +0.08, 20120705 F+1/H-1 retF +0.18, 20121126 F+1/H-1 retF +0.39, 20121226 F-1/H+1 retF +0.67, 20140707 F+1/H-1 retF -0.33, 20141201 F+1/H-1 retF -1.09, 20150217 F-1/H+1 retF -0.00, 20160216 F+1/H-1 retF +0.25, 20160531 F+1/H-1 retF +0.12, 20161128 F+1/H-1 retF -0.06, 20170221 F+1/H-1 retF +0.57, 20170705 F-1/H+1 retF -0.51, 20171127 F+1/H-1 retF +0.04, 20180705 F-1/H+1 retF -0.44, 20181226 F-1/H+1 retF -1.53, 20190705 F+1/H-1 retF +0.29, 20190903 F-1/H+1 retF +0.13, 20201130 F+1/H-1 retF -0.06, 20210216 F+1/H-1 retF -0.36, 20210907 F+1/H-1 retF +0.16, 20211129 F-1/H+1 retF -0.82, 20220222 F-1/H+1 retF +0.04, 20220906 F+1/H-1 retF -0.45, 20230117 F-1/H+1 retF -0.10, 20230620 F+1/H-1 retF +0.19, 20240528 F+1/H-1 retF -0.04, 20241226 F+1/H-1 retF +0.21, 20250527 F+1/H-1 retF +0.58
+
+== ES: 102 sessions after a half-day; gap side differs F vs H on 28 (27 %)
+  all           n 102 | open→15:55 in gap dir (ATR): F +0.075  H +0.085 | ORB15 gap side (ATR, net): F +0.015  H +0.010
+  sides differ  n  28 | open→15:55 in gap dir (ATR): F -0.019  H +0.019 | ORB15 gap side (ATR, net): F +0.023  H +0.002
+  sides agree   n  74 | open→15:55 in gap dir (ATR): F +0.110  H +0.110 | ORB15 gap side (ATR, net): F +0.013  H +0.013
+  sessions where the sides differ: 20110118 F-1/H+1 retF -0.33, 20120221 F+1/H-1 retF -0.23, 20120705 F+1/H-1 retF -0.03, 20121126 F+1/H-1 retF +0.14, 20121226 F-1/H+1 retF +0.64, 20131202 F-1/H+1 retF +0.55, 20140707 F+1/H-1 retF -0.26, 20150217 F-1/H+1 retF -0.20, 20151130 F+1/H-1 retF -0.46, 20160216 F+1/H-1 retF +0.19, 20160531 F+1/H-1 retF -0.16, 20161128 F+1/H-1 retF -0.32, 20170905 F-1/H+1 retF +0.66, 20181226 F-1/H+1 retF -1.50, 20190528 F+1/H-1 retF -0.57, 20190705 F+1/H-1 retF +0.16, 20190903 F-1/H+1 retF -0.05, 20191202 F-1/H+1 retF +1.66, 20201130 F+1/H-1 retF -0.21, 20210216 F+1/H-1 retF -0.30, 20211129 F-1/H+1 retF -0.36, 20220222 F-1/H+1 retF +0.31, 20220906 F+1/H-1 retF -0.44, 20230620 F+1/H-1 retF +0.01, 20240528 F+1/H-1 retF -0.26, 20241226 F+1/H-1 retF +0.34, 20250218 F+1/H-1 retF -0.07, 20250527 F+1/H-1 retF +0.60
+

@@ -1,0 +1,28 @@
+
+######## edge kept 50 %
+== 2019-24
+  M×4 (plan)                               funded gap retest    paid ≤3 mo  29%  ≤6 mo  63%  none  16%  first payout median  3.7 mo  net med $ +1204  (153)
+  S4  pair / cascade / weak / gap retest   funded gap retest    paid ≤3 mo  22%  ≤6 mo  58%  none   8%  first payout median  4.5 mo  net med $  +792  (153)
+  S4  pair / cascade / weak / gap retest   funded own strategy  paid ≤3 mo  15%  ≤6 mo  49%  none  19%  first payout median  5.0 mo  net med $  +365  (153)
+  S4F pair / cascade / weak / flags        funded gap retest    paid ≤3 mo  25%  ≤6 mo  60%  none   7%  first payout median  4.3 mo  net med $  +792  (153)
+  S4F pair / cascade / weak / flags        funded own strategy  paid ≤3 mo  15%  ≤6 mo  50%  none  22%  first payout median  5.0 mo  net med $  +488  (153)
+== 2025-26
+  M×4 (plan)                               funded gap retest    paid ≤3 mo  44%  ≤6 mo  75%  none  25%  first payout median  2.7 mo  net med $ +1163  (36)
+  S4  pair / cascade / weak / gap retest   funded gap retest    paid ≤3 mo  44%  ≤6 mo  67%  none  33%  first payout median  2.7 mo  net med $  +331  (36)
+  S4  pair / cascade / weak / gap retest   funded own strategy  paid ≤3 mo  44%  ≤6 mo  53%  none  47%  first payout median  2.3 mo  net med $  -201  (36)
+  S4F pair / cascade / weak / flags        funded gap retest    paid ≤3 mo  44%  ≤6 mo  69%  none  31%  first payout median  2.7 mo  net med $  +922  (36)
+  S4F pair / cascade / weak / flags        funded own strategy  paid ≤3 mo  44%  ≤6 mo  53%  none  47%  first payout median  2.3 mo  net med $  -155  (36)
+
+######## edge kept 0 %  (zero-edge control)
+== 2019-24
+  M×4 (plan)                               funded gap retest    paid ≤3 mo  16%  ≤6 mo  41%  none  46%  first payout median  3.8 mo  net med $  -206  (153)
+  S4  pair / cascade / weak / gap retest   funded gap retest    paid ≤3 mo  11%  ≤6 mo  42%  none  32%  first payout median  5.3 mo  net med $  -161  (153)
+  S4  pair / cascade / weak / gap retest   funded own strategy  paid ≤3 mo  10%  ≤6 mo  27%  none  61%  first payout median  4.5 mo  net med $  -632  (153)
+  S4F pair / cascade / weak / flags        funded gap retest    paid ≤3 mo  12%  ≤6 mo  43%  none  25%  first payout median  5.3 mo  net med $  -115  (153)
+  S4F pair / cascade / weak / flags        funded own strategy  paid ≤3 mo  10%  ≤6 mo  33%  none  54%  first payout median  4.7 mo  net med $  -587  (153)
+== 2025-26
+  M×4 (plan)                               funded gap retest    paid ≤3 mo  33%  ≤6 mo  39%  none  61%  first payout median  2.3 mo  net med $  -655  (36)
+  S4  pair / cascade / weak / gap retest   funded gap retest    paid ≤3 mo  25%  ≤6 mo  50%  none  50%  first payout median  3.0 mo  net med $  -350  (36)
+  S4  pair / cascade / weak / gap retest   funded own strategy  paid ≤3 mo  31%  ≤6 mo  33%  none  67%  first payout median  2.4 mo  net med $  -587  (36)
+  S4F pair / cascade / weak / flags        funded gap retest    paid ≤3 mo  25%  ≤6 mo  61%  none  39%  first payout median  3.4 mo  net med $   -45  (36)
+  S4F pair / cascade / weak / flags        funded own strategy  paid ≤3 mo  31%  ≤6 mo  33%  none  67%  first payout median  2.4 mo  net med $  -542  (36)

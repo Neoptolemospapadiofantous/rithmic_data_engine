@@ -1,0 +1,12 @@
+m10_runner_trail.py — 2026-11-19, research/preregistered/2026-11-19_m10_runner_trail.md. Read-only. Output out/m10_runner_trail.txt.
+559 signal days · net R per signal day 2010-19 / 2020-24 / 2025-26 · green days, longest green / red run, average green / red day over 2010-26
+
+  base                                 +0.212 / +0.571 / +0.363   t vs base +0.00   green  63 %  runs 17 / 6   avg green +1.16 R  avg red -1.03 R   
+  A  half + runner trails 0.5 R        +0.163 / +0.325 / +0.378   t vs base -2.71   green  63 %  runs 17 / 6   avg green +0.99 R  avg red -1.03 R   FAIL
+  A  half + runner trails 1 R          +0.151 / +0.374 / +0.414   t vs base -2.77   green  63 %  runs 17 / 6   avg green +1.01 R  avg red -1.03 R   FAIL
+  A  half + runner trails 1.5 R        +0.200 / +0.417 / +0.350   t vs base -2.17   green  63 %  runs 17 / 6   avg green +1.07 R  avg red -1.03 R   FAIL
+  A  half + runner trails 2 R          +0.183 / +0.463 / +0.333   t vs base -2.36   green  63 %  runs 17 / 6   avg green +1.07 R  avg red -1.03 R   FAIL
+  B  all trails 1 R, no scale-out      +0.088 / +0.307 / +0.254   t vs base -3.66   green  45 %  runs 7 / 12   avg green +1.05 R  avg red -0.55 R   FAIL
+  B  all trails 1.5 R, no scale-out    +0.227 / +0.484 / +0.334   t vs base -0.55   green  43 %  runs 9 / 10   avg green +1.69 R  avg red -0.73 R   FAIL
+  B  all trails 2 R, no scale-out      +0.178 / +0.630 / +0.493   t vs base +0.29   green  38 %  runs 6 / 8   avg green +2.30 R  avg red -0.83 R   FAIL
+  C  half + previous 5-minute bar      +0.148 / +0.353 / +0.372   t vs base -2.84   green  63 %  runs 17 / 6   avg green +0.99 R  avg red -1.03 R   FAIL

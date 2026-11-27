@@ -1,0 +1,25 @@
+net $ = payouts to you (90 %) − every evaluation fee; per start date; funded = gap retest 2 MNQ; Lucid lucid50 rules, real clock
+
+######## edge kept 50 %
+== 2019-24 (12 months)
+  Book M x4 (plan)           4 accounts: worst 10% ≤ $  -722 | 25% $  +224 | median $ +1204 | 75% $ +3782 | best 10% ≥ $ +7706 | mean $ +2563 | lost money  21% | max $+17040 min $  -722
+                             one account: median $  +293 | mean $  +641 | 75% $  +945 | best 10% ≥ $ +2144 | lost its fees  31%
+  M / M / cascade / flags    4 accounts: worst 10% ≤ $  -249 | 25% $  +229 | median $ +1167 | 75% $ +2958 | best 10% ≥ $ +5850 | mean $ +2146 | lost money  20% | max $+14731 min $  -722
+                             one account: median $  +293 | mean $  +537 | 75% $  +821 | best 10% ≥ $ +1533 | lost its fees  36%
+== 2025-26 (6 months)
+  Book M x4 (plan)           4 accounts: worst 10% ≤ $  -632 | 25% $  -452 | median $ +1163 | 75% $ +1781 | best 10% ≥ $ +8574 | mean $ +2226 | lost money  25% | max $ +8574 min $  -722
+                             one account: median $  +291 | mean $  +556 | 75% $  +828 | best 10% ≥ $ +2144 | lost its fees  32%
+  M / M / cascade / flags    4 accounts: worst 10% ≤ $  -677 | 25% $  +363 | median $ +1356 | 75% $ +1781 | best 10% ≥ $ +6340 | mean $ +1795 | lost money  22% | max $ +6340 min $  -677
+                             one account: median $  +297 | mean $  +449 | 75% $  +378 | best 10% ≥ $ +2144 | lost its fees  38%
+
+######## edge kept 0 %  (zero-edge control)
+== 2019-24 (12 months)
+  Book M x4 (plan)           4 accounts: worst 10% ≤ $  -722 | 25% $  -722 | median $  -206 | 75% $ +1354 | best 10% ≥ $ +3134 | mean $  +717 | lost money  53% | max $ +9880 min $  -722
+                             one account: median $  -181 | mean $  +179 | 75% $  +337 | best 10% ≥ $  +939 | lost its fees  62%
+  M / M / cascade / flags    4 accounts: worst 10% ≤ $  -722 | 25% $  -722 | median $  +234 | 75% $ +1383 | best 10% ≥ $ +2764 | mean $  +910 | lost money  47% | max $+10053 min $  -722
+                             one account: median $  -181 | mean $  +227 | 75% $  +336 | best 10% ≥ $  +939 | lost its fees  61%
+== 2025-26 (6 months)
+  Book M x4 (plan)           4 accounts: worst 10% ≤ $  -722 | 25% $  -722 | median $  -677 | 75% $ +1186 | best 10% ≥ $ +7969 | mean $ +1103 | lost money  64% | max $ +7969 min $  -722
+                             one account: median $  -181 | mean $  +276 | 75% $  +296 | best 10% ≥ $ +1992 | lost its fees  69%
+  M / M / cascade / flags    4 accounts: worst 10% ≤ $  -677 | 25% $  -677 | median $  +292 | 75% $  +856 | best 10% ≥ $ +5887 | mean $ +1058 | lost money  44% | max $ +5887 min $  -677
+                             one account: median $  -135 | mean $  +264 | 75% $  +362 | best 10% ≥ $ +1992 | lost its fees  63%

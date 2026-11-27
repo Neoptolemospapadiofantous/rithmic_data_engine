@@ -1,0 +1,10 @@
+note: trail exits are charged the stop slippage (0.5 pt) here — they are stop orders
+base measured move                   n 1452 R/trade +0.262 +0.443 +0.341 | exits: stop 80%, target 16%, eod 4%
+T0 old trail (+1 R, chart bar)       n 1462 R/trade -0.022 -0.035 +0.132 | exits: stop 55%, trail 45%, eod 0%
+                                     per session vs base -0.1060 / -0.1820 / -0.0847  p 0.9998 | vs split -0.1035 / -0.2282 / -0.1234
+T1 trail from the entry              n 1746 R/trade -0.073 -0.046 +0.097 | exits: trail 100%
+                                     per session vs base -0.1311 / -0.1895 / -0.0924  p 1.0000 → FAIL | vs split -0.1286 / -0.2356 / -0.1311
+T2 trail the previous 1-minute bar   n 1460 R/trade -0.037 -0.030 +0.092 | exits: stop 55%, trail 45%, eod 0%
+                                     per session vs base -0.1117 / -0.1802 / -0.1003  p 1.0000 → FAIL | vs split -0.1092 / -0.2263 / -0.1390
+T3 measured move, then trail         n 1452 R/trade +0.225 +0.434 +0.365 | exits: stop 80%, trail 16%, eod 4%
+                                     per session vs base -0.0138 / -0.0035 / +0.0096  p 0.3672 → FAIL | vs split -0.0113 / -0.0496 / -0.0290

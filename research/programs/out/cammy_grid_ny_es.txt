@@ -1,0 +1,33 @@
+/home/theone/Desktop/rithmic_engine/research/programs/cammy_grid.py:78: RuntimeWarning: All-NaN slice encountered
+  hmax = np.nanmax(swv(hp, 15)[:LEN], axis=1); lmin = np.nanmin(swv(lp, 15)[:LEN], axis=1)
+ES NY: 3853 sessions, events tol 0.02: 16988, tol 0.03: 23673, tol 0.05: 33295
+  in-sample 2010-18: 0 of 576 cells > 0 (n ≥ 40)
+    (0.05, 3, 'K1', True, 0.2, '1R'): 2010-18 -0.177 R (n 182) → 2019-26 -0.054 R (n 182)
+    (0.05, 3, 'K1', False, 0.2, '1R'): 2010-18 -0.195 R (n 799) → 2019-26 -0.062 R (n 674)
+    (0.02, 3, 'K1', False, 0.2, '1R'): 2010-18 -0.215 R (n 208) → 2019-26 -0.033 R (n 188)
+    (0.05, 3, 'K1', True, 0.2, '2R'): 2010-18 -0.220 R (n 178) → 2019-26 -0.127 R (n 176)
+    (0.05, 3, 'none', False, 0.2, '1R'): 2010-18 -0.225 R (n 1064) → 2019-26 -0.123 R (n 866)
+    (0.03, 3, 'K1', True, 0.2, '1R'): 2010-18 -0.228 R (n 73) → 2019-26 -0.159 R (n 72)
+    (0.05, 3, 'K1', True, 0.2, 'T2'): 2010-18 -0.230 R (n 179) → 2019-26 -0.084 R (n 181)
+    (0.05, 3, 'K2', False, 0.2, '1R'): 2010-18 -0.233 R (n 755) → 2019-26 -0.122 R (n 653)
+    (0.05, 3, 'none', True, 0.2, '1R'): 2010-18 -0.234 R (n 259) → 2019-26 -0.183 R (n 263)
+    (0.02, 2, 'K1', True, 0.2, '2R'): 2010-18 -0.235 R (n 404) → 2019-26 -0.032 R (n 435)
+  by tol: 0.02 -0.523  0.03 -0.510  0.05 -0.392  (mean net R over cells, 2010-26)
+  by grade: 2 -0.482  3 -0.468  (mean net R over cells, 2010-26)
+  by context: none -0.470  K1 -0.431  K2 -0.524  (mean net R over cells, 2010-26)
+  by shelf: True -0.516  False -0.434  (mean net R over cells, 2010-26)
+  by stop: 0.03 -0.771  0.05 -0.535  0.1 -0.370  0.2 -0.223  (mean net R over cells, 2010-26)
+  by target: 1R -0.454  1.5R -0.475  2R -0.487  T2 -0.484  (mean net R over cells, 2010-26)
+    2016: stand aside
+    2017: stand aside
+    2018: stand aside
+    2019: stand aside
+    2020: stand aside
+    2021: stand aside
+    2022: stand aside
+    2023: (0.05, 3, 'K1', True, 0.2, '1R') (prior 5y +0.006 R)
+    2024: stand aside
+    2025: (0.02, 3, 'K1', False, 0.2, '1.5R') (prior 5y +0.007 R)
+    2026: (0.02, 3, 'K1', False, 0.2, '2R') (prior 5y +0.059 R)
+  WALK-FORWARD 2016-26: n 83 (8/yr) win 42% net R -0.084 t -0.71 PF 0.85 | periods 2016-20 +nan / 2021-24 -0.218 / 2025-26 +0.024 | random-direction control 28% | -0.85 pts/trade
+  VERDICT ES NY: FAIL

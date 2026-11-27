@@ -1,0 +1,35 @@
+events per k: {0.1: 99838, 0.2: 99838}
+
+===== barrier ± 0.1 ATR
+probability table 2011-24, most one-sided cells (bounce win rate; break = 1 − it; n):
+  VWAP+1   11-12     from above trend   bounce 58.2%  n 201
+  PD LOW   10-11     from above balance bounce 57.1%  n 317
+  VWAP-2   11-12     from above trend   bounce 43.1%  n 225
+  PD VAH   09:35-10  from above balance bounce 43.1%  n 415
+  PD POC   11-12     from below balance bounce 43.4%  n 258
+  VWAP+1   12-14     from above trend   bounce 56.5%  n 253
+  ON LOW   11-12     from above balance bounce 56.5%  n 409
+  VWAP+2   11-12     from below balance bounce 43.9%  n 732
+  PD HIGH  09:35-10  from above balance bounce 44.4%  n 297
+  PD VAL   09:35-10  from below balance bounce 44.5%  n 290
+  ON VAL   11-12     from above balance bounce 55.3%  n 508
+  VWAP-1   11-12     from below trend   bounce 44.7%  n 228
+  all touches: bounce 50.0% of 89154
+  walk-forward: no cell qualified
+
+===== barrier ± 0.2 ATR
+probability table 2011-24, most one-sided cells (bounce win rate; break = 1 − it; n):
+  VWAP+1   11-12     from above trend   bounce 59.2%  n 201
+  PD LOW   12-14     from above balance bounce 58.4%  n 202
+  PD POC   11-12     from below balance bounce 41.9%  n 258
+  VWAP-1   12-14     from below balance bounce 42.2%  n 408
+  VWAP     12-14     from below balance bounce 42.2%  n 761
+  PD POC   11-12     from above balance bounce 57.7%  n 317
+  PD POC   10-11     from below balance bounce 42.5%  n 391
+  VWAP+1   12-14     from above trend   bounce 56.9%  n 253
+  PD LOW   10-11     from below balance bounce 43.2%  n 206
+  VWAP+2   12-14     from below trend   bounce 43.2%  n 236
+  VWAP-1   14-15     from below balance bounce 43.3%  n 289
+  ON VAL   11-12     from above balance bounce 56.5%  n 508
+  all touches: bounce 50.1% of 89154
+  walk-forward: no cell qualified

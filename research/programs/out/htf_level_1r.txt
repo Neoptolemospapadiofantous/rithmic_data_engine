@@ -1,0 +1,15 @@
+1R with a structural stop just beyond the level; events 99838
+
+===== stop = level ∓ 0.05 ATR, target 1R
+  ALL touches                    n/yr  729.4 win 45.5% net  -8.71 (v2  -1.90) t -38.68 PF 0.40 11-18 -12.69 19-24  -3.48 ctrl  95 | hold  -1.93 n 939  fail
+  A bounce with DAILY trend      n/yr  569.3 win 45.4% net  -9.19 (v2  -2.24) t -36.09 PF 0.38 11-18 -13.39 19-24  -3.90 ctrl  34 | hold  -0.90 n 737  fail
+  B bounce with 60m trend        n/yr  721.2 win 46.2% net  -8.77 (v2  -2.00) t -40.01 PF 0.39 11-18 -12.80 19-24  -3.50 ctrl  72 | hold  -2.05 n 931  fail
+  C bounce with BOTH             n/yr  388.5 win 46.4% net  -9.12 (v2  -2.08) t -30.74 PF 0.37 11-18 -13.59 19-24  -3.62 ctrl  39 | hold  -1.36 n 486  fail
+  mirror: bounce AGAINST both    n/yr  344.9 win 46.4% net  -9.02 (v2  -1.98) t -28.00 PF 0.38 11-18 -12.75 19-24  -4.31 ctrl  55 | hold  +0.39 n 434  fail
+
+===== stop = level ∓ 0.1 ATR, target 1R
+  ALL touches                    n/yr  728.9 win 48.5% net  -8.64 (v2  -1.91) t -24.92 PF 0.58 11-18 -12.49 19-24  -3.58 ctrl  40 | hold  -2.55 n 938  fail
+  A bounce with DAILY trend      n/yr  567.9 win 48.8% net  -8.75 (v2  -1.85) t -22.00 PF 0.58 11-18 -13.26 19-24  -3.07 ctrl  40 | hold  -1.26 n 735  fail
+  B bounce with 60m trend        n/yr  718.7 win 49.6% net  -8.16 (v2  -1.44) t -23.40 PF 0.60 11-18 -12.31 19-24  -2.72 ctrl  82 | hold  -2.52 n 921  fail
+  C bounce with BOTH             n/yr  381.6 win 49.9% net  -8.23 (v2  -1.23) t -17.27 PF 0.60 11-18 -12.76 19-24  -2.58 ctrl  87 | hold  -1.77 n 472  fail
+  mirror: bounce AGAINST both    n/yr  332.2 win 50.3% net  -8.14 (v2  -1.17) t -15.56 PF 0.61 11-18 -11.96 19-24  -3.37 ctrl  88 | hold  -0.76 n 411  fail

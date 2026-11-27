@@ -1,0 +1,39 @@
+
+===== BTCUSDT: 42710 hours, 2021-11-30 → 2026-10-15, 7488 funding prints
+  H1' quadrant 4h                 323/yr gross +0.095% net -0.025% (maker +0.035%) t -0.70 PF 0.95 | 22-23 +0.024% 24 -0.044% 25-26 -0.067% | rand-dir 100% fail
+  F1 funding fade 8h               85/yr gross +0.091% net -0.029% (maker +0.031%) t -0.34 PF 0.95 | 22-23 +0.188% 24 -0.148% 25-26 -0.110% | rand-dir  90% fail
+  F1 funding fade 24h              59/yr gross +0.095% net -0.025% (maker +0.035%) t -0.14 PF 0.97 | 22-23 +0.670% 24 -0.363% 25-26 -0.329% | rand-dir  69% fail
+  F2a quad not-crowded 4h         226/yr gross +0.089% net -0.031% (maker +0.029%) t -0.71 PF 0.94 | 22-23 +0.036% 24 -0.039% 25-26 -0.099% | rand-dir  99% fail
+  F2b quad vs funding 4h          155/yr gross +0.091% net -0.029% (maker +0.031%) t -0.53 PF 0.94 | 22-23 +0.037% 24 +0.023% 25-26 -0.111% | rand-dir  94% fail
+  maker realism on 1493 H1' signals (limit must trade THROUGH; cost 0.02 % x 2; funding charged)
+    all signals at the decision price: gross +0.095%  net@0.04% +0.055%
+    limit at price  5 min: fill  96.0% | filled gross +0.090% net +0.050% | missed gross +0.211% | net per SIGNAL +0.0483% (t +1.39)
+    limit at price 15 min: fill  98.1% | filled gross +0.089% net +0.049% | missed gross +0.405% | net per SIGNAL +0.0480% (t +1.37)
+    limit 0.01% better  5 min: fill  90.8% | filled gross +0.089% net +0.049% | missed gross +0.254% | net per SIGNAL +0.0444% (t +1.31)
+    limit 0.01% better 15 min: fill  94.6% | filled gross +0.091% net +0.051% | missed gross +0.346% | net per SIGNAL +0.0482% (t +1.39)
+
+===== ETHUSDT: 42710 hours, 2021-11-30 → 2026-10-15, 7488 funding prints
+  H1' quadrant 4h                 318/yr gross +0.016% net -0.104% (maker -0.044%) t -2.18 PF 0.84 | 22-23 -0.051% 24 -0.187% 25-26 -0.110% | rand-dir  64% fail
+  F1 funding fade 8h               78/yr gross -0.142% net -0.262% (maker -0.202%) t -2.08 PF 0.72 | 22-23 +0.136% 24 -0.277% 25-26 -0.544% | rand-dir  13% fail
+  F1 funding fade 24h              55/yr gross +0.206% net +0.086% (maker +0.146%) t +0.32 PF 1.06 | 22-23 +0.652% 24 +0.075% 25-26 -0.324% | rand-dir  74% fail
+  F2a quad not-crowded 4h         196/yr gross +0.111% net -0.009% (maker +0.051%) t -0.14 PF 0.99 | 22-23 +0.008% 24 -0.123% 25-26 +0.048% | rand-dir  98% fail
+  F2b quad vs funding 4h          132/yr gross +0.055% net -0.065% (maker -0.005%) t -0.84 PF 0.90 | 22-23 -0.050% 24 -0.229% 25-26 -0.002% | rand-dir  76% fail
+  maker realism on 1469 H1' signals (limit must trade THROUGH; cost 0.02 % x 2; funding charged)
+    all signals at the decision price: gross +0.016%  net@0.04% -0.024%
+    limit at price  5 min: fill  96.5% | filled gross +0.011% net -0.029% | missed gross +0.175% | net per SIGNAL -0.0283% (t -0.60)
+    limit at price 15 min: fill  98.2% | filled gross +0.012% net -0.028% | missed gross +0.270% | net per SIGNAL -0.0278% (t -0.59)
+    limit 0.01% better  5 min: fill  91.3% | filled gross +0.004% net -0.036% | missed gross +0.246% | net per SIGNAL -0.0325% (t -0.70)
+    limit 0.01% better 15 min: fill  95.3% | filled gross +0.004% net -0.036% | missed gross +0.481% | net per SIGNAL -0.0348% (t -0.74)
+
+===== both coins pooled (descriptive)
+  H1' quadrant 4h                 320/yr gross +0.056% net -0.064% (maker -0.004%) t -2.16 PF 0.89 | 22-23 -0.013% 24 -0.115% 25-26 -0.088% | rand-dir  98% 
+  F1 funding fade 8h               81/yr gross -0.021% net -0.141% (maker -0.081%) t -1.87 PF 0.81 | 22-23 +0.163% 24 -0.212% 25-26 -0.315% | rand-dir  39% 
+  F1 funding fade 24h              57/yr gross +0.149% net +0.029% (maker +0.089%) t +0.18 PF 1.02 | 22-23 +0.661% 24 -0.142% 25-26 -0.326% | rand-dir  84% 
+  F2a quad not-crowded 4h         211/yr gross +0.099% net -0.021% (maker +0.039%) t -0.57 PF 0.96 | 22-23 +0.023% 24 -0.080% 25-26 -0.032% | rand-dir  99% 
+  F2b quad vs funding 4h          143/yr gross +0.074% net -0.046% (maker +0.014%) t -0.98 PF 0.92 | 22-23 -0.001% 24 -0.106% 25-26 -0.062% | rand-dir  93% 
+
+PASS on both coins: none
+
+real	0m9.580s
+user	0m10.725s
+sys	0m0.600s

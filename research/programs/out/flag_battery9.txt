@@ -1,0 +1,14 @@
+base 1452 trades
+
+N1 relative volume high      kept = yes | 2010-18 kept +0.294 (n 377) drop +0.237 (n 377) | 2019-22 kept +0.560 (n 157) drop +0.359 (n 217) | 2023-26 kept +0.262 (n 158) drop +0.417 (n 164)
+                             2019-26 kept − dropped +0.027, p 0.4478, dropped total +146.2 R → FAIL
+N2 OPEX week                 kept = no  | 2010-18 kept +0.303 (n 585) drop +0.120 (n 171) | 2019-22 kept +0.582 (n 290) drop -0.035 (n 84) | 2023-26 kept +0.477 (n 255) drop -0.178 (n 67)
+                             2019-26 kept − dropped +0.631, p 0.0112, dropped total -14.9 R → FAIL
+N3 turn of the month         kept = no  | 2010-18 kept +0.275 (n 609) drop +0.206 (n 147) | 2019-22 kept +0.330 (n 306) drop +0.954 (n 68) | 2023-26 kept +0.287 (n 256) drop +0.465 (n 65)
+                             2019-26 kept − dropped -0.405, p 0.8800, dropped total +95.1 R → FAIL
+N4 5-day momentum agrees     kept = yes | 2010-18 kept +0.247 (n 531) drop +0.298 (n 225) | 2019-22 kept +0.496 (n 267) drop +0.312 (n 107) | 2023-26 kept +0.470 (n 231) drop +0.014 (n 91)
+                             2019-26 kept − dropped +0.309, p 0.1744, dropped total +34.6 R → FAIL
+N5 Monday or Friday          kept = no  | 2010-18 kept +0.283 (n 459) drop +0.229 (n 297) | 2019-22 kept +0.327 (n 233) drop +0.636 (n 141) | 2023-26 kept +0.349 (n 179) drop +0.331 (n 143)
+                             2019-26 kept − dropped -0.146, p 0.6162, dropped total +136.9 R → FAIL
+N6 yesterday big (≥ ATR)     kept = no  | 2010-18 kept +0.272 (n 449) drop +0.247 (n 307) | 2019-22 kept +0.364 (n 222) drop +0.560 (n 152) | 2023-26 kept +0.290 (n 180) drop +0.406 (n 142)
+                             2019-26 kept − dropped -0.155, p 0.7204, dropped total +142.6 R → FAIL

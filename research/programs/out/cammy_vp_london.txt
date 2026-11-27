@@ -1,0 +1,38 @@
+/home/theone/Desktop/rithmic_engine/research/programs/cammy_vp.py:120: RuntimeWarning: All-NaN slice encountered
+  hmax = np.nanmax(swv(hp, 15)[:LEN], axis=1); lmin = np.nanmin(swv(lp, 15)[:LEN], axis=1)
+  ES LONDON: shelf rule skipped 1685 touches, passed 251 (cell B/K1/T1, before position limits)
+##### ES LONDON
+  ES LONDON BK1T1: n 251 (15/yr) win 45% net R -0.514 t -7.35 PF 0.37 | avg win +0.66R loss -1.48R | -0.91 pts/trade | eras -0.685 / -0.393 / -0.290
+      shifted levels net R -0.620 (n 442); real − shifted per session +0.0020 R, p 0.3693
+  ES LONDON BK1T2: n 246 (14/yr) win 31% net R -0.623 t -8.35 PF 0.26 | avg win +0.71R loss -1.23R | -1.09 pts/trade | eras -0.821 / -0.533 / -0.260
+      shifted levels net R -0.649 (n 433); real − shifted per session -0.0033 R, p 0.6825
+  ES LONDON BK2T1: n 199 (12/yr) win 45% net R -0.553 t -6.87 PF 0.35 | avg win +0.66R loss -1.53R | -0.86 pts/trade | eras -0.760 / -0.347 / -0.360
+      shifted levels net R -0.598 (n 377); real − shifted per session +0.0006 R, p 0.4585
+  ES LONDON BK2T2: n 187 (11/yr) win 32% net R -0.727 t -9.49 PF 0.18 | avg win +0.52R loss -1.30R | -1.13 pts/trade | eras -0.976 / -0.451 / -0.505
+      shifted levels net R -0.649 (n 369); real − shifted per session -0.0042 R, p 0.7542
+  ES LONDON AK1T1: n 4 (0/yr) win 25% net R -0.939 t -2.06 PF 0.09 | avg win +0.38R loss -1.38R | -2.74 pts/trade | eras -0.664 / -1.215 / +nan
+      shifted levels net R -0.431 (n 18); real − shifted per session +0.0000 R, p 0.4830
+  ES LONDON AK1T2: n 4 (0/yr) win 0% net R -1.103 t -3.67 PF 0.00 | avg win +0.00R loss -1.10R | -2.88 pts/trade | eras -0.991 / -1.215 / +nan
+      shifted levels net R -0.395 (n 18); real − shifted per session -0.0002 R, p 0.5680
+  ('A', 'K2', 'T1'): n 0
+  ('A', 'K2', 'T2'): n 0
+  NQ LONDON: shelf rule skipped 1605 touches, passed 165 (cell B/K1/T1, before position limits)
+##### NQ LONDON
+  NQ LONDON BK1T1: n 165 (10/yr) win 46% net R -0.364 t -4.26 PF 0.49 | avg win +0.75R loss -1.32R | -1.74 pts/trade | eras -0.687 / -0.088 / -0.227
+  NQ LONDON BK1T2: n 158 (9/yr) win 41% net R -0.427 t -4.54 PF 0.43 | avg win +0.78R loss -1.25R | -1.53 pts/trade | eras -0.872 / -0.112 / -0.175
+  NQ LONDON BK2T1: n 122 (7/yr) win 48% net R -0.425 t -4.14 PF 0.43 | avg win +0.67R loss -1.45R | -1.04 pts/trade | eras -0.718 / -0.084 / +0.085
+  NQ LONDON BK2T2: n 116 (7/yr) win 40% net R -0.494 t -4.40 PF 0.37 | avg win +0.74R loss -1.31R | -1.69 pts/trade | eras -0.774 / -0.195 / +0.013
+  NQ LONDON AK1T1: n 11 (1/yr) win 27% net R -0.490 t -1.77 PF 0.27 | avg win +0.68R loss -0.93R | -4.43 pts/trade | eras -0.423 / -1.107 / -0.105
+  NQ LONDON AK1T2: n 10 (1/yr) win 20% net R -0.665 t -3.46 PF 0.10 | avg win +0.37R loss -0.92R | -6.16 pts/trade | eras -0.618 / -1.107 / -0.362
+  NQ LONDON AK2T1: n 13 (1/yr) win 54% net R -0.181 t -0.58 PF 0.70 | avg win +0.80R loss -1.33R | +1.66 pts/trade | eras -0.583 / +0.153 / +0.925
+  NQ LONDON AK2T2: n 13 (1/yr) win 54% net R -0.365 t -1.39 PF 0.40 | avg win +0.46R loss -1.33R | -0.80 pts/trade | eras -0.679 / -0.043 / +0.411
+
+VERDICT LONDON (ES decides; NQ 2019-26 confirms)
+  BK1T1: FAIL (eras [np.float64(-0.685), np.float64(-0.393), np.float64(-0.29)], t -7.35, PF 0.37, 15/yr, control p 0.3693, NQ 2019-26 -0.148)
+  BK1T2: FAIL (eras [np.float64(-0.821), np.float64(-0.533), np.float64(-0.26)], t -8.35, PF 0.26, 14/yr, control p 0.6825, NQ 2019-26 -0.140)
+  BK2T1: FAIL (eras [np.float64(-0.76), np.float64(-0.347), np.float64(-0.36)], t -6.87, PF 0.35, 12/yr, control p 0.4585, NQ 2019-26 -0.017)
+  BK2T2: FAIL (eras [np.float64(-0.976), np.float64(-0.451), np.float64(-0.505)], t -9.49, PF 0.18, 11/yr, control p 0.7542, NQ 2019-26 -0.110)
+  AK1T1: FAIL (eras [np.float64(-0.664), np.float64(-1.215), nan], t -2.06, PF 0.09, 0/yr, control p 0.4830, NQ 2019-26 -0.606)
+  AK1T2: FAIL (eras [np.float64(-0.991), np.float64(-1.215), nan], t -3.67, PF 0.00, 0/yr, control p 0.5680, NQ 2019-26 -0.735)
+  AK2T1: too few trades
+  AK2T2: too few trades

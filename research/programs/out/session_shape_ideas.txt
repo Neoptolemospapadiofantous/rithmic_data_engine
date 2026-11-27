@@ -1,0 +1,8 @@
+net bps per trade at 1.86 pts cost: 2010-17 | 2018-22 | 2023-26 | 2010-26; $ per MNQ at 28,000
+
+I1 london fade 05:30→08:00           -4.59 t -8.2 n1858   +0.02 t +0.0 n1281   +1.10 t +1.2 n 842   -1.90 t -4.2 n3981  yrs+ 5/17  $-10.66/MNQ  fail
+I1b london fade, move ≥ 1 SD         -2.98 t -2.0 n 375   -1.19 t -0.6 n 333   +2.35 t +1.0 n 209   -1.11 t -1.0 n 917  yrs+ 8/17  $ -6.23/MNQ  fail
+I2 NY fades overnight 09:30→16:00    -7.59 t -4.0 n1787   -5.83 t -1.6 n1221   -1.45 t -0.4 n 802   -5.73 t -3.5 n3810  yrs+ 1/17  $-32.10/MNQ  fail
+I4 asia long 20:00→03:00             -3.17 t -4.3 n1886   +1.99 t +1.4 n1290   +0.27 t +0.2 n 847   -0.79 t -1.2 n4023  yrs+ 8/17  $ -4.42/MNQ  fail
+I4b globex long 18:00→03:00          -2.76 t -3.5 n1878   +3.05 t +1.8 n1289   +0.40 t +0.3 n 847   -0.23 t -0.3 n4014  yrs+ 7/17  $ -1.28/MNQ  fail
+I3 asia 30-min fade (first per night)   -5.98 t-20.9 n1262   -3.27 t -4.8 n 880   -0.79 t -1.7 n 567   -4.01 t-14.4 n2709  yrs+ 0/17  $-22.48/MNQ  fail

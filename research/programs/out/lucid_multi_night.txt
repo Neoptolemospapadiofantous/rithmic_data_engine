@@ -1,0 +1,4 @@
+kept 100 %  base eval 3 / funded 2   2019-24: ≤2mo  26 ≤3mo  47 never   9 EV +1439 | 2025-26: ≤2mo  44 ≤3mo  59 never   3 EV  +778
+kept 100 %  + night long (≥ +$500)   2019-24: ≤2mo  27 ≤3mo  47 never  13 EV +1223 | 2025-26: ≤2mo  47 ≤3mo  59 never   3 EV  +582
+kept  50 %  base eval 3 / funded 2   2019-24: ≤2mo  17 ≤3mo  39 never  16 EV  +730 | 2025-26: ≤2mo  41 ≤3mo  53 never  18 EV  +440
+kept  50 %  + night long (≥ +$500)   2019-24: ≤2mo  23 ≤3mo  41 never  22 EV  +682 | 2025-26: ≤2mo  41 ≤3mo  53 never  47 EV    -9

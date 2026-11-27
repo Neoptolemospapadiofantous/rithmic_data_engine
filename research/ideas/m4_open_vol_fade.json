@@ -1,0 +1,28 @@
+{
+ "id": "m4_open_vol_fade",
+ "name": "Thin opening auction (09:30-09:35 volume small vs the overnight) - fade the first 5-minute move",
+ "why": "An opening move made on little volume relative to the overnight session is not backed by size (no institutional opening orders); market makers who sold the move into thin books revert it once the opening flows clear (opening-volume / opening-return studies; Dalton 'test of the open'). Volume only, so 2010-07 onward. Pre-registered 2026-11-02 (research/preregistered/2026-11-02_mass_microstructure.md) before any run.",
+ "params": {
+  "q": [
+   0.128,
+   0.155
+  ],
+  "rr": [
+   0,
+   2
+  ]
+ },
+ "checks": [
+  {
+   "at": "09:35",
+   "when": "vwin(9,30,9,35) < q*vwin(18,0,9,30) && abs(px - open) >= 0.05*atr",
+   "dir": "-sign(px - open)"
+  }
+ ],
+ "stop": "0.25*atr",
+ "target": "rr",
+ "flat": "15:55",
+ "symbol": "NQ",
+ "confirm": "ES",
+ "to": "2024-12-31"
+}

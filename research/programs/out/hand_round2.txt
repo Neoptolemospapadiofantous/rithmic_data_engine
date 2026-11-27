@@ -1,0 +1,71 @@
+hand_round2.py — 2026-11-19, research/preregistered/2026-11-19_hand_trades_round2.md. Read-only. Output out/hand_round2.txt.
+
+BASE 10:00 trade (ER ≥ 0.30):   2010-19 +0.212 (n 318, 33/yr)  2020-24 +0.571 (n 182, 36/yr)  2025-26 +0.363 (n 59, 32/yr)   t 2020-26 +5.45
+
+R1 THE MARGINAL DAYS (net R per trade)
+  ER 0.20-0.30: 2010-19 +0.187 (n 444, 47/yr)  2020-24 +0.017 (n 242, 48/yr)  2025-26 -0.109 (n 55, 30/yr)   t 2020-26 -0.10   FAIL
+  ER 0.10-0.20: 2010-19 -0.013 (n 602, 63/yr)  2020-24 +0.054 (n 307, 61/yr)  2025-26 -0.061 (n 86, 46/yr)   t 2020-26 +0.49   (printed, no verdict)
+
+R2 HAND DELAY — net R per signal day (ER ≥ 0.30) by entry minute
+  10:00: 2010-19 +0.212  2020-24 +0.571  2025-26 +0.363
+  10:01: 2010-19 +0.090  2020-24 +0.468  2025-26 +0.283
+  10:02: 2010-19 +0.108  2020-24 +0.473  2025-26 +0.107
+  10:03: 2010-19 +0.038  2020-24 +0.379  2025-26 -0.003
+  10:05: 2010-19 +0.084  2020-24 +0.274  2025-26 +0.293
+  10:10: 2010-19 +0.172  2020-24 +0.292  2025-26 +0.158
+
+R3 LATE SIGNALS (days with no signal at 10:00; first pass at 10:15 / 10:30 / 11:00)
+  all late signals: 2010-19 +0.130 (n 411, 43/yr)  2020-24 +0.115 (n 248, 50/yr)  2025-26 -0.018 (n 62, 34/yr)   t 2020-26 +1.11   FAIL
+    entered 10:15: 2010-19 +0.302 (n 114, 12/yr)  2020-24 +0.260 (n 73, 15/yr)  2025-26 +0.345 (n 14, 8/yr)   t 2020-26 +2.17
+    entered 10:30: 2010-19 +0.131 (n 129, 14/yr)  2020-24 -0.119 (n 81, 16/yr)  2025-26 -0.443 (n 23, 12/yr)   t 2020-26 -1.70
+    entered 11:00: 2010-19 +0.012 (n 168, 18/yr)  2020-24 +0.204 (n 94, 19/yr)  2025-26 +0.168 (n 25, 14/yr)   t 2020-26 +1.26
+
+R4 CALENDAR AND CONTEXT on the 10:00 trade (skip rules)
+  FOMC day: FAIL
+      2010-19: all 318 +0.212 (tot +68) | skipped 6 -0.287 | kept 312 +0.222 (tot +69)
+      2020-26: all 241 +0.520 (tot +125) | skipped 3 +2.043 | kept 238 +0.500 (tot +119)
+      2025-26: all 59 +0.363 (tot +21) | skipped 0 +nan | kept 59 +0.363 (tot +21)
+  CPI morning: FAIL
+      2010-19: all 318 +0.212 (tot +68) | skipped 11 +0.533 | kept 307 +0.201 (tot +62)
+      2020-26: all 241 +0.520 (tot +125) | skipped 10 +0.042 | kept 231 +0.540 (tot +125)
+      2025-26: all 59 +0.363 (tot +21) | skipped 2 +0.513 | kept 57 +0.358 (tot +20)
+  NFP morning: FAIL
+      2010-19: all 318 +0.212 (tot +68) | skipped 17 +0.394 | kept 301 +0.202 (tot +61)
+      2020-26: all 241 +0.520 (tot +125) | skipped 11 +0.986 | kept 230 +0.497 (tot +114)
+      2025-26: all 59 +0.363 (tot +21) | skipped 0 +nan | kept 59 +0.363 (tot +21)
+  mega-cap earnings session: FAIL
+      2010-19: all 318 +0.212 (tot +68) | skipped 25 +0.450 | kept 293 +0.192 (tot +56)
+      2020-26: all 241 +0.520 (tot +125) | skipped 27 +1.209 | kept 214 +0.433 (tot +93)
+      2025-26: all 59 +0.363 (tot +21) | skipped 6 +0.172 | kept 53 +0.385 (tot +20)
+  signal against the gap: FAIL
+      2010-19: all 318 +0.212 (tot +68) | skipped 160 +0.036 | kept 158 +0.391 (tot +62)
+      2020-26: all 241 +0.520 (tot +125) | skipped 109 +0.348 | kept 132 +0.662 (tot +87)
+      2025-26: all 59 +0.363 (tot +21) | skipped 28 +0.214 | kept 31 +0.498 (tot +15)
+
+R5 FLAGS × THE STRAIGHT MOVE (flags from 09:45; skip = no straight 45-minute move on the flag's side): FAIL
+      2010-19: all 1526 +0.376 (tot +573) | skipped 1301 +0.378 | kept 225 +0.362 (tot +82)
+      2020-26: all 1127 +0.463 (tot +522) | skipped 961 +0.310 | kept 166 +1.348 (tot +224)
+      2025-26: all 209 +0.549 (tot +115) | skipped 173 +0.498 | kept 36 +0.796 (tot +29)
+
+R6 THE TWO AS ONE BOOK (1 R of risk per trade; information only)
+  flags alone
+      2010-19:  +69.5 R/yr ·  187 trades/yr · months negative  42 % · worst day -2.6 R · longest losing run 16 days · max drawdown 75 R
+      2020-24:  +90.6 R/yr ·  208 trades/yr · months negative  28 % · worst day -2.5 R · longest losing run 21 days · max drawdown 54 R
+      2025-26:  +56.4 R/yr ·  136 trades/yr · months negative  33 % · worst day -2.2 R · longest losing run 11 days · max drawdown 28 R
+  10:00 alone (0.30)
+      2010-19:   +7.1 R/yr ·   33 trades/yr · months negative  46 % · worst day -1.1 R · longest losing run 6 days · max drawdown 11 R
+      2020-24:  +20.8 R/yr ·   36 trades/yr · months negative  25 % · worst day -1.0 R · longest losing run 3 days · max drawdown 6 R
+      2025-26:  +11.6 R/yr ·   32 trades/yr · months negative  35 % · worst day -1.0 R · longest losing run 2 days · max drawdown 6 R
+  10:00 alone (0.20)
+      2010-19:  +15.9 R/yr ·   80 trades/yr · months negative  38 % · worst day -1.1 R · longest losing run 7 days · max drawdown 14 R
+      2020-24:  +21.6 R/yr ·   85 trades/yr · months negative  33 % · worst day -1.0 R · longest losing run 5 days · max drawdown 9 R
+      2025-26:   +8.3 R/yr ·   62 trades/yr · months negative  33 % · worst day -1.0 R · longest losing run 4 days · max drawdown 11 R
+  flags + 10:00 (0.30)
+      2010-19:  +76.7 R/yr ·  220 trades/yr · months negative  44 % · worst day -3.5 R · longest losing run 18 days · max drawdown 73 R
+      2020-24: +111.3 R/yr ·  245 trades/yr · months negative  23 % · worst day -3.1 R · longest losing run 17 days · max drawdown 50 R
+      2025-26:  +68.0 R/yr ·  168 trades/yr · months negative  28 % · worst day -3.1 R · longest losing run 11 days · max drawdown 29 R
+  flags + 10:00 (0.20)
+      2010-19:  +85.4 R/yr ·  267 trades/yr · months negative  42 % · worst day -3.5 R · longest losing run 19 days · max drawdown 71 R
+      2020-24: +112.1 R/yr ·  293 trades/yr · months negative  28 % · worst day -3.2 R · longest losing run 16 days · max drawdown 52 R
+      2025-26:  +64.8 R/yr ·  197 trades/yr · months negative  28 % · worst day -3.1 R · longest losing run 10 days · max drawdown 28 R
+  days both traded: 261 · correlation of the two results +0.57 · both lost on 32 % of them

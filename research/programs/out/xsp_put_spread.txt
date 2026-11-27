@@ -1,0 +1,99 @@
+SPX 2000-01-03 → 2026-10-23, 6743 days with VIX. 1 contract, $1-wide XSP put spread, max risk ≈ $100.
+
+== BASE RULE (pre-registered: delta 0.15, 35 DTE, take 50 %, stop 2× credit, VIX ≥ 13)
+2000-2026                          n= 669 net=$  -9059 /yr=$ -339 win=0% avg=$-13.5 credit=$   7 worst=$ -45 maxDD=$9059 months+=0% stops=277 ≥$80 losses=0
+2000-09                            n= 241 net=$  -3434 /yr=$ -344 win=0% avg=$-14.2 credit=$   7 worst=$ -43 maxDD=$3434 months+=0% stops=110 ≥$80 losses=0
+2010-18                            n= 199 net=$  -2604 /yr=$ -290 win=0% avg=$-13.1 credit=$   6 worst=$ -45 maxDD=$2604 months+=0% stops=78 ≥$80 losses=0
+2019-26                            n= 226 net=$  -2992 /yr=$ -388 win=0% avg=$-13.2 credit=$   7 worst=$ -44 maxDD=$2992 months+=0% stops=88 ≥$80 losses=0
+pessimistic (0.80×VIX, 1.5 skew, cost×1.5) n= 424 net=$  -9255 /yr=$ -350 win=0% avg=$-21.8 credit=$   6 worst=$ -55 maxDD=$9255 months+=0% stops=255 ≥$80 losses=0
+
+Base by year: 2000:-536  2001:-452  2002:-518  2003:-216  2004:-174  2005:-78  2006:-52  2007:-420  2008:-707  2009:-282  2010:-359  2011:-500  2012:-313  2013:-156  2014:-218  2015:-398  2016:-265  2017:-17  2018:-405  2019:-361  2020:-503  2021:-299  2022:-529  2023:-307  2024:-319  2025:-469  2026:-208
+
+Worst 8 trades:
+  2018-02-02 → 2018-02-05 stop   SPX 2762 short 261/260 VIX 17.3 credit $6 pnl $-45
+  2020-06-05 → 2020-06-11 stop   SPX 3194 short 295/294 VIX 24.5 credit $7 pnl $-44
+  2020-03-05 → 2020-03-09 stop   SPX 3024 short 269/268 VIX 39.6 credit $10 pnl $-44
+  2020-03-13 → 2020-03-16 stop   SPX 2711 short 231/230 VIX 57.8 credit $12 pnl $-44
+  2000-04-12 → 2000-04-14 stop   SPX 1467 short 135/134 VIX 29.0 credit $8 pnl $-43
+  2011-08-04 → 2011-08-08 stop   SPX 1200 short 109/108 VIX 31.7 credit $8 pnl $-41
+  2025-03-21 → 2025-04-03 stop   SPX 5668 short 533/532 VIX 19.3 credit $6 pnl $-41
+  2025-04-03 → 2025-04-04 stop   SPX 5397 short 494/493 VIX 30.0 credit $9 pnl $-40
+
+PASS RULE: net > 0 2000-2026: FAIL  net > 0 every era: FAIL  max drawdown ≤ $150: FAIL  pessimistic net > 0: FAIL
+VERDICT: FAIL
+
+== SENSITIVITY GRID (2000-2026; reported, never used to pick)
+d0.10 30d tp50 st2x vix≥0          n=  30 net=$   -447 /yr=$  -27 win=0% avg=$-14.9 credit=$   6 worst=$ -43 maxDD=$ 447 months+=0% stops=13 ≥$80 losses=0
+d0.10 30d tp50 st2x vix≥13         n=  30 net=$   -447 /yr=$  -27 win=0% avg=$-14.9 credit=$   6 worst=$ -43 maxDD=$ 447 months+=0% stops=13 ≥$80 losses=0
+d0.10 30d tp50 st-- vix≥0          n=  11 net=$    -36 /yr=$   -2 win=18% avg=$ -3.2 credit=$   5 worst=$  -6 maxDD=$  36 months+=0% stops=0 ≥$80 losses=0
+d0.10 30d tp50 st-- vix≥13         n=  11 net=$    -36 /yr=$   -2 win=18% avg=$ -3.2 credit=$   5 worst=$  -6 maxDD=$  36 months+=0% stops=0 ≥$80 losses=0
+d0.10 30d tp-- st2x vix≥0          n=  11 net=$   -113 /yr=$   -7 win=55% avg=$-10.2 credit=$   6 worst=$ -38 maxDD=$ 117 months+=50% stops=5 ≥$80 losses=0
+d0.10 30d tp-- st2x vix≥13         n=  11 net=$   -113 /yr=$   -7 win=55% avg=$-10.2 credit=$   6 worst=$ -38 maxDD=$ 117 months+=50% stops=5 ≥$80 losses=0
+d0.10 30d tp-- st-- vix≥0          n=   7 net=$     29 /yr=$    2 win=100% avg=$  4.1 credit=$   5 worst=$   4 maxDD=$   0 months+=100% stops=0 ≥$80 losses=0
+d0.10 30d tp-- st-- vix≥13         n=   7 net=$     29 /yr=$    2 win=100% avg=$  4.1 credit=$   5 worst=$   4 maxDD=$   0 months+=100% stops=0 ≥$80 losses=0
+d0.10 45d tp50 st2x vix≥0          n=  38 net=$   -524 /yr=$  -22 win=0% avg=$-13.8 credit=$   6 worst=$ -40 maxDD=$ 524 months+=0% stops=16 ≥$80 losses=0
+d0.10 45d tp50 st2x vix≥13         n=  38 net=$   -524 /yr=$  -22 win=0% avg=$-13.8 credit=$   6 worst=$ -40 maxDD=$ 524 months+=0% stops=16 ≥$80 losses=0
+d0.10 45d tp50 st-- vix≥0          n=  20 net=$   -181 /yr=$   -8 win=5% avg=$ -9.1 credit=$   6 worst=$ -95 maxDD=$ 181 months+=7% stops=0 ≥$80 losses=1
+d0.10 45d tp50 st-- vix≥13         n=  20 net=$   -181 /yr=$   -8 win=5% avg=$ -9.1 credit=$   6 worst=$ -95 maxDD=$ 181 months+=7% stops=0 ≥$80 losses=1
+d0.10 45d tp-- st2x vix≥0          n=  18 net=$   -161 /yr=$   -7 win=56% avg=$ -9.0 credit=$   6 worst=$ -36 maxDD=$ 176 months+=64% stops=8 ≥$80 losses=0
+d0.10 45d tp-- st2x vix≥13         n=  18 net=$   -161 /yr=$   -7 win=56% avg=$ -9.0 credit=$   6 worst=$ -36 maxDD=$ 176 months+=64% stops=8 ≥$80 losses=0
+d0.10 45d tp-- st-- vix≥0          n=  13 net=$    -46 /yr=$   -2 win=92% avg=$ -3.5 credit=$   5 worst=$ -95 maxDD=$  95 months+=92% stops=0 ≥$80 losses=1
+d0.10 45d tp-- st-- vix≥13         n=  13 net=$    -46 /yr=$   -2 win=92% avg=$ -3.5 credit=$   5 worst=$ -95 maxDD=$  95 months+=92% stops=0 ≥$80 losses=1
+d0.15 30d tp50 st2x vix≥0          n= 695 net=$  -9331 /yr=$ -349 win=0% avg=$-13.4 credit=$   7 worst=$ -46 maxDD=$9331 months+=0% stops=282 ≥$80 losses=0
+d0.15 30d tp50 st2x vix≥13         n= 695 net=$  -9331 /yr=$ -349 win=0% avg=$-13.4 credit=$   7 worst=$ -46 maxDD=$9331 months+=0% stops=282 ≥$80 losses=0
+d0.15 30d tp50 st-- vix≥0          n= 390 net=$  -3613 /yr=$ -135 win=8% avg=$ -9.3 credit=$   6 worst=$ -96 maxDD=$3613 months+=11% stops=0 ≥$80 losses=23
+d0.15 30d tp50 st-- vix≥13         n= 390 net=$  -3613 /yr=$ -135 win=8% avg=$ -9.3 credit=$   6 worst=$ -96 maxDD=$3613 months+=11% stops=0 ≥$80 losses=23
+d0.15 30d tp-- st2x vix≥0          n= 383 net=$  -3308 /yr=$ -124 win=57% avg=$ -8.6 credit=$   7 worst=$ -65 maxDD=$3313 months+=58% stops=166 ≥$80 losses=0
+d0.15 30d tp-- st2x vix≥13         n= 383 net=$  -3308 /yr=$ -124 win=57% avg=$ -8.6 credit=$   7 worst=$ -65 maxDD=$3313 months+=58% stops=166 ≥$80 losses=0
+d0.15 30d tp-- st-- vix≥0          n= 261 net=$   -852 /yr=$  -32 win=90% avg=$ -3.3 credit=$   6 worst=$ -96 maxDD=$1001 months+=90% stops=0 ≥$80 losses=20
+d0.15 30d tp-- st-- vix≥13         n= 261 net=$   -852 /yr=$  -32 win=90% avg=$ -3.3 credit=$   6 worst=$ -96 maxDD=$1001 months+=90% stops=0 ≥$80 losses=20
+d0.15 45d tp50 st2x vix≥0          n= 577 net=$  -7888 /yr=$ -296 win=1% avg=$-13.7 credit=$   7 worst=$ -48 maxDD=$7888 months+=0% stops=247 ≥$80 losses=0
+d0.15 45d tp50 st2x vix≥13         n= 577 net=$  -7888 /yr=$ -296 win=1% avg=$-13.7 credit=$   7 worst=$ -48 maxDD=$7888 months+=0% stops=247 ≥$80 losses=0
+d0.15 45d tp50 st-- vix≥0          n= 298 net=$  -3221 /yr=$ -121 win=5% avg=$-10.8 credit=$   7 worst=$ -96 maxDD=$3221 months+=5% stops=0 ≥$80 losses=21
+d0.15 45d tp50 st-- vix≥13         n= 298 net=$  -3221 /yr=$ -121 win=5% avg=$-10.8 credit=$   7 worst=$ -96 maxDD=$3221 months+=5% stops=0 ≥$80 losses=21
+d0.15 45d tp-- st2x vix≥0          n= 299 net=$  -2680 /yr=$ -100 win=54% avg=$ -9.0 credit=$   7 worst=$ -54 maxDD=$2680 months+=54% stops=138 ≥$80 losses=0
+d0.15 45d tp-- st2x vix≥13         n= 299 net=$  -2680 /yr=$ -100 win=54% avg=$ -9.0 credit=$   7 worst=$ -54 maxDD=$2680 months+=54% stops=138 ≥$80 losses=0
+d0.15 45d tp-- st-- vix≥0          n= 191 net=$   -395 /yr=$  -15 win=93% avg=$ -2.1 credit=$   7 worst=$ -96 maxDD=$ 511 months+=93% stops=0 ≥$80 losses=14
+d0.15 45d tp-- st-- vix≥13         n= 191 net=$   -395 /yr=$  -15 win=93% avg=$ -2.1 credit=$   7 worst=$ -96 maxDD=$ 511 months+=93% stops=0 ≥$80 losses=14
+d0.20 30d tp50 st2x vix≥0          n= 762 net=$  -9836 /yr=$ -368 win=9% avg=$-12.9 credit=$  10 worst=$ -64 maxDD=$9842 months+=4% stops=246 ≥$80 losses=0
+d0.20 30d tp50 st2x vix≥13         n= 700 net=$  -9004 /yr=$ -337 win=10% avg=$-12.9 credit=$  11 worst=$ -61 maxDD=$9010 months+=4% stops=225 ≥$80 losses=0
+d0.20 30d tp50 st-- vix≥0          n= 502 net=$  -5505 /yr=$ -206 win=14% avg=$-11.0 credit=$  10 worst=$ -96 maxDD=$5514 months+=14% stops=0 ≥$80 losses=49
+d0.20 30d tp50 st-- vix≥13         n= 462 net=$  -5089 /yr=$ -190 win=13% avg=$-11.0 credit=$  10 worst=$ -94 maxDD=$5098 months+=12% stops=0 ≥$80 losses=46
+d0.20 30d tp-- st2x vix≥0          n= 410 net=$  -2863 /yr=$ -107 win=64% avg=$ -7.0 credit=$  10 worst=$ -76 maxDD=$2890 months+=62% stops=145 ≥$80 losses=0
+d0.20 30d tp-- st2x vix≥13         n= 376 net=$  -2591 /yr=$  -97 win=65% avg=$ -6.9 credit=$  11 worst=$ -76 maxDD=$2618 months+=64% stops=131 ≥$80 losses=0
+d0.20 30d tp-- st-- vix≥0          n= 321 net=$   -676 /yr=$  -25 win=88% avg=$ -2.1 credit=$  10 worst=$ -94 maxDD=$1043 months+=88% stops=0 ≥$80 losses=30
+d0.20 30d tp-- st-- vix≥13         n= 297 net=$   -879 /yr=$  -33 win=87% avg=$ -3.0 credit=$  10 worst=$ -94 maxDD=$ 985 months+=87% stops=0 ≥$80 losses=32
+d0.20 45d tp50 st2x vix≥0          n= 567 net=$  -7220 /yr=$ -270 win=8% avg=$-12.7 credit=$  11 worst=$ -58 maxDD=$7220 months+=5% stops=186 ≥$80 losses=0
+d0.20 45d tp50 st2x vix≥13         n= 523 net=$  -6579 /yr=$ -246 win=8% avg=$-12.6 credit=$  11 worst=$ -58 maxDD=$6579 months+=5% stops=168 ≥$80 losses=0
+d0.20 45d tp50 st-- vix≥0          n= 350 net=$  -3430 /yr=$ -128 win=11% avg=$ -9.8 credit=$  10 worst=$ -95 maxDD=$3437 months+=12% stops=0 ≥$80 losses=30
+d0.20 45d tp50 st-- vix≥13         n= 323 net=$  -3130 /yr=$ -117 win=11% avg=$ -9.7 credit=$  10 worst=$ -92 maxDD=$3137 months+=10% stops=0 ≥$80 losses=28
+d0.20 45d tp-- st2x vix≥0          n= 283 net=$  -2037 /yr=$  -76 win=63% avg=$ -7.2 credit=$  11 worst=$ -62 maxDD=$2111 months+=62% stops=105 ≥$80 losses=0
+d0.20 45d tp-- st2x vix≥13         n= 269 net=$  -1873 /yr=$  -70 win=63% avg=$ -7.0 credit=$  11 worst=$ -62 maxDD=$1947 months+=63% stops=99 ≥$80 losses=0
+d0.20 45d tp-- st-- vix≥0          n= 215 net=$    587 /yr=$   22 win=93% avg=$  2.7 credit=$  10 worst=$ -94 maxDD=$ 324 months+=93% stops=0 ≥$80 losses=13
+d0.20 45d tp-- st-- vix≥13         n= 203 net=$   -268 /yr=$  -10 win=89% avg=$ -1.3 credit=$  11 worst=$ -92 maxDD=$ 539 months+=89% stops=0 ≥$80 losses=21
+
+== DIAGNOSIS (not the verdict): is it the $200 size / costs, or no edge at all?
+$1 wide, ZERO costs                n= 725 net=$    884 /yr=$   33 win=85% avg=$  1.2 credit=$  12 worst=$ -61 maxDD=$ 304 months+=70% stops=111 ≥$80 losses=0
+    2000-09                            n= 244 net=$     98 /yr=$   10 win=83% avg=$  0.4 credit=$  12 worst=$ -61 maxDD=$ 304 months+=70% stops=41 ≥$80 losses=0
+    2010-18                            n= 239 net=$    362 /yr=$   40 win=86% avg=$  1.5 credit=$  12 worst=$ -51 maxDD=$ 108 months+=70% stops=34 ≥$80 losses=0
+    2019-26                            n= 241 net=$    414 /yr=$   54 win=85% avg=$  1.7 credit=$  13 worst=$ -50 maxDD=$ 161 months+=69% stops=36 ≥$80 losses=0
+$1 wide, combo fill (slip 1c/leg)  n= 680 net=$  -3447 /yr=$ -129 win=73% avg=$ -5.1 credit=$  10 worst=$ -62 maxDD=$3456 months+=57% stops=138 ≥$80 losses=0
+    2000-09                            n= 236 net=$  -1395 /yr=$ -140 win=69% avg=$ -5.9 credit=$  10 worst=$ -54 maxDD=$1422 months+=50% stops=55 ≥$80 losses=0
+    2010-18                            n= 228 net=$  -1201 /yr=$ -134 win=71% avg=$ -5.3 credit=$  10 worst=$ -62 maxDD=$1204 months+=56% stops=46 ≥$80 losses=0
+    2019-26                            n= 216 net=$   -854 /yr=$ -110 win=80% avg=$ -4.0 credit=$  11 worst=$ -50 maxDD=$ 868 months+=68% stops=37 ≥$80 losses=0
+$5 wide ($500 risk), normal costs  n= 743 net=$  -7769 /yr=$ -291 win=80% avg=$-10.5 credit=$  43 worst=$-256 maxDD=$8302 months+=62% stops=146 ≥$80 losses=137
+    2000-09                            n= 262 net=$  -3653 /yr=$ -367 win=77% avg=$-13.9 credit=$  39 worst=$-203 maxDD=$3994 months+=58% stops=59 ≥$80 losses=54
+    2010-18                            n= 247 net=$  -2587 /yr=$ -288 win=81% avg=$-10.5 credit=$  38 worst=$-192 maxDD=$2619 months+=64% stops=48 ≥$80 losses=44
+    2019-26                            n= 232 net=$  -1555 /yr=$ -202 win=83% avg=$ -6.7 credit=$  51 worst=$-256 maxDD=$2213 months+=65% stops=39 ≥$80 losses=39
+$5 wide, combo fill (slip 1c/leg)  n= 755 net=$  -1906 /yr=$  -71 win=83% avg=$ -2.5 credit=$  46 worst=$-279 maxDD=$2727 months+=66% stops=126 ≥$80 losses=118
+    2000-09                            n= 270 net=$  -1933 /yr=$ -194 win=80% avg=$ -7.2 credit=$  42 worst=$-279 maxDD=$2505 months+=62% stops=53 ≥$80 losses=46
+    2010-18                            n= 246 net=$   -257 /yr=$  -29 win=85% avg=$ -1.0 credit=$  42 worst=$-207 maxDD=$ 624 months+=70% stops=36 ≥$80 losses=35
+    2019-26                            n= 238 net=$    252 /yr=$   33 win=84% avg=$  1.1 credit=$  55 worst=$-248 maxDD=$ 966 months+=66% stops=37 ≥$80 losses=37
+$10 wide ($1,000 risk), combo fill n= 805 net=$   -321 /yr=$  -12 win=84% avg=$ -0.4 credit=$  73 worst=$-463 maxDD=$3181 months+=67% stops=129 ≥$80 losses=129
+    2000-09                            n= 291 net=$  -2290 /yr=$ -230 win=81% avg=$ -7.9 credit=$  60 worst=$-437 maxDD=$3181 months+=62% stops=54 ≥$80 losses=54
+    2010-18                            n= 261 net=$    191 /yr=$   21 win=85% avg=$  0.7 credit=$  63 worst=$-337 maxDD=$1116 months+=71% stops=38 ≥$80 losses=38
+    2019-26                            n= 252 net=$   1744 /yr=$  226 win=85% avg=$  6.9 credit=$  98 worst=$-463 maxDD=$1465 months+=68% stops=37 ≥$80 losses=37
+$10 wide, combo, hold to expiry, no stop n= 258 net=$   7648 /yr=$  286 win=92% avg=$ 29.6 credit=$  71 worst=$-937 maxDD=$1801 months+=92% stops=0 ≥$80 losses=16
+    2000-09                            n=  94 net=$   1031 /yr=$  104 win=88% avg=$ 11.0 credit=$  58 worst=$-937 maxDD=$1109 months+=88% stops=0 ≥$80 losses=8
+    2010-18                            n=  84 net=$   3291 /yr=$  368 win=94% avg=$ 39.2 credit=$  62 worst=$-726 maxDD=$ 726 months+=94% stops=0 ≥$80 losses=3
+    2019-26                            n=  80 net=$   4715 /yr=$  607 win=94% avg=$ 58.9 credit=$  96 worst=$-926 maxDD=$ 926 months+=94% stops=0 ≥$80 losses=3

@@ -1,0 +1,4 @@
+base: 2010-18 +0.0976 R/session  2019-22 +0.1686 R/session  2023-26 +0.1369 R/session  max drawdown 2019-26 32.8 R
+Q1 last 20 flags > 0          gated flag-days 280 of 970 | vs base 2010-18 -0.0707  2019-22 -0.0129  2023-26 -0.0264  p 0.8094 | max drawdown 2019-26 38.2 R → FAIL
+Q2 last 60 sessions > 0       gated flag-days 287 of 970 | vs base 2010-18 -0.0556  2019-22 -0.0514  2023-26 -0.0192  p 0.9494 | max drawdown 2019-26 32.6 R → FAIL
+Q3 skip after 3 losing days   gated flag-days 342 of 970 | vs base 2010-18 -0.0497  2019-22 -0.0908  2023-26 -0.1161  p 1.0000 | max drawdown 2019-26 26.0 R → FAIL

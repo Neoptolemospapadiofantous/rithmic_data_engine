@@ -1,0 +1,63 @@
+path to $300/day — 12 legs, 3969 sessions 2011-26, $ per 1 NQ per leg, legs in parallel
+leg              fit mean   t   | judge mean   t  | recent mean | trades/yr
+so_cascade         +23.4 +2.80 |   +126.1 +2.94 |    +96.8 |   146
+gap_or_retest      +12.6 +2.03 |   +165.8 +4.46 |    +40.7 |    85
+strong_open         +9.9 +1.64 |    +58.6 +1.83 |    +28.7 |    70
+gap_breakout       +12.9 +2.21 |   +140.8 +3.66 |     -5.3 |    89
+bdh_opt            +17.4 +2.68 |   +103.6 +3.00 |    +10.0 |    84
+flag5_trend         +7.5 +2.49 |    +49.7 +3.10 |    +10.4 |    31
+weak_day_long       +7.4 +0.88 |    +85.8 +1.78 |   +223.4 |    52
+monday_long         -0.7 -0.18 |    +60.5 +2.08 |   +137.5 |    26
+cascade_noon       +17.6 +1.81 |   +163.8 +3.29 |   +147.2 |   217
+mom_scan_3_pb      +14.8 +1.97 |    +85.2 +2.07 |    +94.2 |   126
+M10                 +5.0 +1.77 |    +15.5 +3.75 |    +10.0 |    37
+WV                  +0.3 +0.14 |    +20.1 +3.86 |     +2.9 |    24
+daily correlation between legs (2011-19): median +0.13, range -0.07 .. +0.76
+== P0 equal (1 NQ each): weights so_cascade 1.00, gap_or_retest 1.00, strong_open 1.00, gap_breakout 1.00, bdh_opt 1.00, flag5_trend 1.00, weak_day_long 1.00, monday_long 1.00, cascade_noon 1.00, mom_scan_3_pb 1.00, M10 1.00, WV 1.00
+   2011-19 fit   :  +128.2 $/day sd   1795 Sharpe 1.13 green 37.8% (of traded 41.1%) worst  -6,881 maxDD   25,270
+   2020-24 judge : +1075.5 $/day sd   7937 Sharpe 2.15 green 44.2% (of traded 45.4%) worst -20,666 maxDD   90,652
+   2025-26 recent:  +796.6 $/day sd   8272 Sharpe 1.53 green 33.8% (of traded 47.2%) worst -24,281 maxDD  119,525
+   SCALE ×0.28 for $300/day in 2020-24 (= 3.3 NQ in total across legs):
+      2011-19:     +36 $/day · max DD     7,049 · worst day   -1,919 · losing months 38.0%
+      2020-24:    +300 $/day · max DD    25,287 · worst day   -5,765 · losing months 25.0%
+      2025-26:    +222 $/day · max DD    33,341 · worst day   -6,773 · losing months 47.8%
+      split over 1 account(s): each +$3,000 before −$2,000 within 20 sessions 43.0%
+      split over 3 account(s): each +$3,000 before −$2,000 within 20 sessions 37.0%
+      split over 5 account(s): each +$3,000 before −$2,000 within 20 sessions 18.0%
+   verdict: USABLE · capital needed ≈ max DD × 1.5 = $50,011
+== P1 equal risk: weights so_cascade 0.71, gap_or_retest 0.95, strong_open 0.97, gap_breakout 1.01, bdh_opt 0.91, flag5_trend 1.95, weak_day_long 0.70, monday_long 1.53, cascade_noon 0.61, mom_scan_3_pb 0.78, M10 2.10, WV 2.40
+   2011-19 fit   :  +119.4 $/day sd   1615 Sharpe 1.17 green 38.5% (of traded 41.9%) worst  -6,579 maxDD   22,431
+   2020-24 judge : +1036.1 $/day sd   6988 Sharpe 2.35 green 44.9% (of traded 46.1%) worst -17,830 maxDD   87,059
+   2025-26 recent:  +717.0 $/day sd   7265 Sharpe 1.57 green 33.1% (of traded 46.3%) worst -20,440 maxDD   93,858
+   SCALE ×0.29 for $300/day in 2020-24 (= 4.2 NQ in total across legs):
+      2011-19:     +35 $/day · max DD     6,495 · worst day   -1,905 · losing months 37.0%
+      2020-24:    +300 $/day · max DD    25,208 · worst day   -5,163 · losing months 26.7%
+      2025-26:    +208 $/day · max DD    27,177 · worst day   -5,918 · losing months 43.5%
+      split over 1 account(s): each +$3,000 before −$2,000 within 20 sessions 45.1%
+      split over 3 account(s): each +$3,000 before −$2,000 within 20 sessions 37.1%
+      split over 5 account(s): each +$3,000 before −$2,000 within 20 sessions 15.4%
+   verdict: USABLE · capital needed ≈ max DD × 1.5 = $40,765
+== P2 max-Sharpe (fit), 50 % shrunk: weights so_cascade 1.59, gap_or_retest 0.47, strong_open 0.49, gap_breakout 1.19, bdh_opt 1.35, flag5_trend 3.14, weak_day_long 0.76, monday_long 0.76, cascade_noon 0.30, mom_scan_3_pb 0.76, M10 2.59, WV 1.20
+   2011-19 fit   :  +145.6 $/day sd   1783 Sharpe 1.30 green 37.5% (of traded 40.8%) worst  -7,429 maxDD   22,859
+   2020-24 judge : +1061.9 $/day sd   7465 Sharpe 2.26 green 42.9% (of traded 44.0%) worst -19,754 maxDD   80,459
+   2025-26 recent:  +649.0 $/day sd   7815 Sharpe 1.32 green 33.8% (of traded 47.2%) worst -26,154 maxDD  106,051
+   SCALE ×0.28 for $300/day in 2020-24 (= 4.1 NQ in total across legs):
+      2011-19:     +41 $/day · max DD     6,458 · worst day   -2,099 · losing months 35.2%
+      2020-24:    +300 $/day · max DD    22,730 · worst day   -5,580 · losing months 26.7%
+      2025-26:    +183 $/day · max DD    29,960 · worst day   -7,389 · losing months 52.2%
+      split over 1 account(s): each +$3,000 before −$2,000 within 20 sessions 45.5%
+      split over 3 account(s): each +$3,000 before −$2,000 within 20 sessions 37.9%
+      split over 5 account(s): each +$3,000 before −$2,000 within 20 sessions 16.3%
+   verdict: USABLE · capital needed ≈ max DD × 1.5 = $44,940
+== P3 equal risk, fit t ≥ 2 only: weights so_cascade 0.71, gap_or_retest 0.95, gap_breakout 1.01, bdh_opt 0.91, flag5_trend 1.95
+   2011-19 fit   :   +72.0 $/day sd    938 Sharpe 1.22 green 30.6% (of traded 41.2%) worst  -3,695 maxDD   12,280
+   2020-24 judge :  +579.6 $/day sd   4375 Sharpe 2.10 green 37.4% (of traded 44.3%) worst -10,610 maxDD   45,612
+   2025-26 recent:  +131.1 $/day sd   4328 Sharpe 0.48 green 23.3% (of traded 41.9%) worst -15,302 maxDD   63,372
+   SCALE ×0.52 for $300/day in 2020-24 (= 2.9 NQ in total across legs):
+      2011-19:     +37 $/day · max DD     6,356 · worst day   -1,912 · losing months 37.0%
+      2020-24:    +300 $/day · max DD    23,608 · worst day   -5,492 · losing months 23.3%
+      2025-26:     +68 $/day · max DD    32,800 · worst day   -7,920 · losing months 30.4%
+      split over 1 account(s): each +$3,000 before −$2,000 within 20 sessions 40.2%
+      split over 3 account(s): each +$3,000 before −$2,000 within 20 sessions 33.1%
+      split over 5 account(s): each +$3,000 before −$2,000 within 20 sessions 14.0%
+   verdict: USABLE · capital needed ≈ max DD × 1.5 = $49,200

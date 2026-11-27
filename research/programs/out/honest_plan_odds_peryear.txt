@@ -1,0 +1,8 @@
+per-year centring; plan legs, eval 4 / funded 1, Lucid Flex 50K
+as simulated                                 2019-24: ≤2mo  19 ≤3mo  46 ≤6mo  75 nothing  12 EV +1305 | 2025-26: ≤2mo  27 ≤3mo  51 ≤6mo  73 nothing  27 EV +2576
+edge kept 50 % (per year)                    2019-24: ≤2mo   9 ≤3mo  26 ≤6mo  60 nothing  27 EV  +401 | 2025-26: ≤2mo  27 ≤3mo  34 ≤6mo  61 nothing  39 EV +1403
+edge kept 34 % (per year)                    2019-24: ≤2mo   7 ≤3mo  19 ≤6mo  45 nothing  32 EV   +94 | 2025-26: ≤2mo  27 ≤3mo  29 ≤6mo  32 nothing  68 EV  +883
++0.5 pt, kept 50 %                           2019-24: ≤2mo   7 ≤3mo  22 ≤6mo  56 nothing  28 EV  +379 | 2025-26: ≤2mo  27 ≤3mo  29 ≤6mo  37 nothing  63 EV +1399
++0.5 pt, kept 34 %                           2019-24: ≤2mo   6 ≤3mo  17 ≤6mo  41 nothing  34 EV   +70 | 2025-26: ≤2mo  27 ≤3mo  29 ≤6mo  32 nothing  68 EV  +868
+ZERO edge every year (control)               2019-24: ≤2mo   2 ≤3mo   5 ≤6mo  18 nothing  77 EV  -201 | 2025-26: ≤2mo  24 ≤3mo  27 ≤6mo  27 nothing  73 EV   -20
+zero edge, +0.5 pt                           2019-24: ≤2mo   2 ≤3mo   5 ≤6mo  18 nothing  77 EV  -200 | 2025-26: ≤2mo  24 ≤3mo  27 ≤6mo  27 nothing  73 EV   -23

@@ -1,0 +1,18 @@
+gap-side flags 1524 (discovery 2010-22 1186 +0.291 R, confirmation 2023-26 338 +0.294 R); net R at today's cost
+pole_bars median (2010-22) 14, straight median 0.700
+
+tick                     DISCOVERY agree        disagree               | CONFIRM agree          disagree                diff  shuf  verdict
+J1 ES with it            +0.306 n1132 t+3.5     -0.015 n  54 t-0.0     | +0.318 n 328 t+1.8     -0.501 n  10 t-0.9     +0.82 16/20  fail
+J2 pullback at VWAP lvl  +0.135 n 350 t+0.9     +0.357 n 836 t+3.4     | +0.095 n  84 t+0.3     +0.360 n 254 t+1.8     -0.26  2/20  fail
+J3 VWAP slope with it    +0.230 n 758 t+2.2     +0.007 n  46 t+0.0     | +0.164 n 239 t+0.9     -1.089 n  14 t-8845003835707016.0 +1.25 20/20  fail
+J4 J2 and J3             +0.165 n 216 t+0.9     +0.236 n 588 t+2.0     | +0.156 n  60 t+0.4     +0.076 n 193 t+0.4     +0.08  9/20  fail
+J5 beyond prior-day lvl  +0.307 n 933 t+3.2     +0.234 n 253 t+1.3     | +0.219 n 258 t+1.1     +0.536 n  80 t+1.5     -0.32  8/20  fail
+J6 beyond overnight lvl  +0.292 n1054 t+3.2     +0.290 n 132 t+1.2     | +0.255 n 310 t+1.5     +0.726 n  28 t+1.1     -0.47  4/20  fail
+J7 fast pole             +0.306 n 623 t+2.6     +0.275 n 563 t+2.1     | +0.183 n 156 t+0.8     +0.389 n 182 t+1.6     -0.21  6/20  fail
+J8 clean pole            +0.443 n 214 t+2.0     +0.258 n 972 t+2.8     | -0.149 n  83 t-0.5     +0.438 n 255 t+2.2     -0.59  1/20  fail
+J9 strong day            +0.416 n 597 t+3.3     +0.165 n 589 t+1.4     | +0.404 n 192 t+1.7     +0.149 n 146 t+0.6     +0.25 18/20  fail
+
+J10 SCORE (agreeing ticks of J1-J3, J5-J9) — reported, not judged
+  0-2: discovery -0.108 n  44 t-0.3     confirmation +0.677 n  12 t+0.7
+  3-4: discovery +0.316 n 415 t+2.1     confirmation +0.501 n 107 t+1.6
+  5-8: discovery +0.302 n 727 t+2.8     confirmation +0.172 n 219 t+0.8

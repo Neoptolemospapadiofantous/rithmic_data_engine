@@ -1,0 +1,67 @@
+volume_with_setup.py — research/preregistered/2026-11-20_volume_with_setup.md. Read-only. → out/volume_with_setup.txt
+net after $5 in % of ATR14 [points] n · 2010-19 | 2020-24 | 2025-26 · SHARE = volume of the last 20 minutes that closed in the trade's direction
+
+strong-open cascade (NQ) — 2940 trades, 2936 readable · WITH 78 % (134/yr) · AGAINST 5 % (9/yr)
+    all readable          +2.75 [ +1.46] n 1758 |  +6.08 [+12.73] n  941 |  +4.45 [+12.91] n  237
+    WITH (>= 0.55)        +3.44 [ +1.85] n 1377 |  +5.66 [+11.54] n  705 |  +3.28 [ +7.81] n  198
+    MIXED                 +1.30 [ +0.34] n  283 |  +7.93 [+16.40] n  187 | +10.35 [+42.68] n   34
+    AGAINST (<= 0.45)     -2.72 [ -0.71] n   98 |  +5.12 [+15.77] n   49 | +10.94 [+12.66] n    5
+    2020-26: WITH +5.14 vs rest +7.78 (t -0.97) → TAKE FAIL · AGAINST +5.66 vs rest +5.76 (t -0.02) → SKIP FAIL
+
+cascade + noon (NQ) — 3793 trades, 3783 readable · WITH 70 % (155/yr) · AGAINST 11 % (25/yr)
+    all readable          +2.10 [ +1.05] n 2260 |  +5.18 [+11.02] n 1224 |  +4.10 [+12.53] n  299
+    WITH (>= 0.55)        +3.08 [ +1.57] n 1580 |  +5.62 [+11.76] n  836 |  +4.86 [+14.41] n  223
+    MIXED                 -0.57 [ -0.85] n  419 |  +5.92 [+10.67] n  256 |  +5.53 [+23.91] n   49
+    AGAINST (<= 0.45)     +0.46 [ +0.94] n  261 |  +0.93 [ +7.04] n  132 |  -4.81 [-23.64] n   27
+    2020-26: WITH +5.46 vs rest +3.83 (t +0.77) → TAKE FAIL · AGAINST -0.05 vs rest +5.55 (t -2.03) → SKIP FAIL
+
+strong open (NQ) — 1550 trades, 1547 readable · WITH 87 % (79/yr) · AGAINST 1 % (1/yr)
+    all readable          +2.87 [ +1.36] n  919 |  +7.01 [+14.15] n  496 |  +4.15 [ +9.80] n  132
+    WITH (>= 0.55)        +3.41 [ +1.72] n  802 |  +7.52 [+15.32] n  428 |  +4.82 [+11.53] n  120
+    MIXED                 +0.58 [ -0.90] n  108 |  +3.54 [ +5.82] n   66 |  +1.87 [ +4.47] n   10
+    AGAINST (<= 0.45)    -18.48 [ -4.02] n    9 | +13.38 [+37.04] n    2 | -25.10 [-67.18] n    2
+    2020-26: WITH +6.93 vs rest +2.86 (t +0.79) → TAKE FAIL · AGAINST -5.86 vs rest +6.49 (t -0.64) → SKIP FAIL
+
+gap or retest (NQ) — 1710 trades, 1709 readable · WITH 82 % (83/yr) · AGAINST 2 % (2/yr)
+    all readable          +3.76 [ +2.36] n 1026 |  +8.62 [+19.47] n  548 |  +2.01 [ +7.90] n  135
+    WITH (>= 0.55)        +3.81 [ +1.71] n  858 |  +8.25 [+19.53] n  437 |  +3.22 [+11.63] n  114
+    MIXED                 +3.08 [ +4.77] n  147 | +11.76 [+25.23] n  102 |  -4.57 [-12.34] n   21
+    AGAINST (<= 0.45)     +6.56 [+11.95] n   21 |  -9.00 [-48.88] n    9 |   +nan [  +nan] n    0
+    2020-26: WITH +7.21 vs rest +7.75 (t -0.12) → TAKE FAIL · AGAINST -9.00 vs rest +7.53 (t -1.20) → SKIP FAIL
+
+gap breakout (NQ) — 1838 trades, 1041 readable · WITH 84 % (51/yr) · AGAINST 2 % (1/yr)
+    all readable          +1.90 [ +1.41] n  628 |  +5.83 [+12.23] n  329 |  -3.89 [-11.94] n   84
+    WITH (>= 0.55)        +1.95 [ +0.66] n  536 |  +5.16 [+11.51] n  264 |  -1.52 [ -3.47] n   73
+    MIXED                 +0.39 [ +4.05] n   77 | +11.00 [+23.15] n   58 | -19.62 [-68.14] n   11
+    AGAINST (<= 0.45)     +7.84 [+14.49] n   15 | -11.54 [-51.00] n    7 |   +nan [  +nan] n    0
+    2020-26: WITH +3.71 vs rest +4.50 (t -0.14) → TAKE FAIL · AGAINST -11.54 vs rest +4.12 (t -0.97) → SKIP FAIL
+
+ORB best-of (bdh_opt) (NQ) — 1409 trades, 1409 readable · WITH 81 % (67/yr) · AGAINST 2 % (2/yr)
+    all readable          +2.76 [ +1.74] n  836 |  +6.49 [+14.94] n  458 |  +3.30 [+13.08] n  115
+    WITH (>= 0.55)        +2.75 [ +1.53] n  684 |  +6.25 [+14.75] n  357 |  +4.20 [+15.29] n   94
+    MIXED                 +2.21 [ +2.20] n  134 |  +8.76 [+20.64] n   92 |  -0.71 [ +3.15] n   21
+    AGAINST (<= 0.45)     +6.98 [ +6.33] n   18 |  -7.04 [-35.86] n    9 |   +nan [  +nan] n    0
+    2020-26: WITH +5.82 vs rest +5.96 (t -0.03) → TAKE FAIL · AGAINST -7.04 vs rest +6.06 (t -0.93) → SKIP FAIL
+
+5m flag, trend day (NQ) — 711 trades, 708 readable · WITH 82 % (34/yr) · AGAINST 2 % (1/yr)
+    all readable          +5.10 [ +3.16] n  391 |  +6.14 [+13.30] n  262 |  +0.47 [ +7.59] n   55
+    WITH (>= 0.55)        +4.77 [ +3.16] n  328 |  +7.07 [+15.04] n  210 |  -0.88 [ +1.60] n   43
+    MIXED                 +8.07 [ +3.55] n   52 |  +2.60 [ +6.06] n   49 |  +5.80 [+32.15] n   10
+    AGAINST (<= 0.45)     +1.01 [ +1.23] n   11 |  -1.10 [+10.25] n    3 |  +2.84 [+13.56] n    2
+    2020-26: WITH +5.72 vs rest +2.93 (t +0.80) → TAKE FAIL · AGAINST +0.48 vs rest +5.23 (t -0.50) → SKIP FAIL
+
+ES cascade (ES) — 2781 trades, 2778 readable · WITH 78 % (127/yr) · AGAINST 6 % (10/yr)
+    all readable          +1.40 [ +0.26] n 1693 |  +4.52 [ +2.20] n  869 |  +7.41 [ +4.12] n  216
+    WITH (>= 0.55)        +1.54 [ +0.24] n 1332 |  +4.32 [ +2.16] n  661 |  +9.91 [ +5.97] n  168
+    MIXED                 +0.47 [ +0.16] n  249 |  +3.70 [ +0.89] n  156 |  -3.28 [ -3.53] n   42
+    AGAINST (<= 0.45)     +1.81 [ +0.76] n  112 |  +9.63 [ +6.61] n   52 | +12.14 [ +5.70] n    6
+    2020-26: WITH +5.45 vs rest +3.95 (t +0.50) → TAKE FAIL · AGAINST +9.89 vs rest +4.83 (t +0.88) → SKIP FAIL
+
+ES gap or retest (ES) — 1841 trades, 1841 readable · WITH 81 % (88/yr) · AGAINST 2 % (3/yr)
+    all readable          +0.58 [ +0.16] n 1112 |  +6.74 [ +3.64] n  600 |  -0.05 [ +1.03] n  129
+    WITH (>= 0.55)        +0.32 [ +0.12] n  917 |  +6.35 [ +3.59] n  472 |  +0.24 [ +1.52] n  101
+    MIXED                 +2.29 [ +0.57] n  168 |  +9.26 [ +4.21] n  114 |  -3.75 [ -1.91] n   24
+    AGAINST (<= 0.45)     -1.03 [ -1.25] n   27 |  -0.52 [ +0.83] n   14 | +14.88 [ +6.17] n    4
+    2020-26: WITH +5.27 vs rest +6.53 (t -0.34) → TAKE FAIL · AGAINST +2.90 vs rest +5.60 (t -0.31) → SKIP FAIL
+
+0 of 9 TAKE and 0 of 9 SKIP cells pass (≈ 0.5 expected by chance over the 18)

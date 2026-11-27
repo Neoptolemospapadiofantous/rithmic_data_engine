@@ -1,0 +1,35 @@
+Lucid Flex 50K × multi book; a start every 5th session; 12 months; $ per account start unless stated
+
+==== edge kept 100 %
+-- single account levers: ≤3mo % / never % / EV $ / paid $ / payouts
+  base eval 3 / funded 2, take 50 %    2019-24:  47 /  15 /  +1082 /   1442 / 2.5 | 2025-26:  59 /   6 /   +747 /   1109 / 1.8
+  take 25 %                            2019-24:  21 /  24 /  +1515 /   1817 / 3.5 | 2025-26:  29 /  71 /   +246 /    589 / 1.1
+  ladder 2→3 at +$1,000 buffer         2019-24:  47 /  16 /   +940 /   1300 / 2.1 | 2025-26:  59 /   6 /   +739 /   1100 / 1.6
+  ladder 2→3 after 1st payout          2019-24:  47 /  15 /  +1066 /   1426 / 2.2 | 2025-26:  59 /   6 /   +949 /   1310 / 1.9
+  eval 4 (check)                       2019-24:  38 /  32 /   +454 /    815 / 1.4 | 2025-26:  41 /  26 /   +426 /    787 / 1.2
+  funded 3 fixed (check)               2019-24:  57 /  23 /   +973 /   1335 / 1.7 | 2025-26:  62 /  38 /   +920 /   1281 / 1.3
+-- accounts in parallel (2019-24: 12 months, 2025-26: 6 months) (base levers): net $ mean/median, paid, fees, months with a payout, P(paid ≤3mo), worst cash mean / 10th pct, % of portfolios losing money
+  N=1 same day 2019-24:   +1082/   +681 paid   1442 fees   360 mo  2.1 ≤3mo  47% worst   -220/  -361 lose  15% | 2025-26:    +795/   +123 paid   1142 fees   347 mo  1.4 ≤3mo  50% worst   -188/  -361 lose   4%
+  N=2 same day 2019-24:   +2164/  +1362 paid   2884 fees   720 mo  2.1 ≤3mo  47% worst   -441/  -722 lose  15% | 2025-26:   +1589/   +245 paid   2284 fees   695 mo  1.4 ≤3mo  50% worst   -375/  -722 lose   4%
+  N=2 weekly   2019-24:   +2174/  +1380 paid   2894 fees   720 mo  2.5 ≤3mo  51% worst   -437/  -722 lose  14% | 2025-26:   +1480/   +252 paid   2171 fees   691 mo  1.5 ≤3mo  50% worst   -372/  -722 lose   4%
+  N=3 same day 2019-24:   +3246/  +2043 paid   4327 fees  1080 mo  2.1 ≤3mo  47% worst   -661/ -1084 lose  15% | 2025-26:   +2384/   +368 paid   3426 fees  1042 mo  1.4 ≤3mo  50% worst   -563/ -1084 lose   4%
+  N=3 weekly   2019-24:   +3274/  +2070 paid   4354 fees  1080 mo  2.8 ≤3mo  54% worst   -649/ -1084 lose  13% | 2025-26:   +2060/   +427 paid   3088 fees  1028 mo  1.5 ≤3mo  50% worst   -545/  -993 lose   4%
+  N=5 same day 2019-24:   +5410/  +3404 paid   7211 fees  1801 mo  2.1 ≤3mo  47% worst  -1101/ -1806 lose  15% | 2025-26:   +3973/   +613 paid   5710 fees  1737 mo  1.4 ≤3mo  50% worst   -938/ -1806 lose   4%
+  N=5 weekly   2019-24:   +5497/  +3450 paid   7296 fees  1799 mo  3.3 ≤3mo  58% worst  -1056/ -1625 lose  10% | 2025-26:   +2910/   +777 paid   4609 fees  1698 mo  1.5 ≤3mo  54% worst   -856/ -1535 lose   8%
+
+==== edge kept 50 %
+-- single account levers: ≤3mo % / never % / EV $ / paid $ / payouts
+  base eval 3 / funded 2, take 50 %    2019-24:  35 /  34 /   +461 /    822 / 1.4 | 2025-26:  47 /  24 /   +405 /    764 / 1.2
+  take 25 %                            2019-24:  10 /  51 /   +431 /    772 / 1.5 | 2025-26:  24 /  74 /    +50 /    395 / 0.8
+  ladder 2→3 at +$1,000 buffer         2019-24:  34 /  35 /   +426 /    787 / 1.3 | 2025-26:  47 /  24 /   +481 /    839 / 1.2
+  ladder 2→3 after 1st payout          2019-24:  35 /  34 /   +368 /    729 / 1.2 | 2025-26:  47 /  24 /   +521 /    880 / 1.2
+  eval 4 (check)                       2019-24:  31 /  47 /   +209 /    570 / 1.0 | 2025-26:  29 /  50 /   +213 /    574 / 0.9
+  funded 3 fixed (check)               2019-24:  33 /  46 /   +445 /    806 / 1.1 | 2025-26:  56 /  44 /   +601 /    962 / 1.0
+-- accounts in parallel (2019-24: 12 months, 2025-26: 6 months) (base levers): net $ mean/median, paid, fees, months with a payout, P(paid ≤3mo), worst cash mean / 10th pct, % of portfolios losing money
+  N=1 same day 2019-24:    +461/   +124 paid    822 fees   361 mo  1.2 ≤3mo  35% worst   -267/  -361 lose  34% | 2025-26:    +532/   +197 paid    890 fees   358 mo  1.0 ≤3mo  38% worst   -243/  -361 lose  23%
+  N=2 same day 2019-24:    +922/   +248 paid   1645 fees   722 mo  1.2 ≤3mo  35% worst   -533/  -722 lose  34% | 2025-26:   +1064/   +395 paid   1779 fees   715 mo  1.0 ≤3mo  38% worst   -486/  -722 lose  23%
+  N=2 weekly   2019-24:    +930/   +275 paid   1652 fees   722 mo  1.5 ≤3mo  37% worst   -528/  -722 lose  35% | 2025-26:    +992/   +395 paid   1708 fees   715 mo  1.1 ≤3mo  42% worst   -465/  -722 lose  27%
+  N=3 same day 2019-24:   +1383/   +371 paid   2467 fees  1084 mo  1.2 ≤3mo  35% worst   -800/ -1084 lose  34% | 2025-26:   +1595/   +592 paid   2669 fees  1073 mo  1.0 ≤3mo  38% worst   -729/ -1084 lose  23%
+  N=3 weekly   2019-24:   +1403/   +426 paid   2487 fees  1084 mo  1.7 ≤3mo  40% worst   -783/ -1084 lose  37% | 2025-26:   +1382/   +587 paid   2455 fees  1073 mo  1.2 ≤3mo  46% worst   -684/ -1084 lose  19%
+  N=5 same day 2019-24:   +2306/   +619 paid   4112 fees  1806 mo  1.2 ≤3mo  35% worst  -1333/ -1806 lose  34% | 2025-26:   +2659/   +987 paid   4448 fees  1789 mo  1.0 ≤3mo  38% worst  -1216/ -1806 lose  23%
+  N=5 weekly   2019-24:   +2367/   +831 paid   4172 fees  1806 mo  2.0 ≤3mo  44% worst  -1276/ -1806 lose  35% | 2025-26:   +1925/   +768 paid   3714 fees  1789 mo  1.3 ≤3mo  50% worst  -1080/ -1806 lose  19%

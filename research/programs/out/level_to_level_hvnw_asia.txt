@@ -1,0 +1,26 @@
+/home/theone/Desktop/rithmic_engine/research/programs/level_to_level.py:81: RuntimeWarning: All-NaN slice encountered
+  hmax = np.nanmax(swv(hp, 15)[:LEN], axis=1); lmin = np.nanmin(swv(lp, 15)[:LEN], axis=1)
+##### NQ ASIA
+  NQ ASIA E1H1: n 626 (37/yr) win 39% net R -0.243 t -4.79 PF 0.66 | at today's size: -11.6 pts/trade, avg win +58.2, avg loss -56.8 | eras -0.507 / -0.116 / -0.060
+      fake levels net R -0.259 (n 1635); real − fake per session +0.0164 R, p 0.0508
+      by touched level: pd_poc 153 (-0.32R, win 39%), vwap-2 110 (-0.08R, win 44%), vwap+2 100 (-0.20R, win 40%), vwap-1 66 (-0.29R, win 38%), vwap 65 (-0.36R, win 32%), pd_val 56 (-0.01R, win 48%), vwap+1 47 (-0.37R, win 34%), pd_vah 29 (-0.45R, win 34%)
+  NQ ASIA E1H2: n 622 (37/yr) win 36% net R -0.170 t -2.92 PF 0.77 | at today's size: -8.2 pts/trade, avg win +76.0, avg loss -55.5 | eras -0.343 / -0.014 / -0.185
+      fake levels net R -0.267 (n 1090); real − fake per session +0.0108 R, p 0.1770
+      by touched level: hvn0 221 (-0.11R, win 38%), hvn1 219 (-0.21R, win 35%), hvn2 117 (-0.29R, win 32%), hvn3 42 (-0.04R, win 43%), hvn4 16 (-0.26R, win 38%), hvn5 7 (+0.61R, win 57%)
+  NQ ASIA E2H1: n 486 (29/yr) win 40% net R -0.209 t -3.86 PF 0.69 | at today's size: -10.6 pts/trade, avg win +61.5, avg loss -58.5 | eras -0.424 / -0.128 / -0.033
+      fake levels net R -0.149 (n 1231); real − fake per session -0.0027 R, p 0.6168
+      by touched level: vwap-2 99 (+0.01R, win 47%), vwap+2 89 (-0.22R, win 40%), pd_poc 80 (-0.32R, win 34%), vwap-1 57 (-0.24R, win 40%), vwap+1 52 (-0.15R, win 40%), vwap 51 (-0.46R, win 29%), pd_val 34 (-0.07R, win 47%), pd_vah 24 (-0.41R, win 38%)
+  NQ ASIA E2H2: n 480 (28/yr) win 40% net R -0.101 t -1.67 PF 0.84 | at today's size: -5.8 pts/trade, avg win +75.2, avg loss -59.4 | eras -0.222 / +0.033 / -0.185
+      fake levels net R -0.197 (n 826); real − fake per session +0.0091 R, p 0.1555
+      by touched level: hvn1 173 (-0.05R, win 41%), hvn0 165 (-0.07R, win 39%), hvn2 89 (-0.29R, win 35%), hvn3 33 (-0.10R, win 42%), hvn4 14 (-0.26R, win 43%), hvn5 6 (+0.63R, win 67%)
+##### ES ASIA
+  ES ASIA E1H1: n 786 (46/yr) win 36% net R -0.373 t -8.17 PF 0.54 | at today's size: -17.9 pts/trade, avg win +57.1, avg loss -60.5 | eras -0.556 / -0.270 / -0.100
+  ES ASIA E1H2: n 685 (40/yr) win 30% net R -0.308 t -5.28 PF 0.64 | at today's size: -14.8 pts/trade, avg win +87.3, avg loss -57.7 | eras -0.508 / -0.191 / -0.203
+  ES ASIA E2H1: n 566 (33/yr) win 38% net R -0.266 t -4.93 PF 0.64 | at today's size: -14.8 pts/trade, avg win +66.6, avg loss -64.3 | eras -0.461 / -0.115 / -0.182
+  ES ASIA E2H2: n 498 (29/yr) win 34% net R -0.203 t -3.23 PF 0.72 | at today's size: -11.9 pts/trade, avg win +87.6, avg loss -63.9 | eras -0.372 / -0.133 / -0.112
+
+VERDICT ASIA
+  E1H1: FAIL (eras [np.float64(-0.507), np.float64(-0.116), np.float64(-0.06)], t -4.79, PF 0.66, 37/yr, control p 0.0508, ES 2019-26 -0.220)
+  E1H2: FAIL (eras [np.float64(-0.343), np.float64(-0.014), np.float64(-0.185)], t -2.92, PF 0.77, 37/yr, control p 0.1770, ES 2019-26 -0.195)
+  E2H1: FAIL (eras [np.float64(-0.424), np.float64(-0.128), np.float64(-0.033)], t -3.86, PF 0.69, 29/yr, control p 0.6168, ES 2019-26 -0.135)
+  E2H2: FAIL (eras [np.float64(-0.222), np.float64(0.033), np.float64(-0.185)], t -1.67, PF 0.84, 28/yr, control p 0.1555, ES 2019-26 -0.126)

@@ -1,0 +1,97 @@
+quant_tier_legs.py — Test F (2026-11-09, founder: "what else can we get from these models and implement into our strategy — flags, cascade, gaps").
+
+================ A flags: 2919 trades 20100702–20261105, all years $63.0/trade ================
+  1) direction filters, 1816 trades 2015-26 (≥09:45): all $89.9/tr (15-19 47.5, 20-26 125.8)
+     agree mv_open      kept  1480 $   95.5  15-19    44.1  20-26   139.5  rand95  106.8  
+     agree linreg       kept  1525 $   99.5  15-19    44.4  20-26   146.9  rand95  105.0  
+     agree ma_ar        kept  1417 $   81.7  15-19    37.7  20-26   118.9  rand95  109.0  
+     agree kalman       kept  1573 $   87.0  15-19    50.8  20-26   116.8  rand95  103.1  
+     agree markov       kept   962 $   66.8  15-19    54.8  20-26    75.7  rand95  124.2  
+     agree pca          kept  1159 $  120.2  15-19    30.3  20-26   206.2  rand95  115.5  
+     agree hmm          kept  1021 $  122.4  15-19    53.7  20-26   175.4  rand95  121.3  PASS
+     agree trees        kept  1181 $   77.0  15-19    53.6  20-26    97.2  rand95  115.3  
+     agree autoenc      kept  1075 $   82.6  15-19    31.9  20-26   128.0  rand95  117.5  
+     agree vae          kept  1106 $   95.9  15-19    35.7  20-26   150.6  rand95  117.2  
+     agree transformer  kept  1127 $   92.3  15-19    55.7  20-26   123.0  rand95  117.0  
+  2) volatility regime (yesterday RV / its 250-day median, terciles from earlier years): $/trade (n)
+     period             low           mid          high
+     2010-14      -2.1 (116)     15.4 (117)     15.0 (102)
+     2015-19      22.0 (310)     43.6 (274)     66.4 (359)
+     2020-26      56.6 (415)    130.2 (300)    209.0 (375)
+  3) sizing: daily $ over traded days — flat vs size-with-vol vs size-against-vol (same average size)
+     2010-14: flat Sh  1.09 $    619/yr DD   1270 | with Sh  1.00 $    650/yr DD   1499 | against Sh  0.96 $    501/yr DD   1365
+     2015-19: flat Sh  2.38 $   8520/yr DD   2725 | with Sh  2.04 $   9521/yr DD   4389 | against Sh  2.38 $   7390/yr DD   2724
+     2020-26: flat Sh  2.04 $  20136/yr DD  10950 | with Sh  1.89 $  25097/yr DD  17554 | against Sh  1.86 $  15455/yr DD  10638
+
+================ G gap retest: 1352 trades 20110707–20260305, all years $190.6/trade ================
+  1) direction filters, 1131 trades 2015-26 (≥09:45): all $224.4/tr (15-19 53.9, 20-26 337.5)
+     agree mv_open      kept   892 $  268.6  15-19    55.1  20-26   413.7  rand95  268.5  PASS
+     agree linreg       kept   972 $  281.7  15-19    61.4  20-26   424.3  rand95  258.1  PASS
+     agree ma_ar        kept   893 $  262.6  15-19    48.9  20-26   404.2  rand95  268.8  
+     agree kalman       kept   994 $  231.0  15-19    59.7  20-26   344.9  rand95  254.6  
+     agree markov       kept   611 $  223.0  15-19    68.2  20-26   323.1  rand95  304.5  
+     agree pca          kept   709 $  210.8  15-19    15.4  20-26   342.2  rand95  287.3  
+     agree hmm          kept   681 $  258.2  15-19    21.9  20-26   407.9  rand95  288.9  
+     agree trees        kept   766 $  318.5  15-19    44.1  20-26   511.2  rand95  283.2  
+     agree autoenc      kept   676 $  283.0  15-19    51.3  20-26   429.7  rand95  293.1  
+     agree vae          kept   691 $  242.9  15-19    45.9  20-26   377.0  rand95  291.7  
+     agree transformer  kept   693 $  297.6  15-19    42.8  20-26   470.4  rand95  294.0  
+  2) volatility regime (yesterday RV / its 250-day median, terciles from earlier years): $/trade (n)
+     period             low           mid          high
+     2010-14      36.9 ( 49)     31.6 ( 54)     17.9 ( 73)
+     2015-19       5.5 (149)      1.0 (126)    132.9 (176)
+     2020-26     241.9 (208)    489.5 (195)    302.3 (277)
+  3) sizing: daily $ over traded days — flat vs size-with-vol vs size-against-vol (same average size)
+     2010-14: flat Sh  1.44 $    964/yr DD   2206 | with Sh  0.88 $    729/yr DD   3704 | against Sh  1.84 $   1113/yr DD   1334
+     2015-19: flat Sh  1.39 $   4866/yr DD  10234 | with Sh  1.54 $   7385/yr DD  10561 | against Sh  1.04 $   3161/yr DD  11901
+     2020-26: flat Sh  2.51 $  32784/yr DD  21734 | with Sh  2.10 $  34304/yr DD  30597 | against Sh  2.54 $  30696/yr DD  21598
+
+================ B ORB15 gap: 1694 trades 20100706–20261105, all years $101.8/trade ================
+  1) direction filters, 1228 trades 2015-26 (≥09:45): all $127.8/tr (15-19 64.2, 20-26 178.9)
+     agree mv_open      kept   932 $  186.5  15-19    74.4  20-26   274.6  rand95  167.5  PASS
+     agree linreg       kept   978 $  185.4  15-19   102.0  20-26   253.9  rand95  163.2  PASS
+     agree ma_ar        kept   875 $  159.4  15-19    78.0  20-26   224.4  rand95  172.0  
+     agree kalman       kept  1006 $  135.0  15-19    73.0  20-26   184.2  rand95  161.3  
+     agree markov       kept   401 $  113.6  15-19    57.0  20-26   156.2  rand95  233.7  
+     agree pca          kept   732 $  189.6  15-19    28.2  20-26   326.6  rand95  187.1  
+     agree hmm          kept   714 $  143.2  15-19    85.1  20-26   185.7  rand95  188.6  
+     agree trees        kept   788 $  132.5  15-19    69.1  20-26   190.4  rand95  177.4  
+     agree autoenc      kept   732 $  131.1  15-19    43.1  20-26   200.6  rand95  185.2  
+     agree vae          kept   718 $  139.4  15-19    37.6  20-26   225.9  rand95  187.6  
+     agree transformer  kept   731 $  135.1  15-19    58.3  20-26   195.9  rand95  187.0  
+  2) volatility regime (yesterday RV / its 250-day median, terciles from earlier years): $/trade (n)
+     period             low           mid          high
+     2010-14       4.0 ( 58)     10.0 ( 74)     79.5 ( 65)
+     2015-19      37.1 (175)     43.9 (172)    105.5 (200)
+     2020-26      12.0 (238)    193.9 (191)    325.1 (252)
+  3) sizing: daily $ over traded days — flat vs size-with-vol vs size-against-vol (same average size)
+     2010-14: flat Sh  1.71 $   1228/yr DD   1762 | with Sh  1.46 $   1187/yr DD   2418 | against Sh  1.71 $   1173/yr DD   1682
+     2015-19: flat Sh  1.60 $   7028/yr DD   8042 | with Sh  1.25 $   7738/yr DD   8583 | against Sh  1.76 $   6580/yr DD   7919
+     2020-26: flat Sh  1.45 $  17400/yr DD  24502 | with Sh  1.42 $  22173/yr DD  22978 | against Sh  1.20 $  12296/yr DD  29678
+
+================ K cascade: 2254 trades 20100707–20261105, all years $106.7/trade ================
+  1) direction filters, 1610 trades 2015-26 (≥09:45): all $139.3/tr (15-19 37.5, 20-26 218.8)
+     agree mv_open      kept  1595 $  142.0  15-19    33.7  20-26   226.5  rand95  145.6  
+     agree linreg       kept  1427 $  137.3  15-19    44.4  20-26   207.2  rand95  163.6  
+     agree ma_ar        kept  1568 $  132.3  15-19    41.5  20-26   203.8  rand95  150.0  
+     agree kalman       kept  1504 $  141.1  15-19    46.4  20-26   216.0  rand95  156.1  
+     agree markov       kept   508 $  130.4  15-19    85.5  20-26   158.9  rand95  236.0  
+     agree pca          kept  1139 $  158.4  15-19    30.0  20-26   262.4  rand95  184.5  
+     agree hmm          kept   909 $  183.3  15-19    -8.2  20-26   323.4  rand95  199.0  
+     agree trees        kept  1114 $  111.1  15-19    49.0  20-26   155.7  rand95  184.8  
+     agree autoenc      kept   937 $  149.3  15-19    85.9  20-26   198.0  rand95  196.7  
+     agree vae          kept   905 $  154.5  15-19    73.7  20-26   223.2  rand95  199.7  
+     agree transformer  kept  1169 $  160.2  15-19    19.8  20-26   272.3  rand95  179.8  
+  2) volatility regime (yesterday RV / its 250-day median, terciles from earlier years): $/trade (n)
+     period             low           mid          high
+     2010-14     -14.3 ( 82)      6.4 (104)     49.8 (103)
+     2015-19      13.6 (213)     42.9 (206)     51.4 (287)
+     2020-26     105.6 (282)    239.5 (276)    294.5 (346)
+  3) sizing: daily $ over traded days — flat vs size-with-vol vs size-against-vol (same average size)
+     2010-14: flat Sh  0.90 $    924/yr DD   3916 | with Sh  0.63 $    745/yr DD   3924 | against Sh  0.97 $    952/yr DD   3738
+     2015-19: flat Sh  0.94 $   5297/yr DD   9272 | with Sh  0.83 $   6096/yr DD  11815 | against Sh  0.91 $   4595/yr DD   6906
+     2020-26: flat Sh  1.60 $  28253/yr DD  26432 | with Sh  1.32 $  28273/yr DD  41460 | against Sh  1.61 $  26371/yr DD  27017
+
+================ cascade levels: ATR vs HAR-forecast σ (trigger 0.2/0.35, stop 0.25, target 0.75 units), 2016-26 ================
+  ATR14 (live)   trades 1477  $ 155.1/tr  16-19   54.6  20-26  218.8  $/yr   21114  DD  26432  Sharpe(traded days) 1.41
+  HAR σ × k      trades 1513  $ 152.3/tr  16-19   61.3  20-26  210.6  $/yr   21232  DD  23595  Sharpe(traded days) 1.40

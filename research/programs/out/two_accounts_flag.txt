@@ -1,0 +1,44 @@
+trade level, $ per MNQ at today's ATR (net of cost):
+  flag     2011-18:    26/yr  mean $ +15.0  PF 1.17  n 211
+  flag     2019-24:    40/yr  mean $ +40.8  PF 1.62  n 242
+  flag     2025-26:    36/yr  mean $ -10.1  PF 0.86  n 43
+  flag1h   2011-18:     5/yr  mean $ +18.6  PF 1.20  n 40
+  flag1h   2019-24:     7/yr  mean $ +58.5  PF 1.66  n 41
+  flag1h   2025-26:     8/yr  mean $ +25.6  PF 1.41  n 10
+  pair     2011-18:    42/yr  mean $  -9.2  PF 0.88  n 338
+  pair     2019-24:    58/yr  mean $ +22.7  PF 1.36  n 346
+  pair     2025-26:    71/yr  mean $ +28.4  PF 1.47  n 85
+  cascade  2011-18:   136/yr  mean $  -2.9  PF 0.97  n 1086
+  cascade  2019-24:   171/yr  mean $ +22.5  PF 1.25  n 1027
+  cascade  2025-26:   174/yr  mean $ +18.5  PF 1.20  n 209
+  gor075   2011-18:    31/yr  mean $  +5.5  PF 1.07  n 247
+  gor075   2019-24:   104/yr  mean $ +13.7  PF 1.19  n 626
+  gor075   2025-26:   110/yr  mean $  +9.8  PF 1.12  n 132
+
+######## edge kept 50 %
+== 2019-24 (125 starts)
+  2 × M (plan)                                 any paid ≤2/≤3/≤6 mo  17/ 36/ 63  none  26  net mean $ +1208 median $  +621  accts paid 1.37
+  2 × flag all day, funded gap retest          any paid ≤2/≤3/≤6 mo   0/  3/ 22  none  44  net mean $  +450 median $  +220  accts paid 1.02
+  2 × flag first hour, funded gap retest       any paid ≤2/≤3/≤6 mo   0/  0/  0  none 100  net mean $  -138 median $   -90  accts paid 0.00
+  2 × flag first hour, funded flag 1st hour    any paid ≤2/≤3/≤6 mo   0/  0/  0  none 100  net mean $  -131 median $   -90  accts paid 0.00
+  M + flag first hour                          any paid ≤2/≤3/≤6 mo  15/ 34/ 57  none  33  net mean $  +532 median $  +248  accts paid 0.67
+== 2025-26 (21 starts)
+  2 × M (plan)                                 any paid ≤2/≤3/≤6 mo  38/ 43/ 81  none  19  net mean $ +1540 median $  +722  accts paid 1.52
+  2 × flag all day, funded gap retest          any paid ≤2/≤3/≤6 mo   0/  0/  0  none 100  net mean $  -105 median $   -90  accts paid 0.00
+  2 × flag first hour, funded gap retest       any paid ≤2/≤3/≤6 mo   0/  0/  0  none 100  net mean $   -90 median $   -90  accts paid 0.00
+  2 × flag first hour, funded flag 1st hour    any paid ≤2/≤3/≤6 mo   0/  0/  0  none 100  net mean $   -90 median $   -90  accts paid 0.00
+  M + flag first hour                          any paid ≤2/≤3/≤6 mo  38/ 43/ 76  none  24  net mean $  +767 median $  +316  accts paid 0.76
+
+######## edge kept 0 %  (zero-edge control)
+== 2019-24 (125 starts)
+  2 × M (plan)                                 any paid ≤2/≤3/≤6 mo  10/ 20/ 33  none  58  net mean $  +297 median $  -361  accts paid 0.73
+  2 × flag all day, funded gap retest          any paid ≤2/≤3/≤6 mo   0/  3/ 10  none  74  net mean $  +101 median $  -271  accts paid 0.42
+  2 × flag first hour, funded gap retest       any paid ≤2/≤3/≤6 mo   0/  0/  0  none 100  net mean $  -139 median $  -181  accts paid 0.00
+  2 × flag first hour, funded flag 1st hour    any paid ≤2/≤3/≤6 mo   0/  0/  0  none 100  net mean $  -139 median $  -181  accts paid 0.00
+  M + flag first hour                          any paid ≤2/≤3/≤6 mo   8/ 17/ 28  none  65  net mean $   +74 median $  -226  accts paid 0.35
+== 2025-26 (21 starts)
+  2 × M (plan)                                 any paid ≤2/≤3/≤6 mo  33/ 38/ 38  none  62  net mean $  +929 median $  -361  accts paid 0.71
+  2 × flag all day, funded gap retest          any paid ≤2/≤3/≤6 mo   0/  0/  0  none 100  net mean $  -105 median $   -90  accts paid 0.00
+  2 × flag first hour, funded gap retest       any paid ≤2/≤3/≤6 mo   0/  0/  0  none 100  net mean $   -90 median $   -90  accts paid 0.00
+  2 × flag first hour, funded flag 1st hour    any paid ≤2/≤3/≤6 mo   0/  0/  0  none 100  net mean $   -90 median $   -90  accts paid 0.00
+  M + flag first hour                          any paid ≤2/≤3/≤6 mo  33/ 38/ 38  none  62  net mean $  +471 median $  -226  accts paid 0.38

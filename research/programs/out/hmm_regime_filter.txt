@@ -1,0 +1,30 @@
+hmm_regime_filter.py — research/preregistered/2026-11-27_hmm_regime_filter.md. A walk-forward 2-state Gaussian HMM on NQ daily closes (the LSEG
+daily closes 4096 (20100701 → 20261105) · regime days 3589 (20120717 → 20261105) · STRESS 10% of days · flips 101 (7 a year)
+STRESS share by year: 2012:0% 2013:0% 2014:0% 2015:1% 2016:2% 2017:0% 2018:9% 2019:2% 2020:17% 2021:6% 2022:52% 2023:11% 2024:13% 2025:16% 2026:20%
+
+HOLD — 448 trades with a regime (209 P1, 239 P2, 82 L2)
+  H1 CALM                    kept/rest P1 207/2 +0.24/-1.01 R · P2 194/45 +0.70/+0.90 R · kept−rest +1.26 / -0.21 / L2 -0.21 · p1 0.340 (Holm 0.340) · p2 0.594 · FAIL [ns12]
+  H2 with the article's side kept/rest P1 123/86 +0.43/-0.05 R · P2 130/109 +0.91/+0.53 R · kept−rest +0.47 / +0.37 / L2 +0.58 · p1 0.046 (Holm 0.093) · p2 0.207 · FAIL [12]
+
+CASC — 2268 trades with a regime (1091 P1, 1177 P2, 341 L2)
+  H1 CALM                    kept/rest P1 1071/20 +0.12/+0.07 R · P2 918/259 +0.14/+0.10 R · kept−rest +0.05 / +0.04 / L2 +0.02 · p1 0.873 (Holm 1.000) · p2 0.692 · FAIL [n12]
+  H2 with the article's side kept/rest P1 579/512 +0.13/+0.11 R · P2 606/571 +0.12/+0.15 R · kept−rest +0.02 / -0.03 / L2 -0.13 · p1 0.794 (Holm 1.000) · p2 0.684 · FAIL [s12]
+
+FLAGS — 2780 trades with a regime (1377 P1, 1403 P2, 398 L2)
+  H1 CALM                    kept/rest P1 1350/27 +0.40/+0.94 R · P2 1138/265 +0.37/+0.75 R · kept−rest -0.54 / -0.38 / L2 -0.50 · p1 0.496 (Holm 0.496) · p2 0.180 · FAIL [n12]
+  H2 with the article's side kept/rest P1 851/526 +0.23/+0.70 R · P2 748/655 +0.57/+0.29 R · kept−rest -0.47 / +0.28 / L2 -0.27 · p1 0.038 (Holm 0.076) · p2 0.207 · FAIL [s12]
+
+WEAK — 783 trades with a regime (344 P1, 439 P2, 79 L2)
+  H1 CALM                    kept/rest P1 338/6 +0.04/+0.42 R · P2 331/108 +0.06/+0.17 R · kept−rest -0.38 / -0.11 / L2 -0.27 · p1 0.212 (Holm 0.212) · p2 0.169 · FAIL [n12]
+
+GAPR — 1391 trades with a regime (627 P1, 764 P2, 231 L2)
+  H1 CALM                    kept/rest P1 613/14 +0.10/+0.05 R · P2 606/158 +0.19/+0.17 R · kept−rest +0.05 / +0.02 / L2 +0.18 · p1 0.867 (Holm 1.000) · p2 0.890 · FAIL [n12]
+  H2 with the article's side kept/rest P1 384/243 +0.11/+0.09 R · P2 427/337 +0.25/+0.10 R · kept−rest +0.02 / +0.15 / L2 +0.23 · p1 0.852 (Holm 1.000) · p2 0.102 · FAIL [12]
+
+NQ own day by state (no verdict; ATR units, mean and t):
+  P1 → 2019: CALM close→close +0.052 (t +2.9, n 1815) · CALM 09:30→close +0.020 (t +1.4, n 1815) · STRESS close→close +0.241 (t +1.5, n 36) · STRESS 09:30→close +0.202 (t +1.7, n 36)
+  P2 2020 →: CALM close→close +0.043 (t +2.1, n 1404) · CALM 09:30→close +0.018 (t +1.2, n 1404) · STRESS close→close +0.032 (t +0.6, n 334) · STRESS 09:30→close -0.011 (t -0.3, n 334)
+  article rule (long CALM / short STRESS, close to close, $5 a flip) P1 → 2019: +3,548 pts vs buy and hold +6,188 pts
+  article rule (long CALM / short STRESS, close to close, $5 a flip) P2 2020 →: +7,948 pts vs buy and hold +17,930 pts
+
+VERDICT: FAIL — 0 of 9 reads are candidates

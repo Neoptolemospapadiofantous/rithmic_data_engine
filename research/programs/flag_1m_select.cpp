@@ -42,7 +42,7 @@ static const char* FN[NF] = {"1st pullback", "pole >= 5x bar", "pole broke a lev
   "VIX up yesterday (bull) / down (bear)", "Monday", "Friday", "month-end (last 2 days)", "option-expiry week", "FOMC / NFP / CPI day", "flag low near VWAP (0.1 ATR)",
   "flag low inside yesterday's value area"};
 struct Row { int date, year, sess, side, tf, slot, tEntry; double poleAtr, pull, m60a, Rf; bool ema5, research; long long epIn, epOut; bool inner, f[NF]; double R, Rb, twin, risk, flowShare; bool flow;
-             bool hit1; int min1; double Rhold1, Rbank1; };
+             bool hit1; int min1; double Rhold1, Rbank1; double ep, sp, tp; long long twinT; int exitTM; };
 struct Fail { int date, year, sess, side, tf; double R; };
 int main() {
   std::set<int> fomc; paper::VixRegime vix; vix.load("data/regime"); Series s; std::string err;
@@ -131,7 +131,15 @@ int main() {
             r.R = sim(kE, e, st, H + M, !use2m, costA, ko, &m1, &at1); r.Rb = sim(kE, e, st, H + M, !use2m, costB, ko); r.Rf = r.Rb; r.epOut = s.t[I[ko]];
             r.hit1 = m1 >= 0; r.min1 = m1; r.Rhold1 = r.R; r.Rbank1 = (r.risk - costA) / r.risk;
             { double tw = 0; for (int z = 0; z < 5; ++z) { const size_t k = twinPool[rng() % twinPool.size()]; int k2; const double ce = Cc[k]; tw += sim(k, ce, ce - (e - st), ce + (H + M - e), false, costA, k2); } r.twin = tw / 5; }
+            r.ep = side * e; r.sp = side * st; r.tp = side * (H + M); r.exitTM = TM[ko];
+            { const size_t k = twinPool[rng() % twinPool.size()]; r.twinT = k + 1 < n ? s.t[I[k + 1]] : 0; }   // control: market entry at the start of a random registration-window minute
             lastOut = ko; rows.push_back(r); } } } } }
+  if (const char* xp = std::getenv("FLAG1M_EXPORT")) {   // 2026-11-08 preregistered/2026-11-08_flag_1m_tick.md — trades for the tick replay (stdout unchanged)
+    FILE* fo = std::fopen(xp, "w");
+    std::fprintf(fo, "date,sess,side,inner,entry_et,trigger,stop,target,risk,R_bar,exit_tm,twin_et,pb1,pole5,broke,m60a,pole_atr,pull,ema5,ema15,pcside\n");
+    for (auto& r : rows) std::fprintf(fo, "%d,%d,%d,%d,%lld,%.2f,%.2f,%.2f,%.2f,%.4f,%d,%lld,%d,%d,%d,%.4f,%.4f,%.4f,%d,%d,%d\n", r.date, r.sess, r.side, (int)r.inner,
+        r.epIn, r.ep, r.sp, r.tp, r.risk, r.Rb, r.exitTM, r.twinT, (int)r.f[F_PB1], (int)r.f[F_POLE5], (int)r.f[F_BROKE], r.m60a, r.poleAtr, r.pull, (int)r.ema5, (int)r.f[F_EMA15], (int)r.f[F_PCSIDE]);
+    std::fclose(fo); }
   // ── 1m selection ──────────────────────────────────────────────────────────
   enum { T_PB1, T_POLE5, T_BROKE, T_GAPW, T_B1230, T_M60, T_M60S, T_EMA15, T_PCSIDE, T_VWAP, T_RES, T_RISK10, T_RISK20, T_PATR15, T_PATR25, T_SHALLOW, T_EMA5, NT };
   static const char* TN[NT] = {"1st pullback", "pole >= 5x bar", "pole broke a level", "gap with it (NY)", "before 12:30 (NY)", "60-min move > 0.1 ATR", "60-min move > 0.3 ATR",

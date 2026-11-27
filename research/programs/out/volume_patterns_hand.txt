@@ -1,0 +1,65 @@
+volume_patterns_hand.py — 2026-11-19, research/preregistered/2026-11-19_volume_patterns_hand.md. Read-only. Output out/volume_patterns_hand.txt.
+flags 2886 trades · 10:00 momentum 559 signal days · net R at 0.25 pt · skip = the trades the rule would not take
+
+FLAGS
+  V1 quiet day (RVOL < 0.8): FAIL
+      2010-19: all 1670 +0.375 (tot +626) | skipped 455 +0.137 | kept 1215 +0.464 (tot +564)
+      2020-26: all 1216 +0.478 (tot +581) | skipped 197 +0.084 | kept 1019 +0.554 (tot +565)
+      2025-26: all 229 +0.535 (tot +123) | skipped 38 +0.205 | kept 191 +0.601 (tot +115)
+  V2 busy day (RVOL > 1.3): FAIL
+      2010-19: all 1670 +0.375 (tot +626) | skipped 334 +0.773 | kept 1336 +0.275 (tot +368)
+      2020-26: all 1216 +0.478 (tot +581) | skipped 155 +0.250 | kept 1061 +0.511 (tot +543)
+      2025-26: all 229 +0.535 (tot +123) | skipped 28 +0.680 | kept 201 +0.515 (tot +103)
+  V3 volume not drying up: FAIL
+      2010-19: all 1670 +0.375 (tot +626) | skipped 422 +0.305 | kept 1248 +0.398 (tot +497)
+      2020-26: all 1216 +0.478 (tot +581) | skipped 261 +0.340 | kept 955 +0.516 (tot +493)
+      2025-26: all 229 +0.535 (tot +123) | skipped 57 +0.094 | kept 172 +0.681 (tot +117)
+  V4 climax bar: FAIL
+      2010-19: all 1670 +0.375 (tot +626) | skipped 61 +0.397 | kept 1609 +0.374 (tot +602)
+      2020-26: all 1216 +0.478 (tot +581) | skipped 11 -1.027 | kept 1205 +0.492 (tot +593)
+      2025-26: all 229 +0.535 (tot +123) | skipped 1 -1.011 | kept 228 +0.542 (tot +124)
+  V5 volume against (proxy): FAIL
+      2010-19: all 1670 +0.375 (tot +626) | skipped 189 -0.154 | kept 1481 +0.442 (tot +655)
+      2020-26: all 1216 +0.478 (tot +581) | skipped 122 +0.390 | kept 1094 +0.488 (tot +534)
+      2025-26: all 229 +0.535 (tot +123) | skipped 19 +0.203 | kept 210 +0.565 (tot +119)
+  V6 aggressors against (2023-03 →): FAIL
+      2023-24: all 367 +0.352 (tot +129) | skipped 65 +0.432 | kept 302 +0.335 (tot +101)
+      2025-26: all 227 +0.528 (tot +120) | skipped 45 -0.138 | kept 182 +0.693 (tot +126)
+  description — net R by RVOL fifth (cuts on all years), 2010-19 / 2020-26:
+      RVOL  -inf …  0.77: +0.233 (n 411) / +0.125 (n 167)
+      RVOL  0.77 …  0.93: +0.235 (n 307) / +0.778 (n 270)
+      RVOL  0.93 …  1.08: +0.346 (n 300) / +0.785 (n 277)
+      RVOL  1.08 …  1.26: +0.399 (n 276) / +0.179 (n 301)
+      RVOL  1.26 …   inf: +0.649 (n 376) / +0.394 (n 201)
+
+10:00 MOMENTUM
+  V1 quiet day (RVOL < 0.8): FAIL
+      2010-19: all 318 +0.212 (tot +68) | skipped 51 +0.256 | kept 267 +0.204 (tot +55)
+      2020-26: all 241 +0.520 (tot +125) | skipped 27 +0.650 | kept 214 +0.503 (tot +108)
+      2025-26: all 59 +0.363 (tot +21) | skipped 6 +0.359 | kept 53 +0.363 (tot +19)
+  V2 busy day (RVOL > 1.3): FAIL
+      2010-19: all 318 +0.212 (tot +68) | skipped 98 +0.174 | kept 220 +0.230 (tot +51)
+      2020-26: all 241 +0.520 (tot +125) | skipped 57 +0.473 | kept 184 +0.534 (tot +98)
+      2025-26: all 59 +0.363 (tot +21) | skipped 15 +0.154 | kept 44 +0.434 (tot +19)
+  V3 volume not drying up: FAIL
+      2010-19: all 318 +0.212 (tot +68) | skipped 90 +0.188 | kept 228 +0.222 (tot +51)
+      2020-26: all 241 +0.520 (tot +125) | skipped 64 +0.716 | kept 177 +0.449 (tot +79)
+      2025-26: all 59 +0.363 (tot +21) | skipped 19 +0.419 | kept 40 +0.336 (tot +13)
+  V4 climax bar: FAIL
+      2010-19: all 318 +0.212 (tot +68) | skipped 8 +1.440 | kept 310 +0.181 (tot +56)
+      2020-26: all 241 +0.520 (tot +125) | skipped 2 +2.339 | kept 239 +0.504 (tot +121)
+      2025-26: all 59 +0.363 (tot +21) | skipped 0 +nan | kept 59 +0.363 (tot +21)
+  V5 volume against (proxy): FAIL
+      2010-19: all 318 +0.212 (tot +68) | skipped 42 -0.133 | kept 276 +0.265 (tot +73)
+      2020-26: all 241 +0.520 (tot +125) | skipped 30 +0.393 | kept 211 +0.538 (tot +113)
+      2025-26: all 59 +0.363 (tot +21) | skipped 5 +0.747 | kept 54 +0.327 (tot +18)
+  V6 aggressors against (2023-03 →): FAIL
+      2023-24: all 71 +0.496 (tot +35) | skipped 11 +0.985 | kept 60 +0.406 (tot +24)
+      2025-26: all 58 +0.386 (tot +22) | skipped 6 +0.613 | kept 52 +0.360 (tot +19)
+  description — net R by RVOL fifth (cuts on all years), 2010-19 / 2020-26:
+      RVOL  -inf …  0.86: +0.179 (n 69) / +0.635 (n 43)
+      RVOL  0.86 …  1.01: +0.361 (n 66) / +0.754 (n 46)
+      RVOL  1.01 …  1.16: +0.447 (n 51) / +0.592 (n 60)
+      RVOL  1.16 …  1.41: -0.035 (n 55) / +0.265 (n 57)
+      RVOL  1.41 …   inf: +0.136 (n 77) / +0.359 (n 35)
+

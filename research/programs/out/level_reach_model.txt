@@ -1,0 +1,63 @@
+level_reach_model.py — research/preregistered/2026-11-10_level_reach_model.md (founder: "a model that would tell me
+NQ level rows 553,423, first-reach rows 92,328; ES level rows 556,401
+
+== TOUCH: log-loss / Brier / ECE (HGB = M; LR alongside); rel = M log-loss gain vs the better baseline [95 % CI]
+-- 30m: train base rate 0.263
+   set                n  rate |  LL B0  LL B1  LL LR   LL M |  Br B0  Br B1   Br M | ECE B0 ECE B1  ECE M | rel vs best base
+   NQ 2020-26   223,474 0.288 | 0.5079 0.4994 0.4775 0.4700 | 0.1702 0.1675 0.1567 |  0.059  0.008  0.022 | +5.89% [+5.43, +6.38] fail
+   NQ 2025-26    47,094 0.280 | 0.5398 0.5205 0.4859 0.4762 | 0.1823 0.1747 0.1582 |  0.088  0.032  0.040 | +8.52% [+7.40, +9.74] fail
+   ES 2010-26   556,401 0.287 | 0.4943 0.4893 0.4641 0.4541 | 0.1646 0.1644 0.1516 |  0.045  0.012  0.013 | +7.21% [+6.92, +7.53] PASS
+-- 60m: train base rate 0.359
+   set                n  rate |  LL B0  LL B1  LL LR   LL M |  Br B0  Br B1   Br M | ECE B0 ECE B1  ECE M | rel vs best base
+   NQ 2020-26   223,474 0.392 | 0.5766 0.5697 0.5488 0.5427 | 0.1982 0.1956 0.1851 |  0.062  0.009  0.023 | +4.74% [+4.26, +5.21] fail
+   NQ 2025-26    47,094 0.381 | 0.6128 0.5953 0.5602 0.5530 | 0.2134 0.2060 0.1888 |  0.095  0.038  0.047 | +7.12% [+6.02, +8.29] fail
+   ES 2010-26   556,401 0.389 | 0.5569 0.5529 0.5300 0.5198 | 0.1900 0.1898 0.1769 |  0.046  0.013  0.014 | +5.98% [+5.68, +6.27] PASS
+-- close: train base rate 0.509
+   set                n  rate |  LL B0  LL B1  LL LR   LL M |  Br B0  Br B1   Br M | ECE B0 ECE B1  ECE M | rel vs best base
+   NQ 2020-26   223,474 0.549 | 0.5812 0.5742 0.5594 0.5570 | 0.1985 0.1958 0.1891 |  0.060  0.012  0.024 | +2.99% [+2.45, +3.55] fail
+   NQ 2025-26    47,094 0.534 | 0.6229 0.6050 0.5790 0.5738 | 0.2160 0.2088 0.1959 |  0.097  0.047  0.054 | +5.17% [+3.90, +6.46] fail
+   ES 2010-26   556,401 0.551 | 0.5549 0.5540 0.5376 0.5275 | 0.1876 0.1882 0.1777 |  0.035  0.019  0.020 | +4.78% [+4.40, +5.15] PASS
+
+== FIRST-REACH (nearest level above vs nearest below, by 15:55)
+   train: neither 5.9%, same-bar ambiguous 0.1%, above-first 0.509
+   set               n |  LL B0  LL B1  LL LR   LL M | AUC B0  AUC M AUC LR |  ECE M | rel vs best base
+   NQ 2020-26   35,385 | 0.6446 0.6470 0.6442 0.6477 |  0.674  0.667  0.673 |  0.011 | -0.48% [-0.70, -0.27] fail
+   NQ 2025-26    7,383 | 0.6520 0.6542 0.6522 0.6560 |  0.659  0.653  0.658 |  0.022 | -0.61% [-1.09, -0.11] fail
+   ES 2010-26   89,370 | 0.6368 0.6402 0.6357 0.6357 |  0.682  0.682  0.681 |  0.006 | +0.18% [+0.01, +0.33] fail
+
+== Permutation importance, touch 60 min, NQ 2020-26 (log-loss increase when the group is shuffled; HGB)
+   distance/time (d, ad, z, T, rank, k)     +0.34280
+   level type                               +0.00009
+   side                                     -0.00003
+   move since open                          +0.00762
+   gap                                      +0.00379
+   VWAP distance                            +0.00455
+   range so far                             +0.03706
+   prior touches                            +0.00052
+   VIX                                      +0.00161
+   day of week                              +0.00100
+
+== Controls, touch 60 min, NQ 2020-26 log-loss (lower = better)
+   real M 0.5427 | B1 0.5697 | shuffled labels 0.6719 (must be ≥ B1) | stale context 15 min 0.5447 (≈ real) | deliberate leak 0.3864 (must be far lower)
+
+== Touch probability map, NQ 2020-26 — empirical vs B0. virtual = a price exactly d ATR away (both sides averaged); level = real levels at about that distance
+-- founder AM 09:45-11:15
+   dist ATR |   30m: virt / level / B0 (n lvl) |   60m: virt / level / B0 (n lvl) | close: virt / level / B0 (n lvl)
+       0.10 |  0.53 /  0.53 /  0.58 (24,762) |  0.63 /  0.63 /  0.67 (24,762) |  0.80 /  0.79 /  0.83 (24,762)
+       0.25 |  0.15 /  0.19 /  0.17 ( 8,015) |  0.26 /  0.30 /  0.30 ( 8,015) |  0.53 /  0.56 /  0.59 ( 8,015)
+       0.50 |  0.02 /  0.02 /  0.01 ( 2,279) |  0.06 /  0.06 /  0.04 ( 2,279) |  0.25 /  0.28 /  0.29 ( 2,279)
+       1.00 |  0.00 /  0.00 /  0.00 (   601) |  0.00 /  0.00 /  0.00 (   601) |  0.05 /  0.04 /  0.04 (   601)
+       1.50 |  0.00 /  0.00 /  0.00 (   111) |  0.00 /  0.00 /  0.00 (   111) |  0.01 /  0.02 /  0.00 (   111)
+-- founder PM 15:00-15:30
+   dist ATR |   30m: virt / level / B0 (n lvl) |   60m: virt / level / B0 (n lvl) | close: virt / level / B0 (n lvl)
+       0.10 |  0.38 /  0.36 /  0.48 ( 8,326) |  0.47 /  0.46 /  0.55 ( 8,326) |  0.47 /  0.46 /  0.55 ( 8,326)
+       0.25 |  0.08 /  0.10 /  0.08 ( 5,112) |  0.12 /  0.15 /  0.15 ( 5,112) |  0.12 /  0.15 /  0.15 ( 5,112)
+       0.50 |  0.01 /  0.02 /  0.00 ( 1,592) |  0.02 /  0.05 /  0.01 ( 1,592) |  0.02 /  0.05 /  0.01 ( 1,592)
+       1.00 |  0.00 /  0.00 /  0.00 (   237) |  0.00 /  0.01 /  0.00 (   237) |  0.00 /  0.01 /  0.00 (   237)
+       1.50 |  0.00 /  0.00 /  0.00 (    58) |  0.00 /  0.00 /  0.00 (    58) |  0.00 /  0.00 /  0.00 (    58)
+
+== VERDICT (pre-registered: HGB must beat B0 and B1 on log-loss and Brier by ≥ 1 % with CI > 0 and ECE ≤ 0.02 in NQ 2020-26, 2025-26 and ES)
+   touch 30m    FAIL
+   touch 60m    FAIL
+   touch close  FAIL
+   first-reach  FAIL

@@ -1,0 +1,40 @@
+/home/theone/Desktop/rithmic_engine/research/programs/cammy_vp.py:120: RuntimeWarning: All-NaN slice encountered
+  hmax = np.nanmax(swv(hp, 15)[:LEN], axis=1); lmin = np.nanmin(swv(lp, 15)[:LEN], axis=1)
+  ES NY: shelf rule skipped 10596 touches, passed 1448 (cell B/K1/T1, before position limits)
+##### ES NY
+  ES NY BK1T1: n 1448 (85/yr) win 43% net R -0.570 t -19.42 PF 0.34 | avg win +0.67R loss -1.51R | -0.93 pts/trade | eras -0.785 / -0.459 / -0.287
+      shifted levels net R -0.641 (n 2602); real − shifted per session +0.0023 R, p 0.4233
+  ES NY BK1T2: n 1384 (81/yr) win 32% net R -0.595 t -16.90 PF 0.33 | avg win +0.90R loss -1.30R | -0.99 pts/trade | eras -0.821 / -0.453 / -0.322
+      shifted levels net R -0.657 (n 2510); real − shifted per session +0.0002 R, p 0.5052
+  ES NY BK2T1: n 1043 (61/yr) win 43% net R -0.587 t -16.72 PF 0.33 | avg win +0.66R loss -1.54R | -0.87 pts/trade | eras -0.845 / -0.431 / -0.266
+      shifted levels net R -0.632 (n 2282); real − shifted per session +0.0280 R, p 0.0152
+  ES NY BK2T2: n 993 (58/yr) win 32% net R -0.615 t -14.88 PF 0.32 | avg win +0.89R loss -1.32R | -0.97 pts/trade | eras -0.860 / -0.413 / -0.362
+      shifted levels net R -0.649 (n 2207); real − shifted per session +0.0274 R, p 0.0280
+  ES NY AK1T1: n 174 (10/yr) win 44% net R -0.491 t -5.92 PF 0.39 | avg win +0.70R loss -1.44R | -1.04 pts/trade | eras -0.588 / -0.560 / -0.295
+      shifted levels net R -0.617 (n 375); real − shifted per session +0.0079 R, p 0.0703
+  ES NY AK1T2: n 166 (10/yr) win 33% net R -0.504 t -5.24 PF 0.37 | avg win +0.91R loss -1.20R | -1.10 pts/trade | eras -0.618 / -0.556 / -0.298
+      shifted levels net R -0.610 (n 368); real − shifted per session +0.0074 R, p 0.0935
+  ES NY AK2T1: n 83 (5/yr) win 30% net R -0.784 t -6.91 PF 0.22 | avg win +0.73R loss -1.44R | -1.87 pts/trade | eras -0.989 / -0.859 / -0.460
+      shifted levels net R -0.535 (n 336); real − shifted per session +0.0064 R, p 0.0575
+  ES NY AK2T2: n 79 (5/yr) win 23% net R -0.890 t -8.02 PF 0.14 | avg win +0.61R loss -1.33R | -2.08 pts/trade | eras -1.160 / -0.943 / -0.521
+      shifted levels net R -0.542 (n 323); real − shifted per session +0.0045 R, p 0.1492
+  NQ NY: shelf rule skipped 13235 touches, passed 1470 (cell B/K1/T1, before position limits)
+##### NQ NY
+  NQ NY BK1T1: n 1470 (86/yr) win 45% net R -0.499 t -17.14 PF 0.38 | avg win +0.68R loss -1.45R | -2.33 pts/trade | eras -0.778 / -0.219 / -0.197
+  NQ NY BK1T2: n 1405 (83/yr) win 35% net R -0.501 t -14.32 PF 0.40 | avg win +0.94R loss -1.28R | -2.18 pts/trade | eras -0.833 / -0.168 / -0.152
+  NQ NY BK2T1: n 1148 (68/yr) win 46% net R -0.468 t -14.16 PF 0.40 | avg win +0.67R loss -1.45R | -1.99 pts/trade | eras -0.757 / -0.264 / -0.079
+  NQ NY BK2T2: n 1083 (64/yr) win 37% net R -0.426 t -10.02 PF 0.47 | avg win +1.04R loss -1.28R | -1.38 pts/trade | eras -0.774 / -0.131 / -0.010
+  NQ NY AK1T1: n 178 (10/yr) win 51% net R -0.337 t -4.05 PF 0.52 | avg win +0.72R loss -1.42R | -1.62 pts/trade | eras -0.588 / -0.140 / +0.043
+  NQ NY AK1T2: n 172 (10/yr) win 42% net R -0.347 t -3.53 PF 0.53 | avg win +0.94R loss -1.27R | -1.08 pts/trade | eras -0.688 / -0.109 / +0.192
+  NQ NY AK2T1: n 105 (6/yr) win 52% net R -0.277 t -2.51 PF 0.58 | avg win +0.75R loss -1.40R | +0.27 pts/trade | eras -0.663 / -0.090 / +0.189
+  NQ NY AK2T2: n 100 (6/yr) win 46% net R -0.312 t -2.48 PF 0.56 | avg win +0.85R loss -1.30R | +0.78 pts/trade | eras -0.780 / -0.196 / +0.312
+
+VERDICT NY (ES decides; NQ 2019-26 confirms)
+  BK1T1: FAIL (eras [np.float64(-0.785), np.float64(-0.459), np.float64(-0.287)], t -19.42, PF 0.34, 85/yr, control p 0.4233, NQ 2019-26 -0.208)
+  BK1T2: FAIL (eras [np.float64(-0.821), np.float64(-0.453), np.float64(-0.322)], t -16.90, PF 0.33, 81/yr, control p 0.5052, NQ 2019-26 -0.160)
+  BK2T1: FAIL (eras [np.float64(-0.845), np.float64(-0.431), np.float64(-0.266)], t -16.72, PF 0.33, 61/yr, control p 0.0152, NQ 2019-26 -0.172)
+  BK2T2: FAIL (eras [np.float64(-0.86), np.float64(-0.413), np.float64(-0.362)], t -14.88, PF 0.32, 58/yr, control p 0.0280, NQ 2019-26 -0.071)
+  AK1T1: FAIL (eras [np.float64(-0.588), np.float64(-0.56), np.float64(-0.295)], t -5.92, PF 0.39, 10/yr, control p 0.0703, NQ 2019-26 -0.030)
+  AK1T2: FAIL (eras [np.float64(-0.618), np.float64(-0.556), np.float64(-0.298)], t -5.24, PF 0.37, 10/yr, control p 0.0935, NQ 2019-26 +0.074)
+  AK2T1: FAIL (eras [np.float64(-0.989), np.float64(-0.859), np.float64(-0.46)], t -6.91, PF 0.22, 5/yr, control p 0.0575, NQ 2019-26 +0.060)
+  AK2T2: FAIL (eras [np.float64(-1.16), np.float64(-0.943), np.float64(-0.521)], t -8.02, PF 0.14, 5/yr, control p 0.1492, NQ 2019-26 +0.086)

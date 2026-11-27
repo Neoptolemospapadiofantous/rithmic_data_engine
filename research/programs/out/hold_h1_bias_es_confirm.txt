@@ -1,0 +1,6 @@
+hold_h1_bias_es_confirm.py — research/preregistered/2026-11-27_hold_h1_bias_es_confirm.md. The 10:00 hold on ES with / against the 60-minute trend
+ES 10:00 hold trades 386 (20110720 → 20261105) · mean +0.27 R · P1 +0.18 R (n 187) · P2 +0.34 R (n 199)
+  H1   kept/rest P1 109/78 +0.26/+0.08 R · P2 111/88 +0.49/+0.16 R · kept−rest +0.17 / +0.34 / L2 +0.28 · all +0.26 R · p 0.159 (Holm 0.318) → NOT CONFIRMED [p]
+  D50  kept/rest P1 94/93 +0.21/+0.15 R · P2 114/85 +0.34/+0.34 R · kept−rest +0.06 / +0.00 / L2 +0.34 · all +0.04 R · p 0.817 (Holm 0.817) → NOT CONFIRMED [p]
+
+VERDICT: FAIL — 0 of 2 reads confirmed on ES

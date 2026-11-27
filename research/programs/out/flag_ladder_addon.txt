@@ -1,0 +1,29 @@
+== A: ladders vs the split (paired per trade)
+  L1 quarters 1/1.25/1.5/2   R/trade 2010-18 +0.257  2019-22 +0.609  2023-26 +0.469 | vs split +0.001 / +0.044 / +0.032  p 0.0196 → FAIL
+  L2 thirds 1/1.5/2          R/trade 2010-18 +0.278  2019-22 +0.615  2023-26 +0.460 | vs split +0.022 / +0.050 / +0.023  p 0.0448 → FAIL
+  L3 halves 1/2              R/trade 2010-18 +0.292  2019-22 +0.579  2023-26 +0.423 | vs split +0.036 / +0.014 / -0.014  p 0.4718 → FAIL
+  split reference R/trade 2010-18 +0.255  2019-22 +0.565  2023-26 +0.437
+
+== B: add-on after +0.5 R vs base (per session, units of one base unit)
+  B1 add on strength (+0.5 R stop order)   adds on 66 % of trades (2019-26) | R/session vs base +0.1068 / +0.1869 / +0.1527  p 0.0000 → trade level PASS
+  B2 add on the retest of the entry        adds on 51 % of trades (2019-26) | R/session vs base +0.0923 / +0.0378 / +0.1259  p 0.0090 → trade level PASS
+
+  Lucid Flex lineup M · M · C · F, edge 50 % 2019-24
+    base (measured move)   paid ≤6 mo  65%  never   6%  median net $  +420
+    B1                     paid ≤6 mo  65%  never   8%  median net $  +161
+    B2                     paid ≤6 mo  65%  never   8%  median net $  +248
+
+  Lucid Flex lineup M · M · C · F, edge 50 % 2025-26
+    base (measured move)   paid ≤6 mo  73%  never  27%  median net $  +457
+    B1                     paid ≤6 mo  73%  never  27%  median net $  +322
+    B2                     paid ≤6 mo  73%  never  27%  median net $  +342
+
+  Lucid Flex lineup M · M · C · F, edge 0 % 2019-24
+    base (measured move)   paid ≤6 mo  43%  never  29%  median net $  -695
+    B1                     paid ≤6 mo  44%  never  32%  median net $  -910
+    B2                     paid ≤6 mo  45%  never  36%  median net $  -910
+
+  Lucid Flex lineup M · M · C · F, edge 0 % 2025-26
+    base (measured move)   paid ≤6 mo  50%  never  50%  median net $  -937
+    B1                     paid ≤6 mo  57%  never  43%  median net $  -780
+    B2                     paid ≤6 mo  60%  never  40%  median net $  -589

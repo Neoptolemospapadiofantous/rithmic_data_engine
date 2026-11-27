@@ -1,0 +1,89 @@
+=== T1 WEAK-DAY LONG × VWAP ENTRY (pts per contract, real cost, no-trade days = 0)
+  validation: 09:30 replay − file gross, mean +0.002 pts (|mean| must be ≤ 0.5), n 824
+  E0: 2010-18 +1.030 (t +0.4, n 375)  2019-22 +19.498 (t +1.9, n 268)  2023-26 +27.456 (t +1.5, n 181)
+  E1: 2010-18 +0.420 (t +0.2, n 375)  2019-22 +14.031 (t +1.5, n 268)  2023-26 +27.080 (t +1.7, n 181)  (filled on 92 % of days)
+  E2: 2010-18 +2.244 (t +1.3, n 375)  2019-22 +6.205 (t +0.9, n 268)  2023-26 +25.296 (t +1.6, n 181)  (filled on 60 % of days)
+  E3: 2010-18 -1.838 (t -1.3, n 375)  2019-22 +12.155 (t +1.7, n 268)  2023-26 +21.205 (t +1.5, n 181)  (filled on 92 % of days)
+  E1 − E0 by era: 2010-18 -0.61  2019-22 -5.47  2023-26 -0.38  | 2019-26 bootstrap p 0.8522 → FAIL
+  E2 − E0 by era: 2010-18 +1.21  2019-22 -13.29  2023-26 -2.16  | 2019-26 bootstrap p 0.9390 → FAIL
+  E3 − E0 by era: 2010-18 -2.87  2019-22 -7.34  2023-26 -6.25  | 2019-26 bootstrap p 0.8734 → FAIL
+
+=== T2 WEAK-DAY LONG × SIZE on the Lucid Flex 50K (50 % add-on, DLL on, fee $90.20; both phases)
+  edge 50 % 2019-24:
+     1 MNQ: paid ≤3 mo   0%  ≤6 mo   2%  never  89%  median net $  -180  buys/start 2.8
+     2 MNQ: paid ≤3 mo   3%  ≤6 mo  14%  never  71%  median net $  -361  buys/start 3.9
+     3 MNQ: paid ≤3 mo   5%  ≤6 mo   8%  never  88%  median net $  -361  buys/start 4.0
+     4 MNQ: paid ≤3 mo   1%  ≤6 mo   1%  never  99%  median net $  -361  buys/start 4.0
+     6 MNQ: paid ≤3 mo   1%  ≤6 mo   5%  never  90%  median net $  -361  buys/start 4.0
+     8 MNQ: paid ≤3 mo   0%  ≤6 mo   0%  never 100%  median net $  -361  buys/start 4.0
+    10 MNQ: paid ≤3 mo   0%  ≤6 mo   3%  never  97%  median net $  -361  buys/start 4.0
+    20 MNQ (2 NQ): paid ≤3 mo   0%  ≤6 mo   0%  never 100%  median net $  -361  buys/start 4.0
+  edge 50 % 2025-26:
+     1 MNQ: paid ≤3 mo   0%  ≤6 mo   0%  never 100%  median net $   -90  buys/start 1.3
+     2 MNQ: paid ≤3 mo   0%  ≤6 mo   0%  never 100%  median net $  -180  buys/start 2.5
+     3 MNQ: paid ≤3 mo   0%  ≤6 mo  17%  never  83%  median net $  -361  buys/start 3.2
+     4 MNQ: paid ≤3 mo   0%  ≤6 mo   0%  never 100%  median net $  -361  buys/start 3.5
+     6 MNQ: paid ≤3 mo   0%  ≤6 mo   0%  never 100%  median net $  -361  buys/start 3.6
+     8 MNQ: paid ≤3 mo   0%  ≤6 mo   0%  never 100%  median net $  -361  buys/start 3.6
+    10 MNQ: paid ≤3 mo   0%  ≤6 mo   0%  never 100%  median net $  -361  buys/start 3.6
+    20 MNQ (2 NQ): paid ≤3 mo   0%  ≤6 mo   0%  never 100%  median net $  -361  buys/start 4.0
+  edge 0 % 2019-24:
+     1 MNQ: paid ≤3 mo   0%  ≤6 mo   0%  never  99%  median net $  -271  buys/start 3.0
+     2 MNQ: paid ≤3 mo   1%  ≤6 mo   6%  never  81%  median net $  -361  buys/start 3.8
+     3 MNQ: paid ≤3 mo   1%  ≤6 mo   5%  never  90%  median net $  -361  buys/start 4.0
+     4 MNQ: paid ≤3 mo   0%  ≤6 mo   0%  never 100%  median net $  -361  buys/start 4.0
+     6 MNQ: paid ≤3 mo   0%  ≤6 mo   0%  never 100%  median net $  -361  buys/start 4.0
+     8 MNQ: paid ≤3 mo   0%  ≤6 mo   0%  never 100%  median net $  -361  buys/start 4.0
+    10 MNQ: paid ≤3 mo   0%  ≤6 mo   3%  never  96%  median net $  -361  buys/start 4.0
+    20 MNQ (2 NQ): paid ≤3 mo   0%  ≤6 mo   0%  never 100%  median net $  -361  buys/start 3.9
+  edge 0 % 2025-26:
+     1 MNQ: paid ≤3 mo   0%  ≤6 mo   0%  never 100%  median net $   -90  buys/start 1.5
+     2 MNQ: paid ≤3 mo   0%  ≤6 mo   0%  never 100%  median net $  -180  buys/start 2.2
+     3 MNQ: paid ≤3 mo   0%  ≤6 mo   0%  never 100%  median net $  -361  buys/start 3.8
+     4 MNQ: paid ≤3 mo   0%  ≤6 mo   0%  never 100%  median net $  -361  buys/start 3.6
+     6 MNQ: paid ≤3 mo   0%  ≤6 mo   0%  never 100%  median net $  -361  buys/start 3.7
+     8 MNQ: paid ≤3 mo   0%  ≤6 mo   0%  never 100%  median net $  -361  buys/start 3.9
+    10 MNQ: paid ≤3 mo   0%  ≤6 mo   0%  never 100%  median net $  -361  buys/start 4.0
+    20 MNQ (2 NQ): paid ≤3 mo   0%  ≤6 mo   0%  never 100%  median net $  -361  buys/start 4.0
+
+=== T3 EUROPEAN-OPEN DRIFT: long 1 hour, pts per contract after cost
+  NQ:
+    18:00  2010-18 -1.537 (t -10.7, n 1988)  2019-22 -0.497 (t -0.5, n 982)  2023-26 -1.467 (t -1.0, n 801)
+    19:00  2010-18 -1.063 (t -10.6, n 2020)  2019-22 -1.699 (t -2.3, n 982)  2023-26 -1.898 (t -1.8, n 802)
+    20:00  2010-18 -1.281 (t -8.5, n 2020)  2019-22 -0.557 (t -0.7, n 983)  2023-26 -1.440 (t -1.1, n 802)
+    21:00  2010-18 -1.393 (t -10.1, n 2021)  2019-22 -1.538 (t -1.8, n 983)  2023-26 +0.526 (t +0.5, n 802)
+    22:00  2010-18 -1.376 (t -10.6, n 2022)  2019-22 -1.679 (t -2.4, n 983)  2023-26 -1.660 (t -2.2, n 802)
+    23:00  2010-18 -1.266 (t -13.3, n 2022)  2019-22 -1.170 (t -2.2, n 983)  2023-26 -0.938 (t -1.3, n 802)
+    00:00  2010-18 -1.136 (t -10.8, n 2022)  2019-22 +0.163 (t +0.3, n 983)  2023-26 -2.535 (t -3.1, n 802)
+    01:00  2010-18 -1.245 (t -12.8, n 2022)  2019-22 -0.596 (t -0.9, n 983)  2023-26 -0.773 (t -0.8, n 802)
+    02:00  2010-18 -0.786 (t -5.7, n 1975)  2019-22 -0.442 (t -0.6, n 981)  2023-26 -1.166 (t -1.2, n 800)   ← the NY Fed window
+    03:00  2010-18 -1.526 (t -8.1, n 2022)  2019-22 -1.138 (t -1.1, n 983)  2023-26 +1.222 (t +0.9, n 801)
+    04:00  2010-18 -1.432 (t -9.1, n 2022)  2019-22 -0.683 (t -0.7, n 983)  2023-26 -1.526 (t -1.2, n 802)
+    05:00  2010-18 -1.226 (t -8.6, n 2022)  2019-22 -1.113 (t -1.4, n 983)  2023-26 -0.867 (t -0.8, n 802)
+    06:00  2010-18 -1.274 (t -9.6, n 2028)  2019-22 -0.904 (t -1.1, n 983)  2023-26 -1.086 (t -0.9, n 802)
+    07:00  2010-18 -0.961 (t -6.2, n 2028)  2019-22 -2.849 (t -3.0, n 983)  2023-26 -1.856 (t -1.3, n 802)
+    08:00  2010-18 -1.288 (t -6.9, n 2029)  2019-22 -2.019 (t -1.2, n 983)  2023-26 +0.104 (t +0.1, n 802)
+  ES:
+    18:00  2010-18 -1.418 (t -25.8, n 2055)  2019-22 -1.169 (t -4.3, n 982)  2023-26 -1.412 (t -4.5, n 803)
+    19:00  2010-18 -1.266 (t -32.1, n 2058)  2019-22 -1.519 (t -7.2, n 982)  2023-26 -1.450 (t -6.6, n 803)
+    20:00  2010-18 -1.404 (t -22.3, n 2058)  2019-22 -1.290 (t -5.9, n 983)  2023-26 -1.321 (t -5.2, n 803)
+    21:00  2010-18 -1.379 (t -25.2, n 2059)  2019-22 -1.370 (t -5.9, n 983)  2023-26 -0.989 (t -4.4, n 803)
+    22:00  2010-18 -1.402 (t -26.8, n 2060)  2019-22 -1.401 (t -7.1, n 983)  2023-26 -1.409 (t -9.0, n 803)
+    23:00  2010-18 -1.337 (t -35.8, n 2060)  2019-22 -1.295 (t -9.1, n 983)  2023-26 -1.207 (t -8.1, n 803)
+    00:00  2010-18 -1.296 (t -32.6, n 2060)  2019-22 -0.974 (t -5.4, n 983)  2023-26 -1.635 (t -10.6, n 803)
+    01:00  2010-18 -1.318 (t -34.1, n 2060)  2019-22 -1.231 (t -7.3, n 983)  2023-26 -1.259 (t -6.4, n 803)
+    02:00  2010-18 -1.078 (t -20.3, n 2057)  2019-22 -1.189 (t -5.7, n 983)  2023-26 -1.499 (t -6.7, n 801)   ← the NY Fed window
+    03:00  2010-18 -1.335 (t -17.3, n 2060)  2019-22 -1.297 (t -4.6, n 983)  2023-26 -1.041 (t -3.3, n 802)
+    04:00  2010-18 -1.363 (t -21.4, n 2060)  2019-22 -1.182 (t -4.6, n 983)  2023-26 -1.150 (t -4.2, n 803)
+    05:00  2010-18 -1.316 (t -23.6, n 2060)  2019-22 -1.231 (t -5.7, n 983)  2023-26 -1.259 (t -5.5, n 803)
+    06:00  2010-18 -1.287 (t -22.8, n 2066)  2019-22 -1.044 (t -4.3, n 983)  2023-26 -1.249 (t -4.4, n 803)
+    07:00  2010-18 -1.290 (t -21.1, n 2066)  2019-22 -1.678 (t -7.0, n 983)  2023-26 -1.549 (t -5.1, n 803)
+    08:00  2010-18 -1.405 (t -18.5, n 2067)  2019-22 -1.364 (t -3.3, n 983)  2023-26 -1.098 (t -2.5, n 803)
+  T3 → FAIL
+
+=== T4 OVERNIGHT-MIDPOINT FIRST TOUCH (R per trade, real cost)
+  NQ 3771 trades: 1950 targets / 1812 stops / 9 15:55
+  NQ 2010-18 -0.594 (t -15.8, n 2000)  2019-22 -0.183 (t -3.7, n 973)  2023-26 -0.084 (t -1.0, n 798)
+  pooled -0.380 R (t -12.9) vs random twins -0.383 → rule − twin +0.002, p 0.4500
+  ES 2010-18 -1.031 (t -26.4, n 2013)  2019-22 -0.483 (t -9.2, n 965)  2023-26 -0.507 (t -8.9, n 801)
+  T4 → FAIL

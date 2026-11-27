@@ -1,0 +1,14 @@
+
+== 2011-2026
+  start $  5,000: FRACTIONAL  13.1%/0.87/21.6% | QQQ  13.0%/0.86/21.4% | MNQ   3.2%/0.53/15.1% (0 contracts on  81% of wanted days)
+  start $ 25,000: FRACTIONAL  13.1%/0.87/21.6% | QQQ  13.0%/0.86/21.4% | MNQ  12.7%/0.95/20.0% (0 contracts on   0% of wanted days)
+  start $ 50,000: FRACTIONAL  13.1%/0.87/21.6% | QQQ  13.0%/0.86/21.4% | MNQ  13.1%/0.92/21.2% (0 contracts on   0% of wanted days)
+  start $100,000: FRACTIONAL  13.1%/0.87/21.6% | QQQ  13.0%/0.86/21.4% | MNQ  13.8%/0.93/21.5% (0 contracts on   0% of wanted days)
+
+== 1986-2026
+  start $  5,000: FRACTIONAL  10.8%/0.78/21.9% | QQQ  10.8%/0.77/21.8% | MNQ   9.5%/0.76/31.3% (0 contracts on   2% of wanted days)
+  start $ 25,000: FRACTIONAL  10.8%/0.78/21.9% | QQQ  10.8%/0.77/21.8% | MNQ  10.4%/0.76/32.3% (0 contracts on   0% of wanted days)
+  start $ 50,000: FRACTIONAL  10.8%/0.78/21.9% | QQQ  10.8%/0.77/21.8% | MNQ  10.5%/0.76/32.4% (0 contracts on   0% of wanted days)
+  start $100,000: FRACTIONAL  10.8%/0.78/21.9% | QQQ  10.8%/0.77/21.8% | MNQ  10.5%/0.76/32.5% (0 contracts on   0% of wanted days)
+
+(columns: CAGR / Sharpe / max drawdown)

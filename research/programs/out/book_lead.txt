@@ -1,0 +1,40 @@
+book_lead.py — research/preregistered/2026-11-10_book_lead.md. Read-only.
+
+== Part 1: arm F 1m flags, MBO era — 616 trades (388 discovery 2023-03..2024-12, 228 judge 2025-01..2026-03)
+feature coverage: IMB 100%, AGG 97%
+all trades: discovery +0.346 R/trade, judge +0.339 R/trade
+
+-- IMB: split at the discovery median -0.0009 — hypothesis: below is better
+  disc : below n  194 +0.204 R | above n  194 +0.488 R | below−above -0.284 R (one-sided p 0.756) | $/yr per NQ: all +20,140, below-half only +6,521
+  judge: below n  112 +0.163 R | above n  114 +0.496 R | below−above -0.333 R (one-sided p 0.726) | $/yr per NQ: all +27,795, below-half only +14,978
+  VERDICT IMB (fade the stack): FAIL — judge diff -0.333 R (needs ≥ +0.15, p 0.726 < 0.05), discovery sign −, $/yr below-half +14,978 vs all +27,795
+
+-- AGG: split at the discovery median +0.4988 — hypothesis: below is better
+  disc : below n  187 +0.207 R | above n  188 +0.455 R | below−above -0.248 R (one-sided p 0.734) | $/yr per NQ: all +20,780, below-half only +5,109
+  judge: below n  107 +0.815 R | above n  114 -0.065 R | below−above +0.880 R (one-sided p 0.050) | $/yr per NQ: all +29,336, below-half only +39,277
+  VERDICT AGG (low aggressor share): FAIL — judge diff +0.880 R (needs ≥ +0.15, p 0.050 < 0.05), discovery sign −, $/yr below-half +39,277 vs all +29,336
+
+-- dIMB: split at the discovery median +0.0008 — descriptive only
+  disc : below n  194 +0.103 R | above n  194 +0.589 R | below−above -0.487 R (one-sided p 0.889) | $/yr per NQ: all +20,140, below-half only +3,116
+  judge: below n   99 -0.098 R | above n  127 +0.665 R | below−above -0.763 R (one-sided p 0.929) | $/yr per NQ: all +27,795, below-half only +1,512
+
+== Part 2: ES → NQ lead at seconds, collector ticks, RTH 09:30-15:59 ET — 46 days with ES ticks
+seconds with both prices: 856,749
+
+-- h = 5s: n 171,278 | β_ES +0.1455 (t +4.88) | β_NQown -0.0347 | out-of-sample R² (last third) +0.00024
+   trade |ES move| ≥ 2 ticks: n 75,400 | pts/trade after 0.25 cost: 1st half -0.307 (n 30956), 2nd half -0.314 (n 44444)
+   trade |ES move| ≥ 4 ticks: n 23,905 | pts/trade after 0.25 cost: 1st half -0.289 (n 7355), 2nd half -0.283 (n 16550)
+   trade |ES move| ≥ 8 ticks: n 3,872 | pts/trade after 0.25 cost: 1st half -0.319 (n 712), 2nd half -0.195 (n 3160)
+
+-- h = 15s: n 57,044 | β_ES +0.1987 (t +3.56) | β_NQown -0.0344 | out-of-sample R² (last third) +0.00013
+   trade |ES move| ≥ 2 ticks: n 35,937 | pts/trade after 0.25 cost: 1st half -0.303 (n 16130), 2nd half -0.220 (n 19807)
+   trade |ES move| ≥ 4 ticks: n 18,165 | pts/trade after 0.25 cost: 1st half -0.258 (n 6922), 2nd half -0.225 (n 11243)
+   trade |ES move| ≥ 8 ticks: n 5,060 | pts/trade after 0.25 cost: 1st half +0.052 (n 1390), 2nd half -0.327 (n 3670)
+
+-- h = 30s: n 28,486 | β_ES -0.0061 (t -0.07) | β_NQown +0.0016 | out-of-sample R² (last third) -0.00035
+   trade |ES move| ≥ 2 ticks: n 20,468 | pts/trade after 0.25 cost: 1st half -0.252 (n 9448), 2nd half -0.371 (n 11020)
+   trade |ES move| ≥ 4 ticks: n 12,666 | pts/trade after 0.25 cost: 1st half -0.221 (n 5245), 2nd half -0.373 (n 7421)
+   trade |ES move| ≥ 8 ticks: n 4,912 | pts/trade after 0.25 cost: 1st half -0.163 (n 1620), 2nd half -0.146 (n 3292)
+
+VERDICT Part 2: FAIL (needs t ≥ 4 and a trade positive after cost in both halves)
+VERDICT Part 1: IMB FAIL, AGG FAIL

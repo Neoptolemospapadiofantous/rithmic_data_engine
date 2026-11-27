@@ -1,0 +1,17 @@
+m10_pullback_entry.py — 2026-11-19, research/preregistered/2026-11-19_m10_pullback_entry.md. Read-only. Output out/m10_pullback_entry.txt.
+559 signal days (2010-19 318, 2020-24 182, 2025-26 59); net pts per contract per SIGNAL DAY (unfilled = 0), cost 0.25 pt
+
+entry                                    2010-19   2020-24   2025-26   t vs A0 20-26   fill %   pts/filled trade (2020-26)   unfilled days at market (2020-26)
+A0 market 10:00                            +2.20    +19.01    +20.53
+A1 EMA 9 to 10:30                          +1.46    +16.48    +26.53    -0.25  FAIL     100     +18.94                        +nan (n 0)
+A1 EMA 9 to 11:30                          +1.49    +16.48    +26.53    -0.25  FAIL     100     +18.94                        +nan (n 0)
+A2 EMA 20 to 10:30                         +1.22     +9.64    +13.12    -2.32  FAIL      93     +11.34                      +91.24 (n 18)
+A2 EMA 20 to 11:30                         +1.30    +11.82    +11.94    -2.05  FAIL     100     +11.85                        +nan (n 0)
+A3 VWAP to 10:30                           +0.14     +3.08     +7.75    -3.23  FAIL      35     +11.98                      +41.44 (n 156)
+A3 VWAP to 11:30                           +0.28     +4.08     +8.00    -2.93  FAIL      63      +8.04                      +65.77 (n 90)
+A4 VWAP+1SD to 10:30                       +0.93    +12.25    +17.77    -2.36  FAIL      94     +14.44                      +75.78 (n 14)
+A4 VWAP+1SD to 11:30                       +1.12    +14.04    +17.91    -1.99  FAIL     100     +14.98                        +nan (n 0)
+A5 VWAP-1SD to 10:30                       -0.10     +0.98     +1.60    -4.45  FAIL      14      +7.99                      +27.26 (n 207)
+A5 VWAP-1SD to 11:30                       +0.17     +0.47     +5.37    -3.93  FAIL      31      +5.38                      +36.64 (n 166)
+S1 half market + half EMA 9 (10:30)        +1.83    +17.74    +23.53    -0.25  FAIL
+S2 half market + half VWAP (11:30)         +1.24    +11.54    +14.26    -2.93  FAIL

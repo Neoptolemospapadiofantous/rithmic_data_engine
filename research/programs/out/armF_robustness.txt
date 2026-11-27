@@ -1,0 +1,71 @@
+armF_robustness.py — research/preregistered/2026-11-10_armF_robustness.md. Read-only research.
+
+== Base: arm F replay now 3068 trades (saved list 3068; identical rows: True)
+   2010-19: n 1775 R +0.372 $  +26.8/tr $   +4831/yr | 2020-26: n 1293 R +0.431 $ +130.5/tr $  +23794/yr | 2025-26: n  251 R +0.416 $ +223.8/tr $  +29372/yr
+
+== C1 random-entry control (same days, side, count, stop + target distances; 500 runs)
+   exit-walk validation on the real trades: exit reason matches 3068/3068 = 100.0 % (needs ≥ 98 %)
+   C1 same stop distance: 2010-19: flags $+26.8 (+0.372 R) vs random median $+29.0 (+0.441 R), 95th $+38.4 → flags beat 34 % | 2020-26: flags $+130.5 (+0.431 R) vs random median $+101.1 (+0.381 R), 95th $+146.8 → flags beat 83 % | 2025-26: flags $+223.8 (+0.416 R) vs random median $+71.2 (+0.144 R), 95th $+212.7 → flags beat 96 %
+   C1b wick-style stop (prev 1m bar): 2010-19: flags $+26.8 (+0.372 R) vs random median $+16.6 (+0.344 R), 95th $+24.8 → flags beat 99 % | 2020-26: flags $+130.5 (+0.431 R) vs random median $+64.5 (+0.392 R), 95th $+105.0 → flags beat 100 % | 2025-26: flags $+223.8 (+0.416 R) vs random median $+59.0 (+0.153 R), 95th $+175.1 → flags beat 100 %
+   VERDICT C1: FAIL (beats ≥ 95 % of runs in 1/3 periods; fail line = not above the 95th percentile in any one of the three periods)
+
+== C2 winner concentration ($ per 1 NQ)
+   2010-19: −top 0 %: R +0.372 $+4831/yr | −top 1 %: R +0.234 $+1517/yr | −top 2 %: R +0.130 $-578/yr | −top 5 %: R -0.242 $-4663/yr | top 10 trades = 45 % of net $ (n 1775)
+   2020-26: −top 0 %: R +0.431 $+23794/yr | −top 1 %: R +0.308 $+11916/yr | −top 2 %: R +0.194 $+3354/yr | −top 5 %: R -0.182 $-15622/yr | top 10 trades = 41 % of net $ (n 1293)
+   2025-26: −top 0 %: R +0.416 $+29372/yr | −top 1 %: R +0.273 $+14257/yr | −top 2 %: R +0.170 $+8224/yr | −top 5 %: R -0.177 $-12464/yr | top 10 trades = 118 % of net $ (n 251)
+   VERDICT C2: PASS (2020-26 without the top 2 %: $+3354/yr, R +0.194)
+
+== C3 year table + day-block bootstrap
+   2010: n97 -0.00R $-380 2011: n196 +0.20R $+270 2012: n174 +0.08R $+990 2013: n170 +0.22R $+1650 2014: n171 +0.12R $+1340 2015: n173 +0.54R $+6990 2016: n200 +0.40R $+5260 2017: n184 +0.81R $+8805 2018: n206 +0.77R $+13675 2019: n204 +0.33R $+8920 2020: n195 +0.46R $+22240 2021: n208 +0.57R $+26780 2022: n218 +0.40R $+18610 2023: n209 +0.05R $+6465 2024: n212 +0.70R $+38455 2025: n191 +0.35R $+28720 2026: n60 +0.62R $+27460
+   bootstrap 95 % CI of R/trade: 2010-19: +0.372 [+0.196, +0.556] | 2020-26: +0.431 [+0.214, +0.668] | 2025-26: +0.416 [-0.035, +0.944]
+   VERDICT C3: PASS (2020-26 CI low +0.214; losing years 2011-26: 0/16)
+
+== C4 multiple-testing haircut over the 48-cell loosening grid (daily R sums, 2010-26)
+   48 cells replayed: R/trade min +0.241 / median +0.384 / max +0.518; daily-R t min 3.42 / median 4.31 / max 5.50; cells with t > 2: 48/48
+   arm F cell: n 3068, R +0.397, t 5.50; reality-check p (max t of 48) 0.0000; Bonferroni ×48 p 0.0000 (one-sided raw 1.87e-08)
+   VERDICT C4: PASS (reality-check p 0.0000, Bonferroni p 0.0000)
+
+== C5 parameter plateau (one knob, one step)
+   pole 2.5         2010-19: n 1864 R +0.337 $  +24.2/tr $   +4577/yr | 2020-26: n 1364 R +0.374 $ +114.7/tr $  +22067/yr | 2025-26: n  267 R +0.386 $ +198.5/tr $  +27707/yr
+   pole 3.5         2010-19: n 1635 R +0.343 $  +24.2/tr $   +4020/yr | 2020-26: n 1164 R +0.411 $ +130.3/tr $  +21381/yr | 2025-26: n  233 R +0.375 $ +211.0/tr $  +25699/yr
+   wick 0.25        2010-19: n 1845 R +0.353 $  +26.4/tr $   +4944/yr | 2020-26: n 1337 R +0.412 $ +125.1/tr $  +23579/yr | 2025-26: n  253 R +0.485 $ +221.9/tr $  +29354/yr
+   wick 0.35        2010-19: n 1697 R +0.411 $  +28.9/tr $   +4990/yr | 2020-26: n 1259 R +0.414 $ +126.9/tr $  +22523/yr | 2025-26: n  246 R +0.505 $ +255.8/tr $  +32901/yr
+   pullback 5-60    2010-19: n 1722 R +0.367 $  +27.1/tr $   +4745/yr | 2020-26: n 1246 R +0.390 $ +109.6/tr $  +19263/yr | 2025-26: n  245 R +0.495 $ +220.9/tr $  +28298/yr
+   pullback 10-70   2010-19: n 1773 R +0.374 $  +26.9/tr $   +4843/yr | 2020-26: n 1293 R +0.431 $ +130.5/tr $  +23793/yr | 2025-26: n  251 R +0.416 $ +223.8/tr $  +29372/yr
+   target 1.75x     2010-19: n 1786 R +0.302 $  +22.4/tr $   +4061/yr | 2020-26: n 1303 R +0.384 $ +119.7/tr $  +21994/yr | 2025-26: n  253 R +0.350 $ +202.1/tr $  +26731/yr
+   target 2.25x     2010-19: n 1771 R +0.387 $  +27.3/tr $   +4921/yr | 2020-26: n 1288 R +0.445 $ +137.1/tr $  +24902/yr | 2025-26: n  250 R +0.441 $ +235.3/tr $  +30756/yr
+   window to 11:00  2010-19: n 1567 R +0.381 $  +25.5/tr $   +4068/yr | 2020-26: n 1150 R +0.477 $ +146.3/tr $  +23729/yr | 2025-26: n  225 R +0.476 $ +244.5/tr $  +28760/yr
+   window to 12:00  2010-19: n 1926 R +0.292 $  +22.0/tr $   +4306/yr | 2020-26: n 1400 R +0.356 $ +113.2/tr $  +22356/yr | 2025-26: n  262 R +0.366 $ +205.2/tr $  +28110/yr
+   VERDICT C5: PASS (10/10 neighbours positive in 2010-19 and 2020-26; all positive in 2025-26)
+
+== C6 other markets (report only; binary tick 0.25 in every market; $50/pt, cost 0.10 pt)
+   ES  2010-19: n 1381 R -0.039 $   -2.1/tr $    -294/yr | 2020-26: n 1266 R +0.067 $  +11.5/tr $   +2048/yr | 2025-26: n  252 R +0.357 $  +59.4/tr $   +7831/yr | 2010-26 t 0.19
+   RTY 2020-26: n 1211 R +0.107 $   +6.9/tr | 2025-26: n  309 R -0.143 $  -26.5/tr | 2017-19: n 391 R +0.115 | all t 1.37
+
+== C7 cost + fill stress (extra ticks on every entry and every stop exit)
+   +0 ticks: 2010-19: n 1775 R +0.372 $  +26.8/tr $   +4831/yr | 2020-26: n 1293 R +0.431 $ +130.5/tr $  +23794/yr | 2025-26: n  251 R +0.416 $ +223.8/tr $  +29372/yr
+   +1 ticks: 2010-19: n 1775 R +0.175 $  +17.5/tr $   +3160/yr | 2020-26: n 1293 R +0.383 $ +121.2/tr $  +22095/yr | 2025-26: n  251 R +0.384 $ +214.5/tr $  +28154/yr
+   +2 ticks: 2010-19: n 1775 R -0.022 $   +8.3/tr $   +1489/yr | 2020-26: n 1293 R +0.335 $ +111.9/tr $  +20397/yr | 2025-26: n  251 R +0.351 $ +205.3/tr $  +26936/yr
+   +4 ticks: 2010-19: n 1775 R -0.416 $  -10.3/tr $   -1852/yr | 2020-26: n 1293 R +0.240 $  +93.2/tr $  +17000/yr | 2025-26: n  251 R +0.286 $ +186.7/tr $  +24499/yr
+   through-fill only (2762/3068 trades kept): 2010-19: n 1503 R +0.533 $  +35.6/tr $   +5444/yr | 2020-26: n 1259 R +0.422 $ +128.4/tr $  +22794/yr | 2025-26: n  247 R +0.439 $ +232.7/tr $  +30044/yr
+   VERDICT C7: PASS (2020-26 at +2 ticks: +0.335 R)
+
+== C8 time stability
+   2010-19: first half (20100702-20150526) n 887 R +0.139 | second half (20150527-20191230) n 888 R +0.605
+   2020-26: first half (20200102-20230215) n 646 R +0.493 | second half (20230217-20261105) n 647 R +0.369
+   2025-26: first half (20250103-20250829) n 125 R +0.282 | second half (20250901-20261105) n 126 R +0.549
+   2010-19 gap terciles (cuts 0.16 / 0.41 ATR): small n 601 R +0.215 | mid n 586 R +0.513 | large n 588 R +0.393
+   2020-26 gap terciles (cuts 0.16 / 0.41 ATR): small n 394 R +0.301 | mid n 464 R +0.662 | large n 435 R +0.302
+   2025-26 gap terciles (cuts 0.16 / 0.41 ATR): small n 71 R +0.858 | mid n 90 R +0.531 | large n 90 R -0.048
+   VERDICT C8: PASS (no sign flip)
+
+== SUMMARY
+   C1: FAIL — beats ≥ 95 % of runs in 1/3 periods
+   C1b: info — beats ≥ 95 % of runs in 3/3 periods
+   C2: PASS — 2020-26 without the top 2 %: $+3354/yr, R +0.194
+   C3: PASS — 2020-26 CI low +0.214; losing years 2011-26: 0/16
+   C4: PASS — reality-check p 0.0000, Bonferroni p 0.0000
+   C5: PASS — 10/10 neighbours positive in 2010-19 and 2020-26; all positive in 2025-26
+   C6: info — report only
+   C7: PASS — 2020-26 at +2 ticks: +0.335 R
+   C8: PASS — no sign flip

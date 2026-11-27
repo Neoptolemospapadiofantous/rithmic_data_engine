@@ -1,0 +1,58 @@
+cloud_plan_new_parts.py — research/preregistered/2026-11-26_cloud_plan_new_parts.md. Read-only research. → out/cloud_plan_new_parts.txt
+
+=== HOLD: 468 trades · all +0.186 R (P1 229) · +0.736 R (P2 239) · +0.616 R (L2 82)
+read                               | P1 kept n  R   rest n  R    p (Holm)   | P2 kept n  R   rest n  R    p     | L2 kept n  R  rest R | verdict
+O1 open DRIVE with the trade       |  186 +0.241    43 -0.053  0.319 (1.00) |  181 +0.857    58 +0.355  0.157 |  62 +0.624 +0.592 | FAIL
+O2 open DRIVE against the trade    |    0 +nan   229 +0.186  1.000 (1.00) |    0 +nan   239 +0.736  1.000 |   0 +nan +0.616 | FAIL
+O3 opening volume high             |   76 +0.052   153 +0.253  0.394 (1.00) |   53 +0.391   186 +0.834  0.203 |  18 +0.008 +0.787 | FAIL
+O4 opening range wide              |   76 +0.193   153 +0.182  0.957 (1.00) |   74 +0.646   165 +0.776  0.680 |  33 +0.148 +0.931 | FAIL
+V1 VIX/VIX3M >= 1                  |   14 +0.106   215 +0.191  0.862 (1.00) |   11 +0.065   228 +0.768  0.345 |   4 -0.037 +0.649 | FAIL
+V2 VIX9D/VIX >= 1                  |   52 +0.134   177 +0.201  0.796 (1.00) |   41 +1.052   198 +0.670  0.336 |   7 +0.258 +0.649 | FAIL
+C1 expiry Friday + next session    |   15 +0.340   214 +0.175  0.723 (1.00) |   25 +1.231   214 +0.678  0.250 |   9 +1.989 +0.447 | FAIL
+C2 expiry week                     |   39 +0.211   190 +0.181  0.917 (1.00) |   34 +0.441   205 +0.784  0.403 |  10 +0.517 +0.630 | FAIL
+C3 month-end window                |   52 +0.133   177 +0.202  0.809 (1.00) |   41 +0.805   198 +0.721  0.829 |  20 +0.792 +0.559 | FAIL
+C4 ISM days (1st, 3rd session)     |   36 +0.230   193 +0.178  0.873 (1.00) |   25 +0.665   214 +0.744  0.876 |   7 +0.290 +0.646 | FAIL
+X1 ZN with the trade               |   54 +0.239   172 +0.142  0.714 (1.00) |   92 +0.767   140 +0.630  0.641 |  24 +0.292 +0.698 | FAIL
+X2 ZN against the trade            |  154 +0.081    72 +0.346  0.255 (1.00) |  120 +0.668   112 +0.702  0.908 |  50 +0.815 +0.178 | FAIL
+X3 megacaps STRONG (2018-05 →)     |  132 +0.871    28 +0.338  0.270 (1.00) |  117 +0.574    24 +0.729  0.746 |  65 +0.623 +0.590 | FAIL
+X4 megacaps WEAK (2018-05 →)       |    1 -0.027   159 +0.782  0.786 (1.00) |    3 +1.131   138 +0.589  0.706 |   3 +1.131 +0.596 | FAIL
+
+=== CASC: 2429 trades · all +0.122 R (P1 1252) · +0.134 R (P2 1177) · +0.114 R (L2 341)
+read                               | P1 kept n  R   rest n  R    p (Holm)   | P2 kept n  R   rest n  R    p     | L2 kept n  R  rest R | verdict
+O1 open DRIVE with the trade       |  517 +0.292   735 +0.002  0.000 (0.00) |  498 +0.135   679 +0.134  0.997 | 155 +0.147 +0.086 | FAIL
+O2 open DRIVE against the trade    |   16 +0.065  1236 +0.122  0.875 (1.00) |   10 -0.099  1167 +0.136  0.601 |   1 +2.997 +0.105 | FAIL
+O3 opening volume high             |  417 +0.162   835 +0.101  0.484 (1.00) |  365 +0.134   812 +0.134  0.999 | 117 +0.013 +0.166 | FAIL
+O4 opening range wide              |  417 +0.051   835 +0.157  0.225 (1.00) |  402 +0.143   775 +0.130  0.883 | 147 +0.111 +0.116 | FAIL
+V1 VIX/VIX3M >= 1                  |  117 +0.235  1135 +0.110  0.364 (1.00) |   84 +0.009  1093 +0.144  0.416 |  31 -0.183 +0.143 | FAIL
+V2 VIX9D/VIX >= 1                  |  387 +0.110   865 +0.127  0.838 (1.00) |  285 +0.054   892 +0.160  0.278 |  52 -0.207 +0.171 | FAIL
+C1 expiry Friday + next session    |  122 +0.005  1130 +0.134  0.336 (1.00) |  122 +0.213  1055 +0.125  0.525 |  36 +0.075 +0.118 | FAIL
+C2 expiry week                     |  272 +0.035   980 +0.146  0.266 (1.00) |  252 +0.124   925 +0.137  0.899 |  74 +0.230 +0.081 | FAIL
+C3 month-end window                |  194 +0.204  1058 +0.107  0.375 (1.00) |  178 +0.117   999 +0.138  0.853 |  59 +0.091 +0.118 | FAIL
+C4 ISM days (1st, 3rd session)     |  143 +0.218  1109 +0.109  0.389 (1.00) |  121 +0.149  1056 +0.133  0.902 |  35 -0.039 +0.131 | FAIL
+X1 ZN with the trade               |  287 +0.195   900 +0.115  0.419 (1.00) |  473 +0.194   583 +0.099  0.286 | 116 -0.002 +0.182 | FAIL
+X2 ZN against the trade            |  832 +0.095   355 +0.227  0.150 (1.00) |  511 +0.087   545 +0.192  0.239 | 165 +0.221 -0.022 | FAIL
+X3 megacaps STRONG (2018-05 →)     |  582 +0.208   201 +0.167  0.734 (1.00) |  509 +0.105   167 +0.033  0.582 | 239 +0.150 +0.028 | FAIL
+X4 megacaps WEAK (2018-05 →)       |    0 +nan   783 +0.197  1.000 (1.00) |   27 +0.176   649 +0.084  0.732 |  21 +0.089 +0.115 | FAIL
+
+=== FLAGS: 3064 trades · all +0.368 R (P1 1723) · +0.480 R (P2 1341) · +0.566 R (L2 373)
+read                               | P1 kept n  R   rest n  R    p (Holm)   | P2 kept n  R   rest n  R    p     | L2 kept n  R  rest R | verdict
+O1 open DRIVE with the trade       |  256 +0.616  1095 +0.332  0.309 (1.00) |  232 +0.830   878 +0.357  0.131 |  80 +0.569 +0.469 | FAIL
+O2 open DRIVE against the trade    |   91 +0.317  1260 +0.391  0.862 (1.00) |   61 +1.080  1049 +0.420  0.254 |  13 -0.500 +0.539 | FAIL
+O3 opening volume high             |  448 +0.739   898 +0.219  0.022 (0.22) |  363 +0.072   747 +0.643  0.038 | 101 -0.066 +0.772 | FAIL
+O4 opening range wide              |  450 +0.486   901 +0.336  0.510 (1.00) |  393 +0.306   717 +0.539  0.376 | 138 +0.182 +0.753 | FAIL
+V1 VIX/VIX3M >= 1                  |  111 +1.194  1612 +0.311  0.023 (0.22) |   95 +1.122  1246 +0.431  0.118 |  36 +0.981 +0.522 | FAIL
+V2 VIX9D/VIX >= 1                  |  440 +0.610  1197 +0.311  0.182 (1.00) |  302 +0.665  1039 +0.427  0.382 |  70 +0.768 +0.519 | FAIL
+C1 expiry Friday + next session    |  167 +0.387  1556 +0.366  0.950 (1.00) |  140 +0.941  1201 +0.427  0.169 |  36 +2.262 +0.385 | FAIL
+C2 expiry week                     |  355 +0.213  1368 +0.409  0.397 (1.00) |  292 -0.205  1049 +0.671  0.001 |  76 +0.025 +0.705 | FAIL
+C3 month-end window                |  252 +0.386  1471 +0.365  0.938 (1.00) |  186 +0.470  1155 +0.482  0.973 |  44 +0.783 +0.537 | FAIL
+C4 ISM days (1st, 3rd session)     |  186 +0.086  1537 +0.402  0.303 (1.00) |  141 +0.937  1200 +0.427  0.176 |  41 +1.176 +0.491 | FAIL
+
+first minutes of the day, no setup (description; P1 2010-19 · P2 2020-26)
+  first 15 min — P1: drive days 29 % · trend day on drive 40 % vs other 32 % · day range/ATR wide open 1.25 vs other 0.91 · follow to 15:55: drive +4.0 pt (t +2.57, n 661), all days +1.1 pt (t +1.41)
+                 P2: drive days 30 % · trend day on drive 46 % vs other 35 % · day range/ATR wide open 1.25 vs other 0.92 · follow to 15:55: drive +10.0 pt (t +1.32, n 498), all days +8.8 pt (t +2.03)
+  first 20 min — P1: drive days 34 % · trend day on drive 40 % vs other 31 % · day range/ATR wide open 1.27 vs other 0.91 · follow to 15:55: drive +3.3 pt (t +2.42, n 771), all days +1.8 pt (t +2.37)
+                 P2: drive days 34 % · trend day on drive 47 % vs other 34 % · day range/ATR wide open 1.27 vs other 0.91 · follow to 15:55: drive +6.1 pt (t +0.86, n 571), all days +4.5 pt (t +1.05)
+  first 30 min — P1: drive days 41 % · trend day on drive 41 % vs other 30 % · day range/ATR wide open 1.30 vs other 0.89 · follow to 15:55: drive +2.4 pt (t +2.05, n 934), all days +1.6 pt (t +2.04)
+                 P2: drive days 41 % · trend day on drive 47 % vs other 33 % · day range/ATR wide open 1.28 vs other 0.90 · follow to 15:55: drive +10.8 pt (t +1.70, n 688), all days +4.6 pt (t +1.10)
+
+VERDICT: FAIL — 0 of 38 reads are filter candidates; none of the cloud plan's untested filters separates the trades of the 10:00 hold, the cascade or the flags in both periods

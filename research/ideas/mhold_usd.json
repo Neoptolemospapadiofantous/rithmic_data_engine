@@ -1,0 +1,33 @@
+{
+ "symbol": "NQ",
+ "confirm": "ES",
+ "cost": {
+  "NQ": 0.91,
+  "ES": 0.36
+ },
+ "to": "2024-12-31",
+ "max_trades": 1,
+ "flat": "15:55",
+ "stop": "0",
+ "target": "0",
+ "claims": [
+  "dir",
+  "day"
+ ],
+ "id": "mhold_usd",
+ "name": "against yesterday's dollar move",
+ "why": "dollar liquidity drives risk appetite",
+ "params": {
+  "k": [
+   0.4,
+   0.6
+  ]
+ },
+ "checks": [
+  {
+   "at": "09:30",
+   "when": "abs(usdc) >= k",
+   "dir": "-sign(usdc)"
+  }
+ ]
+}

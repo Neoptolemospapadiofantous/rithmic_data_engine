@@ -1,0 +1,44 @@
+quant_r3_daily.py — research/preregistered/2026-11-10_quant_models_round3.md T1 (weak-day long filters), T3 (vol sizing for prop
+
+=== T1 weak-day long: 385 trades, $627/trade (1 NQ, $5) ===
+  raw $/trade by state (n):
+    vol tercile   2010-14: 0:    nan (  0)  1:    nan (  0)  2:   -133 (  9)
+    vol tercile   2015-19: 0:    530 (  1)  1:    657 (  5)  2:    466 ( 53)
+    vol tercile   2020-26: 0:     47 ( 31)  1:    239 ( 45)  2:   1179 (168)
+    HMM state     2010-14: 0:    318 (  2)  1:     45 ( 23)
+    HMM state     2015-19: 0:    327 (  5)  1:    498 ( 54)
+    HMM state     2020-26: 0:    539 ( 42)  1:    929 (202)
+    Markov 2-day  2010-14: 0:    -35 ( 36)  1:     40 ( 39)  2:    546 (  5)  3:   -212 (  2)
+    Markov 2-day  2015-19: 0:    811 ( 25)  1:    271 ( 28)  2:    188 (  4)  3:    -38 (  2)
+    Markov 2-day  2020-26: 0:    867 ( 97)  1:    882 (125)  2:   1192 ( 10)  3:    343 ( 12)
+    HAR tercile   2010-14: 0:    nan (  0)  1:    nan (  0)  2:    nan (  0)
+    HAR tercile   2015-19: 0:    530 (  1)  1:    401 (  4)  2:    364 ( 43)
+    HAR tercile   2020-26: 0:    nan (  0)  1:    280 ( 21)  2:    917 (223)
+  walk-forward filter (keep a state only if W's mean there over EARLIER years > 0), PASS = kept > all every period and removed ≤ 0 in ≥ 2 periods:
+    vol tercile   2010-14 n/a | 2015-19 all   333 kept   333 (42) removed    nan (0) | 2020-26 all   913 kept   919 (217) removed    753 (9)  fail
+    HMM state     2010-14 all  -142 kept  -142 (8) removed    nan (0) | 2015-19 all   498 kept   498 (54) removed    nan (0) | 2020-26 all   877 kept   902 (224) removed    320 (10)  fail
+    Markov 2-day  2010-14 all    18 kept   193 (8) removed    -81 (14) | 2015-19 all   525 kept   412 (46) removed   1272 (7) | 2020-26 all   909 kept   896 (231) removed   1661 (4)  fail
+    HAR tercile   2010-14 n/a | 2015-19 all   372 kept   372 (30) removed    nan (0) | 2020-26 all   907 kept   937 (224) removed    234 (10)  fail
+
+=== T3 vol sizing for prop survival — ABK book (flags 1 NQ + weak-day 2 MNQ + cascade 1 MNQ), eval +$3k / $2k EOD trail / −$1k day cap / 60 days ===
+  vol size w = clip(1/√ratio, .5, 1.5), mean 1.024; flat is scaled to the same mean
+  2010-14 flat     : pass  8.6%  blow  5.9%  median days to pass 49.0  (starts 220)
+  2010-14 vol-sized: pass  6.8%  blow  4.1%  median days to pass 49.0  (starts 220)
+  2015-19 flat     : pass 45.0%  blow 12.4%  median days to pass 37.0  (starts 242)
+  2015-19 vol-sized: pass 33.9%  blow 18.6%  median days to pass 40.0  (starts 242)
+  2020-26 flat     : pass 46.6%  blow 53.4%  median days to pass 7.0  (starts 311)
+  2020-26 vol-sized: pass 49.2%  blow 50.8%  median days to pass 9.0  (starts 311)
+
+=== T6 daily strategy selection by regime (1 NQ each leg; a leg runs in a state only if its mean there over earlier years > 0) ===
+  regime = vol tercile: switched off (year, leg, state) 15 times: 15/A/0, 15/K/0, 15/W/2, 15/W/1, 15/W/0, 16/K/2, 16/K/0, 16/W/1, 16/W/0, 17/K/0, 18/K/0, 19/K/0, 21/K/2, 21/K/0, 23/W/0
+    2015-19: all legs Sharpe 1.65 DD   14167 $/yr   32795 | selected Sharpe 1.49 DD   14167 $/yr   28205  not better
+    2020-26: all legs Sharpe 2.07 DD   44396 $/yr  145914 | selected Sharpe 1.98 DD   44396 $/yr  137850  not better
+  regime = HMM state: switched off (year, leg, state) 4 times: 15/G/1, 16/B/1, 24/W/0, 25/W/0
+    2015-19: all legs Sharpe 1.65 DD   14167 $/yr   32795 | selected Sharpe 1.64 DD   14167 $/yr   31951  not better
+    2020-26: all legs Sharpe 2.07 DD   44396 $/yr  145914 | selected Sharpe 2.06 DD   44396 $/yr  145395  not better
+  leg mean $/day by vol tercile 2010-26 (0 low · 1 mid · 2 high):
+    A flags        0:   26.7  1:   55.9  2:   88.2
+    G gap retest   0:   47.0  1:  103.1  2:   92.2
+    B ORB15 gap    0:    8.5  1:   48.0  2:   92.0
+    K cascade      0:   28.0  1:   80.1  2:  103.5
+    W weak-day     0:    1.8  1:   14.9  2:  188.5

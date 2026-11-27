@@ -1,0 +1,51 @@
+nq_options_oi.py — research/preregistered/2026-11-10_nq_options_oi.md. Read-only.
+
+futures settlement records (front-contract lookups available): 33,776
+== Step 0: coverage per year (sessions, share with data, median contracts with OI in the 35-day set, median OI, share fresh)
+   2010: 125 sessions, data  89% | contracts    113 | OI    14,712 | fresh  95%
+   2011: 246 sessions, data 100% | contracts    131 | OI    20,490 | fresh  96%
+   2012: 241 sessions, data 100% | contracts    133 | OI    23,307 | fresh  97%
+   2013: 244 sessions, data 100% | contracts    145 | OI    23,138 | fresh  96%
+   2014: 239 sessions, data 100% | contracts    224 | OI    67,441 | fresh  96%
+   2015: 226 sessions, data 100% | contracts    196 | OI    33,516 | fresh  97%
+   2016: 247 sessions, data  72% | contracts    292 | OI    43,604 | fresh  97%
+   2017: 245 sessions, data  37% | contracts    304 | OI    42,022 | fresh  99%
+   2018: 244 sessions, data  37% | contracts    460 | OI    45,094 | fresh  97%
+   2019: 245 sessions, data  37% | contracts    468 | OI    36,908 | fresh  97%
+   2020: 245 sessions, data  37% | contracts    682 | OI    60,573 | fresh  94%
+   2021: 247 sessions, data  37% | contracts    717 | OI    73,729 | fresh  90%
+   2022: 246 sessions, data  37% | contracts    639 | OI    99,366 | fresh  91%
+   2023: 244 sessions, data  37% | contracts    261 | OI    91,311 | fresh  96%
+   2024: 245 sessions, data  37% | contracts    250 | OI    81,926 | fresh  93%
+   2025: 243 sessions, data  37% | contracts    224 | OI    60,381 | fresh  91%
+   2026: 209 sessions, data  33% | contracts    275 | OI    69,658 | fresh  87%
+   FIT = 2010-01-01 → 2018-12-31; JUDGE = 2019-01-01 → 2026-11; 2025-26 separately
+
+== Part W: fade the first touch of the call wall (short) / put wall (long), exit 15:55, net of $5, bp of the level
+   FIT    : eligible wall-days 3002, touched 667 (22%; control strikes 27%) | pooled  -4.29 bp (t -1.53) | control median  -2.01 p95  +0.61 | call wall -11.94 (n 335, t -3.6) · put wall  +3.43 (n 332, t +0.8) | with 0.5 ATR stop  -2.77
+   JUDGE  : eligible wall-days 1206, touched 281 (23%; control strikes 25%) | pooled  +2.59 bp (t +0.43) | control median  -4.26 p95  +2.30 | call wall  -3.01 (n 130, t -0.4) · put wall  +7.40 (n 151, t +0.8) | with 0.5 ATR stop  +3.64
+   2025-26: eligible wall-days 277, touched 56 (20%; control strikes 24%) | pooled  +0.73 bp (t +0.06) | control median  -1.52 p95  +9.04 | call wall  -2.44 (n 23, t -0.2) · put wall  +2.94 (n 33, t +0.2) | with 0.5 ATR stop  +0.11
+   VERDICT W: FAIL (needs net > 0 in all three, FIT t ≥ 3 and above control p95, JUDGE above control median)
+
+== Part G: NET dealer gamma share (calls − puts, 35-day set) — sessions FIT 1658, JUDGE 703; NET median FIT +0.12, JUDGE +0.14
+   G1 volatility: NET coefficient FIT -0.113 (t -4.9), JUDGE refit -0.150 (t -2.8) | out-of-sample R² HAR 0.7082 → + NET 0.7078 (gain -0.0004, t -0.17)
+   VERDICT G1: FAIL (needs gain ≥ +0.01, t ≥ 2.5, coefficient < 0 in both)
+   G2 FIT    : follow the first hour 10:30 → 15:55, gross bp — bottom NET tercile  +1.65 (n 552, t +0.4) | top tercile  -1.23 (n 552, t -0.6) | bottom − top  +2.88 (t +0.67) | bottom-tercile trade net  +0.85
+   G2 JUDGE  : follow the first hour 10:30 → 15:55, gross bp — bottom NET tercile  +6.99 (n 216, t +0.8) | top tercile  -1.48 (n 217, t -0.3) | bottom − top  +8.47 (t +0.89) | bottom-tercile trade net  +6.80
+   G2 2025-26: follow the first hour 10:30 → 15:55, gross bp — bottom NET tercile  +0.59 (n 48, t +0.0) | top tercile  +2.72 (n 47, t +0.3) | bottom − top  -2.13 (t -0.14) | bottom-tercile trade net  +0.48
+   VERDICT G2: FAIL (needs bottom − top > 0 in FIT and JUDGE, JUDGE t ≥ 2.5, bottom-tercile trade net > 0 in all three)
+   G3 FIT    : follow the day 15:30 → 15:55, gross bp — bottom NET tercile  +3.36 (n 556, t +2.7) | top tercile  -0.90 (n 555, t -1.4) | bottom − top  +4.26 (t +3.05) | bottom-tercile trade net  +2.56
+   G3 JUDGE  : follow the day 15:30 → 15:55, gross bp — bottom NET tercile  -1.26 (n 216, t -0.4) | top tercile  -4.36 (n 218, t -3.5) | bottom − top  +3.10 (t +0.84) | bottom-tercile trade net  -1.46
+   G3 2025-26: follow the day 15:30 → 15:55, gross bp — bottom NET tercile  -0.74 (n 48, t -0.2) | top tercile  -5.30 (n 47, t -2.5) | bottom − top  +4.56 (t +0.99) | bottom-tercile trade net  -0.84
+   VERDICT G3: FAIL (needs bottom − top > 0 in FIT and JUDGE, JUDGE t ≥ 2.5, bottom-tercile trade net > 0 in all three)
+
+== Part P1: put share of open interest jumped (z ≥ +1) → long 09:30 → 15:55; fell (z ≤ −1) → short; net of $5
+   FIT    : n 115 net  -3.73 bp (t -0.45) | control median  -1.41 p95 +12.22 | long side +12.60 (n 58) · short side -20.34 (n 57)
+   JUDGE  : n 34 net  -3.04 bp (t -0.16) | control median  +5.00 p95 +32.38 | long side -18.75 (n 17) · short side +12.67 (n 17)
+   2025-26: n 13 net  -5.16 bp (t -0.19) | control median  +4.29 p95 +46.56 | long side -22.06 (n 5) · short side  +5.41 (n 8)
+   VERDICT P1: FAIL (needs net > 0 in all three, FIT t ≥ 3 and above control p95, JUDGE above control median)
+== Part P2 (description): skew (25-delta put − call implied volatility, expiry nearest 30 days), 2369 sessions, median +0.046
+   FIT: corr(skew level, open→close) -0.013 | corr(1-day skew change, open→close) -0.032 | corr(skew level, log realised vol) +0.242 | corr(change, log realised vol) +0.003
+   JUDGE: corr(skew level, open→close) +0.028 | corr(1-day skew change, open→close) +0.003 | corr(skew level, log realised vol) +0.477 | corr(change, log realised vol) +0.049
+
+VERDICT (pre-registered, 5 cells): W FAIL · G1 FAIL · G2 FAIL · G3 FAIL · P1 FAIL  ⇒  0/5

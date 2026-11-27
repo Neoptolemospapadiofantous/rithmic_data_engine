@@ -1,0 +1,33 @@
+{
+ "symbol": "NQ",
+ "confirm": "ES",
+ "cost": {
+  "NQ": 0.91,
+  "ES": 0.36
+ },
+ "to": "2024-12-31",
+ "max_trades": 1,
+ "flat": "15:55",
+ "stop": "0",
+ "target": "0",
+ "claims": [
+  "dir",
+  "day"
+ ],
+ "id": "mhold_tom",
+ "name": "turn of the month \u2192 long the day",
+ "why": "month-start pension / payroll inflows",
+ "params": {
+  "k": [
+   2,
+   3
+  ]
+ },
+ "checks": [
+  {
+   "at": "09:30",
+   "when": "tdleft <= 1 || tdom <= k",
+   "dir": "1"
+  }
+ ]
+}

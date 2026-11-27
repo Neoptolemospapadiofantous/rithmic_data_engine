@@ -1,0 +1,40 @@
+trades per year 2019-24 by evaluation strategy:
+  M (first of pair/cascade/weak)     193/yr
+  pair 10:00                          58/yr
+  cascade                            171/yr
+  weak-day long                       64/yr
+  gap retest 2R (model take)          77/yr
+  high-PF pair                        52/yr
+  MES first of cascade/weak          158/yr
+
+######## edge kept 50 %
+== 2019-24 (125 starts)
+  PLAN  5 × M                                          any paid ≤2/≤3/≤6 mo  18/ 41/ 74  none  12  net mean $ +3096 median $ +1864  accts paid 3.44
+  L1  pair / cascade / weak / gap-retest / high-PF pair any paid ≤2/≤3/≤6 mo   9/ 30/ 76  none   2  net mean $ +2287 median $ +1670  accts paid 2.83
+  L2  M / M / pair / cascade / gap-retest              any paid ≤2/≤3/≤6 mo  17/ 40/ 75  none   2  net mean $ +2813 median $ +2096  accts paid 3.22
+  L3  M / pair / cascade / gap-retest / MES            any paid ≤2/≤3/≤6 mo  18/ 46/ 86  none   2  net mean $ +3345 median $ +2122  accts paid 3.08
+  L4  M / M / M / MES / MES                            any paid ≤2/≤3/≤6 mo  23/ 50/ 81  none  16  net mean $ +4104 median $ +2817  accts paid 3.17
+  L5  pair / cascade / weak / MES / MES                any paid ≤2/≤3/≤6 mo  16/ 45/ 85  none   5  net mean $ +3338 median $ +2062  accts paid 2.62
+== 2025-26 (21 starts)
+  PLAN  5 × M                                          any paid ≤2/≤3/≤6 mo  38/ 43/ 90  none  10  net mean $ +3165 median $ +1795  accts paid 3.71
+  L1  pair / cascade / weak / gap-retest / high-PF pair any paid ≤2/≤3/≤6 mo  24/ 48/ 81  none  19  net mean $  +970 median $  +920  accts paid 2.00
+  L2  M / M / pair / cascade / gap-retest              any paid ≤2/≤3/≤6 mo  38/ 52/ 90  none  10  net mean $ +2165 median $ +1344  accts paid 2.81
+  L3  M / pair / cascade / gap-retest / MES            any paid ≤2/≤3/≤6 mo  38/ 52/ 95  none   5  net mean $ +1838 median $ +1472  accts paid 2.76
+  L4  M / M / M / MES / MES                            any paid ≤2/≤3/≤6 mo  38/ 43/ 95  none   5  net mean $ +2620 median $ +2060  accts paid 3.43
+  L5  pair / cascade / weak / MES / MES                any paid ≤2/≤3/≤6 mo  19/ 38/ 76  none  24  net mean $ +1122 median $ +1606  accts paid 2.38
+
+######## edge kept 0 %  (zero-edge control)
+== 2019-24 (125 starts)
+  PLAN  5 × M                                          any paid ≤2/≤3/≤6 mo  10/ 23/ 42  none  46  net mean $  +814 median $  -386  accts paid 1.84
+  L1  pair / cascade / weak / gap-retest / high-PF pair any paid ≤2/≤3/≤6 mo   5/ 15/ 58  none  19  net mean $   +35 median $  -230  accts paid 1.11
+  L2  M / M / pair / cascade / gap-retest              any paid ≤2/≤3/≤6 mo  10/ 25/ 56  none  20  net mean $  +464 median $    +3  accts paid 1.56
+  L3  M / pair / cascade / gap-retest / MES            any paid ≤2/≤3/≤6 mo  10/ 30/ 67  none  18  net mean $  +650 median $  +171  accts paid 1.57
+  L4  M / M / M / MES / MES                            any paid ≤2/≤3/≤6 mo  15/ 33/ 58  none  40  net mean $ +1130 median $  +150  accts paid 1.82
+  L5  pair / cascade / weak / MES / MES                any paid ≤2/≤3/≤6 mo  10/ 31/ 68  none  27  net mean $  +769 median $  +154  accts paid 1.42
+== 2025-26 (21 starts)
+  PLAN  5 × M                                          any paid ≤2/≤3/≤6 mo  33/ 38/ 38  none  62  net mean $ +1560 median $  -858  accts paid 1.43
+  L1  pair / cascade / weak / gap-retest / high-PF pair any paid ≤2/≤3/≤6 mo  24/ 29/ 57  none  43  net mean $  +199 median $   -99  accts paid 0.95
+  L2  M / M / pair / cascade / gap-retest              any paid ≤2/≤3/≤6 mo  33/ 38/ 67  none  33  net mean $  +981 median $  -341  accts paid 1.33
+  L3  M / pair / cascade / gap-retest / MES            any paid ≤2/≤3/≤6 mo  33/ 43/ 81  none  19  net mean $  +739 median $  +116  accts paid 1.52
+  L4  M / M / M / MES / MES                            any paid ≤2/≤3/≤6 mo  33/ 43/ 81  none  19  net mean $ +1378 median $   +56  accts paid 2.00
+  L5  pair / cascade / weak / MES / MES                any paid ≤2/≤3/≤6 mo  14/ 24/ 62  none  38  net mean $  +349 median $  +237  accts paid 1.67

@@ -1,0 +1,23 @@
+pd_entry_price.py — research/preregistered/2026-11-10_pd_entry_price.md. Read-only.
+
+== NQ: 603 signal days
+entry                  | 2010-19:  fill   R/tr     $/yr missed@E0 $/yr t vs E0 | 2020-26:  fill   R/tr     $/yr missed@E0 $/yr t vs E0 | 2025-26:  fill   R/tr     $/yr missed@E0 $/yr t vs E0
+E0 market 10:00 close  | 2010-19:  100% +0.230    +2558             +0   +0.00 | 2020-26:  100% +0.353   +17452             +0   +0.00 | 2025-26:  100% -0.032     +829             +0   +0.00
+E1 limit 09:59-bar mid | 2010-19:   95% +0.180    +1864           +948   -2.30 | 2020-26:   91% +0.297   +12639          +5225   -2.49 | 2025-26:   92% -0.072    -3862          +5399   -1.10
+E2 limit VWAP          | 2010-19:   52% -0.010     +130          +5241   -2.76 | 2020-26:   49% -0.046    -1661         +29606   -4.41 | 2025-26:   54% -0.178    -5088         +23816   -0.58
+E3 limit 0.1 ATR back  | 2010-19:   59% +0.027     +465          +4559   -2.64 | 2020-26:   55% +0.106    +2869         +26797   -3.33 | 2025-26:   64% +0.012    +1033         +24058   +0.02
+E4 limit 0.2 ATR back  | 2010-19:   38% -0.050      +53          +6295   -2.44 | 2020-26:   36% -0.051     -930         +33393   -3.56 | 2025-26:   44% +0.069    +2252         +27688   +0.11
+
+== ES: 615 signal days
+entry                  | 2010-26:  fill   R/tr     $/yr missed@E0 $/yr t vs E0
+E0 market 10:00 close  | 2010-26:  100% +0.194    +3526             +0   +0.00
+E1 limit 09:59-bar mid | 2010-26:   94% +0.156    +2669          +1218   -2.45
+E2 limit VWAP          | 2010-26:   53% -0.031     -933          +7717   -4.16
+E3 limit 0.1 ATR back  | 2010-26:   59% +0.042      -73          +7208   -3.38
+E4 limit 0.2 ATR back  | 2010-26:   36% -0.090    -1072          +9098   -3.66
+
+== VERDICT (PASS: $/yr ≥ E0 in NQ 2010-19, 2020-26, 2025-26; paired t ≥ 2 in 2010-19; ES $/yr ≥ E0)
+E1 limit 09:59-bar mid: FAIL
+E2 limit VWAP: FAIL
+E3 limit 0.1 ATR back: FAIL
+E4 limit 0.2 ATR back: FAIL

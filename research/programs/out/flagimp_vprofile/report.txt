@@ -1,0 +1,38 @@
+baseline: 989 trades 20100715 → 20261105
+exit re-simulation check: 989/989 trades reproduce the replay exactly (100.0 %), 0 dropped by re-sequencing → VALID
+
+BASELINE (1 NQ, $5 a trade)
+  discovery 2010-07..2019-12     n  571  win 17.2 %  $    +8285  $   +872/yr  R/trade +0.155
+  confirmation 2020-01..2026-11  n  418  win 17.2 %  $   +49265  $  +7192/yr  R/trade +0.440
+
+V1 accepted outside prior value (filter)
+  disc: n  508  win 17.7 %  $    +8475  $   +892/yr  R/trade +0.186  | DIFF vs base $    +190 ($  +0.4/session, t +0.11, 457 sessions) | fake-level DIFF $    +202 | real−fake $  -0.0/session t -0.01
+  conf: n  372  win 16.7 %  $   +42950  $  +6270/yr  R/trade +0.413  | DIFF vs base $   -6315 ($ -19.3/session, t -1.00, 328 sessions) | fake-level DIFF $   -6348 | real−fake $  +0.1/session t +0.01
+
+V2 PD/ON POC in the way → skip (filter)
+  disc: n  549  win 17.1 %  $    +7360  $   +775/yr  R/trade +0.145  | DIFF vs base $    -925 ($  -2.0/session, t -0.66, 457 sessions) | fake-level DIFF $    +632 | real−fake $  -3.4/session t -1.30
+  conf: n  402  win 17.2 %  $   +47005  $  +6862/yr  R/trade +0.432  | DIFF vs base $   -2260 ($  -6.9/session, t -0.54, 328 sessions) | fake-level DIFF $   -4718 | real−fake $  +7.5/session t +0.52
+
+V3 pole start ≤ 0.15 ATR from DEV POC (filter)
+  disc: n  404  win 17.6 %  $    +8345  $   +878/yr  R/trade +0.212  | DIFF vs base $     +60 ($  +0.1/session, t +0.03, 457 sessions) | fake-level DIFF $   -5098 | real−fake $ +11.3/session t +1.72
+  conf: n  261  win 17.6 %  $   +24115  $  +3520/yr  R/trade +0.444  | DIFF vs base $  -25150 ($ -76.7/session, t -1.65, 328 sessions) | fake-level DIFF $  -25815 | real−fake $  +2.0/session t +0.07
+
+V4 target = nearest profile level ≥ 1R (exit)
+  disc: n  564  win 19.1 %  $    +8165  $   +859/yr  R/trade +0.165  | DIFF vs base $    -120 ($  -0.3/session, t -0.12, 457 sessions) | fake-level DIFF $   -1268 | real−fake $  +2.5/session t +0.98
+  conf: n  418  win 19.4 %  $   +42205  $  +6161/yr  R/trade +0.393  | DIFF vs base $   -7060 ($ -21.5/session, t -1.61, 328 sessions) | fake-level DIFF $   -6421 | real−fake $  -1.9/session t -0.14
+
+V5 pole target inside PD LVN → far edge (exit)
+  disc: n  571  win 17.2 %  $    +8625  $   +908/yr  R/trade +0.167  | DIFF vs base $    +340 ($  +0.7/session, t +1.27, 457 sessions) | fake-level DIFF $    -318 | real−fake $  +1.4/session t +0.90
+  conf: n  418  win 17.2 %  $   +49285  $  +7195/yr  R/trade +0.440  | DIFF vs base $     +20 ($  +0.1/session, t +1.00, 328 sessions) | fake-level DIFF $   +1994 | real−fake $  -6.0/session t -1.53
+
+V6 naked POC in the way → skip (filter)
+  disc: n  526  win 17.1 %  $    +7715  $   +812/yr  R/trade +0.132  | DIFF vs base $    -570 ($  -1.2/session, t -0.37, 457 sessions) | fake-level DIFF $   -1685 | real−fake $  +2.4/session t +0.57
+  conf: n  384  win 17.2 %  $   +43935  $  +6414/yr  R/trade +0.436  | DIFF vs base $   -5330 ($ -16.2/session, t -0.85, 328 sessions) | fake-level DIFF $   -8705 | real−fake $ +10.3/session t +0.52
+
+VERDICTS (pass = DIFF > 0 both periods; conf t ≥ 2 or Holm p < 0.05; real − fake > 0 both periods)
+  V1: FAIL  (diff>0 both False; conf t -1.00, one-sided p 0.841, Holm 1.000; real>fake both False)
+  V2: FAIL  (diff>0 both False; conf t -0.54, one-sided p 0.705, Holm 1.000; real>fake both False)
+  V3: FAIL  (diff>0 both False; conf t -1.65, one-sided p 0.950, Holm 1.000; real>fake both True)
+  V4: FAIL  (diff>0 both False; conf t -1.61, one-sided p 0.946, Holm 1.000; real>fake both False)
+  V5: FAIL  (diff>0 both True; conf t +1.00, one-sided p 0.159, Holm 0.954; real>fake both False)
+  V6: FAIL  (diff>0 both False; conf t -0.85, one-sided p 0.802, Holm 1.000; real>fake both True)

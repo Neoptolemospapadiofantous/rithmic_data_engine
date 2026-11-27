@@ -1,0 +1,25 @@
+hand_prop_sim.py — 2026-11-19, research/preregistered/2026-11-19_hand_prop_sim.md. Read-only. Output out/hand_prop_sim.txt.
+1748 sessions · one evaluation a week, up to 5 accounts alive, same trades · evaluation flags $130 / 10:00 $600 · rules as coded Oct-Nov 2026 (only Lucid Pro re-read today)
+per period: % of months with payouts > fees · median month · worst month · longest run without a positive month · net $ a year · payouts a year · fees a year
+
+BOUND: CLOSED — the running closed P&L of the day
+  Lucid Pro 50K (best-day 40 %)                funded $130/$600  2020-23:  23 % ·     +0 ·    -516 · 11 ·  +23,743 · 10.9 ·   154   2024-26:  17 % ·     +0 ·      +0 · 16 ·  +23,238 · 10.3 ·     0
+  Tradeify Growth 50K (best-day 35 %)          funded $130/$600  2020-23:  25 % ·     +0 ·    -725 · 11 ·  +20,619 ·  8.2 ·   216   2024-26:  29 % ·     +0 ·      +0 · 16 ·  +25,820 ·  8.6 ·     0
+  Tradeify Select Flex 50K                     funded $130/$600  2020-23:  52 % · +1,681 ·    -580 ·  5 ·  +65,606 · 28.0 ·   374   2024-26:  54 % · +12,500 ·    -464 ·  7 ·  +84,422 · 34.4 ·   759
+  Tradeify Select Daily 50K                    funded $ 65/$300  2020-23:  44 % ·     +0 ·    -580 ·  9 ·  +27,437 · 42.9 ·   863   2024-26:  29 % ·     +0 ·    -464 · 17 ·  +19,672 · 31.0 ·   679
+  Lucid Flex 50K                               funded $130/$600  2020-23:  52 % · +1,486 ·    -402 ·  5 ·  +48,992 · 28.0 ·   260   2024-26:  63 % · +9,000 ·      +0 ·  3 ·  +71,262 · 39.6 ·     0
+  Elite Trader Funding EOD 50K                 funded $130/$600  2020-23:  60 % · +4,000 ·  -1,909 ·  3 ·  +38,255 · 20.8 ·   624   2024-26:  74 % · +4,000 ·      +0 ·  2 ·  +52,328 · 26.2 ·     0
+  Take Profit Trader PRO 50K (intraday trail)  funded $ 65/$300  2020-23:  50 % ·   +183 ·    -850 ·  9 ·  +23,994 · 74.4 · 1,749   2024-26:  34 % ·     +0 ·    -680 · 16 ·  +17,514 · 57.1 · 1,694
+  TradeDay 50K (intraday trail)                funded $ 65/$300  2020-23:  25 % ·     +0 ·    -875 ·  9 ·   +3,908 · 20.6 · 2,300   2024-26:  29 % ·     +0 ·    -525 · 17 ·   +4,063 · 13.4 · 1,386
+
+BOUND: PESSIMISTIC — every trade first goes to its full stop
+  Lucid Pro 50K (best-day 40 %)                funded $130/$600  2020-23:  23 % ·     +0 ·    -516 · 11 ·  +23,743 · 10.9 ·   154   2024-26:  17 % ·     +0 ·      +0 · 16 ·  +23,238 · 10.3 ·     0
+  Tradeify Growth 50K (best-day 35 %)          funded $130/$600  2020-23:  25 % ·     +0 ·    -725 · 11 ·  +20,619 ·  8.2 ·   216   2024-26:  29 % ·     +0 ·      +0 · 16 ·  +25,820 ·  8.6 ·     0
+  Tradeify Select Flex 50K                     funded $130/$600  2020-23:  48 % ·     +0 ·    -580 ·  5 ·  +53,078 · 23.3 ·   949   2024-26:  66 % · +9,884 ·    -348 ·  7 ·  +71,094 · 29.3 ·   839
+  Tradeify Select Daily 50K                    funded $ 65/$300  2020-23:  42 % ·     +0 ·    -580 ·  9 ·  +26,521 · 41.9 · 1,007   2024-26:  29 % ·     +0 ·    -464 · 17 ·  +19,632 · 31.0 ·   719
+  Lucid Flex 50K                               funded $130/$600  2020-23:  48 % ·     +0 ·    -402 ·  5 ·  +39,703 · 23.3 ·   659   2024-26:  74 % · +7,200 ·     -80 ·  3 ·  +59,909 · 33.4 ·   166
+  Elite Trader Funding EOD 50K                 funded $130/$600  2020-23:  60 % · +4,000 ·  -1,909 ·  3 ·  +38,255 · 20.8 ·   624   2024-26:  74 % · +4,000 ·      +0 ·  2 ·  +52,328 · 26.2 ·     0
+  Take Profit Trader PRO 50K (intraday trail)  funded $ 65/$300  2020-23:  48 % ·     +0 ·    -850 ·  9 ·  +22,189 · 71.9 · 2,128   2024-26:  34 % ·     +0 ·    -680 · 16 ·  +17,456 · 57.1 · 1,752
+  TradeDay 50K (intraday trail)                funded $ 65/$300  2020-23:  27 % ·   -175 ·    -875 ·  9 ·   +3,267 · 20.1 · 2,821   2024-26:  26 % ·     +0 ·    -700 · 19 ·   +3,685 · 12.4 · 2,169
+
+STEADIER THAN LUCID PRO under the pessimistic bound in both periods: Tradeify Growth 50K (best-day 35 %), Tradeify Select Flex 50K, Tradeify Select Daily 50K, Lucid Flex 50K, Elite Trader Funding EOD 50K, Take Profit Trader PRO 50K (intraday trail), TradeDay 50K (intraday trail)

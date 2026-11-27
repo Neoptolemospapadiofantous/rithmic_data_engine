@@ -1,0 +1,16 @@
+sessions 20100701 → 20261015 (3842); profiles 3827; bin = 0.02 ATR; stop 0.25 ATR, target 2R, cost 1 pt; per-trade mean by era
+V1 LVN traversal
+  V1  through an LVN, bRV >= 1.5       | n  108  -0.16 | n   60  +0.15 | n   11  -0.48 | t -0.54 PF 0.91 win  40% /yr   12 ctrl  28% [R]
+  V1a through an LVN, any volume       | n  426  -0.17 | n  313  -0.03 | n   53  -0.09 | t -2.38 PF 0.83 win  35% /yr   51 ctrl   1% [R]
+V2 value-area break by bar volume
+  V2b break, bRV >= 1.5                | n  258  -0.14 | n  123  -0.05 | n   34  +0.18 | t -1.75 PF 0.82 win  40% /yr   26 ctrl   5% [R]
+  V2f fade, bRV < 0.8                  | n  842  -0.12 | n  626  +0.01 | n  113  +0.03 | t -2.02 PF 0.89 win  38% /yr  101 ctrl   2% [R]
+V4 level test by volume
+  V4a accept (bRV >= 1.5, close through) | n  407  -0.05 | n  203  +0.02 | n   47  +0.13 | t -0.58 PF 0.95 win  41% /yr   42 ctrl  26% [R]
+  V4r reject (bRV < 0.7, held)         | n  894  -0.12 | n  579  +0.03 | n   98  +0.13 | t -1.91 PF 0.90 win  39% /yr  102 ctrl   3% [R]
+V5 composite 5-day VA break, bRV >= 1.5
+  V5                                   | n  158  -0.21 | n   74  -0.07 | n   22  +0.16 | t -2.17 PF 0.73 win  35% /yr   16 ctrl   2% [R]
+V3 POC migration at 11:00 → 15:55 (pts after cost)
+  V3                                   | n  327  -1.98 | n  240  +2.38 | n   62 +24.29 | t -0.04 PF 0.99 win  50% /yr   39 ctrl  48% [pts]
+V6 profile shape: share of yesterday's volume above its POC (pts, 09:30 → 15:55)
+  V6                                   | n 1406  -1.23 | n  993  -2.00 | n  228 +29.39 | t -0.76 PF 0.95 win  47% /yr  165 ctrl  21% [pts]

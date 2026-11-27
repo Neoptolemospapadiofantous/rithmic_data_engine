@@ -1,0 +1,38 @@
+hand_prop_sim.py — 2026-11-19, research/preregistered/2026-11-19_hand_prop_sim.md. Read-only. Output out/hand_prop_sim.txt.
+1748 sessions 2020-01 → 20261118 · Lucid Pro 50K verified rules, closes at a 5th payout · 5 accounts · one evaluation a week · pessimistic bound · funded = half size
+
+REF0 flags + 10:00                   first payout median  132 sessions · within 2 / 3 months  4 /  9 % · none in a year 26 % · months positive 27 % (2024-26 31 %) · net/yr 2020-23  +14,287 · 2024-26  +19,456 · 12-month net median  +4,403
+                                     funded size on its own:   +9,607 $/yr · deepest drawdown $3,359 · worst closed day $-493 · worst day under the bound $-493
+REF1 + cascade 2 + weak-day 1        first payout median  106 sessions · within 2 / 3 months  8 / 23 % · none in a year 10 % · months positive 30 % (2024-26 43 %) · net/yr 2020-23  +24,577 · 2024-26  +26,132 · 12-month net median +11,531
+                                     funded size on its own:  +13,835 $/yr · deepest drawdown $3,702 · worst closed day $-868 · worst day under the bound $-908
+A    REF1 + gap retest NQ            first payout median  106 sessions · within 2 / 3 months 12 / 28 % · none in a year  3 % · months positive 31 % (2024-26 34 %) · net/yr 2020-23  +13,645 · 2024-26  +24,346 · 12-month net median +11,805
+                                     funded size on its own:  +16,947 $/yr · deepest drawdown $5,111 · worst closed day $-955 · worst day under the bound $-955
+B    A + gap retest ES               first payout median   84 sessions · within 2 / 3 months 17 / 36 % · none in a year  0 % · months positive 30 % (2024-26 34 %) · net/yr 2020-23  +20,797 · 2024-26  +28,321 · 12-month net median +15,726
+                                     funded size on its own:  +18,547 $/yr · deepest drawdown $5,483 · worst closed day $-955 · worst day under the bound $-955
+C    B + gap breakout + ES cascade   first payout median   77 sessions · within 2 / 3 months 19 / 37 % · none in a year  0 % · months positive 36 % (2024-26 40 %) · net/yr 2020-23  +22,314 · 2024-26  +20,654 · 12-month net median +13,874
+                                     funded size on its own:  +21,817 $/yr · deepest drawdown $7,744 · worst closed day $-1,350 · worst day under the bound $-1,350
+D    REF0 + gap retest NQ only       first payout median  105 sessions · within 2 / 3 months  6 / 21 % · none in a year 11 % · months positive 25 % (2024-26 20 %) · net/yr 2020-23  +21,243 · 2024-26  +18,754 · 12-month net median +11,392
+                                     funded size on its own:  +12,718 $/yr · deepest drawdown $3,843 · worst closed day $-732 · worst day under the bound $-732
+
+STEP 1 book A: FAIL vs REF1
+STEP 1 book B: FAIL vs REF1
+STEP 1 book C: FAIL vs REF1 · FLAGGED: worst funded day under the bound $-1,350 exceeds the $1,200 daily limit
+
+STEP 2 — legs since 2020 at evaluation size: $/yr · trade days/yr · then pairwise: daily-P&L correlation on days both trade / share of those days both lose (n days)
+  flags     +9,369 $/yr ·  133 days/yr · win days  21 %
+  m10      +10,180 $/yr ·   38 days/yr · win days  66 %
+  cas       +5,228 $/yr ·  141 days/yr · win days  41 %
+  weak      +3,229 $/yr ·   36 days/yr · win days  60 %
+  gor       +6,224 $/yr ·  110 days/yr · win days  49 %
+  es_gor    +3,200 $/yr ·  116 days/yr · win days  49 %
+  gbo       +4,643 $/yr ·  109 days/yr · win days  46 %
+  es_cas    +1,898 $/yr ·  148 days/yr · win days  43 %
+                         m10               cas              weak               gor            es_gor               gbo            es_cas
+  flags     +0.60/ 31% (129)  +0.46/ 50% (481)  +0.20/ 37% (131)  +0.48/ 45% (531)  +0.41/ 44% (525)  +0.46/ 47% (512)  +0.32/ 48% (527)
+  m10                         +0.45/ 19% (243)   +0.04/ 20% (30)  +0.52/ 22% (123)  +0.49/ 20% (119)  +0.49/ 18% (111)  +0.40/ 18% (201)
+  cas                                           +0.06/ 28% (156)  +0.52/ 37% (432)  +0.42/ 38% (463)  +0.49/ 39% (434)  +0.61/ 45% (762)
+  weak                                                            +0.15/ 21% (117)  +0.05/ 23% (122)  +0.19/ 20% (127)  +0.11/ 27% (152)
+  gor                                                                               +0.68/ 38% (611)  +0.85/ 44% (677)  +0.48/ 37% (478)
+  es_gor                                                                                              +0.64/ 37% (568)  +0.52/ 40% (487)
+  gbo                                                                                                                   +0.45/ 37% (466)
+  days ALL trading legs lose (≥ 3 legs trading): 30 % of such days · full-book daily-P&L correlation of old legs (flags+m10+cas+weak) with new legs (gor+es_gor+gbo+es_cas): +0.46

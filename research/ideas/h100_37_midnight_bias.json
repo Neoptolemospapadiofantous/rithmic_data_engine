@@ -1,0 +1,28 @@
+{
+ "id": "h100_37_midnight_bias",
+ "name": "H100 #37: midnight (00:00 ET) open vs yesterday's RTH range as the day's bias",
+ "why": "Where the market sits at midnight relative to yesterday's value shows whether overnight participants accepted higher or lower prices; RTH participants follow that repricing. Pre-registered 2026-11-03 (research/preregistered/2026-11-03_h100_session_levels.md).",
+ "symbol": "NQ",
+ "confirm": "ES",
+ "to": "2024-12-31",
+ "flat": "15:55",
+ "params": {
+  "md": [
+   0,
+   1
+  ],
+  "rr": [
+   2,
+   0
+  ]
+ },
+ "checks": [
+  {
+   "at": "09:31",
+   "when": "!rollwin && ((1 - md) * ((at(0,0) > ph) - (at(0,0) < pl)) + md * sign(at(0,0) - (ph + pl) / 2)) != 0",
+   "dir": "(1 - md) * ((at(0,0) > ph) - (at(0,0) < pl)) + md * sign(at(0,0) - (ph + pl) / 2)"
+  }
+ ],
+ "stop": "0.35 * atr",
+ "target": "rr"
+}

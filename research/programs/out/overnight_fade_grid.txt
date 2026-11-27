@@ -1,0 +1,39 @@
+ES: 4086 sessions loaded
+NQ: 4064 sessions loaded
+
+######## ES: 168 cells — confirmation > 0 in 12% of cells; rank corr discovery→confirmation +0.14
+   ASIA 20-23   cells  42: discovery mean -0.448 pts, confirmation mean -0.419 pts, conf>0 0%
+   LDN 03-06    cells  42: discovery mean -0.252 pts, confirmation mean -0.033 pts, conf>0 38%
+   ASIA 18-02   cells  42: discovery mean -0.197 pts, confirmation mean -0.682 pts, conf>0 0%
+   LDN 02-0930  cells  42: discovery mean -0.193 pts, confirmation mean -0.254 pts, conf>0 10%
+
+######## NQ: 168 cells — confirmation > 0 in 26% of cells; rank corr discovery→confirmation -0.02
+   ASIA 20-23   cells  42: discovery mean -1.176 pts, confirmation mean -1.804 pts, conf>0 2%
+   LDN 03-06    cells  42: discovery mean -0.703 pts, confirmation mean +0.999 pts, conf>0 81%
+   ASIA 18-02   cells  42: discovery mean -0.410 pts, confirmation mean -2.824 pts, conf>0 0%
+   LDN 02-0930  cells  42: discovery mean -0.473 pts, confirmation mean -0.696 pts, conf>0 19%
+
+ES top-10 by DISCOVERY (2010-19) → judged on CONFIRMATION (2020-26), pts per trade after cost; NQ same cell for confirmation
+        win          sig  tgt stop  n_dis    dis  n_con    con  t_con  con2x  win_con  R_con  usd_yr_con
+ ASIA 18-02 stretch 0.35 mean time    916  0.160    630 -1.274 -1.739 -1.374   51.111 -0.071   -5856.843
+ ASIA 18-02 stretch 0.35 mean   2x    942  0.156    660 -1.178 -1.734 -1.296   50.303 -0.028   -5677.281
+ ASIA 18-02 stretch 0.35 mean   1x   1043  0.106    745 -1.165 -1.937 -1.321   48.188 -0.059   -6336.907
+ ASIA 18-02 stretch 0.35 half   2x   1026  0.077    735 -0.926 -1.711 -1.041   59.320 -0.023   -4967.518
+ ASIA 18-02 stretch 0.25 mean time   1605  0.045   1077 -0.966 -1.927 -1.066   53.389 -0.088   -7592.766
+ ASIA 18-02 stretch 0.35 half time   1004  0.023    712 -1.074 -1.860 -1.174   60.253 -0.055   -5583.440
+ ASIA 18-02 stretch 0.25 mean   2x   1701  0.012   1161 -0.855 -1.875 -0.983   52.110 -0.038   -7247.113
+LDN 02-0930 stretch 0.35 mean time   2565 -0.002   1619  0.158  0.435  0.058   54.107 -0.001    1872.993
+LDN 02-0930 stretch 0.35 mean   2x   2567 -0.025   1620  0.041  0.113 -0.072   53.889 -0.002     488.732
+ ASIA 18-02 stretch 0.25 half time   1821 -0.037   1239 -0.850 -2.170 -0.950   65.456 -0.069   -7690.436
+
+ES top-10: flag-free control — rule R minus other-day same-clock twin R (confirmation 2020-26)
+   ASIA 18-02   stretch 0.35  tgt mean stop time: rule−twin -0.072 R (p 0.961, n 630) | NQ conf -4.185 pts t -1.2
+   ASIA 18-02   stretch 0.35  tgt mean stop 2x  : rule−twin -0.028 R (p 0.943, n 660) | NQ conf -3.700 pts t -1.1
+   ASIA 18-02   stretch 0.35  tgt mean stop 1x  : rule−twin -0.064 R (p 0.991, n 745) | NQ conf -4.247 pts t -1.5
+   ASIA 18-02   stretch 0.35  tgt half stop 2x  : rule−twin -0.021 R (p 0.928, n 735) | NQ conf -3.406 pts t -1.2
+   ASIA 18-02   stretch 0.25  tgt mean stop time: rule−twin -0.054 R (p 0.917, n 1077) | NQ conf -6.006 pts t -2.6
+   ASIA 18-02   stretch 0.35  tgt half stop time: rule−twin -0.034 R (p 0.860, n 712) | NQ conf -4.531 pts t -1.6
+   ASIA 18-02   stretch 0.25  tgt mean stop 2x  : rule−twin -0.034 R (p 0.984, n 1161) | NQ conf -5.601 pts t -2.6
+   LDN 02-0930  stretch 0.35  tgt mean stop time: rule−twin +0.006 R (p 0.380, n 1619) | NQ conf +1.052 pts t +0.7
+   LDN 02-0930  stretch 0.35  tgt mean stop 2x  : rule−twin +0.003 R (p 0.364, n 1620) | NQ conf +0.866 pts t +0.6
+   ASIA 18-02   stretch 0.25  tgt half stop time: rule−twin -0.030 R (p 0.834, n 1239) | NQ conf -4.332 pts t -2.3

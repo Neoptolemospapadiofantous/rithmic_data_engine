@@ -1,0 +1,4 @@
+{"id":"vid_ivb_novol","name":"IVB (Valentini / alphazone video 2026-11-12): 30-min range breakout WITHOUT volume (control), ATR stop + target","why":"Claimed: a break of the first 30 minutes on a volume surge is initiative order flow that late participants must chase. Re-test of a video idea (Instagram alphazone.ai, 2026-11-12); same family as orb/ib_break, which failed.","symbol":"NQ","confirm":"ES","to":"2024-12-31",
+ "params":{"stopk":[0.25,0.5],"rr":[1.5,2]},
+ "scan":{"tf":5,"from":"10:00","to":"12:00","when":"(cl(5,1) > rhi(30) && cl(5,2) <= rhi(30)) || (cl(5,1) < rlo(30) && cl(5,2) >= rlo(30))","dir":"sign(cl(5,1) - (rhi(30)+rlo(30))/2)"},
+ "max_trades":1,"stop":"stopk*atr","target":"rr","flat":"15:55","min_trades":100}

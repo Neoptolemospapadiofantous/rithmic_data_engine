@@ -1,0 +1,5 @@
+[edge_lab] RTY: 3008569 bars, 2414 days, 0 order-book minutes
+[edge_lab] ES: 5661883 bars, 4213 days, 0 order-book minutes
+hold_rty: FAIL at CONTROLS  (oos 198 trades, 0.83 pts/trade net, PF 1.19)  → research/programs/out/hold_xmkt/reports/hold_rty.md
+[edge_lab] GC: 252451 bars, 4045 days, 0 order-book minutes
+hold_gc: FAIL at SCREEN  (oos 0 trades, 0.00 pts/trade net, PF 0.00)  → research/programs/out/hold_xmkt/reports/hold_gc.md

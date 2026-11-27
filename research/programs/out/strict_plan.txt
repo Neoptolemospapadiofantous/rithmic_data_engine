@@ -1,0 +1,12 @@
+  leg gor_eff  days   755  2019-24 +20.89 pts/trade (n 327)  2025-26 +34.04 (n 69)
+  leg cascade  days  2327  2019-24  +9.64 pts/trade (n 1012)  2025-26 +13.94 (n 192)
+  leg 10am     days   414  2019-24 +11.35 pts/trade (n 204)  2025-26 +37.68 (n 50)
+  leg weak     days   824  2019-24 +13.43 pts/trade (n 386)  2025-26 +82.23 (n 63)
+  leg gor      days   714  2019-24 +22.99 pts/trade (n 437)  2025-26 +12.62 (n 100)
+  leg pair     days   769  2019-24  +8.51 pts/trade (n 346)  2025-26 +16.95 (n 85)
+  leg eu       days   722  2019-24  +9.02 pts/trade (n 335)  2025-26 +22.79 (n 95)
+  leg flag     days   372  2019-24 +15.12 pts/trade (n 175)  2025-26 +29.31 (n 29)
+current plan, priority order                 2019-24: ≤2mo  19 ≤3mo  46 ≤6mo  75 nothing  12 EV +1305 | 2025-26: ≤2mo  27 ≤3mo  51 ≤6mo  73 nothing  27 EV +2576
+current plan, earliest entry                 2019-24: ≤2mo  19 ≤3mo  43 ≤6mo  72 nothing  13 EV +1772 | 2025-26: ≤2mo  27 ≤3mo  51 ≤6mo  73 nothing  27 EV +2271
+STRICT plan (gor_eff + cascade + 10am), earl 2019-24: ≤2mo   7 ≤3mo  23 ≤6mo  58 nothing  23 EV +1348 | 2025-26: ≤2mo  22 ≤3mo  29 ≤6mo  78 nothing  15 EV  +550
+strict + current gap retest instead of gor_e 2019-24: ≤2mo  11 ≤3mo  30 ≤6mo  63 nothing  21 EV +1859 | 2025-26: ≤2mo  22 ≤3mo  29 ≤6mo  49 nothing  29 EV  +334

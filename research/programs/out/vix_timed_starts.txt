@@ -1,0 +1,7 @@
+Lucid Flex 50K plan (eval 4 / funded 1, 4 attempts), starts every 2nd session; ≤3mo = first payout within 63 sessions
+all          2012-18: n 843 ≤3mo   3 % nothing  85 % EV   +93 | 2019-24: n 736 ≤3mo  45 % nothing  12 % EV +1293 | 2025: n 103 ≤3mo  51 % nothing  27 % EV +2459 | qualifying days 100 %
+VIX>=20      2012-18: n  83 ≤3mo   5 % nothing  82 % EV  +190 | 2019-24: n 312 ≤3mo  55 % nothing  14 % EV +1146 | 2025: n  28 ≤3mo  39 % nothing  11 % EV +1998 | qualifying days 25 %
+VIX>=25      2012-18: n  17 ≤3mo   6 % nothing  76 % EV  +372 | 2019-24: n 155 ≤3mo  68 % nothing  14 % EV +1487 | 2025: n  11 ≤3mo   9 % nothing   9 % EV +1885 | qualifying days 11 %
+VIX<15       2012-18: n 494 ≤3mo   3 % nothing  83 % EV   +93 | 2019-24: n 190 ≤3mo  44 % nothing   1 % EV +2115 | 2025: n   4 ≤3mo   0 % nothing 100 % EV  -361 | qualifying days 40 %
+VIX up 1d    2012-18: n 387 ≤3mo   4 % nothing  84 % EV  +102 | 2019-24: n 335 ≤3mo  47 % nothing  12 % EV +1464 | 2025: n  44 ≤3mo  45 % nothing  34 % EV +2520 | qualifying days 46 %
+VIX +10% 5d  2012-18: n 184 ≤3mo   4 % nothing  82 % EV  +177 | 2019-24: n 143 ≤3mo  48 % nothing  10 % EV +1416 | 2025: n  24 ≤3mo  58 % nothing  21 % EV +2921 | qualifying days 21 %

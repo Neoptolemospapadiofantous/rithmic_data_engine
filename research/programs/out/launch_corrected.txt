@@ -1,0 +1,71 @@
+abk_corrected_launch.py — research/preregistered/2026-11-10_launch_corrected.md. Research only.
+
+== A. Reconciliation with independent_account_sim.py (flags only, 3 MNQ, Lucid Flex 50K)
+unfilled bars: 3987 sessions kept (short sessions kept for flags), flag trades outside them 0; old ANOW (last-day snapshot) 635 pts
+  2010-07..2019-12: independent sim evals/passes/payouts (1, 1, 13) | this engine, its settings, trade days only (1, 1, 13) | all sessions (1, 1, 13) | net $/yr (its year count) +988
+  2020-01..2026-11: independent sim evals/passes/payouts (7, 5, 16) | this engine, its settings, trade days only (7, 5, 16) | all sessions (7, 5, 16) | net $/yr (its year count) +3196
+  2025-01..2026-11: independent sim evals/passes/payouts (3, 2, 2) | this engine, its settings, trade days only (3, 2, 2) | all sessions (3, 2, 2) | net $/yr (its year count) +1329
+  then the OFFICIAL rules on the same unfilled book (U, $0.50): eval lock kept, positive cycle, MLL → 50,100 after a payout, 5 payouts then live
+  official rules, policy first                   2010-07..2019-12:   8%   0.9   0.2   0.0     +587  72 | 2020-01..2026-11:  13%   1.5   1.5   1.2    +1439  29 | 2025-01..2026-11:  11%   1.1   1.6   1.1     +716   6
+  official rules, policy buffer                  2010-07..2019-12:   4%   0.4   0.1   0.0     +750  88 | 2020-01..2026-11:  15%   1.8   0.9   0.4    +3086  17 | 2025-01..2026-11:  11%   1.1   0.5   0.0    +1913  10
+
+== B. Filled bars: 4115 sessions (20100702 → 20261105); flags 3178 (outside kept sessions 0), weak-day 393, cascade 2324
+ANOW corrected = median of the last 20 ATR14 = 470 pts (last-day value 639; the old engine used 680). Scale factor ANOW/ATR by period: 2010-19 ×9.95, 2020-26 ×1.77, 2025-26 ×1.20
+columns: % months paid, payouts/yr, evaluations/yr, blowups/yr (failed evals + funded breaches), net $/yr, longest gap (months); calendar years
+Lucid: official rules, 5 payouts then live (live income not modelled), policy "buffer" unless stated. ETF: real rules. No flattens (R0).
+
+-- cost $2.50 per MNQ per trade (HEADLINE cost)
+row                                            2010-19:  %mo pay/y  ev/y  bl/y  net$/yr gap | 2020-26:  %mo pay/y  ev/y  bl/y  net$/yr gap | 2025-26:  %mo pay/y  ev/y  bl/y  net$/yr gap
+[U] Lucid flags only 3/0/0                     2010-19:   1%   0.1   0.3   0.2     +164 109 | 2020-26:  11%   1.3   1.2   1.0    +2274  22 | 2025-26:   4%   0.5   1.6   1.1     +847  17
+[U] Lucid 3/1/3                                2010-19:   4%   0.4   0.6   0.5     +707  98 | 2020-26:  14%   2.0   7.7   7.3    +3060  35 | 2025-26:  17%   2.2  10.3   9.8    +3082  13
+[U] ETF 2/1/2                                  2010-19:   4%   0.4   0.2   0.1     +396  97 | 2020-26:  27%   3.2   0.4   0.3    +5947  10 | 2025-26:  13%   1.6   2.7   2.2    +1314  12
+[U] COMBO Lucid 3/1/3 + ETF 2/1/2              2010-19:   6%   0.8   0.8   0.6    +1103  97 | 2020-26:  34%   5.3   8.2   7.6    +9006  10 | 2025-26:  26%   3.8  13.0  12.0    +4396  12
+[S] Lucid flags only 3/0/0                     2010-19:  19%   2.3   2.6   2.2    +3958  14 | 2020-26:  17%   2.0   2.3   1.9    +3495  20 | 2025-26:  13%   1.6   2.7   2.2    +2716   9
+[S] Lucid 3/1/3                                2010-19:  21%   3.1  12.7  12.4    +4471  23 | 2020-26:  23%   3.1  11.5  11.0    +4595  32 | 2025-26:  39%   4.9   8.7   7.6    +8105   7
+[S] ETF 2/1/2                                  2010-19:  26%   3.2   0.9   0.8    +5803   8 | 2020-26:  24%   2.9   3.5   3.4    +4283  16 | 2025-26:  26%   3.3   1.6   1.1    +5094   3
+[S] COMBO Lucid 3/1/3 + ETF 2/1/2              2010-19:  41%   6.2  13.7  13.3   +10274   6 | 2020-26:  37%   6.0  15.1  14.3    +8878  15 | 2025-26:  52%   8.2  10.3   8.7   +13199   3
+[S2] Lucid flags only 3/0/0                    2010-19:   6%   0.7   8.3   8.1     +657  63 | 2020-26:  17%   2.0   2.3   2.0    +3495  18 | 2025-26:  13%   1.6   2.7   2.2    +2716   9
+[S2] Lucid 3/1/3                               2010-19:   8%   1.1  22.7  22.5      +64  38 | 2020-26:  24%   2.9  13.0  12.4    +4215  34 | 2025-26:  39%   4.9   8.7   7.6    +8105   7
+[S2] ETF 2/1/2                                 2010-19:  11%   1.3  12.0  11.9    -2254  56 | 2020-26:  25%   3.1   3.5   3.4    +4588  16 | 2025-26:  26%   3.3   1.6   1.1    +5094   3
+[S2] COMBO Lucid 3/1/3 + ETF 2/1/2             2010-19:  17%   2.3  34.7  34.4    -2189  38 | 2020-26:  40%   6.0  16.5  15.8    +8802  15 | 2025-26:  48%   8.2  10.3   8.7   +13199   3
+
+-- cost $5.00 per MNQ per trade (stress)
+row                                            2010-19:  %mo pay/y  ev/y  bl/y  net$/yr gap | 2020-26:  %mo pay/y  ev/y  bl/y  net$/yr gap | 2025-26:  %mo pay/y  ev/y  bl/y  net$/yr gap
+[U] Lucid flags only 3/0/0                     2010-19:   0%   0.0   0.7   0.6      -59 114 | 2020-26:   7%   0.9   1.8   1.6    +1437  24 | 2025-26:   4%   0.5   3.3   2.7     +716  17
+[U] Lucid 3/1/3                                2010-19:   1%   0.1   1.6   1.5      +62 100 | 2020-26:  14%   2.0   7.9   7.5    +3048  35 | 2025-26:  17%   2.2   8.7   8.2    +3213  13
+[U] ETF 2/1/2                                  2010-19:   1%   0.1   1.1   0.9     -302 101 | 2020-26:  25%   3.1   0.7   0.6    +5216  10 | 2025-26:  13%   1.6   2.7   2.2    +1314  13
+[U] COMBO Lucid 3/1/3 + ETF 2/1/2              2010-19:   2%   0.2   2.6   2.4     -239 100 | 2020-26:  33%   5.1   8.6   8.0    +8264  10 | 2025-26:  22%   3.8  11.4  10.3    +4527  13
+[S] Lucid flags only 3/0/0                     2010-19:  14%   1.7   3.3   2.9    +2770  23 | 2020-26:  14%   1.8   2.8   2.5    +2933  22 | 2025-26:  13%   1.6   1.6   1.1    +2804  15
+[S] Lucid 3/1/3                                2010-19:  19%   2.8  14.7  14.4    +3930  20 | 2020-26:  23%   2.8  12.9  12.4    +3963  34 | 2025-26:  35%   4.3   8.2   7.6    +7170   7
+[S] ETF 2/1/2                                  2010-19:  26%   3.2   1.2   1.1    +5651   8 | 2020-26:  25%   3.1   3.7   3.5    +4537  16 | 2025-26:  26%   3.3   1.6   1.1    +5094   4
+[S] COMBO Lucid 3/1/3 + ETF 2/1/2              2010-19:  40%   6.0  15.9  15.5    +9582   6 | 2020-26:  39%   5.8  16.5  15.9    +8500  15 | 2025-26:  52%   7.6   9.8   8.7   +12264   4
+[S2] Lucid flags only 3/0/0                    2010-19:   0%   0.0  13.1  13.0    -1051 114 | 2020-26:   8%   1.0   4.2   3.9    +1500  29 | 2025-26:   4%   0.5   3.3   2.7     +716  17
+[S2] Lucid 3/1/3                               2010-19:   1%   0.1  32.1  32.0    -2396  89 | 2020-26:  23%   3.1  13.2  12.6    +4466  32 | 2025-26:  39%   4.9   9.2   8.2    +8061   7
+[S2] ETF 2/1/2                                 2010-19:   1%   0.1  22.5  22.4    -8138 100 | 2020-26:  25%   3.1   3.9   3.8    +4423  16 | 2025-26:  26%   3.3   1.6   1.1    +5049   4
+[S2] COMBO Lucid 3/1/3 + ETF 2/1/2             2010-19:   2%   0.2  54.6  54.4   -10534  89 | 2020-26:  42%   6.1  17.1  16.4    +8889  15 | 2025-26:  57%   8.2  10.9   9.2   +13110   4
+
+-- variants in the headline frame (S2, $2.50)
+row                                            2010-19:  %mo pay/y  ev/y  bl/y  net$/yr gap | 2020-26:  %mo pay/y  ev/y  bl/y  net$/yr gap | 2025-26:  %mo pay/y  ev/y  bl/y  net$/yr gap
+[S2] Lucid 3/1/3 — policy "first" (pay on the first eligible day) 2010-19:   8%   1.1  22.7  22.5       -5  38 | 2020-26:  25%   3.2  13.6  13.0    +4359  26 | 2025-26:  43%   5.4   9.2   8.2    +8360   6
+[S2] COMBO — policy "first" (pay on the first eligible day) 2010-19:  17%   2.3  34.7  34.4    -2259  38 | 2020-26:  42%   6.3  17.1  16.4    +8946  15 | 2025-26:  52%   8.7  10.9   9.2   +13453   3
+[S2] Lucid 3/1/3 — no 5-payout cap (account continues) 2010-19:  21%   2.9  19.8  19.7    +3713  38 | 2020-26:  58%   7.9   3.8   3.7   +13901  15 | 2025-26:  39%   4.9   7.1   6.5    +8236   7
+[S2] COMBO — no 5-payout cap (account continues) 2010-19:  27%   4.2  31.8  31.6    +1459  38 | 2020-26:  64%  11.0   7.3   7.0   +18488  15 | 2025-26:  48%   8.2   8.7   7.6   +13330   3
+[S2] Lucid 3/1/3 — old engine rules (MLL stays, no cap, first) 2010-19:  21%   2.9  19.8  19.7    +3643  38 | 2020-26:  58%   8.0   3.8   3.7   +14146  15 | 2025-26:  43%   5.4   7.1   6.5    +8535   6
+[S2] COMBO — old engine rules (MLL stays, no cap, first) 2010-19:  27%   4.2  31.8  31.6    +1389  38 | 2020-26:  64%  11.1   7.3   7.0   +18734  15 | 2025-26:  52%   8.7   8.7   7.6   +13628   3
+[S2] Lucid 3/1/3 — deployed per-leg flattens   2010-19:   8%   1.1  22.7  22.5      +64  38 | 2020-26:  24%   2.9  12.6  12.0    +4250  34 | 2025-26:  39%   4.9   8.7   7.6    +8105   7
+[S2] COMBO — deployed per-leg flattens         2010-19:  17%   2.3  34.9  34.5    -2226  38 | 2020-26:  40%   6.0  16.1  15.3    +8838  15 | 2025-26:  48%   8.2  10.3   8.7   +13199   3
+
+-- median sessions to the FIRST payout from a fresh start (starts every 5 sessions, 252-session horizon)
+[U] 2020-26: Lucid 3/1/3 228 sess, none in a year  45% (n 298) | ETF 2/1/2 178 sess, none in a year  32% (n 298) | either 147 sess, none in a year  28% (n 298)
+[U] 2025-26: Lucid 3/1/3 182 sess, none in a year  18% (n 44) | ETF 2/1/2 165 sess, none in a year  11% (n 44) | either 164 sess, none in a year  11% (n 44)
+[S2] 2020-26: Lucid 3/1/3 219 sess, none in a year  43% (n 298) | ETF 2/1/2 182 sess, none in a year  31% (n 298) | either 174 sess, none in a year  29% (n 298)
+[S2] 2025-26: Lucid 3/1/3 141 sess, none in a year   0% (n 44) | ETF 2/1/2 150 sess, none in a year   5% (n 44) | either 141 sess, none in a year   0% (n 44)
+
+== C. Size sweep — Lucid, frame U (real dollars), $2.50, official rules, policy buffer — DESCRIPTION ONLY, not a selection
+flags/weak/cascade MNQ                         2020-26:  %mo pay/y  ev/y  bl/y  net$/yr gap | 2025-26:  %mo pay/y  ev/y  bl/y  net$/yr gap
+3/1/3                                          2020-26:  14%   2.0   7.7   7.3    +3060  35 | 2025-26:  17%   2.2  10.3   9.8    +3082  13 | 2025-26 mean $/session +106, sd 982, worst open day -2173
+5/2/5                                          2020-26:  16%   2.2  12.9  12.3    +2911  35 | 2025-26:  17%   2.7  15.2  14.1    +3667  13 | 2025-26 mean $/session +187, sd 1658, worst open day -4027
+8/3/8                                          2020-26:  13%   1.9  22.9  22.5    +1573  31 | 2025-26:  22%   3.3  27.7  26.6    +3639   9 | 2025-26 mean $/session +293, sd 2640, worst open day -6201
+10/2/1                                         2020-26:  11%   1.6   9.6   9.2    +2117  49 | 2025-26:   0%   0.0  12.5  12.0    -1006  23 | 2025-26 mean $/session +227, sd 1799, worst open day -3357
+
+VERDICT (pre-registered: headline S2 / $2.50 combo ≥ 50 % of months and net > 0 in all three periods: NO — 2010-19 17% -2189, 2020-26 40% +8802, 2025-26 48% +13199; frame U 2025-26 combo net > 0: yes (+4396)): FAIL — expectations restated to the headline-frame rows above

@@ -1,0 +1,75 @@
+1-2 BASELINE — random entries with the day (A-day: gap side), 1:2 bracket, net R, by stop (ATR) and day group
+  A-day  stop 0.010 ATR | 2010-18: -0.125R w 29% n 2105 amb 27% | 2019-24: -0.280R w 24% n 1620 amb 30% | 2025-26: -0.349R w 22% n  355 amb 30%
+  A-day  stop 0.022 ATR | 2010-18: +0.095R w 36% n 2105 amb  5% | 2019-24: -0.056R w 31% n 1620 amb  3% | 2025-26: +0.031R w 34% n  355 amb  4%
+  A-day  stop 0.050 ATR | 2010-18: +0.134R w 38% n 2105 amb  0% | 2019-24: +0.017R w 34% n 1620 amb  0% | 2025-26: +0.031R w 34% n  355 amb  0%
+  A-day  stop 0.100 ATR | 2010-18: +0.181R w 39% n 2105 amb  0% | 2019-24: +0.102R w 37% n 1620 amb  0% | 2025-26: +0.232R w 41% n  355 amb  0%
+  A-day  stop 0.200 ATR | 2010-18: +0.180R w 43% n 2105 amb  0% | 2019-24: +0.155R w 42% n 1620 amb  0% | 2025-26: +0.112R w 41% n  355 amb  0%
+  other  stop 0.010 ATR | 2010-18: -0.198R w 27% n 7954 amb 28% | 2019-24: -0.307R w 23% n 5700 amb 34% | 2025-26: -0.276R w 24% n 1210 amb 36%
+  other  stop 0.022 ATR | 2010-18: +0.013R w 34% n 7954 amb  5% | 2019-24: -0.061R w 31% n 5700 amb  6% | 2025-26: +0.074R w 36% n 1210 amb  7%
+  other  stop 0.050 ATR | 2010-18: +0.004R w 33% n 7954 amb  0% | 2019-24: -0.036R w 32% n 5700 amb  0% | 2025-26: +0.118R w 37% n 1210 amb  0%
+  other  stop 0.100 ATR | 2010-18: +0.004R w 34% n 7954 amb  0% | 2019-24: -0.008R w 33% n 5700 amb  0% | 2025-26: +0.086R w 37% n 1210 amb  0%
+  other  stop 0.200 ATR | 2010-18: +0.032R w 37% n 7954 amb  0% | 2019-24: +0.040R w 37% n 5700 amb  0% | 2025-26: +0.117R w 41% n 1210 amb  0%
+
+7 TIME OF DAY — random entries, stop 0.022 ATR
+  A-day  0945-1015  2010-18: +0.160R w 39% n 2102 | 2019-24: +0.088R w 36% n 1618 | 2025-26: +0.090R w 36% n  355
+  A-day  1015-11    2010-18: +0.099R w 37% n 2105 | 2019-24: +0.007R w 34% n 1620 | 2025-26: -0.138R w 29% n  355
+  A-day  11-12      2010-18: +0.124R w 37% n 2105 | 2019-24: +0.011R w 34% n 1620 | 2025-26: +0.065R w 35% n  355
+  other  0945-1015  2010-18: -0.008R w 33% n 7929 | 2019-24: -0.097R w 30% n 5710 | 2025-26: -0.067R w 31% n 1209
+  other  1015-11    2010-18: -0.018R w 33% n 7991 | 2019-24: -0.081R w 31% n 5708 | 2025-26: -0.057R w 31% n 1209
+  other  11-12      2010-18: +0.006R w 34% n 7995 | 2019-24: +0.021R w 34% n 5715 | 2025-26: -0.080R w 31% n 1210
+
+3-6 CANDLE IDEAS vs random baseline (same window 09:45-11:00, same direction rule, same stop)
+  3 ignition candle    stop 0.050 | 2010-18: +0.003R w 33% n  772 (base +0.043, Δ-0.041) | 2019-24: +0.024R w 34% n  381 (base +0.050, Δ-0.026) | 2025-26: +0.267R w 42% n   90 (base +0.031, Δ+0.236) | t(Δ 19-24) -0.3 fail
+  3 ignition candle    stop 0.022 | 2010-18: -0.118R w 29% n  772 (base +0.038, Δ-0.156) | 2019-24: -0.189R w 27% n  381 (base -0.008, Δ-0.181) | 2025-26: +0.033R w 34% n   90 (base -0.002, Δ+0.035) | t(Δ 19-24) -2.6 (reported)
+  4 pause → break      stop 0.050 | 2010-18: +0.042R w 35% n 2918 (base +0.043, Δ-0.001) | 2019-24: +0.024R w 34% n 1494 (base +0.050, Δ-0.026) | 2025-26: +0.010R w 34% n  306 (base +0.031, Δ-0.021) | t(Δ 19-24) -0.6 fail
+  4 pause → break      stop 0.022 | 2010-18: +0.126R w 38% n 2918 (base +0.038, Δ+0.088) | 2019-24: +0.163R w 39% n 1494 (base -0.008, Δ+0.171) | 2025-26: +0.127R w 38% n  306 (base -0.002, Δ+0.129) | t(Δ 19-24) +4.1 (reported)
+  5 failed push        stop 0.050 | 2010-18: -0.031R w 32% n 2228 (base +0.043, Δ-0.074) | 2019-24: -0.075R w 31% n 2179 (base +0.050, Δ-0.125) | 2025-26: +0.031R w 34% n  509 (base +0.031, Δ+0.001) | t(Δ 19-24) -3.7 fail
+  5 failed push        stop 0.022 | 2010-18: -0.068R w 31% n 2228 (base +0.038, Δ-0.106) | 2019-24: -0.079R w 31% n 2179 (base -0.008, Δ-0.071) | 2025-26: -0.051R w 32% n  509 (base -0.002, Δ-0.049) | t(Δ 19-24) -2.1 (reported)
+  6 run of 3 closes    stop 0.050 | 2010-18: -0.009R w 33% n 7002 (base +0.043, Δ-0.052) | 2019-24: -0.007R w 33% n 5834 (base +0.050, Δ-0.056) | 2025-26: +0.048R w 35% n 1251 (base +0.031, Δ+0.017) | t(Δ 19-24) -2.3 fail
+  6 run of 3 closes    stop 0.022 | 2010-18: -0.060R w 31% n 7002 (base +0.038, Δ-0.098) | 2019-24: -0.072R w 31% n 5834 (base -0.008, Δ-0.064) | 2025-26: -0.034R w 32% n 1251 (base -0.002, Δ-0.032) | t(Δ 19-24) -2.6 (reported)
+  6 run of 4 closes    stop 0.050 | 2010-18: +0.038R w 35% n 3833 (base +0.043, Δ-0.005) | 2019-24: -0.013R w 33% n 3592 (base +0.050, Δ-0.063) | 2025-26: +0.032R w 34% n  788 (base +0.031, Δ+0.001) | t(Δ 19-24) -2.2 fail
+  6 run of 4 closes    stop 0.022 | 2010-18: -0.066R w 31% n 3833 (base +0.038, Δ-0.104) | 2019-24: -0.087R w 30% n 3592 (base -0.008, Δ-0.079) | 2025-26: -0.113R w 30% n  788 (base -0.002, Δ-0.111) | t(Δ 19-24) -2.8 (reported)
+  6 run of 5 closes    stop 0.050 | 2010-18: +0.022R w 34% n 1931 (base +0.043, Δ-0.021) | 2019-24: +0.027R w 34% n 1978 (base +0.050, Δ-0.023) | 2025-26: +0.037R w 35% n  454 (base +0.031, Δ+0.007) | t(Δ 19-24) -0.6 fail
+  6 run of 5 closes    stop 0.022 | 2010-18: -0.091R w 30% n 1931 (base +0.038, Δ-0.129) | 2019-24: -0.093R w 30% n 1978 (base -0.008, Δ-0.085) | 2025-26: -0.042R w 32% n  454 (base -0.002, Δ-0.040) | t(Δ 19-24) -2.4 (reported)
+
+8 A-DAY CLASSIFIER at 10:00 — move 10:00 → 15:59 in the gap direction (ATR), share ≥ 0.5 ATR further
+  2010-18 gap |gap|<0.25 straight-on-gap YES: n 184  mean +0.101 ATR (t +2.3)  ≥0.5 further 21.7%  ≤−0.5 14.1%
+  2010-18 gap |gap|<0.25 straight-on-gap no : n 751  mean +0.044 ATR (t +2.2)  ≥0.5 further 16.5%  ≤−0.5 11.2%
+  2010-18 gap 0.25-0.5   straight-on-gap YES: n 112  mean +0.058 ATR (t +1.1)  ≥0.5 further 17.9%  ≤−0.5 17.0%
+  2010-18 gap 0.25-0.5   straight-on-gap no : n 468  mean -0.013 ATR (t -0.5)  ≥0.5 further 19.4%  ≤−0.5 18.4%
+  2010-18 gap ≥0.5       straight-on-gap YES: n 125  mean +0.007 ATR (t +0.1)  ≥0.5 further 21.6%  ≤−0.5 18.4%
+  2010-18 gap ≥0.5       straight-on-gap no : n 377  mean -0.009 ATR (t -0.3)  ≥0.5 further 18.3%  ≤−0.5 20.4%
+  2019-24 gap |gap|<0.25 straight-on-gap YES: n 122  mean -0.079 ATR (t -1.4)  ≥0.5 further 14.8%  ≤−0.5 17.2%
+  2019-24 gap |gap|<0.25 straight-on-gap no : n 493  mean +0.054 ATR (t +2.1)  ≥0.5 further 19.7%  ≤−0.5 16.2%
+  2019-24 gap 0.25-0.5   straight-on-gap YES: n 105  mean +0.127 ATR (t +2.4)  ≥0.5 further 21.9%  ≤−0.5 14.3%
+  2019-24 gap 0.25-0.5   straight-on-gap no : n 324  mean -0.044 ATR (t -1.4)  ≥0.5 further 16.0%  ≤−0.5 19.1%
+  2019-24 gap ≥0.5       straight-on-gap YES: n  97  mean -0.005 ATR (t -0.1)  ≥0.5 further 15.5%  ≤−0.5 17.5%
+  2019-24 gap ≥0.5       straight-on-gap no : n 323  mean -0.036 ATR (t -0.9)  ≥0.5 further 19.8%  ≤−0.5 21.1%
+  2025-26 gap |gap|<0.25 straight-on-gap YES: n  39  mean +0.048 ATR (t +0.7)  ≥0.5 further 12.8%  ≤−0.5 10.3%
+  2025-26 gap |gap|<0.25 straight-on-gap no : n 100  mean -0.146 ATR (t -2.1)  ≥0.5 further 12.0%  ≤−0.5 21.0%
+  2025-26 gap 0.25-0.5   straight-on-gap YES: n  15  mean -0.018 ATR (t -0.2)  ≥0.5 further  0.0%  ≤−0.5  6.7%
+  2025-26 gap 0.25-0.5   straight-on-gap no : n  57  mean +0.009 ATR (t +0.1)  ≥0.5 further 14.0%  ≤−0.5 15.8%
+  2025-26 gap ≥0.5       straight-on-gap YES: n  17  mean -0.145 ATR (t -1.2)  ≥0.5 further 11.8%  ≤−0.5 29.4%
+  2025-26 gap ≥0.5       straight-on-gap no : n  85  mean -0.188 ATR (t -2.5)  ≥0.5 further  9.4%  ≤−0.5 25.9%
+  all     gap |gap|<0.25 straight-on-gap YES: n 345  mean +0.031 ATR (t +1.0)  ≥0.5 further 18.3%  ≤−0.5 14.8%
+  all     gap |gap|<0.25 straight-on-gap no : n1344  mean +0.034 ATR (t +2.2)  ≥0.5 further 17.3%  ≤−0.5 13.8%
+  all     gap 0.25-0.5   straight-on-gap YES: n 232  mean +0.084 ATR (t +2.3)  ≥0.5 further 18.5%  ≤−0.5 15.1%
+  all     gap 0.25-0.5   straight-on-gap no : n 849  mean -0.024 ATR (t -1.2)  ≥0.5 further 17.8%  ≤−0.5 18.5%
+  all     gap ≥0.5       straight-on-gap YES: n 239  mean -0.009 ATR (t -0.2)  ≥0.5 further 18.4%  ≤−0.5 18.8%
+  all     gap ≥0.5       straight-on-gap no : n 785  mean -0.040 ATR (t -1.5)  ≥0.5 further 18.0%  ≤−0.5 21.3%
+
+9 SCALP vs HOLD vs SPLIT on gap-side flags (net R, re-simulated on bars)
+  A-day  2010-18: n 350  hold +0.473  scalp 2R +0.188  split +0.330   (win% hold 23 / 2R 40)
+  A-day  2019-24: n 284  hold +0.502  scalp 2R +0.004  split +0.253   (win% hold 20 / 2R 33)
+  A-day  2025-26: n  62  hold +0.445  scalp 2R +0.173  split +0.309   (win% hold 21 / 2R 39)
+  other  2010-18: n 199  hold +0.150  scalp 2R +0.055  split +0.103   (win% hold 19 / 2R 35)
+  other  2019-24: n 142  hold -0.003  scalp 2R +0.035  split +0.016   (win% hold 13 / 2R 35)
+  other  2025-26: n  27  hold -0.390  scalp 2R +0.000  split -0.195   (win% hold 11 / 2R 33)
+  pre-10 2010-18: n 209  hold +0.263  scalp 2R +0.105  split +0.184   (win% hold 17 / 2R 37)
+  pre-10 2019-24: n 167  hold +0.972  scalp 2R +0.365  split +0.669   (win% hold 25 / 2R 46)
+  pre-10 2025-26: n  30  hold +0.476  scalp 2R +0.700  split +0.588   (win% hold 20 / 2R 57)
+
+10 HOLD IF IT GOES STRAIGHT (10 bars after the fill: MFE ≥ 1R and MAE ≤ 0.3R → hold, else exit at that close)
+  2010-18: n 758  always hold +0.330  rule +0.114  random-hold control +0.075 (held 37% of the undecided)
+  2019-24: n 593  always hold +0.513  rule +0.413  random-hold control +0.325 (held 38% of the undecided)
+  2025-26: n 119  always hold +0.263  rule +0.214  random-hold control +0.223 (held 35% of the undecided)

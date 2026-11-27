@@ -1,0 +1,25 @@
+{
+ "id": "m6_gr_voltgt",
+ "name": "gap retest: target 1R when VIX is in its upper half (vixpct >= 0.5) else 0.5R (volatility-forecast target, marketcalls)",
+ "why": "The overnight gap is repositioning that tends to continue into the cash session; the 15-minute opening range holds on the retest (gap_or_retest, funded leg of the 25K plan at 0.75R, stop 0.35 ATR). Pre-registered 2026-11-02 (research/preregistered/2026-11-02_mass_quantblogs.md): EXIT test only, same entries.",
+ "symbol": "NQ",
+ "confirm": "ES",
+ "to": "2024-12-31",
+ "params": {
+  "stopk": [
+   0.35
+  ]
+ },
+ "scan": {
+  "tf": 5,
+  "from": "09:35",
+  "to": "14:00",
+  "when": "!rollwin && abs(gap) >= 0.1 && ((sign(gap) > 0 && lo(5,1) <= rhi(15) && cl(5,1) > rhi(15)) || (sign(gap) < 0 && hi(5,1) >= rlo(15) && cl(5,1) < rlo(15)))",
+  "dir": "sign(gap)"
+ },
+ "max_trades": 1,
+ "stop": "stopk*atr",
+ "target": "0.5 + 0.5 * (vixpct >= 0.5)",
+ "flat": "15:55",
+ "min_trades": 100
+}

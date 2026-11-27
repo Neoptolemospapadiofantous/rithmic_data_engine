@@ -1,0 +1,5 @@
+{"id":"late_hv_pool","name":"Late-day high-volatility flows pooled: 14:00 continuation on a >= k move, else 15:30 vol-control short after a big prior day","why":"Two forced end-of-day flows on volatile days — leveraged-ETF rebalancing with the day's move (Chan ch. 7) and vol-control de-leveraging after a big move (Barclays / Nomura notes) — each too thin alone (p2_cont1400 t 2.2, m3_volctl_close t 1.6). Pooled into one leg in the afternoon slot the plan leaves empty. Pre-registered 2026-11-03 (research/preregistered/2026-11-03_late_day_hv.md).","symbol":"NQ","confirm":"ES","to":"2024-12-31",
+ "params":{"k":[0.015,0.02],"stopk":[0.3,0.5]},
+ "checks":[{"at":"14:00","when":"!rollwin && !postroll && abs(px / pc - 1) >= k","dir":"sign(px - pc)"},
+           {"at":"15:30","when":"!rollwin && !postroll && abs(pret) >= 1.0","dir":"-1"}],
+ "max_trades":1,"stop":"stopk * atr","target":"0","flat":"15:59","min_trades":40}

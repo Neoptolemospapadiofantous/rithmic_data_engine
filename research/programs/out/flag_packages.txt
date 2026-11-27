@@ -1,0 +1,88 @@
+Packages: trade stats 2019-26 (net R at today's cost)
+  P1 baseline            trades  712 (  91/yr,   60 days/yr)  net +0.390 R  win  20%  longest losing streak 23
+  P2 steady              trades  630 (  81/yr,   53 days/yr)  net +0.412 R  win  31%  longest losing streak 16
+  P3 steady filtered     trades  476 (  61/yr,   40 days/yr)  net +0.413 R  win  31%  longest losing streak 18
+  P4 runner              trades  712 (  91/yr,   60 days/yr)  net +0.595 R  win  18%  longest losing streak 33
+  P5 runner filtered     trades  476 (  61/yr,   40 days/yr)  net +0.825 R  win  20%  longest losing streak 23
+  P6 balanced            trades  476 (  61/yr,   40 days/yr)  net +0.424 R  win  31%  longest losing streak 18
+  P7 balanced wick       trades  476 (  61/yr,   40 days/yr)  net +0.726 R  win  22%  longest losing streak 23
+  P8 10:00 rule          trades  326 (  42/yr,   42 days/yr)  net +0.239 R  win  48%  longest losing streak 10
+  P9 10:00 rule + P6     trades  559 (  72/yr,   52 days/yr)  net +0.320 R  win  40%  longest losing streak 13
+
+=== Tradeify Select Flex 50K (fee ≈ $85); accounts started every 2nd session 2019-01 → 2026-10, horizon 252 sessions
+  package                 risk | eval pass  fail  med days | paid ≤1mo ≤3mo ≤6mo  never | med sessions to pay | 1st pay $ | fee/payout
+  P1 baseline            $ 130 |       66%   32%     87   |      0%   1%  14%    55% |        149        |     807  |     189
+  P1 baseline            $ 165 |       62%   36%     82   |      0%   1%  15%    63% |        139        |    1059  |     228
+  P1 baseline            $ 200 |       56%   42%     80   |      0%   1%  13%    69% |        137        |    1299  |     277
+  P1 baseline            $ 300 |       34%   65%     64   |      0%   1%   5%    91% |        122        |    1931  |     993
+  P2 steady              $ 130 |       54%   39%     90   |      0%   0%  14%    57% |        141        |     773  |     196
+  P2 steady              $ 165 |       55%   40%     81   |      0%   0%  20%    55% |        132        |    1026  |     189
+  P2 steady              $ 200 |       54%   43%     76   |      0%   0%  21%    61% |        124        |    1237  |     216
+  P2 steady              $ 300 |       49%   49%     66   |      0%   0%  15%    78% |        116        |    1823  |     390
+  P3 steady filtered     $ 130 |       56%   28%    127   |      0%   0%   4%    60% |        168        |     831  |     212
+  P3 steady filtered     $ 165 |       54%   39%    111   |      0%   0%   8%    58% |        162        |    1028  |     201
+  P3 steady filtered     $ 200 |       58%   36%    101   |      0%   0%   9%    55% |        156        |    1111  |     191
+  P3 steady filtered     $ 300 |       46%   50%     78   |      0%   0%   9%    78% |        131        |    1696  |     394
+  P4 runner              $ 130 |       57%   32%    134   |      0%   0%   3%    71% |        188        |    1542  |     298
+  P4 runner              $ 165 |       55%   35%    133   |      0%   0%   3%    72% |        188        |    1864  |     304
+  P4 runner              $ 200 |       48%   44%    131   |      0%   0%   3%    80% |        190        |    2134  |     433
+  P4 runner              $ 300 |       31%   64%    120   |      0%   0%   0%    94% |        192        |    2477  |    1405
+  P5 runner filtered     $ 130 |       59%   15%    123   |      0%   0%   0%    68% |        194        |    1743  |     267
+  P5 runner filtered     $ 165 |       59%   23%    123   |      0%   0%   0%    68% |        193        |    2051  |     267
+  P5 runner filtered     $ 200 |       58%   25%    121   |      0%   0%   0%    68% |        193        |    2194  |     267
+  P5 runner filtered     $ 300 |       36%   48%    110   |      0%   0%   0%    91% |        198        |    2500  |     967
+  P6 balanced            $ 130 |       62%   24%    137   |      0%   0%   0%    62% |        196        |     781  |     226
+  P6 balanced            $ 165 |       64%   31%    120   |      0%   0%   3%    59% |        186        |     923  |     208
+  P6 balanced            $ 200 |       66%   30%    109   |      0%   0%   4%    58% |        173        |    1063  |     201
+  P6 balanced            $ 300 |       46%   50%     94   |      0%   0%   1%    85% |        166        |    1948  |     564
+  P7 balanced wick       $ 130 |       73%    8%    103   |      0%   0%   6%    55% |        161        |    1224  |     189
+  P7 balanced wick       $ 165 |       69%   20%     98   |      0%   0%   8%    58% |        158        |    1557  |     203
+  P7 balanced wick       $ 200 |       68%   21%     98   |      0%   0%   8%    58% |        158        |    1802  |     203
+  P7 balanced wick       $ 300 |       50%   43%     89   |      0%   0%   4%    82% |        152        |    2199  |     480
+  P8 10:00 rule          $ 130 |        6%    0%    224   |      0%   0%   0%   100% |        250        |     346  |   24820
+  P8 10:00 rule          $ 165 |       27%    0%    202   |      0%   0%   0%    95% |        222        |     388  |    1773
+  P8 10:00 rule          $ 200 |       45%    6%    180   |      0%   0%   0%    83% |        211        |     425  |     507
+  P8 10:00 rule          $ 300 |       65%    9%    120   |      0%   0%   5%    56% |        171        |     610  |     194
+  P9 10:00 rule + P6     $ 130 |       54%   15%    166   |      0%   0%   3%    76% |        187        |     659  |     356
+  P9 10:00 rule + P6     $ 165 |       64%   18%    146   |      0%   0%   7%    64% |        195        |     724  |     236
+  P9 10:00 rule + P6     $ 200 |       59%   26%    122   |      0%   0%   8%    62% |        176        |     842  |     222
+  P9 10:00 rule + P6     $ 300 |       49%   39%    112   |      0%   0%  10%    63% |        170        |    1056  |     228
+
+=== Lucid Pro 50K (fee ≈ $50); accounts started every 2nd session 2019-01 → 2026-10, horizon 252 sessions
+  package                 risk | eval pass  fail  med days | paid ≤1mo ≤3mo ≤6mo  never | med sessions to pay | 1st pay $ | fee/payout
+  P1 baseline            $ 130 |       66%   32%     78   |      0%   0%   5%    66% |        198        |    1264  |     149
+  P1 baseline            $ 165 |       64%   35%     54   |      0%   1%   8%    70% |        178        |    1753  |     165
+  P1 baseline            $ 200 |       58%   41%     43   |      0%   1%   7%    74% |        156        |    1800  |     189
+  P1 baseline            $ 300 |       40%   59%     17   |      0%   4%   6%    89% |        112        |    1800  |     438
+  P2 steady              $ 130 |       56%   38%     75   |      0%   0%   2%    71% |        168        |    1239  |     170
+  P2 steady              $ 165 |       58%   38%     59   |      0%   0%   7%    67% |        154        |    1484  |     152
+  P2 steady              $ 200 |       58%   40%     47   |      0%   0%  11%    66% |        145        |    1716  |     149
+  P2 steady              $ 300 |       57%   43%     27   |      0%   2%  15%    70% |        124        |    1777  |     167
+  P3 steady filtered     $ 130 |       60%   28%    103   |      0%   0%   0%    81% |        198        |     694  |     258
+  P3 steady filtered     $ 165 |       58%   39%     83   |      0%   0%   1%    72% |        176        |    1245  |     181
+  P3 steady filtered     $ 200 |       62%   36%     72   |      0%   0%   7%    67% |        170        |    1474  |     150
+  P3 steady filtered     $ 300 |       54%   45%     40   |      0%   2%   8%    76% |        151        |    1642  |     212
+  P4 runner              $ 130 |       67%   31%     55   |      0%   1%   2%    71% |        198        |    1661  |     175
+  P4 runner              $ 165 |       64%   34%     45   |      0%   1%   3%    68% |        186        |    1769  |     159
+  P4 runner              $ 200 |       59%   39%     31   |      0%   1%   4%    75% |        174        |    1800  |     200
+  P4 runner              $ 300 |       44%   55%     13   |      0%   1%   3%    87% |        150        |    1800  |     395
+  P5 runner filtered     $ 130 |       82%   15%     72   |      0%   0%   0%    68% |        204        |    1710  |     155
+  P5 runner filtered     $ 165 |       75%   23%     52   |      0%   0%   1%    59% |        196        |    1783  |     123
+  P5 runner filtered     $ 200 |       74%   24%     44   |      0%   0%   3%    58% |        180        |    1800  |     119
+  P5 runner filtered     $ 300 |       53%   45%     20   |      0%   1%   5%    78% |        151        |    1774  |     223
+  P6 balanced            $ 130 |       64%   24%    116   |      0%   0%   0%    87% |        220        |    1263  |     371
+  P6 balanced            $ 165 |       69%   28%     90   |      0%   0%   0%    69% |        208        |    1071  |     162
+  P6 balanced            $ 200 |       70%   28%     76   |      0%   0%   0%    62% |        196        |    1335  |     132
+  P6 balanced            $ 300 |       52%   46%     44   |      0%   0%   2%    84% |        171        |    1798  |     311
+  P7 balanced wick       $ 130 |       86%    8%     79   |      0%   0%   4%    63% |        180        |    1415  |     134
+  P7 balanced wick       $ 165 |       78%   20%     61   |      0%   0%   6%    59% |        174        |    1672  |     121
+  P7 balanced wick       $ 200 |       78%   20%     48   |      0%   0%  11%    58% |        156        |    1744  |     118
+  P7 balanced wick       $ 300 |       59%   39%     24   |      0%   0%  15%    73% |        123        |    1800  |     186
+  P8 10:00 rule          $ 130 |        6%    0%    224   |      0%   0%   0%   100% |        nan        |       0  |     inf
+  P8 10:00 rule          $ 165 |       27%    0%    202   |      0%   0%   0%   100% |        nan        |       0  |     inf
+  P8 10:00 rule          $ 200 |       45%    6%    180   |      0%   0%   0%   100% |        250        |     499  |   14600
+  P8 10:00 rule          $ 300 |       65%    9%    120   |      0%   0%   0%    86% |        203        |     696  |     362
+  P9 10:00 rule + P6     $ 130 |       66%   15%    145   |      0%   0%   0%    89% |        228        |     653  |     461
+  P9 10:00 rule + P6     $ 165 |       77%   18%    112   |      0%   0%   1%    80% |        219        |    1072  |     256
+  P9 10:00 rule + P6     $ 200 |       72%   25%     90   |      0%   0%   2%    76% |        205        |    1460  |     209
+  P9 10:00 rule + P6     $ 300 |       62%   37%     54   |      0%   0%   6%    75% |        196        |    1795  |     204

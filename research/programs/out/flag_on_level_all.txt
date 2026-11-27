@@ -1,0 +1,75 @@
+flag_on_level_all.py — research/preregistered/2026-11-25_flag_on_level_all.md. Read-only research. → out/flag_on_level_all.txt
+
+=== ES-F  arm F rule on ES (1m, gap side) — 2577 of 2647 trades used (70 without a prior day / ATR / RTH bar); entry inside the cache bar 100.0 %
+P1 2010-19 1354 · P2 2020-26 1223 · L2 278
+all trades: P1 -0.037 R · P2 +0.064 R · L2 +0.298 R (net)
+read                 | P1 kept n / R  vs rest R  p(Holm) | P2 kept n / R  vs rest R  p     | L2 kept n / R (all)  | real vs 8 shifted | verdict
+PD on-level          |  148 -0.448  +0.013  0.974 (1.00) |   79 +0.354  +0.044  0.211 |  25 +0.437 (+0.298) | -0.169 > 2/8 (shifted mean -0.015) | FAIL
+PV on-level          |  147 -0.064  -0.034  0.545 (1.00) |  123 +0.026  +0.068  0.529 |  29 +0.297 (+0.298) | -0.023 > 4/8 (shifted mean -0.054) | FAIL
+ON on-level          |  298 +0.103  -0.077  0.171 (1.00) |  221 +0.043  +0.069  0.527 |  49 +0.101 (+0.298) | +0.078 > 6/8 (shifted mean +0.013) | FAIL
+PW on-level          |   65 -0.197  -0.029  0.663 (1.00) |   28 +0.793  +0.047  0.134 |   8 +2.267 (+0.298) | +0.101 > 6/8 (shifted mean -0.074) | FAIL
+OR on-level          |  558 -0.142  +0.036  0.864 (1.00) |  409 -0.072  +0.133  0.852 |  87 +0.491 (+0.298) | -0.112 > 5/8 (shifted mean -0.389) | FAIL
+VW on-level          |  416 +0.201  -0.143  0.023 (0.25) |  290 -0.132  +0.125  0.874 |  62 +0.416 (+0.298) | +0.064 > 5/8 (shifted mean +0.180) | FAIL
+RN on-level          |  106 -0.208  -0.023  0.714 (1.00) |  207 +0.106  +0.055  0.407 |  55 -0.066 (+0.298) | -0.000 > 4/8 (shifted mean +0.138) | FAIL
+STRUCT on-level      |  534 -0.103  +0.006  0.752 (1.00) |  376 +0.118  +0.040  0.357 |  89 +0.210 (+0.298) | -0.012 > 7/8 (shifted mean -0.046) | FAIL
+STRUCT first break   |  402 -0.167  +0.018  0.863 (1.00) |  258 +0.168  +0.036  0.280 |  59 +0.363 (+0.298) | -0.036 > 2/8 (shifted mean +0.031) | FAIL
+STRUCT re-crossed    |  132 +0.093  -0.051  0.291 (1.00) |  118 +0.007  +0.070  0.553 |  30 -0.091 (+0.298) | +0.052 > 8/8 (shifted mean -0.274) | FAIL
+ANY on-level         |  996 -0.009  -0.115  0.278 (1.00) |  827 -0.011  +0.222  0.869 | 189 +0.410 (+0.298) | -0.010 > 3/8 (shifted mean -0.004) | FAIL
+nearest STRUCT level behind the entry (n / R, P1 · P2): 0-0.5 R: 233 -0.124 · 147 +0.374 | 0.5-1.25 R: 285 -0.070 · 219 -0.074 | 1.25-3 R: 441 -0.076 · 391 +0.422 | 3-6 R: 282 +0.084 · 280 -0.237 | 6-more R: 113 +0.074 · 186 -0.317
+list verdict: FAIL — 0 of 11
+
+=== NQ-W  wick-flag engine, both sides, NQ — 4221 of 4221 trades used (0 without a prior day / ATR / RTH bar); entry inside the cache bar 100.0 %
+P1 2010-19 2503 · P2 2020-26 1718 · L2 392
+all trades: P1 +0.151 R · P2 +0.284 R · L2 +0.258 R (net)
+read                 | P1 kept n / R  vs rest R  p(Holm) | P2 kept n / R  vs rest R  p     | L2 kept n / R (all)  | real vs 8 shifted | verdict
+PD on-level          |  320 +0.034  +0.168  0.790 (1.00) |  172 +0.413  +0.270  0.271 |  27 +1.276 (+0.258) | +0.167 > 5/8 (shifted mean +0.178) | FAIL
+PV on-level          |  354 +0.060  +0.166  0.751 (1.00) |  180 +0.157  +0.299  0.721 |  41 +0.027 (+0.258) | +0.093 > 1/8 (shifted mean +0.252) | FAIL
+ON on-level          |  311 +0.187  +0.145  0.401 (1.00) |  132 -0.385  +0.340  0.999 |  24 -0.571 (+0.258) | +0.016 > 2/8 (shifted mean +0.194) | FAIL
+PW on-level          |   97 +0.071  +0.154  0.610 (1.00) |   44 +0.705  +0.273  0.167 |   9 -0.236 (+0.258) | +0.269 > 2/8 (shifted mean +0.334) | FAIL
+OR on-level          |  438 +0.142  +0.152  0.524 (1.00) |  243 +0.173  +0.302  0.716 |  55 +0.013 (+0.258) | +0.153 > 3/8 (shifted mean +0.180) | FAIL
+VW on-level          |  239 +0.349  +0.130  0.128 (1.00) |  139 +0.285  +0.284  0.487 |  38 +0.514 (+0.258) | +0.326 > 6/8 (shifted mean -0.065) | FAIL
+RN on-level          |  112 +0.303  +0.143  0.262 (1.00) |  381 +0.436  +0.241  0.133 | 149 +0.050 (+0.258) | +0.406 > 7/8 (shifted mean +0.279) | FAIL
+STRUCT on-level      |  842 +0.040  +0.207  0.922 (1.00) |  430 +0.136  +0.333  0.872 |  88 +0.300 (+0.258) | +0.073 > 1/8 (shifted mean +0.216) | FAIL
+STRUCT first break   |  644 +0.049  +0.186  0.855 (1.00) |  320 +0.164  +0.311  0.779 |  60 +0.448 (+0.258) | +0.087 > 1/8 (shifted mean +0.220) | FAIL
+STRUCT re-crossed    |  198 +0.012  +0.162  0.766 (1.00) |  110 +0.056  +0.300  0.786 |  28 -0.018 (+0.258) | +0.027 > 1/8 (shifted mean +0.194) | FAIL
+ANY on-level         | 1216 +0.129  +0.171  0.654 (1.00) |  891 +0.286  +0.282  0.493 | 236 +0.173 (+0.258) | +0.195 > 2/8 (shifted mean +0.222) | FAIL
+nearest STRUCT level behind the entry (n / R, P1 · P2): 0-0.5 R: 354 +0.219 · 175 +0.306 | 0.5-1.25 R: 470 -0.089 · 254 +0.024 | 1.25-3 R: 678 +0.157 · 502 +0.278 | 3-6 R: 677 +0.268 · 479 +0.327 | 6-more R: 324 +0.165 · 308 +0.429
+list verdict: FAIL — 0 of 11
+
+=== ES-W  wick-flag engine, both sides, ES — 4407 of 4541 trades used (134 without a prior day / ATR / RTH bar); entry inside the cache bar 100.0 %
+P1 2010-19 2406 · P2 2020-26 2001 · L2 450
+all trades: P1 -0.045 R · P2 +0.168 R · L2 +0.210 R (net)
+read                 | P1 kept n / R  vs rest R  p(Holm) | P2 kept n / R  vs rest R  p     | L2 kept n / R (all)  | real vs 8 shifted | verdict
+PD on-level          |  376 -0.086  -0.038  0.648 (1.00) |  245 +0.114  +0.176  0.620 |  50 -0.279 (+0.210) | -0.007 > 2/8 (shifted mean +0.014) | FAIL
+PV on-level          |  422 -0.139  -0.025  0.826 (1.00) |  262 +0.390  +0.135  0.080 |  47 +0.225 (+0.210) | +0.064 > 5/8 (shifted mean +0.001) | FAIL
+ON on-level          |  414 -0.451  +0.039  1.000 (1.00) |  216 -0.274  +0.222  0.995 |  45 -0.425 (+0.210) | -0.390 > 0/8 (shifted mean +0.090) | FAIL
+PW on-level          |  127 -0.138  -0.040  0.663 (1.00) |   84 +0.800  +0.141  0.019 |   7 +0.716 (+0.210) | +0.235 > 8/8 (shifted mean -0.021) | FAIL
+OR on-level          |  567 +0.041  -0.072  0.162 (1.00) |  282 +0.186  +0.165  0.467 |  66 +0.521 (+0.210) | +0.089 > 5/8 (shifted mean +0.077) | FAIL
+VW on-level          |  378 +0.091  -0.070  0.107 (1.00) |  180 +0.110  +0.174  0.608 |  40 -0.123 (+0.210) | +0.097 > 5/8 (shifted mean +0.491) | FAIL
+RN on-level          |  166 +0.035  -0.051  0.305 (1.00) |  411 +0.071  +0.193  0.792 | 132 +0.152 (+0.210) | +0.061 > 3/8 (shifted mean +0.089) | FAIL
+STRUCT on-level      |  977 -0.213  +0.069  0.999 (1.00) |  629 +0.145  +0.179  0.609 | 111 -0.059 (+0.210) | -0.072 > 0/8 (shifted mean +0.021) | FAIL
+STRUCT first break   |  752 -0.225  +0.037  0.996 (1.00) |  483 +0.243  +0.145  0.235 |  83 +0.085 (+0.210) | -0.042 > 2/8 (shifted mean +0.031) | FAIL
+STRUCT re-crossed    |  225 -0.170  -0.032  0.800 (1.00) |  146 -0.178  +0.196  0.953 |  28 -0.487 (+0.210) | -0.173 > 0/8 (shifted mean -0.009) | FAIL
+ANY on-level         | 1464 -0.087  +0.020  0.868 (1.00) | 1071 +0.140  +0.201  0.689 | 248 +0.172 (+0.210) | +0.009 > 0/8 (shifted mean +0.052) | FAIL
+nearest STRUCT level behind the entry (n / R, P1 · P2): 0-0.5 R: 465 -0.135 · 270 +0.194 | 0.5-1.25 R: 481 -0.264 · 354 +0.108 | 1.25-3 R: 784 +0.141 · 616 +0.146 | 3-6 R: 557 -0.015 · 497 +0.305 | 6-more R: 119 -0.177 · 264 +0.016
+list verdict: FAIL — 0 of 11
+
+=== NQ-P  /flags page 3-5m flags, both sides, NQ — 6029 of 6029 trades used (0 without a prior day / ATR / RTH bar); entry inside the cache bar 100.0 %
+P1 2010-19 3727 · P2 2020-26 2302 · L2 520
+all trades: P1 -0.079 R · P2 +0.233 R · L2 +0.046 R (net)
+read                 | P1 kept n / R  vs rest R  p(Holm) | P2 kept n / R  vs rest R  p     | L2 kept n / R (all)  | real vs 8 shifted | verdict
+PD on-level          |  883 -0.272  -0.019  0.999 (1.00) |  534 +0.108  +0.271  0.931 | 110 +0.061 (+0.046) | -0.129 > 0/8 (shifted mean +0.086) | FAIL
+PV on-level          |  826 -0.103  -0.072  0.632 (1.00) |  529 +0.054  +0.286  0.981 | 116 +0.033 (+0.046) | -0.041 > 3/8 (shifted mean +0.064) | FAIL
+ON on-level          |  728 -0.226  -0.043  0.980 (1.00) |  432 -0.051  +0.299  0.999 | 105 -0.168 (+0.046) | -0.161 > 0/8 (shifted mean +0.079) | FAIL
+PW on-level          |  258 +0.027  -0.087  0.199 (1.00) |  175 +0.067  +0.247  0.842 |  36 +0.208 (+0.046) | +0.043 > 3/8 (shifted mean +0.048) | FAIL
+OR on-level          |  971 -0.042  -0.092  0.260 (1.00) |  566 +0.227  +0.235  0.533 | 125 +0.050 (+0.046) | +0.057 > 5/8 (shifted mean +0.025) | FAIL
+VW on-level          |  975 +0.011  -0.111  0.065 (0.71) |  674 +0.268  +0.219  0.329 | 177 +0.213 (+0.046) | +0.116 > 6/8 (shifted mean -0.070) | FAIL
+RN on-level          |  343 -0.112  -0.076  0.621 (1.00) | 1045 +0.147  +0.304  0.957 | 321 +0.001 (+0.046) | +0.083 > 1/8 (shifted mean +0.145) | FAIL
+STRUCT on-level      | 1806 -0.125  -0.035  0.892 (1.00) | 1122 +0.039  +0.417  1.000 | 258 +0.004 (+0.046) | -0.062 > 1/8 (shifted mean +0.070) | FAIL
+STRUCT first break   | 1028 -0.125  -0.061  0.785 (1.00) |  569 +0.020  +0.303  0.998 | 133 -0.084 (+0.046) | -0.074 > 0/8 (shifted mean +0.062) | FAIL
+STRUCT re-crossed    |  778 -0.125  -0.067  0.743 (1.00) |  553 +0.060  +0.288  0.983 | 125 +0.098 (+0.046) | -0.048 > 2/8 (shifted mean +0.080) | FAIL
+ANY on-level         | 2447 -0.099  -0.040  0.781 (1.00) | 1840 +0.160  +0.523  0.999 | 457 +0.047 (+0.046) | +0.012 > 1/8 (shifted mean +0.080) | FAIL
+nearest STRUCT level behind the entry (n / R, P1 · P2): 0-0.5 R: 899 -0.164 · 527 +0.127 | 0.5-1.25 R: 907 -0.087 · 595 -0.039 | 1.25-3 R: 1192 +0.021 · 792 +0.464 | 3-6 R: 607 -0.138 · 336 +0.340 | 6-more R: 122 -0.077 · 52 +0.205
+list verdict: FAIL — 0 of 11
+
+VERDICT: FAIL — 0 of 44 reads pass (ES-F 0/11 · NQ-W 0/11 · ES-W 0/11 · NQ-P 0/11); reads passing on both NQ and ES: none

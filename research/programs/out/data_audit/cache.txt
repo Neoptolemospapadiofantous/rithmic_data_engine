@@ -1,0 +1,31 @@
+##### NQ: 5,238,192 bars
+  timestamps: not increasing 0, duplicates 0, not on a minute 0
+  OHLC inconsistent 0; price ≤ 0 0; volume < 0 0; volume 0 0
+  buy volume > volume 0; buy volume < 0 0
+  close not on a 0.25 tick 0
+  open-vs-previous-close jumps (>40× typical bar AND >1 %, bars ≤5 min apart): 0
+  single-bar range > 60× typical (465.0 pts at recent median): 1
+     20250409 13:19  o 17506.00 h 18056.50 l 17455.00 c 17977.75 v 7907
+  RTH sessions: 3988 weekdays with data; ≥385 of 390 bars 3827; 100-384 bars 157; <100 bars 4
+     short examples: [20250526, 20250619, 20250703, 20250704, 20250901, 20251127, 20251128, 20251224, 20260119, 20260216, 20260921, 20261028]
+  weekdays with no RTH data: 278 (holidays included); runs > 3 weekdays: 20140919→20140925 (4), 20150901→20150930 (22), 20260319→20260918 (132)
+
+##### ES: 5,483,551 bars
+  timestamps: not increasing 0, duplicates 0, not on a minute 0
+  OHLC inconsistent 0; price ≤ 0 0; volume < 0 0; volume 0 0
+  buy volume > volume 0; buy volume < 0 0
+  close not on a 0.25 tick 0
+  open-vs-previous-close jumps (>40× typical bar AND >1 %, bars ≤5 min apart): 0
+  single-bar range > 60× typical (90.0 pts at recent median): 9
+     20220913 08:30  o 4144.50 h 4158.00 l 4052.50 c 4053.00 v 8767
+     20221013 08:30  o 3624.00 h 3627.00 l 3533.00 c 3537.75 v 34396
+     20221110 08:30  o 3765.00 h 3861.00 l 3751.50 c 3844.50 v 23928
+     20221213 08:30  o 4062.25 h 4145.00 l 4052.50 c 4102.75 v 6287
+     20250406 18:02  o 4932.75 h 4936.50 l 4832.00 c 4832.00 v 4206
+     20250407 11:14  o 5089.75 h 5096.50 l 5000.75 c 5013.50 v 19218
+     20250409 03:02  o 4964.50 h 5057.50 l 4963.25 c 5057.50 v 4878
+     20250409 13:19  o 5049.00 h 5207.00 l 5036.00 c 5179.75 v 38633
+  RTH sessions: 4011 weekdays with data; ≥385 of 390 bars 3875; 100-384 bars 132; <100 bars 4
+     short examples: [20250526, 20250619, 20250703, 20250704, 20250901, 20251127, 20251128, 20251224, 20260119, 20260216, 20260921, 20261028]
+  weekdays with no RTH data: 255 (holidays included); runs > 3 weekdays: 20140919→20140925 (4), 20260320→20260918 (131)
+

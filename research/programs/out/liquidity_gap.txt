@@ -1,0 +1,133 @@
+liquidity_gap.py — research/preregistered/2026-11-10_liquidity_gap.md (founder: "levels of liquidity. it seems like it
+Pre-registration: research/preregistered/2026-11-10_liquidity_gap.md. pp = percentage points. CI = 95 % day-block bootstrap.
+
+Q1/Q2 — touch probability, liquidity vs matched same-day blank prices (standardised on distance bin × side × time)
+sym period   group  hz     liq % blank %  diff pp           95% CI        n virgin diff founder diff
+NQ  2010-19  LIQ    30m      7.2     9.3    -2.06 [ -2.27, -1.83]   340960       -1.62        -1.87
+NQ  2010-19  LIQ    60m     11.9    14.1    -2.17 [ -2.44, -1.81]   340960       -1.49        -1.83
+NQ  2010-19  LIQ    close   23.6    24.6    -1.03 [ -1.66, -0.34]   340960       -0.13        -0.91
+NQ  2010-19  EQ     60m     11.4    14.6    -3.16 [ -3.72, -2.59]    59321       -2.33        -2.55
+NQ  2010-19  S5     60m     15.5    17.5    -1.96 [ -2.29, -1.59]   160219       -1.31        -1.75
+NQ  2010-19  S15    60m      7.3     9.3    -1.96 [ -2.27, -1.58]   121420       -1.30        -1.56
+NQ  2010-19  SESS   60m      6.6     8.2    -1.64 [ -1.97, -1.27]    92995       -1.09        -1.71
+NQ  2010-19  SHIFT  30m      1.0     1.5    -0.50 [ -0.58, -0.41]   328304       -0.41        -0.62
+NQ  2010-19  SHIFT  60m      2.7     3.6    -0.89 [ -1.03, -0.71]   328304       -0.64        -0.99
+NQ  2010-19  SHIFT  close   10.3    11.3    -0.95 [ -1.39, -0.49]   328304       -0.32        -1.04
+    shuffled-label control NQ 2010-19: -0.00 pp (≈ 0 expected)
+NQ  2020-26  LIQ    30m      6.9     8.9    -2.05 [ -2.35, -1.80]   247385       -0.91        -2.04
+NQ  2020-26  LIQ    60m     11.4    13.5    -2.12 [ -2.48, -1.79]   247385       -0.94        -2.10
+NQ  2020-26  LIQ    close   22.8    24.3    -1.53 [ -2.27, -0.79]   247385       -1.02        -1.18
+NQ  2020-26  EQ     60m     10.6    13.6    -3.07 [ -3.63, -2.52]    53353       -1.85        -3.19
+NQ  2020-26  S5     60m     14.9    16.8    -1.93 [ -2.34, -1.51]   114797       -0.62        -1.80
+NQ  2020-26  S15    60m      6.9     8.7    -1.76 [ -2.17, -1.41]    79235       -0.77        -1.73
+NQ  2020-26  SESS   60m      6.3     8.0    -1.65 [ -2.06, -1.24]    64262       -0.81        -1.79
+NQ  2020-26  SHIFT  30m      0.8     1.3    -0.49 [ -0.60, -0.39]   238574       -0.27        -0.62
+NQ  2020-26  SHIFT  60m      2.4     3.2    -0.84 [ -1.03, -0.65]   238574       -0.40        -0.96
+NQ  2020-26  SHIFT  close   10.1    11.0    -0.84 [ -1.44, -0.28]   238574       -0.27        -0.73
+    shuffled-label control NQ 2020-26: +0.05 pp (≈ 0 expected)
+NQ  2025-26  LIQ    30m      6.6     9.5    -2.86 [ -3.48, -2.20]    51754       -1.18        -2.82
+NQ  2025-26  LIQ    60m     10.9    13.9    -2.96 [ -3.83, -2.12]    51754       -0.80        -3.04
+NQ  2025-26  LIQ    close   21.3    23.2    -1.86 [ -3.36, -0.19]    51754       +0.21        -1.33
+NQ  2025-26  EQ     60m      9.3    14.1    -4.81 [ -6.06, -3.54]    11909       -2.64        -5.38
+NQ  2025-26  S5     60m     14.4    17.1    -2.71 [ -3.69, -1.73]    23732       -0.19        -2.70
+NQ  2025-26  S15    60m      6.9     8.9    -1.95 [ -2.83, -1.15]    16113       -0.33        -1.68
+NQ  2025-26  SESS   60m      6.1     8.2    -2.15 [ -2.96, -1.27]    13548       -0.82        -2.54
+NQ  2025-26  SHIFT  30m      0.9     1.5    -0.65 [ -0.85, -0.45]    49858       -0.34        -0.89
+NQ  2025-26  SHIFT  60m      2.3     3.4    -1.12 [ -1.48, -0.74]    49858       -0.50        -1.42
+NQ  2025-26  SHIFT  close    8.7     9.9    -1.17 [ -2.20, -0.04]    49858       -0.09        -1.08
+    shuffled-label control NQ 2025-26: +0.12 pp (≈ 0 expected)
+ES  all      LIQ    30m      7.2     9.4    -2.20 [ -2.39, -2.04]   547615       -1.30        -2.24
+ES  all      LIQ    60m     12.0    14.3    -2.34 [ -2.62, -2.13]   547615       -1.21        -2.27
+ES  all      LIQ    close   24.8    26.1    -1.31 [ -1.90, -0.83]   547615       -0.26        -1.10
+ES  all      EQ     60m     11.4    15.0    -3.62 [ -4.06, -3.17]    80600       -2.43        -3.59
+ES  all      S5     60m     15.5    17.5    -1.99 [ -2.31, -1.72]   259733       -0.78        -1.85
+ES  all      S15    60m      7.7    10.0    -2.28 [ -2.56, -2.04]   207282       -1.28        -2.27
+ES  all      SESS   60m      6.6     9.0    -2.36 [ -2.66, -2.11]   166692       -1.49        -2.65
+ES  all      SHIFT  30m      0.9     1.5    -0.61 [ -0.69, -0.54]   528355       -0.41        -0.75
+ES  all      SHIFT  60m      2.6     3.7    -1.06 [ -1.21, -0.94]   528355       -0.67        -1.19
+ES  all      SHIFT  close   11.2    12.4    -1.18 [ -1.62, -0.82]   528355       -0.48        -1.03
+    shuffled-label control ES all: +0.03 pp (≈ 0 expected)
+ES  2010-19  LIQ    30m      7.3     9.2    -1.97 [ -2.21, -1.76]   313352       -1.38        -1.82
+ES  2010-19  LIQ    60m     11.9    14.2    -2.22 [ -2.56, -1.92]   313352       -1.32        -1.93
+ES  2010-19  LIQ    close   24.4    25.8    -1.33 [ -2.00, -0.62]   313352       -0.30        -1.10
+ES  2010-19  EQ     60m     11.5    14.8    -3.39 [ -4.09, -2.77]    38229       -2.46        -3.40
+ES  2010-19  S5     60m     15.6    17.5    -1.88 [ -2.28, -1.50]   149963       -0.93        -1.57
+ES  2010-19  S15    60m      7.7    10.0    -2.25 [ -2.59, -1.93]   125160       -1.43        -1.90
+ES  2010-19  SESS   60m      6.6     8.9    -2.28 [ -2.65, -1.97]    99347       -1.61        -2.45
+ES  2010-19  SHIFT  30m      0.9     1.5    -0.57 [ -0.66, -0.49]   302036       -0.45        -0.64
+ES  2010-19  SHIFT  60m      2.6     3.7    -1.05 [ -1.22, -0.89]   302036       -0.77        -1.10
+ES  2010-19  SHIFT  close   10.9    12.2    -1.33 [ -1.81, -0.86]   302036       -0.70        -1.20
+    shuffled-label control ES 2010-19: +0.03 pp (≈ 0 expected)
+ES  2020-26  LIQ    30m      7.1     9.6    -2.51 [ -2.79, -2.25]   234263       -1.16        -2.77
+ES  2020-26  LIQ    60m     12.0    14.5    -2.50 [ -2.88, -2.13]   234263       -1.02        -2.69
+ES  2020-26  LIQ    close   25.2    26.5    -1.28 [ -2.11, -0.58]   234263       -0.18        -1.09
+ES  2020-26  EQ     60m     11.4    15.1    -3.74 [ -4.37, -3.15]    42371       -2.15        -3.62
+ES  2020-26  S5     60m     15.5    17.6    -2.14 [ -2.65, -1.71]   109770       -0.55        -2.21
+ES  2020-26  S15    60m      7.7    10.0    -2.33 [ -2.76, -1.91]    82122       -1.07        -2.84
+ES  2020-26  SESS   60m      6.6     9.1    -2.47 [ -2.89, -2.08]    67345       -1.30        -2.91
+ES  2020-26  SHIFT  30m      0.9     1.6    -0.66 [ -0.78, -0.56]   226319       -0.34        -0.88
+ES  2020-26  SHIFT  60m      2.7     3.8    -1.08 [ -1.28, -0.90]   226319       -0.49        -1.29
+ES  2020-26  SHIFT  close   11.7    12.7    -1.00 [ -1.72, -0.45]   226319       -0.16        -0.80
+    shuffled-label control ES 2020-26: +0.02 pp (≈ 0 expected)
+ES  2025-26  LIQ    30m      7.2    10.1    -2.94 [ -3.57, -2.24]    48812       -0.92        -3.24
+ES  2025-26  LIQ    60m     11.9    14.7    -2.76 [ -3.47, -1.85]    48812       -0.14        -2.92
+ES  2025-26  LIQ    close   23.5    24.9    -1.36 [ -2.93, +0.49]    48812       +1.22        -0.99
+ES  2025-26  EQ     60m     11.1    15.6    -4.53 [ -5.94, -2.94]     9595       -1.75        -4.94
+ES  2025-26  S5     60m     15.5    17.6    -2.09 [ -2.92, -1.14]    22839       +0.96        -1.85
+ES  2025-26  S15    60m      7.3    10.0    -2.64 [ -3.56, -1.73]    16378       -0.73        -3.16
+ES  2025-26  SESS   60m      6.8     9.7    -2.91 [ -3.93, -1.88]    13951       -1.09        -3.47
+ES  2025-26  SHIFT  30m      1.0     1.8    -0.75 [ -0.99, -0.52]    47249       -0.34        -1.02
+ES  2025-26  SHIFT  60m      2.7     3.9    -1.12 [ -1.53, -0.70]    47249       -0.31        -1.30
+ES  2025-26  SHIFT  close   10.4    11.4    -0.95 [ -2.23, +0.47]    47249       +0.42        -0.57
+    shuffled-label control ES 2025-26: +0.05 pp (≈ 0 expected)
+
+Q3 — gap days (|gap| ≥ 0.1 ATR): P(gap-side liquidity reached first) vs other-day twin prices at the same distances
+sym period    liq %  twin %  diff pp           95% CI   pairs founder diff
+NQ  2010-19    49.1    49.7    -0.56 [ -1.77, +0.53]   27235        -0.35
+NQ  2020-26    48.2    50.1    -1.88 [ -3.39, -0.30]   18775        -2.28
+NQ  2025-26    45.9    50.4    -4.46 [ -8.35, -1.12]    3929        -5.20
+ES  all        49.1    49.5    -0.40 [ -1.35, +0.59]   46701        -0.82
+ES  2010-19    49.6    49.8    -0.19 [ -1.36, +1.06]   27413        -0.87
+ES  2020-26    48.4    49.1    -0.70 [ -2.20, +0.73]   19288        -0.74
+ES  2025-26    46.7    48.7    -2.02 [ -5.02, +1.48]    3907        -0.74
+
+Gap fill — P(prior close touched) while the gap is still open, by gap size × decision time (NQ 2010-26, %: 30m / 60m / close)
+  gap 0.10-0.25 ATR: 09:45-11:30   14/ 20/ 38 (n 3569) | 11:45-14:45    3/  5/ 13 (n 4101) | 15:00-15:30    2/  2/  2 (n 830)
+  gap 0.25-0.50 ATR: 09:45-11:30   10/ 16/ 33 (n 6282) | 11:45-14:45    3/  5/ 12 (n 7529) | 15:00-15:30    2/  3/  3 (n 1539)
+  gap 0.50-1.00 ATR: 09:45-11:30    4/  8/ 24 (n 4914) | 11:45-14:45    2/  4/ 10 (n 6319) | 15:00-15:30    2/  3/  3 (n 1300)
+  gap 1.00-99.00 ATR: 09:45-11:30    2/  3/ 18 (n 852) | 11:45-14:45    2/  4/ 11 (n 1106) | 15:00-15:30    3/  6/  6 (n 199)
+Gap fill by 15:55 — liquidity BETWEEN price and the fill vs none (standardised on distance-to-fill 0.05 bin × time)
+  NQ 2010-19  with − without liquidity in the way:  -1.20 pp [-6.46,+3.52] (n with 11372)
+  NQ 2020-26  with − without liquidity in the way:  -4.15 pp [-11.53,+1.50] (n with 5755)
+  NQ 2025-26  with − without liquidity in the way:  -0.30 pp [-14.91,+14.19] (n with 770)
+  ES all      with − without liquidity in the way:  -2.50 pp [-6.44,+0.48] (n with 28295)
+  ES 2010-19  with − without liquidity in the way:  -1.81 pp [-5.85,+2.02] (n with 15630)
+  ES 2020-26  with − without liquidity in the way:  -7.29 pp [-14.83,-2.06] (n with 6820)
+  ES 2025-26  with − without liquidity in the way:  -3.16 pp [-16.75,+9.62] (n with 795)
+
+Q4 — after a liquidity level is taken (≥ 1 tick through): continuation in points (sweep direction), liquidity vs blank (blank standardised to the liquidity take-hour mix)
+  NQ 2010-19  15m: liq  +0.08 blank  -0.15 (n 14676) | 30m: liq  +0.12 blank  -0.03 (n 13982) | 60m: liq  +0.10 blank  +0.03 (n 12726)
+  NQ 2020-26  15m: liq  -0.07 blank  +0.61 (n 10616) | 30m: liq  -0.20 blank  +2.02 (n 10193) | 60m: liq  +0.52 blank  +4.84 (n 9289)
+  NQ 2025-26  15m: liq  -0.45 blank  +3.57 (n 2168) | 30m: liq  -0.52 blank  +5.03 (n 2073) | 60m: liq  +1.57 blank +11.67 (n 1914)
+  trade direction fixed on NQ 2010-19 30m: CONTINUATION
+  trade NQ 2010-19 : net -0.133 pts/trade (-0.0016 ATR), t -0.98, trades 13982 (6.1/day)
+  trade NQ 2020-26 : net -0.448 pts/trade (-0.0053 ATR), t -0.51, trades 10193 (6.6/day)
+  trade NQ 2025-26 : net -0.774 pts/trade (-0.0091 ATR), t -0.23, trades 2073 (6.3/day)
+  ES all      15m: liq  -0.02 blank  -0.04 (n 22642) | 30m: liq  +0.05 blank  +0.07 (n 21628) | 60m: liq  +0.11 blank  +0.29 (n 19645)
+  ES 2010-19  15m: liq  -0.02 blank  -0.16 (n 12649) | 30m: liq  -0.02 blank  -0.20 (n 12032) | 60m: liq  -0.03 blank  -0.19 (n 10901)
+  ES 2020-26  15m: liq  -0.03 blank  +0.11 (n 9993) | 30m: liq  +0.13 blank  +0.40 (n 9596) | 60m: liq  +0.27 blank  +0.89 (n 8744)
+  ES 2025-26  15m: liq  +0.17 blank  +0.86 (n 2150) | 30m: liq  +0.10 blank  +1.04 (n 2071) | 60m: liq  +0.83 blank  +1.89 (n 1914)
+  trade ES all     : net -0.051 pts/trade (-0.0018 ATR), t -0.52, trades 21628 (5.6/day)
+  trade ES 2010-19 : net -0.119 pts/trade (-0.0041 ATR), t -2.69, trades 12032 (5.2/day)
+  trade ES 2020-26 : net +0.034 pts/trade (+0.0012 ATR), t +0.16, trades 9596 (6.2/day)
+  trade ES 2025-26 : net -0.004 pts/trade (-0.0001 ATR), t -0.00, trades 2071 (6.3/day)
+
+PASS table (pre-registered rules; every listed sym/period must hold):
+  Q1 LIQ                    NQ/2010-19:no NQ/2020-26:no NQ/2025-26:no ES/all:no  → FAIL
+  Q2 EQ                     NQ/2010-19:no NQ/2020-26:no NQ/2025-26:no ES/all:no  → FAIL
+  Q2 S5                     NQ/2010-19:no NQ/2020-26:no NQ/2025-26:no ES/all:no  → FAIL
+  Q2 S15                    NQ/2010-19:no NQ/2020-26:no NQ/2025-26:no ES/all:no  → FAIL
+  Q2 SESS                   NQ/2010-19:no NQ/2020-26:no NQ/2025-26:no ES/all:no  → FAIL
+  Q3 gap side first         NQ/2010-19:no NQ/2020-26:no NQ/2025-26:no ES/all:no  → FAIL
+  GF liquidity in the way   NQ/2010-19:no NQ/2020-26:no NQ/2025-26:no ES/all:no  → FAIL
+  Q4 trade 30m              NQ/2010-19:no NQ/2020-26:no NQ/2025-26:no ES/all:no  → FAIL

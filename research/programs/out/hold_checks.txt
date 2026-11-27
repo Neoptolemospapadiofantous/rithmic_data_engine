@@ -1,0 +1,18 @@
+Hold checks — research/preregistered/2026-11-12_false_discovery_audit_and_hold.md (H1, H3, H4; H2 = edge_lab, see out/hold_edge_lab)
+
+== H1 the same hold on ES (own side rule, own ATR; $50/pt, 0.10 pt cost)
+  0.15 ATR + break-even  FIT n 269   +10.8 t +0.66 | JUDGE n 165  +175.7 t +2.46 | RECENT n  66  +433.5 t +2.28
+  0.15 ATR plain         FIT n 269   +21.0 t +1.03 | JUDGE n 165  +150.0 t +1.97 | RECENT n  66  +472.9 t +2.30
+H1 PASS
+
+== H3 scale-out vs plan vs hold, 2 MNQ ($2/pt, 0.91 pt a contract), 10:00 momentum days
+  plan $300/30  FIT $   +91/yr | JUDGE $  +680/yr | RECENT $  +389/yr | 2020-26 max DD $786, worst day $-124, win 76%
+  hold 0.15+BE  FIT $  +265/yr | JUDGE $+3,801/yr | RECENT $+3,496/yr | 2020-26 max DD $2,375, worst day $-391, win 23%
+  scale-out     FIT $  +135/yr | JUDGE $+1,782/yr | RECENT $  +933/yr | 2020-26 max DD $1,749, worst day $-391, win 79%
+H3 PASS
+
+== H4 Lucid Flex 50K evaluation from every 3rd session 2020-26, 60 sessions (information)
+  plan $300/30  pass   0.0%  fail   0.0%  open 100.0%  median sessions to pass nan
+  hold 0.15+BE  pass   2.7%  fail   0.0%  open  97.3%  median sessions to pass 50
+  scale-out     pass   0.0%  fail   0.0%  open 100.0%  median sessions to pass nan
+

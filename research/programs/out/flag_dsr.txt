@@ -1,0 +1,19 @@
+trials 34, months 196 (201007-202610); candidate s_wick_t_1_x_0 (1445 trades)
+
+monthly Sharpe across trials: s_cap_t_split_x_0 +0.305, s_wick_t_split_x_0 +0.305, s_flag_t_split_x_0 +0.301, x_wick_flag_replay_gap +0.300, s_wick_t_1_x_60 +0.289, s_cap_t_1_x_0 +0.287, s_wick_t_1_x_0 +0.286, x_wick_flag_replay_D +0.286, s_wick_t_1_x_30 +0.283, s_flag_t_1_x_0 +0.282, firstpb +0.279, s_wick_t_1.25_x_0 +0.278, s_cap_t_1.25_x_0 +0.278, s_flag_t_1.25_x_0 +0.275, s_wick_t_1_x_15 +0.256, s_flag_t_0.75_x_0 +0.192, be +0.187, s_cap_t_0.75_x_0 +0.185, s_wick_t_0.75_x_0 +0.185, x_wick_flag_replay_A +0.170, rt3 +0.158, be_rt3 +0.078, rt2 +0.055, be_rt2 -0.002, rt1.5 -0.024, trail -0.052, x_wick_flag_replay_trail_A -0.152, x_wick_flag_replay_trail_max2 -0.163, x_wick_flag_1r20_max1 -0.173, x_wick_flag_1r20_max5 -0.244, x_wick_flag_1r20_max2 -0.251, x_wick_flag_1r20_max1_flip -0.438, x_wick_flag_1r20_max2_flip -0.448, x_wick_flag_1r20_max5_flip -0.489
+V_emp (monthly) = 0.06045  (sd 0.246)
+
+MONTHLY (primary): T 196, mean +2.1526 R, SR +0.2863, skew +0.89, kurt 4.12, PSR(SR>0) 1.0000
+  V_null 0.00513  N25: SR0 0.143 DSR 0.987  N50: SR0 0.163 DSR 0.972  N100: SR0 0.181 DSR 0.948  N250: SR0 0.203 DSR 0.901  N500: SR0 0.219 DSR 0.853  N1000: SR0 0.233 DSR 0.795
+    DSR < 0.95 from N = 97
+  V_emp 0.06045  N25: SR0 0.491 DSR 0.001  N50: SR0 0.560 DSR 0.000  N100: SR0 0.622 DSR 0.000  N250: SR0 0.698 DSR 0.000  N500: SR0 0.751 DSR 0.000  N1000: SR0 0.800 DSR 0.000
+    DSR < 0.95 from N = 3
+
+V_emp (per trade) = 0.005914
+PER TRADE (secondary): T 1445, mean +0.2920 R, SR +0.0969, skew +1.95, kurt 5.46, PSR(SR>0) 1.0000
+  V_null 0.00069  N25: SR0 0.053 DSR 0.968  N50: SR0 0.060 DSR 0.940  N100: SR0 0.067 DSR 0.898  N250: SR0 0.075 DSR 0.824  N500: SR0 0.080 DSR 0.756  N1000: SR0 0.086 DSR 0.681
+    DSR < 0.95 from N = 41
+  V_emp 0.00591  N25: SR0 0.154 DSR 0.009  N50: SR0 0.175 DSR 0.001  N100: SR0 0.195 DSR 0.000  N250: SR0 0.218 DSR 0.000  N500: SR0 0.235 DSR 0.000  N1000: SR0 0.250 DSR 0.000
+    DSR < 0.95 from N = 3
+
+VERDICT (monthly, N 250): DSR V_null 0.901, V_emp 0.000; at N 100 min 0.000 → FAIL

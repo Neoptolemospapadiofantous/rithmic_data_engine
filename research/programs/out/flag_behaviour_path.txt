@@ -1,0 +1,99 @@
+
+=== ALL gap-side flags 2010-26: 1470 flags · target 16% · stop 80% · still open at 15:55 4%
+  minutes to the stop: median 4 (p25 2, p75 13); stopped within 5 min 56% of stops
+  minutes to the target: median 64 (p25 27, p75 136); target size median 6.5R
+  WINNERS (target): heat before the target — median 0.33R, p75 0.64R, p90 0.83R; went ≥ 0.5R against first 37%
+  LOSERS (stop): best before the stop — median 0.69R, p75 1.74R; were ≥ +1R before stopping 41%, ≥ +2R 22%
+  first 5 minutes: flags that went ≥ 0.5R against in 5 min → target 6% vs 37% for the rest
+  reached +1R:  53% of flags (median minute 2) → then target  30%, stop  62%, came back to entry  82%
+  reached +2R:  38% of flags (median minute 7) → then target  42%, stop  47%, came back to entry  61%
+  reached +3R:  30% of flags (median minute 13) → then target  53%, stop  33%, came back to entry  42%
+  reached +5R:  19% of flags (median minute 32) → then target  73%, stop  14%, came back to entry  18%
+
+=== A-day flags after 10:00: 696 flags · target 16% · stop 78% · still open at 15:55 6%
+  minutes to the stop: median 5 (p25 2, p75 14); stopped within 5 min 52% of stops
+  minutes to the target: median 73 (p25 36, p75 138); target size median 6.6R
+  WINNERS (target): heat before the target — median 0.36R, p75 0.64R, p90 0.85R; went ≥ 0.5R against first 36%
+  LOSERS (stop): best before the stop — median 0.62R, p75 1.58R; were ≥ +1R before stopping 38%, ≥ +2R 20%
+  first 5 minutes: flags that went ≥ 0.5R against in 5 min → target 6% vs 34% for the rest
+  reached +1R:  51% of flags (median minute 3) → then target  31%, stop  57%, came back to entry  78%
+  reached +2R:  37% of flags (median minute 10) → then target  43%, stop  41%, came back to entry  57%
+  reached +3R:  30% of flags (median minute 18) → then target  52%, stop  29%, came back to entry  38%
+  reached +5R:  19% of flags (median minute 36) → then target  71%, stop  13%, came back to entry  16%
+
+=== flags before 10:00: 406 flags · target 19% · stop 79% · still open at 15:55 2%
+  minutes to the stop: median 4 (p25 1, p75 11); stopped within 5 min 59% of stops
+  minutes to the target: median 50 (p25 22, p75 92); target size median 6.9R
+  WINNERS (target): heat before the target — median 0.31R, p75 0.61R, p90 0.79R; went ≥ 0.5R against first 36%
+  LOSERS (stop): best before the stop — median 0.90R, p75 2.18R; were ≥ +1R before stopping 47%, ≥ +2R 27%
+  first 5 minutes: flags that went ≥ 0.5R against in 5 min → target 7% vs 44% for the rest
+  reached +1R:  58% of flags (median minute 2) → then target  32%, stop  64%, came back to entry  85%
+  reached +2R:  42% of flags (median minute 4) → then target  45%, stop  51%, came back to entry  63%
+  reached +3R:  33% of flags (median minute 9) → then target  57%, stop  37%, came back to entry  44%
+  reached +5R:  21% of flags (median minute 23) → then target  76%, stop  17%, came back to entry  21%
+
+=== non-A-day flags after 10:00: 368 flags · target 12% · stop 84% · still open at 15:55 4%
+  minutes to the stop: median 4 (p25 2, p75 14); stopped within 5 min 57% of stops
+  minutes to the target: median 62 (p25 31, p75 181); target size median 6.0R
+  WINNERS (target): heat before the target — median 0.33R, p75 0.66R, p90 0.86R; went ≥ 0.5R against first 39%
+  LOSERS (stop): best before the stop — median 0.70R, p75 1.70R; were ≥ +1R before stopping 39%, ≥ +2R 22%
+  first 5 minutes: flags that went ≥ 0.5R against in 5 min → target 4% vs 34% for the rest
+  reached +1R:  49% of flags (median minute 3) → then target  25%, stop  67%, came back to entry  87%
+  reached +2R:  35% of flags (median minute 7) → then target  36%, stop  53%, came back to entry  65%
+  reached +3R:  26% of flags (median minute 14) → then target  48%, stop  37%, came back to entry  45%
+  reached +5R:  14% of flags (median minute 32) → then target  73%, stop  13%, came back to entry  21%
+
+=== 1-minute chart flags: 864 flags · target 16% · stop 83% · still open at 15:55 1%
+  minutes to the stop: median 3 (p25 1, p75 10); stopped within 5 min 62% of stops
+  minutes to the target: median 46 (p25 23, p75 89); target size median 6.9R
+  WINNERS (target): heat before the target — median 0.35R, p75 0.64R, p90 0.83R; went ≥ 0.5R against first 39%
+  LOSERS (stop): best before the stop — median 0.69R, p75 1.90R; were ≥ +1R before stopping 43%, ≥ +2R 24%
+  first 5 minutes: flags that went ≥ 0.5R against in 5 min → target 6% vs 44% for the rest
+  reached +1R:  53% of flags (median minute 2) → then target  31%, stop  68%, came back to entry  87%
+  reached +2R:  37% of flags (median minute 4) → then target  44%, stop  54%, came back to entry  66%
+  reached +3R:  29% of flags (median minute 9) → then target  57%, stop  40%, came back to entry  48%
+  reached +5R:  19% of flags (median minute 22) → then target  77%, stop  19%, came back to entry  22%
+
+=== 2-minute chart flags: 317 flags · target 18% · stop 76% · still open at 15:55 6%
+  minutes to the stop: median 5 (p25 2, p75 18); stopped within 5 min 52% of stops
+  minutes to the target: median 87 (p25 46, p75 222); target size median 6.1R
+  WINNERS (target): heat before the target — median 0.29R, p75 0.62R, p90 0.85R; went ≥ 0.5R against first 33%
+  LOSERS (stop): best before the stop — median 0.72R, p75 1.47R; were ≥ +1R before stopping 37%, ≥ +2R 20%
+  first 5 minutes: flags that went ≥ 0.5R against in 5 min → target 7% vs 39% for the rest
+  reached +1R:  52% of flags (median minute 4) → then target  35%, stop  54%, came back to entry  77%
+  reached +2R:  39% of flags (median minute 12) → then target  46%, stop  39%, came back to entry  56%
+  reached +3R:  34% of flags (median minute 21) → then target  53%, stop  29%, came back to entry  40%
+  reached +5R:  21% of flags (median minute 52) → then target  74%, stop  11%, came back to entry  14%
+
+=== 3-minute chart flags: 173 flags · target 13% · stop 73% · still open at 15:55 13%
+  minutes to the stop: median 6 (p25 3, p75 22); stopped within 5 min 46% of stops
+  minutes to the target: median 138 (p25 54, p75 196); target size median 6.2R
+  WINNERS (target): heat before the target — median 0.38R, p75 0.67R, p90 0.76R; went ≥ 0.5R against first 30%
+  LOSERS (stop): best before the stop — median 0.54R, p75 1.34R; were ≥ +1R before stopping 34%, ≥ +2R 15%
+  first 5 minutes: flags that went ≥ 0.5R against in 5 min → target 6% vs 26% for the rest
+  reached +1R:  51% of flags (median minute 5) → then target  26%, stop  48%, came back to entry  78%
+  reached +2R:  37% of flags (median minute 17) → then target  36%, stop  30%, came back to entry  52%
+  reached +3R:  29% of flags (median minute 36) → then target  44%, stop  14%, came back to entry  28%
+  reached +5R:  18% of flags (median minute 55) → then target  58%, stop   0%, came back to entry  13%
+
+=== 5-minute chart flags: 35 flags · target 9% · stop 77% · still open at 15:55 14%
+  minutes to the stop: median 11 (p25 4, p75 37); stopped within 5 min 33% of stops
+  minutes to the target: median 170 (p25 125, p75 214); target size median 6.0R
+  WINNERS (target): heat before the target — median 0.56R, p75 0.61R, p90 0.65R; went ≥ 0.5R against first 67%
+  LOSERS (stop): best before the stop — median 0.53R, p75 1.35R; were ≥ +1R before stopping 37%, ≥ +2R 11%
+  first 5 minutes: flags that went ≥ 0.5R against in 5 min → target 5% vs 14% for the rest
+  reached +1R:  51% of flags (median minute 10) → then target  17%, stop  56%, came back to entry  72%
+  reached +2R:  31% of flags (median minute 41) → then target  27%, stop  27%, came back to entry  36%
+  reached +3R:  26% of flags (median minute 57) → then target  33%, stop  11%, came back to entry  11%
+  reached +5R:  14% of flags (median minute 141) → then target  60%, stop   0%, came back to entry   0%
+
+=== 2025-26 only: 119 flags · target 13% · stop 80% · still open at 15:55 8%
+  minutes to the stop: median 4 (p25 2, p75 18); stopped within 5 min 54% of stops
+  minutes to the target: median 25 (p25 19, p75 90); target size median 6.5R
+  WINNERS (target): heat before the target — median 0.38R, p75 0.58R, p90 0.68R; went ≥ 0.5R against first 40%
+  LOSERS (stop): best before the stop — median 0.95R, p75 2.25R; were ≥ +1R before stopping 47%, ≥ +2R 28%
+  first 5 minutes: flags that went ≥ 0.5R against in 5 min → target 5% vs 25% for the rest
+  reached +1R:  57% of flags (median minute 2) → then target  22%, stop  66%, came back to entry  87%
+  reached +2R:  42% of flags (median minute 6) → then target  30%, stop  54%, came back to entry  62%
+  reached +3R:  34% of flags (median minute 12) → then target  38%, stop  45%, came back to entry  45%
+  reached +5R:  20% of flags (median minute 18) → then target  58%, stop  25%, came back to entry  25%

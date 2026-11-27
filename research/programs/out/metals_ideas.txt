@@ -1,0 +1,8 @@
+M1_gold_pathdir 12 variants 19432 trades
+M2_silver_pathdir 12 variants 18068 trades
+M3_gold_pmfix 16 variants 26224 trades
+M4_gold_amfix 16 variants 9324 trades
+M5_gold_onbreak 8 variants 20216 trades
+M6_gold_onfade 8 variants 15072 trades
+M7_gold_silverdiv 8 variants 684 trades
+2.78 s 716180 KB

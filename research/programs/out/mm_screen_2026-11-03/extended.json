@@ -1,0 +1,21 @@
+{
+ "ideas": [
+  {
+   "id": "ms1103_ext_frozen",
+   "venue": "extended",
+   "markets": "all",
+   "size_usd": 14,
+   "why": "2026-11-03 market screen (research/preregistered/2026-11-03_mm_market_screen.md)"
+  },
+  {
+   "id": "ms1103_ext_w8",
+   "venue": "extended",
+   "markets": "all",
+   "size_usd": 14,
+   "params": {
+    "half_width_ticks": 8
+   },
+   "why": "2026-11-03 market screen (research/preregistered/2026-11-03_mm_market_screen.md)"
+  }
+ ]
+}

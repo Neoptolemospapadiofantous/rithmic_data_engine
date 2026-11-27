@@ -1,0 +1,13 @@
+today ATR 479 | base 1452 trades
+W1_window1130  n  918/ 441/ 389  vs base/session 2019-22 -0.0046  2023-26 +0.0196  p 0.3744
+W2_cap2        n  692/ 352/ 300  vs base/session 2019-22 +0.0022  2023-26 -0.0169  p 0.7034
+W3_cap3        n  743/ 374/ 322  vs base/session 2019-22 +0.0000  2023-26 +0.0000  p 1.0000
+W4_win_cap2    n  816/ 402/ 350  vs base/session 2019-22 +0.0071  2023-26 -0.0120  p 0.5298
+W5_win_cap3    n  898/ 440/ 389  vs base/session 2019-22 -0.0035  2023-26 +0.0196  p 0.3594
+
+verdicts
+  W1_window1130  FAIL
+  W2_cap2        FAIL
+  W3_cap3        FAIL
+  W4_win_cap2    FAIL
+  W5_win_cap3    FAIL

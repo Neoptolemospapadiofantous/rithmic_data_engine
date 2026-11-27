@@ -1,0 +1,36 @@
+hand_prop_sim.py — 2026-11-19, research/preregistered/2026-11-19_hand_prop_sim.md. Read-only. Output out/hand_prop_sim.txt.
+1748 sessions 2020-01 → 2026-11-18 · flags 1411 · 10:00 signal days 264 · Lucid Pro 50K as recorded 2026-10-23 · one eval a week · $2.32 a micro
+per cell: net $/yr · payouts/yr · evals/yr · % of months with a payout
+
+OWN ACCOUNT flags $130 / 10:00 $600: 2020-23 +19,452 $/yr · 2024-26 +19,683 $/yr · 2025-26 +15,904 $/yr · deepest drawdown $6,440 · worst day $-957
+OWN ACCOUNT flags $65 / 10:00 $300: 2020-23 +9,057 $/yr · 2024-26 +10,369 $/yr · 2025-26 +8,803 $/yr · deepest drawdown $3,359 · worst day $-493
+
+CAP 5 accounts alive — top 8 by 2020-23 net (the first row is the pick; read it on 2024-26)
+  eval flags $400 / 10:00 $ 600 → funded $130 / $ 600:  2020-23  +20,572 ·  4.7 pay ·  6.0 evals ·  25 %   2024-26  +20,260 ·  3.8 pay ·  6.5 evals ·  26 %   2025-26  +15,453 ·  2.6 pay ·  4.8 evals ·  17 %
+  eval flags $400 / 10:00 $1000 → funded $130 / $ 600:  2020-23  +20,572 ·  4.7 pay ·  6.0 evals ·  25 %   2024-26  +20,294 ·  3.8 pay ·  6.2 evals ·  26 %   2025-26  +15,453 ·  2.6 pay ·  4.8 evals ·  17 %
+  eval flags $ 65 / 10:00 $1000 → funded $130 / $ 600:  2020-23  +20,248 ·  2.2 pay ·  3.2 evals ·  17 %   2024-26  +16,025 ·  2.8 pay ·  2.4 evals ·  20 %   2025-26  +11,781 ·  2.6 pay ·  1.1 evals ·  17 %
+  eval flags $260 / 10:00 $1000 → funded $130 / $ 600:  2020-23  +20,094 ·  6.0 pay ·  5.0 evals ·  33 %   2024-26  +22,665 ·  5.5 pay ·  5.5 evals ·  34 %   2025-26  +17,038 ·  3.2 pay ·  3.2 evals ·  22 %
+  eval flags $400 / 10:00 $ 300 → funded $130 / $ 600:  2020-23  +19,968 ·  6.2 pay ·  6.2 evals ·  33 %   2024-26  +21,912 ·  4.8 pay ·  5.5 evals ·  29 %   2025-26  +16,747 ·  2.1 pay ·  3.7 evals ·  13 %
+  eval flags $130 / 10:00 $1000 → funded $260 / $1000:  2020-23  +19,594 ·  4.7 pay ·  5.0 evals ·  29 %   2024-26  +10,466 ·  2.4 pay · 19.3 evals ·  20 %   2025-26   +2,113 ·  1.1 pay · 26.4 evals ·   9 %
+  eval flags $130 / 10:00 $1000 → funded $130 / $ 600:  2020-23  +19,585 ·  4.7 pay ·  4.5 evals ·  29 %   2024-26  +12,691 ·  3.1 pay · 16.9 evals ·  26 %   2025-26   +5,476 ·  2.1 pay · 23.2 evals ·  17 %
+  eval flags $260 / 10:00 $ 600 → funded $130 / $ 600:  2020-23  +19,412 ·  5.0 pay ·  6.2 evals ·  31 %   2024-26  +21,947 ·  5.2 pay ·  5.2 evals ·  31 %   2025-26  +15,558 ·  2.6 pay ·  3.7 evals ·  17 %
+  worst cell: eval (65, 0) funded (65, 300): +11,949 / +18,452 / +16,430
+  the page's sizes in both stages (130 / 600): 2020-23  +16,369 ·  4.2 pay ·  9.4 evals ·  27 %   2024-26  +16,352 ·  5.2 pay · 10.0 evals ·  31 %   2025-26  +10,434 ·  3.7 pay · 12.2 evals ·  22 %
+  cells with 2024-26 net > 0: 48 of 48 · 2020-23 → 2024-26 rank correlation +0.37
+
+CAP 10 accounts alive — top 8 by 2020-23 net (the first row is the pick; read it on 2024-26)
+  eval flags $260 / 10:00 $1000 → funded $130 / $ 600:  2020-23  +36,365 ·  6.0 pay · 14.1 evals ·  33 %   2024-26  +39,379 ·  5.9 pay · 19.6 evals ·  34 %   2025-26  +24,909 ·  3.7 pay · 24.3 evals ·  22 %
+  eval flags $ 65 / 10:00 $1000 → funded $130 / $ 600:  2020-23  +36,010 ·  3.7 pay ·  9.7 evals ·  25 %   2024-26  +33,824 ·  4.1 pay · 10.3 evals ·  29 %   2025-26  +21,792 ·  3.2 pay · 12.7 evals ·  22 %
+  eval flags $400 / 10:00 $1000 → funded $130 / $ 600:  2020-23  +35,640 ·  5.7 pay · 17.1 evals ·  31 %   2024-26  +36,543 ·  4.8 pay · 23.4 evals ·  29 %   2025-26  +22,796 ·  3.7 pay · 31.2 evals ·  22 %
+  eval flags $260 / 10:00 $ 600 → funded $130 / $ 600:  2020-23  +34,752 ·  5.2 pay · 19.1 evals ·  31 %   2024-26  +37,025 ·  5.5 pay · 21.7 evals ·  31 %   2025-26  +20,868 ·  3.2 pay · 29.1 evals ·  17 %
+  eval flags $400 / 10:00 $ 600 → funded $130 / $ 600:  2020-23  +34,623 ·  5.7 pay · 22.8 evals ·  31 %   2024-26  +36,509 ·  4.8 pay · 23.8 evals ·  29 %   2025-26  +22,955 ·  2.6 pay · 29.6 evals ·  17 %
+  eval flags $400 / 10:00 $ 300 → funded $130 / $ 600:  2020-23  +34,019 ·  6.4 pay · 23.1 evals ·  35 %   2024-26  +38,127 ·  5.5 pay · 23.1 evals ·  31 %   2025-26  +24,196 ·  2.6 pay · 29.1 evals ·  17 %
+  eval flags $130 / 10:00 $1000 → funded $130 / $ 600:  2020-23  +33,884 ·  4.7 pay · 14.4 evals ·  29 %   2024-26  +27,891 ·  4.5 pay · 30.6 evals ·  29 %   2025-26  +11,499 ·  3.2 pay · 43.8 evals ·  22 %
+  eval flags $260 / 10:00 $ 300 → funded $ 65 / $ 300:  2020-23  +33,790 ·  6.0 pay · 10.9 evals ·  35 %   2024-26  +38,748 ·  6.2 pay · 11.0 evals ·  40 %   2025-26  +22,446 ·  4.8 pay · 12.7 evals ·  35 %
+  worst cell: eval (65, 0) funded (65, 300): +24,121 / +37,593 / +32,728
+  the page's sizes in both stages (130 / 600): 2020-23  +29,626 ·  4.7 pay · 20.8 evals ·  31 %   2024-26  +34,564 ·  6.2 pay · 13.8 evals ·  37 %   2025-26  +26,732 ·  3.7 pay · 13.2 evals ·  22 %
+  cells with 2024-26 net > 0: 48 of 48 · 2020-23 → 2024-26 rank correlation +0.49
+
+STAGGERED STARTS (a fresh operation every 20 sessions, 252 sessions each), the CAP-5 pick:
+  starts 75 · first payout: median 80 sessions, within 60 sessions 25 %, none in 12 months 23 % · 12-month net: median +9,200, 10th-90th -4,360 … +30,480, net > 0 in 72 % of starts
+  starts from 2024 (24): 12-month net median +13,000, net > 0 in 71 %, first payout median 63 sessions

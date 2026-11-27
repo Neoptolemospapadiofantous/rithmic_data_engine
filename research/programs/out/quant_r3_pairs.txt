@@ -1,0 +1,43 @@
+quant_r3_pairs.py — round 3 T2: NQ/ES spread with a Kalman hedge ratio (and a 20-day rolling-OLS baseline). 5m RTH bars,
+
+grid on 2010-14 (choose by t):
+  δ=1e-12 Ve=1e-07: $/day    -4.9  trades/day 1.60  $/trade    -3.1  t -0.93
+  δ=1e-12 Ve=1e-06: $/day    -7.0  trades/day 1.05  $/trade    -6.7  t -1.36
+  δ=1e-12 Ve=1e-05: $/day    -8.7  trades/day 0.81  $/trade   -10.7  t -1.72
+  δ=1e-11 Ve=1e-07: $/day    -8.6  trades/day 2.06  $/trade    -4.2  t -1.67
+  δ=1e-11 Ve=1e-06: $/day    -3.3  trades/day 1.07  $/trade    -3.1  t -0.68
+  δ=1e-11 Ve=1e-05: $/day    -3.7  trades/day 0.68  $/trade    -5.4  t -0.82
+  δ=1e-10 Ve=1e-07: $/day   -14.5  trades/day 2.79  $/trade    -5.2  t -3.01
+  δ=1e-10 Ve=1e-06: $/day    -3.3  trades/day 1.05  $/trade    -3.2  t -0.72
+  δ=1e-10 Ve=1e-05: $/day     2.9  trades/day 0.40  $/trade     7.3  t  0.82
+  δ=1e-09 Ve=1e-07: $/day   -15.8  trades/day 3.83  $/trade    -4.1  t -3.50
+  δ=1e-09 Ve=1e-06: $/day    -4.8  trades/day 0.94  $/trade    -5.1  t -1.23
+  δ=1e-09 Ve=1e-05: $/day     1.5  trades/day 0.16  $/trade     9.6  t  0.59
+  δ=1e-08 Ve=1e-07: $/day   -13.9  trades/day 3.60  $/trade    -3.9  t -3.76
+  δ=1e-08 Ve=1e-06: $/day    -3.6  trades/day 0.67  $/trade    -5.4  t -1.19
+  δ=1e-08 Ve=1e-05: $/day    -0.8  trades/day 0.06  $/trade   -13.4  t -0.41
+  δ=1e-07 Ve=1e-07: $/day    -8.0  trades/day 1.42  $/trade    -5.6  t -3.42
+  δ=1e-07 Ve=1e-06: $/day    -4.2  trades/day 0.33  $/trade   -12.7  t -2.07
+  δ=1e-07 Ve=1e-05: $/day    -0.7  trades/day 0.02  $/trade   -28.9  t -0.45
+
+chosen δ=1e-10 Ve=1e-05; median β 1.101
+ Kalman |z|≥2.0:
+   2010-14  net $/day     2.9  trades/day 0.40  $/trade     7.3  t  0.82   | gross $/day    6.5
+   2015-19  net $/day    -2.5  trades/day 0.37  $/trade    -6.6  t -0.34   | gross $/day    1.4
+   2020-26  net $/day   -39.1  trades/day 0.52  $/trade   -74.8  t -1.83   | gross $/day  -32.6
+   2015-26  net $/day   -23.1  trades/day 0.46  $/trade   -50.5  t -1.86   | gross $/day  -17.7
+ Kalman |z|≥2.5:
+   2010-14  net $/day     3.4  trades/day 0.24  $/trade    14.4  t  1.32   | gross $/day    5.6
+   2015-19  net $/day    -2.1  trades/day 0.23  $/trade    -8.8  t -0.33   | gross $/day    0.4
+   2020-26  net $/day   -24.0  trades/day 0.40  $/trade   -59.5  t -1.25   | gross $/day  -19.0
+   2015-26  net $/day   -14.4  trades/day 0.33  $/trade   -43.9  t -1.30   | gross $/day  -10.5
+ Kalman |z|≥3.0:
+   2010-14  net $/day     2.3  trades/day 0.14  $/trade    16.2  t  1.09   | gross $/day    3.5
+   2015-19  net $/day    -1.6  trades/day 0.15  $/trade   -10.8  t -0.32   | gross $/day   -0.1
+   2020-26  net $/day    -9.6  trades/day 0.30  $/trade   -32.1  t -0.56   | gross $/day   -5.9
+   2015-26  net $/day    -6.1  trades/day 0.23  $/trade   -26.1  t -0.61   | gross $/day   -3.4
+ BASELINE rolling-OLS 20d |z|≥2:
+   2010-14  net $/day    -4.9  trades/day 0.34  $/trade   -14.2  t -1.46   | gross $/day   -1.7
+   2015-19  net $/day   -15.8  trades/day 0.33  $/trade   -48.2  t -2.21   | gross $/day  -12.3
+   2020-26  net $/day    -7.9  trades/day 0.35  $/trade   -22.6  t -0.32   | gross $/day   -3.2
+   2015-26  net $/day   -11.4  trades/day 0.34  $/trade   -33.4  t -0.80   | gross $/day   -7.2

@@ -1,0 +1,26 @@
+/home/theone/Desktop/rithmic_engine/research/programs/level_to_level.py:79: RuntimeWarning: All-NaN slice encountered
+  hmax = np.nanmax(swv(hp, 15)[:LEN], axis=1); lmin = np.nanmin(swv(lp, 15)[:LEN], axis=1)
+##### NQ LONDON
+  NQ LONDON E1H1: n 961 (57/yr) win 37% net R -0.320 t -6.85 PF 0.62 | at today's size: -15.3 pts/trade, avg win +66.2, avg loss -63.5 | eras -0.499 / -0.127 / -0.017
+      fake levels net R -0.298 (n 3028); real − fake per session +0.0383 R, p 0.0027
+      by touched level: pd_poc 248 (-0.36R, win 39%), vwap-2 183 (-0.41R, win 36%), vwap+2 150 (-0.35R, win 35%), vwap 103 (-0.21R, win 40%), vwap-1 95 (-0.33R, win 38%), vwap+1 74 (-0.32R, win 34%), pd_val 58 (+0.08R, win 43%), pd_vah 50 (-0.38R, win 32%)
+  NQ LONDON E1H2: n 1079 (63/yr) win 30% net R -0.285 t -5.62 PF 0.68 | at today's size: -13.7 pts/trade, avg win +96.1, avg loss -61.4 | eras -0.438 / -0.082 / -0.194
+      fake levels net R -0.330 (n 1926); real − fake per session +0.0026 R, p 0.4477
+      by touched level: hvn0 414 (-0.34R, win 28%), hvn1 413 (-0.21R, win 34%), hvn2 190 (-0.26R, win 29%), hvn3 44 (-0.59R, win 23%), hvn4 14 (-0.08R, win 36%), hvn5 2 (+0.30R, win 50%), hvn6 2 (-1.14R, win 0%)
+  NQ LONDON E2H1: n 686 (40/yr) win 40% net R -0.226 t -4.26 PF 0.70 | at today's size: -12.1 pts/trade, avg win +71.4, avg loss -66.6 | eras -0.379 / -0.069 / -0.015
+      fake levels net R -0.211 (n 2190); real − fake per session +0.0201 R, p 0.0377
+      by touched level: pd_poc 143 (-0.22R, win 41%), vwap-2 140 (-0.25R, win 41%), vwap+2 127 (-0.26R, win 39%), vwap-1 73 (-0.31R, win 38%), vwap 72 (-0.27R, win 33%), vwap+1 58 (-0.13R, win 41%), pd_val 42 (+0.04R, win 40%), pd_vah 31 (-0.27R, win 39%)
+  NQ LONDON E2H2: n 783 (46/yr) win 36% net R -0.151 t -2.70 PF 0.80 | at today's size: -9.0 pts/trade, avg win +93.8, avg loss -66.6 | eras -0.254 / +0.046 / -0.201
+      fake levels net R -0.195 (n 1401); real − fake per session +0.0047 R, p 0.3690
+      by touched level: hvn0 315 (-0.20R, win 33%), hvn1 289 (-0.07R, win 40%), hvn2 131 (-0.11R, win 36%), hvn3 32 (-0.42R, win 28%), hvn4 13 (-0.42R, win 23%), hvn5 2 (-0.07R, win 50%), hvn6 1 (-1.13R, win 0%)
+##### ES LONDON
+  ES LONDON E1H1: n 1414 (83/yr) win 35% net R -0.449 t -12.37 PF 0.49 | at today's size: -21.5 pts/trade, avg win +60.5, avg loss -65.1 | eras -0.545 / -0.300 / -0.290
+  ES LONDON E1H2: n 1119 (66/yr) win 29% net R -0.312 t -6.20 PF 0.66 | at today's size: -14.9 pts/trade, avg win +100.7, avg loss -62.6 | eras -0.425 / -0.122 / -0.293
+  ES LONDON E2H1: n 900 (53/yr) win 38% net R -0.319 t -7.01 PF 0.60 | at today's size: -16.1 pts/trade, avg win +70.5, avg loss -69.2 | eras -0.368 / -0.205 / -0.355
+  ES LONDON E2H2: n 808 (48/yr) win 33% net R -0.233 t -4.36 PF 0.72 | at today's size: -12.7 pts/trade, avg win +100.3, avg loss -69.3 | eras -0.237 / -0.201 / -0.267
+
+VERDICT LONDON
+  E1H1: FAIL (eras [np.float64(-0.499), np.float64(-0.127), np.float64(-0.017)], t -6.85, PF 0.62, 57/yr, control p 0.0027, ES 2019-26 -0.297)
+  E1H2: FAIL (eras [np.float64(-0.438), np.float64(-0.082), np.float64(-0.194)], t -5.62, PF 0.68, 63/yr, control p 0.4477, ES 2019-26 -0.195)
+  E2H1: FAIL (eras [np.float64(-0.379), np.float64(-0.069), np.float64(-0.015)], t -4.26, PF 0.70, 40/yr, control p 0.0377, ES 2019-26 -0.253)
+  E2H2: FAIL (eras [np.float64(-0.254), np.float64(0.046), np.float64(-0.201)], t -2.70, PF 0.80, 46/yr, control p 0.3690, ES 2019-26 -0.228)

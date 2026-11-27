@@ -1,0 +1,31 @@
+ORB 15 — "tgt%" columns below = share NOT stopped (real breaks)
+trades in MBO period 329; feature rows matched 322; no break print in the window 0; unmatched 0
+break offset into the entry minute: median 15.9 s, max 59.6 s
+DISCOVERY 2023-03..2024-09: 158 trades, R/trade +0.088, total +13.9 R, target-hit 23 %
+CONFIRMATION 2024-10..2026-03: 164 trades, R/trade +0.172, total +28.1 R, target-hit 30 %
+
+feature             cuts (disc. terciles) | DISCOVERY top/bottom R (n) diff p  tgt% | CONFIRMATION top/bottom R (n) diff p  tgt% | verdict
+SIZE_AT_TRIG            6.000 / 12.000     | +0.249/-0.045 (50/63) +0.294 0.489   28/ 19 | +1.206/+0.070 (19/110) +1.136 0.139  42/ 29 | fail
+SIZE_BEST               4.000 / 7.000      | -0.055/-0.034 (47/62) -0.022 0.960   19/ 19 | -0.114/+0.205 (17/123) -0.318 0.584  18/ 29 | fail
+SIZE_TRIG_30S_AGO       9.000 / 16.000     | +0.129/+0.392 (52/53) -0.263 0.572   27/ 26 | +0.522/+0.212 (19/125) +0.309 0.655  32/ 32 | fail
+CANCEL_SHARE       degenerate (fewer than 3 distinct tercile values) — not tested
+AGG10                   0.620 / 0.675      | +0.183/+0.023 (51/53) +0.160 0.727   22/ 23 | +0.360/+0.052 (62/53) +0.309 0.458  34/ 28 | fail
+AGG60                   0.548 / 0.585      | +0.654/+0.044 (52/53) +0.610 0.212   33/ 23 | -0.116/-0.068 (47/61) -0.048 0.883  30/ 23 | fail
+IMB5                   -0.353 / -0.176     | +0.082/+0.348 (52/53) -0.266 0.559   25/ 26 | +0.080/-0.105 (78/33) +0.185 0.636  27/ 24 | fail
+IMB10                  -0.346 / -0.203     | +0.215/+0.631 (52/53) -0.416 0.397   29/ 32 | -0.085/+0.041 (95/27) -0.127 0.781  26/ 26 | fail
+ICEBERG                 0.043 / 0.154      | +0.028/+0.160 (52/53) -0.132 0.764   21/ 25 | +0.272/-0.117 (114/12) +0.389 0.561  32/ 17 | fail
+SPEED                   1.060 / 1.519      | +0.426/-0.044 (52/53) +0.471 0.305   31/ 19 | +0.228/+0.265 (78/41) -0.037 0.934  35/ 34 | fail
+PULL30                 -5.000 / -1.000     | +0.325/-0.099 (44/65) +0.424 0.358   25/ 22 | +0.129/-0.361 (69/17) +0.489 0.280  28/ 18 | fail
+  * = BH-FDR q 0.05 in discovery
+
+Book at the break, real (not stopped) vs fake (stopped) (all periods, medians) — and the CONTROL moment (2 ticks inside the flag, same features):
+  SIZE_AT_TRIG       target    6.000   stop    6.000   control    7.000
+  SIZE_BEST          target    4.000   stop    4.000   control    3.000
+  SIZE_TRIG_30S_AGO  target    7.000   stop    9.000   control    8.000
+  CANCEL_SHARE       target    1.000   stop    1.000   control    1.000
+  AGG10              target    0.664   stop    0.649   control    0.646
+  AGG60              target    0.575   stop    0.564   control    0.570
+  IMB5               target   -0.218   stop   -0.224   control   -0.200
+  IMB10              target   -0.210   stop   -0.213   control   -0.200
+  ICEBERG            target    0.167   stop    0.156   control    0.000
+  SPEED              target    1.542   stop    1.350   control    1.302

@@ -1,0 +1,79 @@
+False-discovery audit — 21 strategies, 3969 sessions 2011-01 → 20261105 · daily $ per contract after $5
+
+== F1 eras (mean $/trade, t) · F2 full-period t · F3 one-sided p
+so_cascade        n  2428      +13 (+1.1)      +44 (+1.5)     +237 (+3.3)      +92 (+0.6)  | 4/4 eras + | t +3.29  p 4.94e-04
+gap_or_retest     n  1436      +39 (+1.9)     +121 (+2.6)     +386 (+3.9)      +89 (+0.5)  | 4/4 eras + | t +4.17  p 1.52e-05
+strong_open       n  1175      +13 (+0.7)      +10 (+0.2)     +251 (+2.3)     +117 (+0.6)  | 4/4 eras + | t +2.17  p 1.51e-02
+gap_breakout      n  1434      +30 (+1.3)      +66 (+1.8)     +349 (+3.6)      -23 (-0.1)  | 3/4 eras + | t +3.41  p 3.21e-04
+bdh_opt           n  1402      +45 (+2.5)     +121 (+2.7)     +254 (+2.4)      +85 (+0.4)  | 4/4 eras + | t +2.88  p 1.97e-03
+flag5_trend       n   524       -5 (-0.2)     +192 (+3.3)     +280 (+2.7)     +117 (+0.4)  | 3/4 eras + | t +3.03  p 1.23e-03
+weak_day_long     n   839      +17 (+0.4)     +371 (+3.7)      +38 (+0.2)    +1286 (+1.5)  | 4/4 eras + | t +2.45  p 7.12e-03
+monday_long       n   447      +38 (+0.7)     +152 (+1.0)     +378 (+1.6)     +821 (+1.5)  | 4/4 eras + | t +2.45  p 7.05e-03
+cascade_noon      n  3606       +4 (+0.4)      +25 (+1.1)     +216 (+3.5)     +118 (+0.9)  | 4/4 eras + | t +3.40  p 3.32e-04
+mom_scan_3_pb     n  2087       +8 (+0.6)      +15 (+0.4)     +222 (+2.7)     +204 (+1.2)  | 4/4 eras + | t +2.79  p 2.67e-03
+bos_ema_gap       n  1419       +8 (+0.5)      +38 (+1.1)     +216 (+2.7)     +152 (+1.1)  | 4/4 eras + | t +2.98  p 1.45e-03
+dir_market        n   906       -1 (-0.1)      +67 (+1.0)     +250 (+2.2)      +82 (+0.4)  | 3/4 eras + | t +2.18  p 1.45e-02
+ema_cross_vwap    n  1059       +0 (+0.0)      -72 (-0.7)     +132 (+2.2)     +172 (+1.4)  | 2/4 eras + | t +2.40  p 8.27e-03
+pat_3bar          n  1863      -39 (-2.1)       +9 (+0.3)      +91 (+1.9)      +29 (+0.3)  | 3/4 eras + | t +1.55  p 6.08e-02
+scalp_m1_1000     n   371      +20 (+2.1)      +21 (+1.0)     +119 (+3.0)       -5 (-0.1)  | 3/4 eras + | t +2.47  p 6.68e-03
+es_cascade        n  2226      +11 (+0.8)      +13 (+0.6)     +146 (+3.1)      +42 (+0.6)  | 4/4 eras + | t +3.00  p 1.37e-03
+es_gap_or_retest  n  1334      -36 (-1.1)      +23 (+0.8)     +190 (+3.6)     +133 (+1.7)  | 3/4 eras + | t +3.71  p 1.04e-04
+es_weak_day       n   702      +33 (+0.6)     +211 (+2.4)      +74 (+0.5)     +611 (+1.1)  | 4/4 eras + | t +2.16  p 1.53e-02
+M10               n   583      +41 (+1.6)      +50 (+1.9)      +93 (+3.2)      +57 (+1.3)  | 4/4 eras + | t +4.00  p 3.17e-05
+WV                n   387      -29 (-0.6)     +154 (+4.2)      +73 (+1.9)      +36 (+0.4)  | 3/4 eras + | t +3.05  p 1.15e-03
+HOLD              n   583      +18 (+1.0)     +135 (+2.8)     +544 (+3.9)     +409 (+1.5)  | 4/4 eras + | t +4.49  p 3.53e-06
+Holm at m 1106 survives: HOLD, gap_or_retest, M10
+BH q 10 % at m 1106 survives: HOLD, gap_or_retest, M10, es_gap_or_retest, gap_breakout, cascade_noon, so_cascade
+
+== F4 Deflated Sharpe (daily, N = family test count; trial variance = variance of daily Sharpes across the set)
+so_cascade        daily SR +0.0522 (annual +0.83)  SR0 0.0290 (N 93)  skew +1.8 kurt 11  DSR 0.937
+gap_or_retest     daily SR +0.0660 (annual +1.05)  SR0 0.0290 (N 93)  skew +1.7 kurt 13  DSR 0.993
+strong_open       daily SR +0.0344 (annual +0.55)  SR0 0.0290 (N 93)  skew +2.2 kurt 16  DSR 0.636
+gap_breakout      daily SR +0.0541 (annual +0.86)  SR0 0.0290 (N 93)  skew +1.9 kurt 14  DSR 0.951
+bdh_opt           daily SR +0.0457 (annual +0.73)  SR0 0.0290 (N 93)  skew +2.6 kurt 29  DSR 0.866
+flag5_trend       daily SR +0.0478 (annual +0.76)  SR0 0.0320 (N 198)  skew +3.8 kurt 65  DSR 0.858
+weak_day_long     daily SR +0.0388 (annual +0.62)  SR0 0.0249 (N 36)  skew +5.9 kurt 210  DSR 0.829
+monday_long       daily SR +0.0388 (annual +0.62)  SR0 0.0275 (N 65)  skew +1.0 kurt 64  DSR 0.763
+cascade_noon      daily SR +0.0540 (annual +0.86)  SR0 0.0290 (N 93)  skew +1.5 kurt 9  DSR 0.949
+mom_scan_3_pb     daily SR +0.0442 (annual +0.70)  SR0 0.0290 (N 93)  skew +1.3 kurt 9  DSR 0.837
+bos_ema_gap       daily SR +0.0472 (annual +0.75)  SR0 0.0306 (N 139)  skew +2.0 kurt 14  DSR 0.862
+dir_market        daily SR +0.0346 (annual +0.55)  SR0 0.0290 (N 93)  skew +1.9 kurt 16  DSR 0.642
+ema_cross_vwap    daily SR +0.0380 (annual +0.60)  SR0 0.0306 (N 139)  skew +2.5 kurt 18  DSR 0.686
+pat_3bar          daily SR +0.0246 (annual +0.39)  SR0 0.0306 (N 139)  skew +1.2 kurt 8  DSR 0.349
+scalp_m1_1000     daily SR +0.0390 (annual +0.62)  SR0 0.0290 (N 93)  skew -2.8 kurt 43  DSR 0.724
+es_cascade        daily SR +0.0475 (annual +0.75)  SR0 0.0290 (N 93)  skew +1.9 kurt 13  DSR 0.888
+es_gap_or_retest  daily SR +0.0587 (annual +0.93)  SR0 0.0290 (N 93)  skew +1.9 kurt 14  DSR 0.976
+es_weak_day       daily SR +0.0343 (annual +0.54)  SR0 0.0249 (N 36)  skew +7.1 kurt 238  DSR 0.742
+M10               daily SR +0.0628 (annual +1.00)  SR0 0.0290 (N 93)  skew -1.6 kurt 12  DSR 0.978
+WV                daily SR +0.0479 (annual +0.76)  SR0 0.0249 (N 36)  skew -3.7 kurt 28  DSR 0.908
+HOLD              daily SR +0.0703 (annual +1.12)  SR0 0.0290 (N 93)  skew +10.9 kurt 170  DSR 1.000
+
+== F5 White Reality Check / Hansen SPA / Romano-Wolf StepM (stationary bootstrap, block 10, 2,000 draws)
+Reality Check p 0.0010
+Hansen SPA p 0.0005
+StepM 5 % survives: so_cascade, gap_or_retest, gap_breakout, bdh_opt, flag5_trend, cascade_noon, mom_scan_3_pb, bos_ema_gap, es_cascade, es_gap_or_retest, M10, WV, HOLD
+
+== F6 PBO by CSCV (S 16, 12870 splits, pick the best in-sample Sharpe): PBO 0.579
+
+== VERDICT (KEEP = all four of F2 t ≥ 3, F4 DSR ≥ 0.95, F5 StepM, ≥ 3/4 eras positive; WATCH = 2-3; DROP = 0-1)
+HOLD              KEEP   t≥3 y  DSR y  StepM y  eras 4/4  | Holm(m 1,106) y  BH y
+gap_or_retest     KEEP   t≥3 y  DSR y  StepM y  eras 4/4  | Holm(m 1,106) y  BH y
+M10               KEEP   t≥3 y  DSR y  StepM y  eras 4/4  | Holm(m 1,106) y  BH y
+es_gap_or_retest  KEEP   t≥3 y  DSR y  StepM y  eras 3/4  | Holm(m 1,106) n  BH y
+gap_breakout      KEEP   t≥3 y  DSR y  StepM y  eras 3/4  | Holm(m 1,106) n  BH y
+cascade_noon      WATCH  t≥3 y  DSR n  StepM y  eras 4/4  | Holm(m 1,106) n  BH y
+so_cascade        WATCH  t≥3 y  DSR n  StepM y  eras 4/4  | Holm(m 1,106) n  BH y
+WV                WATCH  t≥3 y  DSR n  StepM y  eras 3/4  | Holm(m 1,106) n  BH n
+flag5_trend       WATCH  t≥3 y  DSR n  StepM y  eras 3/4  | Holm(m 1,106) n  BH n
+es_cascade        WATCH  t≥3 n  DSR n  StepM y  eras 4/4  | Holm(m 1,106) n  BH n
+bos_ema_gap       WATCH  t≥3 n  DSR n  StepM y  eras 4/4  | Holm(m 1,106) n  BH n
+bdh_opt           WATCH  t≥3 n  DSR n  StepM y  eras 4/4  | Holm(m 1,106) n  BH n
+mom_scan_3_pb     WATCH  t≥3 n  DSR n  StepM y  eras 4/4  | Holm(m 1,106) n  BH n
+scalp_m1_1000     DROP   t≥3 n  DSR n  StepM n  eras 3/4  | Holm(m 1,106) n  BH n
+monday_long       DROP   t≥3 n  DSR n  StepM n  eras 4/4  | Holm(m 1,106) n  BH n
+weak_day_long     DROP   t≥3 n  DSR n  StepM n  eras 4/4  | Holm(m 1,106) n  BH n
+ema_cross_vwap    DROP   t≥3 n  DSR n  StepM n  eras 2/4  | Holm(m 1,106) n  BH n
+dir_market        DROP   t≥3 n  DSR n  StepM n  eras 3/4  | Holm(m 1,106) n  BH n
+strong_open       DROP   t≥3 n  DSR n  StepM n  eras 4/4  | Holm(m 1,106) n  BH n
+es_weak_day       DROP   t≥3 n  DSR n  StepM n  eras 4/4  | Holm(m 1,106) n  BH n
+pat_3bar          DROP   t≥3 n  DSR n  StepM n  eras 3/4  | Holm(m 1,106) n  BH n

@@ -1,0 +1,17 @@
+legs: pair 769, cascade 2322, weak 824, gap retest 0.75R to 11:30 1199 trades
+
+OTHER SESSION'S PLAN in this simulator ($300 = 5 evals at $59, 63-session horizon)
+variant                                                    | 2011-18                                                            | 2019-24                                                            | 2025-26
+eval 4/4/4, funded GOR 0.75R 2 MNQ, no buffer (their model) | <=1mo   0 <=2mo   1 <=3mo   2 | gone   0 | 1st $ 297 | EV $-107    | <=1mo   4 <=2mo  24 <=3mo  36 | gone  31 | 1st $ 442 | EV $ -30    | <=1mo  10 <=2mo  24 <=3mo  28 | gone  68 | 1st $ 844 | EV $ -23
+same + $1,500 minimum-balance buffer (Growth-type rule)    | <=1mo   0 <=2mo   0 <=3mo   0 | gone   0 | 1st $   0 | EV $-114    | <=1mo   0 <=2mo   1 <=3mo   4 | gone  37 | 1st $ 289 | EV $-189    | <=1mo   6 <=2mo  16 <=3mo  16 | gone  80 | 1st $ 462 | EV $-196
+same, no buffer, DLL touch FAILS the account               | <=1mo   0 <=2mo   1 <=3mo   2 | gone  11 | 1st $ 297 | EV $-134    | <=1mo   4 <=2mo  21 <=3mo  31 | gone  42 | 1st $ 454 | EV $ -76    | <=1mo   6 <=2mo  20 <=3mo  24 | gone  76 | 1st $ 756 | EV $ -86
+eval 2/2/2, funded 2, no buffer                            | <=1mo   0 <=2mo   1 <=3mo   1 | gone   2 | 1st $ 309 | EV $ -70    | <=1mo   0 <=2mo  11 <=3mo  21 | gone  28 | 1st $ 417 | EV $-102    | <=1mo   4 <=2mo  22 <=3mo  36 | gone  24 | 1st $ 882 | EV $ +98
+eval 4/4/4, funded 1, no buffer                            | <=1mo   0 <=2mo   0 <=3mo   0 | gone   0 | 1st $   0 | EV $-114    | <=1mo   3 <=2mo  15 <=3mo  28 | gone  18 | 1st $ 290 | EV $ -80    | <=1mo  12 <=2mo  24 <=3mo  24 | gone  36 | 1st $ 463 | EV $-104
+eval 4/4/4, funded 3, no buffer                            | <=1mo   0 <=2mo   1 <=3mo   2 | gone   0 | 1st $ 446 | EV $-104    | <=1mo   4 <=2mo  21 <=3mo  30 | gone  45 | 1st $ 620 | EV $ -26    | <=1mo   0 <=2mo  10 <=3mo  10 | gone  90 | 1st $1244 | EV $-159
+
+WHICH ASSUMPTION MAKES THE DIFFERENCE (their plan: eval 4/4/4, funded gap retest 0.75R 2 MNQ)
+assumption                                                   | 2019-24                                                                | 2025-26
+era-actual points, 5 evals ($300), 63 sessions (mine)        | <=2mo  24 <=3mo  36 <=6mo  36 | median 1.6 mo | evals used  3.2 | EV $ -30 | <=2mo  24 <=3mo  28 <=6mo  28 | median 1.1 mo | evals used  4.4 | EV $ -23
+era-actual points, UNLIMITED re-buys, 12 months              | <=2mo  32 <=3mo  49 <=6mo  78 | median 2.9 mo | evals used  5.5 | EV $+173 | <=2mo  75 <=3mo 100 <=6mo 100 | median 1.2 mo | evals used  4.9 | EV $+644
+ATR-307-scaled points, 5 evals, 63 sessions                  | <=2mo  33 <=3mo  41 <=6mo  41 | median 1.4 mo | evals used  4.0 | EV $ -21 | <=2mo  32 <=3mo  36 <=6mo  36 | median 1.0 mo | evals used  4.2 | EV $ -44
+ATR-307-scaled points, UNLIMITED re-buys, 12 months (theirs) | <=2mo  46 <=3mo  67 <=6mo  97 | median 2.2 mo | evals used  7.5 | EV $+100 | <=2mo  75 <=3mo 100 <=6mo 100 | median 1.2 mo | evals used  4.9 | EV $+382

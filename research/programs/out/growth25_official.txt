@@ -1,0 +1,8 @@
+25K multi plan on Tradeify Growth 25K ($59, $300 budget, 12 months); eval pair/cascade/weak 4 MNQ, funded gap retest 0.75R 2 MNQ
+OFFICIAL: EOD trail, DLL pause                 2019-24: ≤2mo  27 ≤3mo  41 ≤6mo  53 nothing  47 EV  +770 med 2.0mo | 2025-26: ≤2mo  47 ≤3mo  53 ≤6mo  53 nothing  47 EV  +736 med 1.1mo
+old assumption: intraday trail, DLL pause      2019-24: ≤2mo   0 ≤3mo   0 ≤6mo   0 nothing 100 EV  -295 | 2025-26: ≤2mo   0 ≤3mo   0 ≤6mo   0 nothing 100 EV  -295
+old assumption: intraday trail, DLL fail       2019-24: ≤2mo   0 ≤3mo   0 ≤6mo   0 nothing 100 EV  -295 | 2025-26: ≤2mo   0 ≤3mo   0 ≤6mo   0 nothing 100 EV  -295
+official, funded 1 MNQ                         2019-24: ≤2mo   0 ≤3mo   7 ≤6mo  42 nothing  21 EV  +958 med 5.8mo | 2025-26: ≤2mo  12 ≤3mo  24 ≤6mo  24 nothing  68 EV  +122 med 2.3mo
+official, edge kept 50 % per leg (per year)    2019-24: ≤2mo  21 ≤3mo  32 ≤6mo  40 nothing  56 EV  +305 med 2.2mo | 2025-26: ≤2mo  41 ≤3mo  47 ≤6mo  47 nothing  53 EV  +399 med 1.1mo
+official, edge kept 34 % per leg (per year)    2019-24: ≤2mo  17 ≤3mo  28 ≤6mo  40 nothing  56 EV  +288 med 2.3mo | 2025-26: ≤2mo  32 ≤3mo  32 ≤6mo  32 nothing  68 EV  +306 med 1.1mo
+control: zero edge                             2019-24: ≤2mo  13 ≤3mo  21 ≤6mo  26 nothing  74 EV   -39 med 2.1mo | 2025-26: ≤2mo  32 ≤3mo  32 ≤6mo  32 nothing  68 EV  +233 med 1.2mo

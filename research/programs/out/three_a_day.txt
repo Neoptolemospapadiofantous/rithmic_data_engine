@@ -1,0 +1,24 @@
+3-a-day book, 2011-24 sessions with 0/1/2/3 trades: {0: '7%', 1: '59%', 2: '29%', 3: '6%'}
+per trade: n 3694 win 45.8% PF 1.13 mean +5.85 pts (1 MNQ, today size)
+per day:   n 2584 win 43.4% PF 1.15 mean +8.37
+  pair vs eu: 149 shared days, P&L corr +0.17, same-sign outcome 66%
+  cascade vs eu: 448 shared days, P&L corr +0.58, same-sign outcome 76%
+  pair vs late: 244 shared days, P&L corr -0.13, same-sign outcome 45%
+  eu vs late: 155 shared days, P&L corr +0.36, same-sign outcome 56%
+
+Lucid Flex 50K, start every 5th session, 12 months: ≤3mo % / never % / EV $
+== edge kept 100 %
+  M (the plan): eval 3 first-of, funded 2 gap retest   2019-24:  42 /  21 /   +628 | 2025-26:  53 /  14 /   +648
+  3-a-day 2/2                                          2019-24:  44 /  39 /  +2345 | 2025-26:  19 /  81 /   +178
+  3-a-day 3/2                                          2019-24:  46 /  48 /  +1614 | 2025-26:  19 /  81 /   +102
+  3-a-day eval 3, M funded 2                           2019-24:  36 /  25 /   +823 | 2025-26:  50 /  36 /   +310
+== edge kept 50 %
+  M (the plan): eval 3 first-of, funded 2 gap retest   2019-24:  34 /  32 /   +460 | 2025-26:  53 /  22 /   +427
+  3-a-day 2/2                                          2019-24:  29 /  54 /   +455 | 2025-26:  19 /  81 /   -134
+  3-a-day 3/2                                          2019-24:  27 /  69 /   +217 | 2025-26:  19 /  81 /    +29
+  3-a-day eval 3, M funded 2                           2019-24:  21 /  51 /   +146 | 2025-26:  36 /  56 /   +159
+== edge kept 0 %  (zero-edge control)
+  M (the plan): eval 3 first-of, funded 2 gap retest   2019-24:  19 /  62 /     -7 | 2025-26:  47 /  53 /   +211
+  3-a-day 2/2                                          2019-24:  11 /  75 /   -148 | 2025-26:  19 /  81 /   -257
+  3-a-day 3/2                                          2019-24:  14 /  84 /   -223 | 2025-26:  17 /  83 /   -183
+  3-a-day eval 3, M funded 2                           2019-24:  11 /  72 /    -99 | 2025-26:  28 /  72 /     +5

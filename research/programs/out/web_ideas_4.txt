@@ -1,0 +1,27 @@
+== W1 close-to-open reversal × VIX open gap (enter 09:31, hold 15:55)
+AGAINST the gap, |VIX gap| ≥ 0.00, no stop   fit n 1772   -12.9 $/tr t -0.63 | judge n 1010  -159.0 $/tr t -1.62 | recent n  390   +43.3 $/tr t +0.18 | coin p95 +80 | fail
+AGAINST the gap, |VIX gap| ≥ 0.00, stop 0.30 ATR fit n 1772   +19.0 $/tr t +1.23 | judge n 1010    +6.4 $/tr t +0.09 | recent n  390   -34.5 $/tr t -0.22 | coin p95 +64 | fail
+AGAINST the gap, |VIX gap| ≥ 0.03, no stop   fit n  696   -45.3 $/tr t -1.35 | judge n  312  -382.8 $/tr t -2.14 | recent n  138  +329.9 $/tr t +0.68 | coin p95 +130 | fail
+AGAINST the gap, |VIX gap| ≥ 0.03, stop 0.30 ATR fit n  696    -4.0 $/tr t -0.17 | judge n  312  -108.4 $/tr t -0.84 | recent n  138  -159.2 $/tr t -0.59 | coin p95 +108 | fail
+AGAINST the gap, |VIX gap| ≥ 0.06, no stop   fit n  272    +7.2 $/tr t +0.14 | judge n  111  -331.3 $/tr t -0.96 | recent n   53 +1837.0 $/tr t +2.36 | coin p95 +182 | fail
+AGAINST the gap, |VIX gap| ≥ 0.06, stop 0.30 ATR fit n  272   -11.1 $/tr t -0.30 | judge n  111   +39.8 $/tr t +0.15 | recent n   53  -101.1 $/tr t -0.22 | coin p95 +88 | fail
+WITH the gap, |VIX gap| ≥ 0.00, no stop      fit n 1772    +2.9 $/tr t +0.14 | judge n 1010  +149.0 $/tr t +1.52 | recent n  390   -53.3 $/tr t -0.22 | coin p95 +65 | fail
+WITH the gap, |VIX gap| ≥ 0.00, stop 0.30 ATR fit n 1772    +2.4 $/tr t +0.17 | judge n 1010   +69.1 $/tr t +0.98 | recent n  390   +89.9 $/tr t +0.50 | coin p95 +60 | fail
+WITH the gap, |VIX gap| ≥ 0.03, no stop      fit n  696   +35.3 $/tr t +1.05 | judge n  312  +372.8 $/tr t +2.08 | recent n  138  -339.9 $/tr t -0.70 | coin p95 +101 | fail
+WITH the gap, |VIX gap| ≥ 0.03, stop 0.30 ATR fit n  696   +18.2 $/tr t +0.79 | judge n  312  +230.7 $/tr t +1.75 | recent n  138  +129.1 $/tr t +0.38 | coin p95 +87 | fail
+WITH the gap, |VIX gap| ≥ 0.06, no stop      fit n  272   -17.2 $/tr t -0.33 | judge n  111  +321.3 $/tr t +0.93 | recent n   53 -1847.0 $/tr t -2.38 | coin p95 +222 | fail
+WITH the gap, |VIX gap| ≥ 0.06, stop 0.30 ATR fit n  272   -19.7 $/tr t -0.59 | judge n  111  +166.0 $/tr t +0.74 | recent n   53  -476.3 $/tr t -1.20 | coin p95 +99 | fail
+
+== W2 sign regimes: mean 09:31 → 15:55 (long) per cell, then the paper-direction trade
+yesterday + gap + Tue-Fri (long)             fit n  559   -19.5 $/tr t -0.64 | judge n  303   +35.8 $/tr t +0.20 | recent n  110  +143.7 $/tr t +0.34 | fail
+yesterday + gap + Monday (long)              fit n  124   +11.0 $/tr t +0.16 | judge n   79  +343.1 $/tr t +1.16 | recent n   27  +459.3 $/tr t +0.53 | fail
+yesterday + gap − Tue-Fri (long)             fit n  406    -0.6 $/tr t -0.01 | judge n  249  -316.7 $/tr t -1.58 | recent n   86  -745.0 $/tr t -1.31 | fail
+yesterday + gap − Monday (long)              fit n  113   +31.9 $/tr t +0.45 | judge n   64  +285.4 $/tr t +1.08 | recent n   20  +532.0 $/tr t +0.55 | fail
+yesterday − gap + Tue-Fri (long)             fit n  453   +79.1 $/tr t +2.03 | judge n  257   +77.9 $/tr t +0.40 | recent n   98  -161.8 $/tr t -0.31 | fail
+yesterday − gap + Monday (long)              fit n  113   +16.2 $/tr t +0.27 | judge n   63  +984.4 $/tr t +3.01 | recent n   30  -701.3 $/tr t -0.87 | fail
+yesterday − gap − Tue-Fri (long)             fit n  354   +48.1 $/tr t +0.92 | judge n  200   -30.9 $/tr t -0.12 | recent n   78  +318.7 $/tr t +0.44 | fail
+yesterday − gap − Monday (long)              fit n   87  -144.3 $/tr t -1.19 | judge n   47  +110.2 $/tr t +0.23 | recent n   19 +3107.9 $/tr t +3.42 | fail
+TRADE: with yesterday when the gap disagrees fit n 1085   -36.8 $/tr t -1.49 | judge n  633  -230.4 $/tr t -1.92 | recent n  234   -76.1 $/tr t -0.23 | coin p95 +88 | fail
+
+== W3 night extends the day (16:00 close → next 09:30 open with the day, |day| ≥ 0.3 ATR) — information, own account only
+with the day, overnight hold                 fit n 1334   +16.4 $/tr t +0.91 | judge n  821   -87.3 $/tr t -1.03 | recent n  290  -167.6 $/tr t -0.62 | fail

@@ -1,0 +1,29 @@
+futures_oi_price.py — research/preregistered/2026-11-10_futures_oi_price.md. Read-only.
+
+== ES: 55,570 open-interest records of outright contracts, 40 contracts, 2010-06-06 → 2026-11-09; price sessions 4138
+   step 0 2010-14: receive hour NY (share %): 02h 30%, 07h 26%, 09h 21%, 10h 9%, 16h 6% | before 09:00: 62%
+   step 0 2015-19: receive hour NY (share %): 09h 34%, 07h 21%, 02h 21%, 21h 9%, 16h 4% | before 09:00: 42%
+   step 0 2020-26: receive hour NY (share %): 09h 36%, 21h 32%, 10h 13%, 13h 10%, 22h 6% | before 09:00: 1%
+   sessions with an open-interest record received in the 24 h before 09:00: 98% | total OI median 2,749,470
+   kept sessions 3119 of 4138 (roll zone dropped 924)
+== NQ: 46,784 open-interest records of outright contracts, 40 contracts, 2010-06-06 → 2026-11-09; price sessions 4116
+   step 0 2010-14: receive hour NY (share %): 02h 30%, 07h 27%, 09h 22%, 10h 9%, 16h 6% | before 09:00: 62%
+   step 0 2015-19: receive hour NY (share %): 09h 34%, 07h 21%, 02h 21%, 21h 10%, 16h 4% | before 09:00: 41%
+   step 0 2020-26: receive hour NY (share %): 09h 36%, 21h 31%, 10h 13%, 13h 10%, 22h 6% | before 09:00: 1%
+   sessions with an open-interest record received in the 24 h before 09:00: 98% | total OI median 279,404
+   kept sessions 3114 of 4116 (roll zone dropped 924)
+
+== Rule: previous session down AND open interest rose → long 09:30 → 15:55, net of $5 (bp)
+   ES 2010-19: n 479 (48/yr) net  +8.74 bp (t +2.64) | down + OI FELL: n 318 gross  +1.11 | difference  +8.18 (Welch t +1.56) | shuffle p95  +9.17, real beats 93% | all down days gross  +6.02
+   ES 2020-26: n 310 (44/yr) net +16.36 bp (t +2.64) | down + OI FELL: n 277 gross  +5.75 | difference +10.83 (Welch t +1.34) | shuffle p95 +16.85, real beats 93% | all down days gross +11.47
+   ES 2025-26: n 81 (40/yr) net +32.61 bp (t +2.18) | down + OI FELL: n 83 gross  -4.91 | difference +37.68 (Welch t +2.18) | shuffle p95 +27.83, real beats 99% | all down days gross +13.70
+   NQ 2010-19: n 374 (37/yr) net  +5.84 bp (t +1.28) | down + OI FELL: n 420 gross  +7.25 | difference  -0.76 (Welch t -0.12) | shuffle p95 +11.84, real beats 39% | all down days gross  +6.90
+   NQ 2020-26: n 324 (46/yr) net  +6.76 bp (t +0.95) | down + OI FELL: n 277 gross +12.00 | difference  -5.07 (Welch t -0.47) | shuffle p95 +16.68, real beats 36% | all down days gross  +9.27
+   NQ 2025-26: n 81 (40/yr) net +11.22 bp (t +0.96) | down + OI FELL: n 83 gross +18.47 | difference  -7.15 (Welch t -0.33) | shuffle p95 +32.33, real beats 39% | all down days gross +14.94
+   ES by year 2011-26 (net bp): 2011:-5 2012:+2 2013:+16 2014:+7 2015:+12 2016:+9 2017:+9 2018:+10 2019:+12 2020:+31 2021:+9 2022:+6 2023:+11 2024:+1 2025:+39 2026:+26 → positive 15/16
+== Overlap with the weak-day long (ES qualifying days)
+   2010-19: weak-close days 50% of qualifying | weak-close n 238 net +12.05 (t +2.2) | NOT weak-close n 241 net  +5.47 (t +1.4)
+   2020-26: weak-close days 56% of qualifying | weak-close n 173 net +19.82 (t +2.0) | NOT weak-close n 137 net +11.99 (t +1.9)
+
+CHECKS: 1 net > 0 everywhere yes · 2 open interest matters (Welch t ≥ 2 both eras) NO · 3 above shuffle p95 both eras NO · 4 ≥ 60 % of years yes · 5 positive outside weak-close days yes
+VERDICT (post-hoc, pre-registered checks): FAIL — not a rule

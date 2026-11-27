@@ -1,0 +1,98 @@
+loading bars …
+
+================ WINDOW 0945 (registrations from 09:45) ================
+superset 1032 flags; resequenced unfiltered superset = baseline export: True (989 vs 989 trades)
+computing conditions …
+variant                  period     n  win%      $1NQ     $/yr    R/tr |    d$ tot  d$/day      t  days
+BASELINE                 disc    571  17.2      8285      872   0.155 |
+BASELINE                 conf    418  17.2     49265     7192   0.440 |
+V1_5m_struct             disc    249  16.5      1575      166   0.124 |     -6710  -14.68  -1.77   457
+V1_5m_struct             conf    198  17.7     31980     4669   0.587 |    -17285  -52.70  -1.13   328
+V2_15m_struct            disc    225  21.3      7560      796   0.424 |      -725   -1.59  -0.21   457
+V2_15m_struct            conf    171  14.6     14545     2123   0.197 |    -34720 -105.85  -2.35   328
+V3_first_pb              disc    514  16.3      6495      684   0.102 |     -1790   -3.92  -1.30   457
+V3_first_pb              conf    376  17.6     48470     7076   0.470 |      -795   -2.42  -0.16   328
+V3_first_pb_posthoc      disc    458  17.2      7560      796   0.193 |      -725   -1.59  -0.41   457
+V3_first_pb_posthoc      conf    328  17.7     42130     6150   0.492 |     -7135  -21.75  -0.95   328
+V4_breakout_day          disc    453  18.1      8605      906   0.219 |       320    0.70   0.16   457
+V4_breakout_day          conf    338  16.9     37805     5519   0.449 |    -11460  -34.94  -1.24   328
+V5_ES_agrees             disc    527  17.6      9075      955   0.205 |       790    1.73   1.05   457
+V5_ES_agrees             conf    391  16.9     43985     6421   0.412 |     -5280  -16.10  -1.03   328
+
+CONTROL — filter uplift in mean R (kept − all): superset flags vs SAME-DAY random-timing twins (pre-registered; look-ahead — not judged)
+variant                  period flag all flag kept  uplift n kept | twin all twin kept  uplift n kept |    net
+V1_5m_struct             disc     0.194     0.165  -0.029    255 |    0.740     0.608  -0.132    286 |  0.103
+V1_5m_struct             conf     0.391     0.509   0.118    208 |    0.839     1.086   0.248    227 | -0.130
+V2_15m_struct            disc     0.194     0.417   0.223    230 |    0.740     0.806   0.066    224 |  0.157
+V2_15m_struct            conf     0.391     0.176  -0.216    174 |    0.839     0.776  -0.063    170 | -0.152
+V3_first_pb_posthoc      disc     0.194     0.193  -0.002    458 |    0.740     1.177   0.437    223 | -0.439
+V3_first_pb_posthoc      conf     0.391     0.492   0.100    328 |    0.839     1.354   0.515    167 | -0.414
+V4_breakout_day          disc     0.194     0.269   0.075    471 |    0.740     0.629  -0.111    470 |  0.186
+V4_breakout_day          conf     0.391     0.409   0.018    352 |    0.839     0.751  -0.088    346 |  0.105
+V5_ES_agrees             disc     0.194     0.246   0.051    546 |    0.740     0.745   0.005    464 |  0.047
+V5_ES_agrees             conf     0.391     0.375  -0.016    411 |    0.839     0.800  -0.039    351 |  0.023
+
+CONTROL — filter uplift in mean R (kept − all): superset flags vs OTHER-DAY twins, same minute, 3 per flag (amendment; judged)
+variant                  period flag all flag kept  uplift n kept | twin all twin kept  uplift n kept |    net
+V1_5m_struct             disc     0.194     0.165  -0.029    255 |   -0.002     0.006   0.009    507 | -0.038
+V1_5m_struct             conf     0.391     0.509   0.118    208 |    0.043     0.020  -0.023    348 |  0.141
+V2_15m_struct            disc     0.194     0.417   0.223    230 |   -0.002    -0.154  -0.152    492 |  0.374
+V2_15m_struct            conf     0.391     0.176  -0.216    174 |    0.043     0.167   0.124    425 | -0.340
+V3_first_pb_posthoc      disc     0.194     0.193  -0.002    458 |   -0.002    -0.014  -0.011   1672 |  0.010
+V3_first_pb_posthoc      conf     0.391     0.492   0.100    328 |    0.043     0.047   0.004   1252 |  0.096
+V4_breakout_day          disc     0.194     0.269   0.075    471 |   -0.002     0.046   0.048    676 |  0.026
+V4_breakout_day          conf     0.391     0.409   0.018    352 |    0.043     0.120   0.077    477 | -0.059
+V5_ES_agrees             disc     0.194     0.246   0.051    546 |   -0.002     0.102   0.105    733 | -0.053
+V5_ES_agrees             conf     0.391     0.375  -0.016    411 |    0.043     0.235   0.192    532 | -0.208
+
+VERDICTS (primary window, pre-registered rule; Holm over V1, V2, V3 exact, V4, V5 on the confirmation one-sided p)
+V1_5m_struct         conf t -1.13 Holm p 1.000 | disc d$/day -14.68 | $/yr 4669 vs base 7192 | control net +0.141 → FAIL
+V2_15m_struct        conf t -2.35 Holm p 1.000 | disc d$/day -1.59 | $/yr 2123 vs base 7192 | control net -0.340 → FAIL
+V3_first_pb          conf t -0.16 Holm p 1.000 | disc d$/day -3.92 | $/yr 7076 vs base 7192 | control net +0.096 → FAIL
+V4_breakout_day      conf t -1.24 Holm p 1.000 | disc d$/day +0.70 | $/yr 5519 vs base 7192 | control net -0.059 → FAIL
+V5_ES_agrees         conf t -1.03 Holm p 1.000 | disc d$/day +1.73 | $/yr 6421 vs base 7192 | control net -0.208 → FAIL
+
+================ WINDOW 0930 (registrations from 09:30) ================
+superset 1133 flags; resequenced unfiltered superset = baseline export: True (1072 vs 1072 trades)
+computing conditions …
+variant                  period     n  win%      $1NQ     $/yr    R/tr |    d$ tot  d$/day      t  days
+BASELINE                 disc    619  17.9     10050     1058   0.235 |
+BASELINE                 conf    453  17.4     55770     8141   0.452 |
+V1_5m_struct             disc    268  16.8      1835      193   0.177 |     -8215  -16.94  -2.08   485
+V1_5m_struct             conf    217  17.1     30560     4461   0.507 |    -25210  -73.71  -1.54   342
+V2_15m_struct            disc    244  22.5      8985      946   0.524 |     -1065   -2.20  -0.30   485
+V2_15m_struct            conf    188  14.9     16330     2384   0.192 |    -39440 -115.32  -2.59   342
+V3_first_pb              disc    562  17.3      8270      870   0.187 |     -1780   -3.67  -1.26   485
+V3_first_pb              conf    402  18.2     56500     8248   0.521 |       730    2.13   0.15   342
+V3_first_pb_posthoc      disc    487  17.2      6750      711   0.200 |     -3300   -6.80  -1.46   485
+V3_first_pb_posthoc      conf    342  17.8     45400     6628   0.506 |    -10370  -30.32  -1.27   342
+V4_breakout_day          disc    497  18.9     10070     1060   0.302 |        20    0.04   0.01   485
+V4_breakout_day          conf    361  17.5     44460     6490   0.494 |    -11310  -33.07  -1.17   342
+V5_ES_agrees             disc    563  17.9     10185     1072   0.248 |       135    0.28   0.13   485
+V5_ES_agrees             conf    419  17.2     49290     7196   0.438 |     -6480  -18.95  -1.15   342
+
+CONTROL — filter uplift in mean R (kept − all): superset flags vs SAME-DAY random-timing twins (pre-registered; look-ahead — not judged)
+variant                  period flag all flag kept  uplift n kept | twin all twin kept  uplift n kept |    net
+V1_5m_struct             disc     0.268     0.209  -0.058    275 |    0.932     0.873  -0.059    301 |  0.001
+V1_5m_struct             conf     0.382     0.433   0.051    228 |    1.100     0.884  -0.216    229 |  0.267
+V2_15m_struct            disc     0.268     0.542   0.275    253 |    0.932     0.936   0.004    254 |  0.271
+V2_15m_struct            conf     0.382     0.160  -0.222    193 |    1.100     1.129   0.029    174 | -0.251
+V3_first_pb_posthoc      disc     0.268     0.200  -0.068    487 |    0.932     1.481   0.549    301 | -0.617
+V3_first_pb_posthoc      conf     0.382     0.506   0.123    342 |    1.100     2.120   1.020    212 | -0.897
+V4_breakout_day          disc     0.268     0.341   0.073    522 |    0.932     0.895  -0.038    500 |  0.111
+V4_breakout_day          conf     0.382     0.428   0.045    382 |    1.100     0.895  -0.205    350 |  0.250
+V5_ES_agrees             disc     0.268     0.289   0.022    586 |    0.932     0.828  -0.105    475 |  0.126
+V5_ES_agrees             conf     0.382     0.386   0.004    444 |    1.100     1.162   0.062    364 | -0.058
+
+CONTROL — filter uplift in mean R (kept − all): superset flags vs OTHER-DAY twins, same minute, 3 per flag (amendment; judged)
+variant                  period flag all flag kept  uplift n kept | twin all twin kept  uplift n kept |    net
+V1_5m_struct             disc     0.268     0.209  -0.058    275 |   -0.083    -0.265  -0.181    515 |  0.123
+V1_5m_struct             conf     0.382     0.433   0.051    228 |    0.120     0.196   0.076    455 | -0.025
+V2_15m_struct            disc     0.268     0.542   0.275    253 |   -0.083    -0.036   0.048    575 |  0.227
+V2_15m_struct            conf     0.382     0.160  -0.222    193 |    0.120     0.211   0.090    442 | -0.312
+V3_first_pb_posthoc      disc     0.268     0.200  -0.068    487 |   -0.083    -0.085  -0.002   1849 | -0.066
+V3_first_pb_posthoc      conf     0.382     0.506   0.123    342 |    0.120     0.098  -0.022   1369 |  0.146
+V4_breakout_day          disc     0.268     0.341   0.073    522 |   -0.083     0.047   0.130    719 | -0.057
+V4_breakout_day          conf     0.382     0.428   0.045    382 |    0.120     0.202   0.082    572 | -0.036
+V5_ES_agrees             disc     0.268     0.289   0.022    586 |   -0.083    -0.201  -0.118    820 |  0.139
+V5_ES_agrees             conf     0.382     0.386   0.004    444 |    0.120     0.097  -0.023    639 |  0.027

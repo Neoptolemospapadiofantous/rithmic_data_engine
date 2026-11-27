@@ -1,0 +1,61 @@
+range_after_range.py — research/preregistered/2026-11-19_range_after_range.md. Read-only. → out/range_after_range.txt
+net R per trade, periods 2010-19 | 2020-24 | 2025-26 (n) · cost NQ 0.25 / ES 0.10 pt · every parameter is ours, the video gives none
+
+base V first breakout (control) 2R   none      n 4333 ( 265/yr) -0.034 R t -1.55 win 34.8% | -0.06(2508)  -0.01(1332)  +0.05(493) | ES -0.12 -0.04 -0.01
+base V first breakout (control) 2R   OTF       n 1913 ( 117/yr) -0.070 R t -2.17 win 33.5% | -0.05(1086)  -0.11(603)  -0.06(224) | ES -0.15 -0.04 -0.03
+base V first breakout (control) hold none      n 4333 ( 265/yr) +0.260 R t +2.41 win 18.3% | +0.14(2508)  +0.52(1332)  +0.17(493) | ES +0.02 +0.16 +0.04
+base V first breakout (control) hold OTF       n 1913 ( 117/yr) +0.209 R t +1.15 win 17.8% | +0.04(1086)  +0.58(603)  +0.01(224) | ES +0.12 +0.15 +0.01
+base O first breakout (control) 2R   none      n 4347 ( 266/yr) -0.020 R t -0.96 win 34.6% | -0.03(2503)  -0.04(1359)  +0.05(485) | ES -0.08 -0.05 +0.05
+base O first breakout (control) 2R   OTF       n 1781 ( 109/yr) -0.046 R t -1.40 win 33.6% | -0.06(1031)  -0.05(550)  +0.04(200) | ES -0.07 -0.00 +0.07
+base O first breakout (control) hold none      n 4347 ( 266/yr) +0.091 R t +2.32 win 23.6% | +0.04(2503)  +0.17(1359)  +0.15(485) | ES -0.14 +0.11 +0.18
+base O first breakout (control) hold OTF       n 1781 ( 109/yr) +0.095 R t +1.52 win 22.7% | +0.03(1031)  +0.12(550)  +0.36(200) | ES -0.14 +0.10 +0.34
+base V K3 plan A     2R   none                 n  399 (  24/yr) -0.133 R t -1.90 win 32.1% | -0.13(243)  -0.12(124)  -0.18(32) | ES -0.04 -0.15 +0.19
+base V K3 plan A     2R   OTF                  n  182 (  11/yr) -0.044 R t -0.42 win 35.2% | -0.05(107)  +0.03(59)  -0.27(16) | ES +0.09 -0.12 +0.11
+base V K3 plan A     hold none                 n  399 (  24/yr) +0.005 R t +0.02 win  9.0% | -0.08(243)  +0.21(124)  -0.15(32) | ES -0.17 -0.40 -0.20
+base V K3 plan A     hold OTF                  n  182 (  11/yr) -0.189 R t -0.74 win  9.3% | +0.17(107)  -0.85(59)  -0.17(16) | ES -0.30 -0.38 -0.57
+base V K3 plan B     2R   none                 n  455 (  28/yr) +0.019 R t +0.29 win 37.8% | +0.10(264)  -0.05(157)  -0.28(34) | ES -0.07 +0.12 +0.09
+base V K3 plan B     2R   OTF                  n  217 (  13/yr) -0.031 R t -0.34 win 35.9% | +0.03(119)  -0.05(82)  -0.41(16) | ES -0.09 +0.13 -0.01
+base V K3 plan B     hold none                 n  455 (  28/yr) +0.035 R t +0.45 win 33.6% | +0.08(264)  +0.03(157)  -0.24(34) | ES -0.05 +0.20 +0.10
+base V K3 plan B     hold OTF                  n  217 (  13/yr) -0.051 R t -0.49 win 32.3% | -0.04(119)  -0.00(82)  -0.37(16) | ES -0.12 +0.18 -0.25
+base V K3 plan first 2R   none                 n  652 (  40/yr) -0.088 R t -1.64 win 33.9% | -0.05(385)  -0.09(219)  -0.37(48) | ES -0.06 +0.11 +0.19
+base V K3 plan first 2R   OTF                  n  302 (  18/yr) -0.095 R t -1.21 win 33.4% | -0.07(170)  -0.05(109)  -0.47(23) | ES +0.04 +0.14 +0.02
+base V K3 plan first hold none                 n  652 (  40/yr) -0.126 R t -1.23 win 21.2% | -0.12(385)  -0.11(219)  -0.29(48) | ES -0.13 +0.08 -0.05
+base V K3 plan first hold OTF                  n  302 (  18/yr) -0.312 R t -3.02 win 20.5% | -0.24(170)  -0.35(109)  -0.68(23) | ES -0.15 +0.08 -0.46
+base V K6 plan A     2R   none                 n   92 (   6/yr) +0.142 R t +0.92 win 41.3% | +0.29(55)  +0.12(28)  -0.69(9) | ES -0.10 -0.42 +0.57
+base V K6 plan A     2R   OTF                  n   47 (   3/yr) +0.420 R t +1.91 win 51.1% | +0.61(29)  +0.43(12)  -0.52(6) | ES +0.03 -0.77 +1.11
+base V K6 plan A     hold none                 n   92 (   6/yr) +0.943 R t +0.97 win 15.2% | +0.50(55)  +2.44(28)  -1.02(9) | ES +0.37 +0.25 -0.27
+base V K6 plan A     hold OTF                  n   47 (   3/yr) +0.051 R t +0.10 win 14.9% | +0.58(29)  -0.70(12)  -1.02(6) | ES +0.40 -1.07 +0.40
+base V K6 plan B     2R   none                 n  117 (   7/yr) +0.073 R t +0.63 win 44.4% | +0.03(73)  -0.01(35)  +0.71(9) | ES -0.21 +0.12 -0.06
+base V K6 plan B     2R   OTF                  n   60 (   4/yr) -0.171 R t -1.13 win 35.0% | -0.29(37)  -0.00(18)  +0.08(5) | ES -0.13 -0.03 -0.86
+base V K6 plan B     hold none                 n  117 (   7/yr) +0.066 R t +0.51 win 42.7% | -0.02(73)  +0.06(35)  +0.84(9) | ES -0.23 +0.35 -0.07
+base V K6 plan B     hold OTF                  n   60 (   4/yr) -0.299 R t -2.12 win 31.7% | -0.38(37)  -0.23(18)  +0.08(5) | ES -0.17 +0.08 -0.86
+base V K6 plan first 2R   none                 n  173 (  11/yr) +0.097 R t +0.93 win 42.2% | +0.17(103)  -0.02(55)  +0.01(15) | ES -0.16 -0.08 -0.01
+base V K6 plan first 2R   OTF                  n   89 (   5/yr) +0.126 R t +0.86 win 42.7% | +0.15(51)  +0.15(29)  -0.08(9) | ES +0.03 -0.34 -0.35
+base V K6 plan first hold none                 n  173 (  11/yr) +0.566 R t +1.09 win 30.1% | +0.30(103)  +1.25(55)  -0.11(15) | ES +0.07 +0.36 -0.30
+base V K6 plan first hold OTF                  n   89 (   5/yr) -0.112 R t -0.41 win 23.6% | +0.14(51)  -0.46(29)  -0.41(9) | ES +0.26 -0.41 -0.73
+base O K3 plan A     2R   none                 n  370 (  23/yr) -0.025 R t -0.34 win 36.2% | -0.12(219)  +0.07(118)  +0.27(33) | ES -0.10 -0.07 +0.01
+base O K3 plan A     2R   OTF                  n  169 (  10/yr) -0.096 R t -0.87 win 33.7% | -0.40(94)  +0.20(58)  +0.60(17) | ES -0.15 -0.17 +0.13
+base O K3 plan A     hold none                 n  370 (  23/yr) -0.122 R t -0.67 win 11.1% | -0.24(219)  +0.05(118)  +0.05(33) | ES -0.19 +0.25 -0.58
+base O K3 plan A     hold OTF                  n  169 (  10/yr) -0.139 R t -0.53 win 11.8% | -0.37(94)  +0.34(58)  -0.50(17) | ES +0.01 -0.02 -0.56
+base O K3 plan B     2R   none                 n  479 (  29/yr) +0.084 R t +1.33 win 39.0% | +0.08(272)  +0.13(162)  -0.07(45) | ES -0.14 +0.17 +0.30
+base O K3 plan B     2R   OTF                  n  208 (  13/yr) +0.076 R t +0.79 win 38.9% | +0.10(110)  +0.06(75)  -0.02(23) | ES -0.18 +0.36 +0.27
+base O K3 plan B     hold none                 n  479 (  29/yr) +0.248 R t +2.71 win 35.7% | +0.27(272)  +0.25(162)  +0.09(45) | ES -0.17 +0.01 +0.27
+base O K3 plan B     hold OTF                  n  208 (  13/yr) +0.217 R t +1.58 win 35.6% | +0.29(110)  +0.08(75)  +0.30(23) | ES -0.22 +0.23 -0.04
+base O K3 plan first 2R   none                 n  663 (  41/yr) +0.071 R t +1.29 win 38.6% | +0.01(395)  +0.21(211)  -0.00(57) | ES -0.18 +0.11 +0.23
+base O K3 plan first 2R   OTF                  n  298 (  18/yr) +0.003 R t +0.04 win 36.6% | -0.09(171)  +0.11(99)  +0.17(28) | ES -0.26 +0.16 +0.27
+base O K3 plan first hold none                 n  663 (  41/yr) +0.139 R t +1.32 win 25.8% | +0.11(395)  +0.24(211)  -0.03(57) | ES -0.24 +0.12 +0.02
+base O K3 plan first hold OTF                  n  298 (  18/yr) +0.064 R t +0.44 win 25.2% | +0.01(171)  +0.10(99)  +0.26(28) | ES -0.31 -0.00 -0.26
+base O K6 plan A     2R   none                 n  108 (   7/yr) -0.164 R t -1.21 win 31.5% | -0.23(61)  -0.02(32)  -0.19(15) | ES +0.01 -0.21 -0.31
+base O K6 plan A     2R   OTF                  n   57 (   3/yr) -0.143 R t -0.76 win 31.6% | -0.33(29)  +0.15(20)  -0.20(8) | ES +0.04 -0.20 -1.04
+base O K6 plan A     hold none                 n  108 (   7/yr) -0.052 R t -0.15 win 12.0% | -0.20(61)  -0.10(32)  +0.63(15) | ES -0.28 -0.05 -1.06
+base O K6 plan A     hold OTF                  n   57 (   3/yr) -0.006 R t -0.01 win 14.0% | +0.05(29)  +0.16(20)  -0.63(8) | ES +0.12 +0.35 -1.04
+base O K6 plan B     2R   none                 n  193 (  12/yr) +0.161 R t +1.71 win 45.6% | +0.20(116)  +0.16(60)  -0.13(17) | ES -0.14 +0.12 +0.39
+base O K6 plan B     2R   OTF                  n   87 (   5/yr) +0.051 R t +0.38 win 44.8% | +0.18(48)  -0.07(33)  -0.30(6) | ES -0.29 +0.38 +0.26
+base O K6 plan B     hold none                 n  193 (  12/yr) +0.253 R t +2.15 win 44.6% | +0.33(116)  +0.24(60)  -0.21(17) | ES -0.17 +0.20 +0.33
+base O K6 plan B     hold OTF                  n   87 (   5/yr) +0.097 R t +0.63 win 44.8% | +0.22(48)  -0.02(33)  -0.30(6) | ES -0.30 +0.55 +0.17
+base O K6 plan first 2R   none                 n  262 (  16/yr) +0.060 R t +0.72 win 40.5% | +0.08(157)  +0.12(80)  -0.29(25) | ES -0.08 -0.09 +0.32
+base O K6 plan first 2R   OTF                  n  126 (   8/yr) -0.037 R t -0.31 win 38.1% | +0.01(71)  -0.04(44)  -0.33(11) | ES -0.10 +0.04 +0.12
+base O K6 plan first hold none                 n  262 (  16/yr) +0.225 R t +1.38 win 33.6% | +0.23(157)  +0.21(80)  +0.20(25) | ES -0.20 +0.04 +0.11
+base O K6 plan first hold OTF                  n  126 (   8/yr) +0.098 R t +0.43 win 31.7% | +0.20(71)  +0.12(44)  -0.65(11) | ES -0.11 +0.46 +0.05
+
+PRIMARY ('V', 3, 'first', '2R', 'none'): FAIL · cells clearing the same bar: 0 of 48 → []

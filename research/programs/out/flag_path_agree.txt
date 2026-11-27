@@ -1,0 +1,35 @@
+NQ arm F flags 3068 (20100702 → 20261105), ES 2647; flags at/after 10:00: NQ 1931, ES 1638
+
+=== cost 0.25 pt a round trip ===
+[NQ] flags ≥ 10:00 by the 10:00 read (eff ≥ 0.55, gap side): n, R/flag, net pts total
+  2010-19  agree  249 +0.627     +423 | not  838 +0.361    +1158 | diff +0.267 | skip-not gain -1158 pts
+           random skip of 838: real gain -1158 vs draws mean -1225 → beats 64.3 %
+  2020-26  agree  203 +1.070    +2447 | not  641 +0.257    +2040 | diff +0.813 | skip-not gain -2040 pts
+           random skip of 641: real gain -2040 vs draws mean -3409 → beats 98.0 %
+  all      agree  452 +0.826    +2870 | not 1479 +0.316    +3198 | diff +0.510 | skip-not gain -3198 pts
+[ES] flags ≥ 10:00 by the 10:00 read (eff ≥ 0.55, gap side): n, R/flag, net pts total
+  2010-19  agree  192 -0.377      -84 | not  633 -0.151     -112 | diff -0.226 | skip-not gain +112 pts
+  2020-26  agree  179 +0.169      +88 | not  634 -0.211     -477 | diff +0.381 | skip-not gain +477 pts
+  all      agree  371 -0.114       +5 | not 1267 -0.181     -589 | diff +0.068 | skip-not gain +589 pts
+
+=== cost 1.0 pt a round trip ===
+[NQ] flags ≥ 10:00 by the 10:00 read (eff ≥ 0.55, gap side): n, R/flag, net pts total
+  2010-19  agree  249 +0.323     +236 | not  838 +0.008     +529 | diff +0.315 | skip-not gain -529 pts
+  2020-26  agree  203 +0.984    +2295 | not  641 +0.177    +1559 | diff +0.807 | skip-not gain -1559 pts
+  all      agree  452 +0.620    +2531 | not 1479 +0.081    +2088 | diff +0.539 | skip-not gain -2088 pts
+[ES] flags ≥ 10:00 by the 10:00 read (eff ≥ 0.55, gap side): n, R/flag, net pts total
+  2010-19  agree  192 -0.974     -228 | not  633 -0.715     -587 | diff -0.259 | skip-not gain +587 pts
+  2020-26  agree  179 -0.137      -46 | not  634 -0.516     -952 | diff +0.379 | skip-not gain +952 pts
+  all      agree  371 -0.570     -274 | not 1267 -0.616    -1539 | diff +0.045 | skip-not gain +1539 pts
+
+[descriptive, NQ, 0.25 pt]
+  eff ≥ 0.45: agree 602 R +0.691 | not 1329 R +0.319
+  eff ≥ 0.55: agree 452 R +0.826 | not 1479 R +0.316
+  eff ≥ 0.65: agree 308 R +0.772 | not 1623 R +0.371
+  2025-26 ≥ 10:00: agree 45 R +0.209 net +311 | not 110 R +0.085 net -129
+  before 10:00 (look-ahead, explanation only): later-agree 535 R +1.138 | not 602 R -0.384; all early R +0.332
+  2010-19 total net pts all flags: as is +2376 | skip non-agree ≥10:00 +1218 | 2× on agree ≥10:00 +2799
+  2020-26 total net pts all flags: as is +8436 | skip non-agree ≥10:00 +6397 | 2× on agree ≥10:00 +10884
+  by year, ≥ 10:00 agree R / not R: 2010 +2.08/-0.39, 2011 -0.53/+0.56, 2012 +0.24/+0.04, 2013 -0.31/+0.61, 2014 -0.15/-0.03, 2015 +0.59/+0.38, 2016 +1.12/+0.41, 2017 +2.66/+0.95, 2018 +1.40/+0.56, 2019 +0.52/+0.15, 2020 +0.98/+0.53, 2021 +1.53/-0.15, 2022 +1.84/+0.53, 2023 +1.60/-0.16, 2024 +0.63/+0.71, 2025 +0.35/+0.02, 2026 -0.13/+0.33
+
+VERDICT: FAIL (pre-registered bars 1-5)

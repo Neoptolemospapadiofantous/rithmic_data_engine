@@ -1,0 +1,44 @@
+flags_outside_info.py — research/preregistered/2026-11-22_flags_outside_info.md. Read-only. → out/flags_outside_info.txt
+3076 arm F flags · cost 0.25 pt
+
+F4 parity — base re-simulated on 1-minute bars vs the replay: within 0.5 pt 99.8 % · mean +4.20 vs replay +4.21 pt
+
+F1. MEGACAP LEADERSHIP at the minute before entry (1672 flags from 2018-05; periods 2018-19 | 2020-24 | 2025-26; STRONG = ≥ 75 % of the stocks with data on the flag's side, WEAK = ≤ 37.5 %; 7 stocks before META's 2022 ticker change)
+  (a) vs own VWAP:
+   STRONG                         +0.51 (156) | +0.67 (606) | +0.29 (182) · the other flags +0.35 | +0.14 | +0.81   → read only
+   MIDDLE                         +0.40 (169) | +0.24 (359) | +0.76 (125) · the other flags +0.45 | +0.59 | +0.40   → read only
+   WEAK                           -1.05 (6) | -0.86 (35) | +1.00 (34) · the other flags +0.45 | +0.51 | +0.48   → too few
+  (b) vs own 09:30 open:
+   STRONG                         +0.92 (126) | +0.69 (477) | +0.32 (168) · the other flags +0.12 | +0.26 | +0.74   → read only
+   MIDDLE                         +0.13 (194) | +0.26 (443) | +1.36 (125) · the other flags +0.85 | +0.62 | +0.06   → read only
+   WEAK                           -0.03 (11) | +0.24 (80) | -0.86 (48) · the other flags +0.44 | +0.48 | +0.76   → too few
+  (c) 15-minute change:
+   STRONG                         +0.66 (150) | +0.33 (581) | +0.47 (201) · the other flags +0.30 | +0.67 | +0.30   → read only
+   MIDDLE                         +0.37 (117) | +0.86 (264) | +0.51 (71) · the other flags +0.58 | +0.29 | +0.38   → read only
+   WEAK                           -0.34 (13) | -0.26 (51) | -0.27 (27) · the other flags +0.54 | +0.50 | +0.48   → too few
+
+F2. THE 10-YEAR NOTE (ZN) at the minute before entry — WITH = ZN price moved the way the flag points
+  (a) last 30 minutes:
+   ZN WITH the flag               +0.31 (281) | +0.58 (244) | -0.06 (71) · the other flags +0.42 | +0.60 | +0.15   → read only
+   ZN AGAINST the flag            +0.34 (582) | +0.63 (248) | +0.18 (79) · the other flags +0.46 | +0.57 | -0.06   → read only
+   ZN flat                        +1.03 (76) | +0.50 (57) | -0.04 (11) · the other flags +0.33 | +0.60 | +0.06   → too few
+  (b) since 09:30:
+   ZN WITH the flag               +0.33 (530) | +0.61 (402) | +0.58 (117) · the other flags +0.37 | +0.43 | +0.42   → read only
+   ZN AGAINST the flag            +0.35 (981) | +0.46 (431) | +0.58 (150) · the other flags +0.36 | +0.56 | +0.37   → read only
+   ZN flat                        +0.47 (144) | +0.21 (66) | -0.44 (29) · the other flags +0.35 | +0.53 | +0.58   → read only
+
+F3. A TREND-DAY READ FROM OTHER MARKETS (AGREE = NQ moved ≥ 0.25 ATR14 from its open, ≥ 75 % of the megacaps and ES on the same side of their opens)
+  at 10:00: AGREE on 25 % of days | 28 % of days | 29 % of days · ends as a TREND day: AGREE 24 % | 43 % | 38 % vs all days 25 % | 34 % | 26 %
+   flags ≥ 10:00 on AGREE days    +0.47 (39) | +1.61 (108) | -0.23 (51) · the other flags +0.42 | +0.34 | +0.18   → too few
+   on the other days              +0.42 (146) | +0.34 (552) | +0.18 (159) · the other flags +0.47 | +1.61 | -0.23   → read only
+  at 10:30: AGREE on 30 % of days | 38 % of days | 37 % of days · ends as a TREND day: AGREE 31 % | 42 % | 39 % vs all days 25 % | 34 % | 26 %
+   flags ≥ 10:30 on AGREE days    +3.14 (17) | +0.67 (56) | +0.73 (23) · the other flags +0.66 | +0.24 | -0.06   → too few
+   on the other days              +0.66 (65) | +0.24 (247) | -0.06 (70) · the other flags +3.14 | +0.67 | +0.73   → SIZE HINT
+
+F4. LIMIT ENTRY HALF-WAY BACK (E − 0.5 R, 10 minutes) vs the stop entry — net points per ORIGINAL flag (missed = 0)
+   2010-19: stop entry +1.36 pt/flag · limit entry +0.29 pt/flag · filled 78 % · per filled trade +0.38 pt, +0.10 R on half the risk · flags that never came back earned +10.31 pt on the stop entry (n 385)
+   2020-24: stop entry +5.52 pt/flag · limit entry +1.72 pt/flag · filled 78 % · per filled trade +2.19 pt, +0.36 R on half the risk · flags that never came back earned +39.84 pt on the stop entry (n 218)
+   2025-26: stop entry +12.54 pt/flag · limit entry -0.90 pt/flag · filled 76 % · per filled trade -1.18 pt, -0.04 R on half the risk · flags that never came back earned +91.35 pt on the stop entry (n 82)
+   → FAIL
+
+VERDICT: F1a megacaps vs own VWAP FAIL · F1b megacaps vs own 09:30 open FAIL · F1c megacaps 15-minute change FAIL · F2 ZN (a) last 30 minutes FAIL · F2 ZN (b) since 09:30 FAIL · F3 trend read at 10:00 FAIL · F3 trend read at 10:30 PASS · F4 limit entry FAIL → PASS

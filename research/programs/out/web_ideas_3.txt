@@ -1,0 +1,64 @@
+web_ideas_3.py — research/preregistered/2026-11-10_web_ideas_3.md. Read-only.
+cost $5/contract (NQ 0.25 pt, ES 0.10 pt); $ per 1 contract (NQ $20/pt, ES $50/pt)
+
+== W1 crypto weekend (BTC Fri 17:00 → Sun 17:59 ET) → NQ / ES Monday
+-- NQ: 248 weekends with BTC (2020-01 → ), corr(weekend BTC, gap/ATR) +0.331, corr(BTC, Monday RTH/ATR) -0.105, corr(BTC, Sun18→Mon close/ATR) -0.034
+   SHORT k 2% rth    | pre-2022-05: n  15 $ -1840.7 t -3.11 | post: n  16 $  -364.1 t -0.25 | all t -1.34
+   SHORT k 2% sunmon | pre-2022-05: n  15 $ -1726.3 t -1.45 | post: n  16 $ +1599.7 t +1.01 | all t -0.01
+   LONG  k 2% rth    | pre-2022-05: n  24 $  -386.9 t -0.57 | post: n  14 $  +273.9 t +0.24 | all t -0.24
+   LONG  k 2% sunmon | pre-2022-05: n  24 $  -829.4 t -0.75 | post: n  14 $  +105.7 t +0.08 | all t -0.57
+   SHORT k 4% rth    | pre-2022-05: n   8 $ -1000.0 t -1.30 | post: n   8 $  -752.5 t -0.26 | all t -0.59
+   SHORT k 4% sunmon | pre-2022-05: n   8 $  -708.1 t -0.34 | post: n   8 $ +3032.5 t +1.02 | all t +0.63
+   LONG  k 4% rth    | pre-2022-05: n   8 $  -225.6 t -0.14 | post: n   6 $ -1718.3 t -0.82 | all t -0.70
+   LONG  k 4% sunmon | pre-2022-05: n   8 $ -1132.5 t -0.41 | post: n   6 $ -2445.0 t -1.41 | all t -1.00
+-- ES: 248 weekends with BTC (2020-01 → ), corr(weekend BTC, gap/ATR) +0.313, corr(BTC, Monday RTH/ATR) -0.124, corr(BTC, Sun18→Mon close/ATR) -0.046
+   SHORT k 2% rth    | pre-2022-05: n  15 $  -953.3 t -2.70 | post: n  16 $   -73.0 t -0.09 | all t -1.13
+   SHORT k 2% sunmon | pre-2022-05: n  15 $  -836.7 t -0.92 | post: n  16 $ +1033.3 t +1.17 | all t +0.20
+   LONG  k 2% rth    | pre-2022-05: n  24 $  -136.2 t -0.39 | post: n  14 $   +96.8 t +0.17 | all t -0.17
+   LONG  k 2% sunmon | pre-2022-05: n  24 $  -545.6 t -0.77 | post: n  14 $   -72.9 t -0.12 | all t -0.75
+   SHORT k 4% rth    | pre-2022-05: n   8 $  -562.8 t -1.20 | post: n   8 $  -225.3 t -0.14 | all t -0.49
+   SHORT k 4% sunmon | pre-2022-05: n   8 $  -406.6 t -0.24 | post: n   8 $ +2041.9 t +1.26 | all t +0.70
+   LONG  k 4% rth    | pre-2022-05: n   8 $  -609.7 t -0.64 | post: n   6 $  -817.5 t -0.74 | all t -1.00
+   LONG  k 4% sunmon | pre-2022-05: n   8 $ -1234.7 t -0.62 | post: n   6 $ -1344.6 t -1.63 | all t -1.11
+
+== W2 15:30 → 15:59 in the direction of the day so far, conditional on size (LETF rebalancing)
+-- NQ vs prior close |R| ≥ 0.0% | 2010-19: n 2301 $    -0.2 t -0.05 | 2020-26: n 1555 $   -18.7 t -0.72 | 2025-26: n  328 $  -175.7 t -2.69
+-- NQ vs prior close |R| ≥ 1.0% | 2010-19: n  580 $   +11.3 t +0.86 | 2020-26: n  649 $   -25.2 t -0.54 | 2025-26: n  117 $  -219.7 t -1.81
+-- NQ vs prior close |R| ≥ 1.5% | 2010-19: n  304 $   +29.6 t +1.29 | 2020-26: n  398 $   +13.9 t +0.21 | 2025-26: n   70 $   -57.4 t -0.31
+-- NQ vs prior close |R| ≥ 2.0% | 2010-19: n  158 $   +30.9 t +0.90 | 2020-26: n  244 $  +106.2 t +1.13 | 2025-26: n   35 $   -67.6 t -0.23
+-- NQ vs 09:30 open  |R| ≥ 0.0% | 2010-19: n 2301 $    +3.9 t +0.81 | 2020-26: n 1554 $   -16.8 t -0.64 | 2025-26: n  327 $  -145.3 t -2.21
+-- NQ vs 09:30 open  |R| ≥ 1.0% | 2010-19: n  409 $   +44.9 t +2.48 | 2020-26: n  494 $   -10.4 t -0.18 | 2025-26: n   81 $  -100.6 t -0.55
+-- NQ vs 09:30 open  |R| ≥ 1.5% | 2010-19: n  157 $   +43.8 t +1.18 | 2020-26: n  240 $   +90.9 t +0.95 | 2025-26: n   33 $  +163.0 t +0.43
+-- NQ vs 09:30 open  |R| ≥ 2.0% | 2010-19: n   66 $   +96.9 t +1.38 | 2020-26: n  129 $  +185.7 t +1.46 | 2025-26: n   20 $  +493.0 t +0.99
+-- ES vs prior close |R| ≥ 0.0% | 2010-19: n 2295 $    +1.5 t +0.30 | 2020-26: n 1552 $    +0.3 t +0.02 | 2025-26: n  328 $   -72.8 t -1.93
+-- ES vs prior close |R| ≥ 1.0% | 2010-19: n  450 $   +33.6 t +2.08 | 2020-26: n  440 $   -36.2 t -0.85 | 2025-26: n   79 $  -124.3 t -1.39
+-- ES vs prior close |R| ≥ 1.5% | 2010-19: n  195 $   +66.9 t +2.27 | 2020-26: n  235 $   +16.3 t +0.24 | 2025-26: n   35 $   -61.8 t -0.38
+-- ES vs prior close |R| ≥ 2.0% | 2010-19: n   77 $  +110.1 t +1.73 | 2020-26: n  120 $   +27.7 t +0.23 | 2025-26: n   18 $   -39.0 t -0.13
+-- ES vs 09:30 open  |R| ≥ 0.0% | 2010-19: n 2296 $    +6.5 t +1.34 | 2020-26: n 1552 $   -18.4 t -1.07 | 2025-26: n  326 $   -88.1 t -2.33
+-- ES vs 09:30 open  |R| ≥ 1.0% | 2010-19: n  262 $   +61.4 t +2.47 | 2020-26: n  277 $    -6.0 t -0.10 | 2025-26: n   45 $   +16.7 t +0.11
+-- ES vs 09:30 open  |R| ≥ 1.5% | 2010-19: n   80 $  +140.2 t +2.20 | 2020-26: n  118 $   +66.2 t +0.54 | 2025-26: n   19 $  +308.2 t +1.00
+-- ES vs 09:30 open  |R| ≥ 2.0% | 2010-19: n   30 $  +280.4 t +2.14 | 2020-26: n   60 $   -66.7 t -0.36 | 2025-26: n   11 $  +396.1 t +0.77
+
+== W3 autocorrelation of consecutive RTH blocks (returns in ATR), 2016-21 vs 0DTE era 2022-11 → 2026; fade after a 30-min move
+-- NQ 30-min blocks: autocorr 2016-21 +0.017, 0DTE era +0.019, diff +0.002 (95 % CI -0.035 … +0.040)
+   by block start (2016-21 / 0DTE): 09:30 +0.06/+0.04 · 10:00 +0.07/+0.03 · 10:30 +0.02/-0.02 · 11:00 -0.01/-0.07 · 11:30 +0.01/-0.05 · 12:00 -0.01/-0.06 · 12:30 -0.01/-0.01 · 13:00 +0.01/+0.09 · 13:30 -0.02/+0.08 · 14:00 -0.03/+0.10 · 14:30 -0.05/+0.05 · 15:00 +0.05/+0.03
+   fade after |30-min move| ≥ 0.15 ATR, next 30 min | 2016-21: n  4604 $  -15.2 t -1.79 | 2023-24: n  1577 $  -17.5 t -0.76 | 2025-26: n  1001 $  +36.3 t +0.71 | 2023-26: n  2578 $   +3.4 t +0.14
+   fade after |30-min move| ≥ 0.25 ATR, next 30 min | 2016-21: n  1906 $  -15.0 t -1.03 | 2023-24: n   611 $  -29.5 t -0.68 | 2025-26: n   425 $  +32.1 t +0.35 | 2023-26: n  1036 $   -4.2 t -0.09
+-- NQ 60-min blocks: autocorr 2016-21 +0.015, 0DTE era +0.033, diff +0.019 (95 % CI -0.035 … +0.070)
+-- ES 30-min blocks: autocorr 2016-21 +0.006, 0DTE era +0.047, diff +0.042 (95 % CI -0.003 … +0.093)
+   by block start (2016-21 / 0DTE): 09:30 +0.04/+0.05 · 10:00 +0.05/+0.05 · 10:30 +0.00/+0.02 · 11:00 -0.05/-0.03 · 11:30 +0.03/-0.00 · 12:00 -0.03/-0.05 · 12:30 -0.07/+0.03 · 13:00 -0.01/+0.10 · 13:30 -0.01/+0.08 · 14:00 +0.01/+0.16 · 14:30 -0.05/+0.06 · 15:00 +0.05/+0.07
+   fade after |30-min move| ≥ 0.15 ATR, next 30 min | 2016-21: n  4456 $  -14.2 t -2.43 | 2023-24: n  1535 $  -28.0 t -2.20 | 2025-26: n  1002 $   +3.6 t +0.13 | 2023-26: n  2537 $  -15.5 t -1.13
+   fade after |30-min move| ≥ 0.25 ATR, next 30 min | 2016-21: n  1819 $  -19.9 t -1.96 | 2023-24: n   553 $  -23.5 t -0.91 | 2025-26: n   443 $  +25.4 t +0.50 | 2023-26: n   996 $   -1.8 t -0.07
+-- ES 60-min blocks: autocorr 2016-21 +0.012, 0DTE era +0.051, diff +0.038 (95 % CI -0.022 … +0.093)
+
+== W4 quarter-hour: first minute after :00/:15/:30/:45 vs the minute (and 15 min) before; direction fitted on the first half, judged on the second
+-- NQ  RTH signal 1m : fitted reverse  | OOS n   49509 gross +0.0481 pt t  +1.10 | net -0.2019 pt t   -4.61
+-- NQ  RTH signal 15m: fitted continue | OOS n   50648 gross +0.1238 pt t  +2.88 | net -0.1262 pt t   -2.93
+-- NQ  ON  signal 1m : fitted reverse  | OOS n  105827 gross +0.0228 pt t  +1.17 | net -0.2272 pt t  -11.65
+-- NQ  ON  signal 15m: fitted continue | OOS n  111685 gross -0.0581 pt t  -3.12 | net -0.3081 pt t  -16.53
+-- ES  RTH signal 1m : fitted reverse  | OOS n   45452 gross +0.0339 pt t  +3.13 | net -0.0661 pt t   -6.10
+-- ES  RTH signal 15m: fitted continue | OOS n   49946 gross +0.0169 pt t  +1.68 | net -0.0831 pt t   -8.27
+-- ES  ON  signal 1m : fitted reverse  | OOS n   96381 gross +0.0215 pt t  +4.26 | net -0.0785 pt t  -15.55
+-- ES  ON  signal 15m: fitted continue | OOS n  119190 gross -0.0228 pt t  -5.53 | net -0.1228 pt t  -29.78
+-- BTC 24h signal 1m : fitted reverse  | OOS n  114737 gross +1.8457 pt t +11.09 | net -27.1891 pt t -160.72
+-- BTC 24h signal 15m: fitted continue | OOS n  117722 gross -0.2638 pt t  -1.62 | net -29.2786 pt t -176.92

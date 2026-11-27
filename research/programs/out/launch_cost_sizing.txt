@@ -1,0 +1,35 @@
+launch_cost_sizing.py — research/preregistered/2026-11-10_launch_cost_sizing.md. Research only.
+MODE path, FLAGS_CSV=flags_abkcfg_trades.csv, ATR now (ATR_ref) 680 pts
+
+== (1) COST STRESS: + k ticks on every entry and non-target exit, every leg
+row                                      2010-19:  %mo pay/yr blow/yr  net$/yr gap | 2020-26:  %mo pay/yr blow/yr  net$/yr gap | 2025-26:  %mo pay/yr blow/yr  net$/yr gap
+lucid_flex_50k 3/1/3 +0 tick             2010-19:  56%    8.7     2.6   +15353   7 | 2020-26:  62%    8.9     6.0   +15558  13 | 2025-26:  61%   10.0     3.9   +17661   3
+etf_eod_50k 2/1/2 +0 tick                2010-19:  27%    3.3     2.0    +5656   8 | 2020-26:  28%    3.6     1.0    +6470   4 | 2025-26:  22%    3.1     3.1    +3538   5
+COMBO +0 tick                            2010-19:  62%   11.9     4.6   +21009   7 | 2020-26:  71%   12.5     7.0   +22028   4 | 2025-26:  67%   13.1     6.9   +21199   2
+lucid_flex_50k 3/1/3 +1 tick             2010-19:  55%    8.9     2.7   +15738   7 | 2020-26:  56%    8.4     6.2   +14669  13 | 2025-26:  61%   10.0     3.9   +17661   3
+etf_eod_50k 2/1/2 +1 tick                2010-19:  27%    3.3     2.0    +5656   8 | 2020-26:  28%    3.6     1.0    +6470   4 | 2025-26:  22%    3.1     3.1    +3538   5
+COMBO +1 tick                            2010-19:  63%   12.2     4.7   +21395   7 | 2020-26:  68%   12.0     7.1   +21139   4 | 2025-26:  67%   13.1     6.9   +21199   2
+lucid_flex_50k 3/1/3 +2 tick             2010-19:  54%    8.3     3.0   +14735   7 | 2020-26:  56%    8.4     6.3   +14656  13 | 2025-26:  61%   10.0     3.9   +17661   3
+etf_eod_50k 2/1/2 +2 tick                2010-19:  27%    3.3     2.0    +5656   8 | 2020-26:  28%    3.6     1.1    +6414   4 | 2025-26:  22%    3.1     3.1    +3538   5
+COMBO +2 tick                            2010-19:  62%   11.6     4.9   +20391   7 | 2020-26:  68%   12.0     7.5   +21070   4 | 2025-26:  67%   13.1     6.9   +21199   2
+
+== (2) LUCID FLEX 50K: evaluation size → funded size
+row                                      2010-19:  %mo pay/yr blow/yr  net$/yr gap | 2020-26:  %mo pay/yr blow/yr  net$/yr gap | 2025-26:  %mo pay/yr blow/yr  net$/yr gap | fees$/yr (10-19/20-26/25-26) | med sessions to 1st payout (no payout ≤ 252)
+base 3/1/3 → 3/1/3                       2010-19:  56%    8.7     2.6   +15353   7 | 2020-26:  62%    8.9     6.0   +15558  13 | 2025-26:  61%   10.0     3.9   +17661   3 | 220/496/372 | 97 (47 %) / 90 (34 %) / 64 (13 %)
+E×1.5 5/2/5 → 3/1/3                      2010-19:  56%    8.7     3.3   +15300   7 | 2020-26:  62%    8.9     7.1   +15467  13 | 2025-26:  61%   10.0     6.2   +17475   3 | 273/587/558 | 98 (28 %) / 91 (34 %) / 64 (13 %)
+E×2 6/2/6 → 3/1/3                        2010-19:  56%    8.7     4.5   +15203   7 | 2020-26:  62%    8.9     9.4   +15284  13 | 2025-26:  61%   10.0     7.7   +17351   3 | 370/770/682 | 101 (23 %) / 94 (35 %) / 64 (13 %)
+F×0.67 3/1/3 → 2/1/2                     2010-19:  34%    5.1    12.8    +8115  21 | 2020-26:  55%    8.8     5.8   +14995  11 | 2025-26:  61%   10.8     3.9   +19048   4 | 1040/483/372 | 98 (36 %) / 72 (25 %) / 60 (13 %)
+
+== (3) VOLATILITY SIZING (price level normalised by the prior-250-session mean ATR; ATR_ref = ANOW = 680)
+row                                      2010-19:  %mo pay/yr blow/yr  net$/yr gap | 2020-26:  %mo pay/yr blow/yr  net$/yr gap | 2025-26:  %mo pay/yr blow/yr  net$/yr gap
+lucid_flex_50k FIXED                     2010-19:  13%    2.1    17.0    +2348  65 | 2020-26:  62%    9.4     1.9   +16760  11 | 2025-26:  67%   10.8     5.4   +18924   3
+etf_eod_50k FIXED                        2010-19:  22%    2.7     2.2    +4264   9 | 2020-26:  26%    3.2     1.8    +5526  11 | 2025-26:  11%    1.5     4.6     +113  10
+COMBO FIXED                              2010-19:  30%    4.8    19.2    +6611   8 | 2020-26:  69%   12.6     3.7   +22286   3 | 2025-26:  67%   12.3    10.0   +19037   3
+lucid_flex_50k VOL                       2010-19:  40%    5.9    10.8    +9763  31 | 2020-26:  55%    8.4     6.0   +14682  13 | 2025-26:  56%   10.0     3.1   +17723   5
+etf_eod_50k VOL                          2010-19:  24%    3.0     3.0    +4508  13 | 2020-26:  19%    2.4     6.3    +2216  17 | 2025-26:  11%    1.5     4.6     +113  13
+COMBO VOL                                2010-19:  52%    8.9    13.8   +14272   8 | 2020-26:  62%   10.9    12.3   +16898  13 | 2025-26:  56%   11.6     7.7   +17836   5
+
+VERDICTS (pre-registered):
+(1) cost stress: combo at +2 ticks ≥ 50 % months and net > 0 in all periods → PASS
+(2) eval vs funded sizing: variants beating the base on months paid (all periods) with blowups ≤ 1.25× → none — FAIL
+(3) volatility sizing: VOL beats FIXED on months paid with ≤ blowups in all periods → FAIL

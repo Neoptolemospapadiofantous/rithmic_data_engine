@@ -1,0 +1,19 @@
+/home/theone/Desktop/rithmic_engine/research/programs/crypto_oi_test.py:24: DeprecationWarning: datetime.datetime.utcfromtimestamp() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.fromtimestamp(timestamp, datetime.UTC).
+  yr = np.array([dt.datetime.utcfromtimestamp(int(g)).year for g in grid])
+/home/theone/Desktop/rithmic_engine/research/programs/crypto_oi_test.py:32: RuntimeWarning: divide by zero encountered in divide
+  dp4[4:] = P[4:] / P[:-4] - 1; doi4[4:] = O[4:] / O[:-4] - 1; doi1[1:] = O[1:] / O[:-1] - 1; dp1[1:] = P[1:] / P[:-1] - 1
+/home/theone/Desktop/rithmic_engine/research/programs/crypto_oi_test.py:32: RuntimeWarning: invalid value encountered in divide
+  dp4[4:] = P[4:] / P[:-4] - 1; doi4[4:] = O[4:] / O[:-4] - 1; doi1[1:] = O[1:] / O[:-1] - 1; dp1[1:] = P[1:] / P[:-1] - 1
+/home/theone/Desktop/rithmic_engine/research/programs/crypto_oi_test.py:66: DeprecationWarning: datetime.datetime.utcfromtimestamp() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.fromtimestamp(timestamp, datetime.UTC).
+  print(f'\n===== {sym}: {n} hours, {dt.datetime.utcfromtimestamp(int(grid[0])).date()} → {dt.datetime.utcfromtimestamp(int(grid[-1])).date()}')
+
+===== BTCUSDT: 42735 hours, 2021-11-30 → 2026-10-16
+  H1 quadrant 4h                  325/yr gross +0.092% net -0.028% (maker +0.032%) t -0.78 PF 0.94 | 22-23 -0.007% 24 -0.029% 25-26 -0.049% | rand-dir  99% fail
+  H2 flush 4h                      76/yr gross +0.012% net -0.108% (maker -0.048%) t -1.33 PF 0.81 | 22-23 -0.085% 24 -0.036% 25-26 -0.172% | rand-dir  58% fail
+  H2 flush 12h                     68/yr gross -0.060% net -0.180% (maker -0.120%) t -1.55 PF 0.78 | 22-23 -0.152% 24 -0.127% 25-26 -0.237% | rand-dir  28% fail
+  H3 crowding 12h                 105/yr gross -0.037% net -0.157% (maker -0.097%) t -1.86 PF 0.77 | 22-23 -0.258% 24 -0.001% 25-26 -0.172% | rand-dir  33% fail
+  H4 taker fade 4h                353/yr gross -0.029% net -0.149% (maker -0.089%) t -6.96 PF 0.58 | 22-23 -0.132% 24 -0.200% 25-26 -0.146% | rand-dir  10% fail
+     new longs → long             102/yr gross +0.110% net -0.010% (maker +0.050%) t -0.16 PF 0.98 | 22-23 -0.078% 24 +0.062% 25-26 +0.013% | rand-dir  94% 
+     new shorts → short            59/yr gross +0.131% net +0.011% (maker +0.071%) t +0.14 PF 1.02 | 22-23 -0.050% 24 -0.021% 25-26 +0.080% | rand-dir  96% 
+     short covering → short        68/yr gross +0.019% net -0.101% (maker -0.041%) t -1.21 PF 0.81 | 22-23 -0.059% 24 -0.056% 25-26 -0.188% | rand-dir  62% 
+     long liquidation → long       95/yr gross +0.102% net -0.018% (maker +0.042%) t -0.29 PF 0.96 | 22-23 +0.133% 24 -0.112% 25-26 -0.126% | rand-dir  96% 

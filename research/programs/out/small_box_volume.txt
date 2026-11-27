@@ -1,0 +1,36 @@
+small_box_volume.py — research/preregistered/2026-11-20_small_box_volume.md. Read-only. → out/small_box_volume.txt
+net R per trade (trades, per year, winners) in 2010-19 | 2020-24 | 2025-26 · S = 0.10 ATR 10+ min · M = 0.20 ATR 20+ min · c = the complement
+
+  S every break                  -0.042 (n 6447, 679/yr, win 50 %) | +0.019 (n 3554, 711/yr, win 50 %) | -0.003 (n 1222, 661/yr, win 51 %) · 2020-26 +0.013 t +0.71 · long -0.003 (2020-26 +0.006) short -0.035   (no verdict)
+  S context twin (random min)    +0.051 (n 2396, 252/yr, win 54 %) | +0.151 (n 1313, 263/yr, win 53 %) | +0.063 (n 474, 256/yr, win 51 %) · 2020-26 +0.127 t +3.86 · long +0.121 (2020-26 +0.157) short +0.022   (no verdict)
+  S break with the day           +0.007 (n 1751, 184/yr, win 52 %) | +0.069 (n 1002, 200/yr, win 50 %) | +0.063 (n 323, 175/yr, win 53 %) · 2020-26 +0.068 t +1.96 · long +0.087 (2020-26 +0.128) short -0.078   (no verdict)
+  S with day + break-bar vol >= 1.5x box +0.025 (n 1370, 144/yr, win 52 %) | +0.112 (n 731, 146/yr, win 51 %) | +0.122 (n 239, 129/yr, win 55 %) · 2020-26 +0.115 t +2.80 · long +0.103 (2020-26 +0.160) short -0.032 · T1_V1c +0.069 · TWIN +0.127   FAIL
+  S    complement                -0.019 (n 1067, 112/yr, win 52 %) | +0.097 (n 675, 135/yr, win 54 %) | -0.013 (n 223, 121/yr, win 49 %) · 2020-26 +0.069 t +1.72 · long +0.084 (2020-26 +0.137) short -0.129   (no verdict)
+  S with day + box volume dried up +0.010 (n 1166, 123/yr, win 52 %) | +0.133 (n 584, 117/yr, win 53 %) | -0.018 (n 190, 103/yr, win 49 %) · 2020-26 +0.096 t +2.17 · long +0.100 (2020-26 +0.183) short -0.077 · T1_V2c +0.101 · TWIN +0.127   FAIL
+  S    complement                +0.019 (n 1299, 137/yr, win 52 %) | +0.109 (n 796, 159/yr, win 52 %) | +0.077 (n 258, 139/yr, win 52 %) · 2020-26 +0.101 t +2.57 · long +0.098 (2020-26 +0.146) short -0.043   (no verdict)
+  S with day + both              +0.021 (n 819, 86/yr, win 52 %) | +0.176 (n 356, 71/yr, win 54 %) | +0.073 (n 109, 59/yr, win 53 %) · 2020-26 +0.152 t +2.67 · long +0.099 (2020-26 +0.206) short -0.009 · T1_V3c +0.089 · TWIN +0.127   PASS
+  S    complement                +0.009 (n 1526, 161/yr, win 51 %) | +0.098 (n 899, 180/yr, win 52 %) | +0.062 (n 292, 158/yr, win 52 %) · 2020-26 +0.089 t +2.43 · long +0.098 (2020-26 +0.144) short -0.075   (no verdict)
+  S every break + break-bar vol >= 1.5x box -0.056 (n 5241, 552/yr, win 50 %) | +0.008 (n 2819, 564/yr, win 49 %) | +0.001 (n 917, 496/yr, win 51 %) · 2020-26 +0.007 t +0.32 · long -0.004 (2020-26 +0.018) short -0.059   (no verdict)
+  S    complement                -0.030 (n 4351, 458/yr, win 51 %) | +0.022 (n 2503, 501/yr, win 50 %) | -0.016 (n 913, 494/yr, win 51 %) · 2020-26 +0.012 t +0.58 · long -0.003 (2020-26 -0.001) short -0.020   (no verdict)
+  S every break + box volume dried up -0.042 (n 4613, 486/yr, win 50 %) | +0.017 (n 2273, 455/yr, win 49 %) | -0.060 (n 798, 431/yr, win 49 %) · 2020-26 -0.003 t -0.15 · long -0.008 (2020-26 +0.009) short -0.047   (no verdict)
+  S    complement                -0.051 (n 5117, 539/yr, win 50 %) | +0.010 (n 2945, 589/yr, win 49 %) | +0.015 (n 999, 540/yr, win 52 %) · 2020-26 +0.011 t +0.58 · long -0.001 (2020-26 +0.014) short -0.048   (no verdict)
+  S every break + both           -0.050 (n 3187, 335/yr, win 50 %) | +0.025 (n 1441, 288/yr, win 50 %) | -0.057 (n 482, 261/yr, win 50 %) · 2020-26 +0.004 t +0.14 · long +0.005 (2020-26 -0.004) short -0.067   (no verdict)
+  S    complement                -0.049 (n 5921, 623/yr, win 50 %) | +0.009 (n 3269, 654/yr, win 49 %) | -0.005 (n 1126, 609/yr, win 51 %) · 2020-26 +0.005 t +0.28 · long -0.010 (2020-26 +0.001) short -0.042   (no verdict)
+
+  M every break                  +0.001 (n 4442, 468/yr, win 50 %) | +0.038 (n 2432, 486/yr, win 50 %) | +0.021 (n 825, 446/yr, win 50 %) · 2020-26 +0.033 t +1.72 · long +0.027 (2020-26 +0.044) short +0.002   (no verdict)
+  M context twin (random min)    +0.070 (n 2396, 252/yr, win 53 %) | +0.150 (n 1313, 263/yr, win 56 %) | +0.023 (n 474, 256/yr, win 52 %) · 2020-26 +0.116 t +4.59 · long +0.142 (2020-26 +0.190) short +0.004   (no verdict)
+  M break with the day           +0.051 (n 1391, 146/yr, win 51 %) | +0.105 (n 805, 161/yr, win 52 %) | +0.104 (n 260, 141/yr, win 53 %) · 2020-26 +0.105 t +3.10 · long +0.118 (2020-26 +0.148) short +0.008   (no verdict)
+  M with day + break-bar vol >= 1.5x box +0.041 (n 1188, 125/yr, win 51 %) | +0.131 (n 638, 128/yr, win 54 %) | +0.035 (n 197, 106/yr, win 51 %) · 2020-26 +0.108 t +3.01 · long +0.126 (2020-26 +0.172) short -0.022 · T1_V1c +0.147 · TWIN +0.116   FAIL
+  M    complement                +0.047 (n 794, 84/yr, win 52 %) | +0.155 (n 543, 109/yr, win 55 %) | +0.124 (n 186, 101/yr, win 54 %) · 2020-26 +0.147 t +3.53 · long +0.106 (2020-26 +0.159) short +0.073   (no verdict)
+  M with day + box volume dried up +0.097 (n 988, 104/yr, win 55 %) | +0.178 (n 538, 108/yr, win 55 %) | +0.134 (n 168, 91/yr, win 54 %) · 2020-26 +0.168 t +4.06 · long +0.157 (2020-26 +0.197) short +0.066 · T1_V2c +0.105 · TWIN +0.116   PASS
+  M    complement                +0.024 (n 1070, 113/yr, win 51 %) | +0.104 (n 663, 133/yr, win 53 %) | +0.109 (n 201, 109/yr, win 55 %) · 2020-26 +0.105 t +2.89 · long +0.087 (2020-26 +0.133) short +0.018   (no verdict)
+  M with day + both              +0.063 (n 781, 82/yr, win 54 %) | +0.190 (n 368, 74/yr, win 57 %) | +0.047 (n 102, 55/yr, win 51 %) · 2020-26 +0.159 t +3.36 · long +0.146 (2020-26 +0.216) short -0.001 · T1_V3c +0.109 · TWIN +0.116   PASS
+  M    complement                +0.038 (n 1210, 127/yr, win 51 %) | +0.106 (n 740, 148/yr, win 52 %) | +0.119 (n 234, 126/yr, win 54 %) · 2020-26 +0.109 t +3.08 · long +0.102 (2020-26 +0.144) short +0.020   (no verdict)
+  M every break + break-bar vol >= 1.5x box +0.003 (n 3832, 403/yr, win 50 %) | +0.039 (n 2049, 410/yr, win 51 %) | -0.018 (n 672, 363/yr, win 50 %) · 2020-26 +0.025 t +1.21 · long +0.023 (2020-26 +0.030) short -0.000   (no verdict)
+  M    complement                -0.010 (n 2865, 302/yr, win 51 %) | +0.051 (n 1757, 351/yr, win 51 %) | +0.001 (n 618, 334/yr, win 49 %) · 2020-26 +0.038 t +1.70 · long +0.026 (2020-26 +0.054) short -0.007   (no verdict)
+  M every break + box volume dried up +0.007 (n 3451, 363/yr, win 50 %) | +0.049 (n 1726, 345/yr, win 51 %) | +0.021 (n 581, 314/yr, win 51 %) · 2020-26 +0.042 t +1.89 · long +0.031 (2020-26 +0.059) short +0.009   (no verdict)
+  M    complement                +0.002 (n 3508, 369/yr, win 51 %) | +0.013 (n 2091, 418/yr, win 50 %) | -0.016 (n 692, 374/yr, win 49 %) · 2020-26 +0.006 t +0.28 · long +0.012 (2020-26 +0.017) short -0.006   (no verdict)
+  M every break + both           +0.009 (n 2652, 279/yr, win 50 %) | +0.051 (n 1215, 243/yr, win 52 %) | +0.051 (n 363, 196/yr, win 53 %) · 2020-26 +0.051 t +1.98 · long +0.038 (2020-26 +0.079) short +0.009   (no verdict)
+  M    complement                -0.002 (n 3937, 414/yr, win 51 %) | +0.029 (n 2288, 458/yr, win 50 %) | -0.028 (n 776, 419/yr, win 48 %) · 2020-26 +0.014 t +0.73 · long +0.016 (2020-26 +0.022) short -0.007   (no verdict)
+
+3 of 6 cells pass (≈ 0.2 expected by chance)

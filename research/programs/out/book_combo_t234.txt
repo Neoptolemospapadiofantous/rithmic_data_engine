@@ -1,0 +1,30 @@
+T2 — 2020-01 → 2026-11 on 1 NQ ($5 a trade), daily P&L
+book                                    $/yr   max DD losing months worst day
+flags (arm F, ≤2/day)                 +18603    13808           35%     -1890
+ORB15 gap side                        +18470    21588           41%     -4052
+so_cascade                            +29982    24210           36%     -3696
+weak_day_long                         +31159    38255           27%    -21450
+gap_or_retest                         +33502    21734           24%     -5533
+flags + ORB15                         +37074    22083           35%     -5762
+flags + so_cascade + weak_day_long    +79745    36925           29%    -15756
+flags + ORB15 + so_cascade + weak_day_long    +98215    49317           29%    -15756
+flags + ORB15 + so_cascade + weak_day_long + gap_or_retest   +131717    68139           21%    -18611
+
+monthly P&L correlation:
+                       flags (arm F, ≤2/day)  ORB15 gap side  so_cascade  weak_day_long  gap_or_retest
+flags (arm F, ≤2/day)                   1.00            0.42        0.22           0.10           0.31
+ORB15 gap side                          0.42            1.00        0.29           0.06           0.29
+so_cascade                              0.22            0.29        1.00           0.01           0.38
+weak_day_long                           0.10            0.06        0.01           1.00           0.22
+gap_or_retest                           0.31            0.29        0.38           0.22           1.00
+
+T3 — prior-day 10-year yield change vs arm F flags (R per flag by tercile; cuts from 2010-19)
+  yield move helping the flag side   2010-19 low/mid/high +0.208 +0.304 +0.328 (t +0.7) | 2020-26 +0.458 +0.188 +0.226 (t -1.1)
+  |Δ10y| size                        2010-19 low/mid/high +0.297 +0.411 +0.129 (t -1.1) | 2020-26 +0.280 +0.449 +0.211 (t -0.4)
+
+T4 — arm F flags on release days (R per flag)
+  none  2010-19 n 1791 +0.252 | 2020-26 n 1306 +0.364 (vs others -0.060, t +2.2)
+  cpi   2010-19 n   92 -0.049 | 2020-26 n   73 -0.273 (vs others +0.324, t -2.1)
+  ppi   2010-19 n  103 +0.635 | 2020-26 n   77 -0.378 (vs others +0.331, t -2.7)
+  nfp   2010-19 n   88 +1.069 | 2020-26 n   56 +0.698 (vs others +0.281, t +0.9)
+  fomc  2010-19 n   35 -0.672 | 2020-26 n   44 -0.117 (vs others +0.308, t -1.1)

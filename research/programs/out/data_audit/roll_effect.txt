@@ -1,0 +1,3 @@
+all sessions                 | 2010-18 +0.262 R/trade (n 756), +0.0976 R/session | 2019-22 +0.443 R/trade (n 374), +0.1686 R/session | 2023-26 +0.341 R/trade (n 322), +0.1369 R/session
+without post-roll sessions   | 2010-18 +0.254 R/trade (n 736), +0.0937 R/session | 2019-22 +0.464 R/trade (n 369), +0.1767 R/session | 2023-26 +0.341 R/trade (n 315), +0.1359 R/session
+post-roll trades: 32, R/trade +0.245; long 23 / short 9; 2023-26: 20231218 LONG -1.08, 20231218 LONG -1.06, 20240318 LONG -1.06, 20250324 LONG -1.21, 20250324 LONG -1.13, 20250324 LONG -1.08, 20250922 LONG +8.93

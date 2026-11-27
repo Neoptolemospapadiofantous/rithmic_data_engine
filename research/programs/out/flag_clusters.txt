@@ -1,0 +1,44 @@
+trades: discovery 2010-22 2342 (mean +0.142 R), confirmation 2023-26 647 (mean +0.040 R); net R at today's cost
+
+SINGLE FEATURES (discovery mean R · n · t per cell)
+  tf          tf=1m: +0.055 n1325 t+0.7 | tf=2m: +0.257 n562 t+2.1 | tf=3m: +0.358 n244 t+1.9 | tf=4m: +0.163 n134 t+0.7 | tf=5m: +0.089 n77 t+0.3
+  minute      minute low (<33.00): +0.282 n768 t+2.5 | minute mid (33.00-57.00): +0.050 n785 t+0.5 | minute high (≥57.00): +0.099 n789 t+1.0
+  pole_bars   pole_bars low (<12.00): +0.123 n688 t+1.2 | pole_bars mid (12.00-15.00): +0.062 n586 t+0.5 | pole_bars high (≥15.00): +0.199 n1068 t+2.1
+  flag_bars   flag_bars low (<3.00): +0.093 n654 t+0.9 | flag_bars mid (3.00-5.00): +0.193 n694 t+1.7 | flag_bars high (≥5.00): +0.140 n994 t+1.5
+  pole_x_bar  pole_x_bar low (<4.81): +0.138 n779 t+1.5 | pole_x_bar mid (4.81-5.73): +0.022 n780 t+0.2 | pole_x_bar high (≥5.73): +0.267 n783 t+2.3
+  pullback    pullback low (<0.27): +0.219 n778 t+2.0 | pullback mid (0.27-0.36): +0.144 n780 t+1.4 | pullback high (≥0.36): +0.065 n784 t+0.7
+  flag_range  flag_range low (<0.22): +0.199 n777 t+1.8 | flag_range mid (0.22-0.30): +0.181 n780 t+1.7 | flag_range high (≥0.30): +0.048 n785 t+0.5
+  wick        wick low (<0.57): +0.113 n759 t+1.0 | wick mid (0.57-0.68): +0.213 n799 t+2.0 | wick high (≥0.68): +0.099 n784 t+1.0
+  close_pos   close_pos low (<0.67): +0.052 n666 t+0.5 | close_pos mid (0.67-0.86): +0.285 n887 t+2.9 | close_pos high (≥0.86): +0.059 n789 t+0.6
+  pole_up     pole_up low (<0.67): -0.071 n618 t-0.7 | pole_up mid (0.67-0.75): +0.307 n877 t+3.0 | pole_up high (≥0.75): +0.128 n847 t+1.3
+  straight    straight low (<0.64): -0.003 n780 t-0.0 | straight mid (0.64-0.75): +0.161 n781 t+1.5 | straight high (≥0.75): +0.269 n781 t+2.5
+  vwap_dist   vwap_dist low (<1.33): +0.337 n780 t+3.2 | vwap_dist mid (1.33-2.42): +0.065 n781 t+0.7 | vwap_dist high (≥2.42): +0.026 n781 t+0.2
+  risk_x_bar  risk_x_bar low (<0.69): +0.011 n777 t+0.1 | risk_x_bar mid (0.69-0.86): +0.246 n784 t+2.3 | risk_x_bar high (≥0.86): +0.169 n781 t+1.9
+
+815 cells looked at, 741 with ≥ 60 discovery trades. Discovery t distribution: 2 cells t ≥ 3, 68 t ≥ 2, 2 t ≤ −2
+
+TOP 10 DISCOVERY CELLS (2010-22) — the first 5 are the pre-registered candidates
+   1. vwap_dist low (<1.33)                                                  +0.337 R  n 780  t+3.2
+   2. close_pos mid (0.67-0.86) & vwap_dist low (<1.33)                      +0.550 R  n 305  t+3.1
+   3. pole_up mid (0.67-0.75)                                                +0.307 R  n 877  t+3.0
+   4. vwap_dist low (<1.33) & risk_x_bar high (≥0.86)                        +0.494 R  n 247  t+2.9
+   5. flag_bars mid (3.00-5.00) & straight high (≥0.75)                      +0.625 R  n 246  t+2.9
+   6. close_pos mid (0.67-0.86)                                              +0.285 R  n 887  t+2.9
+   7. straight high (≥0.75) & risk_x_bar mid (0.69-0.86)                     +0.594 R  n 261  t+2.8
+   8. tf=2m & risk_x_bar high (≥0.86)                                        +0.578 R  n 181  t+2.8
+   9. close_pos mid (0.67-0.86) & risk_x_bar high (≥0.86)                    +0.480 R  n 261  t+2.8
+  10. wick mid (0.57-0.68) & vwap_dist low (<1.33)                           +0.513 R  n 259  t+2.7
+
+CONFIRMATION 2023-26 (read once) — candidate vs the rest of the flags, same years
+  1. vwap_dist low (<1.33)                                                  in +0.202 R n216 t+1.0 | rest -0.042 R n431 → FAIL
+  2. close_pos mid (0.67-0.86) & vwap_dist low (<1.33)                      in +0.125 R n 85 t+0.4 | rest +0.027 R n562 → FAIL
+  3. pole_up mid (0.67-0.75)                                                in +0.097 R n226 t+0.5 | rest +0.009 R n421 → FAIL
+  4. vwap_dist low (<1.33) & risk_x_bar high (≥0.86)                        in +0.468 R n 54 t+1.3 | rest +0.001 R n593 → FAIL
+  5. flag_bars mid (3.00-5.00) & straight high (≥0.75)                      in -0.372 R n 71 t-1.4 | rest +0.091 R n576 → FAIL
+
+for reference: the BOTTOM 5 discovery cells on confirmation (do the worst stay bad?)
+  pole_bars low (<12.00) & pole_up low (<0.67)                           disc -0.335 t-1.7 | conf +0.129 n22
+  pullback high (≥0.36) & wick low (<0.57)                               disc -0.248 t-1.7 | conf -0.282 n63
+  pole_bars low (<12.00) & close_pos low (<0.67)                         disc -0.312 t-2.0 | conf -0.317 n44
+  pole_bars mid (12.00-15.00) & pole_up low (<0.67)                      disc -0.371 t-2.1 | conf -0.799 n26
+  pole_up low (<0.67) & risk_x_bar low (<0.69)                           disc -0.401 t-2.3 | conf -0.329 n52

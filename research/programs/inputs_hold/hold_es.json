@@ -1,0 +1,35 @@
+{
+ "id": "hold_es",
+ "name": "10:00 hold on ES",
+ "why": "Pre-registered 2026-11-27 (research/preregistered/2026-11-27_hold_h1_bias_es_confirm.md): the ES trade list for the 60-minute-trend confirmation.",
+ "checks": [
+  {
+   "at": "10:00",
+   "when": "!rollwin && ((er(1,45) >= 0.3) * sign(cl(1,1) - cl(1,46)) * ((cl(1,1) - cl(1,46)) * (px - vwap) > 0) * ((cl(1,1) - cl(1,46)) * (px - open) > 0)) != 0",
+   "dir": "((er(1,45) >= 0.3) * sign(cl(1,1) - cl(1,46)) * ((cl(1,1) - cl(1,46)) * (px - vwap) > 0) * ((cl(1,1) - cl(1,46)) * (px - open) > 0))"
+  }
+ ],
+ "symbol": "ES",
+ "confirm": "NQ",
+ "params": {
+  "s": [
+   0.15,
+   0.25
+  ],
+  "b": [
+   0,
+   1
+  ]
+ },
+ "stop": "s*atr",
+ "target": "50",
+ "flat": "15:55",
+ "max_trades": 1,
+ "min_trades": 100,
+ "control_pct": 0.99,
+ "control_seeds": 400,
+ "be_r": "b",
+ "cost": {
+  "ES": 0.1
+ }
+}

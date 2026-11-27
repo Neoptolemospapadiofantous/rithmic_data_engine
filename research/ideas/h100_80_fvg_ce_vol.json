@@ -1,0 +1,30 @@
+{
+ "symbol": "NQ",
+ "confirm": "ES",
+ "to": "2024-12-31",
+ "flat": "15:55",
+ "min_trades": 100,
+ "id": "h100_80_fvg_ce_vol",
+ "name": "Fresh 5m FVG 50 % touch, displacement bar volume >= 1.2x its 20-bar average (v=0 twin) (h100 #80)",
+ "why": "As h100_79, but only gaps made on heavy volume: a displacement on volume is institutional size that missed fills, which is who should be resting orders at the gap's middle. Pre-registered 2026-11-03 (research/preregistered/2026-11-03_h100_vwap_reversal_continuation.md).",
+ "params": {
+  "v": [
+   0,
+   1.2
+  ],
+  "rr": [
+   1,
+   2
+  ]
+ },
+ "scan": {
+  "tf": 1,
+  "from": "09:45",
+  "to": "14:30",
+  "when": "!rollwin && ((hi(5,3) < lo(5,1) && fvgt(5) == lo(5,1) && fvgb(5) == hi(5,3) && lo(1,2) > ((fvgt(5) + fvgb(5))/2) && lo(1,1) <= ((fvgt(5) + fvgb(5))/2) && cl(1,1) > fvgb(5) && (vsum(5,2) - vsum(5,1)) >= v*(vsum(5,22) - vsum(5,2))/20) || (lo(5,3) > hi(5,1) && fvgbs(5) == hi(5,1) && fvgts(5) == lo(5,3) && hi(1,2) < ((fvgts(5) + fvgbs(5))/2) && hi(1,1) >= ((fvgts(5) + fvgbs(5))/2) && cl(1,1) < fvgts(5) && (vsum(5,2) - vsum(5,1)) >= v*(vsum(5,22) - vsum(5,2))/20))",
+  "dir": "(hi(5,3) < lo(5,1) && fvgt(5) == lo(5,1) && fvgb(5) == hi(5,3) && lo(1,2) > ((fvgt(5) + fvgb(5))/2) && lo(1,1) <= ((fvgt(5) + fvgb(5))/2) && cl(1,1) > fvgb(5) && (vsum(5,2) - vsum(5,1)) >= v*(vsum(5,22) - vsum(5,2))/20) - (lo(5,3) > hi(5,1) && fvgbs(5) == hi(5,1) && fvgts(5) == lo(5,3) && hi(1,2) < ((fvgts(5) + fvgbs(5))/2) && hi(1,1) >= ((fvgts(5) + fvgbs(5))/2) && cl(1,1) < fvgts(5) && (vsum(5,2) - vsum(5,1)) >= v*(vsum(5,22) - vsum(5,2))/20)"
+ },
+ "max_trades": 2,
+ "stop": "max(0.05*atr, (hi(5,3) < lo(5,1) && fvgt(5) == lo(5,1) && fvgb(5) == hi(5,3) && lo(1,2) > ((fvgt(5) + fvgb(5))/2) && lo(1,1) <= ((fvgt(5) + fvgb(5))/2) && cl(1,1) > fvgb(5) && (vsum(5,2) - vsum(5,1)) >= v*(vsum(5,22) - vsum(5,2))/20)*(px - fvgb(5) + 0.25) + (lo(5,3) > hi(5,1) && fvgbs(5) == hi(5,1) && fvgts(5) == lo(5,3) && hi(1,2) < ((fvgts(5) + fvgbs(5))/2) && hi(1,1) >= ((fvgts(5) + fvgbs(5))/2) && cl(1,1) < fvgts(5) && (vsum(5,2) - vsum(5,1)) >= v*(vsum(5,22) - vsum(5,2))/20)*(fvgts(5) - px + 0.25))",
+ "target": "rr"
+}

@@ -1,0 +1,10 @@
+    raw pts/trade (no cost): matched +2.49 (1436) · engine-only -4.84 (238)
+1m: research 1452, engine 1674, matched 1436 (98.9 % of research, 85.8 % of engine), same entry price 1436
+    raw pts/trade (no cost): matched +4.18 (985) · engine-only -5.16 (66)
+2m: research 1009, engine 1051, matched 985 (97.6 % of research, 93.7 % of engine), same entry price 984
+    raw pts/trade (no cost): matched +5.36 (639) · engine-only -10.04 (21)
+3m: research 663, engine 660, matched 639 (96.4 % of research, 96.8 % of engine), same entry price 638
+    raw pts/trade (no cost): matched +5.59 (490) · engine-only -12.17 (6)
+4m: research 499, engine 496, matched 490 (98.2 % of research, 98.8 % of engine), same entry price 490
+    raw pts/trade (no cost): matched +4.77 (337) · engine-only -10.08 (3)
+5m: research 350, engine 340, matched 337 (96.3 % of research, 99.1 % of engine), same entry price 337

@@ -1,0 +1,21 @@
+sessions per year on the reported clock (days with a trade) vs real: 212 vs 254
+
+######## edge kept 50 %
+  replica   2019-24  ONE acct (≤4 buys): paid ≤3 mo  34%  none  37%  median first  2.9 mo  net med $  +293 | FIVE: any ≤3 mo  40%  none  13%  net med $ +1479 mean $ +2985  (125 starts)
+  replica   2025-26  ONE acct (≤4 buys): paid ≤3 mo  43%  none  24%  median first  1.9 mo  net med $  +361 | FIVE: any ≤3 mo  43%  none  10%  net med $ +1804 mean $ +3312  (21 starts)
+  calendar  2019-24  ONE acct (≤4 buys): paid ≤3 mo  25%  none  33%  median first  3.4 mo  net med $  +311 | FIVE: any ≤3 mo  29%  none  13%  net med $ +1481 mean $ +3184  (153 starts)
+  calendar  2025-26  ONE acct (≤4 buys): paid ≤3 mo  44%  none  28%  median first  2.6 mo  net med $  +361 | FIVE: any ≤3 mo  44%  none  25%  net med $ +1454 mean $ +2614  (36 starts)
+  lucid50   2019-24  ONE acct (≤4 buys): paid ≤3 mo  24%  none  30%  median first  3.7 mo  net med $  +293 | FIVE: any ≤3 mo  29%  none  12%  net med $ +1522 mean $ +3220  (153 starts)
+  lucid50   2025-26  ONE acct (≤4 buys): paid ≤3 mo  44%  none  28%  median first  2.6 mo  net med $  +361 | FIVE: any ≤3 mo  44%  none  25%  net med $ +1454 mean $ +2622  (36 starts)
+  lucid40   2019-24  ONE acct (≤4 buys): paid ≤3 mo  12%  none  46%  median first  4.5 mo  net med $  +275 | FIVE: any ≤3 mo  18%  none  28%  net med $  +954 mean $ +2443  (153 starts)
+  lucid40   2025-26  ONE acct (≤4 buys): paid ≤3 mo  44%  none  36%  median first  2.4 mo  net med $  +321 | FIVE: any ≤3 mo  44%  none  25%  net med $ +1430 mean $ +2508  (36 starts)
+
+######## edge kept 0 %  (zero-edge control)
+  replica   2019-24  ONE acct (≤4 buys): paid ≤3 mo  22%  none  63%  median first  2.7 mo  net med $  -181 | FIVE: any ≤3 mo  26%  none  43%  net med $   +47 mean $  +778  (125 starts)
+  replica   2025-26  ONE acct (≤4 buys): paid ≤3 mo  29%  none  71%  median first  1.5 mo  net med $  -181 | FIVE: any ≤3 mo  29%  none  71%  net med $  -903 mean $ +1117  (21 starts)
+  calendar  2019-24  ONE acct (≤4 buys): paid ≤3 mo  15%  none  61%  median first  3.3 mo  net med $  -181 | FIVE: any ≤3 mo  16%  none  42%  net med $   +61 mean $  +934  (153 starts)
+  calendar  2025-26  ONE acct (≤4 buys): paid ≤3 mo  22%  none  78%  median first  1.8 mo  net med $  -181 | FIVE: any ≤3 mo  22%  none  78%  net med $  -903 mean $  +938  (36 starts)
+  lucid50   2019-24  ONE acct (≤4 buys): paid ≤3 mo  14%  none  62%  median first  3.4 mo  net med $  -181 | FIVE: any ≤3 mo  16%  none  41%  net med $   +91 mean $  +918  (153 starts)
+  lucid50   2025-26  ONE acct (≤4 buys): paid ≤3 mo  31%  none  69%  median first  2.2 mo  net med $  -181 | FIVE: any ≤3 mo  33%  none  58%  net med $  -745 mean $ +1256  (36 starts)
+  lucid40   2019-24  ONE acct (≤4 buys): paid ≤3 mo   6%  none  71%  median first  4.7 mo  net med $  -181 | FIVE: any ≤3 mo   8%  none  52%  net med $  -677 mean $  +792  (153 starts)
+  lucid40   2025-26  ONE acct (≤4 buys): paid ≤3 mo  31%  none  69%  median first  2.2 mo  net med $  -181 | FIVE: any ≤3 mo  33%  none  58%  net med $  -745 mean $ +1227  (36 starts)

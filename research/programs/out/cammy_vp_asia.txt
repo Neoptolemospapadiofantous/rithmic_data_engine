@@ -1,0 +1,36 @@
+/home/theone/Desktop/rithmic_engine/research/programs/cammy_vp.py:120: RuntimeWarning: All-NaN slice encountered
+  hmax = np.nanmax(swv(hp, 15)[:LEN], axis=1); lmin = np.nanmin(swv(lp, 15)[:LEN], axis=1)
+  ES ASIA: shelf rule skipped 612 touches, passed 64 (cell B/K1/T1, before position limits)
+##### ES ASIA
+  ES ASIA BK1T1: n 64 (4/yr) win 48% net R -0.397 t -2.72 PF 0.48 | avg win +0.77R loss -1.49R | -0.05 pts/trade | eras -0.966 / +0.054 / -0.480
+      shifted levels net R -0.670 (n 256); real − shifted per session +0.0157 R, p 0.0000
+  ES ASIA BK1T2: n 60 (4/yr) win 45% net R -0.313 t -1.67 PF 0.60 | avg win +1.05R loss -1.43R | +0.53 pts/trade | eras -0.835 / +0.186 / -0.420
+      shifted levels net R -0.698 (n 251); real − shifted per session +0.0179 R, p 0.0000
+  ES ASIA BK2T1: n 52 (3/yr) win 23% net R -0.957 t -7.07 PF 0.15 | avg win +0.74R loss -1.46R | -2.11 pts/trade | eras -1.235 / -0.512 / -1.233
+      shifted levels net R -0.753 (n 162); real − shifted per session +0.0029 R, p 0.2162
+  ES ASIA BK2T2: n 50 (3/yr) win 18% net R -1.019 t -7.07 PF 0.13 | avg win +0.86R loss -1.43R | -2.26 pts/trade | eras -1.296 / -0.577 / -1.233
+      shifted levels net R -0.816 (n 158); real − shifted per session +0.0035 R, p 0.1975
+  ('A', 'K1', 'T1'): n 1
+  ('A', 'K1', 'T2'): n 1
+  ('A', 'K2', 'T1'): n 1
+  ('A', 'K2', 'T2'): n 1
+  NQ ASIA: shelf rule skipped 566 touches, passed 46 (cell B/K1/T1, before position limits)
+##### NQ ASIA
+  NQ ASIA BK1T1: n 46 (3/yr) win 48% net R -0.313 t -1.94 PF 0.55 | avg win +0.80R loss -1.33R | -1.62 pts/trade | eras -0.668 / +0.183 / -0.650
+  NQ ASIA BK1T2: n 45 (3/yr) win 44% net R -0.369 t -1.99 PF 0.50 | avg win +0.82R loss -1.32R | -2.45 pts/trade | eras -0.729 / +0.109 / -0.606
+  NQ ASIA BK2T1: n 50 (3/yr) win 42% net R -0.498 t -3.22 PF 0.38 | avg win +0.72R loss -1.38R | -2.78 pts/trade | eras -0.738 / -0.364 / -0.196
+  NQ ASIA BK2T2: n 49 (3/yr) win 39% net R -0.413 t -2.18 PF 0.47 | avg win +0.96R loss -1.28R | -2.85 pts/trade | eras -0.614 / -0.185 / -0.424
+  ('A', 'K1', 'T1'): n 2
+  ('A', 'K1', 'T2'): n 2
+  ('A', 'K2', 'T1'): n 1
+  ('A', 'K2', 'T2'): n 1
+
+VERDICT ASIA (ES decides; NQ 2019-26 confirms)
+  BK1T1: FAIL (eras [np.float64(-0.966), np.float64(0.054), np.float64(-0.48)], t -2.72, PF 0.48, 4/yr, control p 0.0000, NQ 2019-26 -0.085)
+  BK1T2: FAIL (eras [np.float64(-0.835), np.float64(0.186), np.float64(-0.42)], t -1.67, PF 0.60, 4/yr, control p 0.0000, NQ 2019-26 -0.129)
+  BK2T1: FAIL (eras [np.float64(-1.235), np.float64(-0.512), np.float64(-1.233)], t -7.07, PF 0.15, 3/yr, control p 0.2162, NQ 2019-26 -0.310)
+  BK2T2: FAIL (eras [np.float64(-1.296), np.float64(-0.577), np.float64(-1.233)], t -7.07, PF 0.13, 3/yr, control p 0.1975, NQ 2019-26 -0.262)
+  AK1T1: too few trades
+  AK1T2: too few trades
+  AK2T1: too few trades
+  AK2T2: too few trades

@@ -1,0 +1,161 @@
+account_distributions.py — research/preregistered/2026-11-10_account_distributions.md. Research only.
+
+filled bars: 4115 sessions 20100702 → 20261105; ANOW 470 pts; flags 3178, weak-day 393, cascade 2324
+check (3, 1, 3) frame S: max |closed − book()| = 0.000000 $; worst-open mean diff +0.70 $ (cost charged from the entry minute here)
+check (3, 1, 3) frame U: max |closed − book()| = 0.000000 $; worst-open mean diff +0.68 $ (cost charged from the entry minute here)
+check (2, 1, 2) frame S: max |closed − book()| = 0.000000 $; worst-open mean diff +0.51 $ (cost charged from the entry minute here)
+check (2, 1, 2) frame U: max |closed − book()| = 0.000000 $; worst-open mean diff +0.49 $ (cost charged from the entry minute here)
+check sims vs abk_corrected_launch (2020-26 single path): Lucid evals/payouts 78/21 vs 78/21; ETF 24/20 vs 24/20
+
+== 1. FRESH STARTS (a new trader every 5 sessions; Lucid default product 40 % / 3 days $80.50, live account modelled LV1; ETF real rules)
+-- frame S, $2.50 per MNQ, horizon 252 sessions  ← HEADLINE
+2010-19 Lucid 3/1/3                          n 425 | net$ 5/25/50/75/95:   -1368    -966    +110   +4192  +10770 | P(net>0)  50% | %months paid med   7 mean   9 | no payout  50% | evals 12.4 | 1st payout med 252 sess
+2010-19 ETF 2/1/2                            n 425 | net$ 5/25/50/75/95:   -5640   -4425   -1072   +2678   +4066 | P(net>0)  43% | %months paid med  15 mean  12 | no payout  26% | evals  8.0 | 1st payout med 147 sess
+2010-19 BOTH                                 n 425 | net$ 5/25/50/75/95:   -6531   -4508    -626   +4848  +13981 | P(net>0)  48% | %months paid med  15 mean  18 | no payout  18% | evals 20.4 | 1st payout med 124 sess
+2020-26 Lucid 3/1/3                          n 298 | net$ 5/25/50/75/95:   -1208    -886   +1076   +6455  +10076 | P(net>0)  60% | %months paid med   8 mean  14 | no payout  40% | evals 10.2 | 1st payout med 212 sess
+2020-26 ETF 2/1/2                            n 298 | net$ 5/25/50/75/95:   -7042   -4724   -1037   +3285   +5632 | P(net>0)  44% | %months paid med  15 mean  13 | no payout  31% | evals  8.8 | 1st payout med 180 sess
+2020-26 BOTH                                 n 298 | net$ 5/25/50/75/95:   -8237   -5646   +1270   +8009  +13794 | P(net>0)  55% | %months paid med  23 mean  23 | no payout  31% | evals 19.0 | 1st payout med 179 sess
+recent 2024-26 Lucid 3/1/3                   n  95 | net$ 5/25/50/75/95:   +1188   +4514   +6395   +9914  +16798 | P(net>0) 100% | %months paid med  25 mean  29 | no payout   0% | evals  7.8 | 1st payout med 129 sess
+recent 2024-26 ETF 2/1/2                     n  95 | net$ 5/25/50/75/95:   -1527   +1101   +3632   +4938   +6066 | P(net>0)  84% | %months paid med  23 mean  21 | no payout   2% | evals  3.4 | 1st payout med 90 sess
+recent 2024-26 BOTH                          n  95 | net$ 5/25/50/75/95:      +8   +5616   +9680  +13131  +21814 | P(net>0)  95% | %months paid med  38 mean  39 | no payout   0% | evals 11.2 | 1st payout med 81 sess
+-- frame S, $2.50 per MNQ, horizon 126 sessions
+2010-19 Lucid 3/1/3                          n 450 | net$ 5/25/50/75/95:    -966    -724    -483   +1236   +5239 | P(net>0)  31% | %months paid med   0 mean   7 | no payout  69% | evals  7.1 | 1st payout med >126 sess
+2010-19 ETF 2/1/2                            n 450 | net$ 5/25/50/75/95:   -3558   -2950   -1996     +35   +2316 | P(net>0)  26% | %months paid med   0 mean   8 | no payout  57% | evals  5.5 | 1st payout med >126 sess
+2010-19 BOTH                                 n 450 | net$ 5/25/50/75/95:   -4180   -3591   -2037   +1372   +5896 | P(net>0)  31% | %months paid med  13 mean  12 | no payout  50% | evals 12.6 | 1st payout med 125 sess
+2020-26 Lucid 3/1/3                          n 323 | net$ 5/25/50/75/95:    -877    -564    -402   +1398   +6958 | P(net>0)  28% | %months paid med   0 mean  10 | no payout  72% | evals  5.9 | 1st payout med >126 sess
+2020-26 ETF 2/1/2                            n 323 | net$ 5/25/50/75/95:   -4243   -3124   -2256     +35   +2281 | P(net>0)  27% | %months paid med   0 mean   7 | no payout  63% | evals  5.9 | 1st payout med >126 sess
+2020-26 BOTH                                 n 323 | net$ 5/25/50/75/95:   -5042   -3540   -2820   +1644   +8016 | P(net>0)  32% | %months paid med   0 mean  14 | no payout  62% | evals 11.7 | 1st payout med >126 sess
+recent 2024-26 Lucid 3/1/3                   n 120 | net$ 5/25/50/75/95:    -644    -483    -121   +5078   +7125 | P(net>0)  49% | %months paid med   0 mean  18 | no payout  51% | evals  4.6 | 1st payout med >126 sess
+recent 2024-26 ETF 2/1/2                     n 120 | net$ 5/25/50/75/95:   -2603   -1822     +35    +816   +2316 | P(net>0)  56% | %months paid med  14 mean  13 | no payout  35% | evals  3.3 | 1st payout med 90 sess
+recent 2024-26 BOTH                          n 120 | net$ 5/25/50/75/95:   -3061   -2386   +1604   +5714   +9276 | P(net>0)  57% | %months paid med  15 mean  24 | no payout  35% | evals  7.9 | 1st payout med 82 sess
+-- frame U, $2.50 per MNQ, horizon 252 sessions
+2010-19 Lucid 3/1/3                          n 425 | net$ 5/25/50/75/95:    -161    -161     -80     -80   +1720 | P(net>0)   7% | %months paid med   0 mean   1 | no payout  93% | evals  1.5 | 1st payout med >252 sess
+2010-19 ETF 2/1/2                            n 425 | net$ 5/25/50/75/95:    -781    -347    -347    -347    -282 | P(net>0)   1% | %months paid med   0 mean   0 | no payout  94% | evals  1.1 | 1st payout med >252 sess
+2010-19 BOTH                                 n 425 | net$ 5/25/50/75/95:    -926    -508    -428    -428   +1437 | P(net>0)   7% | %months paid med   0 mean   1 | no payout  93% | evals  2.6 | 1st payout med >252 sess
+2020-26 Lucid 3/1/3                          n 298 | net$ 5/25/50/75/95:    -805    -644   +1236   +8195  +12732 | P(net>0)  53% | %months paid med   8 mean  13 | no payout  47% | evals  6.7 | 1st payout med 239 sess
+2020-26 ETF 2/1/2                            n 298 | net$ 5/25/50/75/95:   -2395   -1475    -312   +3033   +6066 | P(net>0)  47% | %months paid med   8 mean  12 | no payout  32% | evals  3.5 | 1st payout med 178 sess
+2020-26 BOTH                                 n 298 | net$ 5/25/50/75/95:   -3039   -1958   +1268  +10136  +14844 | P(net>0)  54% | %months paid med  15 mean  20 | no payout  29% | evals 10.2 | 1st payout med 160 sess
+recent 2024-26 Lucid 3/1/3                   n  95 | net$ 5/25/50/75/95:    -724   +1236   +6798   +8517   +8678 | P(net>0)  83% | %months paid med  31 mean  19 | no payout  17% | evals  6.6 | 1st payout med 138 sess
+recent 2024-26 ETF 2/1/2                     n  95 | net$ 5/25/50/75/95:   -2083    -399   +2316   +5643   +6066 | P(net>0)  74% | %months paid med  17 mean  18 | no payout  15% | evals  2.3 | 1st payout med 105 sess
+recent 2024-26 BOTH                          n  95 | net$ 5/25/50/75/95:   -2808    +874  +10077  +12342  +14664 | P(net>0)  77% | %months paid med  38 mean  31 | no payout  13% | evals  8.9 | 1st payout med 98 sess
+-- frame U, $2.50 per MNQ, horizon 126 sessions
+2010-19 Lucid 3/1/3                          n 450 | net$ 5/25/50/75/95:    -161     -80     -80     -80     -80 | P(net>0)   0% | %months paid med   0 mean   0 | no payout 100% | evals  1.2 | 1st payout med >126 sess
+2010-19 ETF 2/1/2                            n 450 | net$ 5/25/50/75/95:    -434    -347    -347    -347    -347 | P(net>0)   0% | %months paid med   0 mean   0 | no payout 100% | evals  1.0 | 1st payout med >126 sess
+2010-19 BOTH                                 n 450 | net$ 5/25/50/75/95:    -514    -428    -428    -428    -428 | P(net>0)   0% | %months paid med   0 mean   0 | no payout 100% | evals  2.2 | 1st payout med >126 sess
+2020-26 Lucid 3/1/3                          n 323 | net$ 5/25/50/75/95:    -564    -402    -322   +1398   +6795 | P(net>0)  26% | %months paid med   0 mean   7 | no payout  74% | evals  3.9 | 1st payout med >126 sess
+2020-26 ETF 2/1/2                            n 323 | net$ 5/25/50/75/95:   -2681   -1215    -781    +122   +2281 | P(net>0)  29% | %months paid med   0 mean   7 | no payout  63% | evals  2.7 | 1st payout med >126 sess
+2020-26 BOTH                                 n 323 | net$ 5/25/50/75/95:   -3157   -1537   -1022    +762   +7421 | P(net>0)  31% | %months paid med   0 mean  12 | no payout  59% | evals  6.7 | 1st payout med >126 sess
+recent 2024-26 Lucid 3/1/3                   n 120 | net$ 5/25/50/75/95:    -724    -322    -242   +3198   +7039 | P(net>0)  43% | %months paid med   0 mean  11 | no payout  57% | evals  4.0 | 1st payout med >126 sess
+recent 2024-26 ETF 2/1/2                     n 120 | net$ 5/25/50/75/95:   -2950   -1302     +50    +816   +2316 | P(net>0)  50% | %months paid med  14 mean  11 | no payout  44% | evals  2.5 | 1st payout med 107 sess
+recent 2024-26 BOTH                          n 120 | net$ 5/25/50/75/95:   -3674   -1413    +228   +3970   +7636 | P(net>0)  56% | %months paid med  14 mean  18 | no payout  42% | evals  6.5 | 1st payout med 99 sess
+-- frame S, $5.00 per MNQ, horizon 252 sessions
+2010-19 Lucid 3/1/3                          n 425 | net$ 5/25/50/75/95:   -1690   -1288    +270   +2714   +9657 | P(net>0)  52% | %months paid med   8 mean   8 | no payout  48% | evals 14.2 | 1st payout med 229 sess
+2010-19 ETF 2/1/2                            n 425 | net$ 5/25/50/75/95:   -5900   -5293   -1150   +2678   +4066 | P(net>0)  40% | %months paid med  15 mean  11 | no payout  35% | evals  8.7 | 1st payout med 168 sess
+2010-19 BOTH                                 n 425 | net$ 5/25/50/75/95:   -7386   -6185    -477   +4767  +10515 | P(net>0)  48% | %months paid med  15 mean  17 | no payout  26% | evals 22.9 | 1st payout med 139 sess
+2020-26 Lucid 3/1/3                          n 298 | net$ 5/25/50/75/95:   -1368   -1046    -604   +4836   +8598 | P(net>0)  48% | %months paid med   0 mean  12 | no payout  52% | evals 10.6 | 1st payout med >252 sess
+2020-26 ETF 2/1/2                            n 298 | net$ 5/25/50/75/95:   -7302   -5171    -590   +3105   +5632 | P(net>0)  45% | %months paid med  15 mean  13 | no payout  31% | evals  9.3 | 1st payout med 170 sess
+2020-26 BOTH                                 n 298 | net$ 5/25/50/75/95:   -8738   -6073    +929   +7722  +12983 | P(net>0)  52% | %months paid med  20 mean  21 | no payout  30% | evals 19.9 | 1st payout med 166 sess
+recent 2024-26 Lucid 3/1/3                   n  95 | net$ 5/25/50/75/95:    +600   +2956   +3117   +8316  +17668 | P(net>0)  95% | %months paid med  15 mean  22 | no payout   5% | evals  6.9 | 1st payout med 134 sess
+recent 2024-26 ETF 2/1/2                     n  95 | net$ 5/25/50/75/95:     -43   +1708   +3372   +4938   +6066 | P(net>0)  95% | %months paid med  23 mean  24 | no payout   0% | evals  3.3 | 1st payout med 86 sess
+recent 2024-26 BOTH                          n  95 | net$ 5/25/50/75/95:    +991   +5704   +7974  +11057  +22892 | P(net>0)  96% | %months paid med  38 mean  37 | no payout   0% | evals 10.2 | 1st payout med 80 sess
+-- frame S, $5.00 per MNQ, horizon 126 sessions
+2010-19 Lucid 3/1/3                          n 450 | net$ 5/25/50/75/95:   -1046    -805    -483   +1236   +5078 | P(net>0)  31% | %months paid med   0 mean   7 | no payout  69% | evals  7.7 | 1st payout med >126 sess
+2010-19 ETF 2/1/2                            n 450 | net$ 5/25/50/75/95:   -3558   -2950   -2343    -225   +1747 | P(net>0)  24% | %months paid med   0 mean   7 | no payout  61% | evals  5.8 | 1st payout med >126 sess
+2010-19 BOTH                                 n 450 | net$ 5/25/50/75/95:   -4263   -3766   -2705   +1019   +5650 | P(net>0)  30% | %months paid med   0 mean  11 | no payout  54% | evals 13.5 | 1st payout med >126 sess
+2020-26 Lucid 3/1/3                          n 323 | net$ 5/25/50/75/95:    -886    -644    -483   +1076   +6878 | P(net>0)  25% | %months paid med   0 mean   9 | no payout  75% | evals  6.1 | 1st payout med >126 sess
+2020-26 ETF 2/1/2                            n 323 | net$ 5/25/50/75/95:   -4590   -3211   -2343     +35   +1960 | P(net>0)  27% | %months paid med   0 mean   7 | no payout  61% | evals  6.2 | 1st payout med >126 sess
+2020-26 BOTH                                 n 323 | net$ 5/25/50/75/95:   -5141   -3700   -2826   +1644   +7936 | P(net>0)  30% | %months paid med   0 mean  13 | no payout  59% | evals 12.3 | 1st payout med >126 sess
+recent 2024-26 Lucid 3/1/3                   n 120 | net$ 5/25/50/75/95:    -805    -483    -121   +3808   +6967 | P(net>0)  48% | %months paid med   0 mean  16 | no payout  52% | evals  4.8 | 1st payout med >126 sess
+recent 2024-26 ETF 2/1/2                     n 120 | net$ 5/25/50/75/95:   -2603   -1562     +35    +816   +2316 | P(net>0)  57% | %months paid med  14 mean  14 | no payout  27% | evals  3.3 | 1st payout med 87 sess
+recent 2024-26 BOTH                          n 120 | net$ 5/25/50/75/95:   -3328   -2045   +1750   +5032   +9312 | P(net>0)  58% | %months paid med  23 mean  24 | no payout  27% | evals  8.1 | 1st payout med 80 sess
+-- frame U, $5.00 per MNQ, horizon 252 sessions
+2010-19 Lucid 3/1/3                          n 425 | net$ 5/25/50/75/95:    -322    -242    -161    -161     -80 | P(net>0)   0% | %months paid med   0 mean   0 | no payout 100% | evals  2.3 | 1st payout med >252 sess
+2010-19 ETF 2/1/2                            n 425 | net$ 5/25/50/75/95:    -781    -694    -694    -347    -347 | P(net>0)   0% | %months paid med   0 mean   0 | no payout 100% | evals  1.7 | 1st payout med >252 sess
+2010-19 BOTH                                 n 425 | net$ 5/25/50/75/95:   -1103    -936    -855    -508    -428 | P(net>0)   0% | %months paid med   0 mean   0 | no payout 100% | evals  4.0 | 1st payout med >252 sess
+2020-26 Lucid 3/1/3                          n 298 | net$ 5/25/50/75/95:    -966    -724    -483   +5078   +9232 | P(net>0)  42% | %months paid med   0 mean  11 | no payout  58% | evals  7.0 | 1st payout med >252 sess
+2020-26 ETF 2/1/2                            n 298 | net$ 5/25/50/75/95:   -2690   -1800    -746   +1969   +5784 | P(net>0)  42% | %months paid med   8 mean  11 | no payout  35% | evals  4.0 | 1st payout med 193 sess
+2020-26 BOTH                                 n 298 | net$ 5/25/50/75/95:   -3600   -2286    -419   +6620  +13499 | P(net>0)  49% | %months paid med   8 mean  17 | no payout  32% | evals 11.0 | 1st payout med 181 sess
+recent 2024-26 Lucid 3/1/3                   n  95 | net$ 5/25/50/75/95:    -724    -483   +1317   +6677   +8598 | P(net>0)  60% | %months paid med   8 mean  14 | no payout  40% | evals  6.0 | 1st payout med 205 sess
+recent 2024-26 ETF 2/1/2                     n  95 | net$ 5/25/50/75/95:   -2170   -1804   +1882   +5468   +6066 | P(net>0)  65% | %months paid med  15 mean  16 | no payout  23% | evals  2.8 | 1st payout med 138 sess
+recent 2024-26 BOTH                          n  95 | net$ 5/25/50/75/95:   -2808    -927   +5316   +8940  +14662 | P(net>0)  67% | %months paid med  23 mean  23 | no payout  18% | evals  8.8 | 1st payout med 123 sess
+-- frame U, $5.00 per MNQ, horizon 126 sessions
+2010-19 Lucid 3/1/3                          n 450 | net$ 5/25/50/75/95:    -161    -161     -80     -80     -80 | P(net>0)   0% | %months paid med   0 mean   0 | no payout 100% | evals  1.5 | 1st payout med >126 sess
+2010-19 ETF 2/1/2                            n 450 | net$ 5/25/50/75/95:    -694    -347    -347    -347    -347 | P(net>0)   0% | %months paid med   0 mean   0 | no payout 100% | evals  1.1 | 1st payout med >126 sess
+2010-19 BOTH                                 n 450 | net$ 5/25/50/75/95:    -855    -508    -428    -428    -428 | P(net>0)   0% | %months paid med   0 mean   0 | no payout 100% | evals  2.7 | 1st payout med >126 sess
+2020-26 Lucid 3/1/3                          n 323 | net$ 5/25/50/75/95:    -564    -402    -322    -161   +5239 | P(net>0)  21% | %months paid med   0 mean   6 | no payout  79% | evals  4.2 | 1st payout med >126 sess
+2020-26 ETF 2/1/2                            n 323 | net$ 5/25/50/75/95:   -2924   -1215    -922    -225    +816 | P(net>0)  24% | %months paid med   0 mean   5 | no payout  67% | evals  3.0 | 1st payout med >126 sess
+2020-26 BOTH                                 n 323 | net$ 5/25/50/75/95:   -3190   -1630   -1184    +228   +5707 | P(net>0)  28% | %months paid med   0 mean   9 | no payout  63% | evals  7.2 | 1st payout med >126 sess
+recent 2024-26 Lucid 3/1/3                   n 120 | net$ 5/25/50/75/95:    -729    -322    -242   +1478   +5239 | P(net>0)  34% | %months paid med   0 mean   8 | no payout  66% | evals  4.2 | 1st payout med >126 sess
+recent 2024-26 ETF 2/1/2                     n 120 | net$ 5/25/50/75/95:   -3297   -1562    -781    +816   +2311 | P(net>0)  42% | %months paid med   0 mean   8 | no payout  53% | evals  2.9 | 1st payout med >126 sess
+recent 2024-26 BOTH                          n 120 | net$ 5/25/50/75/95:   -4022   -1564    -467   +2052   +5755 | P(net>0)  46% | %months paid med  14 mean  13 | no payout  49% | evals  7.1 | 1st payout med 124 sess
+
+-- rule / live-treatment variants, frame S, $2.50, 252 sessions (Lucid 3/1/3 and BOTH)
+[add-on 50 % / 2 days $] 2020-26 Lucid 3/1/3 n 298 | net$ 5/25/50/75/95:   -1716   -1264   +4091   +8436  +16668 | P(net>0)  60% | %months paid med  23 mean  21 | no payout  40% | evals 11.7 | 1st payout med 201 sess
+[add-on 50 % / 2 days $] 2020-26 BOTH        n 298 | net$ 5/25/50/75/95:   -8645   -6001   +2757  +10621  +21612 | P(net>0)  58% | %months paid med  23 mean  27 | no payout  26% | evals 20.5 | 1st payout med 163 sess
+[add-on 50 % / 2 days $] recent  Lucid 3/1/3 n  95 | net$ 5/25/50/75/95:   +2697   +6478   +8548  +13061  +21637 | P(net>0) 100% | %months paid med  38 mean  40 | no payout   0% | evals  6.7 | 1st payout med 85 sess
+[add-on 50 % / 2 days $] recent  BOTH        n  95 | net$ 5/25/50/75/95:   +1413   +9469  +12090  +17472  +28303 | P(net>0)  99% | %months paid med  46 mean  48 | no payout   0% | evals 10.1 | 1st payout med 79 sess
+[LV0: live income zero] 2020-26 Lucid 3/1/3  n 298 | net$ 5/25/50/75/95:   -1208    -886   +1076   +6455   +9995 | P(net>0)  60% | %months paid med   8 mean  14 | no payout  40% | evals 10.1 | 1st payout med 212 sess
+[LV0: live income zero] 2020-26 BOTH         n 298 | net$ 5/25/50/75/95:   -8237   -5646   +1270   +8009  +13794 | P(net>0)  55% | %months paid med  23 mean  22 | no payout  31% | evals 18.9 | 1st payout med 179 sess
+[LV0: live income zero] recent  Lucid 3/1/3  n  95 | net$ 5/25/50/75/95:   +1188   +4514   +6395   +8758  +10341 | P(net>0) 100% | %months paid med  25 mean  26 | no payout   0% | evals  7.6 | 1st payout med 129 sess
+[LV0: live income zero] recent  BOTH         n  95 | net$ 5/25/50/75/95:      +8   +5616   +9680  +13131  +15192 | P(net>0)  95% | %months paid med  38 mean  38 | no payout   0% | evals 11.0 | 1st payout med 81 sess
+[LVC: new evaluation af] 2020-26 Lucid 3/1/3 n 298 | net$ 5/25/50/75/95:   -1208    -886   +1076   +6455  +10076 | P(net>0)  60% | %months paid med   8 mean  14 | no payout  40% | evals 10.0 | 1st payout med 212 sess
+[LVC: new evaluation af] 2020-26 BOTH        n 298 | net$ 5/25/50/75/95:   -8237   -5646   +1270   +8035  +13794 | P(net>0)  55% | %months paid med  23 mean  23 | no payout  31% | evals 18.8 | 1st payout med 179 sess
+[LVC: new evaluation af] recent  Lucid 3/1/3 n  95 | net$ 5/25/50/75/95:   +1188   +4514   +6395   +9914  +12222 | P(net>0) 100% | %months paid med  25 mean  28 | no payout   0% | evals  7.9 | 1st payout med 129 sess
+[LVC: new evaluation af] recent  BOTH        n  95 | net$ 5/25/50/75/95:      +8   +5616   +9680  +13131  +18288 | P(net>0)  95% | %months paid med  38 mean  39 | no payout   0% | evals 11.3 | 1st payout med 81 sess
+[fee stress $150 per ev] 2020-26 Lucid 3/1/3 n 298 | net$ 5/25/50/75/95:   -2250   -1650    +450   +5812   +9450 | P(net>0)  57% | %months paid med   8 mean  14 | no payout  40% | evals 10.2 | 1st payout med 212 sess
+[fee stress $150 per ev] 2020-26 BOTH        n 298 | net$ 5/25/50/75/95:   -9279   -6549    +706   +7450  +13201 | P(net>0)  52% | %months paid med  23 mean  23 | no payout  31% | evals 19.0 | 1st payout med 179 sess
+[fee stress $150 per ev] recent  Lucid 3/1/3 n  95 | net$ 5/25/50/75/95:    +660   +3750   +5700   +9173  +16451 | P(net>0) 100% | %months paid med  25 mean  29 | no payout   0% | evals  7.8 | 1st payout med 129 sess
+[fee stress $150 per ev] recent  BOTH        n  95 | net$ 5/25/50/75/95:    -484   +4851   +9072  +12691  +21467 | P(net>0)  94% | %months paid med  38 mean  39 | no payout   0% | evals 11.2 | 1st payout med 81 sess
+(elapsed 30s)
+
+== 2. STEADY STATE — block bootstrap (20-session blocks, 500 paths × 5 years per period), frame S, $2.50
+2010-19 Lucid 3/1/3                          % months paid 5/50/95:   3  17  30 | net $/yr 5/50/95:     +50   +3483   +8469 | P(net>0)  95%
+2010-19 ETF 2/1/2                            % months paid 5/50/95:  15  25  30 | net $/yr 5/50/95:    +365   +4884   +6765 | P(net>0)  96%
+2010-19 BOTH                                 % months paid 5/50/95:  20  35  48 | net $/yr 5/50/95:   +1866   +8532  +14082 | P(net>0)  98%
+2020-26 Lucid 3/1/3                          % months paid 5/50/95:   7  18  32 | net $/yr 5/50/95:    +774   +4084   +8326 | P(net>0)  98%
+2020-26 ETF 2/1/2                            % months paid 5/50/95:  18  27  32 | net $/yr 5/50/95:   +1999   +5614   +7213 | P(net>0)  99%
+2020-26 BOTH                                 % months paid 5/50/95:  25  38  50 | net $/yr 5/50/95:   +4028   +9622  +14797 | P(net>0) 100%
+recent 2024-26 Lucid 3/1/3                   % months paid 5/50/95:  10  25  40 | net $/yr 5/50/95:   +1681   +6354  +11540 | P(net>0)  99%
+recent 2024-26 ETF 2/1/2                     % months paid 5/50/95:  22  28  33 | net $/yr 5/50/95:   +4070   +6326   +7616 | P(net>0) 100%
+recent 2024-26 BOTH                          % months paid 5/50/95:  32  45  57 | net $/yr 5/50/95:   +6816  +12530  +19011 | P(net>0) 100%
+[LV0 live income zero] 2020-26 Lucid 3/1/3   % months paid 5/50/95:   7  14  27 | net $/yr 5/50/95:    +815   +2943   +6368 | P(net>0)  98%
+[LV0 live income zero] recent  Lucid 3/1/3   % months paid 5/50/95:   5  15  32 | net $/yr 5/50/95:   +1461   +3471   +7358 | P(net>0)  99%
+[add-on 50 % / 2 days] 2020-26 Lucid 3/1/3   % months paid 5/50/95:  10  25  38 | net $/yr 5/50/95:   +1558   +5572  +10743 | P(net>0)  99%
+[add-on 50 % / 2 days] recent  Lucid 3/1/3   % months paid 5/50/95:  18  32  47 | net $/yr 5/50/95:   +3896   +8295  +13657 | P(net>0) 100%
+(elapsed 36s)
+
+== 3. DECISIONS — paired on the same fresh starts (252 sessions; 90 % CI by block bootstrap over starts) and the same bootstrap paths; frame S, $2.50
+-- baseline = Lucid 3/1/3 alone
+(a) R4 one position at a time [Lucid]    2020-26: Δnet  +3015 [ +1170, +4907] ΔP(net>0)  +14pp [  -1, +29] (var med  +4917, P  74%) | recent : Δnet  +5788 [ +3570, +8023] ΔP(net>0)   +0pp [  +0,  +0] (var med +10398, P 100%) | bootstrap 2020-26 Δnet$/yr 5/50/95  -2622  +1009  +5186 → no detectable difference
+(a) R4 one position at a time [both]     2020-26: Δnet  +4062 [ +1414, +6642] ΔP(net>0)   +7pp [ -10, +22] (var med  +4703, P  61%) | recent : Δnet  +7680 [ +3877,+11489] ΔP(net>0)   +5pp [  +0, +11] (var med +16323, P 100%) | bootstrap 2020-26 Δnet$/yr 5/50/95  -2636  +3134  +8414 → no detectable difference
+(b) account flatten −800 [Lucid]         2020-26: Δnet   -977 [ -2520,  +119] ΔP(net>0)   +2pp [  -0,  +4] (var med   +914, P  62%) | recent : Δnet  -4251 [ -7201, -1275] ΔP(net>0)   -1pp [  -2,  +0] (var med  +1317, P  99%) | bootstrap 2020-26 Δnet$/yr 5/50/95  -4119   -961  +1801 → no detectable difference
+(b) account flatten −800 [both]          2020-26: Δnet    +83 [ -2150, +2089] ΔP(net>0)   +4pp [  -6, +14] (var med  +1942, P  59%) | recent : Δnet  -3868 [ -7246,  -525] ΔP(net>0)   +3pp [  +0,  +6] (var med  +5852, P  98%) | bootstrap 2020-26 Δnet$/yr 5/50/95  -4135   -907  +2526 → no detectable difference
+(b) account flatten −1,000 [Lucid]       2020-26: Δnet   -347 [  -650,   -92] ΔP(net>0)   -5pp [ -15,  +2] (var med   +914, P  55%) | recent : Δnet   -683 [ -1227,  -125] ΔP(net>0)   +0pp [  +0,  +0] (var med  +4595, P 100%) | bootstrap 2020-26 Δnet$/yr 5/50/95  -2188    +16  +2189 → no detectable difference
+(b) account flatten −1,000 [both]        2020-26: Δnet  +1088 [  -134, +2260] ΔP(net>0)   +9pp [  +2, +16] (var med  +1861, P  63%) | recent : Δnet   -236 [ -1091,  +612] ΔP(net>0)   +5pp [  +0, +11] (var med  +8308, P 100%) | bootstrap 2020-26 Δnet$/yr 5/50/95  -2338   +110  +2922 → no detectable difference
+(b) account flatten −1,500 [Lucid]       2020-26: Δnet  -1070 [ -2477,   -41] ΔP(net>0)   -5pp [ -13,  +0] (var med   +995, P  55%) | recent : Δnet  -3330 [ -5677,  -960] ΔP(net>0)  -16pp [ -32,  +0] (var med  +3036, P  84%) | bootstrap 2020-26 Δnet$/yr 5/50/95  -1632    -16  +1432 → no detectable difference
+(b) account flatten −1,500 [both]        2020-26: Δnet  -1037 [ -2497,    +2] ΔP(net>0)   -1pp [  -2,  +0] (var med  +1270, P  54%) | recent : Δnet  -3330 [ -5732,  -960] ΔP(net>0)   -2pp [  -4,  +0] (var med  +6043, P  93%) | bootstrap 2020-26 Δnet$/yr 5/50/95  -1990    -16  +1437 → no detectable difference
+(b) deployed per-leg flattens [Lucid]    2020-26: Δnet     -9 [   -26,    +1] ΔP(net>0)   +0pp [  +0,  +0] (var med  +1076, P  60%) | recent : Δnet     +0 [    +0,    +0] ΔP(net>0)   +0pp [  +0,  +0] (var med  +6395, P 100%) | bootstrap 2020-26 Δnet$/yr 5/50/95   -360     +0   +547 → no detectable difference
+(b) deployed per-leg flattens [both]     2020-26: Δnet     -4 [   -21,    +8] ΔP(net>0)   -0pp [  -1,  +0] (var med  +1314, P  54%) | recent : Δnet     +0 [    +0,    +0] ΔP(net>0)   +0pp [  +0,  +0] (var med  +9680, P  95%) | bootstrap 2020-26 Δnet$/yr 5/50/95   -408     +0   +618 → no detectable difference
+(d) +2 ticks entry and stop [Lucid]      2020-26: Δnet   -503 [  -879,  -186] ΔP(net>0)  -10pp [ -24,  +1] (var med   +592, P  50%) | recent : Δnet  -1298 [ -1850,  -751] ΔP(net>0)   -5pp [ -11,  +0] (var med  +4756, P  95%) | bootstrap 2020-26 Δnet$/yr 5/50/95  -2632   -375  +1473 → no detectable difference
+(d) +2 ticks entry and stop [both]       2020-26: Δnet   -448 [  -790,   -94] ΔP(net>0)   -1pp [  -5,  +1] (var med   +989, P  53%) | recent : Δnet   -781 [ -1506,   -49] ΔP(net>0)   +1pp [  -1,  +3] (var med  +8248, P  96%) | bootstrap 2020-26 Δnet$/yr 5/50/95  -3604   -508  +1445 → no detectable difference
+(c) size 1/1/1 [Lucid]                   2020-26: Δnet  +1334 [  +322, +2426] ΔP(net>0)   +5pp [ -17, +23] (var med  +5239, P  65%) | recent : Δnet   +702 [  -979, +2394] ΔP(net>0)   +0pp [  +0,  +0] (var med  +7120, P 100%) | bootstrap 2020-26 Δnet$/yr 5/50/95  -1951  +1373  +4829 → no detectable difference
+(c) size 2/1/2 [Lucid]                   2020-26: Δnet  +1663 [  +677, +2765] ΔP(net>0)  +11pp [  +2, +23] (var med  +4836, P  71%) | recent : Δnet  +1991 [   -46, +4097] ΔP(net>0)   +0pp [  +0,  +0] (var med  +8678, P 100%) | bootstrap 2020-26 Δnet$/yr 5/50/95  -2222  +1042  +4469 → no detectable difference
+(c) size 5/2/5 [Lucid]                   2020-26: Δnet  -2103 [ -2896, -1335] ΔP(net>0)  -29pp [ -45, -13] (var med  -1489, P  31%) | recent : Δnet  -4839 [ -5973, -3666] ΔP(net>0)  -51pp [ -83, -19] (var med  -1127, P  49%) | bootstrap 2020-26 Δnet$/yr 5/50/95  -4959  -1361  +1647 → LOSES
+(c) flags only 3/0/0 [Lucid]             2020-26: Δnet  -1293 [ -3310,  +749] ΔP(net>0)  -14pp [ -43, +13] (var med   -161, P  46%) | recent : Δnet  -4871 [ -7771, -2126] ΔP(net>0)  -49pp [ -83, -17] (var med  +1478, P  51%) | bootstrap 2020-26 Δnet$/yr 5/50/95  -4651   -499  +3331 → no detectable difference
+(c) flags only 5/0/0 [Lucid]             2020-26: Δnet  -1583 [ -3811,  +466] ΔP(net>0)  -19pp [ -49, +10] (var med   -322, P  41%) | recent : Δnet  -5708 [ -8108, -3329] ΔP(net>0)  -69pp [ -91, -47] (var med   -322, P  31%) | bootstrap 2020-26 Δnet$/yr 5/50/95  -5616  -1537  +2573 → no detectable difference
+(e) add ETF 2/1/2 to Lucid [both − Lucid] 2020-26: Δnet   -964 [ -2637, +1008] ΔP(net>0)   -5pp [ -13,  +2] (var med  +1270, P  55%) | recent : Δnet  +2861 [ +1345, +4361] ΔP(net>0)   -5pp [ -11,  +0] (var med  +9680, P  95%) | bootstrap 2020-26 Δnet$/yr 5/50/95  +1999  +5614  +7213 → no detectable difference
+(elapsed 50s)
+
+== 4. OWN ACCOUNT (no prop rules), $2.50 per MNQ: net $/yr (calendar years) · max drawdown (EOD peak → intraday worst) · worst 252-session window · worst day
+3/1/3    frame U | 2010-19:   +1187/yr DD   4247 worst12m   -1960 worst day   -688 | 2020-26:  +18454/yr DD   8474 worst12m   -2469 worst day  -2173 | 2025-26:  +27091/yr DD   8077 worst12m  +20019 worst day  -2173
+3/1/3    frame S | 2010-19:  +25955/yr DD  18347 worst12m    +745 worst day  -2881 | 2020-26:  +29582/yr DD  10473 worst12m   -1180 worst day  -2259 | 2025-26:  +29468/yr DD   8380 worst12m  +24984 worst day  -2047
+10/2/1   frame U | 2010-19:   +2044/yr DD  12603 worst12m   -5625 worst day  -1086 | 2020-26:  +33540/yr DD  14414 worst12m   -3965 worst day  -3357 | 2025-26:  +57839/yr DD  14414 worst12m  +28149 worst day  -3357
+10/2/1   frame S | 2010-19:  +48838/yr DD  30309 worst12m  -18190 worst day  -4575 | 2020-26:  +49842/yr DD  22400 worst12m    +272 worst day  -4380 | 2025-26:  +56279/yr DD  12730 worst12m  +34726 worst day  -3175
+  (earlier "+$33.0k/yr, DD $11.9k" for 10/2/1 came from the frame scaled to ATR 680 at $5 — superseded by the rows above)
+
+VERDICT "prop is worth it" (frame S, $2.50, default product, LV1, 252-session fresh starts; better of Lucid / both in 2020-26 = BOTH; needs median net > 0 and P(net > 0) ≥ 60 % in 2020-26 AND recent): FAIL
+  headline: 2020-26 Lucid med +1076 P 60.1%, 2020-26 BOTH med +1270 P 54.7%, recent  Lucid med +6395 P 100.0%, recent  BOTH med +9680 P 94.7%
+  LV0: 2020-26 Lucid med +1076 P 60.1%, 2020-26 BOTH med +1270 P 54.7%, recent  Lucid med +6395 P 100.0%, recent  BOTH med +9680 P 94.7%
+  add-on: 2020-26 Lucid med +4091 P 60.1%, 2020-26 BOTH med +2757 P 58.1%, recent  Lucid med +8548 P 100.0%, recent  BOTH med +12090 P 98.9%
+  fee $150: 2020-26 Lucid med +450 P 56.7%, 2020-26 BOTH med +706 P 52.0%, recent  Lucid med +5700 P 100.0%, recent  BOTH med +9072 P 93.7%
+  frame U: 2020-26 Lucid med +1236 P 52.7%, 2020-26 BOTH med +1268 P 54.0%, recent  Lucid med +6798 P 83.2%, recent  BOTH med +10077 P 76.8%

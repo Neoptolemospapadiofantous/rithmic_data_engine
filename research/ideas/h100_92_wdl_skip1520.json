@@ -1,0 +1,32 @@
+{
+ "id": "h100_92_wdl_skip1520",
+ "name": "weak_day_long, skip1520 (F92 VIX-bucket skip rule, 2026-11-03_h100_filters_earnings.md)",
+ "why": "A weak close forces de-risking (vol-targeting funds, margin, stops); dealers and dip buyers absorb it and the next session mean-reverts, most in fearful (high VIX) regimes where forced selling overshoots. F92: the 15-20 VIX bucket was negative in both 2011-18 and 2019-24 on the walk-forward trades (pre-registered bucket rule); this run checks it through the full gates.",
+ "params": {
+  "x": [
+   0.2,
+   0.3,
+   0.5
+  ],
+  "v": [
+   0,
+   15,
+   20,
+   25
+  ]
+ },
+ "checks": [
+  {
+   "at": "09:30",
+   "when": "(pibs <= x && vix >= v) && !(vix >= 15 && vix < 20)",
+   "dir": "1"
+  }
+ ],
+ "stop": "0",
+ "target": "0",
+ "flat": "15:55",
+ "min_trades": 60,
+ "to": "2024-12-31",
+ "symbol": "NQ",
+ "confirm": "ES"
+}

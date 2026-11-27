@@ -1,0 +1,4 @@
+edge  50% G2     real: ≤3mo 33% never 29% net $+493  | bootstrap p5/p50/p95: ≤3mo 17/31/43%  never 25/45/63%  net $+103/+370/+770  P(net≤0) 0%
+edge  50% G2E1   real: ≤3mo 37% never 47% net $+370  | bootstrap p5/p50/p95: ≤3mo 25/39/53%  never 33/51/67%  net $+116/+370/+840  P(net≤0) 0%
+edge 100% G2     real: ≤3mo 41% never 19% net $+611  | bootstrap p5/p50/p95: ≤3mo 25/41/55%  never 17/32/52%  net $+211/+606/+1220  P(net≤0) 0%
+edge 100% G2E1   real: ≤3mo 49% never 37% net $+601  | bootstrap p5/p50/p95: ≤3mo 36/50/63%  never 25/38/54%  net $+306/+745/+1421  P(net≤0) 0%

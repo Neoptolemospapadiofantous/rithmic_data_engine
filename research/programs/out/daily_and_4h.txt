@@ -1,0 +1,41 @@
+
+===== A. DAILY timeframe, one trade a day 09:30 → 15:55, stop 0.5 ATR
+  each rule, full 2011-24 (real cost): trades/yr, PF, net pts/trade (v2)
+    prior-day breakout follow     140.4/yr PF 0.90 net   -7.00 (v2   -0.73)
+    inside day: side of close      24.7/yr PF 0.95 net   -3.61 (v2   +2.90)
+    NR7: side of close             38.1/yr PF 0.93 net   -4.38 (v2   +1.81)
+    two-day momentum              121.3/yr PF 0.88 net   -9.17 (v2   -2.68)
+    two-day reversal              121.3/yr PF 0.96 net   -3.00 (v2   +3.46)
+    close location follow         120.6/yr PF 0.92 net   -5.59 (v2   +0.33)
+    close location reversal       120.6/yr PF 0.95 net   -3.45 (v2   +2.44)
+    RSI-2 reversal                140.2/yr PF 0.94 net   -4.30 (v2   +2.19)
+    Donchian-20 follow             46.4/yr PF 0.86 net   -9.84 (v2   -2.76)
+    50-day trend                  200.6/yr PF 0.92 net   -6.35 (v2   +0.43)
+    gap follow                    193.6/yr PF 0.94 net   -5.00 (v2   +1.50)
+    gap fade                      193.6/yr PF 0.98 net   -1.69 (v2   +4.72)
+  walk-forward picks: 2016 inside day: side of close; 2017 inside day: side of close; 2018 inside day: side of close; 2019 inside day: side of close; 2020 stand aside; 2021 close location reversal; 2022 close location reversal; 2023 close location reversal; 2024 NR7: side of close; 2025 50-day trend; 2026 gap fade
+  WALK-FORWARD 2016-26: 826 trades (76/yr) win 44.3% net -0.25 t -0.04 PF 1.00 | 16-20 -22.14 21-24 -1.02 25-26 +9.05 | random-dir 33% | maxDD 1 MNQ $10075 → FAIL
+
+===== B(i). 4-HOUR timeframe, PROP-LEGAL (entries 06:00 / 10:00, out by 15:55)
+  each rule, full 2011-24 (real cost): trades/yr, PF, net pts/trade (v2)
+    4h breakout follow            307.9/yr PF 0.84 net   -8.06 (v2   -1.07)
+    4h breakout reversal          307.9/yr PF 0.89 net   -5.34 (v2   +1.56)
+    EMA-20 trend side             441.1/yr PF 0.81 net   -9.39 (v2   -2.47)
+    two-bar momentum              233.1/yr PF 0.87 net   -6.41 (v2   +0.30)
+    two-bar reversal              233.1/yr PF 0.86 net   -6.38 (v2   +0.25)
+    close location follow         220.6/yr PF 0.91 net   -4.19 (v2   +2.96)
+    close location reversal       220.6/yr PF 0.79 net  -10.01 (v2   -2.93)
+  walk-forward picks: 2016 stand aside; 2017 stand aside; 2018 stand aside; 2019 stand aside; 2020 stand aside; 2021 stand aside; 2022 stand aside; 2023 4h breakout reversal; 2024 4h breakout reversal; 2025 close location follow; 2026 close location follow
+  WALK-FORWARD 2016-26: 945 trades (88/yr) win 33.2% net -0.35 t -0.09 PF 0.99 | 16-20 +nan 21-24 -2.52 25-26 +4.53 | random-dir 62% | maxDD 1 MNQ $6085 → FAIL
+
+===== B(ii). 4-HOUR timeframe, ALL SESSIONS (research only, overnight holds)
+  each rule, full 2011-24 (real cost): trades/yr, PF, net pts/trade (v2)
+    4h breakout follow            617.8/yr PF 0.80 net   -7.64 (v2   -1.16)
+    4h breakout reversal          617.8/yr PF 0.83 net   -6.27 (v2   +0.14)
+    EMA-20 trend side             727.1/yr PF 0.74 net   -7.31 (v2   -1.17)
+    two-bar momentum              599.1/yr PF 0.77 net   -7.84 (v2   -1.56)
+    two-bar reversal              599.1/yr PF 0.80 net   -6.56 (v2   -0.32)
+    close location follow         566.2/yr PF 0.79 net   -7.30 (v2   -0.85)
+    close location reversal       566.2/yr PF 0.77 net   -8.06 (v2   -1.63)
+  walk-forward picks: 2016 stand aside; 2017 stand aside; 2018 stand aside; 2019 stand aside; 2020 stand aside; 2021 stand aside; 2022 stand aside; 2023 stand aside; 2024 stand aside; 2025 close location follow; 2026 4h breakout follow
+  WALK-FORWARD 2016-26: 768 trades (71/yr) win 43.6% net -1.09 t -0.34 PF 0.97 | 16-20 +nan 21-24 +nan 25-26 -1.09 | random-dir 51% | maxDD 1 MNQ $6137 → FAIL

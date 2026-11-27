@@ -1,0 +1,26 @@
+{
+ "id": "h100_94_gor_out",
+ "name": "gap_or_retest only when the open is outside the prior RTH range (F94)",
+ "why": "Pasted hypothesis 94 (gap classification): an open outside yesterday's range is a forced re-pricing (stops and hedges beyond yesterday's extreme) that the opening move continues. Pre-registered research/preregistered/2026-11-03_h100_filters_earnings.md.",
+ "symbol": "NQ",
+ "confirm": "ES",
+ "to": "2024-12-31",
+ "params": {
+  "stopk": [
+   0.25,
+   0.35
+  ]
+ },
+ "scan": {
+  "tf": 5,
+  "from": "09:35",
+  "to": "14:00",
+  "when": "(!rollwin && abs(gap) >= 0.1 && ((sign(gap) > 0 && lo(5,1) <= rhi(15) && cl(5,1) > rhi(15)) || (sign(gap) < 0 && hi(5,1) >= rlo(15) && cl(5,1) < rlo(15)))) && (open > ph || open < pl)",
+  "dir": "sign(gap)"
+ },
+ "max_trades": 1,
+ "stop": "stopk*atr",
+ "target": "2",
+ "flat": "15:55",
+ "min_trades": 100
+}

@@ -1,0 +1,43 @@
+##### NQ  (3848 sessions)
+V1 MAGNET — P(session trades through the prior POC) vs its MIRROR (same distance, other side of the open)
+  2010-18: POC  55%  mirror  54%  (sign test z +0.8)  median minutes to touch POC  20 vs mirror  20  (n 2039, median distance 0.35 ATR)
+  2019-22: POC  55%  mirror  50%  (sign test z +1.9)  median minutes to touch POC  22 vs mirror  18  (n 981, median distance 0.39 ATR)
+  2023-26: POC  54%  mirror  51%  (sign test z +1.4)  median minutes to touch POC  22 vs mirror  14  (n 817, median distance 0.35 ATR)
+V2 OPEN vs PRIOR VALUE AREA — P(up), mean (close−open)/ATR, trend share, P(revisit prior POC)
+  2010-18: above VAH: up 55% move +0.004 trend 40% POC revisit 41% (n 805) | inside: up 53% move -0.003 trend 37% POC revisit 80% (n 703) | below VAL: up 56% move +0.068 trend 41% POC revisit 44% (n 540)
+  2019-22: above VAH: up 56% move -0.018 trend 47% POC revisit 43% (n 408) | inside: up 53% move +0.046 trend 46% POC revisit 81% (n 304) | below VAL: up 55% move +0.056 trend 44% POC revisit 43% (n 271)
+  2023-26: above VAH: up 50% move -0.057 trend 45% POC revisit 46% (n 311) | inside: up 58% move +0.057 trend 45% POC revisit 75% (n 276) | below VAL: up 59% move +0.031 trend 42% POC revisit 41% (n 230)
+V3 POC MIGRATION — afternoon (11:00→15:55)/ATR ~ price momentum P + M: coefficients (t, HC1)
+  2010-18: P +0.016 (t +0.3)  M -0.031 (t -0.4)   | M alone -0.014 (t -0.3)  n 2048
+  2019-22: P +0.006 (t +0.1)  M +0.004 (t +0.0)   | M alone +0.011 (t +0.2)  n 983
+  2023-26: P +0.068 (t +0.8)  M -0.052 (t -0.5)   | M alone +0.021 (t +0.4)  n 817
+  2019-26: P +0.035 (t +0.6)  M -0.022 (t -0.3)   | M alone +0.016 (t +0.4)  n 1800
+V4 PROFILE SHAPE — afternoon (11:00→15:55)/ATR ~ price momentum P + SHAPE: coefficients (t, HC1)
+  2010-18: P +0.004 (t +0.1)  SHAPE -0.061 (t -0.9)   | SHAPE alone -0.058 (t -0.9)  n 2048
+  2019-22: P +0.011 (t +0.2)  SHAPE -0.018 (t -0.2)   | SHAPE alone -0.011 (t -0.1)  n 983
+  2023-26: P +0.040 (t +0.9)  SHAPE -0.040 (t -0.4)   | SHAPE alone -0.015 (t -0.2)  n 817
+  2019-26: P +0.025 (t +0.7)  SHAPE -0.029 (t -0.4)   | SHAPE alone -0.013 (t -0.2)  n 1800
+
+##### ES  (3869 sessions)
+V1 MAGNET — P(session trades through the prior POC) vs its MIRROR (same distance, other side of the open)
+  2010-18: POC  51%  mirror  52%  (sign test z -0.5)  median minutes to touch POC  30 vs mirror  32  (n 2046, median distance 0.39 ATR)
+  2019-22: POC  50%  mirror  47%  (sign test z +1.7)  median minutes to touch POC  32 vs mirror  31  (n 978, median distance 0.42 ATR)
+  2023-26: POC  55%  mirror  50%  (sign test z +2.2)  median minutes to touch POC  34 vs mirror  27  (n 815, median distance 0.37 ATR)
+V2 OPEN vs PRIOR VALUE AREA — P(up), mean (close−open)/ATR, trend share, P(revisit prior POC)
+  2010-18: above VAH: up 55% move +0.026 trend 42% POC revisit 39% (n 811) | inside: up 52% move +0.019 trend 36% POC revisit 77% (n 666) | below VAL: up 55% move +0.025 trend 42% POC revisit 40% (n 591)
+  2019-22: above VAH: up 56% move -0.024 trend 41% POC revisit 37% (n 408) | inside: up 49% move +0.006 trend 43% POC revisit 81% (n 299) | below VAL: up 59% move +0.080 trend 43% POC revisit 38% (n 276)
+  2023-26: above VAH: up 50% move -0.062 trend 37% POC revisit 45% (n 317) | inside: up 58% move +0.075 trend 41% POC revisit 81% (n 281) | below VAL: up 55% move +0.012 trend 42% POC revisit 36% (n 220)
+V3 POC MIGRATION — afternoon (11:00→15:55)/ATR ~ price momentum P + M: coefficients (t, HC1)
+  2010-18: P -0.009 (t -0.1)  M +0.010 (t +0.1)   | M alone -0.001 (t -0.0)  n 2068
+  2019-22: P +0.084 (t +0.7)  M -0.118 (t -0.8)   | M alone -0.029 (t -0.4)  n 983
+  2023-26: P -0.014 (t -0.1)  M +0.010 (t +0.1)   | M alone -0.005 (t -0.1)  n 818
+  2019-26: P +0.039 (t +0.4)  M -0.060 (t -0.5)   | M alone -0.018 (t -0.4)  n 1801
+V4 PROFILE SHAPE — afternoon (11:00→15:55)/ATR ~ price momentum P + SHAPE: coefficients (t, HC1)
+  2010-18: P -0.011 (t -0.3)  SHAPE +0.055 (t +0.8)   | SHAPE alone +0.048 (t +0.7)  n 2068
+  2019-22: P +0.026 (t +0.4)  SHAPE -0.140 (t -1.3)   | SHAPE alone -0.128 (t -1.3)  n 983
+  2023-26: P -0.004 (t -0.1)  SHAPE -0.032 (t -0.2)   | SHAPE alone -0.034 (t -0.3)  n 818
+  2019-26: P +0.011 (t +0.2)  SHAPE -0.089 (t -1.1)   | SHAPE alone -0.084 (t -1.1)  n 1801
+
+VERDICTS (NQ decides; ES confirms the sign in 2019-26)
+  M: NQ signs by era [-1, 1, -1], NQ 2019-26 t -0.27, ES 2019-26 sign -1 → FAIL
+  SHAPE: NQ signs by era [-1, -1, -1], NQ 2019-26 t -0.44, ES 2019-26 sign -1 → FAIL

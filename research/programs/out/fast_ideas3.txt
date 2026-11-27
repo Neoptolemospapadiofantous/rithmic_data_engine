@@ -1,0 +1,35 @@
+first cash ≤2 / ≤3 / ≤6 months % | never % | net $ (12 months)
+== edge kept 50 %
+ 2019-24
+   plan: funded G2                               16/ 35/ 59 never  31 net $ +627
+   1 scale-out at $150 (funded)                  18/ 36/ 58 never  32 net $ +753
+   2 funded G2 + MES gap retest on idle days     17/ 34/ 52 never  45 net $ +426
+   3a funded: skip Fridays                       12/ 25/ 42 never  47 net $ +271
+   3b funded: skip prior VIX < 15                12/ 28/ 51 never  33 net $ +590
+   3c funded: skip both                           7/ 22/ 42 never  39 net $ +280
+   3d eval + funded: skip both                    7/ 15/ 35 never  53 net $ +199
+ 2025-26
+   plan: funded G2                               38/ 47/ 76 never  24 net $ +579
+   1 scale-out at $150 (funded)                  38/ 47/ 76 never  24 net $ +655
+   2 funded G2 + MES gap retest on idle days     38/ 47/ 47 never  53 net $ +396
+   3a funded: skip Fridays                       35/ 47/ 79 never  21 net $ +296
+   3b funded: skip prior VIX < 15                38/ 50/ 79 never  21 net $ +572
+   3c funded: skip both                          35/ 53/ 79 never  21 net $ +346
+   3d eval + funded: skip both                   15/ 35/ 74 never  26 net $ +461
+== edge kept 0 %  (zero-edge control)
+ 2019-24
+   plan: funded G2                                8/ 19/ 31 never  63 net $ +178
+   1 scale-out at $150 (funded)                  12/ 25/ 37 never  58 net $ +251
+   2 funded G2 + MES gap retest on idle days      9/ 20/ 25 never  75 net $ +112
+   3a funded: skip Fridays                        7/ 18/ 31 never  65 net $ +163
+   3b funded: skip prior VIX < 15                 7/ 17/ 31 never  62 net $  +98
+   3c funded: skip both                           4/ 12/ 31 never  58 net $ +101
+   3d eval + funded: skip both                    4/  9/ 24 never  69 net $  +17
+ 2025-26
+   plan: funded G2                               32/ 41/ 41 never  59 net $ +338
+   1 scale-out at $150 (funded)                  32/ 41/ 41 never  59 net $ +357
+   2 funded G2 + MES gap retest on idle days     32/ 41/ 41 never  59 net $ +318
+   3a funded: skip Fridays                       29/ 41/ 41 never  59 net $  +72
+   3b funded: skip prior VIX < 15                32/ 41/ 41 never  59 net $ +338
+   3c funded: skip both                          29/ 41/ 47 never  53 net $ +105
+   3d eval + funded: skip both                    6/ 15/ 15 never  85 net $  +19

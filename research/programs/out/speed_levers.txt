@@ -1,0 +1,37 @@
+first payout ≤2mo / ≤3mo / ≤6mo % | never % | EV $ per budget   (start every 5th session)
+== edge kept 50 %
+  FLEX eval 3 / funded 2 G       2019-24:  15/ 34/ 59 never  32 EV  +640 | 2025-26:  39/ 53/ 78 never  22 EV  +607
+  FLEX eval 3 / funded 2 E       2019-24:  14/ 27/ 35 never  65 EV  +687 | 2025-26:  19/ 19/ 19 never  81 EV +1490
+  FLEX eval 3 / funded 2 GP      2019-24:  14/ 30/ 46 never  36 EV  +559 | 2025-26:  44/ 56/ 78 never  22 EV +1014
+  FLEX eval 3 / funded 2 GE      2019-24:  18/ 31/ 37 never  63 EV +1047 | 2025-26:  31/ 33/ 33 never  67 EV +1586
+  PRO eval 3 / funded 2 G        2019-24:   0/  3/ 17 never  64 EV  +274 | 2025-26:   6/ 19/ 19 never  81 EV   +40
+  PRO eval 5 / funded 4 G        2019-24:  11/ 16/ 21 never  79 EV  +171 | 2025-26:  42/ 47/ 47 never  53 EV  +812
+  PRO eval 3 / funded 2 GE       2019-24:   8/ 15/ 28 never  72 EV  +948 | 2025-26:  19/ 19/ 19 never  81 EV  +624
+  DIRECT (instant) 2 MNQ G       2019-24:   0/  3/ 23 never  31 EV  +875 | 2025-26:  11/ 22/ 22 never  78 EV   +62
+  DIRECT (instant) 3 MNQ G       2019-24:  16/ 28/ 44 never  54 EV  +849 | 2025-26:  33/ 42/ 42 never  58 EV  +636
+  DIRECT (instant) 2 MNQ GE      2019-24:   6/  9/ 14 never  79 EV  +273 | 2025-26:  22/ 22/ 22 never  78 EV  +307
+  DIRECT (instant) 3 MNQ GE      2019-24:   7/ 11/ 16 never  78 EV  +245 | 2025-26:  19/ 19/ 19 never  81 EV   +43
+== edge kept 0 %  (zero-edge control)
+  FLEX eval 3 / funded 2 G       2019-24:   7/ 19/ 31 never  62 EV  +174 | 2025-26:  33/ 47/ 47 never  53 EV  +389
+  FLEX eval 3 / funded 2 E       2019-24:  11/ 22/ 28 never  72 EV  +208 | 2025-26:  19/ 19/ 19 never  81 EV  +560
+  FLEX eval 3 / funded 2 GP      2019-24:   6/ 12/ 25 never  69 EV  +176 | 2025-26:  42/ 47/ 72 never  28 EV  +795
+  FLEX eval 3 / funded 2 GE      2019-24:  12/ 21/ 25 never  75 EV  +160 | 2025-26:  25/ 25/ 25 never  75 EV  +804
+  PRO eval 3 / funded 2 G        2019-24:   0/  1/  8 never  87 EV  -142 | 2025-26:   6/ 19/ 19 never  81 EV   -14
+  PRO eval 5 / funded 4 G        2019-24:   9/ 15/ 17 never  83 EV   +89 | 2025-26:  25/ 25/ 25 never  75 EV  +463
+  PRO eval 3 / funded 2 GE       2019-24:   5/  8/ 14 never  86 EV    +0 | 2025-26:  19/ 19/ 19 never  81 EV  +196
+  DIRECT (instant) 2 MNQ G       2019-24:   0/  1/ 12 never  75 EV   +14 | 2025-26:  11/ 22/ 22 never  78 EV    -9
+  DIRECT (instant) 3 MNQ G       2019-24:   6/ 16/ 31 never  67 EV  +175 | 2025-26:  25/ 31/ 31 never  69 EV  +216
+  DIRECT (instant) 2 MNQ GE      2019-24:   2/  3/  8 never  89 EV   -16 | 2025-26:  19/ 19/ 19 never  81 EV   +52
+  DIRECT (instant) 3 MNQ GE      2019-24:   4/  5/  7 never  93 EV  -126 | 2025-26:  19/ 19/ 19 never  81 EV   +43
+== edge kept 100 %
+  FLEX eval 3 / funded 2 G       2019-24:  21/ 42/ 69 never  21 EV  +808 | 2025-26:  39/ 53/ 86 never  14 EV  +737
+  FLEX eval 3 / funded 2 E       2019-24:  24/ 38/ 46 never  54 EV +1804 | 2025-26:  31/ 47/ 61 never  39 EV +2557
+  FLEX eval 3 / funded 2 GP      2019-24:  22/ 42/ 64 never  25 EV  +885 | 2025-26:  44/ 56/ 86 never  14 EV +1473
+  FLEX eval 3 / funded 2 GE      2019-24:  30/ 45/ 53 never  47 EV +2026 | 2025-26:  36/ 50/ 64 never  36 EV +2891
+  PRO eval 3 / funded 2 G        2019-24:   2/  6/ 41 never  36 EV +1211 | 2025-26:  11/ 25/ 25 never  75 EV  +135
+  PRO eval 5 / funded 4 G        2019-24:  19/ 28/ 32 never  68 EV +1148 | 2025-26:  44/ 47/ 47 never  53 EV +1099
+  PRO eval 3 / funded 2 GE       2019-24:  14/ 28/ 42 never  56 EV +2386 | 2025-26:  22/ 22/ 22 never  78 EV  +598
+  DIRECT (instant) 2 MNQ G       2019-24:   2/  8/ 45 never   7 EV +1848 | 2025-26:  11/ 25/ 31 never  69 EV  +173
+  DIRECT (instant) 3 MNQ G       2019-24:  20/ 39/ 55 never  38 EV +2178 | 2025-26:  36/ 42/ 44 never  56 EV  +750
+  DIRECT (instant) 2 MNQ GE      2019-24:   8/ 15/ 33 never  64 EV  +940 | 2025-26:  22/ 22/ 22 never  78 EV  +312
+  DIRECT (instant) 3 MNQ GE      2019-24:  11/ 19/ 27 never  70 EV  +846 | 2025-26:  19/ 19/ 28 never  72 EV  +202

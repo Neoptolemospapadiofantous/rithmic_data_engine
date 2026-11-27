@@ -1,0 +1,8 @@
+base 1452 trades; X1 second chance 1536 trades (143 second chances: R per 2nd-chance trade 2010-18 +0.003  2019-22 +0.442  2023-26 +0.692); X2 all charts 2528 trades
+X1 second chance             per session vs base: 2010-18 -0.0099  2019-22 +0.0019  2023-26 +0.0004 | 2019-26 +0.0012 p 0.4678 → FAIL  | worst day 2019-26 -4.29 R vs base -3.51, day sd 2.01 vs 1.96
+X2 every chart own instance  per session vs base: 2010-18 +0.1146  2019-22 +0.1308  2023-26 +0.1501 | 2019-26 +0.1395 p 0.0020 → PASS  | worst day 2019-26 -8.29 R vs base -3.51, day sd 3.57 vs 1.96
+
+risk-adjusted (per session, 2019-26): mean / sd and mean / |worst day|
+  base               mean +0.1544 R  sd 1.959  mean/sd 0.0788  worst -3.51  max drawdown 32.8 R  total +276 R
+  X1 second chance   mean +0.1556 R  sd 2.010  mean/sd 0.0774  worst -4.29  max drawdown 36.1 R  total +278 R
+  X2 every chart     mean +0.2938 R  sd 3.566  mean/sd 0.0824  worst -8.29  max drawdown 53.7 R  total +525 R

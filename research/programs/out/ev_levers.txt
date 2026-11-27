@@ -1,0 +1,39 @@
+per account: first cash ≤3 / ≤6 months % | never % | net $ (12 months)
+== edge kept 50 %
+  2019-24 A plan G2                               35/ 59 never  31 net $  +627
+  2019-24 B G2E1                                  43/ 55 never  45 net $ +1204
+  2019-24 C G2P1 (idle extra = pair)              36/ 53 never  38 net $  +753
+  2019-24 D G2E2 (idle extra at 2)                35/ 41 never  59 net $  +778
+  2019-24 E G2E1 + ladder 3 after 1st payout      43/ 55 never  45 net $ +1140
+  2019-24 F eval PHG + funded G2E1                32/ 59 never  36 net $ +1211
+  2019-24 G G3E1 (gap retest 3)                   42/ 48 never  52 net $ +1070
+  2025-26 A plan G2                               47/ 76 never  24 net $  +579
+  2025-26 B G2E1                                  56/ 68 never  32 net $ +1962
+  2025-26 C G2P1 (idle extra = pair)              53/ 79 never  21 net $  +729
+  2025-26 D G2E2 (idle extra at 2)                29/ 29 never  71 net $ +2730
+  2025-26 E G2E1 + ladder 3 after 1st payout      56/ 68 never  32 net $ +2203
+  2025-26 F eval PHG + funded G2E1                26/ 26 never  74 net $ +1049
+  2025-26 G G3E1 (gap retest 3)                   56/ 56 never  44 net $ +2280
+== edge kept 0 %  (zero-edge control)
+  2019-24 A plan G2                               19/ 31 never  63 net $  +178
+  2019-24 B G2E1                                  29/ 39 never  61 net $  +523
+  2019-24 C G2P1 (idle extra = pair)              16/ 30 never  64 net $  +223
+  2019-24 D G2E2 (idle extra at 2)                25/ 30 never  70 net $  +313
+  2019-24 E G2E1 + ladder 3 after 1st payout      29/ 39 never  61 net $  +568
+  2019-24 F eval PHG + funded G2E1                11/ 33 never  62 net $  +189
+  2019-24 G G3E1 (gap retest 3)                   31/ 40 never  60 net $  +565
+  2025-26 A plan G2                               41/ 41 never  59 net $  +338
+  2025-26 B G2E1                                  47/ 62 never  38 net $ +1441
+  2025-26 C G2P1 (idle extra = pair)              41/ 41 never  59 net $  +392
+  2025-26 D G2E2 (idle extra at 2)                24/ 24 never  76 net $ +2061
+  2025-26 E G2E1 + ladder 3 after 1st payout      47/ 62 never  38 net $ +1568
+  2025-26 F eval PHG + funded G2E1                26/ 26 never  74 net $  +707
+  2025-26 G G3E1 (gap retest 3)                   50/ 50 never  50 net $ +1563
+
+5-account totals (a week apart), half edge — 5 × plan vs 5 × each of the two best by the weaker period:
+  A plan G2                              2019-24: total net mean $  +3104, median $  +1733, worst $   -903, no payout at all  10%
+  A plan G2                              2025-26: total net mean $  +3165, median $  +1795, worst $   -903, no payout at all  10%
+  B G2E1                                 2019-24: total net mean $  +5797, median $  +1359, worst $   -903, no payout at all  29%
+  B G2E1                                 2025-26: total net mean $ +10121, median $  +1627, worst $   -903, no payout at all  24%
+  E G2E1 + ladder 3 after 1st payout     2019-24: total net mean $  +5430, median $  +1108, worst $   -903, no payout at all  29%
+  E G2E1 + ladder 3 after 1st payout     2025-26: total net mean $ +11350, median $  +1627, worst $   -903, no payout at all  24%

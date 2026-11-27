@@ -1,0 +1,7 @@
+abk_monthly.py — 2026-11-09 (founder: "find the best one so we run whichever would give us at least once a month"). Research only.
+FLAGS_CSV=flags_abkcfg_trades.csv
+
+variant                    2010-19:  %mo pay/yr blow/yr  net$/yr gap | 2020-26:  %mo pay/yr blow/yr  net$/yr gap | 2025-26:  %mo pay/yr blow/yr  net$/yr gap
+sweep (cap 3000, 8 days)   2010-19:  48%    5.9     2.8   +16649   8 | 2020-26:  54%    7.0     1.5   +20066   4 | 2025-26:  33%    4.6     6.9   +10929   5
+real caps, 8 days          2010-19:  48%    5.9     2.5   +10411   8 | 2020-26:  56%    7.1     1.0   +13605   4 | 2025-26:  44%    6.2     3.1    +9703   4
+real caps, 10 days         2010-19:  40%    4.9     2.5    +8440   8 | 2020-26:  45%    5.7     1.0   +10686   5 | 2025-26:  39%    5.4     3.1    +8162   3

@@ -1,0 +1,19 @@
+Independent account simulator — flags only, 3 MNQ, Lucid Flex 50K
+
+          period             years          evals/yr            pass %          blown/yr        payouts/yr     months paid %          net $/yr  longest dry (mo)             evals            passes           payouts
+2010-07..2019-12              9.50              0.11             100.0              0.00              1.37              11.4               988                72                 1                 1                13
+2020-01..2026-11              6.50              1.08              71.4              0.62              2.46              20.5             3,196                29                 7                 5                16
+2025-01..2026-11              1.50              2.00              66.7              0.67              1.33              11.1             1,329                13                 3                 2                 2
+
+trades 3068, trade days 2038, total $64,875 at 3 MNQ after cost
+bar walk: exit reason differs from the CSV on 0 trades (1-minute bars cannot order stop/target inside one bar; CSV pts are used either way), 0 trades without an entry bar, 0 trades entered before the previous one's bar-walk exit
+
+Rules: start 50,000; eval target +3,000, EOD trailing 2,000 tested against balance incl. open loss,
+min 2 trading days, best day <= 50 % of profit at the pass, fee 80.50 per attempt, restart next trade day;
+funded: fresh 50,000, EOD trailing 2,000 locking at 50,100 once EOD balance >= 52,100;
+payout after 5 days of >= $150 since the last payout = min(2,000, 50 % of profit above 50,000), min 500,
+trader keeps 90 %, balance drops by the gross payout; funded breach -> new evaluation next trade day.
+Policy choices (not firm rules): every listed trade is taken, the pass is checked at the end of the day,
+the payout is requested at the first end of day it is allowed, months with no data (2026-04..08) are
+left out of the year count and the month counts; pass % = passes / decided evaluations.
+Each period is an independent run that starts with a new evaluation on its first trade day.

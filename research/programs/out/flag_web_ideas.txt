@@ -1,0 +1,14 @@
+1452 trades
+
+W1 flag volume below pole volume     2010-18 kept +0.244 (n 705) drop +0.515 (n 51)  2019-22 kept +0.406 (n 356) drop +1.189 (n 18)  2023-26 kept +0.341 (n 297) drop +0.344 (n 25)
+      2019-26 kept − dropped -0.322, p 0.7308, dropped total +30.0 R → FAIL
+W2 volume falls then rises           2010-18 kept +0.638 (n 87) drop +0.213 (n 669)  2019-22 kept +1.204 (n 31) drop +0.375 (n 343)  2023-26 kept +0.454 (n 40) drop +0.325 (n 282)
+      2019-26 kept − dropped +0.429, p 0.0954, dropped total +220.1 R → FAIL
+W3 shallow pullback ≤ 34 %           2010-18 kept +0.325 (n 481) drop +0.151 (n 275)  2019-22 kept +0.437 (n 239) drop +0.454 (n 135)  2023-26 kept +0.275 (n 200) drop +0.448 (n 122)
+      2019-26 kept − dropped -0.088, p 0.6064, dropped total +115.9 R → FAIL
+W4 short flag ≤ median bars          2010-18 kept +0.380 (n 432) drop +0.104 (n 324)  2019-22 kept +0.416 (n 223) drop +0.484 (n 151)  2023-26 kept +0.103 (n 185) drop +0.662 (n 137)
+      2019-26 kept − dropped -0.294, p 0.8424, dropped total +163.7 R → FAIL
+W5 shallow rise before the pole      2010-18 kept +0.405 (n 378) drop +0.119 (n 378)  2019-22 kept +0.407 (n 193) drop +0.482 (n 181)  2023-26 kept +0.629 (n 138) drop +0.125 (n 184)
+      2019-26 kept − dropped +0.197, p 0.2394, dropped total +110.3 R → FAIL
+W6 pole RVOL ≥ 1.5×                  2010-18 kept -0.249 (n 16) drop +0.126 (n 429)  2019-22 kept -1.079 (n 4) drop +0.404 (n 196)  2023-26 kept -1.080 (n 6) drop +0.280 (n 213)
+      2019-26 kept − dropped -1.419, p 0.9346, dropped total +138.9 R → FAIL

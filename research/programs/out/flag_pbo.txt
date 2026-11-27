@@ -1,0 +1,5 @@
+variants 23, months 186 (201007-202610), splits 12870
+PBO = P(in-sample best is below the out-of-sample median) = 0.069
+in-sample best: mean monthly R in-sample +2.696 → out-of-sample +2.440
+the BASE rule (measured move) is the out-of-sample best in 0.1 % of splits (chance 4.3 %); its mean OOS percentile 70
+most often picked in-sample: s_cap_t_split_x_0 34 %, s_wick_t_1.25_x_0 27 %, s_wick_t_split_x_0 21 %, s_flag_t_split_x_0 8 %, s_flag_t_1.25_x_0 4 %

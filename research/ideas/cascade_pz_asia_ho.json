@@ -1,0 +1,50 @@
+{
+ "id": "cascade_pz_asia_ho",
+ "name": "HOLDOUT: cascade below/above the Asia midpoint, frozen best variant",
+ "why": "Frozen confirmation of cascade_pz_asia (2026-11-05 near miss) on the untouched holdout. Pre-registered research/preregistered/2026-11-05_cascade_pz_asia_holdout.md.",
+ "symbol": "NQ",
+ "confirm": "ES",
+ "params": {
+  "k1": [
+   0.2
+  ],
+  "k2": [
+   0.3
+  ],
+  "stopk": [
+   0.25
+  ],
+  "rr": [
+   3
+  ]
+ },
+ "checks": [
+  {
+   "at": "09:50",
+   "when": "(sign(px-open) * (px - 0.5*((whi(18,0,2,0))+(wlo(18,0,2,0)))) < 0) && (abs(px-open) > k1*atr)",
+   "dir": "sign(px-open)"
+  },
+  {
+   "at": "10:30",
+   "when": "(sign(px-open) * (px - 0.5*((whi(18,0,2,0))+(wlo(18,0,2,0)))) < 0) && (abs(px-open) > k2*atr)",
+   "dir": "sign(px-open)"
+  },
+  {
+   "at": "11:00",
+   "when": "(sign(px-open) * (px - 0.5*((whi(18,0,2,0))+(wlo(18,0,2,0)))) < 0) && (abs(px-open) > k2*atr)",
+   "dir": "sign(px-open)"
+  },
+  {
+   "at": "11:30",
+   "when": "(sign(px-open) * (px - 0.5*((whi(18,0,2,0))+(wlo(18,0,2,0)))) < 0) && (abs(px-open) > k2*atr)",
+   "dir": "sign(px-open)"
+  }
+ ],
+ "stop": "stopk*atr",
+ "target": "rr",
+ "flat": "15:55",
+ "control_pct": 0.95,
+ "control_seeds": 1000,
+ "from": "2025-01-01",
+ "min_trades": 30
+}

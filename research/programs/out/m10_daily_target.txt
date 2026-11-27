@@ -1,0 +1,81 @@
+10:00 momentum, 1 NQ, one trade/day, target then done — 596 side days 2010-26 ($ per day, $5 cost)
+E10  target $300 stop 15 pts ($305)   control 2020-26 p90 -8 $/day
+   2010-19:  324 days (32/yr)  win 53.7% lose 46.0%    +28.2 $/day =     +914 $/yr  t +1.80  worst   -325  maxDD  3,580  longest losing run 7
+   2020-26:  272 days (39/yr)  win 60.3% lose 39.7%    +58.9 $/day =   +2,287 $/yr  t +3.29  worst   -305  maxDD  6,125  longest losing run 13
+   2025-26:   82 days (41/yr)  win 52.4% lose 47.6%    +12.3 $/day =     +502 $/yr  t +0.37  worst   -305  maxDD  6,125  longest losing run 13
+   verdict: PASS
+E10  target $300 stop 30 pts ($605)   control 2020-26 p90 +20 $/day
+   2010-19:  324 days (32/yr)  win 61.7% lose 38.0%    +26.2 $/day =     +850 $/yr  t +1.33  worst   -605  maxDD  5,435  longest losing run 7
+   2020-26:  272 days (39/yr)  win 76.5% lose 23.5%    +89.4 $/day =   +3,475 $/yr  t +3.89  worst   -605  maxDD  3,655  longest losing run 4
+   2025-26:   82 days (41/yr)  win 73.2% lose 26.8%    +57.2 $/day =   +2,345 $/yr  t +1.28  worst   -605  maxDD  3,655  longest losing run 4
+   verdict: PASS
+E10  target $300 stop 45 pts ($905)   control 2020-26 p90 +18 $/day
+   2010-19:  324 days (32/yr)  win 63.3% lose 36.4%    +27.8 $/day =     +900 $/yr  t +1.30  worst   -905  maxDD  7,095  longest losing run 7
+   2020-26:  272 days (39/yr)  win 84.2% lose 15.8%   +115.2 $/day =   +4,476 $/yr  t +4.43  worst   -905  maxDD  6,045  longest losing run 4
+   2025-26:   82 days (41/yr)  win 81.7% lose 18.3%    +79.6 $/day =   +3,262 $/yr  t +1.54  worst   -905  maxDD  6,045  longest losing run 4
+   verdict: PASS
+E10  target $300 stop 60 pts ($1205)   control 2020-26 p90 +3 $/day
+   2010-19:  324 days (32/yr)  win 63.6% lose 36.1%    +27.0 $/day =     +874 $/yr  t +1.21  worst  -1205  maxDD  7,315  longest losing run 7
+   2020-26:  272 days (39/yr)  win 86.8% lose 13.2%   +111.0 $/day =   +4,314 $/yr  t +3.73  worst  -1205  maxDD  5,740  longest losing run 3
+   2025-26:   82 days (41/yr)  win 86.6% lose 13.4%    +98.1 $/day =   +4,022 $/yr  t +1.72  worst  -1205  maxDD  5,740  longest losing run 3
+   verdict: PASS
+E10  target $400 stop 15 pts ($305)   control 2020-26 p90 +3 $/day
+   2010-19:  324 days (32/yr)  win 49.4% lose 50.3%    +33.4 $/day =   +1,084 $/yr  t +1.87  worst   -325  maxDD  3,235  longest losing run 9
+   2020-26:  272 days (39/yr)  win 52.6% lose 47.4%    +64.0 $/day =   +2,486 $/yr  t +3.01  worst   -305  maxDD  6,635  longest losing run 20
+   2025-26:   82 days (41/yr)  win 43.9% lose 56.1%     +4.5 $/day =     +185 $/yr  t +0.12  worst   -305  maxDD  6,635  longest losing run 20
+   verdict: PASS
+E10  target $400 stop 30 pts ($605)   control 2020-26 p90 +10 $/day
+   2010-19:  324 days (32/yr)  win 57.1% lose 42.6%    +27.6 $/day =     +894 $/yr  t +1.24  worst   -605  maxDD  4,715  longest losing run 8
+   2020-26:  272 days (39/yr)  win 68.4% lose 31.6%    +85.7 $/day =   +3,329 $/yr  t +3.06  worst   -605  maxDD  5,065  longest losing run 7
+   2025-26:   82 days (41/yr)  win 64.6% lose 35.4%    +44.6 $/day =   +1,828 $/yr  t +0.83  worst   -605  maxDD  5,065  longest losing run 7
+   verdict: PASS
+E10  target $400 stop 45 pts ($905)   control 2020-26 p90 +37 $/day
+   2010-19:  324 days (32/yr)  win 59.0% lose 40.7%    +32.0 $/day =   +1,037 $/yr  t +1.33  worst   -905  maxDD  5,960  longest losing run 8
+   2020-26:  272 days (39/yr)  win 77.6% lose 22.4%   +118.4 $/day =   +4,601 $/yr  t +3.69  worst   -905  maxDD  8,460  longest losing run 7
+   2025-26:   82 days (41/yr)  win 75.6% lose 24.4%    +81.7 $/day =   +3,350 $/yr  t +1.31  worst   -905  maxDD  8,460  longest losing run 7
+   verdict: PASS
+E10  target $400 stop 60 pts ($1205)   control 2020-26 p90 +5 $/day
+   2010-19:  324 days (32/yr)  win 59.3% lose 40.4%    +30.3 $/day =     +982 $/yr  t +1.21  worst  -1205  maxDD  6,130  longest losing run 8
+   2020-26:  272 days (39/yr)  win 80.5% lose 19.5%   +105.1 $/day =   +4,084 $/yr  t +2.84  worst  -1205  maxDD 10,455  longest losing run 7
+   2025-26:   82 days (41/yr)  win 80.5% lose 19.5%    +86.8 $/day =   +3,560 $/yr  t +1.23  worst  -1205  maxDD 10,455  longest losing run 7
+   verdict: PASS
+FLAG target $300 stop 15 pts ($305)   control 2020-26 p90 -84 $/day
+   2010-19:  309 days (31/yr)  win 50.2% lose 49.5%     +1.9 $/day =      +59 $/yr  t +0.12  worst   -305  maxDD  4,600  longest losing run 8
+   2020-26:  262 days (37/yr)  win 37.4% lose 62.6%    -78.8 $/day =   -2,950 $/yr  t -4.37  worst   -305  maxDD 22,135  longest losing run 9
+   2025-26:   78 days (39/yr)  win 25.6% lose 74.4%   -149.9 $/day =   -5,845 $/yr  t -4.98  worst   -305  maxDD 11,385  longest losing run 9
+   verdict: fail
+FLAG target $300 stop 30 pts ($605)   control 2020-26 p90 -19 $/day
+   2010-19:  309 days (31/yr)  win 57.3% lose 42.4%    -10.0 $/day =     -309 $/yr  t -0.49  worst   -605  maxDD  5,760  longest losing run 7
+   2020-26:  262 days (37/yr)  win 67.6% lose 32.4%    +10.6 $/day =     +395 $/yr  t +0.41  worst   -605  maxDD  6,995  longest losing run 6
+   2025-26:   78 days (39/yr)  win 64.1% lose 35.9%    -24.9 $/day =     -970 $/yr  t -0.50  worst   -605  maxDD  6,995  longest losing run 6
+   verdict: fail
+FLAG target $300 stop 45 pts ($905)   control 2020-26 p90 +18 $/day
+   2010-19:  309 days (31/yr)  win 60.2% lose 39.5%     +1.5 $/day =      +48 $/yr  t +0.07  worst   -905  maxDD  5,730  longest losing run 7
+   2020-26:  262 days (37/yr)  win 77.1% lose 22.9%    +33.9 $/day =   +1,270 $/yr  t +1.11  worst   -905  maxDD  5,780  longest losing run 4
+   2025-26:   78 days (39/yr)  win 74.4% lose 25.6%     -9.0 $/day =     -350 $/yr  t -0.15  worst   -905  maxDD  5,780  longest losing run 4
+   verdict: fail
+FLAG target $300 stop 60 pts ($1205)   control 2020-26 p90 -2 $/day
+   2010-19:  309 days (31/yr)  win 60.5% lose 39.2%     +1.4 $/day =      +45 $/yr  t +0.06  worst  -1205  maxDD  6,530  longest losing run 7
+   2020-26:  262 days (37/yr)  win 81.3% lose 18.7%    +36.5 $/day =   +1,368 $/yr  t +1.05  worst  -1205  maxDD  7,870  longest losing run 4
+   2025-26:   78 days (39/yr)  win 78.2% lose 21.8%    -28.0 $/day =   -1,092 $/yr  t -0.40  worst  -1205  maxDD  7,870  longest losing run 4
+   verdict: fail
+FLAG target $400 stop 15 pts ($305)   control 2020-26 p90 -71 $/day
+   2010-19:  309 days (31/yr)  win 45.6% lose 54.0%     +8.7 $/day =     +268 $/yr  t +0.47  worst   -305  maxDD  4,050  longest losing run 11
+   2020-26:  262 days (37/yr)  win 34.4% lose 65.6%    -63.3 $/day =   -2,370 $/yr  t -3.07  worst   -305  maxDD 19,795  longest losing run 12
+   2025-26:   78 days (39/yr)  win 23.1% lose 76.9%   -142.3 $/day =   -5,550 $/yr  t -4.20  worst   -305  maxDD 10,795  longest losing run 9
+   verdict: fail
+FLAG target $400 stop 30 pts ($605)   control 2020-26 p90 +4 $/day
+   2010-19:  309 days (31/yr)  win 53.4% lose 46.3%     -0.1 $/day =       -3 $/yr  t -0.00  worst   -605  maxDD  6,310  longest losing run 11
+   2020-26:  262 days (37/yr)  win 63.7% lose 36.3%    +39.4 $/day =   +1,474 $/yr  t +1.33  worst   -605  maxDD  6,705  longest losing run 6
+   2025-26:   78 days (39/yr)  win 61.5% lose 38.5%    +13.5 $/day =     +525 $/yr  t +0.24  worst   -605  maxDD  6,705  longest losing run 6
+   verdict: fail
+FLAG target $400 stop 45 pts ($905)   control 2020-26 p90 +31 $/day
+   2010-19:  309 days (31/yr)  win 56.3% lose 43.4%    +10.0 $/day =     +308 $/yr  t +0.40  worst   -905  maxDD  6,470  longest losing run 11
+   2020-26:  262 days (37/yr)  win 72.9% lose 27.1%    +55.9 $/day =   +2,091 $/yr  t +1.59  worst   -905  maxDD  7,785  longest losing run 5
+   2025-26:   78 days (39/yr)  win 69.2% lose 30.8%     -1.5 $/day =      -60 $/yr  t -0.02  worst   -905  maxDD  7,785  longest losing run 5
+   verdict: fail
+FLAG target $400 stop 60 pts ($1205)   control 2020-26 p90 +3 $/day
+   2010-19:  309 days (31/yr)  win 56.6% lose 43.0%     +7.8 $/day =     +240 $/yr  t +0.30  worst  -1205  maxDD  6,695  longest losing run 11
+   2020-26:  262 days (37/yr)  win 77.5% lose 22.5%    +56.2 $/day =   +2,104 $/yr  t +1.40  worst  -1205  maxDD  8,485  longest losing run 4
+   2025-26:   78 days (39/yr)  win 74.4% lose 25.6%    -11.5 $/day =     -450 $/yr  t -0.14  worst  -1205  maxDD  8,485  longest losing run 4
+   verdict: fail

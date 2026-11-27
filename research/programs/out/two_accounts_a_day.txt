@@ -1,0 +1,59 @@
+TWO EVALUATION ACCOUNTS A DAY — Lucid Pro 50K, funded = all four at 1 MNQ each, 12 months per start, at most $300 out of pocket
+starts 1015 (20211126 → 20251105; → 2023 539, 2024-25 476) · NY flag trades 3178 · overnight trades 9093 · days with a 2nd NY flag 1069 of 2109 flag days (all years)
+
+V0 one account, 2 NQ
+  1 tick, fee $50        first cash ≤6 mo  62% · median months  4.5 · evaluations  3.2 · payouts 2.5 · 12-month net $ +3900 · below zero   6%
+  1 tick, fee $103.20    first cash ≤6 mo  41% · median months  4.3 · evaluations  2.1 · payouts 1.8 · 12-month net $ +2584 · below zero  41%
+  starts → 2023          first cash ≤6 mo  35% · median months  6.7 · evaluations  2.7 · payouts 1.2 · 12-month net $ +1790 · below zero  12%
+  starts 2024-25         first cash ≤6 mo  93% · median months  3.4 · evaluations  3.8 · payouts 4.0 · 12-month net $ +6289 · below zero   0%
+  2 ticks, fee $50       first cash ≤6 mo  61% · median months  4.5 · evaluations  3.9 · payouts 2.5 · 12-month net $ +3717 · below zero   7%
+
+V1 one flag per account, 2 NQ
+  1 tick, fee $50        first cash ≤6 mo  60% · median months  4.2 · evaluations  6.1 · payouts 4.3 · 12-month net $ +6391 · below zero  17%
+  1 tick, fee $103.20    first cash ≤6 mo  36% · median months  4.2 · evaluations  3.5 · payouts 2.6 · 12-month net $ +3569 · below zero  46%
+  starts → 2023          first cash ≤6 mo  36% · median months  6.2 · evaluations  4.8 · payouts 1.9 · 12-month net $ +2434 · below zero  23%
+  starts 2024-25         first cash ≤6 mo  87% · median months  3.1 · evaluations  7.5 · payouts 7.0 · 12-month net $+10873 · below zero   9%
+  2 ticks, fee $50       first cash ≤6 mo  59% · median months  4.2 · evaluations  6.6 · payouts 4.2 · 12-month net $ +6056 · below zero  17%
+  vs one account: 1 faster and richer at $50 NO (-2 pts, $+2491) · 2 richer at list price ok ($+985) · 3 both eras ok ($+643 / $+4584) · 4 not more losers NO (+10 pts) → NOT BETTER
+
+V1 one flag per account, 4 NQ
+  1 tick, fee $50        first cash ≤6 mo  54% · median months  4.2 · evaluations  7.5 · payouts 3.9 · 12-month net $ +5798 · below zero  25%
+  1 tick, fee $103.20    first cash ≤6 mo  26% · median months  4.2 · evaluations  3.6 · payouts 1.9 · 12-month net $ +2570 · below zero  63%
+  starts → 2023          first cash ≤6 mo  34% · median months  6.1 · evaluations  6.0 · payouts 1.6 · 12-month net $ +1941 · below zero  32%
+  starts 2024-25         first cash ≤6 mo  77% · median months  3.0 · evaluations  9.1 · payouts 6.5 · 12-month net $+10166 · below zero  16%
+  2 ticks, fee $50       first cash ≤6 mo  51% · median months  4.2 · evaluations  7.7 · payouts 3.8 · 12-month net $ +5413 · below zero  28%
+  vs one account: 1 faster and richer at $50 NO (-8 pts, $+1898) · 2 richer at list price NO ($-14) · 3 both eras ok ($+150 / $+3877) · 4 not more losers NO (+19 pts) → NOT BETTER
+
+V2 rebuy the same day, 2 NQ
+  1 tick, fee $50        first cash ≤6 mo  60% · median months  4.4 · evaluations  7.4 · payouts 4.4 · 12-month net $ +6650 · below zero  11%
+  1 tick, fee $103.20    first cash ≤6 mo  38% · median months  4.2 · evaluations  4.0 · payouts 2.8 · 12-month net $ +3979 · below zero  45%
+  starts → 2023          first cash ≤6 mo  35% · median months  6.5 · evaluations  5.3 · payouts 2.0 · 12-month net $ +2698 · below zero  17%
+  starts 2024-25         first cash ≤6 mo  89% · median months  3.1 · evaluations  9.8 · payouts 7.0 · 12-month net $+11124 · below zero   5%
+  2 ticks, fee $50       first cash ≤6 mo  59% · median months  4.4 · evaluations  7.4 · payouts 4.3 · 12-month net $ +6351 · below zero  14%
+  vs one account: 1 faster and richer at $50 NO (-2 pts, $+2750) · 2 richer at list price ok ($+1395) · 3 both eras ok ($+908 / $+4836) · 4 not more losers NO (+5 pts) → NOT BETTER
+
+V2 rebuy the same day, 4 NQ
+  1 tick, fee $50        first cash ≤6 mo  55% · median months  4.3 · evaluations  7.4 · payouts 4.0 · 12-month net $ +6076 · below zero  22%
+  1 tick, fee $103.20    first cash ≤6 mo  31% · median months  4.2 · evaluations  3.8 · payouts 2.1 · 12-month net $ +3035 · below zero  59%
+  starts → 2023          first cash ≤6 mo  36% · median months  6.1 · evaluations  6.1 · payouts 1.8 · 12-month net $ +2233 · below zero  27%
+  starts 2024-25         first cash ≤6 mo  76% · median months  3.0 · evaluations  9.0 · payouts 6.6 · 12-month net $+10427 · below zero  17%
+  2 ticks, fee $50       first cash ≤6 mo  53% · median months  4.3 · evaluations  7.6 · payouts 3.9 · 12-month net $ +5644 · below zero  24%
+  vs one account: 1 faster and richer at $50 NO (-7 pts, $+2176) · 2 richer at list price ok ($+451) · 3 both eras ok ($+443 / $+4138) · 4 not more losers NO (+16 pts) → NOT BETTER
+
+V3 overnight 4 NQ + New York 2 NQ
+  1 tick, fee $50        first cash ≤6 mo  63% · median months  4.1 · evaluations  6.5 · payouts 4.5 · 12-month net $ +6869 · below zero  13%
+  1 tick, fee $103.20    first cash ≤6 mo  41% · median months  3.7 · evaluations  3.7 · payouts 2.7 · 12-month net $ +4017 · below zero  50%
+  starts → 2023          first cash ≤6 mo  40% · median months  6.0 · evaluations  5.8 · payouts 1.9 · 12-month net $ +2612 · below zero  19%
+  starts 2024-25         first cash ≤6 mo  89% · median months  3.1 · evaluations  7.3 · payouts 7.3 · 12-month net $+11691 · below zero   6%
+  2 ticks, fee $50       first cash ≤6 mo  56% · median months  4.0 · evaluations  9.8 · payouts 3.7 · 12-month net $ +5416 · below zero  28%
+  vs one account: 1 faster and richer at $50 NO (+1 pts, $+2970) · 2 richer at list price ok ($+1433) · 3 both eras ok ($+822 / $+5402) · 4 not more losers NO (+7 pts) → NOT BETTER
+
+V4 same trades on both, 2 NQ
+  1 tick, fee $50        first cash ≤6 mo  51% · median months  4.4 · evaluations  5.3 · payouts 4.2 · 12-month net $ +6463 · below zero  26%
+  1 tick, fee $103.20    first cash ≤6 mo  25% · median months  3.9 · evaluations  2.6 · payouts 2.1 · 12-month net $ +3068 · below zero  66%
+  starts → 2023          first cash ≤6 mo  31% · median months  6.2 · evaluations  4.3 · payouts 2.0 · 12-month net $ +2752 · below zero  32%
+  starts 2024-25         first cash ≤6 mo  74% · median months  3.4 · evaluations  6.4 · payouts 6.7 · 12-month net $+10666 · below zero  20%
+  2 ticks, fee $50       first cash ≤6 mo  49% · median months  4.4 · evaluations  5.8 · payouts 4.1 · 12-month net $ +6063 · below zero  28%
+  vs one account: 1 faster and richer at $50 NO (-11 pts, $+2563) · 2 richer at list price ok ($+484) · 3 both eras ok ($+961 / $+4377) · 4 not more losers NO (+20 pts) → NOT BETTER
+
+VERDICT: FAIL — 0 of 6 two-account readings beat one account on all four checks

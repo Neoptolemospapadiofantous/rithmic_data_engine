@@ -1,0 +1,38 @@
+##### NQ: 957 trades (60/yr), avg $+50.4 / MNQ, PF 1.55, years positive 16/17, t +4.2
+  2010-18: hold $+10.2 (t +1.9, PF 1.29, n 455)   day-only 09:30 $+3.8
+  2019-22: hold $+69.1 (t +2.9, PF 1.51, n 314)   day-only 09:30 $+51.1
+  2023-26: hold $+116.4 (t +2.6, PF 1.75, n 188)   day-only 09:30 $+63.7
+  MAE per MNQ: median $-113, p90 $-566, p99 $-1214
+  random 18:00 → 15:55 longs on non-signal sessions, same years: $-28.0 → rule − random $+78.4, p 0.0000
+##### ES: 987 trades (62/yr), avg $+6.1 / MNQ, PF 1.23, years positive 11/17, t +2.1
+  2010-18: hold $-1.0 (t -0.5, PF 0.94, n 496)   day-only 09:30 $-3.7
+  2019-22: hold $+12.3 (t +1.9, PF 1.33, n 303)   day-only 09:30 $+6.8
+  2023-26: hold $+14.8 (t +1.5, PF 1.38, n 188)   day-only 09:30 $+9.8
+  MAE per MNQ: median $-38, p90 $-149, p99 $-275
+V1 → PASS (ES 2019-26 $+13.3)
+
+V2 LUCID FLEX 50K (50 % add-on, DLL on, fee $90.20) — the trade booked on its exit day, worst = its MAE, scaled to today like the plan legs
+  edge 50 % 2019-24:
+    hold alone 1 MNQ           paid ≤3 mo   1%  ≤6 mo  18%  never  59%  median net $  -180
+    hold alone 2 MNQ           paid ≤3 mo   8%  ≤6 mo  18%  never  82%  median net $  -361
+    M · M · C · H(1)           paid ≤3 mo  31%  ≤6 mo  68%  never   8%  median net $  +472
+    M · M · C · H(2)           paid ≤3 mo  33%  ≤6 mo  71%  never  10%  median net $  +468
+    L8 M · M · C · W (plan)    paid ≤3 mo  30%  ≤6 mo  69%  never   9%  median net $  +472
+  edge 50 % 2025-26:
+    hold alone 1 MNQ           paid ≤3 mo   0%  ≤6 mo  17%  never  83%  median net $  -180
+    hold alone 2 MNQ           paid ≤3 mo   0%  ≤6 mo  17%  never  83%  median net $  -271
+    M · M · C · H(1)           paid ≤3 mo  43%  ≤6 mo  77%  never  23%  median net $  +843
+    M · M · C · H(2)           paid ≤3 mo  47%  ≤6 mo  83%  never  17%  median net $  +658
+    L8 M · M · C · W (plan)    paid ≤3 mo  43%  ≤6 mo  73%  never  27%  median net $  +753
+  edge 0 % 2019-24:
+    hold alone 1 MNQ           paid ≤3 mo   0%  ≤6 mo   6%  never  86%  median net $  -361
+    hold alone 2 MNQ           paid ≤3 mo   3%  ≤6 mo   5%  never  95%  median net $  -361
+    M · M · C · H(1)           paid ≤3 mo  18%  ≤6 mo  48%  never  30%  median net $  -868
+    M · M · C · H(2)           paid ≤3 mo  21%  ≤6 mo  52%  never  27%  median net $  -654
+    L8 M · M · C · W (plan)    paid ≤3 mo  17%  ≤6 mo  47%  never  29%  median net $  -856
+  edge 0 % 2025-26:
+    hold alone 1 MNQ           paid ≤3 mo   0%  ≤6 mo  13%  never  87%  median net $  -180
+    hold alone 2 MNQ           paid ≤3 mo   0%  ≤6 mo  23%  never  77%  median net $  -271
+    M · M · C · H(1)           paid ≤3 mo  27%  ≤6 mo  57%  never  43%  median net $  -679
+    M · M · C · H(2)           paid ≤3 mo  27%  ≤6 mo  57%  never  43%  median net $  -784
+    L8 M · M · C · W (plan)    paid ≤3 mo  27%  ≤6 mo  53%  never  47%  median net $  -921

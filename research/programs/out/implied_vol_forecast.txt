@@ -1,0 +1,8 @@
+implied_vol_forecast.py — research/preregistered/2026-11-11_implied_vol_forecast.md. Read-only.
+
+HAR + VXN        fit 1912 / judge 1924 sessions | coefficients fit VXN +0.535 (t +11.1) ; judge refit VXN +0.529 (t +11.2) | out-of-sample R² HAR 0.7180 → 0.7239 (gain +0.0060, t +1.21) | yearly refit gain +0.0111 (t +2.84) → FAIL
+HAR + VIX9D      fit 1912 / judge 1924 sessions | coefficients fit VIX9D +0.305 (t +11.1) ; judge refit VIX9D +0.375 (t +12.2) | out-of-sample R² HAR 0.7180 → 0.7379 (gain +0.0199, t +6.68) | yearly refit gain +0.0189 (t +5.69) → PASS
+HAR + VXN+VIX9D  fit 1912 / judge 1924 sessions | coefficients fit VXN +0.317 (t +4.9), VIX9D +0.183 (t +4.9) ; judge refit VXN +0.245 (t +3.7), VIX9D +0.260 (t +5.9) | out-of-sample R² HAR 0.7180 → 0.7388 (gain +0.0208, t +5.17) | yearly refit gain +0.0199 (t +5.31) → PASS
+HAR + VIX1D      fit 510 / judge 575 sessions | coefficients fit VIX1D +0.555 (t +13.8) ; judge refit VIX1D +0.346 (t +7.3) | out-of-sample R² HAR 0.5213 → 0.5607 (gain +0.0394, t +1.61) | yearly refit gain +0.0351 (t +1.59) → FAIL
+
+VERDICT (pre-registered): 2/4 models pass — a better range forecast exists (not a trading rule)

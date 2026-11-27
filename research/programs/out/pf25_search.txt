@@ -1,0 +1,42 @@
+
+===== cost measured 1.36 pts per MNQ round trip (+0.5 on stops)
+in-sample best cells 2011-24 (back-fit view): PF / n / trades per yr / max DD $ at 1 MNQ
+  ('pdm_mom_confirm', 'gapagree'): PF 2.39 n 92 (7/yr) DD $492
+  ('pdm_gap_confirm', 'vixfall'): PF 2.32 n 96 (7/yr) DD $529
+  ('pdm_gap_confirm', 'both'): PF 2.32 n 96 (7/yr) DD $529
+  ('m1_10am_all', 'both'): PF 2.17 n 99 (7/yr) DD $1243
+  ('pdm_gap_confirm', 'none'): PF 2.09 n 163 (12/yr) DD $639
+  ('pdm_gap_confirm', 'gapagree'): PF 2.09 n 163 (12/yr) DD $639
+  2016: ('m1_10am_wide', 'none') (past PF 2.07) → 0 trades PF inf +0 pts
+  2017: ('m1_10am_wide', 'none') (past PF 1.95) → 21 trades PF 1.47 +312 pts
+  2018: ('m1_10am_wide', 'none') (past PF 1.61) → 32 trades PF 1.57 +596 pts
+  2019: ('m1_10am_wide', 'vixfall') (past PF 1.58) → 20 trades PF 1.65 +415 pts
+  2020: ('pdm_gap', 'vixfall') (past PF 1.38) → 17 trades PF 2.39 +664 pts
+  2021: ('pdm_gap', 'none') (past PF 1.64) → 33 trades PF 2.98 +1640 pts
+  2022: ('pdm_gap_confirm', 'vixfall') (past PF 3.93) → 26 trades PF 1.51 +541 pts
+  2023: ('pdm_gap_confirm', 'vixfall') (past PF 2.42) → 23 trades PF 1.42 +399 pts
+  2024: ('m1_10am_all', 'both') (past PF 2.42) → 12 trades PF 7.08 +1344 pts
+  2025: ('m1_10am_all', 'both') (past PF 3.47) → 13 trades PF 3.83 +825 pts
+  2026: ('m1_10am_all', 'both') (past PF 3.95) → 2 trades PF inf +244 pts
+WALK-FORWARD 2016-26: 199 trades (18/yr) win 64% PF 2.13 mean +35.07 pts | PF 2016-20 1.70 2021-24 2.29 2025-26 4.67 | max DD 1 MNQ $972 → FAIL
+
+===== cost model 4.43 pts per MNQ round trip (+0.5 on stops)
+in-sample best cells 2011-24 (back-fit view): PF / n / trades per yr / max DD $ at 1 MNQ
+  ('pdm_mom_confirm', 'gapagree'): PF 2.25 n 92 (7/yr) DD $547
+  ('pdm_gap_confirm', 'vixfall'): PF 2.17 n 96 (7/yr) DD $597
+  ('pdm_gap_confirm', 'both'): PF 2.17 n 96 (7/yr) DD $597
+  ('m1_10am_all', 'both'): PF 2.05 n 99 (7/yr) DD $1317
+  ('pdm_gap_confirm', 'none'): PF 1.96 n 163 (12/yr) DD $720
+  ('pdm_gap_confirm', 'gapagree'): PF 1.96 n 163 (12/yr) DD $720
+  2016: ('m1_10am_wide', 'none') (past PF 1.91) → 0 trades PF inf +0 pts
+  2017: ('m1_10am_wide', 'none') (past PF 1.80) → 21 trades PF 1.36 +248 pts
+  2018: ('m1_10am_wide', 'none') (past PF 1.49) → 32 trades PF 1.46 +498 pts
+  2019: ('m1_10am_wide', 'vixfall') (past PF 1.46) → 20 trades PF 1.54 +353 pts
+  2020: ('pdm_gap', 'vixfall') (past PF 1.28) → 17 trades PF 2.23 +612 pts
+  2021: ('pdm_gap', 'none') (past PF 1.53) → 33 trades PF 2.79 +1539 pts
+  2022: ('pdm_gap_confirm', 'vixfall') (past PF 3.68) → 26 trades PF 1.42 +461 pts
+  2023: ('pdm_gap_confirm', 'vixfall') (past PF 2.26) → 23 trades PF 1.33 +328 pts
+  2024: ('m1_10am_all', 'both') (past PF 2.29) → 12 trades PF 6.67 +1307 pts
+  2025: ('m1_10am_all', 'both') (past PF 3.29) → 13 trades PF 3.56 +785 pts
+  2026: ('m1_10am_all', 'both') (past PF 3.74) → 2 trades PF inf +238 pts
+WALK-FORWARD 2016-26: 199 trades (18/yr) win 63% PF 2.00 mean +32.00 pts | PF 2016-20 1.59 2021-24 2.15 2025-26 4.34 | max DD 1 MNQ $1012 → FAIL

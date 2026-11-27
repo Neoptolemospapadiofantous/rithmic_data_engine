@@ -1,0 +1,28 @@
+{
+ "id": "h100_35_gap_unfilled_1100",
+ "name": "H100 #35: gap still unfilled at 11:00 \u2192 go with the gap to the close",
+ "why": "A gap the market refuses to fill for 90 minutes shows the overnight repricing is accepted; gap-fade traders who are still wrong cover into the afternoon. Pre-registered 2026-11-03 (research/preregistered/2026-11-03_h100_session_levels.md).",
+ "symbol": "NQ",
+ "confirm": "ES",
+ "to": "2024-12-31",
+ "flat": "15:55",
+ "params": {
+  "g": [
+   0.1,
+   0.3
+  ],
+  "stopk": [
+   0.35,
+   0
+  ]
+ },
+ "checks": [
+  {
+   "at": "11:00",
+   "when": "!rollwin && abs(gap) >= g && ((gap > 0 && lod > pc) || (gap < 0 && hod < pc))",
+   "dir": "sign(gap)"
+  }
+ ],
+ "stop": "stopk * atr",
+ "target": "0"
+}

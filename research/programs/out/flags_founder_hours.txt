@@ -1,0 +1,60 @@
+flags_founder_hours.py — 2026-11-10 (founder: "I only trade on those times" = 09:30-11:30 + 15:00-16:00 ET, then "test all").
+
+== NQ: 3068 flags, entries 09:37-11:30 (0 outside the hours); exit walk reproduces the replay reason on 99.8 %
+   open at 11:30: 20 % of flags; P&L earned after 11:30 = +51 % of ALL net (11:30-15:00 +42 %, 15:00-16:00 +9 %)
+   period   arm    trades/yr  net$/tr    PF  win%  net$/yr     t
+   2010-19  ALL        188.3    +26.8  1.46  14.8    +5040   3.9
+   2010-19  H1130      188.3    +10.6  1.20  22.1    +1988   2.2
+   2020-26  ALL        202.0   +130.5  1.55  13.6   +26361   3.9
+   2020-26  H1130      202.0    +67.8  1.31  20.9   +13702   2.8
+   2025-26  ALL        184.9   +223.8  1.67  13.9   +41396   2.0
+   2025-26  H1130      184.9   +108.4  1.35  21.9   +20049   1.5
+
+== ES: 2647 flags, entries 09:37-11:30 (0 outside the hours); exit walk reproduces the replay reason on 100.0 %
+   open at 11:30: 18 % of flags; P&L earned after 11:30 = +184 % of ALL net (11:30-15:00 +163 %, 15:00-16:00 +22 %)
+   period   arm    trades/yr  net$/tr    PF  win%  net$/yr     t
+   2010-26  ALL        166.3     +4.4  1.04  12.4     +730   0.5
+   2010-26  H1130      166.3     -3.7  0.96  19.3     -617  -0.5
+
+PRE-REGISTERED VERDICT (flat at 11:30 at least as good): FAIL
+
+== launch sim (abk_combo logic, MODE path, legs at today's ATR; W = weak-day 09:30 → 15:55, K = cascade 09:50-11:30 entry → stop/target/15:55)
+-- ALL flags, K to 15:55
+   lucid_flex_50k
+       2010-19:  61% months paid, gap  7, net  +16339/yr, fees   220/yr
+       2020-26:  63% months paid, gap 13, net  +15863/yr, fees   483/yr
+       2025-26:  61% months paid, gap  3, net  +17661/yr, fees   372/yr
+   etf_eod_50k
+       2010-19:  48% months paid, gap  8, net  +16649/yr, fees  1093/yr
+       2020-26:  54% months paid, gap  4, net  +20066/yr, fees   605/yr
+       2025-26:  33% months paid, gap  5, net  +10929/yr, fees  2942/yr
+   lucid_flex_50k + etf_eod_50k
+       2010-19:  68% months paid, gap  7, net  +32988/yr, fees  1313/yr
+       2020-26:  74% months paid, gap  3, net  +35929/yr, fees  1088/yr
+       2025-26:  61% months paid, gap  3, net  +28590/yr, fees  3315/yr
+-- H1130 flags, K to 15:55
+   lucid_flex_50k
+       2010-19:  17% months paid, gap 32, net   +2953/yr, fees  1384/yr
+       2020-26:  53% months paid, gap 13, net  +15240/yr, fees   522/yr
+       2025-26:  56% months paid, gap  5, net  +17351/yr, fees   682/yr
+   etf_eod_50k
+       2010-19:  34% months paid, gap 12, net   +9603/yr, fees  2518/yr
+       2020-26:  45% months paid, gap  9, net  +17106/yr, fees   858/yr
+       2025-26:  44% months paid, gap  4, net  +15850/yr, fees  2608/yr
+   lucid_flex_50k + etf_eod_50k
+       2010-19:  38% months paid, gap 11, net  +12556/yr, fees  3902/yr
+       2020-26:  65% months paid, gap  8, net  +32346/yr, fees  1380/yr
+       2025-26:  61% months paid, gap  4, net  +33201/yr, fees  3290/yr
+-- H1130 flags, K flat 11:30
+   lucid_flex_50k
+       2010-19:  39% months paid, gap 18, net  +10113/yr, fees   335/yr
+       2020-26:  49% months paid, gap  7, net  +14842/yr, fees   144/yr
+       2025-26:  33% months paid, gap  8, net  +10353/yr, fees   744/yr
+   etf_eod_50k
+       2010-19:  28% months paid, gap 19, net   +6553/yr, fees  3326/yr
+       2020-26:  27% months paid, gap 20, net   +5374/yr, fees  3659/yr
+       2025-26:  28% months paid, gap  6, net   +7540/yr, fees  3009/yr
+   lucid_flex_50k + etf_eod_50k
+       2010-19:  44% months paid, gap 17, net  +16666/yr, fees  3661/yr
+       2020-26:  54% months paid, gap  7, net  +20216/yr, fees  3802/yr
+       2025-26:  39% months paid, gap  6, net  +17893/yr, fees  3754/yr

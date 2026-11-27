@@ -1,0 +1,22 @@
+m10_wick_grade.py — 2026-11-19, research/preregistered/2026-11-19_m10_wick_grade.md. Read-only. Output out/m10_wick_grade.txt.
+559 signal days · net R per trade (n): 2010-19 / 2020-24 / 2025-26 · class | the rest, same entry minute
+
+WINDOW: the 10:00 candle alone → enter at the 10:01 open   (days still alive: 547 of 559; all alive days: +0.097 / +0.461 / +0.244)
+  E   wick off EMA 9 / 20            -0.166 (60) / +0.355 (43) / +0.677 (13)  | rest +0.160 (252) / +0.494 (134) / +0.119 (45)  | t -0.92  FAIL
+  V   wick off VWAP / a band         -0.222 (34) / +0.211 (26) / +1.671 (9)  | rest +0.136 (278) / +0.504 (151) / -0.018 (49)  | t -0.28  FAIL
+  EV  both (A+)                      -0.384 (16) / -0.089 (10) / +3.113 (3)  | rest +0.123 (296) / +0.493 (167) / +0.088 (55)  | t -0.53  FAIL
+  ANY either                         -0.146 (78) / +0.367 (59) / +0.763 (19)  | rest +0.178 (234) / +0.507 (118) / -0.009 (39)  | t -0.77  FAIL
+  LOOK-AHEAD (the normal 10:00:00 entry, class known only later — not judged):
+    EV  both (A+)                      -0.305 (16) / +0.058 (10) / +1.476 (3)  | rest +0.240 (302) / +0.600 (172) / +0.303 (56)  | t -1.48
+    ANY either                         -0.191 (78) / +0.438 (59) / +0.506 (19)  | rest +0.344 (240) / +0.634 (123) / +0.295 (40)  | t -2.26
+
+WINDOW: the first three candles → enter at the 10:03 open   (days still alive: 524 of 559; all alive days: +0.031 / +0.329 / +0.006)
+  E   wick off EMA 9 / 20            +0.119 (88) / +0.605 (63) / +0.525 (18)  | rest -0.006 (208) / +0.172 (111) / -0.253 (36)  | t +2.46  PASS
+  V   wick off VWAP / a band         +0.065 (54) / +0.413 (38) / +0.213 (13)  | rest +0.024 (242) / +0.305 (136) / -0.059 (41)  | t +0.71  FAIL
+  EV  both (A+)                      +0.104 (27) / +0.336 (21) / +0.283 (8)  | rest +0.024 (269) / +0.328 (153) / -0.042 (46)  | t +0.56  FAIL
+  ANY either                         +0.097 (115) / +0.584 (80) / +0.432 (23)  | rest -0.010 (181) / +0.111 (94) / -0.310 (31)  | t +2.61  PASS
+  LOOK-AHEAD (the normal 10:00:00 entry, class known only later — not judged):
+    EV  both (A+)                      +0.038 (27) / +0.425 (21) / +1.372 (8)  | rest +0.229 (291) / +0.590 (161) / +0.205 (51)  | t +0.17
+    ANY either                         +0.226 (115) / +0.714 (80) / +0.890 (23)  | rest +0.205 (203) / +0.458 (102) / +0.026 (36)  | t +1.71
+
+2026-11-05: E1 True, V1 True, E3 True, V3 True · R from 10:00 +4.94 · from 10:01 +4.88

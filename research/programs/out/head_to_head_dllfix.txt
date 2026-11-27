@@ -1,0 +1,19 @@
+volatility-sized trades; % of starts (every 5th session); never = no payout in 12 months; EV = paid − fees per start
+
+== edge kept 100 %
+  Lucid Flex 50K       book L: 2019-24: ≤3mo  38 ≤6mo  47 never  52 EV  +398 | 2025-26: ≤3mo  56 ≤6mo  68 never  32 EV +1070
+  Lucid Flex 50K       book M: 2019-24: ≤3mo  37 ≤6mo  63 never  32 EV  +451 | 2025-26: ≤3mo  38 ≤6mo  71 never  29 EV  +409
+  Tradeify Growth 25K  book L: 2019-24: ≤3mo  45 ≤6mo  48 never  50 EV +1324 | 2025-26: ≤3mo  29 ≤6mo  53 never  47 EV +1006
+  Tradeify Growth 25K  book M: 2019-24: ≤3mo  29 ≤6mo  36 never  63 EV  +443 | 2025-26: ≤3mo  47 ≤6mo  47 never  53 EV  +590
+
+== edge kept 50 %
+  Lucid Flex 50K       book L: 2019-24: ≤3mo  22 ≤6mo  29 never  67 EV  -151 | 2025-26: ≤3mo  29 ≤6mo  41 never  59 EV   +54
+  Lucid Flex 50K       book M: 2019-24: ≤3mo  30 ≤6mo  49 never  48 EV  +210 | 2025-26: ≤3mo  29 ≤6mo  50 never  50 EV  +213
+  Tradeify Growth 25K  book L: 2019-24: ≤3mo  26 ≤6mo  34 never  65 EV  +130 | 2025-26: ≤3mo  18 ≤6mo  18 never  82 EV  +190
+  Tradeify Growth 25K  book M: 2019-24: ≤3mo  22 ≤6mo  27 never  73 EV   +94 | 2025-26: ≤3mo  44 ≤6mo  44 never  56 EV  +374
+
+== edge kept 34 %
+  Lucid Flex 50K       book L: 2019-24: ≤3mo  18 ≤6mo  25 never  75 EV  -202 | 2025-26: ≤3mo  21 ≤6mo  41 never  59 EV   +31
+  Lucid Flex 50K       book M: 2019-24: ≤3mo  24 ≤6mo  36 never  60 EV   +63 | 2025-26: ≤3mo  29 ≤6mo  47 never  53 EV  +173
+  Tradeify Growth 25K  book L: 2019-24: ≤3mo  19 ≤6mo  21 never  78 EV   -32 | 2025-26: ≤3mo  18 ≤6mo  18 never  82 EV   +70
+  Tradeify Growth 25K  book M: 2019-24: ≤3mo  20 ≤6mo  26 never  74 EV   +75 | 2025-26: ≤3mo  29 ≤6mo  29 never  71 EV  +285

@@ -1,0 +1,123 @@
+
+######## cost view: edge
+  rule grid: 126 policies, training starts 274 (edge 50 %) — top 8 and fixed sizes:
+    base 3, 4 within $500 of target, 2 within $500 of floor  ≤3mo  18.2 never  65.7
+    base 4                                                   ≤3mo  17.9 never  66.4
+    base 3, 5 within $500 of target                          ≤3mo  17.5 never  61.7
+    base 3, 5 within $500 of target, 2 within $500 of floor  ≤3mo  17.5 never  69.3
+    base 3, 4 within $500 of target                          ≤3mo  17.2 never  60.2
+    base 4, 3 within $1000 of floor                          ≤3mo  17.2 never  66.1
+    base 4, 5 within $500 of target, 3 within $1000 of floor ≤3mo  16.8 never  69.3
+    base 3, 2 within $500 of floor                           ≤3mo  16.4 never  65.3
+    base 4                                                   ≤3mo  17.9 never  66.4  (rank 2)
+    base 3                                                   ≤3mo  15.3 never  65.7  (rank 15)
+    base 2                                                   ≤3mo   6.6 never  69.0  (rank 102)
+  SAFE pick (within 1 pt of fixed 3 speed, lowest never): base 3, 4 within $500 of target
+  DP i.i.d. value P(paid ≤ 63) = 23.6 %
+   DP eval size at day 0, 3 attempts left, best day 0: rows profit, cols room $500/1000/1500/2000
+      -1500: 5 5 6 5
+      -1000: 4 3 5 3
+       -500: 3 3 3 3
+          0: 3 3 3 3
+        500: 3 3 3 3
+       1000: 3 3 3 3
+       1500: 3 2 2 2
+       2000: 3 3 3 3
+       2500: 1 2 2 2
+   DP eval size at day 30, 3 attempts left, best day 0: rows profit, cols room $500/1000/1500/2000
+      -1500: 6 6 6 6
+      -1000: 5 5 6 5
+       -500: 4 5 5 3
+          0: 3 3 3 3
+        500: 3 3 3 3
+       1000: 3 3 3 3
+       1500: 3 2 2 2
+       2000: 3 3 3 3
+       2500: 2 2 2 2
+    DP on actual training sequences: ≤3mo  12.4 never  78.8
+ == test 2022-25, edge 50 %
+  fixed 3 MNQ (book M)                                 ≤3mo  32.6 [21.8,43.7] never  29.5 [17.9,41.9] EV   +652
+  base 3, 4 within $500 of target, 2 within $500 of fl ≤3mo  30.6 [19.6,41.9] never  43.5 [29.1,58.2] EV   +541 | vs fixed 3 Δ≤3mo  -2.1 [ -4.1, -0.5] Δnever +14.0 [ +4.7,+24.6]
+  base 3, 4 within $500 of target                      ≤3mo  32.1 [21.5,42.9] never  36.8 [25.0,48.5] EV   +571 | vs fixed 3 Δ≤3mo  -0.5 [ -1.5, +0.0] Δnever  +7.3 [ +1.5,+15.1]
+  DP table (k 0-6, trained 2016-21)                    ≤3mo  27.5 [16.8,38.7] never  48.2 [36.5,59.3] EV   +288 | vs fixed 3 Δ≤3mo  -5.2 [ -9.6, -1.0] Δnever +18.7 [ +8.9,+28.5]
+  base 2                                               ≤3mo  23.3 [15.0,32.3] never  32.1 [18.5,45.8] EV   +566 | vs fixed 3 Δ≤3mo  -9.3 [-15.0, -4.2] Δnever  +2.6 [-11.4,+16.6]
+  base 4                                               ≤3mo  24.4 [13.9,35.6] never  50.8 [40.4,61.5] EV   +285 | vs fixed 3 Δ≤3mo  -8.3 [-15.5, -1.5] Δnever +21.2 [ +9.5,+33.7]
+ == test 2025 only, edge 50 %
+  fixed 3 MNQ (book M)                                 ≤3mo  42.6 [14.6,73.3] never  36.2 [ 8.9,59.6] EV   +284
+  base 3, 4 within $500 of target, 2 within $500 of fl ≤3mo  42.6 [14.6,73.3] never  53.2 [21.3,81.2] EV   +196 | vs fixed 3 Δ≤3mo  +0.0 [ +0.0, +0.0] Δnever +17.0 [ +0.0,+37.5]
+  base 3, 4 within $500 of target                      ≤3mo  42.6 [14.6,73.3] never  40.4 [20.0,59.6] EV   +271 | vs fixed 3 Δ≤3mo  +0.0 [ +0.0, +0.0] Δnever  +4.3 [ +0.0, +8.7]
+  DP table (k 0-6, trained 2016-21)                    ≤3mo  42.6 [14.6,73.3] never  42.6 [ 8.9,75.0] EV   +302 | vs fixed 3 Δ≤3mo  +0.0 [ +0.0, +0.0] Δnever  +6.4 [ +0.0,+18.8]
+  base 2                                               ≤3mo  36.2 [12.5,61.7] never  57.4 [24.4,87.5] EV   +115 | vs fixed 3 Δ≤3mo  -6.4 [-13.0, +0.0] Δnever +21.3 [ +8.3,+39.6]
+  base 4                                               ≤3mo  25.5 [ 8.3,43.5] never  53.2 [40.4,66.0] EV   +184 | vs fixed 3 Δ≤3mo -17.0 [-31.2, +0.0] Δnever +17.0 [ +6.2,+28.9]
+ == test 2022-25, ZERO edge
+  fixed 3 MNQ (book M)                                 ≤3mo  24.9 [14.5,36.3] never  52.3 [38.5,65.8] EV   +162
+  base 3, 4 within $500 of target, 2 within $500 of fl ≤3mo  26.9 [17.3,37.2] never  56.5 [43.6,68.6] EV   +142 | vs fixed 3 Δ≤3mo  +2.1 [ -2.1, +8.2] Δnever  +4.1 [ -2.6,+12.4]
+  base 3, 4 within $500 of target                      ≤3mo  23.8 [14.2,34.4] never  59.1 [46.8,70.6] EV   +119 | vs fixed 3 Δ≤3mo  -1.0 [ -2.1, +0.0] Δnever  +6.7 [ +1.0,+14.4]
+  DP table (k 0-6, trained 2016-21)                    ≤3mo  18.7 [10.3,27.7] never  67.9 [55.4,79.7] EV    +66 | vs fixed 3 Δ≤3mo  -6.2 [-14.5, +2.6] Δnever +15.5 [ +7.7,+24.2]
+  base 2                                               ≤3mo  17.6 [ 9.3,26.7] never  46.6 [32.1,61.3] EV   +299 | vs fixed 3 Δ≤3mo  -7.3 [-11.5, -3.1] Δnever  -5.7 [-14.9, +3.1]
+  base 4                                               ≤3mo  14.0 [ 6.2,22.9] never  75.6 [64.9,86.0] EV     -9 | vs fixed 3 Δ≤3mo -10.9 [-16.9, -5.6] Δnever +23.3 [+14.5,+33.5]
+ == test 2025 only, ZERO edge
+  fixed 3 MNQ (book M)                                 ≤3mo  38.3 [12.5,65.2] never  59.6 [33.3,85.4] EV   +105
+  base 3, 4 within $500 of target, 2 within $500 of fl ≤3mo  36.2 [12.5,60.0] never  61.7 [38.3,85.4] EV    +92 | vs fixed 3 Δ≤3mo  -2.1 [ -4.3, +0.0] Δnever  +2.1 [ +0.0, +4.3]
+  base 3, 4 within $500 of target                      ≤3mo  36.2 [12.5,60.0] never  61.7 [38.3,85.4] EV    +92 | vs fixed 3 Δ≤3mo  -2.1 [ -4.3, +0.0] Δnever  +2.1 [ +0.0, +4.3]
+  DP table (k 0-6, trained 2016-21)                    ≤3mo  25.5 [ 4.2,47.8] never  74.5 [52.2,95.8] EV    +96 | vs fixed 3 Δ≤3mo -12.8 [-25.0, +0.0] Δnever +14.9 [ +0.0,+29.2]
+  base 2                                               ≤3mo  31.9 [12.5,52.2] never  55.3 [34.8,83.0] EV   +146 | vs fixed 3 Δ≤3mo  -6.4 [-17.4, +4.2] Δnever  -4.3 [-12.5, +4.3]
+  base 4                                               ≤3mo  25.5 [ 8.3,43.5] never  74.5 [56.5,91.7] EV    +28 | vs fixed 3 Δ≤3mo -12.8 [-25.0, +0.0] Δnever +14.9 [ +0.0,+30.4]
+ == test 2022-25, edge 100 %
+  fixed 3 MNQ (book M)                                 ≤3mo  45.6 [32.3,59.0] never  16.1 [ 6.7,27.2] EV  +1134
+  base 3, 4 within $500 of target, 2 within $500 of fl ≤3mo  40.4 [26.5,54.7] never  29.5 [17.4,43.2] EV   +935 | vs fixed 3 Δ≤3mo  -5.2 [ -8.3, -2.1] Δnever +13.5 [ +4.6,+24.7]
+  base 3, 4 within $500 of target                      ≤3mo  42.0 [29.0,55.3] never  27.5 [16.1,40.3] EV   +959 | vs fixed 3 Δ≤3mo  -3.6 [ -6.2, -1.5] Δnever +11.4 [ +3.1,+21.4]
+  DP table (k 0-6, trained 2016-21)                    ≤3mo  40.9 [28.9,54.4] never  36.8 [26.9,46.8] EV   +582 | vs fixed 3 Δ≤3mo  -4.7 [-10.8, +1.0] Δnever +20.7 [+12.1,+29.7]
+  base 2                                               ≤3mo  34.2 [23.5,45.0] never  24.9 [12.8,38.1] EV   +948 | vs fixed 3 Δ≤3mo -11.4 [-20.4, -3.6] Δnever  +8.8 [ -2.1,+20.8]
+  base 4                                               ≤3mo  33.2 [22.2,44.7] never  40.9 [28.9,53.4] EV   +350 | vs fixed 3 Δ≤3mo -12.4 [-21.5, -4.1] Δnever +24.9 [+16.3,+34.6]
+ == test 2025 only, edge 100 %
+  fixed 3 MNQ (book M)                                 ≤3mo  44.7 [14.6,78.3] never  21.3 [ 0.0,41.7] EV   +566
+  base 3, 4 within $500 of target, 2 within $500 of fl ≤3mo  42.6 [14.6,73.3] never  23.4 [ 4.2,43.5] EV   +530 | vs fixed 3 Δ≤3mo  -2.1 [ -4.3, +0.0] Δnever  +2.1 [ +0.0, +4.3]
+  base 3, 4 within $500 of target                      ≤3mo  42.6 [14.6,73.3] never  23.4 [ 4.2,43.5] EV   +544 | vs fixed 3 Δ≤3mo  -2.1 [ -4.3, +0.0] Δnever  +2.1 [ +0.0, +4.3]
+  DP table (k 0-6, trained 2016-21)                    ≤3mo  42.6 [18.8,69.6] never  38.3 [17.8,58.3] EV   +545 | vs fixed 3 Δ≤3mo  -2.1 [ -8.5, +4.2] Δnever +17.0 [ +6.2,+27.7]
+  base 2                                               ≤3mo  36.2 [12.5,64.4] never  21.3 [ 0.0,43.5] EV   +496 | vs fixed 3 Δ≤3mo  -8.5 [-13.0, -4.2] Δnever  +0.0 [ -4.3, +4.3]
+  base 4                                               ≤3mo  27.7 [12.5,43.5] never  36.2 [16.7,56.5] EV   +330 | vs fixed 3 Δ≤3mo -17.0 [-34.0, +0.0] Δnever +14.9 [ +0.0,+27.7]
+
+######## cost view: today
+ == test 2022-25, edge 50 %
+  fixed 3 MNQ (book M)                                 ≤3mo  32.6 [21.8,43.7] never  29.5 [17.9,41.9] EV   +630
+  base 3, 4 within $500 of target, 2 within $500 of fl ≤3mo  31.1 [20.0,42.6] never  43.5 [29.1,58.2] EV   +509 | vs fixed 3 Δ≤3mo  -1.6 [ -3.6, +0.5] Δnever +14.0 [ +4.7,+24.6]
+  base 3, 4 within $500 of target                      ≤3mo  32.1 [21.5,42.9] never  36.8 [25.0,48.5] EV   +560 | vs fixed 3 Δ≤3mo  -0.5 [ -1.5, +0.0] Δnever  +7.3 [ +1.5,+15.1]
+  DP table (k 0-6, trained 2016-21)                    ≤3mo  28.0 [17.1,39.3] never  47.7 [35.9,59.1] EV   +289 | vs fixed 3 Δ≤3mo  -4.7 [ -8.7, -1.0] Δnever +18.1 [ +7.9,+28.5]
+  base 2                                               ≤3mo  23.3 [15.0,32.3] never  34.7 [21.4,48.2] EV   +551 | vs fixed 3 Δ≤3mo  -9.3 [-15.0, -4.2] Δnever  +5.2 [ -8.9,+18.8]
+  base 4                                               ≤3mo  24.4 [13.9,35.6] never  50.8 [40.4,61.5] EV   +264 | vs fixed 3 Δ≤3mo  -8.3 [-15.5, -1.5] Δnever +21.2 [ +9.5,+33.7]
+ == test 2025 only, edge 50 %
+  fixed 3 MNQ (book M)                                 ≤3mo  42.6 [14.6,73.3] never  36.2 [ 8.9,59.6] EV   +277
+  base 3, 4 within $500 of target, 2 within $500 of fl ≤3mo  42.6 [14.6,73.3] never  53.2 [21.3,81.2] EV   +190 | vs fixed 3 Δ≤3mo  +0.0 [ +0.0, +0.0] Δnever +17.0 [ +0.0,+37.5]
+  base 3, 4 within $500 of target                      ≤3mo  42.6 [14.6,73.3] never  40.4 [20.0,59.6] EV   +265 | vs fixed 3 Δ≤3mo  +0.0 [ +0.0, +0.0] Δnever  +4.3 [ +0.0, +8.7]
+  DP table (k 0-6, trained 2016-21)                    ≤3mo  42.6 [14.6,73.3] never  42.6 [ 8.9,75.0] EV   +303 | vs fixed 3 Δ≤3mo  +0.0 [ +0.0, +0.0] Δnever  +6.4 [ +0.0,+18.8]
+  base 2                                               ≤3mo  36.2 [12.5,61.7] never  57.4 [24.4,87.5] EV   +110 | vs fixed 3 Δ≤3mo  -6.4 [-13.0, +0.0] Δnever +21.3 [ +8.3,+39.6]
+  base 4                                               ≤3mo  25.5 [ 8.3,43.5] never  53.2 [40.4,66.0] EV   +178 | vs fixed 3 Δ≤3mo -17.0 [-31.2, +0.0] Δnever +17.0 [ +6.2,+28.9]
+ == test 2022-25, ZERO edge
+  fixed 3 MNQ (book M)                                 ≤3mo  24.9 [14.5,36.3] never  52.3 [38.5,65.8] EV   +134
+  base 3, 4 within $500 of target, 2 within $500 of fl ≤3mo  26.9 [17.3,37.2] never  56.5 [43.6,68.6] EV   +115 | vs fixed 3 Δ≤3mo  +2.1 [ -2.1, +8.2] Δnever  +4.1 [ -2.6,+12.4]
+  base 3, 4 within $500 of target                      ≤3mo  21.2 [11.9,31.6] never  62.2 [49.5,73.6] EV    +74 | vs fixed 3 Δ≤3mo  -3.6 [ -8.4, -0.5] Δnever  +9.8 [ +2.6,+18.8]
+  DP table (k 0-6, trained 2016-21)                    ≤3mo  17.1 [ 8.8,26.0] never  68.9 [56.0,80.9] EV    +49 | vs fixed 3 Δ≤3mo  -7.8 [-17.0, +1.5] Δnever +16.6 [ +8.3,+25.7]
+  base 2                                               ≤3mo  14.5 [ 6.7,23.0] never  51.8 [37.1,66.8] EV   +263 | vs fixed 3 Δ≤3mo -10.4 [-17.1, -4.6] Δnever  -0.5 [-10.9,+10.4]
+  base 4                                               ≤3mo  14.0 [ 6.2,22.9] never  75.6 [64.9,86.0] EV    -43 | vs fixed 3 Δ≤3mo -10.9 [-16.9, -5.6] Δnever +23.3 [+14.5,+33.5]
+ == test 2025 only, ZERO edge
+  fixed 3 MNQ (book M)                                 ≤3mo  38.3 [12.5,65.2] never  59.6 [33.3,85.4] EV   +103
+  base 3, 4 within $500 of target, 2 within $500 of fl ≤3mo  36.2 [12.5,60.0] never  61.7 [38.3,85.4] EV    +98 | vs fixed 3 Δ≤3mo  -2.1 [ -4.3, +0.0] Δnever  +2.1 [ +0.0, +4.3]
+  base 3, 4 within $500 of target                      ≤3mo  25.5 [ 6.2,47.8] never  74.5 [52.2,93.8] EV    +30 | vs fixed 3 Δ≤3mo -12.8 [-26.1, +0.0] Δnever +14.9 [ +0.0,+30.4]
+  DP table (k 0-6, trained 2016-21)                    ≤3mo  23.4 [ 0.0,47.8] never  74.5 [52.2,95.8] EV    +98 | vs fixed 3 Δ≤3mo -14.9 [-29.2, +0.0] Δnever +14.9 [ +0.0,+29.2]
+  base 2                                               ≤3mo  31.9 [12.5,52.2] never  55.3 [34.8,83.0] EV   +143 | vs fixed 3 Δ≤3mo  -6.4 [-17.4, +4.2] Δnever  -4.3 [-12.5, +4.3]
+  base 4                                               ≤3mo  25.5 [ 8.3,43.5] never  74.5 [56.5,91.7] EV    +16 | vs fixed 3 Δ≤3mo -12.8 [-25.0, +0.0] Δnever +14.9 [ +0.0,+30.4]
+ == test 2022-25, edge 100 %
+  fixed 3 MNQ (book M)                                 ≤3mo  42.0 [29.2,55.2] never  16.6 [ 7.2,27.6] EV  +1041
+  base 3, 4 within $500 of target, 2 within $500 of fl ≤3mo  38.3 [25.0,52.1] never  29.5 [17.4,43.2] EV   +857 | vs fixed 3 Δ≤3mo  -3.6 [ -6.3, -1.0] Δnever +13.0 [ +4.1,+24.4]
+  base 3, 4 within $500 of target                      ≤3mo  39.9 [27.5,52.6] never  27.5 [16.1,40.3] EV   +908 | vs fixed 3 Δ≤3mo  -2.1 [ -4.2, +0.0] Δnever +10.9 [ +2.6,+21.0]
+  DP table (k 0-6, trained 2016-21)                    ≤3mo  43.0 [30.2,56.7] never  32.6 [22.5,42.9] EV   +646 | vs fixed 3 Δ≤3mo  +1.0 [ -2.6, +4.7] Δnever +16.1 [ +8.3,+24.4]
+  base 2                                               ≤3mo  33.7 [23.6,43.9] never  21.8 [11.3,33.5] EV  +1002 | vs fixed 3 Δ≤3mo  -8.3 [-14.9, -2.6] Δnever  +5.2 [ -3.6,+14.5]
+  base 4                                               ≤3mo  31.1 [21.4,42.0] never  40.9 [28.9,53.4] EV   +365 | vs fixed 3 Δ≤3mo -10.9 [-20.2, -2.1] Δnever +24.4 [+15.6,+34.2]
+ == test 2025 only, edge 100 %
+  fixed 3 MNQ (book M)                                 ≤3mo  44.7 [14.6,78.3] never  23.4 [ 0.0,45.8] EV   +471
+  base 3, 4 within $500 of target, 2 within $500 of fl ≤3mo  42.6 [14.6,73.3] never  23.4 [ 4.2,43.5] EV   +483 | vs fixed 3 Δ≤3mo  -2.1 [ -4.3, +0.0] Δnever  +0.0 [ -4.3, +4.3]
+  base 3, 4 within $500 of target                      ≤3mo  42.6 [14.6,73.3] never  23.4 [ 4.2,43.5] EV   +457 | vs fixed 3 Δ≤3mo  -2.1 [ -4.3, +0.0] Δnever  +0.0 [ -4.3, +4.3]
+  DP table (k 0-6, trained 2016-21)                    ≤3mo  42.6 [12.5,73.9] never  31.9 [13.0,50.0] EV   +531 | vs fixed 3 Δ≤3mo  -2.1 [ -4.3, +0.0] Δnever  +8.5 [ +0.0,+16.7]
+  base 2                                               ≤3mo  36.2 [12.5,64.4] never  21.3 [ 0.0,43.5] EV   +540 | vs fixed 3 Δ≤3mo  -8.5 [-13.0, -4.2] Δnever  -2.1 [-10.4, +4.3]
+  base 4                                               ≤3mo  27.7 [12.5,43.5] never  36.2 [16.7,56.5] EV   +259 | vs fixed 3 Δ≤3mo -17.0 [-34.0, +0.0] Δnever +12.8 [ -2.1,+27.7]

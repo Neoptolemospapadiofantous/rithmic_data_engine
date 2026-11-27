@@ -1,0 +1,175 @@
+NQ sessions 3861 (20100701 → 20261105), ES 3882
+
+[T1 map] every cell, cost 1.5 pts: n, trades/yr, R/trade 2010-13 | 2014-19 | 2020-26
+  ('hour', 15, 0.35, 0.0, 0.05)      n=  6325  372.1/yr  -0.275  -0.104  -0.014
+  ('hour', 15, 0.35, 0.0, 0.1)       n=  4558  268.1/yr  -0.212  -0.075  +0.002
+  ('hour', 15, 0.35, 1.25, 0.05)     n=  2144  126.1/yr  -0.158  -0.077  +0.026
+  ('hour', 15, 0.35, 1.25, 0.1)      n=  1998  117.5/yr  -0.134  -0.063  +0.042
+  ('hour', 15, 0.35, 1.75, 0.05)     n=   836   49.2/yr  -0.124  -0.071  +0.129
+  ('hour', 15, 0.35, 1.75, 0.1)      n=   816   48.0/yr  -0.109  -0.062  +0.133
+  ('hour', 15, 0.5, 0.0, 0.05)       n=  2662  156.6/yr  -0.287  -0.081  +0.014
+  ('hour', 15, 0.5, 0.0, 0.1)        n=  2264  133.2/yr  -0.223  -0.084  +0.014
+  ('hour', 15, 0.5, 1.25, 0.05)      n=  1017   59.8/yr  -0.115  -0.072  +0.033
+  ('hour', 15, 0.5, 1.25, 0.1)       n=   994   58.5/yr  -0.109  -0.075  +0.049
+  ('hour', 15, 0.5, 1.75, 0.05)      n=   418   24.6/yr  -0.051  -0.076  +0.093
+  ('hour', 15, 0.5, 1.75, 0.1)       n=   415   24.4/yr  -0.042  -0.076  +0.093
+  ('hour', 15, 0.65, 0.0, 0.05)      n=   738   43.4/yr  -0.247  -0.187  +0.026
+  ('hour', 15, 0.65, 0.0, 0.1)       n=   677   39.8/yr  -0.234  -0.181  +0.020
+  ('hour', 15, 0.65, 1.25, 0.05)     n=   323   19.0/yr  -0.151  -0.150  +0.042
+  ('hour', 15, 0.65, 1.25, 0.1)      n=   321   18.9/yr  -0.133  -0.146  +0.042
+  ('hour', 15, 0.65, 1.75, 0.05)     n=   143    8.4/yr  -0.012  -0.175  +0.118
+  ('hour', 15, 0.65, 1.75, 0.1)      n=   143    8.4/yr  -0.012  -0.175  +0.118
+  ('hour', 30, 0.35, 0.0, 0.05)      n=  2862  168.4/yr  -0.128  -0.009  +0.017
+  ('hour', 30, 0.35, 0.0, 0.1)       n=  2787  163.9/yr  -0.125  -0.004  +0.019
+  ('hour', 30, 0.35, 1.25, 0.05)     n=  1056   62.1/yr  -0.082  +0.020  +0.012
+  ('hour', 30, 0.35, 1.25, 0.1)      n=  1056   62.1/yr  -0.082  +0.020  +0.012
+  ('hour', 30, 0.35, 1.75, 0.05)     n=   396   23.3/yr  -0.144  +0.000  +0.001
+  ('hour', 30, 0.35, 1.75, 0.1)      n=   396   23.3/yr  -0.144  +0.000  +0.001
+  ('hour', 30, 0.5, 0.0, 0.05)       n=   586   34.5/yr  -0.057  -0.024  +0.037
+  ('hour', 30, 0.5, 0.0, 0.1)        n=   583   34.3/yr  -0.057  -0.013  +0.037
+  ('hour', 30, 0.5, 1.25, 0.05)      n=   264   15.5/yr  +0.023  -0.071  +0.109
+  ('hour', 30, 0.5, 1.25, 0.1)       n=   264   15.5/yr  +0.023  -0.071  +0.109
+  ('hour', 30, 0.5, 1.75, 0.05)      n=   114    6.7/yr  +0.007  -0.090  +0.177
+  ('hour', 30, 0.5, 1.75, 0.1)       n=   114    6.7/yr  +0.007  -0.090  +0.177
+  ('hour', 30, 0.65, 0.0, 0.05)      n=    57    3.4/yr  +0.193  -0.140  -0.006
+  ('hour', 30, 0.65, 0.0, 0.1)       n=    57    3.4/yr  +0.193  -0.140  -0.006
+  ('hour', 30, 0.65, 1.25, 0.05)     n=    31    1.9/yr  +0.366  -0.292  -0.050
+  ('hour', 30, 0.65, 1.25, 0.1)      n=    31    1.9/yr  +0.366  -0.292  -0.050
+  ('hour', 30, 0.65, 1.75, 0.05)     n=    18    1.5/yr  +0.500  -0.291  +0.008
+  ('hour', 30, 0.65, 1.75, 0.1)      n=    18    1.5/yr  +0.500  -0.291  +0.008
+  ('quarter', 15, 0.35, 0.0, 0.05)   n= 24085 1416.8/yr  -0.258  -0.143  -0.031
+  ('quarter', 15, 0.35, 0.0, 0.1)    n= 17192 1011.3/yr  -0.207  -0.109  -0.028
+  ('quarter', 15, 0.35, 1.25, 0.05)  n=  8198  482.2/yr  -0.186  -0.107  -0.020
+  ('quarter', 15, 0.35, 1.25, 0.1)   n=  7613  447.8/yr  -0.171  -0.100  -0.024
+  ('quarter', 15, 0.35, 1.75, 0.05)  n=  3280  192.9/yr  -0.187  -0.089  -0.006
+  ('quarter', 15, 0.35, 1.75, 0.1)   n=  3203  188.4/yr  -0.183  -0.085  -0.003
+  ('quarter', 15, 0.5, 0.0, 0.05)    n= 10039  590.5/yr  -0.230  -0.119  -0.011
+  ('quarter', 15, 0.5, 0.0, 0.1)     n=  8467  498.1/yr  -0.196  -0.102  -0.010
+  ('quarter', 15, 0.5, 1.25, 0.05)   n=  3843  226.1/yr  -0.172  -0.091  -0.010
+  ('quarter', 15, 0.5, 1.25, 0.1)    n=  3740  220.0/yr  -0.166  -0.091  -0.006
+  ('quarter', 15, 0.5, 1.75, 0.05)   n=  1595   93.8/yr  -0.171  -0.077  -0.006
+  ('quarter', 15, 0.5, 1.75, 0.1)    n=  1582   93.1/yr  -0.171  -0.079  -0.003
+  ('quarter', 15, 0.65, 0.0, 0.05)   n=  2856  168.0/yr  -0.215  -0.097  -0.009
+  ('quarter', 15, 0.65, 0.0, 0.1)    n=  2604  153.2/yr  -0.201  -0.082  -0.011
+  ('quarter', 15, 0.65, 1.25, 0.05)  n=  1276   75.1/yr  -0.180  -0.051  +0.005
+  ('quarter', 15, 0.65, 1.25, 0.1)   n=  1268   74.6/yr  -0.178  -0.050  +0.006
+  ('quarter', 15, 0.65, 1.75, 0.05)  n=   585   34.4/yr  -0.188  -0.052  +0.018
+  ('quarter', 15, 0.65, 1.75, 0.1)   n=   584   34.4/yr  -0.188  -0.052  +0.020
+
+[T1 walk-forward, cost 1.5] chosen cell per year:
+  2014 None                               n=   0 R=+nan net pts=+0
+  2015 ('hour', 30, 0.5, 1.25, 0.05)      n=  20 R=-0.063 net pts=-41
+  2016 ('hour', 30, 0.5, 1.25, 0.05)      n=  19 R=-0.199 net pts=-92
+  2017 ('hour', 30, 0.5, 0.0, 0.05)       n=  32 R=-0.101 net pts=-52
+  2018 ('hour', 30, 0.35, 1.25, 0.05)     n=  73 R=-0.063 net pts=+18
+  2019 ('hour', 30, 0.35, 1.25, 0.05)     n=  59 R=+0.010 net pts=+18
+  2020 None                               n=   0 R=+nan net pts=+0
+  2021 ('hour', 15, 0.5, 0.0, 0.1)        n= 148 R=+0.059 net pts=+482
+  2022 ('hour', 30, 0.35, 0.0, 0.1)       n= 223 R=+0.021 net pts=+543
+  2023 ('hour', 30, 0.5, 0.0, 0.1)        n=  34 R=+0.033 net pts=+76
+  2024 ('hour', 30, 0.5, 0.0, 0.05)       n=  50 R=-0.103 net pts=-435
+  2025 ('hour', 30, 0.5, 1.25, 0.05)      n=  16 R=+0.077 net pts=+250
+  2026 ('hour', 15, 0.35, 1.75, 0.1)      n=  20 R=+0.264 net pts=+742
+  POOLED n=694 (53/yr) R/trade +0.005 t=0.20 | 2014-19 -0.060 | 2020-26 +0.032 | net pts/trade +2.18
+
+[T1 walk-forward, cost 3.0] chosen cell per year:
+  2014 None                               n=   0 R=+nan net pts=+0
+  2015 None                               n=   0 R=+nan net pts=+0
+  2016 None                               n=   0 R=+nan net pts=+0
+  2017 None                               n=   0 R=+nan net pts=+0
+  2018 None                               n=   0 R=+nan net pts=+0
+  2019 None                               n=   0 R=+nan net pts=+0
+  2020 None                               n=   0 R=+nan net pts=+0
+  2021 None                               n=   0 R=+nan net pts=+0
+  2022 ('hour', 30, 0.35, 0.0, 0.1)       n= 223 R=+0.003 net pts=+209
+  2023 ('hour', 30, 0.5, 0.0, 0.1)        n=  34 R=+0.015 net pts=+25
+  2024 ('hour', 30, 0.5, 0.0, 0.05)       n=  50 R=-0.120 net pts=-510
+  2025 ('hour', 30, 0.5, 1.25, 0.05)      n=  16 R=+0.067 net pts=+226
+  2026 ('hour', 15, 0.35, 1.75, 0.1)      n=  20 R=+0.247 net pts=+712
+  POOLED n=343 (26/yr) R/trade +0.004 t=0.10 | 2014-19 +nan | 2020-26 +0.004 | net pts/trade +1.93
+
+[T1 controls, cost 1.5] walk-forward R +0.005
+  (a) unfiltered follow (same cadence/L/m, no eff/busy): n=7821 R -0.058  → diff +0.064
+  (b) random direction: real +0.013 vs draws mean -0.252, beats 99.9 % of 1,000
+  (c) other-day twin (same minute + side, random other session, 20 draws): -0.199 (draw sd 0.084)
+  ES check, most-chosen cell ('hour', 30, 0.35, 0.0, 0.1): n=1969 R -0.003 (t -0.21) at 0.5 pt; -0.055 at 1.0
+  by hour of entry (walk-forward trades): 10:00 +0.041 (139), 11:00 +0.075 (124), 12:00 -0.077 (106), 13:00 -0.035 (112), 14:00 -0.111 (116), 15:00 +0.140 (97)
+  by year: 2015 -0.06, 2016 -0.20, 2017 -0.10, 2018 -0.06, 2019 +0.01, 2021 +0.06, 2022 +0.02, 2023 +0.03, 2024 -0.10, 2025 +0.08, 2026 +0.26
+
+[T2] limit entries on the T1 walk-forward signals (missed = 0); market entry at 1.5 / 3.0, limit fills at 1.0 / 2.0
+  f=0.25 cost 1.5/1.0: fill 59 %  pts/signal market +2.18 limit +2.36  diff +0.19 (t 0.14) | 2014-19 +2.64 | 2020-26 -0.83 | market net on MISSED signals +24.02 | limit net/fill +3.98
+  f=0.25 cost 3.0/2.0: fill 59 %  pts/signal market +0.68 limit +1.77  diff +1.09 (t 0.80) | 2014-19 +3.58 | 2020-26 +0.07 | market net on MISSED signals +22.52 | limit net/fill +2.98
+  f=0.5 cost 1.5/1.0: fill 29 %  pts/signal market +2.18 limit -0.17  diff -2.34 (t -1.25) | 2014-19 +0.70 | 2020-26 -3.60 | market net on MISSED signals +15.58 | limit net/fill -0.58
+  f=0.5 cost 3.0/2.0: fill 29 %  pts/signal market +0.68 limit -0.45  diff -1.13 (t -0.61) | 2014-19 +1.98 | 2020-26 -2.41 | market net on MISSED signals +14.08 | limit net/fill -1.58
+
+[T3] ES leads NQ on busy minutes
+  busy-minute rows: 2,419,425/home/theone/Desktop/rithmic_engine/research/programs/hour_follow.py:248: FutureWarning: DataFrameGroupBy.apply operated on the grouping columns. This behavior is deprecated, and in a future version of pandas the grouping columns will be excluded from the operation. Either pass `include_groups=False` to exclude the groupings or explicitly select the grouping columns after groupby to silence this warning.
+  ics = g.groupby('year').apply(lambda z: z.lead.rank().corr(z.fwd.rank()) if len(z) > 30 else np.nan).dropna()
+/home/theone/Desktop/rithmic_engine/research/programs/hour_follow.py:248: FutureWarning: DataFrameGroupBy.apply operated on the grouping columns. This behavior is deprecated, and in a future version of pandas the grouping columns will be excluded from the operation. Either pass `include_groups=False` to exclude the groupings or explicitly select the grouping columns after groupby to silence this warning.
+  ics = g.groupby('year').apply(lambda z: z.lead.rank().corr(z.fwd.rank()) if len(z) > 30 else np.nan).dropna()
+/home/theone/Desktop/rithmic_engine/research/programs/hour_follow.py:248: FutureWarning: DataFrameGroupBy.apply operated on the grouping columns. This behavior is deprecated, and in a future version of pandas the grouping columns will be excluded from the operation. Either pass `include_groups=False` to exclude the groupings or explicitly select the grouping columns after groupby to silence this warning.
+  ics = g.groupby('year').apply(lambda z: z.lead.rank().corr(z.fwd.rank()) if len(z) > 30 else np.nan).dropna()
+/home/theone/Desktop/rithmic_engine/research/programs/hour_follow.py:248: FutureWarning: DataFrameGroupBy.apply operated on the grouping columns. This behavior is deprecated, and in a future version of pandas the grouping columns will be excluded from the operation. Either pass `include_groups=False` to exclude the groupings or explicitly select the grouping columns after groupby to silence this warning.
+  ics = g.groupby('year').apply(lambda z: z.lead.rank().corr(z.fwd.rank()) if len(z) > 30 else np.nan).dropna()
+/home/theone/Desktop/rithmic_engine/research/programs/hour_follow.py:248: FutureWarning: DataFrameGroupBy.apply operated on the grouping columns. This behavior is deprecated, and in a future version of pandas the grouping columns will be excluded from the operation. Either pass `include_groups=False` to exclude the groupings or explicitly select the grouping columns after groupby to silence this warning.
+  ics = g.groupby('year').apply(lambda z: z.lead.rank().corr(z.fwd.rank()) if len(z) > 30 else np.nan).dropna()
+/home/theone/Desktop/rithmic_engine/research/programs/hour_follow.py:248: FutureWarning: DataFrameGroupBy.apply operated on the grouping columns. This behavior is deprecated, and in a future version of pandas the grouping columns will be excluded from the operation. Either pass `include_groups=False` to exclude the groupings or explicitly select the grouping columns after groupby to silence this warning.
+  ics = g.groupby('year').apply(lambda z: z.lead.rank().corr(z.fwd.rank()) if len(z) > 30 else np.nan).dropna()
+/home/theone/Desktop/rithmic_engine/research/programs/hour_follow.py:248: FutureWarning: DataFrameGroupBy.apply operated on the grouping columns. This behavior is deprecated, and in a future version of pandas the grouping columns will be excluded from the operation. Either pass `include_groups=False` to exclude the groupings or explicitly select the grouping columns after groupby to silence this warning.
+  ics = g.groupby('year').apply(lambda z: z.lead.rank().corr(z.fwd.rank()) if len(z) > 30 else np.nan).dropna()
+/home/theone/Desktop/rithmic_engine/research/programs/hour_follow.py:248: FutureWarning: DataFrameGroupBy.apply operated on the grouping columns. This behavior is deprecated, and in a future version of pandas the grouping columns will be excluded from the operation. Either pass `include_groups=False` to exclude the groupings or explicitly select the grouping columns after groupby to silence this warning.
+  ics = g.groupby('year').apply(lambda z: z.lead.rank().corr(z.fwd.rank()) if len(z) > 30 else np.nan).dropna()
+/home/theone/Desktop/rithmic_engine/research/programs/hour_follow.py:248: FutureWarning: DataFrameGroupBy.apply operated on the grouping columns. This behavior is deprecated, and in a future version of pandas the grouping columns will be excluded from the operation. Either pass `include_groups=False` to exclude the groupings or explicitly select the grouping columns after groupby to silence this warning.
+  ics = g.groupby('year').apply(lambda z: z.lead.rank().corr(z.fwd.rank()) if len(z) > 30 else np.nan).dropna()
+/home/theone/Desktop/rithmic_engine/research/programs/hour_follow.py:248: FutureWarning: DataFrameGroupBy.apply operated on the grouping columns. This behavior is deprecated, and in a future version of pandas the grouping columns will be excluded from the operation. Either pass `include_groups=False` to exclude the groupings or explicitly select the grouping columns after groupby to silence this warning.
+  ics = g.groupby('year').apply(lambda z: z.lead.rank().corr(z.fwd.rank()) if len(z) > 30 else np.nan).dropna()
+/home/theone/Desktop/rithmic_engine/research/programs/hour_follow.py:248: FutureWarning: DataFrameGroupBy.apply operated on the grouping columns. This behavior is deprecated, and in a future version of pandas the grouping columns will be excluded from the operation. Either pass `include_groups=False` to exclude the groupings or explicitly select the grouping columns after groupby to silence this warning.
+  ics = g.groupby('year').apply(lambda z: z.lead.rank().corr(z.fwd.rank()) if len(z) > 30 else np.nan).dropna()
+/home/theone/Desktop/rithmic_engine/research/programs/hour_follow.py:248: FutureWarning: DataFrameGroupBy.apply operated on the grouping columns. This behavior is deprecated, and in a future version of pandas the grouping columns will be excluded from the operation. Either pass `include_groups=False` to exclude the groupings or explicitly select the grouping columns after groupby to silence this warning.
+  ics = g.groupby('year').apply(lambda z: z.lead.rank().corr(z.fwd.rank()) if len(z) > 30 else np.nan).dropna()
+/home/theone/Desktop/rithmic_engine/research/programs/hour_follow.py:248: FutureWarning: DataFrameGroupBy.apply operated on the grouping columns. This behavior is deprecated, and in a future version of pandas the grouping columns will be excluded from the operation. Either pass `include_groups=False` to exclude the groupings or explicitly select the grouping columns after groupby to silence this warning.
+  ics = g.groupby('year').apply(lambda z: z.lead.rank().corr(z.fwd.rank()) if len(z) > 30 else np.nan).dropna()
+/home/theone/Desktop/rithmic_engine/research/programs/hour_follow.py:248: FutureWarning: DataFrameGroupBy.apply operated on the grouping columns. This behavior is deprecated, and in a future version of pandas the grouping columns will be excluded from the operation. Either pass `include_groups=False` to exclude the groupings or explicitly select the grouping columns after groupby to silence this warning.
+  ics = g.groupby('year').apply(lambda z: z.lead.rank().corr(z.fwd.rank()) if len(z) > 30 else np.nan).dropna()
+/home/theone/Desktop/rithmic_engine/research/programs/hour_follow.py:248: FutureWarning: DataFrameGroupBy.apply operated on the grouping columns. This behavior is deprecated, and in a future version of pandas the grouping columns will be excluded from the operation. Either pass `include_groups=False` to exclude the groupings or explicitly select the grouping columns after groupby to silence this warning.
+  ics = g.groupby('year').apply(lambda z: z.lead.rank().corr(z.fwd.rank()) if len(z) > 30 else np.nan).dropna()
+/home/theone/Desktop/rithmic_engine/research/programs/hour_follow.py:248: FutureWarning: DataFrameGroupBy.apply operated on the grouping columns. This behavior is deprecated, and in a future version of pandas the grouping columns will be excluded from the operation. Either pass `include_groups=False` to exclude the groupings or explicitly select the grouping columns after groupby to silence this warning.
+  ics = g.groupby('year').apply(lambda z: z.lead.rank().corr(z.fwd.rank()) if len(z) > 30 else np.nan).dropna()
+/home/theone/Desktop/rithmic_engine/research/programs/hour_follow.py:248: FutureWarning: DataFrameGroupBy.apply operated on the grouping columns. This behavior is deprecated, and in a future version of pandas the grouping columns will be excluded from the operation. Either pass `include_groups=False` to exclude the groupings or explicitly select the grouping columns after groupby to silence this warning.
+  ics = g.groupby('year').apply(lambda z: z.lead.rank().corr(z.fwd.rank()) if len(z) > 30 else np.nan).dropna()
+/home/theone/Desktop/rithmic_engine/research/programs/hour_follow.py:248: FutureWarning: DataFrameGroupBy.apply operated on the grouping columns. This behavior is deprecated, and in a future version of pandas the grouping columns will be excluded from the operation. Either pass `include_groups=False` to exclude the groupings or explicitly select the grouping columns after groupby to silence this warning.
+  ics = g.groupby('year').apply(lambda z: z.lead.rank().corr(z.fwd.rank()) if len(z) > 30 else np.nan).dropna()
+
+  IC (Spearman lead vs NQ fwd) by cell, mean over years [t over years] 2014-19 | 2020-26:
+    j=1 h=1 v=1.5: -0.0009 [-0.42] | -0.0039 [-0.82]  n=180,859
+    j=1 h=1 v=2.0: -0.0044 [-1.37] | -0.0051 [-0.89]  n=87,966
+    j=1 h=3 v=1.5: +0.0026 [+0.66] | -0.0043 [-1.00]  n=180,859
+    j=1 h=3 v=2.0: +0.0007 [+0.11] | -0.0068 [-0.96]  n=87,966
+    j=1 h=5 v=1.5: +0.0049 [+1.40] | -0.0039 [-1.09]  n=180,859
+    j=1 h=5 v=2.0: +0.0022 [+0.55] | -0.0078 [-1.80]  n=87,966
+    j=2 h=1 v=1.5: +0.0028 [+0.69] | -0.0036 [-1.06]  n=180,859
+    j=2 h=1 v=2.0: -0.0026 [-0.30] | -0.0025 [-0.38]  n=87,966
+    j=2 h=3 v=1.5: +0.0042 [+0.67] | -0.0011 [-0.26]  n=180,859
+    j=2 h=3 v=2.0: -0.0012 [-0.13] | -0.0036 [-0.51]  n=87,966
+    j=2 h=5 v=1.5: +0.0043 [+0.63] | -0.0005 [-0.13]  n=180,859
+    j=2 h=5 v=2.0: -0.0007 [-0.07] | -0.0033 [-0.71]  n=87,966
+    j=3 h=1 v=1.5: +0.0014 [+0.29] | -0.0021 [-0.70]  n=180,859
+    j=3 h=1 v=2.0: -0.0050 [-0.70] | -0.0029 [-0.45]  n=87,966
+    j=3 h=3 v=1.5: +0.0021 [+0.30] | -0.0018 [-0.72]  n=180,859
+    j=3 h=3 v=2.0: -0.0049 [-0.54] | -0.0058 [-1.18]  n=87,966
+    j=3 h=5 v=1.5: -0.0019 [-0.24] | -0.0000 [-0.01]  n=180,859
+    j=3 h=5 v=2.0: -0.0088 [-0.90] | +0.0005 [+0.13]  n=87,966
+  2014 chosen None
+  2015 chosen None
+  2016 chosen None
+  2017 chosen None
+  2018 chosen None
+  2019 chosen None
+  2020 chosen None
+  2021 chosen None
+  2022 chosen None
+  2023 chosen None
+  2024 chosen None
+  2025 chosen None
+  2026 chosen None
+  T3 walk-forward: no cell positive in any training window → no trades. T3 FAIL

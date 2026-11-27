@@ -1,0 +1,4 @@
+L1 Arévalo dual EMA agrees   | 2010-18 kept +0.138 (n 573) drop +0.649 (n 183) | 2019-22 kept +0.436 (n 289) drop +0.466 (n 85) | 2023-26 kept +0.474 (n 234) drop -0.013 (n 88)
+                             2019-26 kept − dropped +0.231, p 0.2204, dropped total +38.5 R → FAIL
+L2 outside the noise area    | 2010-18 kept +0.327 (n 639) drop -0.094 (n 117) | 2019-22 kept +0.419 (n 319) drop +0.586 (n 55) | 2023-26 kept +0.394 (n 279) drop -0.003 (n 43)
+                             2019-26 kept − dropped +0.080, p 0.3956, dropped total +32.1 R → FAIL

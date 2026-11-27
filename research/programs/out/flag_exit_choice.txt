@@ -1,0 +1,32 @@
+flags with all three exits: 1370 (of MM 1445, trail 1455, 2R 1412)
+mean net R per trade on these flags: MM +0.273, trail -0.042, 2R +0.032; hindsight best-of-three +0.968 (upper bound, not reachable)
+
+WALK-FORWARD, one feature per rule
+  2016: pole_bars                    (train gain +0.078) → +0.027 vs MM +0.163  n 112
+  2017: pole_bars                    (train gain +0.034) → -0.162 vs MM -0.130  n 73
+  2018: pole_bars                    (train gain +0.026) → +0.005 vs MM +0.219  n 91
+  2019: risk_x_bar                   (train gain +0.028) → +0.553 vs MM +0.627  n 91
+  2020: risk_x_bar                   (train gain +0.027) → -0.092 vs MM +0.020  n 77
+  2021: risk_x_bar                   (train gain +0.015) → +0.451 vs MM +0.619  n 83
+  2022: pole_up                      (train gain +0.010) → +0.325 vs MM +0.320  n 101
+  2023: straight                     (train gain +0.020) → -0.044 vs MM -0.091  n 92
+  2024: straight                     (train gain +0.015) → +0.589 vs MM +0.875  n 101
+  2025: pole_up                      (train gain +0.008) → +0.357 vs MM +0.345  n 85
+  2026: pole_up                      (train gain +0.008) → -0.510 vs MM -0.492  n 25
+  pooled 2016-26: chosen exits +0.191 vs always MM +0.288 → -0.097 R per trade (paired t -2.09); 2023-26 -0.079
+  shuffled flags: median -0.068, max +0.007; real beats 3/20
+
+WALK-FORWARD, two features per rule
+  2016: straight & risk_x_bar        (train gain +0.150) → +0.027 vs MM +0.163  n 112
+  2017: straight & risk_x_bar        (train gain +0.095) → -0.182 vs MM -0.130  n 73
+  2018: wick & risk_x_bar            (train gain +0.080) → +0.091 vs MM +0.219  n 91
+  2019: straight & risk_x_bar        (train gain +0.077) → +0.575 vs MM +0.627  n 91
+  2020: pole_bars & flag_bars        (train gain +0.064) → -0.200 vs MM +0.020  n 77
+  2021: straight & risk_x_bar        (train gain +0.062) → +0.464 vs MM +0.619  n 83
+  2022: flag_range & vwap_dist       (train gain +0.052) → +0.240 vs MM +0.320  n 101
+  2023: straight & risk_x_bar        (train gain +0.055) → -0.048 vs MM -0.091  n 92
+  2024: straight & risk_x_bar        (train gain +0.066) → +0.598 vs MM +0.875  n 101
+  2025: straight & risk_x_bar        (train gain +0.036) → +0.349 vs MM +0.345  n 85
+  2026: pole_up & risk_x_bar         (train gain +0.034) → -0.510 vs MM -0.492  n 25
+  pooled 2016-26: chosen exits +0.183 vs always MM +0.288 → -0.105 R per trade (paired t -2.33); 2023-26 -0.080
+  shuffled flags: median -0.075, max -0.024; real beats 3/20

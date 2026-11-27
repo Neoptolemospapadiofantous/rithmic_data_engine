@@ -1,0 +1,45 @@
+m10_grid.py — 2026-11-19, research/preregistered/2026-11-19_param_grid_faster_trigger.md part A. Read-only. Output out/m10_grid.txt.
+720 cells, 3856 sessions; net R at 0.25 pt; exit = ATR scale-out
+
+BASE (today's rule)   2010-19: +0.212 R/trade · 33/yr · +7.1 R/yr | 2020-24: +0.571 R/trade · 36/yr · +20.8 R/yr | 2025-26: +0.363 R/trade · 32/yr · +11.6 R/yr
+WALK-FORWARD          2020-24: +0.257 R/trade · 85/yr · +21.7 R/yr | 2025-26: +0.224 R/trade · 78/yr · +17.4 R/yr
+VERDICT: FAIL (walk-forward total R/yr vs base: 2020-24 +21.7 vs +20.8; 2025-26 +17.4 vs +11.6)
+
+cell picked for each year (best total R on all earlier years):
+  2015: 09:55 · 30m · ER≥0.20 · gates on · 2SD skip off · stop 0.20
+  2016: 09:55 · 30m · ER≥0.20 · gates on · 2SD skip off · stop 0.20
+  2017: 09:40 · 15m · ER≥0.30 · gates on · 2SD skip off · stop 0.10
+  2018: 09:55 · 30m · ER≥0.20 · gates on · 2SD skip off · stop 0.20
+  2019: 09:55 · 30m · ER≥0.20 · gates on · 2SD skip off · stop 0.20
+  2020: 10:00 · 45m · ER≥0.20 · gates on · 2SD skip off · stop 0.15
+  2021: 10:00 · 45m · ER≥0.20 · gates on · 2SD skip off · stop 0.15
+  2022: 10:00 · 45m · ER≥0.20 · gates on · 2SD skip off · stop 0.15
+  2023: 10:00 · 45m · ER≥0.20 · gates on · 2SD skip off · stop 0.15
+  2024: 10:00 · 30m · ER≥0.20 · gates on · 2SD skip on · stop 0.15
+  2025: 10:00 · 15m · ER≥0.20 · gates off · 2SD skip on · stop 0.15
+  2026: 10:00 · 15m · ER≥0.20 · gates off · 2SD skip on · stop 0.15
+
+what each parameter value does — average over all cells with that value, total net R per year (2010-19 / 2020-24 / 2025-26) and R/trade 2020-26:
+  decision time   09:40:   +6.0 /  +10.9 /  +14.0   R/trade +0.211   trades/yr 56
+  decision time   09:45:   +5.2 /  +10.7 /   +7.7   R/trade +0.191   trades/yr 52
+  decision time   09:50:   +2.7 /   +8.0 /   +5.5   R/trade +0.153   trades/yr 48
+  decision time   09:55:   +4.5 /   +8.8 /   +8.5   R/trade +0.186   trades/yr 47
+  decision time   10:00:   +4.7 /  +15.1 /   +5.3   R/trade +0.280   trades/yr 44
+  lookback min       15:   +4.0 /  +10.5 /   +9.0   R/trade +0.148   trades/yr 68
+  lookback min       30:   +5.8 /  +11.6 /   +7.7   R/trade +0.227   trades/yr 47
+  lookback min       45:   +4.1 /  +10.0 /   +7.8   R/trade +0.283   trades/yr 33
+  ER threshold      0.2:   +6.5 /  +16.1 /  +12.9   R/trade +0.161   trades/yr 95
+  ER threshold      0.3:   +6.2 /  +13.2 /  +11.1   R/trade +0.221   trades/yr 57
+  ER threshold      0.4:   +3.9 /   +8.4 /   +5.6   R/trade +0.251   trades/yr 31
+  ER threshold      0.5:   +1.9 /   +5.0 /   +3.2   R/trade +0.305   trades/yr 15
+  side gates         on:   +4.6 /  +10.4 /   +8.0   R/trade +0.204   trades/yr 48
+  side gates        off:   +4.6 /  +10.9 /   +8.4   R/trade +0.202   trades/yr 51
+  2 SD skip         off:   +4.8 /  +11.1 /   +8.6   R/trade +0.194   trades/yr 54
+  2 SD skip          on:   +4.4 /  +10.3 /   +7.8   R/trade +0.215   trades/yr 45
+  stop × ATR        0.1:   +3.0 /  +12.0 /   +6.8   R/trade +0.215   trades/yr 49
+  stop × ATR       0.15:   +5.7 /  +10.8 /   +7.9   R/trade +0.204   trades/yr 49
+  stop × ATR        0.2:   +5.2 /   +9.2 /   +9.8   R/trade +0.190   trades/yr 49
+
+does the ranking carry forward? Spearman of cell totals 2010-19 vs 2020-26: +0.66; cells beating the base on total R in 2020-26: 45 of 720
+in-sample best 2010-19 (selection-biased): 10:00 · 45m · ER≥0.20 · gates on · 2SD skip off · stop 0.15 → 2010-19: +0.198 R/trade · 80/yr · +15.9 R/yr | 2020-24: +0.254 R/trade · 85/yr · +21.6 R/yr | 2025-26: +0.135 R/trade · 62/yr · +8.3 R/yr
+hindsight best 2020-26 (NOT usable, shown for scale): 10:00 · 15m · ER≥0.20 · gates off · 2SD skip on · stop 0.10 → 2010-19: +0.021 R/trade · 110/yr · +2.3 R/yr | 2020-24: +0.266 R/trade · 116/yr · +30.8 R/yr | 2025-26: +0.226 R/trade · 78/yr · +17.6 R/yr

@@ -1,0 +1,75 @@
+3826 RTH sessions 20100730..20261015
+
+== D33/D34 gap fill (RTH trades back to the prior RTH close), roll-window days excluded
+era     side    |gap| %     n  fill%  <10:30  <12:00  (share of ALL gaps in the bucket)
+all     up       0-0.25   673   84.8    76.7    81.1
+all     up     0.25-0.5   495   57.4    38.4    47.5
+all     up        0.5-1   434   42.9    20.5    34.3
+all     up          1-+   232   21.1     3.9    12.5
+all     dn       0-0.25   542   88.2    79.5    85.6
+all     dn     0.25-0.5   345   66.4    45.5    56.2
+all     dn        0.5-1   337   47.5    22.6    36.2
+all     dn          1-+   209   24.9     3.8    10.5
+2010-18 up       0-0.25   411   84.2    75.7    80.8
+2010-18 up     0.25-0.5   278   52.5    34.5    42.8
+2010-18 up        0.5-1   199   39.7    18.1    31.7
+2010-18 up          1-+    89   16.9     4.5     9.0
+2010-18 dn       0-0.25   332   89.5    80.7    87.0
+2010-18 dn     0.25-0.5   193   61.7    40.4    51.8
+2010-18 dn        0.5-1   156   47.4    23.7    36.5
+2010-18 dn          1-+    81   29.6     6.2    13.6
+2019-24 up       0-0.25   204   85.8    77.0    80.9
+2019-24 up     0.25-0.5   188   63.8    44.1    54.8
+2019-24 up        0.5-1   197   46.2    21.8    37.1
+2019-24 up          1-+   116   25.0     4.3    14.7
+2019-24 dn       0-0.25   172   90.1    81.4    87.2
+2019-24 dn     0.25-0.5   129   72.1    53.5    62.0
+2019-24 dn        0.5-1   152   48.0    21.1    36.2
+2019-24 dn          1-+   100   18.0     1.0     7.0
+2025-26 up       0-0.25    58   86.2    82.8    84.5
+2025-26 up     0.25-0.5    29   62.1    37.9    44.8
+2025-26 up        0.5-1    38   42.1    26.3    34.2
+2025-26 up          1-+    27   18.5     0.0    14.8
+2025-26 dn       0-0.25    38   68.4    60.5    65.8
+2025-26 dn     0.25-0.5    23   73.9    43.5    60.9
+2025-26 dn        0.5-1    29   44.8    24.1    34.5
+2025-26 dn          1-+    28   35.7     7.1    14.3
+
+== D36 overnight range (18:00-09:29) / ADR20 vs RTH range / ADR20
+all      n  3826  spearman +0.369  (ON/ADR -> RTH/ADR by ON quintile) Q1 0.34->0.80 Q2 0.49->0.95 Q3 0.62->1.00 Q4 0.78->1.08 Q5 1.23->1.31
+2010-18  n  2041  spearman +0.393  (ON/ADR -> RTH/ADR by ON quintile) Q1 0.33->0.78 Q2 0.47->0.96 Q3 0.59->1.02 Q4 0.74->1.09 Q5 1.16->1.31
+2019-24  n  1472  spearman +0.336  (ON/ADR -> RTH/ADR by ON quintile) Q1 0.36->0.85 Q2 0.51->0.93 Q3 0.64->0.96 Q4 0.81->1.05 Q5 1.28->1.32
+2025-26  n   313  spearman +0.401  (ON/ADR -> RTH/ADR by ON quintile) Q1 0.38->0.73 Q2 0.53->1.01 Q3 0.67->0.95 Q4 0.88->1.18 Q5 1.36->1.29
+
+== D39 first RTH 1-minute bar (09:30 close-open) vs the day (15:59 close - 09:30 open) and the rest (15:55 open - 09:31 open)
+all                    n  3727  same-sign day  55.6%  rest  52.0%  follow 09:31->15:55 net   +3.90 pts t +1.98
+2010-18                n  1953  same-sign day  55.2%  rest  51.7%  follow 09:31->15:55 net   -0.12 pts t -0.14
+2019-24                n  1462  same-sign day  55.8%  rest  52.1%  follow 09:31->15:55 net   +7.33 pts t +1.92
+2025-26                n   312  same-sign day  56.7%  rest  53.2%  follow 09:31->15:55 net  +13.07 pts t +0.92
+|bar|/ATR Q1 (0.010)   n   746  same-sign day  52.5%  rest  51.3%  follow 09:31->15:55 net   +3.37 pts t +0.77
+|bar|/ATR Q2 (0.027)   n   745  same-sign day  51.9%  rest  51.0%  follow 09:31->15:55 net   -0.23 pts t -0.06
+|bar|/ATR Q3 (0.046)   n   745  same-sign day  52.5%  rest  49.0%  follow 09:31->15:55 net   +0.23 pts t +0.06
+|bar|/ATR Q4 (0.072)   n   745  same-sign day  56.1%  rest  51.0%  follow 09:31->15:55 net   +3.67 pts t +0.69
+|bar|/ATR Q5 (0.132)   n   746  same-sign day  64.7%  rest  57.5%  follow 09:31->15:55 net  +12.46 pts t +2.98
+
+== D32 first RTH touch per level per day (09:31-15:00): share that goes 0.1 ATR THROUGH before 0.1 ATR back
+all     x000 n   408 through  52.9%  x500 n   380 through  51.1%  x00 n  3296 through  52.9%
+2010-18 x000 n    61 through  45.9%  x500 n    80 through  60.0%  x00 n   677 through  48.6%
+2019-24 x000 n   269 through  53.2%  x500 n   224 through  46.0%  x00 n  1944 through  55.3%
+2025-26 x000 n    78 through  57.7%  x500 n    76 through  56.6%  x00 n   675 through  49.9%
+
+== D40 prior-day RTH VWAP: first touch 10:00-15:00, entry next bar open, +/- k ATR barrier, 60-bar limit; placebo = level +/- 0.25 ATR
+ k = 0.1 ATR
+  pdVWAP bounce          2011-24 n  1527 hit-first  51.7%  net   -1.41 t -3.57 PF 0.78  eras  -1.16 /  -1.75  holdout n 131 net   +1.14
+  placebo bounce         2011-24 n  1380 hit-first  49.8%  net   -1.31 t -3.12 PF 0.80  eras  -1.41 /  -1.17  holdout n 128 net   -2.16
+  bounce: real - placebo hit rate +2.0 pts = +1.05 SE
+  pdVWAP break           2011-24 n  1527 hit-first  48.2%  net   -1.62 t -4.09 PF 0.76  eras  -1.84 /  -1.33  holdout n 131 net   -5.01
+  placebo break          2011-24 n  1380 hit-first  50.1%  net   -1.75 t -4.16 PF 0.74  eras  -1.59 /  -1.96  holdout n 128 net   -2.01
+  break: real - placebo hit rate -1.9 pts = -1.05 SE
+ k = 0.2 ATR
+  pdVWAP bounce          2011-24 n  1527 hit-first  49.6%  net   -1.59 t -2.23 PF 0.85  eras  -1.65 /  -1.51  holdout n 131 net   -9.91
+  placebo bounce         2011-24 n  1439 hit-first  50.8%  net   -0.73 t -0.99 PF 0.93  eras  -1.00 /  -0.33  holdout n 131 net   +3.96
+  bounce: real - placebo hit rate -1.2 pts = -0.67 SE
+  pdVWAP break           2011-24 n  1527 hit-first  50.4%  net   -1.41 t -1.97 PF 0.87  eras  -1.35 /  -1.49  holdout n 131 net   +5.17
+  placebo break          2011-24 n  1439 hit-first  49.2%  net   -2.27 t -3.11 PF 0.79  eras  -2.00 /  -2.67  holdout n 131 net   -8.70
+  break: real - placebo hit rate +1.2 pts = +0.67 SE

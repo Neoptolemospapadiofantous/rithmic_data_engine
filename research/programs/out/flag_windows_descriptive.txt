@@ -1,0 +1,11 @@
+gap-side wick flags, every chart, R per trade at today's cost (descriptive; windows overlap)
+== with the gap
+  first hour 09:45-10:29         | 2010-18 0.38/day +0.282 R | 2019-22 0.39/day +0.550 R | 2023-26 0.41/day +0.532 R
+  Silver Bullet 10:00-10:59      | 2010-18 0.50/day +0.400 R | 2019-22 0.51/day +0.328 R | 2023-26 0.58/day +0.283 R
+  11:00-13:59                    | 2010-18 0.71/day +0.117 R | 2019-22 0.61/day +0.014 R | 2023-26 0.68/day +0.191 R
+  PM Silver Bullet 14:00-15:00   | 2010-18 0.20/day -0.197 R | 2019-22 0.17/day +0.066 R | 2023-26 0.16/day +0.270 R
+== against the gap
+  first hour 09:45-10:29         | 2010-18 0.34/day -0.002 R | 2019-22 0.30/day +0.369 R | 2023-26 0.33/day -0.257 R
+  Silver Bullet 10:00-10:59      | 2010-18 0.48/day -0.109 R | 2019-22 0.42/day +0.133 R | 2023-26 0.46/day -0.269 R
+  11:00-13:59                    | 2010-18 0.78/day -0.071 R | 2019-22 0.65/day -0.156 R | 2023-26 0.74/day -0.073 R
+  PM Silver Bullet 14:00-15:00   | 2010-18 0.17/day -0.116 R | 2019-22 0.14/day +0.226 R | 2023-26 0.20/day -0.144 R

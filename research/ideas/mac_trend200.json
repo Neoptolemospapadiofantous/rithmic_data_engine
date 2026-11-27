@@ -1,0 +1,33 @@
+{
+ "symbol": "NQ",
+ "confirm": "ES",
+ "cost": {
+  "NQ": 0.25,
+  "ES": 0.1
+ },
+ "to": "2024-12-31",
+ "max_trades": 1,
+ "flat": "15:55",
+ "stop": "sk*atr",
+ "target": "0.1/sk",
+ "id": "mac_trend200",
+ "name": "with the SMA200 regime and yesterday's move",
+ "why": "trend followers / CTAs add in the regime direction",
+ "params": {
+  "k": [
+   0,
+   0.5
+  ],
+  "sk": [
+   0.2,
+   0.3
+  ]
+ },
+ "checks": [
+  {
+   "at": "09:30",
+   "when": "(open - sma200) * pret > 0 && abs(pret) >= k",
+   "dir": "sign(open - sma200)"
+  }
+ ]
+}

@@ -1,0 +1,35 @@
+A. own account $50,000, 2011-01 → 2026-10 (legs at half edge, 2 MNQ each)
+  CORE         CAGR  13.1%  Sharpe 0.87  max DD  21.6%  worst year  -10.8% (2022)
+  LEGS         CAGR   5.3%  Sharpe 0.44  max DD  22.2%  worst year   -9.6% (2013)
+  CORE + LEGS  CAGR  15.6%  Sharpe 0.83  max DD  22.7%  worst year   -9.5% (2016)
+  daily correlation CORE vs LEGS: +0.26
+
+B. hybrid: 5 discounted Lucid Flex slots opened each January, payouts → own account running CORE (half edge)
+  1-year windows (10 start years): fees paid median $903 | payouts in median $3,196 | own-account balance median $2,687 (worst $0, best $13,621) | balance − fees median $1,784, worst $-903
+      start 2016: fees $903  payouts $0  balance $0
+      start 2017: fees $542  payouts $0  balance $0
+      start 2018: fees $768  payouts $0  balance $0
+      start 2019: fees $903  payouts $3,911  balance $2,409
+      start 2020: fees $903  payouts $2,481  balance $2,965
+      start 2021: fees $903  payouts $8,288  balance $9,337
+      start 2022: fees $903  payouts $8,048  balance $8,032
+      start 2023: fees $903  payouts $4,696  balance $5,268
+      start 2024: fees $903  payouts $0  balance $0
+      start 2025: fees $903  payouts $11,425  balance $13,621
+  2-year windows (9 start years): fees paid median $1,806 | payouts in median $6,392 | own-account balance median $7,771 (worst $0, best $16,364) | balance − fees median $5,965, worst $-1,445
+      start 2016: fees $1,445  payouts $0  balance $0
+      start 2017: fees $1,309  payouts $0  balance $0
+      start 2018: fees $1,671  payouts $3,911  balance $2,409
+      start 2019: fees $1,806  payouts $6,392  balance $7,771
+      start 2020: fees $1,806  payouts $10,769  balance $12,908
+      start 2021: fees $1,806  payouts $16,336  balance $16,364
+      start 2022: fees $1,806  payouts $12,744  balance $15,840
+      start 2023: fees $1,806  payouts $4,696  balance $6,424
+      start 2024: fees $1,806  payouts $11,425  balance $13,621
+  5-year windows (6 start years): fees paid median $4,447 | payouts in median $23,120 | own-account balance median $31,260 (worst $7,771, best $50,678) | balance − fees median $26,813, worst $3,752
+      start 2016: fees $4,018  payouts $6,392  balance $7,771
+      start 2017: fees $4,018  payouts $14,680  balance $18,697
+      start 2018: fees $4,380  payouts $22,728  balance $24,717
+      start 2019: fees $4,515  payouts $27,424  balance $37,803
+      start 2020: fees $4,515  payouts $23,513  balance $37,805
+      start 2021: fees $4,515  payouts $32,456  balance $50,678

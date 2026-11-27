@@ -1,0 +1,26 @@
+{
+ "symbol": "NQ",
+ "confirm": "ES",
+ "to": "2024-12-31",
+ "flat": "15:55",
+ "min_trades": 100,
+ "id": "h100_82_all_fade",
+ "name": "Every day: first poke beyond yesterday's high / low that closes back inside, fade (twin of h100_82_id_fade) (h100 #82)",
+ "why": "If the first poke through yesterday's extreme after a contracting day closes back inside, the breakout entries are trapped and their stops drive price back into the range (fade view of the same setup). Pre-registered 2026-11-03 (research/preregistered/2026-11-03_h100_vwap_reversal_continuation.md).",
+ "params": {
+  "rr": [
+   1,
+   2
+  ]
+ },
+ "scan": {
+  "tf": 5,
+  "from": "09:35",
+  "to": "15:00",
+  "when": "!rollwin && ((lo(5,1) < pl && cl(5,1) > pl && lag(5, lo_since(9,30)) >= pl) || (hi(5,1) > ph && cl(5,1) < ph && lag(5, hi_since(9,30)) <= ph))",
+  "dir": "(lo(5,1) < pl && cl(5,1) > pl && lag(5, lo_since(9,30)) >= pl) - (hi(5,1) > ph && cl(5,1) < ph && lag(5, hi_since(9,30)) <= ph)"
+ },
+ "max_trades": 1,
+ "stop": "max(0.1*atr, (lo(5,1) < pl && cl(5,1) > pl && lag(5, lo_since(9,30)) >= pl)*(px - lo(5,1) + 0.25) + (hi(5,1) > ph && cl(5,1) < ph && lag(5, hi_since(9,30)) <= ph)*(hi(5,1) - px + 0.25))",
+ "target": "rr"
+}

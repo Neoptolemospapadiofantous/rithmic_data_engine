@@ -1,0 +1,31 @@
+{
+ "id": "m4_eod_delta",
+ "name": "14:00-15:00 aggressor imbalance -> 15:00-15:59 (follow / fade)",
+ "why": "Boyarchenko-Larsen-Whelan: end-of-day order imbalances move the close and reverse as dealers unload inventory (inventory model); the follow variant is the parent-order continuation. NY Fed 2026 says the overnight leg broke down 2021-25; the intraday last hour is untested here. Pre-registered 2026-11-02 (research/preregistered/2026-11-02_mass_microstructure.md) before any run.",
+ "params": {
+  "x": [
+   0.0087,
+   0.021
+  ],
+  "s": [
+   1,
+   -1
+  ]
+ },
+ "from": "2023-03-01",
+ "train_months": 6,
+ "min_trades": 60,
+ "checks": [
+  {
+   "at": "15:00",
+   "when": "flow && abs(dwin(14,0,15,0)) >= x*vwin(14,0,15,0)",
+   "dir": "s*sign(dwin(14,0,15,0))"
+  }
+ ],
+ "stop": "0.25*atr",
+ "target": "0",
+ "flat": "15:59",
+ "symbol": "NQ",
+ "confirm": "ES",
+ "to": "2024-12-31"
+}

@@ -1,0 +1,24 @@
+##### NQ RTH
+  NQ RTH G1 1.5R: n 2446 (144/yr) net R/trade -0.261 t -10.17 PF 0.66 win 40% | -16.4 pts/trade at today's size | 2010-18 -0.431 (n 1356) 2019-22 -0.020 (n 595) 2023-26 -0.084 (n 495)
+      fake-level net R/trade -0.254 (n 4459); real − fake per session -0.0189 R, p 0.8680
+  NQ RTH G1 2.0R: n 2405 (141/yr) net R/trade -0.269 t -9.24 PF 0.68 win 34% | -16.6 pts/trade at today's size | 2010-18 -0.412 (n 1336) 2019-22 -0.054 (n 581) 2023-26 -0.136 (n 488)
+      fake-level net R/trade -0.267 (n 4390); real − fake per session -0.0161 R, p 0.8030
+  NQ RTH G2 1.5R: n 4111 (242/yr) net R/trade -0.240 t -12.16 PF 0.68 win 40% | -13.7 pts/trade at today's size | 2010-18 -0.360 (n 2291) 2019-22 -0.077 (n 1028) 2023-26 -0.105 (n 792)
+      fake-level net R/trade -0.249 (n 7735); real − fake per session -0.0067 R, p 0.6155
+  NQ RTH G2 2.0R: n 4016 (236/yr) net R/trade -0.264 t -11.73 PF 0.68 win 34% | -14.7 pts/trade at today's size | 2010-18 -0.375 (n 2250) 2019-22 -0.103 (n 992) 2023-26 -0.147 (n 774)
+      fake-level net R/trade -0.262 (n 7604); real − fake per session -0.0167 R, p 0.7488
+  NQ RTH ALL 1.5R: n 7492 (441/yr) net R/trade -0.225 t -15.40 PF 0.70 win 40% | -13.4 pts/trade at today's size | 2010-18 -0.339 (n 3978) 2019-22 -0.123 (n 1929) 2023-26 -0.063 (n 1585)
+  NQ RTH ALL 2.0R: n 7358 (433/yr) net R/trade -0.222 t -13.28 PF 0.73 win 34% | -13.2 pts/trade at today's size | 2010-18 -0.327 (n 3910) 2019-22 -0.147 (n 1897) 2023-26 -0.050 (n 1551)
+##### ES RTH
+  ES RTH G1 1.5R: n 2563 (151/yr) net R/trade -0.305 t -12.25 PF 0.61 win 38% | -18.9 pts/trade at today's size | 2010-18 -0.432 (n 1395) 2019-22 -0.166 (n 612) 2023-26 -0.138 (n 556)
+  ES RTH G1 2.0R: n 2533 (149/yr) net R/trade -0.309 t -10.90 PF 0.64 win 32% | -18.6 pts/trade at today's size | 2010-18 -0.420 (n 1381) 2019-22 -0.180 (n 604) 2023-26 -0.168 (n 548)
+  ES RTH G2 1.5R: n 4475 (263/yr) net R/trade -0.257 t -13.58 PF 0.66 win 39% | -16.1 pts/trade at today's size | 2010-18 -0.335 (n 2355) 2019-22 -0.190 (n 1110) 2023-26 -0.148 (n 1010)
+  ES RTH G2 2.0R: n 4379 (258/yr) net R/trade -0.270 t -12.48 PF 0.68 win 33% | -16.8 pts/trade at today's size | 2010-18 -0.352 (n 2286) 2019-22 -0.219 (n 1095) 2023-26 -0.136 (n 998)
+  ES RTH ALL 1.5R: n 7595 (447/yr) net R/trade -0.257 t -17.70 PF 0.66 win 39% | -16.0 pts/trade at today's size | 2010-18 -0.351 (n 4070) 2019-22 -0.195 (n 1933) 2023-26 -0.095 (n 1592)
+  ES RTH ALL 2.0R: n 7488 (440/yr) net R/trade -0.264 t -15.91 PF 0.69 win 33% | -15.7 pts/trade at today's size | 2010-18 -0.350 (n 4014) 2019-22 -0.198 (n 1910) 2023-26 -0.124 (n 1564)
+
+VERDICT RTH (NQ cells; ES confirmation = ES 2019-26 net R > 0)
+  G1 1.5R: FAIL (eras [-0.431, -0.02, -0.084], t -10.17, PF 0.66, 144/yr, control p 0.8680, ES 2019-26 -0.152)
+  G1 2.0R: FAIL (eras [-0.412, -0.054, -0.136], t -9.24, PF 0.68, 141/yr, control p 0.8030, ES 2019-26 -0.174)
+  G2 1.5R: FAIL (eras [-0.36, -0.077, -0.105], t -12.16, PF 0.68, 242/yr, control p 0.6155, ES 2019-26 -0.170)
+  G2 2.0R: FAIL (eras [-0.375, -0.103, -0.147], t -11.73, PF 0.68, 236/yr, control p 0.7488, ES 2019-26 -0.180)

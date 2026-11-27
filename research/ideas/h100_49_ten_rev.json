@@ -1,0 +1,33 @@
+{
+ "id": "h100_49_ten_rev",
+ "name": "10:00 reversal: fade a >= 0.5% 09:30-10:00 move when the 10:00 bar (1m: b 1, 5m: b 5) closes against it (item 49)",
+ "why": "Opening-auction and stop-run flow overshoots in the first half hour; when the 10:00 bar closes against the move the late chasers are trapped and liquidity providers who absorbed the open revert it. Pre-registered 2026-11-03 (research/preregistered/2026-11-03_h100_time_of_day.md).",
+ "symbol": "NQ",
+ "confirm": "ES",
+ "to": "2024-12-31",
+ "params": {
+  "b": [
+   1,
+   5
+  ],
+  "sm": [
+   0,
+   1
+  ],
+  "rr": [
+   1,
+   2
+  ]
+ },
+ "scan": {
+  "tf": 1,
+  "from": "10:01",
+  "to": "10:05",
+  "when": "t == (b == 1)*601 + (b == 5)*605 && abs(at(10,0) - open) >= 0.005*open && ((b == 1)*sign(cl(1,1) - op(1,1)) + (b == 5)*sign(cl(5,1) - op(5,1))) == -sign(at(10,0) - open)",
+  "dir": "-sign(at(10,0) - open)"
+ },
+ "max_trades": 1,
+ "stop": "(sm == 0)*((((at(10,0) - open) > 0)*(hod - px) + ((at(10,0) - open) < 0)*(px - lod)) + 0.02*atr) + (sm == 1)*0.25*atr",
+ "target": "rr",
+ "flat": "15:55"
+}

@@ -1,0 +1,25 @@
+{
+ "id": "h100_15_pm_orb",
+ "name": "Pre-market 09:00-09:30 range, first 1m close beyond it after 09:30, stop opposite side, 1R",
+ "why": "The opening range is where overnight and opening-auction orders settle; a close beyond it means one side's resting orders are used up and the stops parked beyond the range add fuel in the break's direction. Pasted hypothesis list 2026-11-03, pre-registered research/preregistered/2026-11-03_h100_opening_range.md (H15).",
+ "symbol": "NQ",
+ "confirm": "ES",
+ "to": "2024-12-31",
+ "params": {
+  "k": [
+   1
+  ]
+ },
+ "scan": {
+  "tf": 1,
+  "from": "09:31",
+  "to": "12:00",
+  "when": "(cl(1,1) > whi(9,0,9,30)) || (cl(1,1) < wlo(9,0,9,30))",
+  "dir": "((cl(1,1) > whi(9,0,9,30)) - (cl(1,1) < wlo(9,0,9,30)))"
+ },
+ "max_trades": 1,
+ "stop": "max(0.05*atr, (cl(1,1) > whi(9,0,9,30)) * (px - wlo(9,0,9,30)) + (cl(1,1) < wlo(9,0,9,30)) * (whi(9,0,9,30) - px))",
+ "target": "1",
+ "flat": "15:55",
+ "min_trades": 100
+}

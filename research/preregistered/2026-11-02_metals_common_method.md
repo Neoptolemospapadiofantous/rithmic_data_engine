@@ -27,3 +27,26 @@ the file is fixed EST and is converted. Results of ideas only count after this p
 walk-forward net > 0 AND (WR ≥ 55 % OR PF ≥ 1.4), ≥ 20 trades/yr, positive in ≥ 70 % of the years 2010–24 (≥ 11 of 15),
 controls clean, holdout net > 0 with ≥ 30 trades. Also reported: daily P&L correlation with the NQ 10:00 pair trade
 (pair_1r.wf_trades.csv), $ per micro per trade, $ per 1R.
+
+## Results (run 2026-11-03 — lane verdict: ALL 7 IDEAS FAIL, 0 of 80 variants; holdout never opened)
+Programs (repo): `research/programs/metals_{load,calib,build,ideas,wf,grid,reopen_check}.py`; outputs `research/programs/out/metals_*`
+(walk-forward + controls `metals_wf_2010_24.txt`, every variant `metals_grid_2010_24.txt`, WF trades `metals_M*_trades_2010_24.csv`,
+NQ pair input copied to `out/metals_input_pair_1r.wf_trades.csv`). Data stayed in the 2026-11-02 scratch (HistData, not re-downloaded).
+- **Clock calibration PASSES** (`out/metals_calib.txt`): the 08:30 spike (4.7x/5.6x median gold, 4.0x/4.6x silver), 08:20 and 10:00 sit
+  at the SAME file minute in Jan/Feb and Jul/Aug 2010-24, daily break 17:01-18:00 in both → the file is NY local with DST (despite
+  HistData's "EST" label); bar stamp = bar start. No conversion applied.
+- **Data hole**: HistData has no usable gold or silver minutes 2023-03 → 2023-07 (143 of ~260 good days in 2023). Those months trade
+  nothing; the other-day control skips a trade whose month has no other good day (adds 0). 2009 silver is also thin.
+- Readings chosen (conservative, documented): "holdout looked at once per final candidate" = opened only for an idea that passes every
+  in-sample gate incl. controls — none did, so the 2025-01 → 2026-10 holdout was NOT looked at. "≥ 20 trades/yr" = WF trades / 15.
+- Walk-forward 2010-24 (net $/micro after $3.50 MGC / $11.50 SIL): M1 gold path −$4,231 (PF 0.85, 4/15 yrs+); M2 silver path −$7,443
+  (0.90, 3/15); M3 PM fix −$3,470 (0.91, 4/15); M4 AM fix −$784 (0.96, 5/15); M5 overnight-range break −$6,673 (0.82, 2/15); M6 overnight
+  fade −$4,309 (0.89, 4/15); M7 gold–silver divergence −$1,439 on 63 trades (0.40, 4/yr — cannot reach 20/yr). No control p ≤ 0.05
+  (best: M4 random-direction p 0.127). Correlation with the NQ pair trade ≈ 0 (−0.04 … +0.01 daily).
+- Full grid, no selection: 5 of 80 variants net-positive 2010-24, all five M4 AM-fix FADE (best +$1,840 / 253 trades = +0.020R/trade);
+  gross edges across the lane are ≈ 0 to +0.04R per trade against a cost of ≈ 0.05-0.08R. Not a cost problem with an edge underneath —
+  there is no edge at these times.
+- Reopen quality (audit note, `out/metals_reopen_check.txt`, diagnostic only): the 18:00 bar is missing 32 % (gold) / 35 % (silver) of
+  days and its range is 2.35x the 03-08 baseline; 18:01-18:04 still 1.2x; the 18:00→18:30 part of the overnight move averages
+  +0.017 ATR (gold) vs +0.028 for 18:00→08:20. Bid-only bars cannot show the spread, so any result anchored on the 18:00 open (M6) or
+  the reopen high/low (M5's range) carries that risk — moot here, both fail.

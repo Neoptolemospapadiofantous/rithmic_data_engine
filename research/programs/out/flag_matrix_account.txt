@@ -1,0 +1,24 @@
+
+edge 50 % 2019-24
+  alone    every flag (base)      paid ≤3 mo   0%  ≤6 mo   5%  never  75%  median net $  -180
+  alone    M1 matrix-kept only    paid ≤3 mo   0%  ≤6 mo   0%  never  94%  median net $  -180
+  M·M·C·F  every flag (base)      paid ≤3 mo  29%  ≤6 mo  65%  never   6%  median net $  +361
+  M·M·C·F  M1 matrix-kept only    paid ≤3 mo  29%  ≤6 mo  63%  never  12%  median net $  +365
+
+edge 50 % 2025-26
+  alone    every flag (base)      paid ≤3 mo   0%  ≤6 mo   0%  never 100%  median net $   -90
+  alone    M1 matrix-kept only    paid ≤3 mo   0%  ≤6 mo   0%  never 100%  median net $   -90
+  M·M·C·F  every flag (base)      paid ≤3 mo  43%  ≤6 mo  73%  never  27%  median net $  +457
+  M·M·C·F  M1 matrix-kept only    paid ≤3 mo  43%  ≤6 mo  73%  never  27%  median net $  +412
+
+edge 0 % 2019-24
+  alone    every flag (base)      paid ≤3 mo   0%  ≤6 mo   0%  never  98%  median net $  -271
+  alone    M1 matrix-kept only    paid ≤3 mo   0%  ≤6 mo   0%  never 100%  median net $  -180
+  M·M·C·F  every flag (base)      paid ≤3 mo  17%  ≤6 mo  43%  never  27%  median net $  -530
+  M·M·C·F  M1 matrix-kept only    paid ≤3 mo  17%  ≤6 mo  44%  never  37%  median net $  -680
+
+edge 0 % 2025-26
+  alone    every flag (base)      paid ≤3 mo   0%  ≤6 mo   0%  never 100%  median net $  -180
+  alone    M1 matrix-kept only    paid ≤3 mo   0%  ≤6 mo   0%  never 100%  median net $   -90
+  M·M·C·F  every flag (base)      paid ≤3 mo  27%  ≤6 mo  50%  never  50%  median net $  -937
+  M·M·C·F  M1 matrix-kept only    paid ≤3 mo  27%  ≤6 mo  50%  never  50%  median net $  -937

@@ -1,0 +1,16 @@
+##### NQ (today ATR 479)
+  break    1452 trades, target 16 %  per trade (today cost): 2010-18 +0.262  2019-22 +0.443  2023-26 +0.341   real cost 2019-26 +0.294
+  wickmid  1577 trades, target 9 %  per trade (today cost): 2010-18 +0.472  2019-22 +0.997  2023-26 +0.267   real cost 2019-26 +0.413
+  flagmid  1079 trades, target 14 %  per trade (today cost): 2010-18 +0.290  2019-22 +0.547  2023-26 +0.134   real cost 2019-26 +0.240
+  wickmid  − break per SESSION (today cost): 2010-18 +0.1077  2019-22 +0.1793  2023-26 -0.0200  | 2019-26 +0.0897, bootstrap p(≤ 0) 0.0388
+  flagmid  − break per SESSION (today cost): 2010-18 -0.0159  2019-22 -0.0279  2023-26 -0.0942  | 2019-26 -0.0577, bootstrap p(≤ 0) 0.9474
+  wickmid  − break per SESSION (real cost): 2010-18 -0.2073  2019-22 +0.1253  2023-26 -0.0517  | 2019-26 +0.0458, bootstrap p(≤ 0) 0.2022
+  flagmid  − break per SESSION (real cost): 2010-18 +0.0405  2019-22 -0.0119  2023-26 -0.0888  | 2019-26 -0.0464, bootstrap p(≤ 0) 0.9064
+##### ES (today ATR 73)
+  break    1315 trades, target 15 %  per trade (today cost): 2010-18 -0.246  2019-22 -0.161  2023-26 -0.417   real cost 2019-26 -0.496
+  wickmid  1607 trades, target 9 %  per trade (today cost): 2010-18 -0.320  2019-22 -0.203  2023-26 -0.770   real cost 2019-26 -0.924
+  flagmid  1123 trades, target 13 %  per trade (today cost): 2010-18 -0.239  2019-22 -0.233  2023-26 -0.508   real cost 2019-26 -0.602
+  wickmid  − break per SESSION (today cost): 2010-18 -0.0561  2019-22 -0.0236  2023-26 -0.1759  | 2019-26 -0.0921, bootstrap p(≤ 0) 0.9620
+  flagmid  − break per SESSION (today cost): 2010-18 +0.0084  2019-22 -0.0094  2023-26 +0.0063  | 2019-26 -0.0023, bootstrap p(≤ 0) 0.5224
+  wickmid  − break per SESSION (real cost): 2010-18 -0.5482  2019-22 -0.1651  2023-26 -0.2475  | 2019-26 -0.2022, bootstrap p(≤ 0) 0.9998
+  flagmid  − break per SESSION (real cost): 2010-18 -0.0088  2019-22 +0.0022  2023-26 +0.0115  | 2019-26 +0.0064, bootstrap p(≤ 0) 0.4280

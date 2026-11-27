@@ -1,0 +1,8 @@
+T= 5 all 35 days    | every flag: 381 trades, win 52 %, net -0.37 pts/trade | RULE: 55 trades on 36 days, win 42 %, net -1.46 pts/trade (t -2.1), total -80.5 pts, halves -42.5 / -38.0, green days 15/36
+T= 5 without 11-09  | every flag: 363 trades, win 52 %, net -0.44 pts/trade | RULE: 54 trades on 35 days, win 41 %, net -1.57 pts/trade (t -2.3), total -85.0 pts, halves -31.0 / -54.0, green days 14/35
+T=10 all 35 days    | every flag: 381 trades, win 37 %, net -0.11 pts/trade | RULE: 59 trades on 36 days, win 31 %, net -1.10 pts/trade (t -1.2), total -64.8 pts, halves +6.8 / -71.5, green days 18/36
+T=10 without 11-09  | every flag: 363 trades, win 37 %, net -0.16 pts/trade | RULE: 58 trades on 35 days, win 29 %, net -1.28 pts/trade (t -1.4), total -74.2 pts, halves +18.2 / -92.5, green days 17/35
+GROSS (no cost, no slippage) T= 5 all 35 days    | every flag: 381 trades, win 52 %, net +0.25 pts/trade | RULE: 55 trades on 36 days, win 42 %, net -0.82 pts/trade (t -1.2), total -45.0 pts, halves -25.0 / -20.0, green days 15/36
+GROSS (no cost, no slippage) T= 5 without 11-09  | every flag: 363 trades, win 52 %, net +0.18 pts/trade | RULE: 54 trades on 35 days, win 41 %, net -0.93 pts/trade (t -1.4), total -50.0 pts, halves -15.0 / -35.0, green days 14/35
+GROSS (no cost, no slippage) T=10 all 35 days    | every flag: 381 trades, win 37 %, net +0.55 pts/trade | RULE: 59 trades on 36 days, win 31 %, net -0.42 pts/trade (t -0.5), total -25.0 pts, halves +25.0 / -50.0, green days 18/36
+GROSS (no cost, no slippage) T=10 without 11-09  | every flag: 363 trades, win 37 %, net +0.50 pts/trade | RULE: 58 trades on 35 days, win 29 %, net -0.60 pts/trade (t -0.7), total -35.0 pts, halves +35.0 / -70.0, green days 17/35

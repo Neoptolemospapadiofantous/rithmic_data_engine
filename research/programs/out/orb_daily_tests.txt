@@ -1,0 +1,45 @@
+check: gap-side trades 1694 vs orb_new 1694 (must match), any-side trades 3450
+
+=== T1 — ORB on every break, against-gap break at w units (1 NQ = 1 unit) ===
+  ORB alone, w 0.0                             2010-19:    +4877 $/yr  DD   8042  losing months  46%  days traded  44%  longest wait 12  waits≥3  18%
+                                               2020-26:   +19922 $/yr  DD  21588  losing months  41%  days traded  44%  longest wait  9  waits≥3  19%
+  ORB w 0.0 + flags (first trade owns the day) 2010-19:    +6108 $/yr  DD   4688  losing months  41%  days traded  60%  longest wait  8  waits≥3   6%
+                                               2020-26:   +23742 $/yr  DD  19698  losing months  40%  days traded  62%  longest wait  5  waits≥3   5%
+  ORB alone, w 0.1                             2010-19:    +4463 $/yr  DD   7946  losing months  46%  days traded  89%  longest wait  4  waits≥3   1%
+                                               2020-26:   +20130 $/yr  DD  20833  losing months  37%  days traded  90%  longest wait  4  waits≥3   1%
+  ORB w 0.1 + flags (first trade owns the day) 2010-19:    +5657 $/yr  DD   4872  losing months  42%  days traded  89%  longest wait  4  waits≥3   1%
+                                               2020-26:   +23503 $/yr  DD  23302  losing months  35%  days traded  90%  longest wait  4  waits≥3   1%
+  ORB alone, w 0.2                             2010-19:    +4049 $/yr  DD   7850  losing months  48%  days traded  89%  longest wait  4  waits≥3   1%
+                                               2020-26:   +20339 $/yr  DD  20078  losing months  36%  days traded  90%  longest wait  4  waits≥3   1%
+  ORB w 0.2 + flags (first trade owns the day) 2010-19:    +5246 $/yr  DD   5176  losing months  44%  days traded  89%  longest wait  4  waits≥3   1%
+                                               2020-26:   +23725 $/yr  DD  22879  losing months  33%  days traded  90%  longest wait  4  waits≥3   1%
+  ORB alone, w 0.3                             2010-19:    +3635 $/yr  DD   7754  losing months  48%  days traded  89%  longest wait  4  waits≥3   1%
+                                               2020-26:   +20548 $/yr  DD  19366  losing months  36%  days traded  90%  longest wait  4  waits≥3   1%
+  ORB w 0.3 + flags (first trade owns the day) 2010-19:    +4835 $/yr  DD   5890  losing months  45%  days traded  89%  longest wait  4  waits≥3   1%
+                                               2020-26:   +23948 $/yr  DD  23910  losing months  35%  days traded  90%  longest wait  4  waits≥3   1%
+  ORB alone, w 0.5                             2010-19:    +2808 $/yr  DD   7562  losing months  48%  days traded  89%  longest wait  4  waits≥3   1%
+                                               2020-26:   +20965 $/yr  DD  20028  losing months  35%  days traded  90%  longest wait  4  waits≥3   1%
+  ORB w 0.5 + flags (first trade owns the day) 2010-19:    +4012 $/yr  DD   7320  losing months  49%  days traded  89%  longest wait  4  waits≥3   1%
+                                               2020-26:   +24393 $/yr  DD  27238  losing months  32%  days traded  90%  longest wait  4  waits≥3   1%
+  ORB alone, w 1.0                             2010-19:     +738 $/yr  DD  10465  losing months  51%  days traded  89%  longest wait  4  waits≥3   1%
+                                               2020-26:   +22008 $/yr  DD  29058  losing months  41%  days traded  90%  longest wait  4  waits≥3   1%
+  ORB w 1.0 + flags (first trade owns the day) 2010-19:    +1957 $/yr  DD  10894  losing months  55%  days traded  89%  longest wait  4  waits≥3   1%
+                                               2020-26:   +25506 $/yr  DD  37200  losing months  40%  days traded  90%  longest wait  4  waits≥3   1%
+  against-gap breaks alone: n 1756, R 2010-19 -0.150, 2020-26 +0.073, 2025-26 +0.113
+  T1 VERDICT: adopt w = 0.0 (gap side only stays)
+
+=== T2 — skip near-zero gaps ===
+  ORB gap side  |gap| < 0.05 ATR: n 99/71  R +0.187 / -0.050  | leg $/yr +4877→+4512 / +19922→+19104  DD 8042→9572 / 21588→20105  → keep the trades
+  ORB gap side  |gap| < 0.10 ATR: n 206/140  R +0.102 / -0.116  | leg $/yr +4877→+4574 / +19922→+20474  DD 8042→8282 / 21588→13560  (info)
+  flags arm F   |gap| < 0.05 ATR: n 194/141  R +0.147 / +0.241  | leg $/yr +3216→+3035 / +19979→+18650  DD 4440→3689 / 13638→13573  → keep the trades
+  flags arm F   |gap| < 0.10 ATR: n 408/278  R +0.114 / +0.277  | leg $/yr +3216→+3167 / +19979→+16321  DD 4440→3524 / 13638→14345  (info)
+
+=== T3 — a third leg for the quiet days (2011-07 → 2026-11, 1 NQ, legs summed) ===
+  flags + ORB                                  2011-26:   +14080 $/yr  DD  19698  losing months  39%  days traded  61%  longest wait  8  waits≥3   6%
+                                               2020-26:   +23742 $/yr  DD  19698  losing months  40%  days traded  62%  longest wait  5  waits≥3   5%
+  flags + ORB + weak_day_long                  2011-26:   +29665 $/yr  DD  35381  losing months  35%  days traded  70%  longest wait  6  waits≥3   3%
+                                               2020-26:   +57349 $/yr  DD  35381  losing months  32%  days traded  72%  longest wait  5  waits≥3   2%
+  flags + ORB + so_cascade                     2011-26:   +31544 $/yr  DD  26491  losing months  37%  days traded  89%  longest wait  6  waits≥3   0%
+                                               2020-26:   +56080 $/yr  DD  26491  losing months  32%  days traded  91%  longest wait  3  waits≥3   0%
+  flags + ORB + both                           2011-26:   +47128 $/yr  DD  46088  losing months  36%  days traded  91%  longest wait  6  waits≥3   0%
+                                               2020-26:   +89687 $/yr  DD  46088  losing months  28%  days traded  93%  longest wait  3  waits≥3   0%

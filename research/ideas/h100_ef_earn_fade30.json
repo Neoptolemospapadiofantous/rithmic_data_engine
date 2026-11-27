@@ -1,0 +1,29 @@
+{
+ "id": "h100_ef_earn_fade30",
+ "name": "Fade the gap 09:30 \u2192 10:00 on big-tech earnings reaction mornings",
+ "why": "POST-HOC (seen in the earnings proxy of 2026-11-03_h100_filters_earnings.md, not pre-registered as a trade): on a mega-cap earnings reaction morning the overnight re-pricing overshoots and index arbitrage / single-stock market makers unwind part of it in the first 30 minutes of the cash session. Judge only on future data.",
+ "symbol": "NQ",
+ "confirm": "ES",
+ "to": "2024-12-31",
+ "params": {
+  "g": [
+   0,
+   0.25
+  ],
+  "stopk": [
+   0.25,
+   0.5
+  ]
+ },
+ "checks": [
+  {
+   "at": "09:30",
+   "when": "earn && !rollwin && abs(gap) >= g && abs(gap) > 0",
+   "dir": "-sign(gap)"
+  }
+ ],
+ "stop": "stopk*atr",
+ "target": "0",
+ "flat": "10:00",
+ "min_trades": 100
+}

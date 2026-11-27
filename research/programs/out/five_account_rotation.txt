@@ -1,0 +1,13 @@
+hand_prop_sim.py — 2026-11-19, research/preregistered/2026-11-19_hand_prop_sim.md. Read-only. Output out/hand_prop_sim.txt.
+1748 sessions · Lucid Pro 50K, closes at a 5th payout · one evaluation a week · 5 accounts · pessimistic bound · book: flags + 10:00 + cascade + gap retest NQ, ES
+
+COPY   first payout median  102 · within 2 / 3 months 13 / 31 % · none in a year  1 % · months positive 34 % (2024-26 31 %) · longest run without one 11 · net/yr  +14,613 /  +20,906 · payouts/yr  9.5 · 12-month net median  +8,982 · worst tenth    -320
+SPLIT  first payout median  104 · within 2 / 3 months  6 / 18 % · none in a year  3 % · months positive 40 % (2024-26 34 %) · longest run without one 9 · net/yr  +15,914 /  +13,773 · payouts/yr  9.2 · 12-month net median  +7,557 · worst tenth  -1,171
+DAYS   first payout median  119 · within 2 / 3 months 10 / 23 % · none in a year 10 % · months positive 25 % (2024-26 20 %) · longest run without one 10 · net/yr   +8,951 /   +9,139 · payouts/yr  5.3 · 12-month net median  +3,336 · worst tenth  -3,158
+HOLD5  first payout median  102 · within 2 / 3 months 13 / 31 % · none in a year  1 % · months positive 34 % (2024-26 31 %) · longest run without one 11 · net/yr  +14,613 /  +22,455 · payouts/yr  9.8 · 12-month net median  +8,982 · worst tenth    -320
+STOP4  first payout median  102 · within 2 / 3 months 13 / 31 % · none in a year  1 % · months positive 11 % (2024-26  0 %) · longest run without one 59 · net/yr  +10,040 /       +0 · payouts/yr  3.3 · 12-month net median  +8,982 · worst tenth    -320
+
+SPLIT: does not beat COPY
+DAYS: does not beat COPY
+HOLD5: does not beat COPY
+STOP4: does not beat COPY

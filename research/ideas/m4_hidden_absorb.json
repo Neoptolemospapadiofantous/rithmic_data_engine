@@ -1,0 +1,31 @@
+{
+ "id": "m4_hidden_absorb",
+ "name": "Price trends against the session's aggressor delta (passive absorption) - follow price",
+ "why": "Price that rises while aggressive sellers dominate the session delta is being lifted by large PASSIVE buyers (limit orders absorbing the selling); the aggressive side is wrong-footed and must cover. Ledger hypothesis from orderflow_check (flags with the session delta AGAINST the trade +0.642R) and practitioner 'absorption' reads. Pre-registered 2026-11-02 (research/preregistered/2026-11-02_mass_microstructure.md) before any run.",
+ "params": {
+  "d": [
+   0,
+   0.011
+  ],
+  "rr": [
+   0,
+   2
+  ]
+ },
+ "from": "2023-03-01",
+ "train_months": 6,
+ "min_trades": 60,
+ "scan": {
+  "tf": 5,
+  "from": "10:30",
+  "to": "13:30",
+  "when": "1",
+  "dir": "(flow && px - open >= 0.3*atr && px > vwap && cdelta <= -d*cvol) - (flow && open - px >= 0.3*atr && px < vwap && cdelta >= d*cvol)"
+ },
+ "stop": "0.35*atr",
+ "target": "rr",
+ "flat": "15:55",
+ "symbol": "NQ",
+ "confirm": "ES",
+ "to": "2024-12-31"
+}

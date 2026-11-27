@@ -1,0 +1,15 @@
+<stdin>:8: DeprecationWarning: datetime.datetime.utcfromtimestamp() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.fromtimestamp(timestamp, datetime.UTC).
+IEF daily: 5493 closes 20050103 → 20261102
+sessions 20110103 → 20261015 (3721); NQ 09:30 → 15:55 pts, 1-pt cost; bond leg = IEF daily total return
+signal                                             |              2011-18 |              2019-24 |              2025-26 | 2011-24 t | 2011-26 t
+unconditional long day                             |  -0.20 n 1934 |  +1.71 n 1472 |  +1.80 n  313
+threshold bands 0-2.5 % (paper), every day         |  -0.09 n 1934 |  +5.69 n 1472 | +18.58 n  313 |   1.38 |   1.88
+calendar, last 5 sessions (short the overweight)   |  +4.82 n  380 |  +5.47 n  288 | +35.60 n   68 |   1.23 |   1.78
+threshold, |dev| > 0.5 % only                      |  -0.49 n  980 | +11.75 n  744 | +16.96 n  138 |   2.07 |   2.35
+first session of the month (reversal)              |  +8.26 n   94 |  -0.62 n   72 | -29.26 n   17 |   0.52 |   0.13
+
+60/40 with IEF bonds, |dev| > 0.5 % (the paper): 2011-18  -0.49 pts/day n 980 | 2019-24 +11.75 pts/day n 744 | 2025-26 +16.96 pts/day n 138 | 2011-24 t 2.07 | beats random sign 99 % | short share 87 % | mean worst dip -55.4 pts, 10th pct -151
+   by year: 2011:+0.0 2012:-4.2 2013:-1.6 2014:+1.8 2015:+2.6 2016:-1.9 2017:-2.4 2018:+2.7 2019:-1.2 2020:+19.8 2021:-0.5 2022:+54.8 2023:-2.4 2024:+8.4 2025:+10.5 2026:+43.3
+
+STOCKS ONLY (no bond leg): same bands on the equity drift: 2011-18  -0.47 pts/day n 1068 | 2019-24  +4.51 pts/day n 728 | 2025-26  +2.32 pts/day n 189 | 2011-24 t 0.72 | beats random sign 89 % | short share 91 % | mean worst dip -58.1 pts, 10th pct -166
+   by year: 2011:+1.6 2012:-4.6 2013:-1.3 2014:+2.1 2015:+4.2 2016:-2.1 2017:-2.6 2018:-2.4 2019:+3.3 2020:+13.6 2021:-2.3 2022:+19.2 2023:-2.2 2024:+0.2 2025:-1.9 2026:+16.7

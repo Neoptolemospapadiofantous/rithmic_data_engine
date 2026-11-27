@@ -1,0 +1,16 @@
+quant_r3_exits.py — round 3 T4 (target per entry-hour bucket from the empirical hit table, walk-forward) and T5 (HAR stops for flags).
+
+=== T4 cascade: target per entry time (09:50 / 10:30 / 11:00 / 11:30) chosen walk-forward from ['1R', '1.5R', '2R', '3R', '4R', 'hold']; live = 3R. 2254 trades
+   2015-19: walk-forward    32.0 $/tr | fixed 3R (live)    37.8 | 1R:13 1.5R:23 2R:26 3R:38 4R:45 hold:52
+   2020-26: walk-forward   197.6 $/tr | fixed 3R (live)   218.9 | 1R:108 1.5R:149 2R:226 3R:219 4R:204 hold:230
+
+=== T4 flags: target per entry hour chosen walk-forward; compared with the recorded arm-F result (2×pole target + 0.5R trail). 2824 trades
+   2015-19: walk-forward    48.3 $/tr | fixed 2R sim    10.7 | recorded arm F    45.2 | 1R:3 1.5R:6 2R:11 3R:12 4R:16 hold:50
+   2020-26: walk-forward   124.2 $/tr | fixed 2R sim    17.9 | recorded arm F   129.3 | 1R:-0 1.5R:18 2R:18 3R:39 4R:50 hold:124
+   (simulator check — 0.5R trail, no target: 15-19 10.4, 20-26 20.9 $/tr)
+
+=== T5 flags: HAR stop (c·σ_session, median matched to the pole stop on earlier years) vs pole stop, same entries 2016-26, 1859 trades
+   exit 2R target 2016-19: pole    13.1 $/tr (+0.098 R) | HAR     8.9 $/tr (+0.093 R)  median stop pole 3.8 HAR 3.6 pts
+   exit 2R target 2020-26: pole    17.9 $/tr (+0.041 R) | HAR    13.1 $/tr (+0.033 R)  median stop pole 12.0 HAR 12.4 pts
+   exit 0.5R trail 2016-19: pole    10.5 $/tr (+0.083 R) | HAR    11.8 $/tr (+0.121 R)  median stop pole 3.8 HAR 3.6 pts
+   exit 0.5R trail 2020-26: pole    20.9 $/tr (+0.102 R) | HAR    27.4 $/tr (+0.107 R)  median stop pole 12.0 HAR 12.4 pts

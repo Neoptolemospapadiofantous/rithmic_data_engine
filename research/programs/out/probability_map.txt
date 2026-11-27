@@ -1,0 +1,16 @@
+
+===== cost measured 1.36 pts per MNQ round trip (+0.5 on stops); scored 2016-01 → 2026-10
+  (a) every day, first signal        n  2506 (232.0/yr) win 46.3% PF 1.15 mean  +8.85 | 16-20  +7.18 21-24  +7.39 25-26 +20.48 | maxDD 1 MNQ $  8089
+  (b) best single setup (walk-forward) n   183 ( 16.9/yr) win 59.6% PF 2.03 mean +29.32 | 16-20 +35.50 21-24 +30.80 25-26  -1.57 | maxDD 1 MNQ $   840
+  MAP (best setup when est > +2 pts) n  1547 (143.2/yr) win 42.4% PF 1.05 mean  +2.80 | 16-20  -0.05 21-24  +1.40 25-26 +14.47 | maxDD 1 MNQ $  7609
+    setups chosen: [('so_cascade', 313), ('cascade_noon', 235), ('mom_scan_3_pb', 224), ('gap_or_retest', 196), ('weak_day_long', 160), ('orbx15_gap', 122), ('strong_open', 108), ('eu_close_cont', 72)]
+  (c) random selector on the same days: mean -1.76; map beats 98 %
+  (d) shuffled-state map: mean -2.41 (sd 2.58); map beats 98 %
+
+===== cost model 4.43 pts per MNQ round trip (+0.5 on stops); scored 2016-01 → 2026-10
+  (a) every day, first signal        n  2506 (232.0/yr) win 45.9% PF 1.10 mean  +5.78 | 16-20  +4.11 21-24  +4.32 25-26 +17.41 | maxDD 1 MNQ $  8602
+  (b) best single setup (walk-forward) n   183 ( 16.9/yr) win 58.5% PF 1.88 mean +26.25 | 16-20 +32.43 21-24 +27.73 25-26  -4.64 | maxDD 1 MNQ $   883
+  MAP (best setup when est > +2 pts) n  1426 (132.0/yr) win 42.8% PF 1.04 mean  +2.27 | 16-20  +1.49 21-24  -1.15 25-26 +13.35 | maxDD 1 MNQ $  9947
+    setups chosen: [('so_cascade', 294), ('mom_scan_3_pb', 197), ('gap_or_retest', 190), ('cascade_noon', 181), ('weak_day_long', 157), ('orbx15_gap', 118), ('strong_open', 103), ('eu_close_cont', 71)]
+  (c) random selector on the same days: mean -2.70; map beats 98 %
+  (d) shuffled-state map: mean -6.12 (sd 3.29); map beats 100 %

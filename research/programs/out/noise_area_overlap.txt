@@ -1,0 +1,20 @@
+abk_corrected_launch.py — research/preregistered/2026-11-10_launch_corrected.md. Research only.
+
+sessions 3980; per session, points per 1 NQ: NA +4.09, cascade +3.04, flags +3.06, weak-day +3.27
+== 2010-19 (2301 sessions)
+   1 correlation of NA with: cascade +0.54, flags +0.35, weak-day -0.02, cascade + flags +0.57
+   2 NA = a + b·cascade + c·flags: a +0.45 pts/session (t +1.27), b +0.53 (t +10.0), c +0.34 (t +6.1); NA alone +1.30 (t +2.92)
+   3 NA when neither cascade nor flags traded: 419 sessions -0.42 (t -1.07) | when one did: 1882 sessions +1.68 (t +3.13)
+   4 book K+F+W: +2.65 pts/session (t +4.20), worst 252 sessions +52 | with NA: +3.95 (t +4.25), worst 252 sessions +34
+== 2020-26 (1679 sessions)
+   1 correlation of NA with: cascade +0.42, flags +0.36, weak-day +0.22, cascade + flags +0.48
+   2 NA = a + b·cascade + c·flags: a +3.34 pts/session (t +1.61), b +0.37 (t +7.2), c +0.41 (t +6.1); NA alone +7.92 (t +3.39)
+   3 NA when neither cascade nor flags traded: 307 sessions -1.82 (t -0.65) | when one did: 1372 sessions +10.10 (t +3.63)
+   4 book K+F+W: +18.57 pts/session (t +4.89), worst 252 sessions -271 | with NA: +26.50 (t +4.94), worst 252 sessions +1802
+== 2010-26 (3980 sessions)
+   1 correlation of NA with: cascade +0.42, flags +0.36, weak-day +0.21, cascade + flags +0.48
+   2 NA = a + b·cascade + c·flags: a +1.69 pts/session (t +1.86), b +0.38 (t +7.9), c +0.41 (t +6.5); NA alone +4.09 (t +4.02)
+   3 NA when neither cascade nor flags traded: 726 sessions -1.01 (t -0.83) | when one did: 3254 sessions +5.23 (t +4.30)
+   4 book K+F+W: +9.37 pts/session (t +5.68), worst 252 sessions -271 | with NA: +13.46 (t +5.77), worst 252 sessions +34
+
+VERDICT (pre-registered): the same bet — nothing to add (intercept +0.45 / +3.34 pts per session, t over 2010-26 +1.86; on no-trade sessions -0.42 / -1.82)

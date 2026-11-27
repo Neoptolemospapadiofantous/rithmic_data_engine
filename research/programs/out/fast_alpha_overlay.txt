@@ -1,0 +1,18 @@
+fast_alpha_overlay.py — research/preregistered/2026-11-11_fast_alpha_overlay.md. Read-only.
+
+== NQ: 3981 sessions | BASE signals 2265, positions 2265 | OVERLAY signals 2263, positions 2195, signals that never got a counter bar 68 (3.0%)
+   2010-19: BASE  +0.83 bp/session (t +0.81) | OVERLAY  +1.28 (t +1.30) | overlay − base  +0.45 (paired t +1.53) | follow the open at 10:00  +3.11 (t +1.94)
+   2020-26: BASE  +2.90 bp/session (t +1.74) | OVERLAY  +2.87 (t +1.88) | overlay − base  -0.03 (paired t -0.05) | follow the open at 10:00  +1.93 (t +0.72)
+   2025-26: BASE  +3.55 bp/session (t +1.08) | OVERLAY  +1.77 (t +0.70) | overlay − base  -1.77 (paired t -1.22) | follow the open at 10:00  +3.52 (t +0.76)
+   2010-26: BASE  +1.71 bp/session (t +1.85) | OVERLAY  +1.95 (t +2.27) | overlay − base  +0.25 (paired t +0.85) | follow the open at 10:00  +2.61 (t +1.79)
+   sessions with a signal that never filled under the overlay: 68; BASE earned -23.73 bp on them (all sessions  +1.71)
+   streak statistic, next 5-minute return after N same-sign bars (gross): 1 up: -0.05 bp (n 152,278) | 1 down: +0.13 bp (n 145,378) | 2 up: -0.11 bp (n 72,951) | 2 down: +0.25 bp (n 66,420) | 3 up: -0.07 bp (n 34,301) | 3 down: +0.29 bp (n 29,872) | 4 up: -0.13 bp (n 16,032) | 4 down: +0.39 bp (n 13,359)
+
+== ES: 4005 sessions | BASE signals 2127, positions 2127 | OVERLAY signals 2125, positions 2042, signals that never got a counter bar 83 (3.9%)
+   2010-19: BASE  +0.84 bp/session (t +0.99) | OVERLAY  +1.23 (t +1.51) | overlay − base  +0.39 (paired t +1.92) | follow the open at 10:00  +0.50 (t +0.37)
+   2020-26: BASE  +1.38 bp/session (t +0.97) | OVERLAY  +1.04 (t +0.77) | overlay − base  -0.34 (paired t -0.72) | follow the open at 10:00  +0.75 (t +0.35)
+   2025-26: BASE  +3.22 bp/session (t +1.18) | OVERLAY  +2.18 (t +1.05) | overlay − base  -1.04 (paired t -0.81) | follow the open at 10:00  +3.51 (t +0.94)
+   2010-26: BASE  +1.06 bp/session (t +1.38) | OVERLAY  +1.15 (t +1.55) | overlay − base  +0.09 (paired t +0.37) | follow the open at 10:00  +0.61 (t +0.51)
+   sessions with a signal that never filled under the overlay: 83; BASE earned -13.43 bp on them (all sessions  +1.06)
+
+VERDICT (pre-registered): the overlay FAILS — NQ overlay − base +0.45 / -0.03 / -1.77 bp per session, paired t 2010-26 +0.85; ES +0.09

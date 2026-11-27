@@ -1,0 +1,8 @@
+D1a stop buffer 2 ticks        n 1385 R/trade +0.249 +0.392 +0.323 | per session vs base -0.0106 / -0.0237 / -0.0105  p 0.9860 → FAIL
+D1b stop buffer 4 ticks        n 1321 R/trade +0.253 +0.423 +0.341 | per session vs base -0.0144 / -0.0176 / -0.0084  p 0.8952 → FAIL
+D3 pyramid at constant risk    n 1653 R/trade +0.291 +0.790 +0.244 | per session vs base +0.0296 / +0.1591 / -0.0277  p 0.0470 → FAIL
+D4 + a 10-minute chart         n 1453 R/trade +0.267 +0.443 +0.341 | per session vs base +0.0019 / +0.0000 / +0.0000  p 1.0000 → FAIL
+base                           n 1452 R/trade +0.262 +0.443 +0.341
+D2 break in the first chart bar    | 2010-18 kept +0.267 (n 736) dropped +0.083 (n 20) | 2019-22 kept +0.453 (n 369) dropped -0.239 (n 5) | 2023-26 kept +0.360 (n 317) dropped -0.895 (n 5)
+                                   2019-26 kept − dropped +0.977, p 0.1800, dropped total -5.7 R → FAIL
+descriptive: target must trade 1 tick through — target hit 15.6 % vs 15.7 %, R/trade +0.262 +0.443 +0.341

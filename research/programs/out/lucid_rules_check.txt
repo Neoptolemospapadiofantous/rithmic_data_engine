@@ -1,0 +1,85 @@
+  pair 1R                      769 trades,   769 days,  +5.83 pts/trade
+  gap retest 11:30+model       714 trades,   714 days, +16.24 pts/trade
+  eu_close_cont (VIX skip)     722 trades,   722 days,  +9.09 pts/trade
+  flag 5m+slope                375 trades,   372 days, +10.86 pts/trade
+  weak×VIX day                 824 trades,   824 days, +13.20 pts/trade
+DP on 1472 training sessions (2019-24), 50 outcome bins; mean day $+21
+P(first payout <= 63 sessions), $400 = 4 attempts, optimal sizing: 63.4 %   (i.i.d. model value)
+   with 1 attempt(s): 36.9 %
+   with 2 attempt(s): 51.6 %
+   with 3 attempt(s): 59.3 %
+
+Eval-phase size at day 0 (attempts left after this one: 3), rows = profit so far, cols = room to the trailing floor ($):
+   profit \ room    500  1000  1500  2000
+      -1500            4     6     6     6
+      -1000            4     6     6     6
+       -500            4     4     4     4
+          0            4     4     4     4
+        500            4     4     4     4
+       1000            4     3     3     4
+       1500            4     3     3     4
+       2000            3     3     3     3
+       2500            2     2     2     2
+
+Eval-phase size at day 30 (attempts left after this one: 3), rows = profit so far, cols = room to the trailing floor ($):
+   profit \ room    500  1000  1500  2000
+      -1500            6     6     6     6
+      -1000            6     6     6     6
+       -500            4     6     6     6
+          0            4     6     6     6
+        500            4     6     4     4
+       1000            4     4     4     4
+       1500            4     4     4     4
+       2000            4     3     3     3
+       2500            3     2     2     2
+
+Funded-phase size at day 30 (profit rows × room cols), wins so far = 0 / 4:
+   wins 0: p-1000: 4336 | p   +0: 4222 | p+1000: 1111 | p+2000: 1111
+   wins 4: p-1000: 4666 | p   +0: 4222 | p+1000: 1111 | p+2000: 1111
+
+ON THE ACTUAL DAY SEQUENCES (one position a day, 4 attempts, 63-session horizon):
+DP optimal sizing                  | 2019-24 (fit): <=1mo   2 <=2mo  21 <=3mo  46 | all 4 gone  21 | 2025-26: <=1mo  10 <=2mo  32 <=3mo  52 | all 4 gone  18
+fixed eval 2 / funded 1            | 2019-24 (fit): <=1mo   0 <=2mo   3 <=3mo  15 | all 4 gone   3 | 2025-26: <=1mo   8 <=2mo  22 <=3mo  36 | all 4 gone  10
+fixed eval 3 / funded 1            | 2019-24 (fit): <=1mo   0 <=2mo  14 <=3mo  39 | all 4 gone   9 | 2025-26: <=1mo  14 <=2mo  26 <=3mo  42 | all 4 gone  30
+fixed eval 4 / funded 1            | 2019-24 (fit): <=1mo   1 <=2mo  19 <=3mo  40 | all 4 gone  18 | 2025-26: <=1mo  12 <=2mo  30 <=3mo  50 | all 4 gone  34
+fixed eval 4 / funded 2            | 2019-24 (fit): <=1mo   5 <=2mo  27 <=3mo  43 | all 4 gone  30 | 2025-26: <=1mo   6 <=2mo  30 <=3mo  38 | all 4 gone  46
+fixed eval 6 / funded 1            | 2019-24 (fit): <=1mo   3 <=2mo  19 <=3mo  32 | all 4 gone  35 | 2025-26: <=1mo   4 <=2mo  14 <=3mo  28 | all 4 gone  62
+
+
+LUCID FLEX 50K RULES AS VERIFIED 2026-11-02 — same policies, actual day sequences, 63-session horizon
+
+A as modelled (trail, no DLL, 50 %, 4 att)
+  DP optimal sizing                      | 2019-24 (fit): <=1mo   2 <=2mo  21 <=3mo  46 | all gone  21 | 2025-26: <=1mo  10 <=2mo  32 <=3mo  52 | all gone  18
+  fixed eval 4 / funded 1                | 2019-24 (fit): <=1mo   1 <=2mo  19 <=3mo  40 | all gone  18 | 2025-26: <=1mo  12 <=2mo  30 <=3mo  50 | all gone  34
+  fixed eval 6 / funded 1                | 2019-24 (fit): <=1mo   3 <=2mo  19 <=3mo  32 | all gone  35 | 2025-26: <=1mo   4 <=2mo  14 <=3mo  28 | all gone  62
+  fixed eval 4 / funded 2                | 2019-24 (fit): <=1mo   5 <=2mo  27 <=3mo  43 | all gone  30 | 2025-26: <=1mo   6 <=2mo  30 <=3mo  38 | all gone  46
+
+B + MLL lock at +2,100
+  DP optimal sizing                      | 2019-24 (fit): <=1mo   2 <=2mo  22 <=3mo  47 | all gone  16 | 2025-26: <=1mo  12 <=2mo  34 <=3mo  56 | all gone  10
+  fixed eval 4 / funded 1                | 2019-24 (fit): <=1mo   1 <=2mo  19 <=3mo  41 | all gone  12 | 2025-26: <=1mo  14 <=2mo  32 <=3mo  52 | all gone  28
+  fixed eval 6 / funded 1                | 2019-24 (fit): <=1mo   3 <=2mo  23 <=3mo  39 | all gone  20 | 2025-26: <=1mo  10 <=2mo  24 <=3mo  42 | all gone  44
+  fixed eval 4 / funded 2                | 2019-24 (fit): <=1mo   5 <=2mo  28 <=3mo  46 | all gone  22 | 2025-26: <=1mo   8 <=2mo  34 <=3mo  42 | all gone  32
+
+C + soft DLL 1,200 (default price)
+  DP optimal sizing                      | 2019-24 (fit): <=1mo   2 <=2mo  25 <=3mo  56 | all gone   6 | 2025-26: <=1mo  14 <=2mo  40 <=3mo  60 | all gone  14
+  fixed eval 4 / funded 1                | 2019-24 (fit): <=1mo   1 <=2mo  20 <=3mo  49 | all gone   5 | 2025-26: <=1mo  16 <=2mo  30 <=3mo  58 | all gone  14
+  fixed eval 6 / funded 1                | 2019-24 (fit): <=1mo   3 <=2mo  29 <=3mo  53 | all gone   9 | 2025-26: <=1mo  14 <=2mo  28 <=3mo  56 | all gone  24
+  fixed eval 4 / funded 2                | 2019-24 (fit): <=1mo   6 <=2mo  36 <=3mo  58 | all gone   8 | 2025-26: <=1mo  10 <=2mo  36 <=3mo  52 | all gone  12
+
+D 40 % default, $80.50 → 5 attempts, lock, DLL
+  DP optimal sizing                      | 2019-24 (fit): <=1mo   1 <=2mo  15 <=3mo  36 | all gone   1 | 2025-26: <=1mo  10 <=2mo  28 <=3mo  46 | all gone   4
+  fixed eval 4 / funded 1                | 2019-24 (fit): <=1mo   0 <=2mo  16 <=3mo  41 | all gone   1 | 2025-26: <=1mo  10 <=2mo  24 <=3mo  56 | all gone   4
+  fixed eval 6 / funded 1                | 2019-24 (fit): <=1mo   1 <=2mo  24 <=3mo  48 | all gone   5 | 2025-26: <=1mo  12 <=2mo  30 <=3mo  52 | all gone  14
+  fixed eval 4 / funded 2                | 2019-24 (fit): <=1mo   3 <=2mo  31 <=3mo  52 | all gone   1 | 2025-26: <=1mo  10 <=2mo  32 <=3mo  50 | all gone   0
+
+E 40 %, 4 attempts, lock, DLL
+  DP optimal sizing                      | 2019-24 (fit): <=1mo   1 <=2mo  13 <=3mo  30 | all gone   6 | 2025-26: <=1mo   6 <=2mo  16 <=3mo  28 | all gone  12
+  fixed eval 4 / funded 1                | 2019-24 (fit): <=1mo   0 <=2mo  16 <=3mo  41 | all gone   5 | 2025-26: <=1mo  10 <=2mo  24 <=3mo  54 | all gone  12
+  fixed eval 6 / funded 1                | 2019-24 (fit): <=1mo   1 <=2mo  24 <=3mo  47 | all gone  10 | 2025-26: <=1mo  12 <=2mo  26 <=3mo  48 | all gone  20
+  fixed eval 4 / funded 2                | 2019-24 (fit): <=1mo   3 <=2mo  30 <=3mo  50 | all gone   7 | 2025-26: <=1mo  10 <=2mo  32 <=3mo  48 | all gone   8
+
+F 50 % add-on $90.30 → 4 attempts, lock, no DLL
+  DP optimal sizing                      | 2019-24 (fit): <=1mo   2 <=2mo  22 <=3mo  47 | all gone  16 | 2025-26: <=1mo  12 <=2mo  34 <=3mo  56 | all gone  10
+  fixed eval 4 / funded 1                | 2019-24 (fit): <=1mo   1 <=2mo  19 <=3mo  41 | all gone  12 | 2025-26: <=1mo  14 <=2mo  32 <=3mo  52 | all gone  28
+  fixed eval 6 / funded 1                | 2019-24 (fit): <=1mo   3 <=2mo  23 <=3mo  39 | all gone  20 | 2025-26: <=1mo  10 <=2mo  24 <=3mo  42 | all gone  44
+  fixed eval 4 / funded 2                | 2019-24 (fit): <=1mo   5 <=2mo  28 <=3mo  46 | all gone  22 | 2025-26: <=1mo   8 <=2mo  34 <=3mo  42 | all gone  32

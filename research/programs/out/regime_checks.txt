@@ -1,0 +1,31 @@
+regime_checks — 2026-11-18  ·  flags 2816 trades 2011-04-25..2026-11-05  ·  proxy 1411 trades
+  baseline A flags (engine list)    all +0.262 R (n 2816)  2010-19 +0.144  2020-26 +0.412
+  baseline B 10:00 proxy            all +0.072 R (n 1411)  2010-19 +0.007  2020-26 +0.163
+
+T1 — net R per trade by prior VIX (reported, not pass/fail)
+  A flags (engine list)
+    VIX  0-15  n 1074  all +0.120  2010-19 +0.021 (n 843)  2020-26 +0.482 (n 231)  winners 14%
+    VIX 15-20  n  956  all +0.396  2010-19 +0.394 (n 517)  2020-26 +0.399 (n 439)  winners 16%
+    VIX 20-30  n  612  all +0.305  2010-19 +0.366 (n 155)  2020-26 +0.284 (n 457)  winners 13%
+    VIX 30-999 n  174  all +0.246  2010-19 -0.762 (n 66)  2020-26 +0.862 (n 108)  winners 14%
+    VIX >= 20 minus VIX < 20: +0.041 R, permutation p 0.807
+  B 10:00 proxy
+    VIX  0-15  n  549  all +0.056  2010-19 +0.031 (n 446)  2020-26 +0.165 (n 103)  winners 40%
+    VIX 15-20  n  496  all +0.101  2010-19 +0.034 (n 255)  2020-26 +0.173 (n 241)  winners 45%
+    VIX 20-30  n  293  all +0.026  2010-19 -0.097 (n 90)  2020-26 +0.080 (n 203)  winners 43%
+    VIX 30-999 n   73  all +0.178  2010-19 -0.292 (n 29)  2020-26 +0.487 (n 44)  winners 47%
+    VIX >= 20 minus VIX < 20: -0.022 R, permutation p 0.799
+
+T2 — after a 5-session rise > 3 % (H: trades earn less)
+  A flags (engine list)    in-cell -0.004 R (n 388, 14%)  other days +0.304 R (n 2428)
+                           difference 2010-19 -0.235 (n 155)  2020-26 -0.461 (n 233)  whole -0.308  permutation p 0.167
+  B 10:00 proxy            in-cell +0.018 R (n 131, 9%)  other days +0.078 R (n 1280)
+                           difference 2010-19 -0.100 (n 56)  2020-26 -0.077 (n 75)  whole -0.060  permutation p 0.649
+  VERDICT: FAIL — no rule
+
+T3 — above the 200-day average with prior VIX >= 20 (H: trades earn less)
+  A flags (engine list)    in-cell +0.094 R (n 429, 15%)  other days +0.292 R (n 2387)
+                           difference 2010-19 -0.066 (n 106)  2020-26 -0.426 (n 323)  whole -0.198  permutation p 0.356
+  B 10:00 proxy            in-cell +0.021 R (n 194, 14%)  other days +0.080 R (n 1217)
+                           difference 2010-19 -0.122 (n 62)  2020-26 -0.105 (n 132)  whole -0.059  permutation p 0.586
+  VERDICT: FAIL — no rule

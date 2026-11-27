@@ -1,0 +1,10 @@
+flag_be_levels.py — research/preregistered/2026-11-19_flag_be_levels.md. Read-only. → out/flag_be_levels.txt
+3178 flags 2010-07 → 20261105 · net of $5 a contract · R = the flag's own stop · periods 2010-19 | 2020-24 | 2025-26
+
+BASE wick stop + target    R/flag +0.371 | +0.434 | +0.445 · win 14.3 % · scratch (≈0)  0.0 % · full loss 85.6 % · R a year  +77.8 · worst losing run 35 flags · per-day t vs base +0.00
+breakeven at +1 R          R/flag +0.031 | +0.215 | +0.311 · win  7.7 % · scratch (≈0) 43.5 % · full loss 48.7 % · R a year  +24.0 · worst losing run 66 flags · per-day t vs base -5.86   fail
+breakeven at +2 R          R/flag +0.208 | +0.253 | +0.372 · win 10.5 % · scratch (≈0) 24.6 % · full loss 64.9 % · R a year  +46.9 · worst losing run 58 flags · per-day t vs base -4.40   fail
+breakeven at +3 R          R/flag +0.242 | +0.276 | +0.417 · win 11.6 % · scratch (≈0) 16.2 % · full loss 72.2 % · R a year  +53.1 · worst losing run 58 flags · per-day t vs base -4.06   fail
+breakeven at +5 R          R/flag +0.343 | +0.369 | +0.393 · win 13.2 % · scratch (≈0)  7.0 % · full loss 79.9 % · R a year  +69.4 · worst losing run 35 flags · per-day t vs base -2.39   fail
+lock +1 R at +3 R          R/flag +0.171 | +0.216 | +0.385 · win 27.8 % · scratch (≈0) 19.0 % · full loss 72.2 % · R a year  +40.8 · worst losing run 21 flags · per-day t vs base -4.58   fail
+lock +2 R at +5 R          R/flag +0.269 | +0.312 | +0.309 · win 20.1 % · scratch (≈0) 10.1 % · full loss 79.9 % · R a year  +55.9 · worst losing run 27 flags · per-day t vs base -3.38   fail

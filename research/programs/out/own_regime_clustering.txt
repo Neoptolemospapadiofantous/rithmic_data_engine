@@ -1,0 +1,36 @@
+own_regime_clustering.py — research/preregistered/2026-11-27_own_regime_clustering.md. Do the trades' own results come in runs, and do two slow market
+
+FLAGS — 3178 trades · monthly R lag-1 autocorrelation -0.04 (shuffle p 0.551, 196 months)
+  O20 own last 20 trades > 0         kept/rest P1 1033/721 +0.38/+0.38 R · P2 957/446 +0.27/+0.81 R · kept−rest +0.00 / -0.54 / L2 -1.85 · p1 0.993 (Holm 0.993) · p2 0.023 · FAIL [s1]
+  O50 own last 50 trades > 0         kept/rest P1 1264/461 +0.43/+0.26 R · P2 1133/270 +0.38/+0.66 R · kept−rest +0.17 / -0.28 / L2 -2.08 · p1 0.434 (Holm 0.869) · p2 0.312 · FAIL [s12]
+  E20 trending market (20 sessions)  kept/rest P1 811/754 +0.24/+0.49 R · P2 690/713 +0.48/+0.39 R · kept−rest -0.25 / +0.09 / L2 -0.27 · p1 0.212 (Holm 0.637) · p2 0.684 · FAIL [s12]
+  X20 volatility expanding           kept/rest P1 846/874 +0.52/+0.25 R · P2 733/670 +0.36/+0.52 R · kept−rest +0.27 / -0.16 / L2 -0.08 · p1 0.156 (Holm 0.623) · p2 0.469 · FAIL [s12]
+
+HOLD — 468 trades · monthly R lag-1 autocorrelation -0.05 (shuffle p 0.540, 154 months)
+  O20 own last 20 trades > 0         kept/rest P1 144/65 +0.11/+0.50 R · P2 237/2 +0.72/+2.21 R · kept−rest -0.38 / -1.49 / L2 -1.63 · p1 0.127 (Holm 0.507) · p2 0.405 · FAIL [n12]
+  O50 own last 50 trades > 0         kept/rest P1 146/33 +0.26/+0.15 R · P2 239/0 +0.74/+nan R · kept−rest +0.11 / +nan / L2 +nan · p1 0.739 (Holm 1.000) · p2 1.000 · FAIL [ns12]
+  E20 trending market (20 sessions)  kept/rest P1 105/124 +0.16/+0.21 R · P2 126/113 +0.81/+0.65 R · kept−rest -0.04 / +0.17 / L2 -0.29 · p1 0.842 (Holm 1.000) · p2 0.570 · FAIL [s12]
+  X20 volatility expanding           kept/rest P1 117/112 +0.21/+0.16 R · P2 106/133 +0.72/+0.75 R · kept−rest +0.05 / -0.03 / L2 -0.12 · p1 0.834 (Holm 1.000) · p2 0.917 · FAIL [s12]
+
+CASC — 2429 trades · monthly R lag-1 autocorrelation -0.11 (shuffle p 0.136, 174 months)
+  O20 own last 20 trades > 0         kept/rest P1 810/422 +0.11/+0.13 R · P2 815/362 +0.09/+0.23 R · kept−rest -0.02 / -0.13 / L2 +0.08 · p1 0.808 (Holm 1.000) · p2 0.132 · FAIL [s12]
+  O50 own last 50 trades > 0         kept/rest P1 913/289 +0.11/+0.14 R · P2 920/257 +0.16/+0.06 R · kept−rest -0.03 / +0.10 / L2 +0.22 · p1 0.768 (Holm 1.000) · p2 0.345 · FAIL [s12]
+  E20 trending market (20 sessions)  kept/rest P1 625/610 +0.09/+0.15 R · P2 598/579 +0.13/+0.14 R · kept−rest -0.05 / -0.00 / L2 +0.18 · p1 0.537 (Holm 1.000) · p2 0.986 · FAIL [s12]
+  X20 volatility expanding           kept/rest P1 593/659 +0.19/+0.06 R · P2 592/585 +0.06/+0.21 R · kept−rest +0.13 / -0.16 / L2 -0.22 · p1 0.117 (Holm 0.467) · p2 0.056 · FAIL [s1]
+
+GAPR — 1436 trades · monthly R lag-1 autocorrelation +0.03 (shuffle p 0.702, 156 months)
+  O20 own last 20 trades > 0         kept/rest P1 423/229 +0.08/+0.09 R · P2 594/170 +0.18/+0.22 R · kept−rest -0.01 / -0.04 / L2 +0.08 · p1 0.956 (Holm 1.000) · p2 0.691 · FAIL [s12]
+  O50 own last 50 trades > 0         kept/rest P1 449/173 +0.12/+0.07 R · P2 706/58 +0.19/+0.18 R · kept−rest +0.05 / +0.01 / L2 -0.15 · p1 0.627 (Holm 1.000) · p2 0.938 · FAIL [s12]
+  E20 trending market (20 sessions)  kept/rest P1 328/335 -0.03/+0.19 R · P2 409/355 +0.17/+0.20 R · kept−rest -0.23 / -0.03 / L2 -0.06 · p1 0.015 (Holm 0.059) · p2 0.751 · FAIL [12]
+  X20 volatility expanding           kept/rest P1 363/309 +0.14/+0.03 R · P2 411/353 +0.12/+0.26 R · kept−rest +0.11 / -0.14 / L2 -0.09 · p1 0.255 (Holm 0.765) · p2 0.119 · FAIL [s12]
+
+WEAK — 839 trades · monthly R lag-1 autocorrelation -0.11 (shuffle p 0.176, 141 months)
+  O20 own last 20 trades > 0         kept/rest P1 230/150 +0.03/+0.06 R · P2 301/138 +0.09/+0.08 R · kept−rest -0.03 / +0.01 / L2 -0.29 · p1 0.695 (Holm 1.000) · p2 0.899 · FAIL [s12]
+  O50 own last 50 trades > 0         kept/rest P1 248/102 +0.00/+0.12 R · P2 323/116 +0.09/+0.08 R · kept−rest -0.12 / +0.02 / L2 -0.41 · p1 0.196 (Holm 0.784) · p2 0.834 · FAIL [s12]
+  E20 trending market (20 sessions)  kept/rest P1 209/186 +0.05/+0.03 R · P2 241/198 +0.08/+0.10 R · kept−rest +0.02 / -0.02 / L2 +0.01 · p1 0.752 (Holm 1.000) · p2 0.810 · FAIL [s12]
+  X20 volatility expanding           kept/rest P1 240/160 +0.02/+0.05 R · P2 257/182 +0.07/+0.11 R · kept−rest -0.03 / -0.04 / L2 -0.18 · p1 0.716 (Holm 1.000) · p2 0.532 · FAIL [12]
+
+BOOK (four legs, 1 micro each) 2011-08 → 2019: monthly $ lag-1 autocorrelation -0.13 (shuffle p 0.169, 100 months) · positive months 62% · best 6 months = 49% of the profit
+BOOK (four legs, 1 micro each) 2020 → 2026-11: monthly $ lag-1 autocorrelation -0.07 (shuffle p 0.532, 83 months) · positive months 72% · best 6 months = 35% of the profit
+
+VERDICT: FAIL — 0 of 20 reads are candidates

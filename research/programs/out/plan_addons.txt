@@ -1,0 +1,6 @@
+plan (reference, window2)                    2019-24: ≤2mo  19 ≤3mo  46 ≤6mo  75 nothing  12 EV +1305 | 2025-26: ≤2mo  27 ≤3mo  51 ≤6mo  73 nothing  27 EV +2576
+15: + overnight long 1 MNQ in funded         2019-24: ≤2mo  31 ≤3mo  51 ≤6mo  71 nothing  20 EV +1069 | 2025-26: ≤2mo  51 ≤3mo  83 ≤6mo  93 nothing   7 EV +1385
+16: ES legs fill empty days, eval+funded     2019-24: ≤2mo  14 ≤3mo  33 ≤6mo  61 nothing  23 EV +1233 | 2025-26: ≤2mo  24 ≤3mo  54 ≤6mo  73 nothing  27 EV +2200
+16b: ES legs fill empty days, eval only      2019-24: ≤2mo  16 ≤3mo  41 ≤6mo  67 nothing  21 EV +1290 | 2025-26: ≤2mo  24 ≤3mo  49 ≤6mo  73 nothing  27 EV +2506
+15b: night long until the first payout       2019-24: ≤2mo  31 ≤3mo  51 ≤6mo  71 nothing  20 EV +1402 | 2025-26: ≤2mo  51 ≤3mo  83 ≤6mo  93 nothing   7 EV +2579
+15c: night long only at balance >= +$500     2019-24: ≤2mo  25 ≤3mo  48 ≤6mo  73 nothing  13 EV +1367 | 2025-26: ≤2mo  39 ≤3mo  78 ≤6mo  93 nothing   7 EV  +550

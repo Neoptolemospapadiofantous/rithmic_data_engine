@@ -1,0 +1,30 @@
+{
+ "symbol": "NQ",
+ "confirm": "ES",
+ "to": "2024-12-31",
+ "flat": "15:55",
+ "min_trades": 100,
+ "id": "h100_81_rsi_div",
+ "name": "RSI(14, 5m) divergence at a new RTH high / low (fade) (h100 #81)",
+ "why": "A new session extreme made on weaker momentum than the previous extreme L minutes ago means the push is carried by late breakout entries and stop orders, not fresh size; they are trapped against passive liquidity and price returns into the range. Pre-registered 2026-11-03 (research/preregistered/2026-11-03_h100_vwap_reversal_continuation.md).",
+ "params": {
+  "L": [
+   30,
+   60
+  ],
+  "rr": [
+   0,
+   2
+  ]
+ },
+ "scan": {
+  "tf": 5,
+  "from": "10:30",
+  "to": "15:00",
+  "when": "!rollwin && ((lo(5,1) <= lod && lod < lag(L, lod) - 0.02*atr && lag(L, lo(5,1)) <= lag(L, lod) + 0.02*atr && rsi(5,14) > lag(L, rsi(5,14)) && hod - lod >= 0.4*atr) || (hi(5,1) >= hod && hod > lag(L, hod) + 0.02*atr && lag(L, hi(5,1)) >= lag(L, hod) - 0.02*atr && rsi(5,14) < lag(L, rsi(5,14)) && hod - lod >= 0.4*atr))",
+  "dir": "(lo(5,1) <= lod && lod < lag(L, lod) - 0.02*atr && lag(L, lo(5,1)) <= lag(L, lod) + 0.02*atr && rsi(5,14) > lag(L, rsi(5,14)) && hod - lod >= 0.4*atr) - (hi(5,1) >= hod && hod > lag(L, hod) + 0.02*atr && lag(L, hi(5,1)) >= lag(L, hod) - 0.02*atr && rsi(5,14) < lag(L, rsi(5,14)) && hod - lod >= 0.4*atr)"
+ },
+ "max_trades": 1,
+ "stop": "max(0.1*atr, (lo(5,1) <= lod && lod < lag(L, lod) - 0.02*atr && lag(L, lo(5,1)) <= lag(L, lod) + 0.02*atr && rsi(5,14) > lag(L, rsi(5,14)) && hod - lod >= 0.4*atr)*(px - lod + 0.05*atr) + (hi(5,1) >= hod && hod > lag(L, hod) + 0.02*atr && lag(L, hi(5,1)) >= lag(L, hod) - 0.02*atr && rsi(5,14) < lag(L, rsi(5,14)) && hod - lod >= 0.4*atr)*(hod - px + 0.05*atr))",
+ "target": "rr"
+}

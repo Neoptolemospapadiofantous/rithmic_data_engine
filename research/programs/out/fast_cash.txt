@@ -1,0 +1,59 @@
+first cash ≤1 / ≤2 / ≤3 / ≤6 months % | never % | money paid (cash, 12 mo) | fees
+== edge kept 50 %
+ 2019-24
+   plan: Flex 50K, funded gap retest 2      1/ 12/ 29/ 58 never  33 paid $  809 fees $ 181
+   Phidias 25K pass bonus, 1 MNQ           24/ 58/ 71/ 83 never  15 paid $  679 fees $ 210
+   Phidias 25K, 2 MNQ                      62/ 72/ 73/ 73 never  27 paid $  583 fees $ 211
+   Phidias 25K, 3 MNQ                      66/ 68/ 68/ 68 never  32 paid $  543 fees $ 209
+   Flex 50K funded high-win pair 2          1/  8/ 22/ 45 never  26 paid $  967 fees $ 165
+   Flex 50K funded high-win pair 3          1/ 11/ 29/ 55 never  38 paid $ 1050 fees $ 172
+   Flex 50K funded 10:00 wide 2             0/  3/ 17/ 36 never  42 paid $  613 fees $ 163
+   Flex 50K funded 10:00 wide 3             0/  4/ 21/ 52 never  46 paid $ 1100 fees $ 177
+   Flex 25K eval 2 / funded 1               0/  3/  9/ 25 never  71 paid $  251 fees $ 127
+   Flex 25K eval 2 / funded 2               2/ 11/ 17/ 22 never  78 paid $  209 fees $ 128
+   MIX 5 × Flex plan                        1/ 15/ 36/ 73 never  13 paid $ 4030 fees $ 903
+   MIX 3 Flex + 1 PRO 5/4 + 1 Phidias 2     1/ 68/ 79/ 87 never   9 paid $ 3487 fees $1002
+   MIX 3 Flex + 2 Phidias 2                18/ 79/ 86/ 89 never   8 paid $ 3557 fees $ 962
+ 2025-26
+   plan: Flex 50K, funded gap retest 2      9/ 37/ 46/ 74 never  26 paid $  738 fees $ 179
+   Phidias 25K pass bonus, 1 MNQ           37/ 71/ 83/ 91 never   9 paid $  731 fees $ 183
+   Phidias 25K, 2 MNQ                      71/ 77/ 77/ 77 never  23 paid $  617 fees $ 205
+   Phidias 25K, 3 MNQ                      69/ 69/ 69/ 69 never  31 paid $  549 fees $ 217
+   Flex 50K funded high-win pair 2          0/ 20/ 34/ 54 never  46 paid $  522 fees $ 144
+   Flex 50K funded high-win pair 3          0/ 29/ 51/ 57 never  43 paid $  776 fees $ 168
+   Flex 50K funded 10:00 wide 2             0/ 17/ 60/ 74 never  26 paid $  612 fees $ 166
+   Flex 50K funded 10:00 wide 3             0/ 17/ 60/ 74 never  26 paid $ 1004 fees $ 168
+   Flex 25K eval 2 / funded 1               3/ 20/ 26/ 26 never  74 paid $  213 fees $ 113
+   Flex 25K eval 2 / funded 2              17/ 37/ 40/ 40 never  60 paid $  575 fees $ 128
+   MIX 5 × Flex plan                        9/ 35/ 39/ 87 never  13 paid $ 3810 fees $ 899
+   MIX 3 Flex + 1 PRO 5/4 + 1 Phidias 2     9/ 74/ 78/ 96 never   4 paid $ 3964 fees $ 980
+   MIX 3 Flex + 2 Phidias 2                26/ 83/ 87/100 never   0 paid $ 3815 fees $ 940
+== edge kept 0 %  (zero-edge control)
+ 2019-24
+   plan: Flex 50K, funded gap retest 2      0/  6/ 16/ 29 never  64 paid $  362 fees $ 181
+   Phidias 25K pass bonus, 1 MNQ           15/ 38/ 52/ 68 never  31 paid $  549 fees $ 220
+   Phidias 25K, 2 MNQ                      54/ 62/ 63/ 63 never  37 paid $  504 fees $ 216
+   Phidias 25K, 3 MNQ                      59/ 62/ 62/ 62 never  38 paid $  492 fees $ 212
+   Flex 50K funded high-win pair 2          0/  0/  7/ 28 never  58 paid $  299 fees $ 167
+   Flex 50K funded high-win pair 3          0/  3/ 14/ 32 never  52 paid $  434 fees $ 177
+   Flex 50K funded 10:00 wide 2             0/  0/  1/ 16 never  76 paid $  120 fees $ 165
+   Flex 50K funded 10:00 wide 3             0/  1/  9/ 34 never  55 paid $  306 fees $ 181
+   Flex 25K eval 2 / funded 1               0/  0/  4/ 13 never  86 paid $   87 fees $ 128
+   Flex 25K eval 2 / funded 2               1/  8/ 12/ 12 never  88 paid $   98 fees $ 128
+   MIX 5 × Flex plan                        0/  6/ 18/ 42 never  45 paid $ 1788 fees $ 903
+   MIX 3 Flex + 1 PRO 5/4 + 1 Phidias 2     0/ 58/ 66/ 74 never  21 paid $ 1907 fees $1007
+   MIX 3 Flex + 2 Phidias 2                15/ 73/ 79/ 82 never  16 paid $ 2046 fees $ 972
+ 2025-26
+   plan: Flex 50K, funded gap retest 2      3/ 34/ 43/ 43 never  57 paid $  516 fees $ 177
+   Phidias 25K pass bonus, 1 MNQ           34/ 60/ 77/ 86 never  14 paid $  686 fees $ 192
+   Phidias 25K, 2 MNQ                      69/ 71/ 71/ 71 never  29 paid $  571 fees $ 207
+   Phidias 25K, 3 MNQ                      60/ 60/ 60/ 60 never  40 paid $  480 fees $ 213
+   Flex 50K funded high-win pair 2          0/ 11/ 23/ 23 never  77 paid $  207 fees $ 154
+   Flex 50K funded high-win pair 3          0/ 20/ 37/ 54 never  46 paid $  532 fees $ 172
+   Flex 50K funded 10:00 wide 2             0/  0/  0/  0 never 100 paid $    0 fees $ 139
+   Flex 50K funded 10:00 wide 3             0/  0/ 23/ 49 never  51 paid $  445 fees $ 172
+   Flex 25K eval 2 / funded 1               0/ 11/ 20/ 20 never  80 paid $  187 fees $ 124
+   Flex 25K eval 2 / funded 2               9/ 34/ 37/ 37 never  63 paid $  492 fees $ 128
+   MIX 5 × Flex plan                        4/ 35/ 39/ 43 never  57 paid $ 2382 fees $ 883
+   MIX 3 Flex + 1 PRO 5/4 + 1 Phidias 2     4/ 70/ 74/ 74 never  26 paid $ 2843 fees $ 985
+   MIX 3 Flex + 2 Phidias 2                17/ 74/ 78/ 78 never  22 paid $ 2813 fees $ 938

@@ -1,0 +1,29 @@
+{
+ "symbol": "NQ",
+ "confirm": "ES",
+ "to": "2024-12-31",
+ "flat": "15:55",
+ "min_trades": 100,
+ "id": "h100_89_top20_1030",
+ "name": "10:30 price in the top (bottom) 20 % of the RTH range so far: hold long (short) to 15:55 (h100 #89)",
+ "why": "A session that sits at its extreme an hour in is a one-sided auction: the opposite side has not been able to push back, and trend-day participants keep adding into the close. Pre-registered 2026-11-03 (research/preregistered/2026-11-03_h100_vwap_reversal_continuation.md).",
+ "params": {
+  "r": [
+   0.3,
+   0.5
+  ],
+  "stopk": [
+   0.3,
+   0.5
+  ]
+ },
+ "checks": [
+  {
+   "at": "10:30",
+   "when": "!rollwin && (((px - lod) >= 0.8*(hod - lod) && hod - lod >= r*atr) || ((hod - px) >= 0.8*(hod - lod) && hod - lod >= r*atr))",
+   "dir": "((px - lod) >= 0.8*(hod - lod) && hod - lod >= r*atr) - ((hod - px) >= 0.8*(hod - lod) && hod - lod >= r*atr)"
+  }
+ ],
+ "stop": "stopk*atr",
+ "target": "0"
+}

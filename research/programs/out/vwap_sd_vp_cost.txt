@@ -1,0 +1,186 @@
+
+#################### cost scenario MNQ (original): NQ (1.36, 0.5), ES (0.5, 0.25)
+NQ: 123256 cell-events
+ES: 135824 cell-events
+
+========== choosing market NQ (confirmation on ES)
+  in-sample best cells 2011-24 (back-fit view): mean R after cost / n
+    k3.0 fade-reject F2 near PD POC/VAH/VAL 2R           -0.270 R  n 367
+    k2.5 follow-break F1 outside PD value 1R             -0.272 R  n 793
+    k2.0 follow-break F3 LVN today 1R                    -0.277 R  n 2068
+    k3.0 fade-reject F2 near PD POC/VAH/VAL 1R           -0.286 R  n 367
+    k3.0 fade-reject F3 LVN today 2R                     -0.286 R  n 1054
+    k2.0 follow-break F2 near PD POC/VAH/VAL 1R          -0.287 R  n 850
+  worst cell: k2.0 fade-reject F2 near PD POC/VAH/VAL 2R -0.421 R; cells with mean > 0: 0 of 72
+  picks: 2016: aside | 2017: aside | 2018: aside | 2019: aside | 2020: aside | 2021: aside | 2022: aside | 2023: k3.0 follow-break F1 outside PD value 2R | 2024: k3.0 follow-break F1 outside PD value 2R | 2025: k3.0 follow-break F1 outside PD value 2R | 2026: k3.0 follow-break F2 near PD POC/VAH/VAL 2R
+  WALK-FORWARD 2016-26: 95 trades (9/yr) win 34.7% -0.064 R t -0.44 PF 0.91 | 16-20 +nan 21-24 +0.072 25-26 -0.298 | rand-dir 53% | ES confirm -0.116 R (109) | maxDD 1 micro $1304 → FAIL
+
+========== choosing market ES (confirmation on NQ)
+  in-sample best cells 2011-24 (back-fit view): mean R after cost / n
+    k3.0 fade-reject F2 near PD POC/VAH/VAL 2R           -0.316 R  n 462
+    k2.0 follow-break F1 outside PD value 1R             -0.324 R  n 1082
+    k3.0 fade-touch F2 near PD POC/VAH/VAL 2R            -0.326 R  n 845
+    k2.5 follow-break F1 outside PD value 2R             -0.346 R  n 864
+    k2.0 follow-break F3 LVN today 1R                    -0.350 R  n 1993
+    k2.0 follow-break F1 outside PD value 2R             -0.356 R  n 1082
+  worst cell: k3.0 follow-break F2 near PD POC/VAH/VAL 1R -0.521 R; cells with mean > 0: 0 of 72
+  picks: 2016: aside | 2017: aside | 2018: aside | 2019: aside | 2020: aside | 2021: aside | 2022: aside | 2023: aside | 2024: aside | 2025: aside | 2026: aside
+  WALK-FORWARD: too few trades
+
+========== gross (before any cost) mean R per cell, 2011-24 — is there an edge to pay costs from?
+  NQ: best gross cells:
+    k3.0 follow-break F1 outside PD value 2R             +0.083 R ± 0.069  n 436
+    k3.0 fade-reject F2 near PD POC/VAH/VAL 2R           +0.073 R ± 0.075  n 367
+    k3.0 fade-reject F3 LVN today 2R                     +0.063 R ± 0.044  n 1054
+    k3.0 fade-reject F0 none 2R                          +0.062 R ± 0.044  n 1055
+    k3.0 follow-break F1 outside PD value 1R             +0.050 R ± 0.048  n 436
+  NQ: cells with gross mean > 0: 39 of 72; all-touch F0 averages: fade-touch -0.020, fade-reject -0.018, follow-break +0.018
+  ES: best gross cells:
+    k3.0 fade-touch F2 near PD POC/VAH/VAL 2R            +0.126 R ± 0.050  n 845
+    k3.0 fade-reject F2 near PD POC/VAH/VAL 2R           +0.124 R ± 0.067  n 462
+    k2.5 follow-break F1 outside PD value 2R             +0.049 R ± 0.048  n 864
+    k2.5 follow-break F2 near PD POC/VAH/VAL 2R          +0.048 R ± 0.055  n 664
+    k3.0 fade-touch F2 near PD POC/VAH/VAL 1R            +0.035 R ± 0.034  n 845
+  ES: cells with gross mean > 0: 19 of 72; all-touch F0 averages: fade-touch -0.025, fade-reject -0.045, follow-break -0.010
+
+========== holdout check of the one cell positive gross on BOTH markets (chosen on 2011-24): k3 fade near PD POC/VAH/VAL
+  NQ fade-touch  1R 2011-24: n  686 gross +0.004 R ± 0.038 | net (real cost) -0.355 R
+  NQ fade-touch  1R 2025-26: n   64 gross -0.109 R ± 0.124 | net (real cost) -0.186 R
+  NQ fade-touch  2R 2011-24: n  686 gross +0.027 R ± 0.054 | net (real cost) -0.348 R
+  NQ fade-touch  2R 2025-26: n   64 gross +0.202 R ± 0.183 | net (real cost) +0.124 R
+  NQ fade-reject 1R 2011-24: n  367 gross +0.041 R ± 0.052 | net (real cost) -0.286 R
+  NQ fade-reject 1R 2025-26: n   33 gross -0.060 R ± 0.174 | net (real cost) -0.136 R
+  NQ fade-reject 2R 2011-24: n  367 gross +0.073 R ± 0.075 | net (real cost) -0.270 R
+  NQ fade-reject 2R 2025-26: n   33 gross +0.304 R ± 0.259 | net (real cost) +0.226 R
+  ES fade-touch  1R 2011-24: n  845 gross +0.035 R ± 0.034 | net (real cost) -0.392 R
+  ES fade-touch  1R 2025-26: n   80 gross +0.053 R ± 0.112 | net (real cost) -0.137 R
+  ES fade-touch  2R 2011-24: n  845 gross +0.126 R ± 0.050 | net (real cost) -0.326 R
+  ES fade-touch  2R 2025-26: n   80 gross +0.144 R ± 0.163 | net (real cost) -0.057 R
+  ES fade-reject 1R 2011-24: n  462 gross +0.032 R ± 0.047 | net (real cost) -0.385 R
+  ES fade-reject 1R 2025-26: n   46 gross +0.092 R ± 0.148 | net (real cost) -0.104 R
+  ES fade-reject 2R 2011-24: n  462 gross +0.124 R ± 0.067 | net (real cost) -0.316 R
+  ES fade-reject 2R 2025-26: n   46 gross +0.142 R ± 0.214 | net (real cost) -0.069 R
+
+#################### cost scenario NQ_hi (comm 0.25): NQ (0.7, 0.5), ES (0.25, 0.25)
+NQ: 123256 cell-events
+ES: 135824 cell-events
+
+========== choosing market NQ (confirmation on ES)
+  in-sample best cells 2011-24 (back-fit view): mean R after cost / n
+    k3.0 fade-reject F2 near PD POC/VAH/VAL 2R           -0.136 R  n 367
+    k2.5 follow-break F1 outside PD value 1R             -0.142 R  n 793
+    k2.0 follow-break F2 near PD POC/VAH/VAL 1R          -0.149 R  n 850
+    k3.0 fade-reject F3 LVN today 2R                     -0.149 R  n 1054
+    k3.0 follow-break F1 outside PD value 2R             -0.151 R  n 436
+    k3.0 fade-reject F0 none 2R                          -0.151 R  n 1055
+  worst cell: k2.0 fade-reject F2 near PD POC/VAH/VAL 2R -0.283 R; cells with mean > 0: 0 of 72
+  picks: 2016: aside | 2017: aside | 2018: aside | 2019: aside | 2020: aside | 2021: k2.0 follow-break F2 near PD POC/VAH/VAL 1R | 2022: k3.0 follow-break F1 outside PD value 2R | 2023: k3.0 follow-break F1 outside PD value 2R | 2024: k3.0 follow-break F1 outside PD value 2R | 2025: k3.0 follow-break F1 outside PD value 2R | 2026: k3.0 follow-break F2 near PD POC/VAH/VAL 2R
+  WALK-FORWARD 2016-26: 189 trades (18/yr) win 40.2% -0.010 R t -0.10 PF 0.98 | 16-20 +nan 21-24 +0.049 25-26 -0.271 | rand-dir 70% | ES confirm -0.216 R (196) | maxDD 1 micro $1174 → FAIL
+
+========== choosing market ES (confirmation on NQ)
+  in-sample best cells 2011-24 (back-fit view): mean R after cost / n
+    k3.0 fade-reject F2 near PD POC/VAH/VAL 2R           -0.149 R  n 462
+    k3.0 fade-touch F2 near PD POC/VAH/VAL 2R            -0.154 R  n 845
+    k2.0 follow-break F1 outside PD value 1R             -0.180 R  n 1082
+    k2.5 follow-break F1 outside PD value 2R             -0.197 R  n 864
+    k2.0 follow-break F1 outside PD value 2R             -0.212 R  n 1082
+    k2.0 follow-break F3 LVN today 1R                    -0.212 R  n 1993
+  worst cell: k3.0 fade-touch F1 outside PD value 2R -0.345 R; cells with mean > 0: 0 of 72
+  picks: 2016: aside | 2017: aside | 2018: aside | 2019: aside | 2020: aside | 2021: aside | 2022: aside | 2023: aside | 2024: k2.5 fade-reject F1 outside PD value 2R | 2025: k3.0 fade-reject F2 near PD POC/VAH/VAL 2R | 2026: k3.0 fade-reject F2 near PD POC/VAH/VAL 2R
+  WALK-FORWARD 2016-26: 120 trades (11/yr) win 31.7% -0.238 R t -1.86 PF 0.70 | 16-20 +nan 21-24 -0.392 25-26 +0.010 | rand-dir 19% | NQ confirm +0.057 R (90) | maxDD 1 micro $1965 → info
+
+========== gross (before any cost) mean R per cell, 2011-24 — is there an edge to pay costs from?
+  NQ: best gross cells:
+    k3.0 follow-break F1 outside PD value 2R             +0.083 R ± 0.069  n 436
+    k3.0 fade-reject F2 near PD POC/VAH/VAL 2R           +0.073 R ± 0.075  n 367
+    k3.0 fade-reject F3 LVN today 2R                     +0.063 R ± 0.044  n 1054
+    k3.0 fade-reject F0 none 2R                          +0.062 R ± 0.044  n 1055
+    k3.0 follow-break F1 outside PD value 1R             +0.050 R ± 0.048  n 436
+  NQ: cells with gross mean > 0: 39 of 72; all-touch F0 averages: fade-touch -0.020, fade-reject -0.018, follow-break +0.018
+  ES: best gross cells:
+    k3.0 fade-touch F2 near PD POC/VAH/VAL 2R            +0.126 R ± 0.050  n 845
+    k3.0 fade-reject F2 near PD POC/VAH/VAL 2R           +0.124 R ± 0.067  n 462
+    k2.5 follow-break F1 outside PD value 2R             +0.049 R ± 0.048  n 864
+    k2.5 follow-break F2 near PD POC/VAH/VAL 2R          +0.048 R ± 0.055  n 664
+    k3.0 fade-touch F2 near PD POC/VAH/VAL 1R            +0.035 R ± 0.034  n 845
+  ES: cells with gross mean > 0: 19 of 72; all-touch F0 averages: fade-touch -0.025, fade-reject -0.045, follow-break -0.010
+
+========== holdout check of the one cell positive gross on BOTH markets (chosen on 2011-24): k3 fade near PD POC/VAH/VAL
+  NQ fade-touch  1R 2011-24: n  686 gross +0.004 R ± 0.038 | net (real cost) -0.208 R
+  NQ fade-touch  1R 2025-26: n   64 gross -0.109 R ± 0.124 | net (real cost) -0.156 R
+  NQ fade-touch  2R 2011-24: n  686 gross +0.027 R ± 0.054 | net (real cost) -0.201 R
+  NQ fade-touch  2R 2025-26: n   64 gross +0.202 R ± 0.183 | net (real cost) +0.154 R
+  NQ fade-reject 1R 2011-24: n  367 gross +0.041 R ± 0.052 | net (real cost) -0.152 R
+  NQ fade-reject 1R 2025-26: n   33 gross -0.060 R ± 0.174 | net (real cost) -0.106 R
+  NQ fade-reject 2R 2011-24: n  367 gross +0.073 R ± 0.075 | net (real cost) -0.136 R
+  NQ fade-reject 2R 2025-26: n   33 gross +0.304 R ± 0.259 | net (real cost) +0.257 R
+  ES fade-touch  1R 2011-24: n  845 gross +0.035 R ± 0.034 | net (real cost) -0.221 R
+  ES fade-touch  1R 2025-26: n   80 gross +0.053 R ± 0.112 | net (real cost) -0.061 R
+  ES fade-touch  2R 2011-24: n  845 gross +0.126 R ± 0.050 | net (real cost) -0.154 R
+  ES fade-touch  2R 2025-26: n   80 gross +0.144 R ± 0.163 | net (real cost) +0.019 R
+  ES fade-reject 1R 2011-24: n  462 gross +0.032 R ± 0.047 | net (real cost) -0.218 R
+  ES fade-reject 1R 2025-26: n   46 gross +0.092 R ± 0.148 | net (real cost) -0.025 R
+  ES fade-reject 2R 2011-24: n  462 gross +0.124 R ± 0.067 | net (real cost) -0.149 R
+  ES fade-reject 2R 2025-26: n   46 gross +0.142 R ± 0.214 | net (real cost) +0.010 R
+
+#################### cost scenario NQ_lo (comm 0.175): NQ (0.625, 0.5), ES (0.25, 0.25)
+NQ: 123256 cell-events
+ES: 135824 cell-events
+
+========== choosing market NQ (confirmation on ES)
+  in-sample best cells 2011-24 (back-fit view): mean R after cost / n
+    k3.0 fade-reject F2 near PD POC/VAH/VAL 2R           -0.120 R  n 367
+    k2.5 follow-break F1 outside PD value 1R             -0.127 R  n 793
+    k2.0 follow-break F2 near PD POC/VAH/VAL 1R          -0.133 R  n 850
+    k3.0 fade-reject F3 LVN today 2R                     -0.134 R  n 1054
+    k3.0 follow-break F1 outside PD value 2R             -0.134 R  n 436
+    k3.0 fade-reject F0 none 2R                          -0.135 R  n 1055
+  worst cell: k2.0 fade-reject F2 near PD POC/VAH/VAL 2R -0.267 R; cells with mean > 0: 0 of 72
+  picks: 2016: aside | 2017: aside | 2018: aside | 2019: aside | 2020: aside | 2021: k2.0 follow-break F2 near PD POC/VAH/VAL 1R | 2022: k2.5 follow-break F1 outside PD value 1R | 2023: k3.0 follow-break F1 outside PD value 2R | 2024: k3.0 follow-break F1 outside PD value 2R | 2025: k3.0 follow-break F1 outside PD value 2R | 2026: k3.0 follow-break F2 near PD POC/VAH/VAL 2R
+  WALK-FORWARD 2016-26: 221 trades (20/yr) win 42.5% -0.057 R t -0.70 PF 0.91 | 16-20 +nan 21-24 -0.018 25-26 -0.268 | rand-dir 47% | ES confirm -0.174 R (233) | maxDD 1 micro $1283 → FAIL
+
+========== choosing market ES (confirmation on NQ)
+  in-sample best cells 2011-24 (back-fit view): mean R after cost / n
+    k3.0 fade-reject F2 near PD POC/VAH/VAL 2R           -0.149 R  n 462
+    k3.0 fade-touch F2 near PD POC/VAH/VAL 2R            -0.154 R  n 845
+    k2.0 follow-break F1 outside PD value 1R             -0.180 R  n 1082
+    k2.5 follow-break F1 outside PD value 2R             -0.197 R  n 864
+    k2.0 follow-break F1 outside PD value 2R             -0.212 R  n 1082
+    k2.0 follow-break F3 LVN today 1R                    -0.212 R  n 1993
+  worst cell: k3.0 fade-touch F1 outside PD value 2R -0.345 R; cells with mean > 0: 0 of 72
+  picks: 2016: aside | 2017: aside | 2018: aside | 2019: aside | 2020: aside | 2021: aside | 2022: aside | 2023: aside | 2024: k2.5 fade-reject F1 outside PD value 2R | 2025: k3.0 fade-reject F2 near PD POC/VAH/VAL 2R | 2026: k3.0 fade-reject F2 near PD POC/VAH/VAL 2R
+  WALK-FORWARD 2016-26: 120 trades (11/yr) win 31.7% -0.238 R t -1.86 PF 0.70 | 16-20 +nan 21-24 -0.392 25-26 +0.010 | rand-dir 15% | NQ confirm +0.061 R (90) | maxDD 1 micro $1965 → info
+
+========== gross (before any cost) mean R per cell, 2011-24 — is there an edge to pay costs from?
+  NQ: best gross cells:
+    k3.0 follow-break F1 outside PD value 2R             +0.083 R ± 0.069  n 436
+    k3.0 fade-reject F2 near PD POC/VAH/VAL 2R           +0.073 R ± 0.075  n 367
+    k3.0 fade-reject F3 LVN today 2R                     +0.063 R ± 0.044  n 1054
+    k3.0 fade-reject F0 none 2R                          +0.062 R ± 0.044  n 1055
+    k3.0 follow-break F1 outside PD value 1R             +0.050 R ± 0.048  n 436
+  NQ: cells with gross mean > 0: 39 of 72; all-touch F0 averages: fade-touch -0.020, fade-reject -0.018, follow-break +0.018
+  ES: best gross cells:
+    k3.0 fade-touch F2 near PD POC/VAH/VAL 2R            +0.126 R ± 0.050  n 845
+    k3.0 fade-reject F2 near PD POC/VAH/VAL 2R           +0.124 R ± 0.067  n 462
+    k2.5 follow-break F1 outside PD value 2R             +0.049 R ± 0.048  n 864
+    k2.5 follow-break F2 near PD POC/VAH/VAL 2R          +0.048 R ± 0.055  n 664
+    k3.0 fade-touch F2 near PD POC/VAH/VAL 1R            +0.035 R ± 0.034  n 845
+  ES: cells with gross mean > 0: 19 of 72; all-touch F0 averages: fade-touch -0.025, fade-reject -0.045, follow-break -0.010
+
+========== holdout check of the one cell positive gross on BOTH markets (chosen on 2011-24): k3 fade near PD POC/VAH/VAL
+  NQ fade-touch  1R 2011-24: n  686 gross +0.004 R ± 0.038 | net (real cost) -0.192 R
+  NQ fade-touch  1R 2025-26: n   64 gross -0.109 R ± 0.124 | net (real cost) -0.152 R
+  NQ fade-touch  2R 2011-24: n  686 gross +0.027 R ± 0.054 | net (real cost) -0.184 R
+  NQ fade-touch  2R 2025-26: n   64 gross +0.202 R ± 0.183 | net (real cost) +0.158 R
+  NQ fade-reject 1R 2011-24: n  367 gross +0.041 R ± 0.052 | net (real cost) -0.137 R
+  NQ fade-reject 1R 2025-26: n   33 gross -0.060 R ± 0.174 | net (real cost) -0.103 R
+  NQ fade-reject 2R 2011-24: n  367 gross +0.073 R ± 0.075 | net (real cost) -0.120 R
+  NQ fade-reject 2R 2025-26: n   33 gross +0.304 R ± 0.259 | net (real cost) +0.260 R
+  ES fade-touch  1R 2011-24: n  845 gross +0.035 R ± 0.034 | net (real cost) -0.221 R
+  ES fade-touch  1R 2025-26: n   80 gross +0.053 R ± 0.112 | net (real cost) -0.061 R
+  ES fade-touch  2R 2011-24: n  845 gross +0.126 R ± 0.050 | net (real cost) -0.154 R
+  ES fade-touch  2R 2025-26: n   80 gross +0.144 R ± 0.163 | net (real cost) +0.019 R
+  ES fade-reject 1R 2011-24: n  462 gross +0.032 R ± 0.047 | net (real cost) -0.218 R
+  ES fade-reject 1R 2025-26: n   46 gross +0.092 R ± 0.148 | net (real cost) -0.025 R
+  ES fade-reject 2R 2011-24: n  462 gross +0.124 R ± 0.067 | net (real cost) -0.149 R
+  ES fade-reject 2R 2025-26: n   46 gross +0.142 R ± 0.214 | net (real cost) +0.010 R

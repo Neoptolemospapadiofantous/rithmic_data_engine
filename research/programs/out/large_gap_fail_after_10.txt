@@ -1,0 +1,107 @@
+LARGE GAP THAT FAILS AFTER 10:00 → TRADE THE GAP FILL. Periods: 2010-19 | 2020-24 | 2025-26. Cost NQ 0.25 / ES 0.10 pt.
+
+== NQ
+|gap|>=0.50 stop A exit X1             n  562  +0.105 R  t +1.74    +9.0 pts  win 44.3% | +0.03R(n305)  +0.19R(n192)  +0.24R(n65)
+|gap|>=0.50 stop A exit X2             n  562  +0.161 R  t +1.99   +11.7 pts  win 37.2% | +0.04R(n305)  +0.30R(n192)  +0.32R(n65)
+|gap|>=0.50 stop B exit X1             n  562  +0.144 R  t +1.62    +2.0 pts  win 27.9% | +0.12R(n305)  +0.11R(n192)  +0.36R(n65)
+|gap|>=0.50 stop B exit X2             n  562  +0.267 R  t +2.19    +4.4 pts  win 22.8% | +0.24R(n305)  +0.23R(n192)  +0.50R(n65)
+|gap|>=0.30 stop A exit X1             n  896  +0.130 R  t +2.82    +7.0 pts  win 48.9% | +0.06R(n512)  +0.24R(n296)  +0.15R(n88)
+|gap|>=0.30 stop A exit X2             n  896  +0.162 R  t +2.45    +7.5 pts  win 38.1% | +0.10R(n512)  +0.26R(n296)  +0.17R(n88)
+|gap|>=0.30 stop B exit X1             n  896  +0.105 R  t +1.68    +1.6 pts  win 32.5% | +0.07R(n512)  +0.13R(n296)  +0.21R(n88)
+|gap|>=0.30 stop B exit X2             n  896  +0.163 R  t +1.81    +2.1 pts  win 22.9% | +0.16R(n512)  +0.16R(n296)  +0.21R(n88)
+|gap|>=0.75 stop A exit X1             n  261  +0.053 R  t +0.61    +9.7 pts  win 39.8% | -0.01R(n131)  +0.08R(n88)  +0.20R(n42)
+|gap|>=0.75 stop A exit X2             n  261  +0.055 R  t +0.56   +12.9 pts  win 36.4% | -0.07R(n131)  +0.11R(n88)  +0.32R(n42)
+|gap|>=0.75 stop B exit X1             n  261  +0.227 R  t +1.48    +5.9 pts  win 23.8% | +0.13R(n131)  +0.20R(n88)  +0.60R(n42)
+|gap|>=0.75 stop B exit X2             n  261  +0.165 R  t +0.98    +6.7 pts  win 19.9% | +0.02R(n131)  +0.09R(n88)  +0.77R(n42)
+CONTROL |gap|<0.20 stop A exit X1      n  126  -0.055 R  t -0.97    -2.0 pts  win 70.6% | -0.04R(n80)  -0.05R(n37)  -0.23R(n9)
+CONTROL |gap|<0.20 stop A exit X2      n  126  -0.279 R  t -2.78    -5.9 pts  win 31.7% | -0.31R(n80)  -0.21R(n37)  -0.31R(n9)
+CONTROL |gap|<0.20 stop B exit X1      n  126  -0.046 R  t -0.63    -1.7 pts  win 59.5% | -0.04R(n80)  -0.00R(n37)  -0.24R(n9)
+CONTROL |gap|<0.20 stop B exit X2      n  126  -0.406 R  t -2.79    -7.0 pts  win 16.7% | -0.42R(n80)  -0.38R(n37)  -0.41R(n9)
+
+== ES
+|gap|>=0.50 stop A exit X1             n  623  +0.092 R  t +1.38    +1.0 pts  win 42.2% | +0.04R(n366)  +0.18R(n200)  +0.15R(n57)
+|gap|>=0.50 stop A exit X2             n  623  +0.105 R  t +1.25    +1.3 pts  win 36.1% | -0.00R(n366)  +0.22R(n200)  +0.39R(n57)
+|gap|>=0.50 stop B exit X1             n  623  +0.056 R  t +0.71    +0.3 pts  win 27.1% | +0.03R(n366)  +0.05R(n200)  +0.26R(n57)
+|gap|>=0.50 stop B exit X2             n  623  +0.104 R  t +0.97    +0.7 pts  win 21.0% | +0.03R(n366)  +0.09R(n200)  +0.62R(n57)
+|gap|>=0.30 stop A exit X1             n 1029  +0.089 R  t +1.90    +0.8 pts  win 46.7% | +0.06R(n611)  +0.13R(n332)  +0.14R(n86)
+|gap|>=0.30 stop A exit X2             n 1029  +0.080 R  t +1.32    +1.1 pts  win 36.2% | +0.01R(n611)  +0.16R(n332)  +0.27R(n86)
+|gap|>=0.30 stop B exit X1             n 1029  +0.079 R  t +1.43    +0.5 pts  win 33.5% | +0.05R(n611)  +0.07R(n332)  +0.31R(n86)
+|gap|>=0.30 stop B exit X2             n 1029  +0.112 R  t +1.39    +0.8 pts  win 22.8% | +0.06R(n611)  +0.12R(n332)  +0.45R(n86)
+|gap|>=0.75 stop A exit X1             n  281  +0.132 R  t +1.13    +1.4 pts  win 38.4% | +0.04R(n166)  +0.23R(n89)  +0.41R(n26)
+|gap|>=0.75 stop A exit X2             n  281  +0.166 R  t +1.08    +1.8 pts  win 35.2% | -0.05R(n166)  +0.42R(n89)  +0.71R(n26)
+|gap|>=0.75 stop B exit X1             n  281  +0.018 R  t +0.14    +0.5 pts  win 21.7% | -0.10R(n166)  +0.06R(n89)  +0.66R(n26)
+|gap|>=0.75 stop B exit X2             n  281  +0.040 R  t +0.24    +1.0 pts  win 18.5% | -0.26R(n166)  +0.32R(n89)  +0.97R(n26)
+CONTROL |gap|<0.20 stop A exit X1      n  150  +0.105 R  t +1.97    +1.3 pts  win 77.3% | +0.06R(n80)  +0.17R(n53)  +0.13R(n17)
+CONTROL |gap|<0.20 stop A exit X2      n  150  +0.083 R  t +0.52    +1.0 pts  win 35.3% | -0.23R(n80)  +0.27R(n53)  +0.96R(n17)
+CONTROL |gap|<0.20 stop B exit X1      n  150  +0.091 R  t +1.37    +0.6 pts  win 67.3% | +0.05R(n80)  +0.15R(n53)  +0.12R(n17)
+CONTROL |gap|<0.20 stop B exit X2      n  150  -0.116 R  t -0.67    -0.9 pts  win 24.0% | -0.34R(n80)  +0.13R(n53)  +0.20R(n17)
+
+PASS RULE: (1) all periods > 0 and t >= 2: False  (2) beats small-gap control every period: True  (3) ES >= 2 of 3 periods: True
+VERDICT: FAIL
+
+NQ primary trades since 2025:
+  2025-01-13 entry 10:00  +1.56 R  +138.5 pts
+  2025-01-17 entry 10:00  -1.00 R  -121.8 pts
+  2025-01-27 entry 10:00  -1.00 R  -210.2 pts
+  2025-02-12 entry 10:00  +1.20 R  +139.0 pts
+  2025-03-06 entry 10:02  -1.00 R  -87.8 pts
+  2025-03-12 entry 10:00  +0.16 R  +24.2 pts
+  2025-03-31 entry 11:02  +1.48 R  +289.5 pts
+  2025-04-02 entry 10:00  +0.11 R  +27.5 pts
+  2025-04-03 entry 10:00  -1.00 R  -68.2 pts
+  2025-04-04 entry 10:00  -1.00 R  -173.0 pts
+  2025-04-07 entry 10:00  +0.30 R  +196.8 pts
+  2025-04-14 entry 10:00  +1.17 R  +240.2 pts
+  2025-05-01 entry 10:00  -1.00 R  -92.0 pts
+  2025-05-02 entry 10:00  -1.00 R  -57.8 pts
+  2025-05-08 entry 10:00  -1.00 R  -72.2 pts
+  2025-05-12 entry 10:00  -1.00 R  -147.2 pts
+  2025-05-19 entry 10:00  +0.99 R  +151.2 pts
+  2025-05-21 entry 10:00  +0.96 R  +83.5 pts
+  2025-05-23 entry 10:00  +1.37 R  +90.0 pts
+  2025-05-29 entry 10:00  +0.79 R  +136.0 pts
+  2025-06-06 entry 10:28  -1.00 R  -75.0 pts
+  2025-06-13 entry 10:00  -1.00 R  -79.5 pts
+  2025-06-24 entry 10:08  -1.00 R  -62.0 pts
+  2025-06-30 entry 10:00  -1.01 R  -48.8 pts
+  2025-07-15 entry 10:00  +0.35 R  +33.2 pts
+  2025-07-29 entry 10:00  +1.36 R  +92.8 pts
+  2025-07-31 entry 10:00  +2.39 R  +189.0 pts
+  2025-09-03 entry 10:00  -1.01 R  -24.0 pts
+  2025-09-05 entry 10:00  +2.09 R  +159.2 pts
+  2025-09-10 entry 10:00  +1.48 R  +79.2 pts
+  2025-09-25 entry 10:10  +0.24 R  +38.0 pts
+  2025-10-01 entry 10:00  +1.88 R  +112.5 pts
+  2025-10-02 entry 10:00  +0.44 R  +47.8 pts
+  2025-10-06 entry 10:00  -1.01 R  -48.8 pts
+  2025-10-14 entry 10:20  +1.24 R  +276.5 pts
+  2025-10-31 entry 10:00  +0.22 R  +24.0 pts
+  2025-11-03 entry 10:00  +0.15 R  +23.2 pts
+  2025-11-04 entry 10:00  -1.00 R  -209.8 pts
+  2025-11-14 entry 10:00  +0.56 R  +169.2 pts
+  2025-12-18 entry 10:01  -1.01 R  -49.5 pts
+  2025-12-22 entry 10:00  +0.58 R  +38.0 pts
+  2025-12-29 entry 10:00  -1.00 R  -71.0 pts
+  2026-01-02 entry 10:10  +1.90 R  +228.5 pts
+  2026-01-05 entry 10:00  -1.00 R  -76.0 pts
+  2026-01-12 entry 10:00  +0.24 R  +36.8 pts
+  2026-01-15 entry 10:00  +2.14 R  +171.5 pts
+  2026-01-22 entry 10:00  -0.51 R  -87.5 pts
+  2026-01-28 entry 10:01  +1.32 R  +66.5 pts
+  2026-02-11 entry 10:00  +0.56 R  +88.0 pts
+  2026-02-27 entry 10:00  +0.79 R  +84.2 pts
+  2026-03-02 entry 10:00  +0.96 R  +192.5 pts
+  2026-03-06 entry 10:00  -1.00 R  -129.5 pts
+  2026-03-09 entry 10:03  +1.80 R  +228.0 pts
+  2026-09-24 entry 10:00  +1.68 R  +173.5 pts
+  2026-10-07 entry 10:19  +1.54 R  +153.8 pts
+  2026-10-08 entry 10:06  -1.00 R  -89.2 pts
+  2026-10-09 entry 10:00  -0.44 R  -61.8 pts
+  2026-10-13 entry 10:00  -0.12 R  -25.2 pts
+  2026-10-15 entry 10:01  +2.69 R  +410.2 pts
+  2026-10-19 entry 10:00  -1.00 R  -110.0 pts
+  2026-10-22 entry 10:00  -1.00 R  -129.0 pts
+  2026-10-30 entry 10:00  -1.00 R  -181.0 pts
+  2026-11-06 entry 10:28  +0.37 R  +95.0 pts
+  2026-11-11 entry 10:00  -1.00 R  -145.0 pts
+  2026-11-19 entry 10:10  +2.57 R  +466.5 pts

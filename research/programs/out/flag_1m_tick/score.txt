@@ -1,0 +1,21 @@
+1m flags in the MBO period replayed on ticks: 15475 trades on 642 days
+
+1) bar R vs tick ORDER (same 1.5-pt cost): how much the bar sim's same-minute "stop first" rule decides
+   outcome changes win<->loss: 180 of 15475 (1.2 %)
+   mean R  bar -0.243 | tick order -0.221 | real fills+0.20 -0.035
+
+2) per session × side, one position at a time — R_real (real fills, 0.20 commission) | +1 tick stop slippage | target on touch | random-minute control
+   NY     BULL  2.37/day  real +0.036 t +0.8 n 1523 | slip +0.024 t +0.5 n 1523 | touch +0.036 t +0.8 n 1523 | twin +0.167 t +3.5 n 1523 | halves +0.093 t +1.5 n  839 / -0.033 t -0.5 n  684 | win 28%
+   NY     BEAR  2.14/day  real -0.001 t -0.0 n 1372 | slip -0.010 t -0.2 n 1372 | touch -0.001 t -0.0 n 1372 | twin +0.272 t +5.5 n 1372 | halves -0.012 t -0.2 n  731 / +0.012 t +0.2 n  641 | win 27%
+   ASIA   BULL  5.34/day  real -0.016 t -0.6 n 3426 | slip -0.054 t -1.9 n 3426 | touch -0.002 t -0.1 n 3426 | twin -0.067 t -2.3 n 3421 | halves +0.005 t +0.1 n 1911 / -0.044 t -1.0 n 1515 | win 30%
+   ASIA   BEAR  4.26/day  real -0.039 t -1.2 n 2738 | slip -0.073 t -2.3 n 2738 | touch -0.025 t -0.8 n 2738 | twin -0.010 t -0.3 n 2737 | halves -0.025 t -0.6 n 1409 / -0.054 t -1.2 n 1329 | win 30%
+   LONDON BULL  3.93/day  real -0.162 t -5.3 n 2522 | slip -0.191 t -6.1 n 2522 | touch -0.148 t -4.8 n 2522 | twin +0.121 t +3.5 n 2518 | halves -0.125 t -2.9 n 1377 / -0.206 t -4.6 n 1145 | win 26%
+   LONDON BEAR  2.89/day  real -0.023 t -0.6 n 1858 | slip -0.045 t -1.2 n 1858 | touch -0.009 t -0.3 n 1858 | twin +0.193 t +4.8 n 1853 | halves +0.020 t +0.4 n  951 / -0.068 t -1.3 n  907 | win 30%
+
+3) founder rule: first 1 / first 2 trades a day inside the 3-hour window (both sides, one at a time)
+   NY     cap 1: 1.00/day on 100% of days  real +0.056 t +0.8 n  640 | halves +0.047 t +0.5 n  334 / +0.066 t +0.6 n  306 | twin +0.059 t +0.9 n  640 | win 28%
+   NY     cap 2: 1.89/day on 100% of days  real +0.021 t +0.4 n 1215 | halves +0.056 t +0.8 n  638 / -0.017 t -0.2 n  577 | twin +0.153 t +3.0 n 1215 | win 27%
+   ASIA   cap 1: 0.96/day on 96% of days  real +0.066 t +1.0 n  619 | halves +0.049 t +0.5 n  321 / +0.084 t +0.8 n  298 | twin -0.119 t -1.9 n  619 | win 32%
+   ASIA   cap 2: 1.83/day on 96% of days  real -0.023 t -0.5 n 1173 | halves +0.014 t +0.2 n  610 / -0.063 t -0.9 n  563 | twin -0.151 t -3.3 n 1173 | win 29%
+   LONDON cap 1: 0.96/day on 96% of days  real +0.001 t +0.0 n  617 | halves -0.042 t -0.5 n  324 / +0.048 t +0.5 n  293 | twin +0.138 t +2.0 n  616 | win 30%
+   LONDON cap 2: 1.82/day on 96% of days  real -0.036 t -0.8 n 1171 | halves -0.016 t -0.2 n  617 / -0.059 t -0.8 n  554 | twin +0.126 t +2.5 n 1169 | win 29%

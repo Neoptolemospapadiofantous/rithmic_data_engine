@@ -1,0 +1,31 @@
+{
+ "id": "m4_pb_absorb",
+ "name": "Trend-day pullback sold aggressively but held (absorbed) - continue with the trend",
+ "why": "In a trend day, a 15-minute pullback made by aggressive sellers that stays above VWAP was absorbed by passive trend buyers; the sellers who hit bids are offside when the trend resumes. Ledger hypothesis: flag pullbacks with sellers dominating +0.38R vs buyers dominating -0.11R (flag_flow_check) \u2014 never tested as its own rule. Pre-registered 2026-11-02 (research/preregistered/2026-11-02_mass_microstructure.md) before any run.",
+ "params": {
+  "d": [
+   0.03,
+   0.052
+  ],
+  "rr": [
+   0,
+   2
+  ]
+ },
+ "from": "2023-03-01",
+ "train_months": 6,
+ "min_trades": 60,
+ "scan": {
+  "tf": 5,
+  "from": "10:30",
+  "to": "14:00",
+  "when": "1",
+  "dir": "(flow && hod - open >= 0.5*atr && px > vwap && hod - px >= 0.15*atr && hod - px <= 0.5*atr && cl(5,1) < cl(5,4) && dsum(5,3) <= -d*vsum(5,3)) - (flow && open - lod >= 0.5*atr && px < vwap && px - lod >= 0.15*atr && px - lod <= 0.5*atr && cl(5,1) > cl(5,4) && dsum(5,3) >= d*vsum(5,3))"
+ },
+ "stop": "0.35*atr",
+ "target": "rr",
+ "flat": "15:55",
+ "symbol": "NQ",
+ "confirm": "ES",
+ "to": "2024-12-31"
+}

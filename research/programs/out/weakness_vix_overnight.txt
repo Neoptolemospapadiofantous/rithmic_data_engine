@@ -1,0 +1,44 @@
+weakness_vix_overnight.py — research/preregistered/2026-11-23_weakness_vix_overnight.md. Read-only. → out/weakness_vix_overnight.txt
+NQ: 4097 sessions 20100701 → 20261105 · 4006 holds with an 18:00 entry and a 15:55 exit · rolls skipped: 65 · VIX to 20261120
+periods 2010-19 | 2020-24 | 2025-26 · points per trade after cost (0.25 pt NQ, 0.10 pt ES), profit factor, (trades)
+
+1. NQ, hold 18:00 → 15:55 next session
+   every session (drift baseline)            +2.9 pt PF 1.20 (2298) |    +6.4 pt PF 1.09 (1249) |    +2.4 pt PF 1.02 ( 459)   all:  250/yr $    +8/MNQ PF 1.09 years+ 15/17 worst yr $-12,240
+   PRIMARY any weakness AND gate             +8.2 pt PF 1.47 ( 500) |   +30.9 pt PF 1.45 ( 379) |   +91.1 pt PF 1.80 ( 104)   all:   61/yr $   +51/MNQ PF 1.54 years+ 17/17 worst yr $+168
+   any weakness, no gate                     +5.6 pt PF 1.35 ( 810) |   +27.9 pt PF 1.43 ( 487) |   +19.2 pt PF 1.14 ( 172)   all:   92/yr $   +29/MNQ PF 1.32 years+ 15/17 worst yr $-2,596
+   any weakness AND VIX ≥ 20                +17.3 pt PF 2.06 ( 199) |   +35.1 pt PF 1.49 ( 269) |  +177.5 pt PF 3.07 (  52)   all:   32/yr $   +85/MNQ PF 1.83 years+ 14/16 worst yr $-48
+   gate ON, NO weakness                      +2.0 pt PF 1.11 ( 505) |   -14.1 pt PF 0.84 ( 447) |    +4.2 pt PF 1.04 (  97)   all:   65/yr $    -9/MNQ PF 0.92 years+ 11/17 worst yr $-13,332
+   no weakness, no gate                      +1.1 pt PF 1.09 ( 983) |    +2.3 pt PF 1.04 ( 315) |   -13.6 pt PF 0.86 ( 190)   all:   93/yr $    -1/MNQ PF 0.98 years+ 11/17 worst yr $-3,389
+   PRIMARY at 2.5 pt cost (stress)           +6.0 pt PF 1.32 ( 500) |   +28.6 pt PF 1.41 ( 379) |   +88.9 pt PF 1.78 ( 104)   all:   61/yr $   +47/MNQ PF 1.48 years+ 15/17 worst yr $-88
+
+2. NQ day-only form (09:30 open → 15:55 of the next session)
+   any weakness AND VIX ≥ 20                +10.5 pt PF 1.69 ( 199) |   +23.8 pt PF 1.39 ( 269) |  +119.4 pt PF 2.67 (  52)   all:   32/yr $   +57/MNQ PF 1.63 years+ 14/16 worst yr $-128
+   every session                             +0.9 pt PF 1.07 (2298) |    +1.6 pt PF 1.03 (1249) |    -1.4 pt PF 0.98 ( 459)   all:  250/yr $    +2/MNQ PF 1.02 years+ 10/17 worst yr $-7,168
+
+3. ES twin, hold 18:00 → 15:55 ($ column = per MES at $5/pt)
+   every session                             +1.1 pt PF 1.21 (2321) |    +1.7 pt PF 1.11 (1249) |    +1.8 pt PF 1.09 ( 459)   all:  251/yr $    +7/MNQ PF 1.13 years+ 15/17 worst yr $-5,437
+   any weakness AND gate                     +2.4 pt PF 1.36 ( 522) |    +5.5 pt PF 1.31 ( 360) |   +19.3 pt PF 1.90 ( 104)   all:   61/yr $   +27/MNQ PF 1.43 years+ 16/17 worst yr $-1,180
+
+4. PRIMARY since 2026-10-12 (after the rule was written down): 6 trades, total -251.8 pt, mean -42.0 pt, winners 2
+
+5. PERSONAL ACCOUNT — primary rule on MNQ ($2/pt)
+   1 MNQ fixed: total $+50,592 over 983 trades · deepest drawdown from a peak (marked inside trades) $5,134 · worst open loss inside one trade $2,414 (20260608) · worst closed trade $-2,192 · median open loss $110, p90 $595
+   position = 0.5 × account, $25,000 start, compounding
+      2010 → 2026  end $      49,153  growth  +4.2 %/yr  deepest drawdown  4.9 %  worst trade  -2.0 %  worst year  +0.6 %  (397 signals too small to trade)
+      2010-19      end $      35,566  growth  +3.8 %/yr  deepest drawdown  4.9 %  worst trade  -2.0 %  worst year  +0.6 %
+      2020-24      end $      25,000  growth  +0.0 %/yr  deepest drawdown  0.0 %  worst trade  +0.0 %  worst year  +0.0 %  (379 signals too small to trade)
+      2025-26      end $      25,000  growth  +0.0 %/yr  deepest drawdown  0.0 %  worst trade  +0.0 %  worst year  +0.0 %  (104 signals too small to trade)
+   position = 1.0 × account, $25,000 start, compounding
+      2010 → 2026  end $     206,936  growth +13.9 %/yr  deepest drawdown 12.2 %  worst trade  -5.7 %  worst year  +1.5 %
+      2010-19      end $      55,154  growth  +8.8 %/yr  deepest drawdown 12.2 %  worst trade  -3.6 %  worst year  +1.7 %
+      2020-24      end $      49,796  growth +15.0 %/yr  deepest drawdown 10.1 %  worst trade  -2.8 %  worst year  +1.2 %
+      2025-26      end $      25,000  growth  +0.0 %/yr  deepest drawdown  0.0 %  worst trade  +0.0 %  worst year  +0.0 %  (104 signals too small to trade)
+   position = 2.0 × account, $25,000 start, compounding
+      2010 → 2026  end $   2,197,606  growth +31.7 %/yr  deepest drawdown 25.0 %  worst trade -11.7 %  worst year  +1.8 %
+      2010-19      end $     135,142  growth +19.6 %/yr  deepest drawdown 23.6 %  worst trade  -8.1 %  worst year  +1.8 %
+      2020-24      end $     152,836  growth +44.3 %/yr  deepest drawdown 23.2 %  worst trade  -8.2 %  worst year  +1.8 %
+      2025-26      end $      43,952  growth +36.1 %/yr  deepest drawdown 15.7 %  worst trade  -7.9 %  worst year +18.2 %
+   not modelled: broker overnight margin, taxes, fills worse than the 18:00 open; MNQ did not exist before 2019 (what-if)
+
+PASS RULES: 1 net > 0 and PF ≥ 1.2 in each period: yes · 2 above the every-session drift in each period: yes · 3 ES twin net > 0 in each period: yes
+VERDICT: PASS — weakness × VIX overnight book, frozen October rule, hole-filled NQ/ES 2010-07 → 20261105

@@ -1,0 +1,9 @@
+TRADEIFY SELECT 50K EVALUATION ONLY — fixed risk per trade, 60-session cap (40 % best day, ≥ 3 days)
+  BOOK M  $165: pass  26% (≤20 sessions   3%)  fail  31%  open  42%  median  42 sessions  ≈ $  324 fees per pass
+  BOOK M  $250: pass  33% (≤20 sessions  12%)  fail  51%  open  15%  median  26 sessions  ≈ $  255 fees per pass
+  BOOK M  $350: pass  40% (≤20 sessions  19%)  fail  58%  open   2%  median  21 sessions  ≈ $  213 fees per pass
+  BOOK M  $500: pass  31% (≤20 sessions  21%)  fail  68%  open   1%  median  14 sessions  ≈ $  276 fees per pass
+  COMBO   $165: pass  31% (≤20 sessions   5%)  fail  29%  open  40%  median  41 sessions  ≈ $  278 fees per pass
+  COMBO   $250: pass  31% (≤20 sessions  12%)  fail  53%  open  16%  median  26 sessions  ≈ $  274 fees per pass
+  COMBO   $350: pass  31% (≤20 sessions  18%)  fail  61%  open   8%  median  18 sessions  ≈ $  273 fees per pass
+  COMBO   $500: pass  26% (≤20 sessions  18%)  fail  70%  open   4%  median  14 sessions  ≈ $  325 fees per pass

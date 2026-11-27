@@ -1,0 +1,25 @@
+base: 1452 trades; per trade 2010-18 +0.262  2019-22 +0.443  2023-26 +0.341
+
+F6 ES confirms                         2010-18 kept +0.287 (n 232) drop +0.251 (n 524)  2019-22 kept +0.811 (n 126) drop +0.257 (n 248)  2023-26 kept -0.049 (n 115) drop +0.557 (n 207)
+      2019-26 kept − dropped +0.007, p 0.4842, dropped trades total +179.0 R → FAIL
+F7 NQ leads ES                         2010-18 kept +0.156 (n 557) drop +0.558 (n 199)  2019-22 kept +0.427 (n 269) drop +0.486 (n 105)  2023-26 kept +0.461 (n 247) drop -0.056 (n 75)
+      2019-26 kept − dropped +0.183, p 0.3274, dropped trades total +46.8 R → FAIL
+F8 two chart groups agree              2010-18 kept +0.265 (n 197) drop +0.261 (n 559)  2019-22 kept +0.270 (n 82) drop +0.492 (n 292)  2023-26 kept +0.249 (n 83) drop +0.373 (n 239)
+      2019-26 kept − dropped -0.179, p 0.7946, dropped trades total +232.7 R → FAIL
+F9 pole volume ≥ median                2010-18 kept +0.097 (n 212) drop +0.129 (n 212)  2019-22 kept +0.386 (n 72) drop +0.416 (n 120)  2023-26 kept +0.578 (n 111) drop -0.252 (n 96)
+      2019-26 kept − dropped +0.384, p 0.0636, dropped trades total +25.7 R → FAIL
+F10 not 09:58-10:02                     2010-18 kept +0.234 (n 682) drop +0.520 (n 74)  2019-22 kept +0.402 (n 342) drop +0.888 (n 32)  2023-26 kept +0.330 (n 304) drop +0.525 (n 18)
+      2019-26 kept − dropped -0.389, p 0.8220, dropped trades total +37.9 R → FAIL
+F15 not extended (≤ 1 ATR from open)    2010-18 kept +0.277 (n 738) drop -0.345 (n 18)  2019-22 kept +0.393 (n 368) drop +3.514 (n 6)  2023-26 kept +0.316 (n 313) drop +1.190 (n 9)
+      2019-26 kept − dropped -1.762, p 0.9896, dropped trades total +31.8 R → FAIL
+F17 first 15 min agree                  2010-18 kept +0.296 (n 655) drop +0.043 (n 101)  2019-22 kept +0.515 (n 330) drop -0.093 (n 44)  2023-26 kept +0.338 (n 287) drop +0.364 (n 35)
+      2019-26 kept − dropped +0.323, p 0.1678, dropped trades total +8.6 R → FAIL
+F18 yesterday agrees                    2010-18 kept +0.115 (n 384) drop +0.422 (n 370)  2019-22 kept +0.531 (n 192) drop +0.351 (n 182)  2023-26 kept +0.281 (n 159) drop +0.400 (n 163)
+      2019-26 kept − dropped +0.043, p 0.4414, dropped trades total +129.0 R → FAIL
+
+EXITS (same entries; per trade vs plain split)
+E12 split + trail         2010-18 +0.241 (vs split +0.255)  2019-22 +0.438 (vs split +0.565)  2023-26 +0.350 (vs split +0.437)
+      2019-26 diff -0.108, bootstrap p 1.0000 → FAIL
+E13 split + break-even    2010-18 +0.264 (vs split +0.255)  2019-22 +0.549 (vs split +0.565)  2023-26 +0.434 (vs split +0.437)
+      2019-26 diff -0.010, bootstrap p 0.8338 → FAIL
+reference: plain split vs the measured move, per trade 2010-18 -0.007  2019-22 +0.121  2023-26 +0.096

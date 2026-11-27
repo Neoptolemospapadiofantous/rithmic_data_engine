@@ -1,0 +1,17 @@
+1 NQ ($20/pt), $5 a trade a contract. ORB 15 gap side, midpoint stop, hold 15:55; path add = +1 NQ when the 10:00 path rule agrees.
+agree days: 675 of 1694 ORB trades (40%), add filled 634; add mean +13.9 pts vs ORB on non-agree days -6.3, agree days +22.9
+book                                         period        $/yr   max DD    los.mo    worst days/yr
+arm F flags alone (≤2/day)                   2010-19      +3174     4453       46%     -675     132
+                                             2020-26     +18603    13808       35%    -1890     129
+                                             2025-26     +18932     5820       28%    -1890      95
+ORB 15 gap side alone                        2010-19      +4832     8042       46%     -768     106
+                                             2020-26     +18470    21588       41%    -4052     100
+                                             2025-26      +8386    21588       50%    -4052      85
+ORB 15 + path size-up (1→2 NQ)               2010-19      +8626    13422       48%    -1400     106
+                                             2020-26     +38554    36440       36%    -8140     100
+                                             2025-26     +21786    36440       39%    -8140      85
+ORB / flags, first trade owns the day        2010-19      +4583     5208       47%     -768     149
+                                             2020-26     +16933    15770       40%    -4052     146
+                                             2025-26      +9589    15770       39%    -4052     112
+2010-19: ORB pts agree +8.0 (n 403), not -1.1; add +5.0 pts (n 383)
+2020-26: ORB pts agree +45.0 (n 272), not -14.0; add +27.7 pts (n 251)

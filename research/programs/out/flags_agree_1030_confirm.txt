@@ -1,0 +1,9 @@
+flags_agree_1030_confirm.py — research/preregistered/2026-11-22_flags_agree_1030_confirm.md. Read-only. → out/flags_agree_1030_confirm.txt
+flags entered at 10:30 or later · AGREE2 at 10:30 = NQ ≥ 0.25 ATR14 from its open and ES on the same side of its open
+
+   CONFIRM 2010-07 → 2018-04: AGREE2 days +0.07 R (n 104, winners 12 %) · other days +0.79 R (n 307, winners 18 %) · difference -0.72 R (t -1.7) · AGREE2 on 43 % of days, TREND day after AGREE2 32 % vs all 27 %
+   reported 2018-05 → 2019: AGREE2 days +2.64 R (n 24, winners 33 %) · other days +0.57 R (n 58, winners 19 %) · difference +2.07 R (t +1.6) · AGREE2 on 45 % of days, TREND day after AGREE2 29 % vs all 25 %
+   reported 2020-24: AGREE2 days +0.41 R (n 72, winners 10 %) · other days +0.29 R (n 231, winners 12 %) · difference +0.11 R (t +0.2) · AGREE2 on 46 % of days, TREND day after AGREE2 40 % vs all 34 %
+   reported 2025-26: AGREE2 days +0.20 R (n 33, winners 12 %) · other days +0.10 R (n 60, winners 10 %) · difference +0.10 R (t +0.1) · AGREE2 on 52 % of days, TREND day after AGREE2 33 % vs all 26 %
+
+VERDICT: confirmation FAIL (difference -0.72 R, 104 AGREE2 flags; needs ≥ +0.15 R and ≥ 30) → FAIL

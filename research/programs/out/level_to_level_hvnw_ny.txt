@@ -1,0 +1,26 @@
+/home/theone/Desktop/rithmic_engine/research/programs/level_to_level.py:81: RuntimeWarning: All-NaN slice encountered
+  hmax = np.nanmax(swv(hp, 15)[:LEN], axis=1); lmin = np.nanmin(swv(lp, 15)[:LEN], axis=1)
+##### NQ NY
+  NQ NY E1H1: n 3795 (223/yr) win 38% net R -0.267 t -10.97 PF 0.67 | at today's size: -12.8 pts/trade, avg win +68.2, avg loss -63.3 | eras -0.477 / -0.020 / +0.015
+      fake levels net R -0.330 (n 9560); real − fake per session +0.1478 R, p 0.0000
+      by touched level: pd_poc 914 (-0.32R, win 39%), vwap-2 436 (-0.26R, win 39%), vwap-1 414 (-0.24R, win 38%), vwap+1 397 (-0.26R, win 37%), vwap+2 368 (-0.26R, win 38%), vwap 335 (-0.26R, win 38%), pd_val 292 (-0.27R, win 38%), pd_vah 256 (-0.16R, win 41%), onl 219 (-0.17R, win 41%), onh 164 (-0.40R, win 35%)
+  NQ NY E1H2: n 3006 (177/yr) win 27% net R -0.359 t -11.48 PF 0.63 | at today's size: -17.2 pts/trade, avg win +107.7, avg loss -62.8 | eras -0.584 / -0.178 / +0.004
+      fake levels net R -0.263 (n 5625); real − fake per session -0.0886 R, p 0.9990
+      by touched level: hvn0 1181 (-0.33R, win 28%), hvn1 1135 (-0.35R, win 27%), hvn2 482 (-0.38R, win 26%), hvn3 164 (-0.46R, win 24%), hvn4 36 (-0.57R, win 19%), hvn5 6 (-0.09R, win 33%), hvn7 1 (-1.10R, win 0%), hvn6 1 (-1.10R, win 0%)
+  NQ NY E2H1: n 2887 (170/yr) win 40% net R -0.227 t -8.48 PF 0.70 | at today's size: -12.7 pts/trade, avg win +76.7, avg loss -71.5 | eras -0.392 / -0.051 / +0.009
+      fake levels net R -0.262 (n 7621); real − fake per session +0.0901 R, p 0.0003
+      by touched level: pd_poc 639 (-0.34R, win 37%), vwap-1 355 (-0.24R, win 41%), vwap+1 333 (-0.15R, win 41%), vwap 289 (-0.24R, win 39%), vwap-2 279 (-0.21R, win 41%), vwap+2 253 (-0.18R, win 40%), pd_val 232 (-0.29R, win 38%), pd_vah 192 (-0.11R, win 42%), onl 190 (-0.14R, win 42%), onh 125 (-0.14R, win 44%)
+  NQ NY E2H2: n 2471 (145/yr) win 33% net R -0.266 t -8.65 PF 0.68 | at today's size: -15.4 pts/trade, avg win +102.6, avg loss -72.8 | eras -0.430 / -0.139 / -0.016
+      fake levels net R -0.172 (n 4578); real − fake per session -0.0689 R, p 0.9965
+      by touched level: hvn0 950 (-0.24R, win 34%), hvn1 890 (-0.25R, win 33%), hvn2 428 (-0.31R, win 31%), hvn3 163 (-0.34R, win 30%), hvn4 31 (-0.42R, win 26%), hvn5 6 (+0.35R, win 50%), hvn6 2 (-1.21R, win 0%), hvn7 1 (-1.06R, win 0%)
+##### ES NY
+  ES NY E1H1: n 3969 (233/yr) win 37% net R -0.369 t -16.17 PF 0.57 | at today's size: -17.7 pts/trade, avg win +62.7, avg loss -65.3 | eras -0.505 / -0.221 / -0.141
+  ES NY E1H2: n 2634 (155/yr) win 26% net R -0.301 t -8.27 PF 0.69 | at today's size: -14.4 pts/trade, avg win +123.4, avg loss -63.0 | eras -0.400 / -0.250 / -0.171
+  ES NY E2H1: n 2851 (168/yr) win 41% net R -0.244 t -9.20 PF 0.69 | at today's size: -13.2 pts/trade, avg win +73.5, avg loss -72.9 | eras -0.362 / -0.095 / -0.089
+  ES NY E2H2: n 2067 (122/yr) win 33% net R -0.162 t -4.38 PF 0.80 | at today's size: -10.4 pts/trade, avg win +117.8, avg loss -74.1 | eras -0.201 / -0.167 / -0.090
+
+VERDICT NY
+  E1H1: FAIL (eras [np.float64(-0.477), np.float64(-0.02), np.float64(0.015)], t -10.97, PF 0.67, 223/yr, control p 0.0000, ES 2019-26 -0.182)
+  E1H2: FAIL (eras [np.float64(-0.584), np.float64(-0.178), np.float64(0.004)], t -11.48, PF 0.63, 177/yr, control p 0.9990, ES 2019-26 -0.211)
+  E2H1: FAIL (eras [np.float64(-0.392), np.float64(-0.051), np.float64(0.009)], t -8.48, PF 0.70, 170/yr, control p 0.0003, ES 2019-26 -0.092)
+  E2H2: FAIL (eras [np.float64(-0.43), np.float64(-0.139), np.float64(-0.016)], t -8.65, PF 0.68, 145/yr, control p 0.9965, ES 2019-26 -0.128)

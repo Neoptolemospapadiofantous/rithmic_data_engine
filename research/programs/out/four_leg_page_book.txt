@@ -1,0 +1,52 @@
+four_leg_page_book.py — flags + 10:00 momentum + cascade + gap retest vs the current prop book (research/preregistered/2026-11-24_four_leg_page_book.md)
+
+10:00 momentum scale-out: 580 trades, mean +9.59 pts
+gap_or_retest: 1436 trades, mean gross +9.23 pts
+gap_breakout: 1434 trades, mean gross +7.35 pts
+es_gap_or_retest: 1334 trades, mean gross +1.99 pts
+check CURRENT frame S vs abk_corrected_launch.book(): max |closed diff| 0.000000 $, max |worst diff| 0.000000 $
+check CURRENT frame U vs abk_corrected_launch.book(): max |closed diff| 0.000000 $, max |worst diff| 0.000000 $
+daily sd (frame S): CURRENT $1,081 · PAGE4 at m = 1: $1,167
+
+== 1. FRESH STARTS — Lucid Flex 50K, a new trader every 5 sessions, 252 sessions, frame S, $2.50 per micro  ← HEADLINE
+  2010-19 CURRENT flags 3 / weak 1 / cascade 3   n 425 | net$ 5/25/50/75/95:   -1368    -966    +110   +4192  +10770 | P(net>0)  50% | no payout  50% | evals 12.4 | 1st payout med 252 sess
+  2010-19 PAGE4 flags 3 / 10:00 1 / cascade 3 / gap retest 1 n 425 | net$ 5/25/50/75/95:   -1594    -886    +914   +5992  +10220 | P(net>0)  66% | no payout  34% | evals 12.2 | 1st payout med 169 sess
+  2010-19 PAGE4 sensitivity 10:00 and gap retest = 2 n 425 | net$ 5/25/50/75/95:   -1771    -483    +995   +6395  +10220 | P(net>0)  74% | no payout  26% | evals 13.2 | 1st payout med 148 sess
+
+  2020-26 CURRENT flags 3 / weak 1 / cascade 3   n 298 | net$ 5/25/50/75/95:   -1208    -886   +1076   +6455  +10076 | P(net>0)  60% | no payout  40% | evals 10.2 | 1st payout med 212 sess
+  2020-26 PAGE4 flags 3 / 10:00 1 / cascade 3 / gap retest 1 n 298 | net$ 5/25/50/75/95:   -1127    +834   +6516   +8436  +16412 | P(net>0)  82% | no payout  18% | evals 10.4 | 1st payout med 135 sess
+  2020-26 PAGE4 sensitivity 10:00 and gap retest = 2 n 298 | net$ 5/25/50/75/95:   -1059    -624   +6073   +8497  +15570 | P(net>0)  74% | no payout  26% | evals 11.3 | 1st payout med 158 sess
+
+  2024-26 CURRENT flags 3 / weak 1 / cascade 3   n  95 | net$ 5/25/50/75/95:   +1188   +4514   +6395   +9914  +16798 | P(net>0) 100% | no payout   0% | evals  7.8 | 1st payout med 129 sess
+  2024-26 PAGE4 flags 3 / 10:00 1 / cascade 3 / gap retest 1 n  95 | net$ 5/25/50/75/95:    -644   +4514   +6717   +8557  +15689 | P(net>0)  85% | no payout  15% | evals  7.5 | 1st payout med 109 sess
+  2024-26 PAGE4 sensitivity 10:00 and gap retest = 2 n  95 | net$ 5/25/50/75/95:    +488   +6073   +7954   +8195  +17758 | P(net>0)  97% | no payout   3% | evals 11.7 | 1st payout med 93 sess
+
+== 1. FRESH STARTS — Lucid Flex 50K, a new trader every 5 sessions, 252 sessions, frame U, $2.50 per micro
+  2010-19 CURRENT flags 3 / weak 1 / cascade 3   n 425 | net$ 5/25/50/75/95:    -161    -161     -80     -80   +1720 | P(net>0)   7% | no payout  93% | evals  1.5 | 1st payout med >252 sess
+  2010-19 PAGE4 flags 3 / 10:00 1 / cascade 3 / gap retest 1 n 425 | net$ 5/25/50/75/95:    -161    -161     -80     -80     -80 | P(net>0)   4% | no payout  96% | evals  1.5 | 1st payout med >252 sess
+
+  2020-26 CURRENT flags 3 / weak 1 / cascade 3   n 298 | net$ 5/25/50/75/95:    -805    -644   +1236   +8195  +12732 | P(net>0)  53% | no payout  47% | evals  6.7 | 1st payout med 239 sess
+  2020-26 PAGE4 flags 3 / 10:00 1 / cascade 3 / gap retest 1 n 298 | net$ 5/25/50/75/95:    -724    -483   +1156   +7866  +15851 | P(net>0)  65% | no payout  35% | evals  6.4 | 1st payout med 182 sess
+
+  2024-26 CURRENT flags 3 / weak 1 / cascade 3   n  95 | net$ 5/25/50/75/95:    -724   +1236   +6798   +8517   +8678 | P(net>0)  83% | no payout  17% | evals  6.6 | 1st payout med 138 sess
+  2024-26 PAGE4 flags 3 / 10:00 1 / cascade 3 / gap retest 1 n  95 | net$ 5/25/50/75/95:    -483    +633   +1398   +9800  +17417 | P(net>0)  77% | no payout  23% | evals  6.8 | 1st payout med 142 sess
+
+== 2. STEADY STATE — one continuous path per period, frame S (net $ / yr · payouts / yr · evaluations / yr · blown / yr)
+  2010-19 CURRENT flags 3 / weak 1 / cascade 3   net    +1984 · payouts  1.8 · evals 11.6 · blown 11.5
+  2010-19 PAGE4 flags 3 / 10:00 1 / cascade 3 / gap retest 1 net    +3520 · payouts  2.4 · evals 10.4 · blown 10.3
+  2020-26 CURRENT flags 3 / weak 1 / cascade 3   net    +3414 · payouts  2.3 · evals  9.2 · blown  9.1
+  2020-26 PAGE4 flags 3 / 10:00 1 / cascade 3 / gap retest 1 net    +6797 · payouts  4.1 · evals  8.6 · blown  8.5
+  2024-26 CURRENT flags 3 / weak 1 / cascade 3   net    +4964 · payouts  3.2 · evals  9.1 · blown  8.8
+  2024-26 PAGE4 flags 3 / 10:00 1 / cascade 3 / gap retest 1 net    +7034 · payouts  4.2 · evals  7.0 · blown  6.7
+
+== 3. PAIRED BLOCK BOOTSTRAP — 2020-26, frame S, 300 resamples of 20-session blocks, the same days for every book: net $ / yr
+  CURRENT flags 3 / weak 1 / cascade 3   net/yr 5/50/95:    +1030    +4213    +7835
+  PAGE4 flags 3 / 10:00 1 / cascade 3 / gap retest 1 net/yr 5/50/95:    +2157    +5158    +9278 | minus CURRENT 5/50/95:    -2511    +1019    +4392 | better in  69% of resamples
+
+== 4. OWN ACCOUNT — frame U (real dollars), no account rules: net $ / yr · deepest drawdown (intraday worst included) · worst day · losing months
+  2020-26 CURRENT flags 3 / weak 1 / cascade 3   net   +18454 · drawdown    -8489 · worst day   -2173 · losing months  29%
+  2020-26 PAGE4 flags 3 / 10:00 1 / cascade 3 / gap retest 1 net   +19625 · drawdown   -11777 · worst day   -1753 · losing months  28%
+  2024-26 CURRENT flags 3 / weak 1 / cascade 3   net   +26520 · drawdown    -8077 · worst day   -2173 · losing months  26%
+  2024-26 PAGE4 flags 3 / 10:00 1 / cascade 3 / gap retest 1 net   +25327 · drawdown   -11777 · worst day   -1753 · losing months  26%
+
+VERDICT: PAGE4 NO DETECTABLE DIFFERENCE than CURRENT

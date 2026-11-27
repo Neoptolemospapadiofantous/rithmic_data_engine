@@ -1,0 +1,21 @@
+hold_double_size.py — research/preregistered/2026-11-27_hold_double_size.md. The NQ 10:00 hold at 1 / 2 / 3 MNQ in the funded book, on pipeline starts
+
+UNSEEN starts 2020-01-02 → 2021-11-25 (428 starts)
+  BASE 10:00 at 1 MNQ, 1 tick  first cash ≤3 mo  29% · ≤6 mo  89% · never   4% · median  3.7 mo · evaluations 3.9 · 12-month net $+4,922 · below zero 10%
+  BASE 10:00 at 1 MNQ, 2 ticks first cash ≤3 mo  29% · ≤6 mo  89% · never   4% · median  3.8 mo · evaluations 4.2 · 12-month net $+4,656 · below zero 7%
+  DOUBLE 10:00 at 2 MNQ, 1 tick first cash ≤3 mo  46% · ≤6 mo  89% · never   6% · median  3.1 mo · evaluations 3.2 · 12-month net $+5,235 · below zero 6%
+  DOUBLE 10:00 at 2 MNQ, 2 ticks first cash ≤3 mo  41% · ≤6 mo  85% · never   6% · median  3.2 mo · evaluations 3.6 · 12-month net $+4,946 · below zero 10%
+  TRIPLE 10:00 at 3 MNQ, 1 tick first cash ≤3 mo  43% · ≤6 mo  88% · never   4% · median  3.2 mo · evaluations 2.9 · 12-month net $+5,334 · below zero 4%
+  TRIPLE 10:00 at 3 MNQ, 2 ticks first cash ≤3 mo  42% · ≤6 mo  87% · never   4% · median  3.2 mo · evaluations 2.9 · 12-month net $+5,202 · below zero 4%
+
+SEEN starts 2021-11-26 → 2025-11-05 (895 starts)
+  BASE 10:00 at 1 MNQ, 1 tick  first cash ≤3 mo  21% · ≤6 mo  61% · never   2% · median  4.7 mo · evaluations 3.2 · 12-month net $+3,775 · below zero 2%
+  BASE 10:00 at 1 MNQ, 2 ticks first cash ≤3 mo  20% · ≤6 mo  60% · never   3% · median  4.8 mo · evaluations 3.7 · 12-month net $+3,561 · below zero 3%
+  DOUBLE 10:00 at 2 MNQ, 1 tick first cash ≤3 mo  24% · ≤6 mo  66% · never   0% · median  4.6 mo · evaluations 2.7 · 12-month net $+4,120 · below zero 0%
+  DOUBLE 10:00 at 2 MNQ, 2 ticks first cash ≤3 mo  23% · ≤6 mo  66% · never   2% · median  4.5 mo · evaluations 2.8 · 12-month net $+3,819 · below zero 2%
+  TRIPLE 10:00 at 3 MNQ, 1 tick first cash ≤3 mo  19% · ≤6 mo  60% · never   0% · median  5.1 mo · evaluations 2.6 · 12-month net $+4,061 · below zero 0%
+  TRIPLE 10:00 at 3 MNQ, 2 ticks first cash ≤3 mo  18% · ≤6 mo  60% · never   2% · median  5.1 mo · evaluations 2.8 · 12-month net $+3,963 · below zero 2%
+
+checks on the unseen starts: 1 first cash ≤6 mo NO (-0 pts) · 2 net ok ($+312) · 3 losing starts ok (-4 pts) · 4 at 2 ticks NO (-4 pts, $+290)
+
+VERDICT: FAIL — the 10:00 trade at double size is NOT CONFIRMED on the unseen starts

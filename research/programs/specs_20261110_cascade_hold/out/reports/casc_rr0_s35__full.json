@@ -1,0 +1,311 @@
+{
+  "controls": {
+    "claimed": "dir + (time or day)",
+    "day_mean": -19228.975829090705,
+    "day_pct": 1.0,
+    "dir_mean": 1532.2558284950248,
+    "dir_pct": 1.0,
+    "need_pct": 0.95,
+    "real_net": 12037.59375,
+    "seeds": 200,
+    "time_mean": 6183.7661393880835,
+    "time_pct": 0.995
+  },
+  "corr": {},
+  "cost": 1.0,
+  "data": {
+    "from": "2010-07-01",
+    "symbol": "NQ",
+    "to": "2026-11-05"
+  },
+  "gates": [
+    {
+      "gate": "screen",
+      "pass": true,
+      "rule": "best variant with >= min_trades nets > 0 after cost"
+    },
+    {
+      "gate": "walk_forward",
+      "pass": true,
+      "rule": ">= 30 out-of-sample trades, net > 0, PF >= 1.05"
+    },
+    {
+      "gate": "controls",
+      "pass": true,
+      "rule": "beats random direction AND (random time or random day) in >= need_pct of seeds"
+    },
+    {
+      "gate": "robustness",
+      "pass": true,
+      "rule": ">= need of the checks, and the latest era positive"
+    },
+    {
+      "gate": "prop_fit",
+      "pass": true,
+      "rule": "break-even eval fee > prop_fee with payouts > 0"
+    }
+  ],
+  "id": "casc_rr0_s35__full",
+  "name": "Cascade, live triggers, stop 0.35 ATR, no target (hold to 15:55)",
+  "oos": {
+    "avg_pts": 7.52349609375,
+    "gross_pts": 8.523496093750001,
+    "months_positive_pct": 0.4277456647398844,
+    "months_positive_pct_2019": 0.5333333333333333,
+    "n": 1600,
+    "pf": 1.265467386427776,
+    "t": 3.0736413869514716,
+    "trades_per_year": 96.96969696969697,
+    "years": 15,
+    "years_positive": 11
+  },
+  "prop": [
+    {
+      "be_fee": 596.6511363636382,
+      "evals": 22,
+      "mnq": 2,
+      "paid": 13126.32500000004,
+      "passes": 10,
+      "payouts": 26,
+      "years": 13.813492063492063
+    },
+    {
+      "be_fee": 288.14310344827607,
+      "evals": 58,
+      "mnq": 4,
+      "paid": 16712.30000000001,
+      "passes": 17,
+      "payouts": 18,
+      "years": 13.813492063492063
+    },
+    {
+      "be_fee": 152.98499999999996,
+      "evals": 70,
+      "mnq": 6,
+      "paid": 10708.949999999997,
+      "passes": 19,
+      "payouts": 10,
+      "years": 13.813492063492063
+    }
+  ],
+  "quick": false,
+  "robust": {
+    "checks": [
+      {
+        "detail": "+1.84 pts/trade, n 605",
+        "name": "era 2010-18",
+        "ok": true,
+        "ran": true
+      },
+      {
+        "detail": "+7.16 pts/trade, n 464",
+        "name": "era 2019-22",
+        "ok": true,
+        "ran": true
+      },
+      {
+        "detail": "+14.31 pts/trade, n 531",
+        "name": "era 2023-26",
+        "ok": true,
+        "ran": true
+      },
+      {
+        "detail": "+11316 pts total",
+        "name": "cost × 1.5",
+        "ok": true,
+        "ran": true
+      },
+      {
+        "detail": "+10597 pts total, n 1383",
+        "name": "entry 1 bar late",
+        "ok": true,
+        "ran": true
+      },
+      {
+        "detail": "+1280 pts total, n 1249",
+        "name": "confirm on ES",
+        "ok": true,
+        "ran": true
+      },
+      {
+        "detail": "100% of 1",
+        "name": "plateau (variants net > 0)",
+        "ok": true,
+        "ran": true
+      }
+    ],
+    "eras": [
+      {
+        "avg_pts": 1.8422210743801661,
+        "era": "2010-18",
+        "n": 605
+      },
+      {
+        "avg_pts": 7.163092672413793,
+        "era": "2019-22",
+        "n": 464
+      },
+      {
+        "avg_pts": 14.311440677966099,
+        "era": "2023-26",
+        "n": 531
+      }
+    ],
+    "need": 5,
+    "ok": 7,
+    "ran": 7,
+    "recent_ok": true
+  },
+  "screen": {
+    "best": "be=0 k1=0.2 k2=0.35 pr=0 rr=0 stopk=0.35",
+    "best_avg": 5.022890031961646,
+    "best_t": 3.0309662408404736,
+    "plateau": 1.0,
+    "t_needed": 1.959963984540054,
+    "variants": 1
+  },
+  "seconds": 0.356829249,
+  "spec": {
+    "be_r": "be",
+    "checks": [
+      {
+        "at": "09:50",
+        "dir": "sign(px-open)",
+        "when": "abs(px-open) > k1*atr"
+      },
+      {
+        "at": "10:30",
+        "dir": "sign(px-open)",
+        "when": "abs(px-open) > k2*atr"
+      },
+      {
+        "at": "11:00",
+        "dir": "sign(px-open)",
+        "when": "abs(px-open) > k2*atr"
+      },
+      {
+        "at": "11:30",
+        "dir": "sign(px-open)",
+        "when": "abs(px-open) > k2*atr"
+      }
+    ],
+    "confirm": "ES",
+    "flat": "15:55",
+    "id": "casc_rr0_s35__full",
+    "name": "Cascade, live triggers, stop 0.35 ATR, no target (hold to 15:55)",
+    "params": {
+      "be": [
+        0
+      ],
+      "k1": [
+        0.2
+      ],
+      "k2": [
+        0.35
+      ],
+      "pr": [
+        0
+      ],
+      "rr": [
+        0
+      ],
+      "stopk": [
+        0.35
+      ]
+    },
+    "partial_r": "pr",
+    "stop": "stopk*atr",
+    "target": "rr",
+    "why": "Same institutional open flow as strong_open; on days the open is quiet the flow often starts later in the morning (European close, delayed program orders), so re-checking at 10:30-11:30 catches it. Pre-registered 2026-10-16 (research/preregistered/2026-10-16_mega_grid.md). No-target test preregistered 2026-11-10 (research/preregistered/2026-11-10_cascade_no_target.md)."
+  },
+  "spec_path": "research/programs/specs_20261110_cascade_hold/casc_rr0_s35.json",
+  "stage_reached": 5,
+  "verdict": "PASS",
+  "walk": {
+    "blind_net": 12649.468750000004,
+    "by_year": [
+      {
+        "n": 76,
+        "net_pts": 52.14375000000003,
+        "year": 2012
+      },
+      {
+        "n": 94,
+        "net_pts": -111.96875,
+        "year": 2013
+      },
+      {
+        "n": 120,
+        "net_pts": -143.03124999999997,
+        "year": 2014
+      },
+      {
+        "n": 18,
+        "net_pts": -100.47499999999998,
+        "year": 2015
+      },
+      {
+        "n": 24,
+        "net_pts": 76.57500000000002,
+        "year": 2016
+      },
+      {
+        "n": 123,
+        "net_pts": 102.96875000000004,
+        "year": 2017
+      },
+      {
+        "n": 150,
+        "net_pts": 1238.3312500000006,
+        "year": 2018
+      },
+      {
+        "n": 161,
+        "net_pts": 237.78750000000016,
+        "year": 2019
+      },
+      {
+        "n": 47,
+        "net_pts": -1040.1,
+        "year": 2020
+      },
+      {
+        "n": 88,
+        "net_pts": 1128.06875,
+        "year": 2021
+      },
+      {
+        "n": 168,
+        "net_pts": 2997.9187500000003,
+        "year": 2022
+      },
+      {
+        "n": 156,
+        "net_pts": 958.0187500000001,
+        "year": 2023
+      },
+      {
+        "n": 160,
+        "net_pts": 2737.1250000000005,
+        "year": 2024
+      },
+      {
+        "n": 158,
+        "net_pts": 2558.9000000000005,
+        "year": 2025
+      },
+      {
+        "n": 57,
+        "net_pts": 1345.3312500000002,
+        "year": 2026
+      }
+    ],
+    "hindsight_net": 12649.468750000004,
+    "months_positive": 74,
+    "months_tested": 185,
+    "months_traded": 127,
+    "oos_net": 12037.593750000004,
+    "train_months": 12,
+    "win": 0.4325
+  }
+}

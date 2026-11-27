@@ -1,0 +1,33 @@
+{
+ "symbol": "NQ",
+ "confirm": "ES",
+ "cost": {
+  "NQ": 0.91,
+  "ES": 0.36
+ },
+ "to": "2024-12-31",
+ "max_trades": 1,
+ "flat": "15:55",
+ "stop": "0",
+ "target": "0",
+ "claims": [
+  "dir",
+  "day"
+ ],
+ "id": "mhold_y10",
+ "name": "against yesterday's 10-year move",
+ "why": "duration repricing of growth stocks",
+ "params": {
+  "k": [
+   5,
+   8
+  ]
+ },
+ "checks": [
+  {
+   "at": "09:30",
+   "when": "abs(y10c) >= k",
+   "dir": "-sign(y10c)"
+  }
+ ]
+}

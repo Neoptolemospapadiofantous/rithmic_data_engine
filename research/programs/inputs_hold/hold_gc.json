@@ -1,0 +1,35 @@
+{
+ "id": "hold_gc",
+ "name": "10:00 hold on GC",
+ "why": "Pre-registered 2026-11-12 (research/preregistered/2026-11-12_vol_sizing_breadth_rty_caps.md X).",
+ "checks": [
+  {
+   "at": "10:00",
+   "when": "!rollwin && ((er(1,45) >= 0.3) * sign(cl(1,1) - cl(1,46)) * ((cl(1,1) - cl(1,46)) * (px - vwap) > 0) * ((cl(1,1) - cl(1,46)) * (px - open) > 0)) != 0",
+   "dir": "((er(1,45) >= 0.3) * sign(cl(1,1) - cl(1,46)) * ((cl(1,1) - cl(1,46)) * (px - vwap) > 0) * ((cl(1,1) - cl(1,46)) * (px - open) > 0))"
+  }
+ ],
+ "symbol": "GC",
+ "confirm": "ES",
+ "params": {
+  "s": [
+   0.15,
+   0.25
+  ],
+  "b": [
+   0,
+   1
+  ]
+ },
+ "stop": "s*atr",
+ "target": "50",
+ "flat": "15:55",
+ "max_trades": 1,
+ "min_trades": 100,
+ "control_pct": 0.99,
+ "control_seeds": 400,
+ "be_r": "b",
+ "cost": {
+  "GC": 0.1
+ }
+}

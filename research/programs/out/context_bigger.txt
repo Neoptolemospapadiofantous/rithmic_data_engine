@@ -1,0 +1,21 @@
+pts per MNQ trade at today size, cost 1.36 (+0.5 on stops); 2011-24 | holdout 2025-26
+
+gap_or_retest: 1352 trades
+  agrees with 20-session trend                                             take  547 +12.86 PF 1.27 | skip  673 +19.47 PF 1.40 | diff  -6.61 ±  7.11 keep  45% | holdout diff -12.66 (take 56 PF 0.93) fail
+  not chasing: skip longs in top third / shorts in bottom third of last week take  595 +16.26 PF 1.33 | skip  625 +16.73 PF 1.37 | diff  -0.47 ±  7.13 keep  49% | holdout diff  -6.46 (take 61 PF 1.01) fail
+
+pdm_gap: 495 trades
+  agrees with 20-session trend                                             take  198 +21.37 PF 1.61 | skip  246 +20.18 PF 1.57 | diff  +1.19 ±  9.49 keep  45% | holdout diff  +2.23 (take 22 PF 1.00) fail
+  not chasing: skip longs in top third / shorts in bottom third of last week take  206 +25.66 PF 1.72 | skip  238 +16.43 PF 1.47 | diff  +9.23 ±  9.50 keep  46% | holdout diff +20.55 (take 21 PF 1.24) fail
+
+pdm_mom: 362 trades
+  agrees with 20-session trend                                             take  136 +16.01 PF 1.41 | skip  173 +15.97 PF 1.38 | diff  +0.04 ± 11.92 keep  44% | holdout diff -33.17 (take 18 PF 1.58) fail
+  not chasing: skip longs in top third / shorts in bottom third of last week take  168 +15.94 PF 1.37 | skip  141 +16.04 PF 1.43 | diff  -0.10 ± 11.83 keep  54% | holdout diff  -2.79 (take 35 PF 2.21) fail
+
+m1_10am_all: 417 trades
+  agrees with 20-session trend                                             take  159 +26.27 PF 1.58 | skip  208 +21.59 PF 1.43 | diff  +4.68 ± 13.83 keep  43% | holdout diff -30.34 (take 16 PF 1.57) fail
+  not chasing: skip longs in top third / shorts in bottom third of last week take  209 +18.63 PF 1.36 | skip  158 +30.21 PF 1.71 | diff -11.58 ± 13.80 keep  57% | holdout diff +17.64 (take 33 PF 2.46) fail
+
+hw_gap_or_retest_rr075_s1: 1005 trades
+  agrees with 20-session trend                                             take  389  +6.21 PF 1.17 | skip  484 +11.00 PF 1.32 | diff  -4.79 ±  5.70 keep  45% | holdout diff +28.32 (take 56 PF 1.74) fail
+  not chasing: skip longs in top third / shorts in bottom third of last week take  434  +8.94 PF 1.25 | skip  439  +8.80 PF 1.25 | diff  +0.14 ±  5.66 keep  50% | holdout diff -25.75 (take 61 PF 0.82) fail

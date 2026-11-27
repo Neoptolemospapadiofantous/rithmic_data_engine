@@ -1,0 +1,28 @@
+{
+ "id": "h100_30_week_open",
+ "name": "H100 #30: Monday \u2014 trade the side of the week's open (Sunday 18:00) when VWAP agrees",
+ "why": "Funds that rebalance on Monday chase the direction the week opened in; price on one side of both the week's open and VWAP shows who is in control for the session. Pre-registered 2026-11-03 (research/preregistered/2026-11-03_h100_session_levels.md).",
+ "symbol": "NQ",
+ "confirm": "ES",
+ "to": "2024-12-31",
+ "flat": "15:55",
+ "params": {
+  "et": [
+   571,
+   600
+  ],
+  "rr": [
+   2,
+   0
+  ]
+ },
+ "scan": {
+  "tf": 1,
+  "from": "09:31",
+  "to": "10:00",
+  "when": "dow == 1 && t == et && ((px > at(18,0) && px > vwap) || (px < at(18,0) && px < vwap))",
+  "dir": "(px > at(18,0) && px > vwap) - (px < at(18,0) && px < vwap)"
+ },
+ "stop": "0.35 * atr",
+ "target": "rr"
+}

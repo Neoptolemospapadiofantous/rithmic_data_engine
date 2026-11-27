@@ -1,0 +1,16 @@
+m10_stop_placement.py — 2026-11-19, research/preregistered/2026-11-19_m10_stop_placement.md. Read-only. Output out/m10_stop_placement.txt.
+559 signal days (2010-19 318, 2020-24 182, 2025-26 59); net R per SIGNAL DAY at equal dollar risk (unfilled = 0), cost 0.25 pt per contract
+
+entry, stop                               2010-19  2020-24  2025-26   t vs B0   verdict   stop pts   days>0 %   worst losing run   best day R   total R 20-26 (without best day)
+B0 market, 0.15 ATR                        +0.212   +0.571   +0.363                         35.9       67            3            5.9       +125 (+119)
+B1 market, 0.10 ATR                        +0.089   +0.627   +0.151    -0.13    FAIL       24.0       65            4            8.1       +123 (+115)
+B2 market, 0.05 ATR                        +0.113   +0.554   +0.117    -0.54    FAIL       12.0       59            5           15.7       +108 (+92)
+B3 market, beyond EMA 20                   +0.172   +0.712   +0.261    +0.72    FAIL       28.6       64            4           24.5       +145 (+120)
+B4 market, beyond VWAP                     +0.198   +0.447   +0.290    -1.84    FAIL       53.0       64            5            7.4        +98 (+91)
+B5 EMA 9 limit, 0.10 ATR                   +0.123   +0.576   +0.302    -0.13    FAIL       24.0       63            4            8.3       +123 (+114)
+B6 EMA 9 limit, 0.05 ATR                   +0.078   +0.646   +0.305    +0.30    FAIL       12.0       61            4           16.1       +136 (+120)
+B7 EMA 9 limit, beyond EMA 20              +0.102   +0.699   +0.240    +0.52    FAIL       21.0       61            4           24.5       +141 (+117)
+B8 EMA 9 limit, beyond VWAP                +0.121   +0.461   +0.263    -1.55    FAIL       47.3       62            6            7.4        +99 (+92)
+B9 EMA 9 limit, beyond 5-min extreme       +0.099   +0.752   +0.010    +0.36    FAIL       12.7       59            5           13.5       +137 (+124)
+B10 EMA 20 limit, beyond VWAP              +0.081   +0.314   +0.328    -2.10    FAIL       38.1       53            6            8.4        +77 (+68)
+B11 VWAP+1SD limit, beyond VWAP            +0.074   +0.427   +0.276    -1.65    FAIL       41.7       60            6            7.4        +94 (+87)

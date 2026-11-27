@@ -1,0 +1,19 @@
+FIRST-5-MIN VOLUME / MESFIN CLASSIFIER ON THE LARGE-GAP-FAIL LEAD. Periods 2010-19 | 2020-24 | 2025-26.
+
+== NQ  lead trades with features: 554
+all                         +0.02R(n297)  +0.19R(n192)  +0.24R(n65)
+1. high first-5m volume     +0.05R(n166)  +0.21R(n86)  +0.38R(n37)
+   the rest                 -0.02R(n131)  +0.17R(n106)  +0.05R(n28)
+2. high volume + high move  +0.08R(n54)  +0.36R(n37)  -0.16R(n14)
+   the rest                 +0.01R(n243)  +0.15R(n155)  +0.35R(n51)
+   2026-11-19: high volume False (V 0.90), high move False
+
+== ES  lead trades with features: 611
+all                         +0.03R(n354)  +0.18R(n200)  +0.15R(n57)
+1. high first-5m volume     -0.04R(n181)  +0.31R(n95)  +0.34R(n30)
+   the rest                 +0.09R(n173)  +0.07R(n105)  -0.07R(n27)
+2. high volume + high move  +0.00R(n46)  +0.24R(n38)  +0.18R(n15)
+   the rest                 +0.03R(n308)  +0.17R(n162)  +0.13R(n42)
+
+PASS RULE: NQ high-V > 0, beats the rest by >= 0.10 R, n >= 20, every period: False   ES better in >= 2 of 3: True
+VERDICT: FAIL

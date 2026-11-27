@@ -1,0 +1,49 @@
+flagimp_days — which-days filters for the 1m gap-side wick flag (arm D, wf_tfs "1", 09:45-11:00 registrations)
+pre-registration research/preregistered/2026-11-08_flagimp_days.md; 1 NQ, cost 0.25 pts/trade; trade side == gap side on 100.0%
+frozen discovery thresholds: ONR/ATR top tercile ≥ 0.724; OR15/ATR bottom tercile ≤ 0.263
+skip share of all sessions disc/conf: V1 33%/38%, V2 27%/24%, V3 48%/50%, V4 14%/13%, V5 33%/33%
+
+BASE disc 2010-07..2019-12:  567 tr  win 17.1%  $     8115  R/tr +0.153  $/yr     854  control $    1675
+BASE conf 2020-01..2026-11:  418 tr  win 17.2%  $    49265  R/tr +0.440  $/yr    7192  control $   12585
+
+V1 skip wide overnight range (top tercile ONR/ATR)
+  disc 2010-07..2019-12: kept  362 tr  win 17.7%  $     5095  R/tr +0.175  $/yr     536 | skipped  205 tr  win 16.1%  $     3020  R/tr +0.113
+      Δ vs base $   -3020 (  -318/yr)  t -0.86 | control Δ $    -782 t -0.35
+  conf 2020-01..2026-11: kept  255 tr  win 19.2%  $    36185  R/tr +0.623  $/yr    5282 | skipped  163 tr  win 14.1%  $    13080  R/tr +0.154
+      Δ vs base $  -13080 ( -1909/yr)  t -0.90 | control Δ $   +4990 t +0.63
+
+V2 skip gap half-filled by 09:45
+  disc 2010-07..2019-12: kept  553 tr  win 17.4%  $     8675  R/tr +0.170  $/yr     913 | skipped   14 tr  win  7.1%  $     -560  R/tr -0.530
+      Δ vs base $    +560 (   +59/yr)  t +1.37 | control Δ $    +552 t +1.61
+  conf 2020-01..2026-11: kept  414 tr  win 17.1%  $    48070  R/tr +0.428  $/yr    7018 | skipped    4 tr  win 25.0%  $     1195  R/tr +1.664
+      Δ vs base $   -1195 (  -174/yr)  t -0.56 | control Δ $     -65 t -0.06
+
+V3 skip prior IBS against the gap
+  disc 2010-07..2019-12: kept  279 tr  win 17.6%  $     5635  R/tr +0.158  $/yr     593 | skipped  288 tr  win 16.7%  $     2480  R/tr +0.147
+      Δ vs base $   -2480 (  -261/yr)  t -0.76 | control Δ $    -545 t -0.25
+  conf 2020-01..2026-11: kept  226 tr  win 16.8%  $    28770  R/tr +0.472  $/yr    4200 | skipped  192 tr  win 17.7%  $    20495  R/tr +0.403
+      Δ vs base $  -20495 ( -2992/yr)  t -1.54 | control Δ $   -3185 t -0.42
+
+V4 skip after a big day (prior range > 1.5 ATR)
+  disc 2010-07..2019-12: kept  490 tr  win 16.7%  $     4845  R/tr +0.100  $/yr     510 | skipped   77 tr  win 19.5%  $     3270  R/tr +0.485
+      Δ vs base $   -3270 (  -344/yr)  t -1.33 | control Δ $   -2000 t -1.21
+  conf 2020-01..2026-11: kept  369 tr  win 17.6%  $    48480  R/tr +0.496  $/yr    7077 | skipped   49 tr  win 14.3%  $      785  R/tr +0.017
+      Δ vs base $    -785 (  -115/yr)  t -0.12 | control Δ $    +990 t +0.24
+
+V5 skip quiet open (bottom tercile OR15/ATR)
+  disc 2010-07..2019-12: kept  400 tr  win 18.0%  $     7490  R/tr +0.252  $/yr     788 | skipped  167 tr  win 15.0%  $      625  R/tr -0.085
+      Δ vs base $    -625 (   -66/yr)  t -0.30 | control Δ $    -740 t -0.54
+  conf 2020-01..2026-11: kept  293 tr  win 18.4%  $    41335  R/tr +0.568  $/yr    6034 | skipped  125 tr  win 14.4%  $     7930  R/tr +0.140
+      Δ vs base $   -7930 ( -1158/yr)  t -0.85 | control Δ $   +1105 t +0.21
+
+VERDICTS (pass = Δ>0 both periods AND (conf t ≥ 2 OR Holm p < 0.05) AND conf control Δ < ½ real Δ)
+  V1 skip wide overnight range (top tercile ONR/ATR): disc Δ $-3020 (t -0.86), conf Δ $-13080 (t -0.90, Holm p 1.000), conf control Δ $+4990 → FAIL
+  V2 skip gap half-filled by 09:45: disc Δ $+560 (t +1.37), conf Δ $-1195 (t -0.56, Holm p 1.000), conf control Δ $-65 → FAIL
+  V3 skip prior IBS against the gap: disc Δ $-2480 (t -0.76), conf Δ $-20495 (t -1.54, Holm p 1.000), conf control Δ $-3185 → FAIL
+  V4 skip after a big day (prior range > 1.5 ATR): disc Δ $-3270 (t -1.33), conf Δ $-785 (t -0.12, Holm p 1.000), conf control Δ $+990 → FAIL
+  V5 skip quiet open (bottom tercile OR15/ATR): disc Δ $-625 (t -0.30), conf Δ $-7930 (t -0.85, Holm p 1.000), conf control Δ $+1105 → FAIL
+
+EXPLORATORY (not pre-registered, after the verdicts): years (of 17, 2010-2026) where kept flags beat skipped flags on net R/trade:
+V1 9, V2 8, V3 9, V4 8, V5 14. Baseline check: 2015-2026 = 719 trades, 17.7% win, $56,550 on 1 NQ (task baseline 717 / $56.7k).
+V5 (quiet open) and V1 (wide overnight) lower R/trade in both periods but the skipped flags still net positive, so skipping
+lowers $/yr — a possible SIZING lead (smaller size on quiet-open days), untested; would need its own pre-registration.

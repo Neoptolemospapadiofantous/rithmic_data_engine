@@ -1,0 +1,18 @@
+sessions 3800; flag-days: all 964, 1-2 m 891, 3-5 m 514
+
+=== VOLA: threshold (2010-18 median) 0.963; mapping chosen on 2010-18: high → 1-2 m, low → 3-5 m (+0.0742 vs +0.0595 R/day)
+  2010-18: RULE +0.0742  ALL +0.0851  ALWAYS 1-2 +0.0624  ALWAYS 3-5 +0.0713  R/session  (n 2029)
+  2019-26: RULE +0.1145  ALL +0.1408  ALWAYS 1-2 +0.1388  ALWAYS 3-5 +0.0717  R/session  (n 1771)
+  2019-22: RULE +0.1050  ALL +0.1541  ALWAYS 1-2 +0.1413  ALWAYS 3-5 +0.0993  R/session  (n 983)
+  2023-26: RULE +0.1265  ALL +0.1241  ALWAYS 1-2 +0.1356  ALWAYS 3-5 +0.0373  R/session  (n 788)
+  RANDOM chart group per day (5,000): rule beats it with p = 0.3234  →  FAIL
+  descriptive, by tercile of the feature (2010-26 R/session): low: 1-2 m +0.085 · 3-5 m +0.059 · all +0.096 | mid: 1-2 m +0.019 · 3-5 m +0.046 · all +0.005 | high: 1-2 m +0.192 · 3-5 m +0.111 · all +0.234
+
+=== VOLU: threshold (2010-18 median) 1.007; mapping chosen on 2010-18: high → 3-5 m, low → 1-2 m (+0.0773 vs +0.0563 R/day)
+  2010-18: RULE +0.0773  ALL +0.0851  ALWAYS 1-2 +0.0624  ALWAYS 3-5 +0.0713  R/session  (n 2029)
+  2019-26: RULE +0.1152  ALL +0.1408  ALWAYS 1-2 +0.1388  ALWAYS 3-5 +0.0717  R/session  (n 1771)
+  2019-22: RULE +0.1484  ALL +0.1541  ALWAYS 1-2 +0.1413  ALWAYS 3-5 +0.0993  R/session  (n 983)
+  2023-26: RULE +0.0738  ALL +0.1241  ALWAYS 1-2 +0.1356  ALWAYS 3-5 +0.0373  R/session  (n 788)
+  RANDOM chart group per day (5,000): rule beats it with p = 0.3290  →  FAIL
+  descriptive, by tercile of the feature (2010-26 R/session): low: 1-2 m +0.097 · 3-5 m +0.030 · all +0.091 | mid: 1-2 m +0.065 · 3-5 m +0.094 · all +0.096 | high: 1-2 m +0.135 · 3-5 m +0.091 · all +0.148
+

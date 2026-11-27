@@ -1,0 +1,22 @@
+GAP-RETEST SPLITS (R per trade)
+1a ES gap same sign as NQ gap                        | 2011-24: kept +0.136 R (n 1156) vs removed +0.014 (n 64) | 2025-26: kept +0.031 R (n 130) vs removed +0.490 (n 2) → fail
+1b broad gap (|NQ−ES excess| < 0.1 ATR)              | 2011-24: kept +0.088 R (n 617) vs removed +0.172 (n 603) | 2025-26: kept +0.203 R (n 77) vs removed -0.193 (n 55) → fail
+1c tech-specific gap (excess >= 0.1 ATR, NQ side)    | 2011-24: kept +0.129 R (n 280) vs removed +0.129 (n 940) | 2025-26: kept -0.210 R (n 32) vs removed +0.117 (n 100) → fail
+2  overnight volume ratio >= 1                       | 2011-24: kept +0.108 R (n 662) vs removed +0.154 (n 558) | 2025-26: kept +0.053 R (n 70) vs removed +0.021 (n 62) → fail
+2b overnight volume ratio >= 1.3                     | 2011-24: kept +0.154 R (n 346) vs removed +0.119 (n 874) | 2025-26: kept +0.023 R (n 37) vs removed +0.044 (n 95) → fail
+3a not a CPI/PPI/NFP/FOMC day                        | 2011-24: kept +0.128 R (n 1023) vs removed +0.135 (n 197) | 2025-26: kept +0.055 R (n 111) vs removed -0.050 (n 21) → fail
+3b not a big-tech earnings reaction day              | 2011-24: kept +0.113 R (n 1086) vs removed +0.262 (n 134) | 2025-26: kept +0.122 R (n 117) vs removed -0.620 (n 15) → fail
+3c neither                                           | 2011-24: kept +0.114 R (n 929) vs removed +0.177 (n 291) | 2025-26: kept +0.105 R (n 102) vs removed -0.191 (n 30) → fail
+4  partial exit half@1R, 2011-24: base win 48 % +9.03 pts | half-at-1R win 50 % +6.99 pts (n 1220)
+4  partial exit half@1R, 2025-26: base win 43 % +6.47 pts | half-at-1R win 45 % +7.62 pts (n 132)
+
+ACCOUNT SIM (fixed eval 4/leg top3, funded 1/leg)
+lever                                              | 2019-24                                            | 2025-26
+baseline                                           | <=2mo  17 <=3mo  34 | gone  26 | EV $ -42          | <=2mo  30 <=3mo  50 | gone  42 | EV $+167
+1a ES-agree gate on the gap retest                 | <=2mo  17 <=3mo  34 | gone  27 | EV $ -39          | <=2mo  30 <=3mo  50 | gone  40 | EV $+167
+3  skip release + earnings days (gap retest)       | <=2mo  13 <=3mo  28 | gone  29 | EV $ -80          | <=2mo  26 <=3mo  46 | gone  40 | EV $+167
+4  partial exit half@1R on the gap retest          | <=2mo  15 <=3mo  31 | gone  28 | EV $ -57          | <=2mo  30 <=3mo  40 | gone  44 | EV $ +62
+5  per-leg equity-curve gate N=60                  | <=2mo  12 <=3mo  27 | gone  20 | EV $ -53          | <=2mo   6 <=3mo  24 | gone  58 | EV $-125
+6  ES gap retest 1 MES on NQ-idle days, funded only | <=2mo  16 <=3mo  32 | gone  26 | EV $ -58          | <=2mo  30 <=3mo  50 | gone  42 | EV $+166
+6b … both phases, 2 MES in eval                    | <=2mo  17 <=3mo  31 | gone  28 | EV $ -67          | <=2mo  30 <=3mo  50 | gone  42 | EV $+169
+1a + 3 together                                    | <=2mo  14 <=3mo  29 | gone  29 | EV $ -78          | <=2mo  26 <=3mo  46 | gone  36 | EV $+171

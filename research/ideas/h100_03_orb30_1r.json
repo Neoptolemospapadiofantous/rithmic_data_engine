@@ -1,0 +1,25 @@
+{
+ "id": "h100_03_orb30_1r",
+ "name": "ORB 30: first 1m close beyond the range, stop opposite side, 1R",
+ "why": "The opening range is where overnight and opening-auction orders settle; a close beyond it means one side's resting orders are used up and the stops parked beyond the range add fuel in the break's direction. Pasted hypothesis list 2026-11-03, pre-registered research/preregistered/2026-11-03_h100_opening_range.md (H3).",
+ "symbol": "NQ",
+ "confirm": "ES",
+ "to": "2024-12-31",
+ "params": {
+  "k": [
+   1
+  ]
+ },
+ "scan": {
+  "tf": 1,
+  "from": "09:35",
+  "to": "12:00",
+  "when": "(cl(1,1) > rhi(30)) || (cl(1,1) < rlo(30))",
+  "dir": "((cl(1,1) > rhi(30)) - (cl(1,1) < rlo(30)))"
+ },
+ "max_trades": 1,
+ "stop": "max(0.05*atr, (cl(1,1) > rhi(30)) * (px - rlo(30)) + (cl(1,1) < rlo(30)) * (rhi(30) - px))",
+ "target": "1",
+ "flat": "15:55",
+ "min_trades": 100
+}

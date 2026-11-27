@@ -1,0 +1,51 @@
+# final_audit_trades — checks B / C / D (research/preregistered/2026-11-04_final_audit.md)
+
+== pdm_mom (NQ)  n 362
+   B: ok day 362  bars found 362  ATR match 362  stop match 362  exit path match 362  exit px in bar 362  → all-B consistent 362 (100.00 %)
+   C: decision holds on truncated data and is the day's first: 362 / 362
+   D 2011-18: n  128  (a) as scored  +11.34 pts t +1.23 | (b) own price   +0.07 pts t +0.04 =  -1.05 bps
+   D 2019-24: n  181  (a) as scored  +19.27 pts t +2.47 | (b) own price  +13.93 pts t +2.45 =  +9.99 bps
+   D 2025-26: n   53  (a) as scored  +41.63 pts t +2.89 | (b) own price  +45.66 pts t +3.01 = +19.68 bps
+
+== pdm_gap (NQ)  n 495
+   B: ok day 495  bars found 495  ATR match 495  stop match 495  exit path match 495  exit px in bar 495  → all-B consistent 495 (100.00 %)
+   C: decision holds on truncated data and is the day's first: 495 / 495
+   D 2011-18: n  237  (a) as scored  +11.81 pts t +1.90 | (b) own price   +1.34 pts t +1.05 =  +2.15 bps
+   D 2019-24: n  207  (a) as scored  +30.91 pts t +4.34 | (b) own price  +22.11 pts t +4.31 = +17.29 bps
+   D 2025-26: n   51  (a) as scored   -1.48 pts t -0.10 | (b) own price   +6.61 pts t +0.38 =  +4.54 bps
+
+== so_cascade (NQ)  n 2322
+   B: ok day 2322  bars found 2322  ATR match 2322  stop match 2322  exit path match 2322  exit px in bar 2322  → all-B consistent 2322 (100.00 %)
+   C: decision holds on truncated data and is the day's first: 2322 / 2322
+   D 2011-18: n 1086  (a) as scored   +9.46 pts t +2.48 | (b) own price   +0.42 pts t +0.53 =  +0.26 bps
+   D 2019-24: n 1027  (a) as scored  +12.67 pts t +3.46 | (b) own price   +7.06 pts t +2.63 =  +4.28 bps
+   D 2025-26: n  209  (a) as scored   +9.31 pts t +1.14 | (b) own price   +9.47 pts t +1.09 =  +4.12 bps
+
+== weak_day_long (NQ)  n 824
+   B: ok day 824  bars found 824  ATR match 824  stop match 824  exit path match 824  exit px in bar 824  → all-B consistent 824 (100.00 %)
+   C: decision holds on truncated data and is the day's first: 824 / 824
+   D 2011-18: n  375  (a) as scored  +12.44 pts t +1.02 | (b) own price   +1.01 pts t +0.43 =  +1.82 bps
+   D 2019-24: n  386  (a) as scored  +18.93 pts t +1.70 | (b) own price  +13.07 pts t +1.65 = +15.75 bps
+   D 2025-26: n   63  (a) as scored  +61.68 pts t +1.92 | (b) own price  +81.87 pts t +1.77 = +43.28 bps
+
+== gap_retest_0.75R (NQ)  n 1005
+   B: ok day 1005  bars found 1005  ATR match 1005  stop match 1005  exit path match 1005  exit px in bar 1005  → all-B consistent 1005 (100.00 %)
+   C: decision holds on truncated data and is the day's first: 1005 / 1005
+   D 2011-18: n  247  (a) as scored  +11.02 pts t +2.05 | (b) own price   +1.20 pts t +1.27 =  +2.89 bps
+   D 2019-24: n  626  (a) as scored   +8.02 pts t +2.41 | (b) own price   +5.34 pts t +2.14 =  +3.96 bps
+   D 2025-26: n  132  (a) as scored   +4.95 pts t +0.65 | (b) own price   +8.22 pts t +0.93 =  +4.77 bps
+
+== monday_long (NQ)  n 420
+   B: ok day 420  bars found 420  ATR match 420  stop match 420  exit path match 420  exit px in bar 420  → all-B consistent 420 (100.00 %)
+   C: decision holds on truncated data and is the day's first: 420 / 420
+   D 2011-18: n  195  (a) as scored  +10.04 pts t +0.78 | (b) own price   -0.73 pts t -0.34 =  -1.19 bps
+   D 2019-24: n  177  (a) as scored  +22.73 pts t +1.53 | (b) own price  +19.60 pts t +1.88 = +15.76 bps
+   D 2025-26: n   48  (a) as scored  +68.09 pts t +2.47 | (b) own price  +65.94 pts t +2.14 = +29.44 bps
+
+== es_cascade (ES)  n 2131
+   B: ok day 2131  bars found 2131  ATR match 2131  stop match 2131  exit path match 2131  exit px in bar 2131  → all-B consistent 2131 (100.00 %)
+   C: decision holds on truncated data and is the day's first: 2131 / 2131
+   D 2011-18: n 1057  (a) as scored   +1.24 pts t +1.87 | (b) own price   +0.05 pts t +0.23 =  -0.21 bps
+   D 2019-24: n  863  (a) as scored   +2.38 pts t +3.04 | (b) own price   +1.58 pts t +2.13 =  +3.17 bps
+   D 2025-26: n  211  (a) as scored   +2.68 pts t +1.78 | (b) own price   +2.86 pts t +1.55 =  +4.74 bps
+

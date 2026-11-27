@@ -1,0 +1,24 @@
+{
+ "id": "h100_31_month_brk_daily",
+ "name": "H100 #31: yesterday's daily close beyond last month's high / low \u2192 trade with it the next RTH session",
+ "why": "A daily close beyond the prior month's range triggers trend followers and monthly-level stops; they keep buying (selling) the next session. Pre-registered 2026-11-03 (research/preregistered/2026-11-03_h100_session_levels.md).",
+ "symbol": "NQ",
+ "confirm": "ES",
+ "to": "2024-12-31",
+ "flat": "15:55",
+ "params": {
+  "fst": [
+   1,
+   0
+  ]
+ },
+ "checks": [
+  {
+   "at": "09:31",
+   "when": "!rollwin && ((pc > pmh && (fst == 0 || pc2 <= pmh)) || (pc < pml && (fst == 0 || pc2 >= pml)))",
+   "dir": "(pc > pmh) - (pc < pml)"
+  }
+ ],
+ "stop": "0.5 * atr",
+ "target": "0"
+}

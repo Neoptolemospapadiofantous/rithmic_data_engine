@@ -1,0 +1,30 @@
+trades in MBO period 303; feature rows matched 301; no break print in the window 2; unmatched 8
+break offset into the entry minute: median 6.1 s, max 60.0 s
+DISCOVERY 2023-03..2024-09: 159 trades, R/trade +0.337, total +53.5 R, target-hit 15 %
+CONFIRMATION 2024-10..2026-03: 142 trades, R/trade +0.357, total +50.7 R, target-hit 15 %
+
+feature             cuts (disc. terciles) | DISCOVERY top/bottom R (n) diff p  tgt% | CONFIRMATION top/bottom R (n) diff p  tgt% | verdict
+SIZE_AT_TRIG            2.000 / 6.000      | +0.353/+0.638 (49/56) -0.285 0.673   16/ 18 | +0.164/+0.220 (24/63) -0.056 0.936  12/ 16 | fail
+SIZE_BEST               2.000 / 5.000      | -0.023/+0.562 (48/69) -0.585 0.311   12/ 16 | +1.249/+0.144 (23/73) +1.106 0.189  26/ 12 | fail
+SIZE_TRIG_30S_AGO      10.000 / 13.000     | +0.080/+0.133 (48/65) -0.053 0.930   12/ 11 | -0.122/+0.362 (10/120) -0.485 0.627  10/ 15 | fail
+CANCEL_SHARE       degenerate (fewer than 3 distinct tercile values) — not tested
+AGG10                   0.552 / 0.614      | +0.456/+0.134 (52/54) +0.322 0.596   17/ 13 | +0.282/+0.370 (55/45) -0.088 0.886  15/ 16 | fail
+AGG60                   0.499 / 0.531      | +0.088/+0.181 (52/54) -0.093 0.876   12/ 13 | +0.300/+0.497 (47/51) -0.197 0.751  13/ 18 | fail
+IMB5                   -0.276 / -0.135     | +0.363/-0.379 (52/54) +0.742 0.189   15/  7 | +0.226/+0.569 (72/33) -0.344 0.586  12/ 18 | fail
+IMB10                  -0.264 / -0.160     | -0.000/-0.485 (52/54) +0.485 0.318   13/  7 | +0.103/+0.315 (91/23) -0.212 0.748  11/ 17 | fail
+ICEBERG                 0.048 / 0.111      | +0.640/-0.645 (50/56) +1.285 0.017   20/  4 | +0.534/-0.106 (79/32) +0.641 0.264  16/ 12 | fail
+SPEED                   0.912 / 1.096      | +0.586/-0.032 (52/54) +0.618 0.298   17/ 13 | -0.067/+0.071 (52/58) -0.138 0.777  10/ 12 | fail
+PULL30                 -9.000 / -5.000     | -0.123/+0.293 (52/54) -0.417 0.479   10/ 15 | +0.193/-1.074 (104/5) +1.267 0.000  12/  0 | fail
+  * = BH-FDR q 0.05 in discovery
+
+Book at the break, target vs stop (all periods, medians) — and the CONTROL moment (2 ticks inside the flag, same features):
+  SIZE_AT_TRIG       target    3.500   stop    4.000   control    5.000
+  SIZE_BEST          target    3.000   stop    3.000   control    2.000
+  SIZE_TRIG_30S_AGO  target    9.500   stop    8.000   control    4.000
+  CANCEL_SHARE       target    1.000   stop    1.000   control    1.000
+  AGG10              target    0.589   stop    0.582   control    0.540
+  AGG60              target    0.513   stop    0.515   control    0.520
+  IMB5               target   -0.185   stop   -0.163   control   -0.035
+  IMB10              target   -0.188   stop   -0.161   control   -0.008
+  ICEBERG            target    0.118   stop    0.083   control    0.000
+  SPEED              target    0.993   stop    0.997   control    1.062

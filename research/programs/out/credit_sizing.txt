@@ -1,0 +1,37 @@
+credit_sizing.py — research/preregistered/2026-11-26_credit_sizing.md. Read-only research. → out/credit_sizing.txt
+
+=== S1 on FLAGS — FAIL   (sizes: 0.5× 49 %, 1× 8 %, 1.5× 43 %)
+  2010-19    1775 trades · flat +0.372 R → sized +0.496 (gain +0.124) · drawdown flat 75.8 → sized 74.9 R
+  2020-26    1403 trades · flat +0.437 R → sized +0.449 (gain +0.011) · drawdown flat 54.5 → sized 59.4 R
+  last 2 yrs  398 trades · flat +0.496 R → sized +0.463 (gain -0.032) · drawdown flat 27.8 → sized 26.6 R
+  2010-26 total +1274 → +1510 R · better in 12 of 17 years · shuffle p 0.023 (Holm 0.069)
+  ES twin: gain +0.087 / +0.055 (2010-19 / 2020-26), shuffle p 0.006
+  checks: gain in every period FAIL · beats shuffled sizes FAIL · drawdown ok · ES confirms ok
+
+=== S1 on CASCADE — FAIL   (sizes: 0.5× 48 %, 1× 9 %, 1.5× 43 %)
+  2010-19    1252 trades · flat +0.122 R → sized +0.159 (gain +0.037) · drawdown flat 30.6 → sized 21.9 R
+  2020-26    1177 trades · flat +0.134 R → sized +0.160 (gain +0.026) · drawdown flat 23.4 → sized 26.0 R
+  last 2 yrs  341 trades · flat +0.114 R → sized +0.153 (gain +0.040) · drawdown flat 23.4 → sized 13.3 R
+  2010-26 total +311 → +388 R · better in 12 of 16 years · shuffle p 0.016 (Holm 0.062)
+  ES twin: gain +0.022 / +0.020 (2010-19 / 2020-26), shuffle p 0.069
+  checks: gain in every period ok · beats shuffled sizes FAIL · drawdown FAIL · ES confirms ok
+
+=== S1 on WEAK-DAY — FAIL   (sizes: 0.5× 50 %, 1× 6 %, 1.5× 44 %)
+  2010-19     400 trades · flat +0.034 ATR → sized +0.044 (gain +0.010) · drawdown flat 8.8 → sized 10.5 ATR
+  2020-26     439 trades · flat +0.088 ATR → sized +0.127 (gain +0.039) · drawdown flat 10.1 → sized 10.2 ATR
+  last 2 yrs   79 trades · flat +0.142 ATR → sized +0.192 (gain +0.050) · drawdown flat 4.6 → sized 5.4 ATR
+  2010-26 total +52 → +73 ATR · better in 11 of 16 years · shuffle p 0.025 (Holm 0.069)
+  ES twin: gain +0.003 / +0.022 (2010-19 / 2020-26), shuffle p 0.211
+  checks: gain in every period ok · beats shuffled sizes FAIL · drawdown FAIL · ES confirms FAIL
+
+=== S2 on FLAGS — FAIL   (sizes: 0.5× 23 %, 1× 77 %)
+  2010-19    1775 trades · flat +0.372 R → sized +0.409 (gain +0.037) · drawdown flat 75.8 → sized 77.2 R
+  2020-26    1403 trades · flat +0.437 R → sized +0.451 (gain +0.014) · drawdown flat 54.5 → sized 54.7 R
+  last 2 yrs  398 trades · flat +0.496 R → sized +0.506 (gain +0.010) · drawdown flat 27.8 → sized 24.5 R
+  2010-26 total +1274 → +1360 R · better in 10 of 17 years · shuffle p 0.054 (Holm 0.069)
+  ES twin: gain +0.036 / -0.003 (2010-19 / 2020-26), shuffle p 0.111
+  checks: gain in every period ok · beats shuffled sizes FAIL · drawdown ok · ES confirms FAIL
+
+10:00 hold under S1 (no verdict): 2010-19 gain -0.046 R · 2020-26 gain +0.170 R · last 2 yrs gain +0.194 R
+
+VERDICT: FAIL — 0 of 4 sizing cells pass all four checks

@@ -1,0 +1,20 @@
+small_box_book.py — research/preregistered/2026-11-20_small_box_book.md. Read-only. → out/small_box_book.txt
+net R per trade, break WITH THE DAY, 2023-24 | 2025-26 (to 2026-03-18) · S = 0.10 ATR 10+ min · M = 0.20 ATR 20+ min
+
+  S break with the day                         -0.014 (n 373, win 48 %) | -0.042 (n 205, win 50 %) · all -0.024 · long +0.048 short -0.171
+  S book on our side (last 5 min of box)       +0.143 (n 170, win 54 %) | +0.000 (n 106, win 50 %) · all +0.088 · long +0.295 short -0.169
+  S    the other side                           +0.015 (n 284, win 49 %) | +0.013 (n 156, win 51 %) · all +0.014 · long +0.037 short -0.067 · t +0.80   FAIL
+  S aggressors on our side in the box          +0.004 (n 293, win 48 %) | -0.041 (n 165, win 49 %) · all -0.012 · long +0.053 short -0.173
+  S    the other side                           +0.134 (n 187, win 55 %) | +0.016 (n 107, win 52 %) · all +0.091 · long +0.136 short -0.011 · t -1.15   FAIL
+  S aggressive break bar (>= 0.60)             +0.005 (n 217, win 48 %) | -0.016 (n 108, win 49 %) · all -0.002 · long +0.057 short -0.185
+  S    the other side                           +0.021 (n 293, win 48 %) | -0.017 (n 175, win 52 %) · all +0.007 · long +0.098 short -0.192 · t -0.10   FAIL
+
+  M break with the day                         +0.033 (n 300, win 47 %) | +0.058 (n 160, win 54 %) · all +0.042 · long +0.098 short -0.047
+  M book on our side (last 5 min of box)       +0.080 (n 124, win 53 %) | +0.097 (n 77, win 60 %) · all +0.087 · long +0.206 short -0.033
+  M    the other side                           +0.062 (n 253, win 48 %) | +0.043 (n 130, win 54 %) · all +0.055 · long +0.115 short -0.065 · t +0.35   FAIL
+  M aggressors on our side in the box          +0.051 (n 253, win 47 %) | +0.105 (n 134, win 59 %) · all +0.070 · long +0.097 short +0.020
+  M    the other side                           -0.000 (n 133, win 49 %) | -0.064 (n 64, win 45 %) · all -0.021 · long +0.040 short -0.102 · t +0.99   FAIL
+  M aggressive break bar (>= 0.60)             +0.049 (n 168, win 48 %) | +0.092 (n 85, win 56 %) · all +0.063 · long +0.111 short -0.054
+  M    the other side                           +0.096 (n 255, win 51 %) | +0.040 (n 141, win 54 %) · all +0.076 · long +0.133 short -0.017 · t -0.15   FAIL
+
+0 of 6 reads pass (≈ 0.3 expected by chance, either direction)

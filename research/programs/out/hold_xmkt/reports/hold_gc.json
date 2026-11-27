@@ -1,0 +1,189 @@
+{
+  "controls": {
+    "claimed": "dir + (time or day)",
+    "day_mean": 0.0,
+    "day_pct": 0.0,
+    "dir_mean": 0.0,
+    "dir_pct": 0.0,
+    "need_pct": 0.99,
+    "real_net": 0.0,
+    "seeds": 400,
+    "time_mean": 0.0,
+    "time_pct": 0.0
+  },
+  "corr": {},
+  "cost": 0.1,
+  "data": {
+    "from": "2010-07-01",
+    "symbol": "GC",
+    "to": "2026-11-09"
+  },
+  "gates": [
+    {
+      "gate": "screen",
+      "pass": false,
+      "rule": "best variant with >= min_trades nets > 0 after cost"
+    },
+    {
+      "gate": "walk_forward",
+      "pass": false,
+      "rule": ">= 30 out-of-sample trades, net > 0, PF >= 1.05"
+    },
+    {
+      "gate": "controls",
+      "pass": false,
+      "rule": "beats random direction AND (random time or random day) in >= need_pct of seeds"
+    },
+    {
+      "gate": "robustness",
+      "pass": false,
+      "rule": ">= need of the checks, and the latest era positive"
+    },
+    {
+      "gate": "prop_fit",
+      "pass": true,
+      "rule": "n/a (no micro contract)"
+    }
+  ],
+  "id": "hold_gc",
+  "name": "10:00 hold on GC",
+  "oos": {
+    "avg_pts": 0.0,
+    "gross_pts": 0.0,
+    "months_positive_pct": 0.0,
+    "months_positive_pct_2019": 0.0,
+    "n": 0,
+    "pf": 0.0,
+    "t": 0.0,
+    "trades_per_year": 0.0,
+    "years": 0,
+    "years_positive": 0
+  },
+  "prop": [],
+  "quick": false,
+  "robust": {
+    "checks": [
+      {
+        "detail": "no trades",
+        "name": "era 2010-18",
+        "ok": false,
+        "ran": false
+      },
+      {
+        "detail": "no trades",
+        "name": "era 2019-22",
+        "ok": false,
+        "ran": false
+      },
+      {
+        "detail": "no trades",
+        "name": "era 2023-26",
+        "ok": false,
+        "ran": false
+      },
+      {
+        "detail": "+0 pts total",
+        "name": "cost × 1.5",
+        "ok": false,
+        "ran": true
+      },
+      {
+        "detail": "+0 pts total, n 0",
+        "name": "entry 1 bar late",
+        "ok": false,
+        "ran": true
+      },
+      {
+        "detail": "+1122 pts total, n 357",
+        "name": "confirm on ES",
+        "ok": true,
+        "ran": true
+      },
+      {
+        "detail": "0% of 0",
+        "name": "plateau (variants net > 0)",
+        "ok": false,
+        "ran": true
+      }
+    ],
+    "eras": [
+      {
+        "avg_pts": null,
+        "era": "2010-18",
+        "n": 0
+      },
+      {
+        "avg_pts": null,
+        "era": "2019-22",
+        "n": 0
+      },
+      {
+        "avg_pts": null,
+        "era": "2023-26",
+        "n": 0
+      }
+    ],
+    "need": 3,
+    "ok": 1,
+    "ran": 4,
+    "recent_ok": false
+  },
+  "screen": {
+    "best": "",
+    "best_avg": 0.0,
+    "best_t": 0.0,
+    "plateau": 0.0,
+    "t_needed": 2.497705474412373,
+    "variants": 4
+  },
+  "seconds": 0.216017217,
+  "spec": {
+    "be_r": "b",
+    "checks": [
+      {
+        "at": "10:00",
+        "dir": "((er(1,45) >= 0.3) * sign(cl(1,1) - cl(1,46)) * ((cl(1,1) - cl(1,46)) * (px - vwap) > 0) * ((cl(1,1) - cl(1,46)) * (px - open) > 0))",
+        "when": "!rollwin && ((er(1,45) >= 0.3) * sign(cl(1,1) - cl(1,46)) * ((cl(1,1) - cl(1,46)) * (px - vwap) > 0) * ((cl(1,1) - cl(1,46)) * (px - open) > 0)) != 0"
+      }
+    ],
+    "confirm": "ES",
+    "control_pct": 0.99,
+    "control_seeds": 400,
+    "cost": {
+      "GC": 0.1
+    },
+    "flat": "15:55",
+    "id": "hold_gc",
+    "max_trades": 1,
+    "min_trades": 100,
+    "name": "10:00 hold on GC",
+    "params": {
+      "b": [
+        0,
+        1
+      ],
+      "s": [
+        0.15,
+        0.25
+      ]
+    },
+    "stop": "s*atr",
+    "symbol": "GC",
+    "target": "50",
+    "why": "Pre-registered 2026-11-12 (research/preregistered/2026-11-12_vol_sizing_breadth_rty_caps.md X)."
+  },
+  "spec_path": "research/programs/inputs_hold/hold_gc.json",
+  "stage_reached": 0,
+  "verdict": "FAIL at SCREEN",
+  "walk": {
+    "blind_net": 0.0,
+    "by_year": [],
+    "hindsight_net": 0.0,
+    "months_positive": 0,
+    "months_tested": 0,
+    "months_traded": 0,
+    "oos_net": 0.0,
+    "train_months": 12,
+    "win": 0.0
+  }
+}

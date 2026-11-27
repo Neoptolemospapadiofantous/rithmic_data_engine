@@ -1,0 +1,24 @@
+##### NQ ASIA
+  NQ ASIA G1 1.5R: n 703 (41/yr) net R/trade -0.374 t -7.43 PF 0.56 win 42% | -10.7 pts/trade at today's size | 2010-18 -0.698 (n 358) 2019-22 -0.096 (n 243) 2023-26 +0.102 (n 102)
+      fake-level net R/trade -0.382 (n 1182); real − fake per session -0.0102 R, p 0.8125
+  NQ ASIA G1 2.0R: n 695 (41/yr) net R/trade -0.446 t -7.95 PF 0.53 win 34% | -12.9 pts/trade at today's size | 2010-18 -0.796 (n 353) 2019-22 -0.159 (n 240) 2023-26 +0.089 (n 102)
+      fake-level net R/trade -0.397 (n 1176); real − fake per session -0.0211 R, p 0.9393
+  NQ ASIA G2 1.5R: n 335 (20/yr) net R/trade -0.390 t -5.44 PF 0.54 win 40% | -11.8 pts/trade at today's size | 2010-18 -0.686 (n 150) 2019-22 -0.299 (n 119) 2023-26 +0.115 (n 66)
+      fake-level net R/trade -0.351 (n 679); real − fake per session -0.0032 R, p 0.6475
+  NQ ASIA G2 2.0R: n 333 (20/yr) net R/trade -0.422 t -5.31 PF 0.54 win 34% | -12.7 pts/trade at today's size | 2010-18 -0.746 (n 148) 2019-22 -0.339 (n 119) 2023-26 +0.152 (n 66)
+      fake-level net R/trade -0.388 (n 674); real − fake per session -0.0027 R, p 0.5972
+  NQ ASIA ALL 1.5R: n 7191 (423/yr) net R/trade -0.489 t -30.83 PF 0.47 win 39% | -12.9 pts/trade at today's size | 2010-18 -0.806 (n 3659) 2019-22 -0.198 (n 1953) 2023-26 -0.113 (n 1579)
+  NQ ASIA ALL 2.0R: n 7119 (419/yr) net R/trade -0.483 t -26.99 PF 0.52 win 34% | -12.8 pts/trade at today's size | 2010-18 -0.811 (n 3623) 2019-22 -0.189 (n 1938) 2023-26 -0.084 (n 1558)
+##### ES ASIA
+  ES ASIA G1 1.5R: n 1054 (62/yr) net R/trade -0.511 t -12.97 PF 0.44 win 36% | -17.5 pts/trade at today's size | 2010-18 -0.714 (n 517) 2019-22 -0.305 (n 356) 2023-26 -0.336 (n 181)
+  ES ASIA G1 2.0R: n 1046 (62/yr) net R/trade -0.492 t -11.13 PF 0.49 win 32% | -16.8 pts/trade at today's size | 2010-18 -0.714 (n 512) 2019-22 -0.286 (n 354) 2023-26 -0.268 (n 180)
+  ES ASIA G2 1.5R: n 526 (31/yr) net R/trade -0.489 t -8.69 PF 0.46 win 37% | -15.3 pts/trade at today's size | 2010-18 -0.682 (n 268) 2019-22 -0.316 (n 169) 2023-26 -0.233 (n 89)
+  ES ASIA G2 2.0R: n 524 (31/yr) net R/trade -0.509 t -8.20 PF 0.48 win 31% | -15.4 pts/trade at today's size | 2010-18 -0.694 (n 266) 2019-22 -0.371 (n 169) 2023-26 -0.220 (n 89)
+  ES ASIA ALL 1.5R: n 7584 (446/yr) net R/trade -0.519 t -33.85 PF 0.45 win 38% | -15.6 pts/trade at today's size | 2010-18 -0.743 (n 4045) 2019-22 -0.282 (n 1951) 2023-26 -0.237 (n 1588)
+  ES ASIA ALL 2.0R: n 7520 (442/yr) net R/trade -0.534 t -30.95 PF 0.49 win 32% | -16.2 pts/trade at today's size | 2010-18 -0.770 (n 4014) 2019-22 -0.296 (n 1934) 2023-26 -0.223 (n 1572)
+
+VERDICT ASIA (NQ cells; ES confirmation = ES 2019-26 net R > 0)
+  G1 1.5R: FAIL (eras [-0.698, -0.096, 0.102], t -7.43, PF 0.56, 41/yr, control p 0.8125, ES 2019-26 -0.315)
+  G1 2.0R: FAIL (eras [-0.796, -0.159, 0.089], t -7.95, PF 0.53, 41/yr, control p 0.9393, ES 2019-26 -0.280)
+  G2 1.5R: FAIL (eras [-0.686, -0.299, 0.115], t -5.44, PF 0.54, 20/yr, control p 0.6475, ES 2019-26 -0.287)
+  G2 2.0R: FAIL (eras [-0.746, -0.339, 0.152], t -5.31, PF 0.54, 20/yr, control p 0.5972, ES 2019-26 -0.319)

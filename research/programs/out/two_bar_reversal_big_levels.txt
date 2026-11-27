@@ -1,0 +1,48 @@
+two_bar_reversal_big_levels.py — research/preregistered/2026-11-26_two_bar_reversal_big_levels.md. Read-only. → out/two_bar_reversal_big_levels.txt
+
+=== NQ — first test of a big level + 2-bar reversal; net R a trade (cost 0.25 pt)
+cell            | 2010-19  n    R     t   win | 2020-26  n    R     t   win | L2   n    R   | a year
+1m OPEN 1R     |   652 -0.007 -0.18  53% |   501 -0.047 -1.05  48% |  144 -0.023 | 68
+1m OPEN 2R     |   652 -0.019 -0.35  35% |   501 -0.035 -0.57  33% |  144 -0.058 | 68
+1m OPEN hold   |   652 -0.139 -1.30  14% |   501 -0.026 -0.19  15% |  144 +0.014 | 68
+1m MID  1R     |  1457 -0.042 -1.60  52% |   977 -0.017 -0.52  50% |  284 -0.018 | 143
+1m MID  2R     |  1457 -0.023 -0.61  35% |   977 -0.038 -0.84  33% |  284 -0.058 | 143
+1m MID  hold   |  1457 -0.080 -1.03  14% |   977 -0.034 -0.33  12% |  284 -0.304 | 143
+5m OPEN 1R     |   683 -0.054 -1.44  49% |   494 -0.049 -1.09  48% |  152 -0.091 | 69
+5m OPEN 2R   * |   683 -0.115 -2.29  32% |   494 -0.032 -0.52  34% |  152 -0.150 | 69
+5m OPEN hold   |   683 -0.145 -2.13  26% |   494 +0.118 +1.10  27% |  152 -0.153 | 69
+5m MID  1R     |  1327 -0.032 -1.18  50% |   906 -0.012 -0.37  50% |  271 -0.055 | 131
+5m MID  2R     |  1327 -0.063 -1.70  34% |   906 -0.062 -1.37  33% |  271 -0.079 | 131
+5m MID  hold   |  1327 -0.153 -2.93  24% |   906 +0.024 +0.31  24% |  271 -0.205 | 131
+
+primary cell (5m, OPEN, 2 R) by level family and side (n, R, 2010-19 · 2020-26):
+  PD: 247 -0.191 · 161 -0.139
+  ON: 339 -0.086 · 248 +0.017
+  PW: 64 +0.037 · 58 +0.055
+  PM: 33 -0.144 · 27 -0.039
+  short at resistance: 306 -0.170 · 253 -0.025
+  long at support: 377 -0.070 · 241 -0.039
+
+=== ES — first test of a big level + 2-bar reversal; net R a trade (cost 0.1 pt)
+cell            | 2010-19  n    R     t   win | 2020-26  n    R     t   win | L2   n    R   | a year
+1m OPEN 1R     |   468 -0.110 -2.38  47% |   457 +0.048 +1.03  54% |  139 +0.016 | 54
+1m OPEN 2R     |   468 -0.176 -2.79  30% |   457 +0.032 +0.48  35% |  139 -0.071 | 54
+1m OPEN hold   |   468 -0.252 -2.05  14% |   457 -0.105 -0.78  14% |  139 -0.647 | 54
+1m MID  1R     |  1209 -0.092 -3.19  49% |   992 -0.018 -0.55  51% |  291 +0.020 | 129
+1m MID  2R     |  1209 -0.141 -3.54  31% |   992 -0.079 -1.78  32% |  291 -0.039 | 129
+1m MID  hold   |  1209 -0.237 -2.99  13% |   992 -0.052 -0.50  12% |  291 -0.213 | 129
+5m OPEN 1R     |   549 -0.047 -1.12  50% |   492 -0.004 -0.09  51% |  147 -0.142 | 61
+5m OPEN 2R   * |   549 -0.068 -1.18  34% |   492 -0.021 -0.34  35% |  147 -0.210 | 61
+5m OPEN hold   |   549 -0.107 -1.19  25% |   492 -0.033 -0.36  25% |  147 -0.358 | 61
+5m MID  1R     |  1234 -0.051 -1.79  50% |   918 +0.012 +0.38  52% |  255 -0.086 | 127
+5m MID  2R     |  1234 -0.049 -1.26  34% |   918 -0.022 -0.49  35% |  255 -0.123 | 127
+5m MID  hold   |  1234 -0.048 -0.81  25% |   918 -0.026 -0.28  23% |  255 -0.066 | 127
+
+checks on the NQ primary cell (5m, OPEN, 2 R):
+  ok   1 enough trades (683 / 494, need 150)
+  FAIL 2 P1 -0.115 R t -2.29 (Holm p 1.000); P2 -0.032 t -0.52; L2 -0.150
+  FAIL 3 vs the same pattern away from levels: -0.080 vs +0.000 R (n 2513), Welch p 0.954
+  FAIL 4 vs shifted levels: above 0 of 4 (+0.010 -0.045 +0.009 +0.044)
+  FAIL 5 ES primary cell -0.068 / -0.021 R
+
+VERDICT: FAIL — 2-bar reversal at the first test of a big level, 5m, 2 R: -0.115 R (t -2.29) 2010-19, -0.032 R (t -0.52) 2020-26, 1177 trades; pattern away from levels +0.000 R; other NQ cells clearing Holm with 2020-26 > 0: none

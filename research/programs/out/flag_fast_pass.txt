@@ -1,0 +1,32 @@
+
+######## edge kept 50 %
+== 2019-24
+  gap-side flags (arm D)   $130  pass ≤10 sessions   0%  ≤21   1%  ≤60  11%  blown first  23%  median to pass   38 sessions  (305 starts)
+  gap-side flags (arm D)   $300  pass ≤10 sessions   1%  ≤21   5%  ≤60  11%  blown first  75%  median to pass   23 sessions  (305 starts)
+  gap-side flags (arm D)   $600  pass ≤10 sessions   1%  ≤21   3%  ≤60   7%  blown first  86%  median to pass   26 sessions  (305 starts)
+  all flags (arm B rule)   $130  pass ≤10 sessions   1%  ≤21   4%  ≤60  21%  blown first  55%  median to pass   37 sessions  (305 starts)
+  all flags (arm B rule)   $300  pass ≤10 sessions   4%  ≤21  10%  ≤60  14%  blown first  84%  median to pass   14 sessions  (305 starts)
+  all flags (arm B rule)   $600  pass ≤10 sessions   2%  ≤21   3%  ≤60   5%  blown first  93%  median to pass   11 sessions  (305 starts)
+== 2025-26
+  gap-side flags (arm D)   $130  pass ≤10 sessions   0%  ≤21   0%  ≤60   3%  blown first  29%  median to pass   47 sessions  (89 starts)
+  gap-side flags (arm D)   $300  pass ≤10 sessions   0%  ≤21   0%  ≤60  10%  blown first  76%  median to pass   37 sessions  (89 starts)
+  gap-side flags (arm D)   $600  pass ≤10 sessions   0%  ≤21   0%  ≤60   0%  blown first  96%  median to pass  nan sessions  (89 starts)
+  all flags (arm B rule)   $130  pass ≤10 sessions   0%  ≤21   3%  ≤60  18%  blown first  43%  median to pass   28 sessions  (89 starts)
+  all flags (arm B rule)   $300  pass ≤10 sessions   0%  ≤21   6%  ≤60  16%  blown first  81%  median to pass   24 sessions  (89 starts)
+  all flags (arm B rule)   $600  pass ≤10 sessions   0%  ≤21   0%  ≤60   2%  blown first  96%  median to pass   40 sessions  (89 starts)
+
+######## edge kept 0 %  (zero-edge control)
+== 2019-24
+  gap-side flags (arm D)   $130  pass ≤10 sessions   0%  ≤21   1%  ≤60   8%  blown first  38%  median to pass   42 sessions  (305 starts)
+  gap-side flags (arm D)   $300  pass ≤10 sessions   1%  ≤21   4%  ≤60   9%  blown first  83%  median to pass   24 sessions  (305 starts)
+  gap-side flags (arm D)   $600  pass ≤10 sessions   0%  ≤21   2%  ≤60   5%  blown first  88%  median to pass   26 sessions  (305 starts)
+  all flags (arm B rule)   $130  pass ≤10 sessions   1%  ≤21   3%  ≤60  16%  blown first  60%  median to pass   36 sessions  (305 starts)
+  all flags (arm B rule)   $300  pass ≤10 sessions   3%  ≤21   8%  ≤60  11%  blown first  87%  median to pass   14 sessions  (305 starts)
+  all flags (arm B rule)   $600  pass ≤10 sessions   2%  ≤21   3%  ≤60   4%  blown first  94%  median to pass   10 sessions  (305 starts)
+== 2025-26
+  gap-side flags (arm D)   $130  pass ≤10 sessions   0%  ≤21   0%  ≤60   1%  blown first  29%  median to pass   44 sessions  (89 starts)
+  gap-side flags (arm D)   $300  pass ≤10 sessions   0%  ≤21   0%  ≤60   7%  blown first  84%  median to pass   38 sessions  (89 starts)
+  gap-side flags (arm D)   $600  pass ≤10 sessions   0%  ≤21   0%  ≤60   0%  blown first  97%  median to pass  nan sessions  (89 starts)
+  all flags (arm B rule)   $130  pass ≤10 sessions   0%  ≤21   3%  ≤60  16%  blown first  55%  median to pass   28 sessions  (89 starts)
+  all flags (arm B rule)   $300  pass ≤10 sessions   0%  ≤21   6%  ≤60  16%  blown first  81%  median to pass   24 sessions  (89 starts)
+  all flags (arm B rule)   $600  pass ≤10 sessions   0%  ≤21   0%  ≤60   2%  blown first  96%  median to pass   40 sessions  (89 starts)

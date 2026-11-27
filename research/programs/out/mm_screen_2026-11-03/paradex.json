@@ -1,0 +1,21 @@
+{
+ "ideas": [
+  {
+   "id": "ms1103_par_frozen",
+   "venue": "paradex",
+   "markets": "all",
+   "size_usd": 14,
+   "why": "2026-11-03 market screen (research/preregistered/2026-11-03_mm_market_screen.md)"
+  },
+  {
+   "id": "ms1103_par_w8",
+   "venue": "paradex",
+   "markets": "all",
+   "size_usd": 14,
+   "params": {
+    "half_width_ticks": 8
+   },
+   "why": "2026-11-03 market screen (research/preregistered/2026-11-03_mm_market_screen.md)"
+  }
+ ]
+}

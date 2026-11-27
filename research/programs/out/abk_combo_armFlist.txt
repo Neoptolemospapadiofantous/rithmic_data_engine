@@ -1,0 +1,18 @@
+abk_monthly.py — 2026-11-09 (founder: "find the best one so we run whichever would give us at least once a month"). Research only.
+
+lucid_flex_50k
+    2010-19:  61% months paid, gap  7, net  +16339/yr, fees   220/yr
+    2020-26:  56% months paid, gap 13, net  +15253/yr, fees   509/yr
+    2025-26:  61% months paid, gap  3, net  +19048/yr, fees   372/yr
+etf_eod_50k
+    2010-19:  48% months paid, gap  8, net  +16649/yr, fees  1093/yr
+    2020-26:  54% months paid, gap  4, net  +20179/yr, fees   492/yr
+    2025-26:  39% months paid, gap  4, net  +17359/yr, fees  1137/yr
+lucid_flex_50k + etf_eod_50k
+    2010-19:  68% months paid, gap  7, net  +32988/yr, fees  1313/yr
+    2020-26:  72% months paid, gap  3, net  +35432/yr, fees  1002/yr
+    2025-26:  61% months paid, gap  3, net  +36407/yr, fees  1509/yr
+lucid_flex_50k + etf_eod_50k + select_flex_150k
+    2010-19:  73% months paid, gap  7, net  +66037/yr, fees  2627/yr
+    2020-26:  78% months paid, gap  3, net  +75138/yr, fees  1926/yr
+    2025-26:  67% months paid, gap  3, net  +49323/yr, fees  3590/yr

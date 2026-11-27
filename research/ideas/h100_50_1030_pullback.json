@@ -1,0 +1,29 @@
+{
+ "id": "h100_50_1030_pullback",
+ "name": "10:30 momentum: in the direction of the 09:30-10:30 move, enter on the first 5m bar that closes beyond a pullback bar (item 50)",
+ "why": "Institutions working a morning order buy every dip; the first pullback after 10:30 is where short-term faders get filled against them and are forced out when the move resumes. Pre-registered 2026-11-03 (research/preregistered/2026-11-03_h100_time_of_day.md).",
+ "symbol": "NQ",
+ "confirm": "ES",
+ "to": "2024-12-31",
+ "params": {
+  "k": [
+   0.25,
+   0.5
+  ],
+  "rr": [
+   1,
+   2
+  ]
+ },
+ "scan": {
+  "tf": 5,
+  "from": "10:40",
+  "to": "12:00",
+  "when": "(abs(at(10,30) - open) >= k*atr && at(10,30) > open && cl(5,2) < op(5,2) && cl(5,1) > hi(5,2)) || (abs(at(10,30) - open) >= k*atr && at(10,30) < open && cl(5,2) > op(5,2) && cl(5,1) < lo(5,2))",
+  "dir": "(abs(at(10,30) - open) >= k*atr && at(10,30) > open && cl(5,2) < op(5,2) && cl(5,1) > hi(5,2)) - (abs(at(10,30) - open) >= k*atr && at(10,30) < open && cl(5,2) > op(5,2) && cl(5,1) < lo(5,2))"
+ },
+ "max_trades": 1,
+ "stop": "(abs(at(10,30) - open) >= k*atr && at(10,30) > open && cl(5,2) < op(5,2) && cl(5,1) > hi(5,2))*(px - min(lo(5,1), lo(5,2))) + (abs(at(10,30) - open) >= k*atr && at(10,30) < open && cl(5,2) > op(5,2) && cl(5,1) < lo(5,2))*(max(hi(5,1), hi(5,2)) - px) + 0.02*atr",
+ "target": "rr",
+ "flat": "15:55"
+}

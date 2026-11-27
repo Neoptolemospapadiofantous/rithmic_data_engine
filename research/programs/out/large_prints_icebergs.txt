@@ -1,0 +1,40 @@
+large_prints_icebergs.py — research/preregistered/2026-11-10_large_prints_icebergs.md. Read-only.
+
+rows: 2,125,943 aggressor events ≥ 10 contracts, 2,598,167 iceberg episodes, 205,099 control levels, months 37
+aggressor-event size on DISCOVERY: median 1, 99.5th 15, 99.9th 36 contracts (74,909,836 RTH events)
+
+== H1 large prints (net pts per event in the aggressor direction, day-clustered t)
+cell                       h |  disc n     net      t | judge n     net      t | mom net    diff t diff | verdict
+single ≥15                 1 |  429527  -0.662 -28.91 |  445454  -0.969 -23.09 |  -0.565  -0.404  -4.61 | fail
+single ≥15                 5 |  429527  -0.728 -16.79 |  445454  -1.000 -12.10 |  -0.604  -0.395  -1.96 | fail
+single ≥15                15 |  429492  -0.636  -7.51 |  445357  -0.918  -7.31 |  -0.078  -0.841  -2.28 | fail
+single ≥15                30 |  429378  -0.703  -5.12 |  444842  -0.908  -4.83 |  -0.252  -0.656  -1.08 | fail
+single ≥36                 1 |   74999  -1.009 -21.06 |   80313  -1.586 -18.45 |  -0.962  -0.624  -4.37 | fail
+single ≥36                 5 |   74999  -1.062 -12.36 |   80313  -1.530  -9.31 |  -1.011  -0.519  -1.88 | fail
+single ≥36                15 |   74993  -0.947  -5.90 |   80295  -1.590  -6.15 |  -0.477  -1.113  -2.61 | fail
+single ≥36                30 |   74974  -1.037  -4.01 |   80201  -1.792  -5.20 |  -0.861  -0.931  -1.43 | fail
+cluster 3×≥15/60s          1 |  111362  -0.677 -22.19 |  108060  -0.983 -15.38 |  -0.595  -0.388  -3.16 | fail
+cluster 3×≥15/60s          5 |  111362  -0.766 -13.20 |  108060  -1.028  -8.27 |  -0.646  -0.382  -1.45 | fail
+cluster 3×≥15/60s         15 |  111358  -0.667  -5.88 |  108047  -0.869  -4.64 |  +0.080  -0.949  -1.95 | fail
+cluster 3×≥15/60s         30 |  111334  -0.788  -4.30 |  107908  -0.837  -2.99 |  -0.222  -0.615  -0.79 | fail
+check: shuffled side, single ≥15, 15 min: net -0.275 (expect ≈ −0.25)
+check: prices shifted +1 day: net -0.645 (expect ≈ −0.25 ± noise)
+control: random matched times, random side, 15 min: net -0.169
+H1 verdict: FAIL — no cell passes
+
+== H2a icebergs HOLD (P not traded through within 15 / 30 min of detection)
+set                        period     n ice    n ctl | hold15 ice    ctl    diff                CI | hold30 ice    ctl    diff                CI
+all icebergs               disc   1,349,869  123,542 |      0.008  0.024  -0.016 [-0.017,-0.015] |      0.006  0.017  -0.011 [-0.012,-0.010]
+all icebergs               judge  1,248,298   81,557 |      0.007  0.022  -0.015 [-0.017,-0.014] |      0.005  0.016  -0.011 [-0.012,-0.010]
+icebergs tau ≥ 1 s         disc      47,118  123,542 |      0.012  0.024  -0.012 [-0.014,-0.011] |      0.008  0.017  -0.009 [-0.010,-0.007]
+icebergs tau ≥ 1 s         judge     35,301   81,557 |      0.010  0.022  -0.012 [-0.014,-0.010] |      0.007  0.016  -0.009 [-0.011,-0.008]
+V ≥ 10 D (description)     disc       2,743  123,542 |      0.013  0.024  -0.011 [-0.016,-0.006] |      0.009  0.017  -0.008 [-0.011,-0.004]
+V ≥ 10 D (description)     judge      1,708   81,557 |      0.009  0.022  -0.013 [-0.017,-0.008] |      0.006  0.016  -0.010 [-0.014,-0.006]
+H2a verdict: FAIL (needs ≥ +5 pp with CI > 0 in DISCOVERY and JUDGE, 15 or 30 min)
+
+== H2b BREAK-RUN (trade the break from P ∓ 1 tick to the 1m close at break + 15 min, net pts)
+iceberg breaks   disc   n 1,343,915  net  -0.252  t  -7.77
+iceberg breaks   judge  n 1,243,527  net  -0.115  t  -2.05
+control breaks   disc   n   121,818  net  -0.327  t  -6.31
+control breaks   judge  n    80,388  net  -0.275  t  -3.98
+H2b verdict: FAIL

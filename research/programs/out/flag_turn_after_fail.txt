@@ -1,0 +1,22 @@
+flag_turn_after_fail.py — research/preregistered/2026-11-25_flag_turn_after_fail.md. Read-only research. → out/flag_turn_after_fail.txt
+deployed rule: 3178 trades on 2109 days; trigger days (2 trades, both stopped): 870 = 51 a year, 41 % of flag days
+trigger minute: 10 % 10:00 · 25 % 10:13 · 50 % 10:35 · 75 % 11:10 · 90 % 11:31
+
+net R per trade ($5 a contract)        | 2010-19  n   R     t   | 2020-26  n   R     t   | L2  n   R    | all  n  win%  total R
+T1 against gap, to 11:30               |   75 +0.269 +0.61 |   66 -0.393 -1.57 |  22 +0.242 |  141  12% -6
+T2 against gap, to 13:30               |  122 +0.410 +1.09 |  107 -0.107 -0.36 |  36 +0.875 |  229  12% +39
+T3 against gap, to 15:00               |  138 +0.296 +0.87 |  113 -0.156 -0.55 |  38 +0.775 |  251  12% +23
+C1 other days, to 13:30                |  679 -0.236 -1.91 |  492 +0.070 +0.40 | 142 +0.187 | 1171   9% -125
+C2 gap side again, to 13:30            |  246 +0.171 +0.72 |  233 -0.154 -0.70 |  70 +0.203 |  479  11% +6
+
+checks on T2 (primary):
+  ok   1 enough trades (≥ 100 / ≥ 80)
+  FAIL 2 P1 > 0 with t ≥ 2 (t +1.09, Holm p 0.416), P2 > 0 with t ≥ 1 (t -0.36), L2 ≥ 0 (+0.875)
+  FAIL 3 above C1 other days (+0.168 vs -0.107, Welch p 0.150)
+  ok   4 above C2 gap side again (+0.168 vs +0.013)
+
+Holm p (P1, one-sided) — T2 0.416 · T3 0.416 · T1 0.416
+trigger days: the two losses -2.14 R a day; with the T2 trade added -2.09 R a day; T2 traded on 26 % of them; days turned positive by it 3 %
+T2 entry time: 10 % 10:17 · 50 % 11:07 · 90 % 12:35
+
+VERDICT: FAIL — first flag against the gap after both gap-side flags stopped (to 13:30): +0.410 R (t +1.09) 2010-19, -0.107 R (t -0.36) 2020-26, 229 trades; other days -0.107 R, gap side again +0.013 R

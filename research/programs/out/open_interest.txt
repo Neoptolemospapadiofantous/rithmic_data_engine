@@ -1,0 +1,14 @@
+589 weeks with a bias (339 long / 250 short)
+
+1. filter on the opening trades: agree vs disagree with the week bias (pts per MNQ trade at today size, real cost)
+  pdm_mom        agree  104  +17.38 | disagree   96   +2.13 | diff +15.25 ± 14.85 | holdout diff  +35.90 (15/24) fail
+  pdm_gap        agree  156  +12.26 | disagree  157  +17.24 | diff  -4.98 ± 11.31 | holdout diff  -42.12 (17/20) fail
+  gap_or_retest  agree  473  +13.16 | disagree  423  +11.44 | diff  +1.72 ±  8.46 | holdout diff  -29.67 (46/49) fail
+  so_cascade     agree  765   +6.56 | disagree  740   +0.42 | diff  +6.14 ±  6.32 | holdout diff   -8.68 (69/76) fail
+  → 0 of 4 legs pass (need ≥ 3): FAIL
+
+2. weekly bias as a day trade, every RTH session 09:30 → 15:55 in the bias direction
+  2011-18          sessions  1376 net  -1.42 pts (raw points, real cost) | excess over drift  -0.41 ±  1.07
+  2019-24          sessions  1036 net  -4.45 pts (raw points, real cost) | excess over drift  -3.40 ±  4.76
+  holdout 2025-26  sessions   215 net  -7.46 pts (raw points, real cost) | excess over drift  -6.33 ± 14.12
+  2011-24          sessions  2412 net  -2.72 pts (raw points, real cost) | excess over drift  -1.70 ±  2.13

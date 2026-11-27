@@ -1,0 +1,30 @@
+{
+ "symbol": "NQ",
+ "confirm": "ES",
+ "to": "2024-12-31",
+ "flat": "15:55",
+ "min_trades": 100,
+ "id": "h100_87_vwapx_box",
+ "name": "VWAP cross, then a tight 3-bar 5m box, then a close out of the box in the cross direction (h100 #87)",
+ "why": "After price crosses VWAP the benchmarked side that defended it is under water; a tight box that holds on the new side is that side's exits being absorbed, and the break out of it is the absorbing side pressing (break of a consolidation after acceptance). Pre-registered 2026-11-03 (research/preregistered/2026-11-03_h100_vwap_reversal_continuation.md).",
+ "params": {
+  "w": [
+   0.1,
+   0.2
+  ],
+  "rr": [
+   1.5,
+   2
+  ]
+ },
+ "scan": {
+  "tf": 5,
+  "from": "10:00",
+  "to": "15:00",
+  "when": "!rollwin && ((cl(5,6) < lag(25, vwap) && cl(5,5) > lag(20, vwap) && cl(5,2) > lag(5, vwap) && lag(5, hh(5,3)) - lag(5, ll(5,3)) <= w*atr && cl(5,1) > lag(5, hh(5,3))) || (cl(5,6) > lag(25, vwap) && cl(5,5) < lag(20, vwap) && cl(5,2) < lag(5, vwap) && lag(5, hh(5,3)) - lag(5, ll(5,3)) <= w*atr && cl(5,1) < lag(5, ll(5,3))))",
+  "dir": "(cl(5,6) < lag(25, vwap) && cl(5,5) > lag(20, vwap) && cl(5,2) > lag(5, vwap) && lag(5, hh(5,3)) - lag(5, ll(5,3)) <= w*atr && cl(5,1) > lag(5, hh(5,3))) - (cl(5,6) > lag(25, vwap) && cl(5,5) < lag(20, vwap) && cl(5,2) < lag(5, vwap) && lag(5, hh(5,3)) - lag(5, ll(5,3)) <= w*atr && cl(5,1) < lag(5, ll(5,3)))"
+ },
+ "max_trades": 2,
+ "stop": "max(0.05*atr, (cl(5,6) < lag(25, vwap) && cl(5,5) > lag(20, vwap) && cl(5,2) > lag(5, vwap) && lag(5, hh(5,3)) - lag(5, ll(5,3)) <= w*atr && cl(5,1) > lag(5, hh(5,3)))*(px - lag(5, ll(5,3)) + 0.25) + (cl(5,6) > lag(25, vwap) && cl(5,5) < lag(20, vwap) && cl(5,2) < lag(5, vwap) && lag(5, hh(5,3)) - lag(5, ll(5,3)) <= w*atr && cl(5,1) < lag(5, ll(5,3)))*(lag(5, hh(5,3)) - px + 0.25))",
+ "target": "rr"
+}

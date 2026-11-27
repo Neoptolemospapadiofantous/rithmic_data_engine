@@ -1,0 +1,24 @@
+{
+ "id": "h100_27_pdl_brk15",
+ "name": "H100 #27: yesterday's low broken on a 15-minute close \u2192 short",
+ "why": "Stops of yesterday's buyers sit below yesterday's low; a 15-minute close beyond it is accepted supply and the triggered stops add fuel. Pre-registered 2026-11-03 (research/preregistered/2026-11-03_h100_session_levels.md).",
+ "symbol": "NQ",
+ "confirm": "ES",
+ "to": "2024-12-31",
+ "flat": "15:55",
+ "params": {
+  "rr": [
+   2,
+   0
+  ]
+ },
+ "scan": {
+  "tf": 15,
+  "from": "09:45",
+  "to": "12:00",
+  "when": "!rollwin && open >= pl && cl(15,1) < pl && lag(15, cl(15,1)) >= pl",
+  "dir": "-1"
+ },
+ "stop": "0.25 * atr",
+ "target": "rr"
+}

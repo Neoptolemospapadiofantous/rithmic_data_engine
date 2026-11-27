@@ -1,0 +1,10 @@
+leg mean net pts/trade 2010-24: {'weak': 7.48, 'gor': 16.83, 'pair': 4.45, 'eu': 7.01, 'flag': 9.31}
+as simulated                                 2019-24: ≤2mo  19 ≤3mo  46 ≤6mo  75 nothing  12 EV +1305 | 2025-26: ≤2mo  27 ≤3mo  51 ≤6mo  73 nothing  27 EV +2576
+17: +0.5 pt cost                             2019-24: ≤2mo  19 ≤3mo  46 ≤6mo  73 nothing  13 EV +1330 | 2025-26: ≤2mo  27 ≤3mo  51 ≤6mo  71 nothing  29 EV +2274
+17: +1.5 pt cost (stress)                    2019-24: ≤2mo  17 ≤3mo  44 ≤6mo  71 nothing  15 EV +1624 | 2025-26: ≤2mo  27 ≤3mo  51 ≤6mo  71 nothing  29 EV +2242
+18: edge kept 50 %                           2019-24: ≤2mo  14 ≤3mo  37 ≤6mo  64 nothing  23 EV +1355 | 2025-26: ≤2mo  24 ≤3mo  37 ≤6mo  68 nothing  32 EV +2106
+18: edge kept 34 %                           2019-24: ≤2mo  12 ≤3mo  33 ≤6mo  55 nothing  29 EV +1217 | 2025-26: ≤2mo  24 ≤3mo  34 ≤6mo  68 nothing  32 EV +2206
+17+18: +0.5 pt, kept 50 %                    2019-24: ≤2mo  14 ≤3mo  36 ≤6mo  60 nothing  26 EV +1295 | 2025-26: ≤2mo  24 ≤3mo  37 ≤6mo  68 nothing  32 EV +2077
+17+18: +0.5 pt, kept 34 %                    2019-24: ≤2mo  12 ≤3mo  32 ≤6mo  54 nothing  30 EV +1156 | 2025-26: ≤2mo  24 ≤3mo  34 ≤6mo  68 nothing  32 EV +1851
+control: edge kept 0 % (zero-edge legs)      2019-24: ≤2mo   8 ≤3mo  25 ≤6mo  46 nothing  42 EV  +629 | 2025-26: ≤2mo  24 ≤3mo  34 ≤6mo  63 nothing  37 EV +1781
+control: zero edge, +0.5 pt cost             2019-24: ≤2mo   7 ≤3mo  25 ≤6mo  46 nothing  42 EV  +538 | 2025-26: ≤2mo  24 ≤3mo  34 ≤6mo  63 nothing  37 EV +1762

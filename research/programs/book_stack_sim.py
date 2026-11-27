@@ -45,7 +45,7 @@ def account(P, i0, book, qe, qf, allow_mult):
     bal = peak = P['start']; i = i0; best = 0.0; days = 0; W = Lz = 0
     while i < len(SES) and i - i0 < 250:
         pnl, dip, w, l = day_pnl(SES[i], book, qe, allow_mult); W += w; Lz += l
-        if dip <= -P['dll']: pnl = max(pnl, -P['dll'])
+        if dip <= -P['dll']: pnl = -P['dll']   # 2026-11-03 DLL fix: the executor flattens at −DLL (was max(p, −DLL), which kept recoveries)
         if bal + dip <= peak - P['dd']: return ('fail', i - i0 + 1, None, 0.0, W, Lz)
         bal += pnl; best = max(best, pnl); peak = max(peak, bal); days += pnl != 0; i += 1
         if bal - P['start'] >= P['target'] and (P['cons'] == 0 or best <= P['cons'] * (bal - P['start'])) and days >= P['min_days']: break
@@ -54,7 +54,7 @@ def account(P, i0, book, qe, qf, allow_mult):
     bal = peak = P['start']; cyc = paid = 0.0; first = None; j = i; locked = False; best = 0.0
     while j < len(SES) and j - i < 250:
         pnl, dip, w, l = day_pnl(SES[j], book, qf, allow_mult); W += w; Lz += l
-        if dip <= -P['dll']: pnl = max(pnl, -P['dll'])
+        if dip <= -P['dll']: pnl = -P['dll']   # 2026-11-03 DLL fix: the executor flattens at −DLL (was max(p, −DLL), which kept recoveries)
         floor = P['lock'] if (P['lock'] and locked) else peak - P['dd']
         if bal + dip <= floor: return ('blown', j - i0 + 1, first, paid, W, Lz)
         bal += pnl; cyc += pnl; peak = max(peak, bal); best = max(best, pnl); j += 1

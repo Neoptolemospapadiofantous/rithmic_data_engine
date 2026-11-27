@@ -1,0 +1,4 @@
+base 1452 trades | per-session R 2019-22 +0.1686 2023-26 +0.1369
+1m_0930_1130         1204 trades (0.30/day) | vs base/session 2019-22 -0.0598 2023-26 +0.0037 | p 0.8376 → FAIL
+1m_base_window       958 trades (0.24/day) | vs base/session 2019-22 -0.0536 2023-26 -0.0113 | p 0.9114 → FAIL
+base_tfs_0930_1130   1803 trades (0.45/day) | vs base/session 2019-22 -0.0058 2023-26 +0.0236 | p 0.3722 → FAIL

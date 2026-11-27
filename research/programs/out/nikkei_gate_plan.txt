@@ -1,0 +1,11 @@
+Nikkei session features: 3559 NY dates 20110404..20261023
+
+leg R/trade by Nikkei agreement (walk-forward trades, R = net/stop as written):
+  gap_or_retest               2011-24: agree +0.166 (n 575)   disagree +0.057 (n 269)   rest +0.124 (n 376)   agree−disagree t +1.22
+  gap_or_retest               2025-26: agree +0.162 (n 68)    disagree -0.122 (n 28)    rest -0.072 (n 36)    agree−disagree t +1.07
+  pdm_gap                     2011-24: agree +0.250 (n 202)   disagree +0.069 (n 84)    rest +0.284 (n 158)   agree−disagree t +1.07
+  pdm_gap                     2025-26: agree +0.070 (n 22)    disagree -0.341 (n 16)    rest +0.259 (n 13)    agree−disagree t +0.97
+  hw_gap_or_retest_rr075_s1   2011-24: agree +0.082 (n 424)   disagree +0.089 (n 200)   rest +0.046 (n 249)   agree−disagree t -0.09
+  hw_gap_or_retest_rr075_s1   2025-26: agree +0.099 (n 68)    disagree -0.004 (n 28)    rest +0.002 (n 36)    agree−disagree t +0.54
+plan, no gate                                2019-24: ≤2mo  19 ≤3mo  46 ≤6mo  75 nothing  12 EV +1305 | 2025-26: ≤2mo  27 ≤3mo  51 ≤6mo  73 nothing  27 EV +2576
+plan, gap legs skip Nikkei-disagree days     2019-24: ≤2mo  15 ≤3mo  37 ≤6mo  65 nothing  21 EV +1369 | 2025-26: ≤2mo  37 ≤3mo  68 ≤6mo  80 nothing  20 EV +3854

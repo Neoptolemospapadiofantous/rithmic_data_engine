@@ -1,0 +1,61 @@
+Levels on the trades that already work: skip rule and level-armed trail — research/preregistered/2026-11-24_level_skip_trail.md
+GOR: 1436 of 1436 trades with an entry bar and levels · room to the nearest level ahead: median 0.44 R, < 0.5 R 42 %, < 1 R 56 %, none ahead 21 % · fixed twin arms at 0.85 R
+CASC: 2429 of 2429 trades with an entry bar and levels · room to the nearest level ahead: median 0.58 R, < 0.5 R 38 %, < 1 R 54 %, none ahead 18 % · fixed twin arms at 0.82 R
+HOLD: 468 of 468 trades with an entry bar and levels · room to the nearest level ahead: median 0.85 R, < 0.5 R 25 %, < 1 R 40 %, none ahead 27 % · fixed twin arms at 1.21 R
+3 micros, $2.50 a micro a trade, moved-stop exits 0.50 pt worse.
+
+== PART A — skip a trade with a level close ahead (mean R of the list's net; KEPT vs SKIPPED)
+  GOR room < 0.5 R: t +0.04, Holm p 1.00, enough trades, kept better in all periods no, drawdown smaller in all yes → FAIL
+      2011-19: kept +0.065 (377) skipped +0.013 (295) · dd $-4,072 → $-2,087 · net $+4,417 → $+2,615
+      2020 → Nov-24: kept +0.229 (308) skipped +0.246 (225) · dd $-4,300 → $-4,020 · net $+58,365 → $+31,748
+      last 2 yrs: kept +0.068 (143) skipped -0.007 (88) · dd $-8,567 → $-6,111 · net $+5,977 → $+7,981
+  GOR room < 1.0 R: t +0.71, Holm p 1.00, enough trades, kept better in all periods yes, drawdown smaller in all yes → FAIL
+      2011-19: kept +0.061 (292) skipped +0.028 (380) · dd $-4,072 → $-2,110 · net $+4,417 → $+692
+      2020 → Nov-24: kept +0.261 (235) skipped +0.217 (298) · dd $-4,300 → $-2,996 · net $+58,365 → $+27,503
+      last 2 yrs: kept +0.103 (105) skipped -0.014 (126) · dd $-8,567 → $-5,022 · net $+5,977 → $+8,844
+  CASC room < 0.5 R: t +0.29, Holm p 1.00, enough trades, kept better in all periods no, drawdown smaller in all yes → FAIL
+      2011-19: kept +0.078 (747) skipped +0.026 (505) · dd $-3,435 → $-2,541 · net $+8,155 → $+2,297
+      2020 → Nov-24: kept +0.156 (530) skipped +0.080 (306) · dd $-7,552 → $-6,123 · net $+33,175 → $+28,390
+      last 2 yrs: kept +0.068 (220) skipped +0.170 (121) · dd $-10,534 → $-10,093 · net $+15,971 → $+6,570
+  CASC room < 1.0 R: t +0.08, Holm p 1.00, enough trades, kept better in all periods no, drawdown smaller in all yes → FAIL
+      2011-19: kept +0.055 (564) skipped +0.059 (688) · dd $-3,435 → $-3,005 · net $+8,155 → $+507
+      2020 → Nov-24: kept +0.136 (388) skipped +0.122 (448) · dd $-7,552 → $-5,234 · net $+33,175 → $+21,121
+      last 2 yrs: kept +0.098 (159) skipped +0.110 (182) · dd $-10,534 → $-7,913 · net $+15,971 → $+7,745
+  HOLD room < 0.5 R: t -0.09, Holm p 1.00, enough trades, kept better in all periods no, drawdown smaller in all no → FAIL
+      2011-19: kept +0.084 (172) skipped +0.188 (57) · dd $-898 → $-974 · net $+3,703 → $+2,240
+      2020 → Nov-24: kept +0.754 (118) skipped +0.854 (39) · dd $-1,731 → $-2,873 · net $+29,650 → $+18,796
+      last 2 yrs: kept +0.627 (60) skipped +0.539 (22) · dd $-2,918 → $-2,006 · net $+19,000 → $+15,497
+  HOLD room < 1.0 R: t +0.32, Holm p 1.00, enough trades, kept better in all periods no, drawdown smaller in all no → FAIL
+      2011-19: kept +0.067 (139) skipped +0.175 (90) · dd $-898 → $-900 · net $+3,703 → $+1,333
+      2020 → Nov-24: kept +0.796 (95) skipped +0.752 (62) · dd $-1,731 → $-1,450 · net $+29,650 → $+16,449
+      last 2 yrs: kept +0.680 (46) skipped +0.505 (36) · dd $-2,918 → $-1,297 · net $+19,000 → $+13,618
+
+== PART B — arm a stop when the trade reaches its level (L) vs the same rule at a fixed distance (F)
+-- GOR (72 % of trades have a level ≥ 0.25 R ahead; 30 % reach it)
+  BASE 2011-19: $    +491/yr dd $  -4,072 win  44% | 2020 → Nov-24: $ +12,044/yr dd $  -4,300 win  52% | last 2 yrs: $  +2,995/yr dd $  -8,567 win  44%
+  L1   2011-19: $    -108/yr dd $  -4,166 win  52% | 2020 → Nov-24: $  +7,460/yr dd $  -4,221 win  59% | last 2 yrs: $  +2,850/yr dd $  -8,598 win  53%
+  L2   2011-19: $    +321/yr dd $  -2,920 win  38% | 2020 → Nov-24: $ +10,689/yr dd $  -4,469 win  44% | last 2 yrs: $  +2,929/yr dd $ -11,434 win  37%
+  F1   2011-19: $     +10/yr dd $  -4,164 win  56% | 2020 → Nov-24: $  +4,286/yr dd $  -3,780 win  61% | last 2 yrs: $  +2,787/yr dd $  -8,598 win  57%
+  F2   2011-19: $    +417/yr dd $  -3,677 win  37% | 2020 → Nov-24: $  +9,822/yr dd $  -5,078 win  42% | last 2 yrs: $  +3,562/yr dd $ -11,691 win  34%
+  GOR L1 (trail 0.25 R at the level): D drawdown smaller in all 3 no · B bootstrap 45 % (need 80) · P net 2020 → $+41,838 vs list $+64,342 yes · C beats the fixed twin no → FAIL
+  GOR L2 (break-even at the level): D drawdown smaller in all 3 no · B bootstrap 26 % (need 80) · P net 2020 → $+57,646 vs list $+64,342 yes · C beats the fixed twin yes → FAIL
+
+-- CASC (79 % of trades have a level ≥ 0.25 R ahead; 37 % reach it)
+  BASE 2011-19: $    +906/yr dd $  -3,435 win  40% | 2020 → Nov-24: $  +6,846/yr dd $  -7,552 win  41% | last 2 yrs: $  +8,002/yr dd $ -10,534 win  40%
+  L1   2011-19: $     +40/yr dd $  -2,534 win  50% | 2020 → Nov-24: $  +5,202/yr dd $  -7,081 win  54% | last 2 yrs: $  +5,460/yr dd $  -7,874 win  53%
+  L2   2011-19: $    +533/yr dd $  -2,658 win  30% | 2020 → Nov-24: $  +5,947/yr dd $  -7,186 win  32% | last 2 yrs: $  +1,644/yr dd $ -12,829 win  28%
+  F1   2011-19: $    -101/yr dd $  -3,807 win  58% | 2020 → Nov-24: $  +1,814/yr dd $  -6,962 win  58% | last 2 yrs: $  +6,357/yr dd $  -8,635 win  60%
+  F2   2011-19: $    +591/yr dd $  -4,634 win  28% | 2020 → Nov-24: $  +4,575/yr dd $  -7,393 win  29% | last 2 yrs: $  +4,297/yr dd $  -9,477 win  25%
+  CASC L1 (trail 0.25 R at the level): D drawdown smaller in all 3 yes · B bootstrap 66 % (need 80) · P net 2020 → $+36,105 vs list $+49,146 yes · C beats the fixed twin yes → FAIL
+  CASC L2 (break-even at the level): D drawdown smaller in all 3 no · B bootstrap 50 % (need 80) · P net 2020 → $+32,100 vs list $+49,146 yes · C beats the fixed twin yes → FAIL
+
+-- HOLD (71 % of trades have a level ≥ 0.25 R ahead; 34 % reach it)
+  BASE 2011-19: $    +412/yr dd $    -898 win  26% | 2020 → Nov-24: $  +6,119/yr dd $  -1,731 win  39% | last 2 yrs: $  +9,519/yr dd $  -2,918 win  40%
+  L1   2011-19: $    +129/yr dd $    -917 win  41% | 2020 → Nov-24: $  +4,341/yr dd $  -1,623 win  55% | last 2 yrs: $  +7,234/yr dd $  -2,605 win  57%
+  L2   2011-19: $    +314/yr dd $    -987 win  23% | 2020 → Nov-24: $  +6,070/yr dd $  -1,623 win  34% | last 2 yrs: $  +7,284/yr dd $  -3,306 win  30%
+  F1   2011-19: $     +63/yr dd $  -1,041 win  48% | 2020 → Nov-24: $  +2,149/yr dd $  -2,050 win  55% | last 2 yrs: $  +4,294/yr dd $  -3,674 win  57%
+  F2   2011-19: $    +292/yr dd $  -1,299 win  24% | 2020 → Nov-24: $  +6,068/yr dd $  -1,731 win  34% | last 2 yrs: $  +7,401/yr dd $  -3,185 win  30%
+  HOLD L1 (trail 0.25 R at the level): D drawdown smaller in all 3 no · B bootstrap 58 % (need 80) · P net 2020 → $+35,475 vs list $+48,650 yes · C beats the fixed twin yes → FAIL
+  HOLD L2 (break-even at the level): D drawdown smaller in all 3 no · B bootstrap 42 % (need 80) · P net 2020 → $+43,952 vs list $+48,650 yes · C beats the fixed twin no → FAIL
+
+VERDICT: A skip rule 0 of 6 cells PASS · B level-armed stop 0 of 6 cells PASS

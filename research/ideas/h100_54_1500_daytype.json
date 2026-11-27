@@ -1,0 +1,29 @@
+{
+ "id": "h100_54_1500_daytype",
+ "name": "15:00 move by day type: follow it on trend days (path >= 0.55 at 15:00), fade it on range days (< 0.30); mode 0 both, 1 trend only, 2 range only (item 54)",
+ "why": "On trend days the 15:00 push is end-of-day hedging in the day's direction (dealers short gamma, leveraged ETFs) and continues; on range days dealers long gamma pin price and a late push reverts. Pre-registered 2026-11-03 (research/preregistered/2026-11-03_h100_time_of_day.md).",
+ "symbol": "NQ",
+ "confirm": "ES",
+ "to": "2024-12-31",
+ "params": {
+  "mode": [
+   0,
+   1,
+   2
+  ],
+  "stopk": [
+   0.2,
+   0.3
+  ]
+ },
+ "checks": [
+  {
+   "at": "15:15",
+   "when": "abs(px - at(15,0)) >= 0.03*atr && ((mode != 2)*(lag(15, abs(px - open)/max(hod - lod, 1)) >= 0.55) + (mode != 1)*(lag(15, abs(px - open)/max(hod - lod, 1)) < 0.30)) > 0",
+   "dir": "((mode != 2)*(lag(15, abs(px - open)/max(hod - lod, 1)) >= 0.55) - (mode != 1)*(lag(15, abs(px - open)/max(hod - lod, 1)) < 0.30))*sign(px - at(15,0))"
+  }
+ ],
+ "stop": "stopk*atr",
+ "target": "0",
+ "flat": "15:55"
+}

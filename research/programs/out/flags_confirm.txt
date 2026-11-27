@@ -1,0 +1,79 @@
+first-hour flags with a confirmation, 3 MNQ, $ net per flag-day: mean / % green / days a year
+  trail         none           FIRST | 2011-18 $  +6.8  45%  75/yr | 2019-24 $ +10.1  46%  76/yr | 2025-26 $ +36.6  49%  47/yr  ← all periods +
+  trail         none           ALL   | 2011-18 $ +19.9  46%  75/yr | 2019-24 $ +14.2  46%  76/yr | 2025-26 $ +44.3  49%  47/yr  ← all periods +
+  trail         C1 gap         FIRST | 2011-18 $  +4.0  46%  39/yr | 2019-24 $ +15.7  48%  40/yr | 2025-26 $ +44.7  53%  24/yr  ← all periods +
+  trail         C1 gap         ALL   | 2011-18 $ +15.0  46%  39/yr | 2019-24 $ +32.8  49%  40/yr | 2025-26 $ +83.6  51%  24/yr  ← all periods +
+  trail         C2 VIX fell    FIRST | 2011-18 $  +1.4  46%  39/yr | 2019-24 $ +19.6  50%  43/yr | 2025-26 $ +28.8  44%  27/yr  ← all periods +
+  trail         C2 VIX fell    ALL   | 2011-18 $  +8.0  44%  39/yr | 2019-24 $ +31.0  50%  43/yr | 2025-26 $ +18.0  41%  27/yr  ← all periods +
+  trail         C3 VWAP slope  FIRST | 2011-18 $  +7.4  45%  75/yr | 2019-24 $ +11.5  47%  75/yr | 2025-26 $ +36.6  49%  47/yr  ← all periods +
+  trail         C3 VWAP slope  ALL   | 2011-18 $ +20.6  46%  75/yr | 2019-24 $ +15.2  47%  75/yr | 2025-26 $ +44.3  49%  47/yr  ← all periods +
+  trail         C4 VWAP side   FIRST | 2011-18 $  +7.1  45%  75/yr | 2019-24 $ +10.5  47%  76/yr | 2025-26 $ +36.6  49%  47/yr  ← all periods +
+  trail         C4 VWAP side   ALL   | 2011-18 $ +20.3  46%  75/yr | 2019-24 $ +14.6  46%  76/yr | 2025-26 $ +44.3  49%  47/yr  ← all periods +
+  trail         C5 any2        FIRST | 2011-18 $  +6.8  45%  75/yr | 2019-24 $ +11.4  47%  76/yr | 2025-26 $ +36.6  49%  47/yr  ← all periods +
+  trail         C5 any2        ALL   | 2011-18 $ +19.9  46%  75/yr | 2019-24 $ +15.1  47%  76/yr | 2025-26 $ +44.3  49%  47/yr  ← all periods +
+  trail         C6 gap+slope   FIRST | 2011-18 $  +4.3  46%  38/yr | 2019-24 $ +15.3  48%  40/yr | 2025-26 $ +44.7  53%  24/yr  ← all periods +
+  trail         C6 gap+slope   ALL   | 2011-18 $ +15.3  46%  38/yr | 2019-24 $ +32.7  49%  40/yr | 2025-26 $ +83.6  51%  24/yr  ← all periods +
+  measured move none           FIRST | 2011-18 $ +27.2  18%  75/yr | 2019-24 $ +50.2  20%  76/yr | 2025-26 $ +66.7  19%  47/yr  ← all periods +
+  measured move none           ALL   | 2011-18 $ +47.3  24%  75/yr | 2019-24 $ +69.2  26%  76/yr | 2025-26 $ +45.3  22%  47/yr  ← all periods +
+  measured move C1 gap         FIRST | 2011-18 $ +55.7  20%  39/yr | 2019-24 $ +72.9  23%  40/yr | 2025-26 $ +26.2  19%  24/yr  ← all periods +
+  measured move C1 gap         ALL   | 2011-18 $ +85.6  26%  39/yr | 2019-24 $+112.7  32%  40/yr | 2025-26 $ -25.5  19%  24/yr
+  measured move C2 VIX fell    FIRST | 2011-18 $ +35.5  18%  39/yr | 2019-24 $ +67.8  22%  43/yr | 2025-26 $+115.3  22%  27/yr  ← all periods +
+  measured move C2 VIX fell    ALL   | 2011-18 $ +56.1  23%  39/yr | 2019-24 $ +93.9  29%  43/yr | 2025-26 $ +80.9  22%  27/yr  ← all periods +
+  measured move C3 VWAP slope  FIRST | 2011-18 $ +28.0  18%  75/yr | 2019-24 $ +52.9  20%  75/yr | 2025-26 $ +66.7  19%  47/yr  ← all periods +
+  measured move C3 VWAP slope  ALL   | 2011-18 $ +48.2  24%  75/yr | 2019-24 $ +72.5  27%  75/yr | 2025-26 $ +45.3  22%  47/yr  ← all periods +
+  measured move C4 VWAP side   FIRST | 2011-18 $ +27.6  18%  75/yr | 2019-24 $ +50.7  20%  76/yr | 2025-26 $ +66.7  19%  47/yr  ← all periods +
+  measured move C4 VWAP side   ALL   | 2011-18 $ +47.7  24%  75/yr | 2019-24 $ +69.7  26%  76/yr | 2025-26 $ +45.3  22%  47/yr  ← all periods +
+  measured move C5 any2        FIRST | 2011-18 $ +27.2  18%  75/yr | 2019-24 $ +51.3  20%  76/yr | 2025-26 $ +66.7  19%  47/yr  ← all periods +
+  measured move C5 any2        ALL   | 2011-18 $ +47.3  24%  75/yr | 2019-24 $ +70.8  26%  76/yr | 2025-26 $ +45.3  22%  47/yr  ← all periods +
+  measured move C6 gap+slope   FIRST | 2011-18 $ +56.2  20%  38/yr | 2019-24 $ +75.6  23%  40/yr | 2025-26 $ +26.2  19%  24/yr  ← all periods +
+  measured move C6 gap+slope   ALL   | 2011-18 $ +86.1  26%  38/yr | 2019-24 $+115.9  32%  40/yr | 2025-26 $ -25.5  19%  24/yr
+
+account test on: [('measured move', 'C2 VIX fell', 'ALL'), ('measured move', 'C6 gap+slope', 'FIRST'), ('measured move', 'C1 gap', 'FIRST')]
+
+######## edge kept 50 %
+== 2019-24 (125 starts)
+  2 × M (plan)                                               any paid ≤2/≤3/≤6 mo  17/ 36/ 63  none  26  net mean $ +1208 median $  +621  accts paid 1.37
+  2 × measured move C2 VIX fell ALL, funded gap retest       any paid ≤2/≤3/≤6 mo   2/  2/ 18  none  56  net mean $  +597 median $  -181  accts paid 0.81
+  2 × measured move C2 VIX fell ALL, funded same 2 MNQ       any paid ≤2/≤3/≤6 mo   0/  1/  3  none  72  net mean $  +206 median $   -90  accts paid 0.51
+  M + measured move C2 VIX fell ALL                          any paid ≤2/≤3/≤6 mo  17/ 36/ 62  none  20  net mean $  +897 median $  +641  accts paid 1.07
+  2 × measured move C6 gap+slope FIRST, funded gap retest    any paid ≤2/≤3/≤6 mo   0/  0/ 10  none  69  net mean $  +601 median $   -90  accts paid 0.60
+  2 × measured move C6 gap+slope FIRST, funded same 2 MNQ    any paid ≤2/≤3/≤6 mo   0/  0/  1  none  89  net mean $   -30 median $   -90  accts paid 0.18
+  M + measured move C6 gap+slope FIRST                       any paid ≤2/≤3/≤6 mo  15/ 34/ 58  none  26  net mean $  +902 median $  +338  accts paid 0.97
+  2 × measured move C1 gap FIRST, funded gap retest          any paid ≤2/≤3/≤6 mo   0/  0/ 10  none  68  net mean $  +642 median $   -90  accts paid 0.62
+  2 × measured move C1 gap FIRST, funded same 2 MNQ          any paid ≤2/≤3/≤6 mo   0/  0/  1  none  88  net mean $   -18 median $   -90  accts paid 0.20
+  M + measured move C1 gap FIRST                             any paid ≤2/≤3/≤6 mo  15/ 34/ 58  none  26  net mean $  +917 median $  +338  accts paid 0.98
+== 2025-26 (21 starts)
+  2 × M (plan)                                               any paid ≤2/≤3/≤6 mo  38/ 43/ 81  none  19  net mean $ +1540 median $  +722  accts paid 1.52
+  2 × measured move C2 VIX fell ALL, funded gap retest       any paid ≤2/≤3/≤6 mo   0/  0/  0  none 100  net mean $  -131 median $   -90  accts paid 0.00
+  2 × measured move C2 VIX fell ALL, funded same 2 MNQ       any paid ≤2/≤3/≤6 mo   0/  0/  0  none 100  net mean $  -131 median $   -90  accts paid 0.00
+  M + measured move C2 VIX fell ALL                          any paid ≤2/≤3/≤6 mo  38/ 43/ 76  none  24  net mean $  +748 median $  +271  accts paid 0.76
+  2 × measured move C6 gap+slope FIRST, funded gap retest    any paid ≤2/≤3/≤6 mo   0/  0/  0  none 100  net mean $   -90 median $   -90  accts paid 0.00
+  2 × measured move C6 gap+slope FIRST, funded same 2 MNQ    any paid ≤2/≤3/≤6 mo   0/  0/  0  none 100  net mean $   -90 median $   -90  accts paid 0.00
+  M + measured move C6 gap+slope FIRST                       any paid ≤2/≤3/≤6 mo  38/ 43/ 76  none  24  net mean $  +767 median $  +316  accts paid 0.76
+  2 × measured move C1 gap FIRST, funded gap retest          any paid ≤2/≤3/≤6 mo   0/  0/  0  none 100  net mean $   -90 median $   -90  accts paid 0.00
+  2 × measured move C1 gap FIRST, funded same 2 MNQ          any paid ≤2/≤3/≤6 mo   0/  0/  0  none 100  net mean $   -90 median $   -90  accts paid 0.00
+  M + measured move C1 gap FIRST                             any paid ≤2/≤3/≤6 mo  38/ 43/ 76  none  24  net mean $  +767 median $  +316  accts paid 0.76
+
+######## edge kept 0 %  (zero-edge control)
+== 2019-24 (125 starts)
+  2 × M (plan)                                               any paid ≤2/≤3/≤6 mo  10/ 20/ 33  none  58  net mean $  +297 median $  -361  accts paid 0.73
+  2 × measured move C2 VIX fell ALL, funded gap retest       any paid ≤2/≤3/≤6 mo   1/  2/  7  none  81  net mean $  +316 median $  -181  accts paid 0.34
+  2 × measured move C2 VIX fell ALL, funded same 2 MNQ       any paid ≤2/≤3/≤6 mo   0/  0/  1  none  98  net mean $  -186 median $  -181  accts paid 0.03
+  M + measured move C2 VIX fell ALL                          any paid ≤2/≤3/≤6 mo   8/ 18/ 30  none  54  net mean $  +302 median $  -271  accts paid 0.52
+  2 × measured move C6 gap+slope FIRST, funded gap retest    any paid ≤2/≤3/≤6 mo   0/  0/  2  none  84  net mean $   +44 median $  -181  accts paid 0.29
+  2 × measured move C6 gap+slope FIRST, funded same 2 MNQ    any paid ≤2/≤3/≤6 mo   0/  0/  0  none 100  net mean $  -167 median $  -181  accts paid 0.00
+  M + measured move C6 gap+slope FIRST                       any paid ≤2/≤3/≤6 mo   8/ 17/ 28  none  57  net mean $  +168 median $  -226  accts paid 0.50
+  2 × measured move C1 gap FIRST, funded gap retest          any paid ≤2/≤3/≤6 mo   0/  0/  2  none  87  net mean $   +14 median $  -181  accts paid 0.21
+  2 × measured move C1 gap FIRST, funded same 2 MNQ          any paid ≤2/≤3/≤6 mo   0/  0/  0  none 100  net mean $  -171 median $  -181  accts paid 0.00
+  M + measured move C1 gap FIRST                             any paid ≤2/≤3/≤6 mo   8/ 17/ 28  none  59  net mean $  +157 median $  -226  accts paid 0.46
+== 2025-26 (21 starts)
+  2 × M (plan)                                               any paid ≤2/≤3/≤6 mo  33/ 38/ 38  none  62  net mean $  +929 median $  -361  accts paid 0.71
+  2 × measured move C2 VIX fell ALL, funded gap retest       any paid ≤2/≤3/≤6 mo   0/  0/  0  none 100  net mean $  -135 median $  -135  accts paid 0.00
+  2 × measured move C2 VIX fell ALL, funded same 2 MNQ       any paid ≤2/≤3/≤6 mo   0/  0/  0  none 100  net mean $  -135 median $  -135  accts paid 0.00
+  M + measured move C2 VIX fell ALL                          any paid ≤2/≤3/≤6 mo  33/ 38/ 38  none  62  net mean $  +449 median $  -226  accts paid 0.38
+  2 × measured move C6 gap+slope FIRST, funded gap retest    any paid ≤2/≤3/≤6 mo   0/  0/  0  none 100  net mean $   -90 median $   -90  accts paid 0.00
+  2 × measured move C6 gap+slope FIRST, funded same 2 MNQ    any paid ≤2/≤3/≤6 mo   0/  0/  0  none 100  net mean $   -90 median $   -90  accts paid 0.00
+  M + measured move C6 gap+slope FIRST                       any paid ≤2/≤3/≤6 mo  33/ 38/ 38  none  62  net mean $  +471 median $  -226  accts paid 0.38
+  2 × measured move C1 gap FIRST, funded gap retest          any paid ≤2/≤3/≤6 mo   0/  0/  0  none 100  net mean $   -90 median $   -90  accts paid 0.00
+  2 × measured move C1 gap FIRST, funded same 2 MNQ          any paid ≤2/≤3/≤6 mo   0/  0/  0  none 100  net mean $   -90 median $   -90  accts paid 0.00
+  M + measured move C1 gap FIRST                             any paid ≤2/≤3/≤6 mo  33/ 38/ 38  none  62  net mean $  +471 median $  -226  accts paid 0.38

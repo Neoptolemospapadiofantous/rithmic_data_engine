@@ -1,0 +1,62 @@
+FLAG VOLUME GATES on arm D 1m (09:45-11:00 registrations), 1 NQ, cost 0.25 pt; dynamic replay (a refused flag frees later flags)
+diff = variant $ - baseline $ per day (days where either traded); t on those days
+
+BASELINE disc     n  571  win  17.2%  $    8,285  $     872/yr  R/trade +0.155
+BASELINE conf     n  418  win  17.2%  $   49,265  $   7,192/yr  R/trade +0.440
+BASELINE 2025-26  n   90  win  15.6%  $    8,225  $   4,446/yr  R/trade +0.246
+
+=== V1: POLE_RV >= 1.0
+  disc     n  398  win  16.1%  $    4,210  $     443/yr  R/trade +0.103   diff $   -4,075 ($   -429/yr)  t -1.56 on 457 days
+  conf     n  316  win  18.0%  $   43,295  $   6,320/yr  R/trade +0.508   diff $   -5,970 ($   -872/yr)  t -0.74 on 328 days
+  2025-26  n   68  win  11.8%  $    1,870  $   1,011/yr  R/trade -0.018   diff $   -6,355 ($ -3,435/yr)  t -1.15 on 70 days
+  static disc     skips 180: diff $  -3,980  kept R +0.103 vs skipped R +0.268 | PLACEBO (prior day) skips 300: diff $  -4,855  kept +0.157 vs skipped +0.154
+  static conf     skips 109: diff $  -8,110  kept R +0.503 vs skipped R +0.261 | PLACEBO (prior day) skips 169: diff $ -14,310  kept +0.434 vs skipped +0.449
+  static 2025-26  skips  24: diff $  -5,745  kept R +0.012 vs skipped R +0.889 | PLACEBO (prior day) skips  37: diff $  +8,670  kept +0.676 vs skipped -0.371
+
+=== V2: POLE_RV >= 1.5
+  disc     n  196  win  17.3%  $    3,985  $     419/yr  R/trade +0.244   diff $   -4,300 ($   -453/yr)  t -1.20 on 457 days
+  conf     n   99  win  15.2%  $   22,520  $   3,288/yr  R/trade +0.357   diff $  -26,745 ($ -3,904/yr)  t -1.80 on 328 days
+  2025-26  n   20  win  15.0%  $    6,785  $   3,668/yr  R/trade +0.397   diff $   -1,440 ($   -778/yr)  t -0.18 on 70 days
+  static disc     skips 386: diff $  -4,100  kept R +0.279 vs skipped R +0.095 | PLACEBO (prior day) skips 476: diff $  -7,245  kept +0.034 vs skipped +0.179
+  static conf     skips 338: diff $ -26,800  kept R +0.481 vs skipped R +0.430 | PLACEBO (prior day) skips 381: diff $ -40,605  kept +0.429 vs skipped +0.441
+  static 2025-26  skips  71: diff $  -1,020  kept R +0.471 vs skipped R +0.185 | PLACEBO (prior day) skips  76: diff $  -7,190  kept -0.008 vs skipped +0.292
+
+=== V3: CONTRACT <= 0.7
+  disc     n  209  win  16.7%  $    3,205  $     337/yr  R/trade +0.150   diff $   -5,080 ($   -535/yr)  t -1.22 on 457 days
+  conf     n   72  win   8.3%  $   -4,500  $    -657/yr  R/trade -0.268   diff $  -53,765 ($ -7,849/yr)  t -2.70 on 328 days
+  2025-26  n    9  win   0.0%  $   -2,840  $  -1,535/yr  R/trade -1.018   diff $  -11,065 ($ -5,981/yr)  t -0.84 on 70 days
+  static disc     skips 389: diff $  -4,085  kept R +0.288 vs skipped R +0.093 | PLACEBO (prior day) skips 463: diff $  -7,995  kept +0.109 vs skipped +0.166
+  static conf     skips 362: diff $ -52,215  kept R -0.224 vs skipped R +0.543 | PLACEBO (prior day) skips 381: diff $ -49,685  kept +0.015 vs skipped +0.481
+  static 2025-26  skips  82: diff $ -10,890  kept R -1.016 vs skipped R +0.369 | PLACEBO (prior day) skips  74: diff $  -8,575  kept -0.162 vs skipped +0.334
+
+=== V4: scratch at entry-minute close if ENTRY_RV < 1.0
+  disc     n  653  win  22.4%  $    2,465  $     259/yr  R/trade +0.010   diff $   -5,820 ($   -613/yr)  t -2.06 on 457 days
+  conf     n  459  win  28.8%  $   21,985  $   3,209/yr  R/trade +0.148   diff $  -27,280 ($ -3,982/yr)  t -2.25 on 328 days
+  2025-26  n   94  win  27.7%  $    7,200  $   3,892/yr  R/trade +0.163   diff $   -1,025 ($   -554/yr)  t -0.18 on 70 days
+  static disc     scratches 277/515 eligible: diff $  -5,450 | RANDOM scratch same rate: mean $  -6,092 (5-95% -9,466 .. -2,615); variant beats 62% of draws
+  static conf     scratches 189/362 eligible: diff $ -25,480 | RANDOM scratch same rate: mean $ -27,637 (5-95% -42,954 .. -13,380); variant beats 58% of draws
+  static 2025-26  scratches 38/82 eligible: diff $  -2,370 | RANDOM scratch same rate: mean $  -3,577 (5-95% -14,343 .. +5,822); variant beats 52% of draws
+
+=== V5: DAY_RV >= 1.0
+  disc     n  347  win  16.7%  $    5,230  $     551/yr  R/trade +0.168   diff $   -3,055 ($   -322/yr)  t -1.17 on 457 days
+  conf     n  272  win  19.1%  $   47,680  $   6,961/yr  R/trade +0.590   diff $   -1,585 ($   -231/yr)  t -0.18 on 328 days
+  2025-26  n   58  win  15.5%  $    7,985  $   4,316/yr  R/trade +0.268   diff $     -240 ($   -130/yr)  t -0.05 on 70 days
+  static disc     skips 225: diff $  -3,010  kept R +0.172 vs skipped R +0.129 | PLACEBO (prior day) skips 279: diff $  -1,785  kept +0.280 vs skipped +0.024
+  static conf     skips 148: diff $  -4,700  kept R +0.557 vs skipped R +0.227 | PLACEBO (prior day) skips 171: diff $ -15,910  kept +0.392 vs skipped +0.510
+  static 2025-26  skips  33: diff $     -50  kept R +0.291 vs skipped R +0.167 | PLACEBO (prior day) skips  34: diff $  +4,830  kept +0.400 vs skipped -0.008
+
+=== V6: POLE_RV >= 1.0 and CONTRACT <= 0.7
+  disc     n  158  win  14.6%  $      440  $      46/yr  R/trade -0.052   diff $   -7,845 ($   -826/yr)  t -1.75 on 457 days
+  conf     n   55  win   9.1%  $   -4,850  $    -708/yr  R/trade -0.257   diff $  -54,115 ($ -7,900/yr)  t -2.69 on 328 days
+  2025-26  n    8  win   0.0%  $   -2,580  $  -1,395/yr  R/trade -1.017   diff $  -10,805 ($ -5,841/yr)  t -0.82 on 70 days
+  static disc     skips 439: diff $  -6,880  kept R +0.089 vs skipped R +0.175 | PLACEBO (prior day) skips 509: diff $  -8,440  kept +0.019 vs skipped +0.172
+  static conf     skips 378: diff $ -52,650  kept R -0.211 vs skipped R +0.509 | PLACEBO (prior day) skips 391: diff $ -48,180  kept +0.079 vs skipped +0.465
+  static 2025-26  skips  83: diff $ -10,630  kept R -1.016 vs skipped R +0.352 | PLACEBO (prior day) skips  80: diff $  -6,420  kept +0.352 vs skipped +0.232
+
+VERDICTS (PASS = diff > 0 both periods AND (conf t >= 2 or Holm p < 0.05) AND conf static diff beats its control)
+  V1: disc diff $-4,075 (t -1.56) | conf diff $-5,970 (t -0.74, one-sided p 0.770, Holm 1.000) | beats control in conf: True -> FAIL
+  V2: disc diff $-4,300 (t -1.20) | conf diff $-26,745 (t -1.80, one-sided p 0.964, Holm 1.000) | beats control in conf: True -> FAIL
+  V3: disc diff $-5,080 (t -1.22) | conf diff $-53,765 (t -2.70, one-sided p 0.997, Holm 1.000) | beats control in conf: False -> FAIL
+  V4: disc diff $-5,820 (t -2.06) | conf diff $-27,280 (t -2.25, one-sided p 0.988, Holm 1.000) | beats control in conf: True -> FAIL
+  V5: disc diff $-3,055 (t -1.17) | conf diff $-1,585 (t -0.18, one-sided p 0.573, Holm 1.000) | beats control in conf: True -> FAIL
+  V6: disc diff $-7,845 (t -1.75) | conf diff $-54,115 (t -2.69, one-sided p 0.996, Holm 1.000) | beats control in conf: False -> FAIL

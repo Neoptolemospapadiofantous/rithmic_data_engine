@@ -1,0 +1,22 @@
+Nasdaq-100 1986-01-02 → 2026-11-02, 10290 closes
+
+== 1986-2026
+  BUY & HOLD           CAGR  14.1%  Sharpe 0.63  max DD  82.9%  worst year  -41.9% (2008)  longest under water 15.6 yrs | crashes: 2000-02 -82% 2008 -53% 2020 -28% 2022 -35%
+  VOL-TARGET 15%       CAGR  13.1%  Sharpe 0.82  max DD  45.3%  worst year  -21.5% (2008)  longest under water  7.3 yrs | crashes: 2000-02 -45% 2008 -31% 2020 -14% 2022 -20%
+  TREND 200d           CAGR  11.1%  Sharpe 0.67  max DD  60.9%  worst year  -25.2% (2000)  longest under water 15.0 yrs | crashes: 2000-02 -50% 2008 -24% 2020 -22% 2022 -18%
+  VOL-TARGET + TREND   CAGR   9.5%  Sharpe 0.69  max DD  29.7%  worst year  -13.4% (2008)  longest under water 10.0 yrs | crashes: 2000-02 -21% 2008 -18% 2020 -13% 2022 -11%
+  VOL-TARGET + VIX<30  CAGR  10.4%  Sharpe 0.69  max DD  54.7%  worst year  -23.1% (2001)  longest under water 12.0 yrs | crashes: 2000-02 -50% 2008 -22% 2020 -10% 2022 -24%
+
+== 1986-2009
+  BUY & HOLD           CAGR  11.7%  Sharpe 0.52  max DD  82.9%  worst year  -41.9% (2008)  longest under water  9.7 yrs
+  VOL-TARGET 15%       CAGR  10.8%  Sharpe 0.70  max DD  45.3%  worst year  -21.5% (2008)  longest under water  7.3 yrs
+  TREND 200d           CAGR  10.3%  Sharpe 0.59  max DD  60.9%  worst year  -25.2% (2000)  longest under water  9.7 yrs
+  VOL-TARGET + TREND   CAGR   7.3%  Sharpe 0.58  max DD  29.7%  worst year  -13.4% (2008)  longest under water  9.7 yrs
+  VOL-TARGET + VIX<30  CAGR   8.0%  Sharpe 0.56  max DD  54.7%  worst year  -23.1% (2001)  longest under water  9.7 yrs
+
+== 2010-2026
+  BUY & HOLD           CAGR  17.5%  Sharpe 0.88  max DD  35.6%  worst year  -33.0% (2022)  longest under water  2.1 yrs
+  VOL-TARGET 15%       CAGR  16.4%  Sharpe 0.98  max DD  22.7%  worst year  -19.3% (2022)  longest under water  1.6 yrs
+  TREND 200d           CAGR  12.3%  Sharpe 0.81  max DD  21.9%  worst year  -17.9% (2022)  longest under water  1.6 yrs
+  VOL-TARGET + TREND   CAGR  12.6%  Sharpe 0.84  max DD  21.6%  worst year  -10.8% (2022)  longest under water  1.6 yrs
+  VOL-TARGET + VIX<30  CAGR  13.8%  Sharpe 0.87  max DD  27.3%  worst year  -23.1% (2022)  longest under water  2.0 yrs

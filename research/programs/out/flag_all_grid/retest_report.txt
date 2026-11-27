@@ -1,0 +1,282 @@
+flag_all_grid RETEST — NY 'all flags', retest entries × smaller targets, NQ 1m 20100722-20261105, cost 0.25 pt, points per 1 NQ
+R = net points / risk at the fill. Eras: 2010-19 | 2020-24 | 2025-26.
+
+RAW — every flag that breaks 09:40-10:30 (one per break: smallest chart), no cap, overlaps allowed
+  entry    target      filled  fill%   win% | avg R 2010-19 2020-24 2025-26 | win% by era
+  brk      r0.5         37553   100%    66% | -0.081 -0.020 -0.002 | 66 66 67
+  brk      r1           37533   100%    50% | -0.080 -0.016 +0.023 | 49 50 52
+  brk      r1.5         37483   100%    40% | -0.086 -0.007 +0.038 | 39 40 42
+  brk      r2           37365    99%    34% | -0.074 -0.002 +0.049 | 33 34 35
+  brk      pole0.25     37553   100%    53% | -0.088 -0.019 +0.048 | 54 51 52
+  brk      pole0.5      37519   100%    38% | -0.064 +0.015 +0.092 | 39 37 37
+  brk      pt10         37462   100%    46% | -0.060 -0.012 +0.004 | 32 63 72
+  brk      pt20         36798    98%    33% | -0.118 -0.012 +0.039 | 19 47 59
+  brk      mm           37103    99%    25% | -0.042 +0.062 +0.119 | 26 24 24
+  rt0_15   r0.5         23114    62%    51% | -0.305 -0.265 -0.237 | 51 50 52
+  rt0_15   r1           29526    79%    39% | -0.284 -0.233 -0.190 | 39 39 41
+  rt0_15   r1.5         31946    85%    32% | -0.281 -0.217 -0.161 | 32 32 34
+  rt0_15   r2           32886    88%    27% | -0.267 -0.205 -0.155 | 27 27 29
+  rt0_15   pole0.25     28846    77%    41% | -0.300 -0.236 -0.177 | 41 39 41
+  rt0_15   pole0.5      32561    87%    30% | -0.252 -0.201 -0.123 | 31 29 30
+  rt0_15   pt10         29395    78%    34% | -0.253 -0.254 -0.266 | 25 47 53
+  rt0_15   pt20         31850    85%    25% | -0.292 -0.229 -0.180 | 15 37 46
+  rt0_15   mm           33536    89%    20% | -0.229 -0.149 -0.080 | 20 20 20
+  rt0_30   r0.5         23117    62%    51% | -0.305 -0.265 -0.237 | 51 50 52
+  rt0_30   r1           29572    79%    39% | -0.284 -0.232 -0.190 | 39 39 41
+  rt0_30   r1.5         32091    85%    32% | -0.280 -0.216 -0.160 | 32 32 34
+  rt0_30   r2           33159    88%    27% | -0.266 -0.202 -0.155 | 27 27 29
+  rt0_30   pole0.25     28861    77%    41% | -0.300 -0.236 -0.177 | 41 39 41
+  rt0_30   pole0.5      32820    87%    30% | -0.249 -0.198 -0.124 | 31 29 30
+  rt0_30   pt10         29720    79%    33% | -0.249 -0.254 -0.266 | 25 47 53
+  rt0_30   pt20         32339    86%    25% | -0.289 -0.230 -0.180 | 15 37 46
+  rt0_30   mm           34177    91%    20% | -0.223 -0.144 -0.080 | 21 20 20
+  rt25_15  r0.5          6527    17%    49% | -0.378 -0.267 -0.225 | 47 50 53
+  rt25_15  r1           19524    52%    39% | -0.320 -0.221 -0.168 | 39 40 42
+  rt25_15  r1.5         25070    67%    32% | -0.326 -0.196 -0.134 | 31 33 35
+  rt25_15  r2           27589    73%    27% | -0.321 -0.192 -0.104 | 26 28 30
+  rt25_15  pole0.25     21075    56%    33% | -0.354 -0.215 -0.126 | 33 33 35
+  rt25_15  pole0.5      28082    75%    25% | -0.291 -0.180 -0.056 | 25 24 26
+  rt25_15  pt10         22062    59%    25% | -0.302 -0.268 -0.300 | 20 38 41
+  rt25_15  pt20         27001    72%    20% | -0.313 -0.216 -0.187 | 12 31 38
+  rt25_15  mm           30295    81%    15% | -0.263 -0.106 -0.007 | 15 15 16
+  rt50_15  r0.5             0     0%     0% | +0.000 +0.000 +0.000 | 0 0 0
+  rt50_15  r1               0     0%     0% | +0.000 +0.000 +0.000 | 0 0 0
+  rt50_15  r1.5         11103    30%    31% | -0.400 -0.238 -0.154 | 29 32 35
+  rt50_15  r2           17216    46%    27% | -0.375 -0.199 -0.099 | 25 28 31
+  rt50_15  pole0.25     13537    36%    23% | -0.445 -0.194 -0.063 | 22 24 26
+  rt50_15  pole0.5      22945    61%    18% | -0.341 -0.176 -0.040 | 18 18 19
+  rt50_15  pt10         16318    43%    16% | -0.362 -0.338 -0.427 | 14 24 24
+  rt50_15  pt20         21940    58%    13% | -0.361 -0.214 -0.108 | 9 22 29
+  rt50_15  mm           26930    72%    10% | -0.333 -0.086 +0.022 | 10 10 11
+  (37571 breaks)
+
+PLAIN AUTOMATION, NY_open 09:40-10:30, any chart, both sides, no rank, no green stop — every entry × target, 1 and 2 trades a day
+  NY_open 09:40-10:30  tf=any both rk>=0 max=1 brk     r0.5     gs=0 | tr/s 1.00 fill 100% WR 68% PF 1.00 | R/tr -0.047 +0.006 -0.014 | pts/s -0.19 +0.49 -0.76 | tot -78 DD 1000 t -0.1 +yrs 5/16
+  NY_open 09:40-10:30  tf=any both rk>=0 max=2 brk     r0.5     gs=0 | tr/s 1.98 fill 100% WR 68% PF 1.02 | R/tr -0.054 +0.009 +0.010 | pts/s -0.37 +1.02 +0.52 | tot +612 DD 1345 t 0.5 +yrs 6/16
+  NY_open 09:40-10:30  tf=any both rk>=0 max=1 brk     r1       gs=0 | tr/s 1.00 fill 100% WR 51% PF 0.98 | R/tr -0.036 +0.016 -0.024 | pts/s -0.20 +0.67 -2.36 | tot -423 DD 1480 t -0.3 +yrs 5/16
+  NY_open 09:40-10:30  tf=any both rk>=0 max=2 brk     r1       gs=0 | tr/s 1.96 fill 100% WR 51% PF 1.03 | R/tr -0.043 +0.015 +0.050 | pts/s -0.28 +1.36 +2.07 | tot +1767 DD 2186 t 1.0 +yrs 9/16
+  NY_open 09:40-10:30  tf=any both rk>=0 max=1 brk     r1.5     gs=0 | tr/s 1.00 fill 100% WR 41% PF 0.99 | R/tr -0.045 -0.004 +0.030 | pts/s -0.25 +0.50 -0.83 | tot -226 DD 2071 t -0.2 +yrs 4/16
+  NY_open 09:40-10:30  tf=any both rk>=0 max=2 brk     r1.5     gs=0 | tr/s 1.92 fill 100% WR 41% PF 1.04 | R/tr -0.043 +0.033 +0.058 | pts/s -0.38 +1.93 +1.85 | tot +2179 DD 2814 t 1.0 +yrs 6/16
+  NY_open 09:40-10:30  tf=any both rk>=0 max=1 brk     r2       gs=0 | tr/s 1.00 fill 99% WR 34% PF 1.03 | R/tr -0.061 +0.019 +0.035 | pts/s -0.23 +1.25 +0.03 | tot +1062 DD 1466 t 0.6 +yrs 6/16
+  NY_open 09:40-10:30  tf=any both rk>=0 max=2 brk     r2       gs=0 | tr/s 1.89 fill 99% WR 35% PF 1.07 | R/tr -0.041 +0.050 +0.106 | pts/s -0.23 +3.06 +3.97 | tot +4704 DD 1922 t 1.9 +yrs 9/16
+  NY_open 09:40-10:30  tf=any both rk>=0 max=1 brk     pole0.25 gs=0 | tr/s 1.00 fill 100% WR 62% PF 1.02 | R/tr -0.047 -0.002 +0.028 | pts/s -0.16 +0.32 +0.78 | tot +303 DD 987 t 0.3 +yrs 5/16
+  NY_open 09:40-10:30  tf=any both rk>=0 max=2 brk     pole0.25 gs=0 | tr/s 1.98 fill 100% WR 60% PF 1.02 | R/tr -0.063 -0.009 +0.054 | pts/s -0.41 +0.23 +4.49 | tot +850 DD 2178 t 0.6 +yrs 6/16
+  NY_open 09:40-10:30  tf=any both rk>=0 max=1 brk     pole0.5  gs=0 | tr/s 1.00 fill 100% WR 45% PF 1.01 | R/tr -0.044 +0.001 +0.066 | pts/s -0.23 +0.43 +1.01 | tot +355 DD 1540 t 0.3 +yrs 7/16
+  NY_open 09:40-10:30  tf=any both rk>=0 max=2 brk     pole0.5  gs=0 | tr/s 1.95 fill 100% WR 45% PF 1.08 | R/tr -0.027 +0.048 +0.093 | pts/s +0.00 +1.98 +5.81 | tot +4505 DD 1399 t 2.2 +yrs 11/16
+  NY_open 09:40-10:30  tf=any both rk>=0 max=1 brk     pt10     gs=0 | tr/s 1.00 fill 100% WR 47% PF 0.99 | R/tr -0.050 +0.002 +0.006 | pts/s -0.13 +0.30 -0.51 | tot -104 DD 550 t -0.1 +yrs 9/16
+  NY_open 09:40-10:30  tf=any both rk>=0 max=2 brk     pt10     gs=0 | tr/s 1.92 fill 100% WR 48% PF 1.01 | R/tr -0.059 +0.008 -0.000 | pts/s -0.21 +0.94 -0.62 | tot +503 DD 746 t 0.5 +yrs 9/16
+  NY_open 09:40-10:30  tf=any both rk>=0 max=1 brk     pt20     gs=0 | tr/s 1.00 fill 97% WR 33% PF 0.98 | R/tr -0.159 -0.009 +0.059 | pts/s -0.52 +0.39 +0.97 | tot -405 DD 1644 t -0.4 +yrs 5/16
+  NY_open 09:40-10:30  tf=any both rk>=0 max=2 brk     pt20     gs=0 | tr/s 1.85 fill 97% WR 34% PF 1.02 | R/tr -0.133 +0.009 +0.064 | pts/s -0.61 +0.94 +3.99 | tot +1118 DD 2123 t 0.8 +yrs 8/16
+  NY_open 09:40-10:30  tf=any both rk>=0 max=1 brk     mm       gs=0 | tr/s 1.00 fill 98% WR 31% PF 1.05 | R/tr -0.030 +0.030 +0.105 | pts/s -0.24 +1.41 +1.39 | tot +1701 DD 1960 t 0.9 +yrs 6/16
+  NY_open 09:40-10:30  tf=any both rk>=0 max=2 brk     mm       gs=0 | tr/s 1.87 fill 98% WR 30% PF 1.11 | R/tr -0.038 +0.090 +0.127 | pts/s -0.44 +4.73 +7.22 | tot +7434 DD 2527 t 2.5 +yrs 8/16
+  NY_open 09:40-10:30  tf=any both rk>=0 max=1 rt0_15  r0.5     gs=0 | tr/s 0.99 fill 65% WR 51% PF 0.57 | R/tr -0.311 -0.252 -0.203 | pts/s -1.35 -4.48 -5.93 | tot -10903 DD 11014 t -11.6 +yrs 0/16
+  NY_open 09:40-10:30  tf=any both rk>=0 max=2 rt0_15  r0.5     gs=0 | tr/s 1.92 fill 65% WR 52% PF 0.60 | R/tr -0.286 -0.234 -0.197 | pts/s -2.31 -8.00 -10.72 | tot -19274 DD 19380 t -14.0 +yrs 0/16
+  NY_open 09:40-10:30  tf=any both rk>=0 max=1 rt0_15  r1       gs=0 | tr/s 1.00 fill 80% WR 41% PF 0.68 | R/tr -0.245 -0.230 -0.195 | pts/s -1.06 -4.05 -6.91 | tot -9991 DD 10021 t -8.4 +yrs 0/16
+  NY_open 09:40-10:30  tf=any both rk>=0 max=2 rt0_15  r1       gs=0 | tr/s 1.94 fill 80% WR 41% PF 0.72 | R/tr -0.238 -0.204 -0.137 | pts/s -1.97 -7.42 -9.33 | tot -17245 DD 17300 t -9.8 +yrs 0/16
+  NY_open 09:40-10:30  tf=any both rk>=0 max=1 rt0_15  r1.5     gs=0 | tr/s 1.00 fill 85% WR 32% PF 0.74 | R/tr -0.258 -0.221 -0.162 | pts/s -1.05 -3.47 -6.04 | tot -8956 DD 8992 t -6.4 +yrs 1/16
+  NY_open 09:40-10:30  tf=any both rk>=0 max=2 rt0_15  r1.5     gs=0 | tr/s 1.92 fill 85% WR 33% PF 0.76 | R/tr -0.253 -0.196 -0.133 | pts/s -1.98 -6.84 -8.42 | tot -16231 DD 16339 t -7.8 +yrs 0/16
+  NY_open 09:40-10:30  tf=any both rk>=0 max=1 rt0_15  r2       gs=0 | tr/s 1.00 fill 86% WR 28% PF 0.81 | R/tr -0.218 -0.197 -0.142 | pts/s -0.82 -2.71 -4.75 | tot -7005 DD 7226 t -4.3 +yrs 1/16
+  NY_open 09:40-10:30  tf=any both rk>=0 max=2 rt0_15  r2       gs=0 | tr/s 1.90 fill 86% WR 29% PF 0.83 | R/tr -0.228 -0.162 -0.085 | pts/s -1.66 -4.74 -5.12 | tot -11676 DD 11832 t -5.0 +yrs 0/16
+  NY_open 09:40-10:30  tf=any both rk>=0 max=1 rt0_15  pole0.25 gs=0 | tr/s 0.99 fill 78% WR 45% PF 0.63 | R/tr -0.272 -0.235 -0.200 | pts/s -1.11 -4.00 -5.94 | tot -9717 DD 9721 t -10.0 +yrs 0/16
+  NY_open 09:40-10:30  tf=any both rk>=0 max=2 rt0_15  pole0.25 gs=0 | tr/s 1.95 fill 78% WR 46% PF 0.67 | R/tr -0.260 -0.210 -0.132 | pts/s -2.01 -7.87 -6.36 | tot -16927 DD 17010 t -11.6 +yrs 0/16
+  NY_open 09:40-10:30  tf=any both rk>=0 max=1 rt0_15  pole0.5  gs=0 | tr/s 1.00 fill 85% WR 34% PF 0.75 | R/tr -0.227 -0.226 -0.073 | pts/s -0.97 -3.81 -3.05 | tot -8162 DD 8187 t -6.3 +yrs 0/16
+  NY_open 09:40-10:30  tf=any both rk>=0 max=2 rt0_15  pole0.5  gs=0 | tr/s 1.94 fill 85% WR 34% PF 0.80 | R/tr -0.216 -0.181 -0.084 | pts/s -1.51 -6.17 -3.70 | tot -12668 DD 12864 t -6.6 +yrs 0/16
+  NY_open 09:40-10:30  tf=any both rk>=0 max=1 rt0_15  pt10     gs=0 | tr/s 0.99 fill 77% WR 36% PF 0.56 | R/tr -0.239 -0.270 -0.250 | pts/s -0.89 -4.78 -8.20 | tot -10963 DD 11026 t -13.7 +yrs 0/16
+  NY_open 09:40-10:30  tf=any both rk>=0 max=2 rt0_15  pt10     gs=0 | tr/s 1.91 fill 77% WR 37% PF 0.58 | R/tr -0.249 -0.243 -0.246 | pts/s -1.73 -8.51 -14.38 | tot -19789 DD 19817 t -17.5 +yrs 0/16
+  NY_open 09:40-10:30  tf=any both rk>=0 max=1 rt0_15  pt20     gs=0 | tr/s 1.00 fill 82% WR 26% PF 0.69 | R/tr -0.278 -0.235 -0.157 | pts/s -1.01 -3.97 -4.77 | tot -9062 DD 9209 t -9.0 +yrs 0/16
+  NY_open 09:40-10:30  tf=any both rk>=0 max=2 rt0_15  pt20     gs=0 | tr/s 1.87 fill 82% WR 27% PF 0.72 | R/tr -0.295 -0.175 -0.140 | pts/s -1.98 -6.26 -9.19 | tot -15756 DD 15837 t -10.9 +yrs 0/16
+  NY_open 09:40-10:30  tf=any both rk>=0 max=1 rt0_15  mm       gs=0 | tr/s 1.00 fill 86% WR 23% PF 0.83 | R/tr -0.189 -0.197 -0.059 | pts/s -0.78 -2.87 -3.31 | tot -6616 DD 6954 t -3.7 +yrs 1/16
+  NY_open 09:40-10:30  tf=any both rk>=0 max=2 rt0_15  mm       gs=0 | tr/s 1.87 fill 86% WR 23% PF 0.86 | R/tr -0.221 -0.122 -0.090 | pts/s -1.78 -3.33 -4.45 | tot -9946 DD 10360 t -3.7 +yrs 2/16
+  NY_open 09:40-10:30  tf=any both rk>=0 max=1 rt0_30  r0.5     gs=0 | tr/s 0.99 fill 65% WR 51% PF 0.57 | R/tr -0.311 -0.252 -0.203 | pts/s -1.35 -4.48 -5.93 | tot -10903 DD 11014 t -11.6 +yrs 0/16
+  NY_open 09:40-10:30  tf=any both rk>=0 max=2 rt0_30  r0.5     gs=0 | tr/s 1.92 fill 65% WR 52% PF 0.60 | R/tr -0.286 -0.234 -0.197 | pts/s -2.31 -8.00 -10.72 | tot -19274 DD 19380 t -14.0 +yrs 0/16
+  NY_open 09:40-10:30  tf=any both rk>=0 max=1 rt0_30  r1       gs=0 | tr/s 1.00 fill 80% WR 41% PF 0.68 | R/tr -0.246 -0.230 -0.195 | pts/s -1.06 -4.05 -6.91 | tot -10003 DD 10033 t -8.4 +yrs 0/16
+  NY_open 09:40-10:30  tf=any both rk>=0 max=2 rt0_30  r1       gs=0 | tr/s 1.94 fill 80% WR 41% PF 0.72 | R/tr -0.238 -0.204 -0.137 | pts/s -1.97 -7.42 -9.33 | tot -17251 DD 17306 t -9.8 +yrs 0/16
+  NY_open 09:40-10:30  tf=any both rk>=0 max=1 rt0_30  r1.5     gs=0 | tr/s 1.00 fill 85% WR 32% PF 0.74 | R/tr -0.258 -0.221 -0.169 | pts/s -1.05 -3.47 -6.25 | tot -9028 DD 9063 t -6.4 +yrs 1/16
+  NY_open 09:40-10:30  tf=any both rk>=0 max=2 rt0_30  r1.5     gs=0 | tr/s 1.92 fill 85% WR 33% PF 0.76 | R/tr -0.253 -0.196 -0.137 | pts/s -1.99 -6.88 -8.62 | tot -16388 DD 16496 t -7.8 +yrs 0/16
+  NY_open 09:40-10:30  tf=any both rk>=0 max=1 rt0_30  r2       gs=0 | tr/s 1.00 fill 87% WR 28% PF 0.80 | R/tr -0.218 -0.197 -0.151 | pts/s -0.82 -2.71 -4.99 | tot -7090 DD 7228 t -4.4 +yrs 1/16
+  NY_open 09:40-10:30  tf=any both rk>=0 max=2 rt0_30  r2       gs=0 | tr/s 1.90 fill 87% WR 28% PF 0.83 | R/tr -0.230 -0.162 -0.090 | pts/s -1.69 -4.80 -5.36 | tot -11912 DD 12069 t -5.1 +yrs 0/16
+  NY_open 09:40-10:30  tf=any both rk>=0 max=1 rt0_30  pole0.25 gs=0 | tr/s 0.99 fill 78% WR 45% PF 0.63 | R/tr -0.272 -0.235 -0.200 | pts/s -1.11 -4.00 -5.94 | tot -9717 DD 9721 t -10.0 +yrs 0/16
+  NY_open 09:40-10:30  tf=any both rk>=0 max=2 rt0_30  pole0.25 gs=0 | tr/s 1.95 fill 78% WR 46% PF 0.67 | R/tr -0.260 -0.210 -0.132 | pts/s -2.01 -7.87 -6.36 | tot -16927 DD 17010 t -11.6 +yrs 0/16
+  NY_open 09:40-10:30  tf=any both rk>=0 max=1 rt0_30  pole0.5  gs=0 | tr/s 1.00 fill 86% WR 34% PF 0.74 | R/tr -0.227 -0.226 -0.078 | pts/s -0.97 -3.81 -3.19 | tot -8212 DD 8237 t -6.3 +yrs 0/16
+  NY_open 09:40-10:30  tf=any both rk>=0 max=2 rt0_30  pole0.5  gs=0 | tr/s 1.94 fill 86% WR 34% PF 0.80 | R/tr -0.217 -0.179 -0.090 | pts/s -1.52 -5.99 -3.97 | tot -12558 DD 12753 t -6.5 +yrs 0/16
+  NY_open 09:40-10:30  tf=any both rk>=0 max=1 rt0_30  pt10     gs=0 | tr/s 0.99 fill 77% WR 36% PF 0.56 | R/tr -0.239 -0.270 -0.250 | pts/s -0.89 -4.78 -8.20 | tot -10965 DD 11028 t -13.7 +yrs 0/16
+  NY_open 09:40-10:30  tf=any both rk>=0 max=2 rt0_30  pt10     gs=0 | tr/s 1.91 fill 77% WR 37% PF 0.58 | R/tr -0.247 -0.243 -0.246 | pts/s -1.71 -8.51 -14.38 | tot -19758 DD 19786 t -17.4 +yrs 0/16
+  NY_open 09:40-10:30  tf=any both rk>=0 max=1 rt0_30  pt20     gs=0 | tr/s 1.00 fill 83% WR 26% PF 0.69 | R/tr -0.278 -0.235 -0.157 | pts/s -1.01 -3.97 -4.77 | tot -9064 DD 9212 t -9.0 +yrs 0/16
+  NY_open 09:40-10:30  tf=any both rk>=0 max=2 rt0_30  pt20     gs=0 | tr/s 1.87 fill 83% WR 27% PF 0.72 | R/tr -0.293 -0.175 -0.140 | pts/s -1.98 -6.26 -9.19 | tot -15758 DD 15839 t -10.9 +yrs 0/16
+  NY_open 09:40-10:30  tf=any both rk>=0 max=1 rt0_30  mm       gs=0 | tr/s 1.00 fill 87% WR 23% PF 0.82 | R/tr -0.189 -0.197 -0.066 | pts/s -0.78 -2.87 -3.49 | tot -6681 DD 6957 t -3.8 +yrs 1/16
+  NY_open 09:40-10:30  tf=any both rk>=0 max=2 rt0_30  mm       gs=0 | tr/s 1.87 fill 87% WR 23% PF 0.86 | R/tr -0.218 -0.122 -0.094 | pts/s -1.74 -3.38 -4.64 | tot -9990 DD 10404 t -3.8 +yrs 1/16
+  NY_open 09:40-10:30  tf=any both rk>=0 max=1 rt25_15 r0.5     gs=0 | tr/s 0.79 fill 18% WR 49% PF 0.57 | R/tr -0.376 -0.261 -0.232 | pts/s -0.94 -2.72 -3.56 | tot -6903 DD 6946 t -10.5 +yrs 0/16
+  NY_open 09:40-10:30  tf=any both rk>=0 max=2 rt25_15 r0.5     gs=0 | tr/s 1.26 fill 18% WR 49% PF 0.59 | R/tr -0.371 -0.250 -0.234 | pts/s -1.38 -4.04 -6.56 | tot -10622 DD 10713 t -12.4 +yrs 0/16
+  NY_open 09:40-10:30  tf=any both rk>=0 max=1 rt25_15 r1       gs=0 | tr/s 0.98 fill 53% WR 39% PF 0.73 | R/tr -0.337 -0.194 -0.195 | pts/s -1.00 -2.20 -2.90 | tot -6151 DD 6326 t -6.9 +yrs 0/16
+  NY_open 09:40-10:30  tf=any both rk>=0 max=2 rt25_15 r1       gs=0 | tr/s 1.88 fill 53% WR 40% PF 0.76 | R/tr -0.317 -0.194 -0.147 | pts/s -1.75 -4.13 -3.01 | tot -10408 DD 10594 t -7.8 +yrs 0/16
+  NY_open 09:40-10:30  tf=any both rk>=0 max=1 rt25_15 r1.5     gs=0 | tr/s 0.99 fill 65% WR 33% PF 0.78 | R/tr -0.315 -0.165 -0.143 | pts/s -0.95 -1.81 -2.62 | tot -5439 DD 5538 t -5.3 +yrs 0/16
+  NY_open 09:40-10:30  tf=any both rk>=0 max=2 rt25_15 r1.5     gs=0 | tr/s 1.92 fill 65% WR 33% PF 0.81 | R/tr -0.306 -0.155 -0.090 | pts/s -1.72 -3.44 -2.83 | tot -9403 DD 9550 t -6.1 +yrs 0/16
+  NY_open 09:40-10:30  tf=any both rk>=0 max=1 rt25_15 r2       gs=0 | tr/s 0.99 fill 71% WR 27% PF 0.83 | R/tr -0.314 -0.159 -0.075 | pts/s -0.92 -1.43 -1.28 | tot -4411 DD 4561 t -3.8 +yrs 1/16
+  NY_open 09:40-10:30  tf=any both rk>=0 max=2 rt25_15 r2       gs=0 | tr/s 1.93 fill 71% WR 28% PF 0.83 | R/tr -0.306 -0.167 -0.044 | pts/s -1.62 -3.54 -0.94 | tot -8635 DD 8815 t -5.0 +yrs 0/16
+  NY_open 09:40-10:30  tf=any both rk>=0 max=1 rt25_15 pole0.25 gs=0 | tr/s 0.98 fill 55% WR 36% PF 0.69 | R/tr -0.359 -0.218 -0.170 | pts/s -0.94 -2.46 -3.02 | tot -6367 DD 6367 t -8.0 +yrs 0/16
+  NY_open 09:40-10:30  tf=any both rk>=0 max=2 rt25_15 pole0.25 gs=0 | tr/s 1.87 fill 55% WR 36% PF 0.74 | R/tr -0.341 -0.200 -0.118 | pts/s -1.60 -4.22 -3.80 | tot -10451 DD 10545 t -8.6 +yrs 0/16
+  NY_open 09:40-10:30  tf=any both rk>=0 max=1 rt25_15 pole0.5  gs=0 | tr/s 0.99 fill 71% WR 27% PF 0.82 | R/tr -0.286 -0.169 -0.053 | pts/s -0.77 -1.80 -0.75 | tot -4361 DD 4700 t -4.0 +yrs 0/16
+  NY_open 09:40-10:30  tf=any both rk>=0 max=2 rt25_15 pole0.5  gs=0 | tr/s 1.93 fill 71% WR 27% PF 0.84 | R/tr -0.283 -0.146 -0.002 | pts/s -1.46 -3.76 +1.04 | tot -7870 DD 8743 t -4.7 +yrs 1/16
+  NY_open 09:40-10:30  tf=any both rk>=0 max=1 rt25_15 pt10     gs=0 | tr/s 0.95 fill 53% WR 28% PF 0.60 | R/tr -0.314 -0.264 -0.329 | pts/s -0.89 -2.78 -3.73 | tot -6903 DD 6939 t -13.3 +yrs 0/16
+  NY_open 09:40-10:30  tf=any both rk>=0 max=2 rt25_15 pt10     gs=0 | tr/s 1.79 fill 53% WR 28% PF 0.63 | R/tr -0.294 -0.275 -0.284 | pts/s -1.50 -4.93 -5.04 | tot -11534 DD 11562 t -16.3 +yrs 0/16
+  NY_open 09:40-10:30  tf=any both rk>=0 max=1 rt25_15 pt20     gs=0 | tr/s 0.99 fill 66% WR 21% PF 0.71 | R/tr -0.332 -0.206 -0.276 | pts/s -0.77 -2.35 -5.27 | tot -6591 DD 6655 t -8.3 +yrs 1/16
+  NY_open 09:40-10:30  tf=any both rk>=0 max=2 rt25_15 pt20     gs=0 | tr/s 1.87 fill 66% WR 22% PF 0.74 | R/tr -0.302 -0.191 -0.200 | pts/s -1.39 -4.37 -7.06 | tot -11246 DD 11269 t -10.3 +yrs 0/16
+  NY_open 09:40-10:30  tf=any both rk>=0 max=1 rt25_15 mm       gs=0 | tr/s 0.99 fill 74% WR 17% PF 0.95 | R/tr -0.232 -0.077 +0.095 | pts/s -0.56 -0.38 +1.34 | tot -1353 DD 2520 t -0.8 +yrs 5/16
+  NY_open 09:40-10:30  tf=any both rk>=0 max=2 rt25_15 mm       gs=0 | tr/s 1.88 fill 74% WR 17% PF 0.97 | R/tr -0.266 -0.029 +0.032 | pts/s -1.29 -0.12 +3.64 | tot -1952 DD 4802 t -0.8 +yrs 4/16
+  NY_open 09:40-10:30  tf=any both rk>=0 max=1 rt50_15 r0.5     gs=0 | tr/s 0.00 fill 0% WR 0% PF 0.00 | R/tr +0.000 +0.000 +0.000 | pts/s +0.00 +0.00 +0.00 | tot +0 DD 0 t 0.0 +yrs 0/16
+  NY_open 09:40-10:30  tf=any both rk>=0 max=2 rt50_15 r0.5     gs=0 | tr/s 0.00 fill 0% WR 0% PF 0.00 | R/tr +0.000 +0.000 +0.000 | pts/s +0.00 +0.00 +0.00 | tot +0 DD 0 t 0.0 +yrs 0/16
+  NY_open 09:40-10:30  tf=any both rk>=0 max=1 rt50_15 r1       gs=0 | tr/s 0.00 fill 0% WR 0% PF 0.00 | R/tr +0.000 +0.000 +0.000 | pts/s +0.00 +0.00 +0.00 | tot +0 DD 0 t 0.0 +yrs 0/16
+  NY_open 09:40-10:30  tf=any both rk>=0 max=2 rt50_15 r1       gs=0 | tr/s 0.00 fill 0% WR 0% PF 0.00 | R/tr +0.000 +0.000 +0.000 | pts/s +0.00 +0.00 +0.00 | tot +0 DD 0 t 0.0 +yrs 0/16
+  NY_open 09:40-10:30  tf=any both rk>=0 max=1 rt50_15 r1.5     gs=0 | tr/s 0.92 fill 29% WR 31% PF 0.77 | R/tr -0.400 -0.223 -0.093 | pts/s -0.70 -1.44 -0.53 | tot -3662 DD 3895 t -5.3 +yrs 3/16
+  NY_open 09:40-10:30  tf=any both rk>=0 max=2 rt50_15 r1.5     gs=0 | tr/s 1.63 fill 29% WR 31% PF 0.76 | R/tr -0.383 -0.232 -0.114 | pts/s -1.19 -2.92 -0.78 | tot -6778 DD 7102 t -7.1 +yrs 0/16
+  NY_open 09:40-10:30  tf=any both rk>=0 max=1 rt50_15 r2       gs=0 | tr/s 0.97 fill 44% WR 27% PF 0.81 | R/tr -0.382 -0.170 -0.113 | pts/s -0.75 -1.03 -0.94 | tot -3405 DD 3634 t -4.3 +yrs 1/16
+  NY_open 09:40-10:30  tf=any both rk>=0 max=2 rt50_15 r2       gs=0 | tr/s 1.84 fill 44% WR 28% PF 0.85 | R/tr -0.358 -0.170 +0.010 | pts/s -1.22 -2.32 +2.74 | tot -4910 DD 6086 t -4.1 +yrs 2/16
+  NY_open 09:40-10:30  tf=any both rk>=0 max=1 rt50_15 pole0.25 gs=0 | tr/s 0.91 fill 33% WR 24% PF 0.77 | R/tr -0.452 -0.219 +0.026 | pts/s -0.66 -1.46 +0.31 | tot -3313 DD 3489 t -5.3 +yrs 1/16
+  NY_open 09:40-10:30  tf=any both rk>=0 max=2 rt50_15 pole0.25 gs=0 | tr/s 1.63 fill 33% WR 24% PF 0.80 | R/tr -0.447 -0.183 +0.059 | pts/s -1.16 -2.38 +1.73 | tot -5169 DD 5817 t -5.7 +yrs 1/16
+  NY_open 09:40-10:30  tf=any both rk>=0 max=1 rt50_15 pole0.5  gs=0 | tr/s 0.99 fill 55% WR 20% PF 0.86 | R/tr -0.311 -0.142 -0.019 | pts/s -0.46 -0.89 -1.11 | tot -2593 DD 2618 t -2.9 +yrs 3/16
+  NY_open 09:40-10:30  tf=any both rk>=0 max=2 rt50_15 pole0.5  gs=0 | tr/s 1.90 fill 55% WR 20% PF 0.88 | R/tr -0.314 -0.134 +0.115 | pts/s -0.98 -2.22 +3.01 | tot -4108 DD 5361 t -3.0 +yrs 2/16
+  NY_open 09:40-10:30  tf=any both rk>=0 max=1 rt50_15 pt10     gs=0 | tr/s 0.84 fill 36% WR 18% PF 0.62 | R/tr -0.376 -0.364 -0.236 | pts/s -0.65 -1.41 -0.52 | tot -3497 DD 3527 t -11.3 +yrs 0/16
+  NY_open 09:40-10:30  tf=any both rk>=0 max=2 rt50_15 pt10     gs=0 | tr/s 1.53 fill 36% WR 17% PF 0.64 | R/tr -0.352 -0.327 -0.358 | pts/s -1.17 -1.99 -1.11 | tot -5675 DD 5684 t -14.0 +yrs 0/16
+  NY_open 09:40-10:30  tf=any both rk>=0 max=1 rt50_15 pt20     gs=0 | tr/s 0.97 fill 50% WR 15% PF 0.74 | R/tr -0.347 -0.227 -0.107 | pts/s -0.48 -1.79 -1.45 | tot -3911 DD 3983 t -6.8 +yrs 2/16
+  NY_open 09:40-10:30  tf=any both rk>=0 max=2 rt50_15 pt20     gs=0 | tr/s 1.82 fill 50% WR 15% PF 0.77 | R/tr -0.333 -0.208 -0.093 | pts/s -0.99 -2.85 -1.54 | tot -6489 DD 6520 t -8.2 +yrs 0/16
+  NY_open 09:40-10:30  tf=any both rk>=0 max=1 rt50_15 mm       gs=0 | tr/s 0.99 fill 63% WR 11% PF 0.94 | R/tr -0.292 -0.080 +0.077 | pts/s -0.50 -0.29 +1.16 | tot -1145 DD 2400 t -0.8 +yrs 7/16
+  NY_open 09:40-10:30  tf=any both rk>=0 max=2 rt50_15 mm       gs=0 | tr/s 1.89 fill 63% WR 11% PF 0.99 | R/tr -0.325 -0.031 +0.182 | pts/s -1.14 +0.10 +6.10 | tot -489 DD 3679 t -0.2 +yrs 5/16
+
+BEST TARGET PER ENTRY (NY_open, any chart, both sides, no rank, 2 trades, no green stop) — already shown above; GAP SIDE version:
+  NY_open 09:40-10:30  tf=any gap  rk>=0 max=2 brk     r0.5     gs=0 | tr/s 1.71 fill 100% WR 68% PF 0.99 | R/tr -0.058 +0.007 +0.006 | pts/s -0.39 +0.53 -0.02 | tot -254 DD 1146 t -0.2 +yrs 4/16
+  NY_open 09:40-10:30  tf=any gap  rk>=0 max=2 brk     r1       gs=0 | tr/s 1.66 fill 100% WR 51% PF 1.02 | R/tr -0.049 +0.020 -0.002 | pts/s -0.24 +0.98 +0.44 | tot +834 DD 1246 t 0.5 +yrs 8/16
+  NY_open 09:40-10:30  tf=any gap  rk>=0 max=2 brk     r1.5     gs=0 | tr/s 1.61 fill 100% WR 41% PF 1.03 | R/tr -0.051 +0.033 +0.008 | pts/s -0.35 +1.59 +0.15 | tot +1238 DD 1507 t 0.7 +yrs 7/16
+  NY_open 09:40-10:30  tf=any gap  rk>=0 max=2 brk     r2       gs=0 | tr/s 1.56 fill 99% WR 35% PF 1.08 | R/tr -0.054 +0.060 +0.061 | pts/s -0.32 +2.89 +4.02 | tot +4294 DD 1352 t 1.9 +yrs 9/16
+  NY_open 09:40-10:30  tf=any gap  rk>=0 max=2 brk     pole0.25 gs=0 | tr/s 1.71 fill 100% WR 61% PF 1.01 | R/tr -0.055 +0.004 +0.032 | pts/s -0.32 +0.53 +0.88 | tot +217 DD 1276 t 0.2 +yrs 5/16
+  NY_open 09:40-10:30  tf=any gap  rk>=0 max=2 brk     pole0.5  gs=0 | tr/s 1.64 fill 100% WR 45% PF 1.06 | R/tr -0.047 +0.060 +0.014 | pts/s -0.20 +1.91 +1.81 | tot +2560 DD 1119 t 1.5 +yrs 7/16
+  NY_open 09:40-10:30  tf=any gap  rk>=0 max=2 brk     pt10     gs=0 | tr/s 1.61 fill 99% WR 47% PF 0.99 | R/tr -0.058 +0.008 -0.003 | pts/s -0.30 +0.52 -0.68 | tot -286 DD 960 t -0.3 +yrs 7/16
+  NY_open 09:40-10:30  tf=any gap  rk>=0 max=2 brk     pt20     gs=0 | tr/s 1.52 fill 97% WR 33% PF 1.01 | R/tr -0.149 +0.019 +0.021 | pts/s -0.49 +0.97 +0.93 | tot +396 DD 1722 t 0.3 +yrs 7/16
+  NY_open 09:40-10:30  tf=any gap  rk>=0 max=2 brk     mm       gs=0 | tr/s 1.53 fill 97% WR 32% PF 1.12 | R/tr -0.030 +0.117 +0.047 | pts/s -0.15 +4.23 +4.07 | tot +6419 DD 1244 t 2.5 +yrs 10/16
+  NY_open 09:40-10:30  tf=any gap  rk>=0 max=2 rt0_15  r0.5     gs=0 | tr/s 1.45 fill 65% WR 53% PF 0.60 | R/tr -0.282 -0.231 -0.190 | pts/s -1.71 -5.51 -8.42 | tot -13911 DD 14021 t -11.9 +yrs 0/16
+  NY_open 09:40-10:30  tf=any gap  rk>=0 max=2 rt0_15  r1       gs=0 | tr/s 1.55 fill 80% WR 42% PF 0.74 | R/tr -0.239 -0.188 -0.183 | pts/s -1.42 -4.74 -7.53 | tot -11950 DD 11995 t -7.9 +yrs 0/16
+  NY_open 09:40-10:30  tf=any gap  rk>=0 max=2 rt0_15  r1.5     gs=0 | tr/s 1.56 fill 85% WR 33% PF 0.78 | R/tr -0.242 -0.175 -0.196 | pts/s -1.43 -3.83 -8.24 | tot -11065 DD 11155 t -6.1 +yrs 1/16
+  NY_open 09:40-10:30  tf=any gap  rk>=0 max=2 rt0_15  r2       gs=0 | tr/s 1.54 fill 86% WR 29% PF 0.86 | R/tr -0.241 -0.135 -0.134 | pts/s -1.39 -2.28 -4.51 | tot -7712 DD 8028 t -3.7 +yrs 2/16
+  NY_open 09:40-10:30  tf=any gap  rk>=0 max=2 rt0_15  pole0.25 gs=0 | tr/s 1.53 fill 78% WR 46% PF 0.66 | R/tr -0.271 -0.194 -0.176 | pts/s -1.57 -5.21 -8.62 | tot -13258 DD 13335 t -10.6 +yrs 0/16
+  NY_open 09:40-10:30  tf=any gap  rk>=0 max=2 rt0_15  pole0.5  gs=0 | tr/s 1.57 fill 85% WR 35% PF 0.81 | R/tr -0.223 -0.151 -0.144 | pts/s -1.17 -3.72 -4.62 | tot -9077 DD 9875 t -5.6 +yrs 1/16
+  NY_open 09:40-10:30  tf=any gap  rk>=0 max=2 rt0_15  pt10     gs=0 | tr/s 1.52 fill 77% WR 36% PF 0.61 | R/tr -0.235 -0.229 -0.227 | pts/s -1.36 -6.00 -8.73 | tot -13807 DD 13842 t -14.8 +yrs 0/16
+  NY_open 09:40-10:30  tf=any gap  rk>=0 max=2 rt0_15  pt20     gs=0 | tr/s 1.50 fill 82% WR 27% PF 0.72 | R/tr -0.307 -0.173 -0.169 | pts/s -1.46 -4.52 -8.39 | tot -12060 DD 12146 t -9.5 +yrs 0/16
+  NY_open 09:40-10:30  tf=any gap  rk>=0 max=2 rt0_15  mm       gs=0 | tr/s 1.52 fill 86% WR 24% PF 0.91 | R/tr -0.213 -0.057 -0.138 | pts/s -1.23 -0.73 -3.81 | tot -5144 DD 6062 t -2.2 +yrs 3/16
+  NY_open 09:40-10:30  tf=any gap  rk>=0 max=2 rt0_30  r0.5     gs=0 | tr/s 1.45 fill 65% WR 53% PF 0.60 | R/tr -0.282 -0.231 -0.190 | pts/s -1.71 -5.51 -8.42 | tot -13911 DD 14021 t -11.9 +yrs 0/16
+  NY_open 09:40-10:30  tf=any gap  rk>=0 max=2 rt0_30  r1       gs=0 | tr/s 1.56 fill 80% WR 42% PF 0.74 | R/tr -0.239 -0.188 -0.183 | pts/s -1.43 -4.74 -7.53 | tot -11960 DD 12005 t -7.9 +yrs 0/16
+  NY_open 09:40-10:30  tf=any gap  rk>=0 max=2 rt0_30  r1.5     gs=0 | tr/s 1.56 fill 85% WR 33% PF 0.78 | R/tr -0.242 -0.175 -0.196 | pts/s -1.45 -3.83 -8.24 | tot -11115 DD 11205 t -6.2 +yrs 1/16
+  NY_open 09:40-10:30  tf=any gap  rk>=0 max=2 rt0_30  r2       gs=0 | tr/s 1.54 fill 87% WR 28% PF 0.85 | R/tr -0.245 -0.136 -0.135 | pts/s -1.43 -2.31 -4.59 | tot -7880 DD 8194 t -3.8 +yrs 2/16
+  NY_open 09:40-10:30  tf=any gap  rk>=0 max=2 rt0_30  pole0.25 gs=0 | tr/s 1.53 fill 78% WR 46% PF 0.66 | R/tr -0.271 -0.194 -0.176 | pts/s -1.57 -5.21 -8.62 | tot -13258 DD 13335 t -10.6 +yrs 0/16
+  NY_open 09:40-10:30  tf=any gap  rk>=0 max=2 rt0_30  pole0.5  gs=0 | tr/s 1.57 fill 86% WR 35% PF 0.81 | R/tr -0.225 -0.151 -0.144 | pts/s -1.19 -3.72 -4.63 | tot -9113 DD 9910 t -5.6 +yrs 1/16
+  NY_open 09:40-10:30  tf=any gap  rk>=0 max=2 rt0_30  pt10     gs=0 | tr/s 1.53 fill 77% WR 36% PF 0.60 | R/tr -0.239 -0.229 -0.227 | pts/s -1.38 -6.00 -8.73 | tot -13854 DD 13888 t -14.8 +yrs 0/16
+  NY_open 09:40-10:30  tf=any gap  rk>=0 max=2 rt0_30  pt20     gs=0 | tr/s 1.50 fill 83% WR 27% PF 0.72 | R/tr -0.311 -0.173 -0.169 | pts/s -1.51 -4.52 -8.39 | tot -12169 DD 12254 t -9.6 +yrs 0/16
+  NY_open 09:40-10:30  tf=any gap  rk>=0 max=2 rt0_30  mm       gs=0 | tr/s 1.52 fill 87% WR 24% PF 0.90 | R/tr -0.214 -0.059 -0.138 | pts/s -1.26 -0.76 -3.82 | tot -5230 DD 6147 t -2.3 +yrs 3/16
+  NY_open 09:40-10:30  tf=any gap  rk>=0 max=2 rt25_15 r0.5     gs=0 | tr/s 0.72 fill 18% WR 51% PF 0.63 | R/tr -0.348 -0.244 -0.171 | pts/s -0.72 -2.25 -1.90 | tot -5197 DD 5287 t -8.0 +yrs 0/16
+  NY_open 09:40-10:30  tf=any gap  rk>=0 max=2 rt25_15 r1       gs=0 | tr/s 1.36 fill 53% WR 40% PF 0.76 | R/tr -0.306 -0.198 -0.124 | pts/s -1.18 -3.07 -1.95 | tot -7364 DD 7630 t -6.9 +yrs 1/16
+  NY_open 09:40-10:30  tf=any gap  rk>=0 max=2 rt25_15 r1.5     gs=0 | tr/s 1.49 fill 65% WR 33% PF 0.81 | R/tr -0.313 -0.157 -0.113 | pts/s -1.32 -2.54 -1.78 | tot -6946 DD 7411 t -5.4 +yrs 1/16
+  NY_open 09:40-10:30  tf=any gap  rk>=0 max=2 rt25_15 r2       gs=0 | tr/s 1.53 fill 70% WR 28% PF 0.85 | R/tr -0.308 -0.145 -0.065 | pts/s -1.24 -2.27 -0.43 | tot -5958 DD 6636 t -4.0 +yrs 1/16
+  NY_open 09:40-10:30  tf=any gap  rk>=0 max=2 rt25_15 pole0.25 gs=0 | tr/s 1.34 fill 55% WR 37% PF 0.76 | R/tr -0.317 -0.174 -0.116 | pts/s -1.05 -2.77 -2.13 | tot -6713 DD 6807 t -6.9 +yrs 0/16
+  NY_open 09:40-10:30  tf=any gap  rk>=0 max=2 rt25_15 pole0.5  gs=0 | tr/s 1.52 fill 71% WR 28% PF 0.86 | R/tr -0.278 -0.102 -0.007 | pts/s -1.03 -2.12 -0.04 | tot -5140 DD 6348 t -3.6 +yrs 1/16
+  NY_open 09:40-10:30  tf=any gap  rk>=0 max=2 rt25_15 pt10     gs=0 | tr/s 1.35 fill 52% WR 27% PF 0.66 | R/tr -0.263 -0.246 -0.269 | pts/s -1.09 -2.85 -2.79 | tot -7153 DD 7192 t -12.3 +yrs 0/16
+  NY_open 09:40-10:30  tf=any gap  rk>=0 max=2 rt25_15 pt20     gs=0 | tr/s 1.47 fill 66% WR 21% PF 0.77 | R/tr -0.287 -0.172 -0.137 | pts/s -1.00 -3.10 -3.21 | tot -7401 DD 7427 t -7.8 +yrs 0/16
+  NY_open 09:40-10:30  tf=any gap  rk>=0 max=2 rt25_15 mm       gs=0 | tr/s 1.51 fill 74% WR 18% PF 1.00 | R/tr -0.238 +0.043 -0.033 | pts/s -0.83 +1.43 +0.43 | tot +10 DD 2331 t 0.0 +yrs 6/16
+  NY_open 09:40-10:30  tf=any gap  rk>=0 max=2 rt50_15 r0.5     gs=0 | tr/s 0.00 fill 0% WR 0% PF 0.00 | R/tr +0.000 +0.000 +0.000 | pts/s +0.00 +0.00 +0.00 | tot +0 DD 0 t 0.0 +yrs 0/16
+  NY_open 09:40-10:30  tf=any gap  rk>=0 max=2 rt50_15 r1       gs=0 | tr/s 0.00 fill 0% WR 0% PF 0.00 | R/tr +0.000 +0.000 +0.000 | pts/s +0.00 +0.00 +0.00 | tot +0 DD 0 t 0.0 +yrs 0/16
+  NY_open 09:40-10:30  tf=any gap  rk>=0 max=2 rt50_15 r1.5     gs=0 | tr/s 1.05 fill 29% WR 31% PF 0.76 | R/tr -0.402 -0.218 -0.108 | pts/s -0.85 -1.57 -0.46 | tot -4157 DD 4441 t -5.6 +yrs 1/16
+  NY_open 09:40-10:30  tf=any gap  rk>=0 max=2 rt50_15 r2       gs=0 | tr/s 1.31 fill 43% WR 28% PF 0.84 | R/tr -0.353 -0.180 +0.008 | pts/s -0.82 -1.79 +1.41 | tot -3732 DD 4496 t -3.9 +yrs 1/16
+  NY_open 09:40-10:30  tf=any gap  rk>=0 max=2 rt50_15 pole0.25 gs=0 | tr/s 1.02 fill 34% WR 25% PF 0.81 | R/tr -0.411 -0.153 +0.033 | pts/s -0.66 -1.25 +0.27 | tot -3061 DD 3359 t -4.3 +yrs 2/16
+  NY_open 09:40-10:30  tf=any gap  rk>=0 max=2 rt50_15 pole0.5  gs=0 | tr/s 1.42 fill 55% WR 20% PF 0.87 | R/tr -0.307 -0.095 -0.035 | pts/s -0.69 -1.12 -0.55 | tot -3237 DD 3866 t -2.9 +yrs 1/16
+  NY_open 09:40-10:30  tf=any gap  rk>=0 max=2 rt50_15 pt10     gs=0 | tr/s 1.12 fill 36% WR 17% PF 0.66 | R/tr -0.325 -0.320 -0.303 | pts/s -0.85 -1.19 -0.54 | tot -3699 DD 3709 t -11.0 +yrs 0/16
+  NY_open 09:40-10:30  tf=any gap  rk>=0 max=2 rt50_15 pt20     gs=0 | tr/s 1.38 fill 49% WR 15% PF 0.80 | R/tr -0.343 -0.141 -0.076 | pts/s -0.78 -1.46 -0.81 | tot -3976 DD 4006 t -6.0 +yrs 0/16
+  NY_open 09:40-10:30  tf=any gap  rk>=0 max=2 rt50_15 mm       gs=0 | tr/s 1.50 fill 62% WR 12% PF 1.02 | R/tr -0.269 +0.035 +0.099 | pts/s -0.61 +0.93 +2.93 | tot +733 DD 1711 t 0.4 +yrs 7/16
+
+Cells with R/trade > 0 in all three eras (>= 0.3 trades/session): 1277 of 50029
+
+SELECTED ON 2010-19 R/trade ONLY (top 25, >= 0.3 trades/session) → 2020-24, 2025-26 afterwards
+  NY_all 09:40-15:45   tf=5   gap  rk>=5 max=2 brk     pole0.5  gs=1 | tr/s 0.35 fill 93% WR 45% PF 1.16 | R/tr +0.125 +0.064 +0.075 | pts/s +0.43 +1.62 +0.05 | tot +3096 DD 957 t 1.9 +yrs 13/16
+  NY_all 09:40-15:45   tf=5   gap  rk>=5 max=3 brk     pole0.5  gs=1 | tr/s 0.35 fill 93% WR 45% PF 1.17 | R/tr +0.124 +0.072 +0.075 | pts/s +0.44 +1.74 +0.05 | tot +3271 DD 957 t 2.0 +yrs 13/16
+  NY_all 09:40-15:45   tf=4   gap  rk>=5 max=1 brk     r2       gs=0 | tr/s 0.31 fill 91% WR 38% PF 1.23 | R/tr +0.124 +0.167 -0.005 | pts/s +0.20 +2.43 +1.30 | tot +3998 DD 1368 t 2.4 +yrs 9/16
+  NY_all 09:40-15:45   tf=4   gap  rk>=5 max=1 brk     r2       gs=1 | tr/s 0.31 fill 91% WR 38% PF 1.23 | R/tr +0.124 +0.167 -0.005 | pts/s +0.20 +2.43 +1.30 | tot +3998 DD 1368 t 2.4 +yrs 9/16
+  NY_am 09:40-11:30    tf=5   gap  rk>=5 max=2 brk     pole0.5  gs=0 | tr/s 0.31 fill 97% WR 46% PF 1.20 | R/tr +0.121 +0.146 +0.073 | pts/s +0.33 +2.48 -1.44 | tot +3427 DD 1117 t 2.3 +yrs 13/16
+  NY_am 09:40-11:30    tf=5   gap  rk>=5 max=3 brk     pole0.5  gs=0 | tr/s 0.32 fill 97% WR 46% PF 1.23 | R/tr +0.120 +0.150 +0.090 | pts/s +0.33 +2.58 -0.67 | tot +3833 DD 1008 t 2.5 +yrs 14/16
+  NY_all 09:40-15:45   tf=3   gap  rk>=5 max=2 brk     pt10     gs=1 | tr/s 0.32 fill 99% WR 60% PF 1.14 | R/tr +0.112 -0.005 +0.006 | pts/s +0.29 +0.15 +0.15 | tot +918 DD 371 t 1.9 +yrs 11/16
+  NY_all 09:40-15:45   tf=5   gap  rk>=5 max=2 brk     r2       gs=1 | tr/s 0.35 fill 89% WR 37% PF 1.08 | R/tr +0.112 +0.046 +0.011 | pts/s +0.36 +1.12 -1.26 | tot +1860 DD 2165 t 1.0 +yrs 10/16
+  NY_all 09:40-15:45   tf=3   gap  rk>=5 max=3 brk     pt10     gs=1 | tr/s 0.32 fill 99% WR 60% PF 1.14 | R/tr +0.111 -0.007 +0.008 | pts/s +0.29 +0.14 +0.18 | tot +916 DD 361 t 1.9 +yrs 11/16
+  NY_am 09:40-11:30    tf=4   gap  rk>=5 max=2 brk     pole0.5  gs=0 | tr/s 0.32 fill 98% WR 46% PF 1.22 | R/tr +0.108 +0.209 +0.048 | pts/s +0.19 +2.45 -0.29 | tot +3467 DD 898 t 2.5 +yrs 12/16
+  NY_am 09:40-11:30    tf=4   gap  rk>=5 max=2 brk     pt20     gs=0 | tr/s 0.31 fill 95% WR 49% PF 1.12 | R/tr +0.108 +0.021 +0.027 | pts/s +0.22 +0.31 +1.06 | tot +1277 DD 786 t 1.7 +yrs 13/16
+  NY_all 09:40-15:45   tf=4   gap  rk>=5 max=1 brk     pole0.5  gs=1 | tr/s 0.31 fill 94% WR 45% PF 1.23 | R/tr +0.107 +0.170 +0.063 | pts/s +0.19 +2.23 +0.74 | tot +3532 DD 929 t 2.5 +yrs 13/16
+  NY_all 09:40-15:45   tf=4   gap  rk>=5 max=1 brk     pole0.5  gs=0 | tr/s 0.31 fill 94% WR 45% PF 1.23 | R/tr +0.107 +0.170 +0.063 | pts/s +0.19 +2.23 +0.74 | tot +3532 DD 929 t 2.5 +yrs 13/16
+  NY_all 09:40-15:45   tf=5   gap  rk>=5 max=3 brk     r2       gs=1 | tr/s 0.35 fill 89% WR 37% PF 1.08 | R/tr +0.107 +0.050 +0.011 | pts/s +0.36 +1.15 -1.26 | tot +1868 DD 2137 t 1.0 +yrs 10/16
+  NY_open 09:40-10:30  tf=any gap  rk>=5 max=2 brk     mm       gs=1 | tr/s 0.39 fill 95% WR 32% PF 1.35 | R/tr +0.104 +0.316 +0.293 | pts/s +0.18 +3.55 +5.90 | tot +6947 DD 580 t 3.8 +yrs 12/16
+  NY_all 09:40-15:45   tf=5   gap  rk>=5 max=1 brk     pole0.5  gs=1 | tr/s 0.32 fill 93% WR 45% PF 1.14 | R/tr +0.102 +0.085 +0.040 | pts/s +0.31 +1.76 -1.36 | tot +2507 DD 1406 t 1.6 +yrs 14/16
+  NY_all 09:40-15:45   tf=5   gap  rk>=5 max=1 brk     pole0.5  gs=0 | tr/s 0.32 fill 93% WR 45% PF 1.14 | R/tr +0.102 +0.085 +0.040 | pts/s +0.31 +1.76 -1.36 | tot +2507 DD 1406 t 1.6 +yrs 14/16
+  NY_all 09:40-15:45   tf=5   gap  rk>=5 max=1 brk     r2       gs=1 | tr/s 0.32 fill 89% WR 37% PF 1.09 | R/tr +0.102 +0.078 -0.014 | pts/s +0.27 +1.44 -1.99 | tot +1790 DD 1660 t 1.0 +yrs 10/16
+  NY_all 09:40-15:45   tf=5   gap  rk>=5 max=1 brk     r2       gs=0 | tr/s 0.32 fill 89% WR 37% PF 1.09 | R/tr +0.102 +0.078 -0.014 | pts/s +0.27 +1.44 -1.99 | tot +1790 DD 1660 t 1.0 +yrs 10/16
+  NY_all 09:40-15:45   tf=5   gap  rk>=5 max=2 brk     r1.5     gs=1 | tr/s 0.35 fill 93% WR 44% PF 1.14 | R/tr +0.101 +0.024 +0.158 | pts/s +0.42 +0.98 +1.52 | tot +2746 DD 1699 t 1.7 +yrs 12/16
+  NY_am 09:40-11:30    tf=3   gap  rk>=5 max=2 brk     pt10     gs=0 | tr/s 0.33 fill 99% WR 62% PF 1.17 | R/tr +0.101 +0.009 +0.013 | pts/s +0.26 +0.30 +0.44 | tot +1139 DD 266 t 2.2 +yrs 12/16
+  NY_all 09:40-15:45   tf=4   gap  rk>=5 max=1 brk     r1.5     gs=0 | tr/s 0.31 fill 95% WR 45% PF 1.21 | R/tr +0.101 +0.110 +0.083 | pts/s +0.18 +1.61 +2.44 | tot +3317 DD 768 t 2.3 +yrs 10/16
+  NY_all 09:40-15:45   tf=4   gap  rk>=5 max=1 brk     r1.5     gs=1 | tr/s 0.31 fill 95% WR 45% PF 1.21 | R/tr +0.101 +0.110 +0.083 | pts/s +0.18 +1.61 +2.44 | tot +3317 DD 768 t 2.3 +yrs 10/16
+  NY_am 09:40-11:30    tf=5   gap  rk>=5 max=3 brk     r1.5     gs=0 | tr/s 0.31 fill 96% WR 45% PF 1.14 | R/tr +0.101 +0.079 +0.069 | pts/s +0.35 +1.67 -1.45 | tot +2455 DD 1481 t 1.6 +yrs 10/16
+  NY_open 09:40-10:30  tf=any gap  rk>=5 max=3 brk     mm       gs=1 | tr/s 0.39 fill 95% WR 32% PF 1.36 | R/tr +0.100 +0.317 +0.276 | pts/s +0.17 +3.76 +5.54 | tot +7069 DD 580 t 3.8 +yrs 12/16
+
+TOP 25 BY FULL-PERIOD t (in-sample ceiling, not a result)
+  NY_open 09:40-10:30  tf=1   gap  rk>=4 max=3 brk     mm       gs=1 | tr/s 0.60 fill 98% WR 31% PF 1.32 | R/tr +0.093 +0.214 +0.237 | pts/s +0.35 +3.33 +6.80 | tot +7378 DD 558 t 4.1 +yrs 16/16
+  NY_open 09:40-10:30  tf=any gap  rk>=5 max=3 brk     r2       gs=1 | tr/s 0.40 fill 98% WR 39% PF 1.36 | R/tr +0.060 +0.198 +0.298 | pts/s +0.09 +3.09 +6.72 | tot +6434 DD 580 t 4.1 +yrs 12/16
+  NY_open 09:40-10:30  tf=any gap  rk>=5 max=2 brk     r2       gs=0 | tr/s 0.44 fill 98% WR 39% PF 1.34 | R/tr +0.075 +0.212 +0.234 | pts/s +0.15 +3.30 +6.67 | tot +6825 DD 580 t 4.0 +yrs 12/16
+  NY_open 09:40-10:30  tf=1   gap  rk>=4 max=3 brk     mm       gs=0 | tr/s 0.67 fill 98% WR 30% PF 1.34 | R/tr +0.037 +0.256 +0.272 | pts/s +0.13 +4.38 +9.09 | tot +8970 DD 558 t 4.0 +yrs 14/16
+  NY_open 09:40-10:30  tf=any gap  rk>=5 max=2 brk     r2       gs=1 | tr/s 0.39 fill 98% WR 39% PF 1.35 | R/tr +0.064 +0.191 +0.315 | pts/s +0.10 +2.83 +7.07 | tot +6251 DD 583 t 4.0 +yrs 12/16
+  NY_open 09:40-10:30  tf=1   gap  rk>=4 max=2 brk     mm       gs=1 | tr/s 0.59 fill 98% WR 31% PF 1.30 | R/tr +0.096 +0.221 +0.214 | pts/s +0.36 +3.23 +5.72 | tot +6904 DD 508 t 3.9 +yrs 16/16
+  NY_open 09:40-10:30  tf=1   gap  rk>=4 max=2 brk     mm       gs=0 | tr/s 0.65 fill 98% WR 30% PF 1.33 | R/tr +0.053 +0.259 +0.270 | pts/s +0.19 +4.05 +8.21 | tot +8410 DD 510 t 3.8 +yrs 14/16
+  NY_open 09:40-10:30  tf=any gap  rk>=5 max=3 brk     mm       gs=1 | tr/s 0.39 fill 95% WR 32% PF 1.36 | R/tr +0.100 +0.317 +0.276 | pts/s +0.17 +3.76 +5.54 | tot +7069 DD 580 t 3.8 +yrs 12/16
+  NY_open 09:40-10:30  tf=any gap  rk>=4 max=3 brk     mm       gs=0 | tr/s 0.95 fill 95% WR 31% PF 1.24 | R/tr +0.002 +0.154 +0.231 | pts/s +0.06 +4.34 +11.71 | tot +9651 DD 752 t 3.8 +yrs 12/16
+  NY_open 09:40-10:30  tf=any gap  rk>=5 max=2 brk     mm       gs=1 | tr/s 0.39 fill 95% WR 32% PF 1.35 | R/tr +0.104 +0.316 +0.293 | pts/s +0.18 +3.55 +5.90 | tot +6947 DD 580 t 3.8 +yrs 12/16
+  NY_open 09:40-10:30  tf=any gap  rk>=5 max=3 brk     r2       gs=0 | tr/s 0.45 fill 98% WR 39% PF 1.32 | R/tr +0.074 +0.217 +0.196 | pts/s +0.16 +3.61 +5.49 | tot +6832 DD 580 t 3.7 +yrs 13/16
+  NY_open 09:40-10:30  tf=any gap  rk>=5 max=1 brk     r2       gs=1 | tr/s 0.34 fill 98% WR 39% PF 1.35 | R/tr +0.053 +0.191 +0.321 | pts/s +0.05 +2.30 +5.88 | tot +5041 DD 613 t 3.7 +yrs 13/16
+  NY_open 09:40-10:30  tf=any gap  rk>=5 max=1 brk     r2       gs=0 | tr/s 0.34 fill 98% WR 39% PF 1.35 | R/tr +0.053 +0.191 +0.321 | pts/s +0.05 +2.30 +5.88 | tot +5041 DD 613 t 3.7 +yrs 13/16
+  NY_open 09:40-10:30  tf=1   gap  rk>=4 max=3 brk     r2       gs=0 | tr/s 0.72 fill 100% WR 37% PF 1.23 | R/tr +0.011 +0.108 +0.169 | pts/s +0.10 +2.92 +6.38 | tot +6133 DD 744 t 3.6 +yrs 12/16
+  NY_open 09:40-10:30  tf=1   gap  rk>=4 max=3 brk     r2       gs=1 | tr/s 0.60 fill 100% WR 37% PF 1.25 | R/tr +0.020 +0.095 +0.206 | pts/s +0.18 +2.05 +6.58 | tot +5276 DD 558 t 3.6 +yrs 12/16
+  NY_all 09:40-15:45   tf=2   gap  rk>=5 max=2 brk     r2       gs=0 | tr/s 0.32 fill 97% WR 40% PF 1.37 | R/tr +0.084 +0.198 +0.458 | pts/s +0.15 +2.28 +6.51 | tot +5465 DD 602 t 3.6 +yrs 11/16
+  NY_open 09:40-10:30  tf=any gap  rk>=5 max=3 brk     mm       gs=0 | tr/s 0.41 fill 95% WR 31% PF 1.32 | R/tr +0.080 +0.318 +0.209 | pts/s +0.11 +3.90 +4.50 | tot +6758 DD 580 t 3.6 +yrs 12/16
+  NY_all 09:40-15:45   tf=2   gap  rk>=5 max=3 brk     r2       gs=0 | tr/s 0.32 fill 97% WR 40% PF 1.37 | R/tr +0.081 +0.213 +0.437 | pts/s +0.14 +2.55 +6.17 | tot +5680 DD 602 t 3.6 +yrs 10/16
+  NY_open 09:40-10:30  tf=any gap  rk>=4 max=3 brk     r2       gs=0 | tr/s 1.00 fill 99% WR 36% PF 1.19 | R/tr -0.004 +0.089 +0.179 | pts/s +0.05 +3.73 +9.25 | tot +8018 DD 691 t 3.6 +yrs 10/16
+  NY_open 09:40-10:30  tf=any gap  rk>=5 max=2 brk     mm       gs=0 | tr/s 0.41 fill 95% WR 31% PF 1.32 | R/tr +0.089 +0.321 +0.213 | pts/s +0.14 +3.78 +4.29 | tot +6589 DD 580 t 3.6 +yrs 12/16
+  NY_open 09:40-10:30  tf=any gap  rk>=5 max=1 brk     mm       gs=0 | tr/s 0.34 fill 95% WR 31% PF 1.35 | R/tr +0.100 +0.306 +0.332 | pts/s +0.11 +2.80 +5.46 | tot +5686 DD 552 t 3.6 +yrs 13/16
+  NY_open 09:40-10:30  tf=any gap  rk>=5 max=1 brk     mm       gs=1 | tr/s 0.34 fill 95% WR 31% PF 1.35 | R/tr +0.100 +0.306 +0.332 | pts/s +0.11 +2.80 +5.46 | tot +5686 DD 552 t 3.6 +yrs 13/16
+  NY_am 09:40-11:30    tf=any gap  rk>=5 max=2 brk     r2       gs=1 | tr/s 0.48 fill 96% WR 38% PF 1.27 | R/tr +0.082 +0.127 +0.288 | pts/s +0.24 +2.46 +7.35 | tot +6204 DD 873 t 3.5 +yrs 12/16
+  NY_am 09:40-11:30    tf=any gap  rk>=5 max=3 brk     r2       gs=1 | tr/s 0.49 fill 96% WR 38% PF 1.26 | R/tr +0.074 +0.135 +0.267 | pts/s +0.22 +2.69 +6.81 | tot +6252 DD 712 t 3.5 +yrs 12/16
+  NY_open 09:40-10:30  tf=any gap  rk>=4 max=3 brk     mm       gs=1 | tr/s 0.84 fill 95% WR 32% PF 1.21 | R/tr +0.026 +0.107 +0.178 | pts/s +0.21 +3.04 +8.63 | tot +7312 DD 853 t 3.5 +yrs 13/16
+
+WALK-FORWARD ALL CELLS — each year trades the cell with the best t over earlier years (yearly pts/session, >= 0.3 trades/session)
+  2013    -34.5 pts  -0.14 pts/sess ← NY_open 09:40-10:30  tf=3   ctx  rk>=5 max=2 brk     pt10     gs=0
+  2014   -102.8 pts  -0.42 pts/sess ← NY_am 09:40-11:30    tf=5   ctx  rk>=3 max=1 brk     r1       gs=0
+  2015   -136.8 pts  -0.59 pts/sess ← NY_all 09:40-15:45   tf=3   gap  rk>=5 max=2 rt0_15  pole0.5  gs=0
+  2016    -31.8 pts  -0.12 pts/sess ← NY_am 09:40-11:30    tf=3   gap  rk>=5 max=3 brk     r1.5     gs=0
+  2017    +98.3 pts  +0.39 pts/sess ← NY_all 09:40-15:45   tf=4   gap  rk>=5 max=2 brk     pole0.25 gs=0
+  2018   +263.5 pts  +1.04 pts/sess ← NY_all 09:40-15:45   tf=5   gap  rk>=5 max=3 brk     r1       gs=0
+  2019   +135.8 pts  +0.53 pts/sess ← NY_all 09:40-15:45   tf=5   gap  rk>=5 max=3 brk     r1       gs=1
+  2020   +241.5 pts  +0.95 pts/sess ← NY_all 09:40-15:45   tf=5   gap  rk>=5 max=3 brk     r1       gs=1
+  2021   +568.4 pts  +2.24 pts/sess ← NY_all 09:40-15:45   tf=5   gap  rk>=5 max=3 brk     pole0.5  gs=1
+  2022   -255.8 pts  -1.01 pts/sess ← NY_all 09:40-15:45   tf=5   gap  rk>=5 max=3 brk     r1       gs=1
+  2023   -193.1 pts  -0.76 pts/sess ← NY_all 09:40-15:45   tf=5   gap  rk>=5 max=3 brk     pole0.5  gs=1
+  2024  +1315.8 pts  +5.16 pts/sess ← NY_all 09:40-15:45   tf=5   gap  rk>=5 max=1 brk     pole0.5  gs=0
+  2025    -29.5 pts  -0.12 pts/sess ← NY_open 09:40-10:30  tf=3   ctx  rk>=5 max=1 brk     pt10     gs=0
+  2026    +68.8 pts  +0.78 pts/sess ← NY_open 09:40-10:30  tf=3   both rk>=5 max=1 brk     pt10     gs=0
+  TOTAL +1908 pts over 3353 sessions, +0.57 pts/session | 2013-19 +0.11  2020-24 +1.32  2025-26 +0.12 pts/sess | year-end DD 449
+
+WALK-FORWARD RETEST ENTRIES ONLY — each year trades the cell with the best t over earlier years (yearly pts/session, >= 0.3 trades/session)
+  2013   -119.0 pts  -0.48 pts/sess ← NY_open 09:40-10:30  tf=3   ctx  rk>=5 max=3 rt0_15  r1.5     gs=0
+  2014    +58.0 pts  +0.24 pts/sess ← NY_all 09:40-15:45   tf=3   gap  rk>=5 max=2 rt0_30  pole0.5  gs=0
+  2015   -136.8 pts  -0.59 pts/sess ← NY_all 09:40-15:45   tf=3   gap  rk>=5 max=2 rt0_15  pole0.5  gs=0
+  2016    +27.4 pts  +0.11 pts/sess ← NY_all 09:40-15:45   tf=5   gap  rk>=5 max=3 rt0_30  pole0.5  gs=1
+  2017    -26.0 pts  -0.10 pts/sess ← NY_all 09:40-15:45   tf=5   gap  rk>=5 max=3 rt0_30  pole0.5  gs=1
+  2018    -40.8 pts  -0.16 pts/sess ← NY_open 09:40-10:30  tf=any gap  rk>=5 max=3 rt25_15 pt20     gs=1
+  2019   -123.4 pts  -0.49 pts/sess ← NY_all 09:40-15:45   tf=5   gap  rk>=5 max=3 rt0_15  pole0.5  gs=1
+  2020   -145.4 pts  -0.57 pts/sess ← NY_am 09:40-11:30    tf=any gap  rk>=5 max=2 rt50_15 pt20     gs=1
+  2021   -353.6 pts  -1.39 pts/sess ← NY_am 09:40-11:30    tf=any gap  rk>=5 max=3 rt50_15 pole0.5  gs=0
+  2022   -400.6 pts  -1.58 pts/sess ← NY_am 09:40-11:30    tf=5   gap  rk>=4 max=3 rt25_15 pole0.5  gs=0
+  2023   +134.8 pts  +0.53 pts/sess ← NY_open 09:40-10:30  tf=any gap  rk>=5 max=3 rt25_15 mm       gs=1
+  2024   +448.1 pts  +1.76 pts/sess ← NY_am 09:40-11:30    tf=any gap  rk>=5 max=2 rt25_15 pole0.5  gs=0
+  2025    +41.1 pts  +0.16 pts/sess ← NY_am 09:40-11:30    tf=any gap  rk>=5 max=2 rt25_15 pole0.5  gs=0
+  2026  +1704.9 pts +19.37 pts/sess ← NY_am 09:40-11:30    tf=any gap  rk>=5 max=2 rt25_15 pole0.5  gs=0
+  TOTAL +1069 pts over 3353 sessions, +0.32 pts/session | 2013-19 -0.21  2020-24 -0.25  2025-26 +5.12 pts/sess | year-end DD 1260
+
+58320 cells, 530626 NY breaks

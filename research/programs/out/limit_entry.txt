@@ -1,0 +1,108 @@
+NQ 1m bars 5218889
+
+=== pdm_mom: 362 trades (0 without an entry bar skipped)
+  1t W1 all     n  362 fill  76.2% | gross today-size filled  +20.31 missed  +24.65 (win 47% / 45%) | net/signal market +17.50 limit(i) +12.67 limit(ii) +14.63
+  1t W1 2011-22 n  253 fill  73.1% | gross today-size filled  +13.40 missed  +17.52 (win 44% / 43%) | net/signal market +10.88 limit(i)  +7.25 limit(ii)  +8.96
+  1t W1 2023-26 n  109 fill  83.5% | gross today-size filled  +34.35 missed  +51.58 (win 54% / 56%) | net/signal market +32.86 limit(i) +25.24 limit(ii) +27.77
+  1t W2 all     n  362 fill  82.6% | gross today-size filled  +18.82 missed  +33.28 (win 46% / 49%) | net/signal market +17.50 limit(i) +12.54 limit(ii) +14.61
+  1t W2 2011-22 n  253 fill  80.6% | gross today-size filled  +11.51 missed  +26.98 (win 43% / 47%) | net/signal market +10.88 limit(i)  +6.54 limit(ii)  +8.36
+  1t W2 2023-26 n  109 fill  87.2% | gross today-size filled  +34.52 missed  +55.35 (win 54% / 57%) | net/signal market +32.86 limit(i) +26.49 limit(ii) +29.14
+  1t W5 all     n  362 fill  86.5% | gross today-size filled  +20.80 missed  +24.80 (win 47% / 45%) | net/signal market +17.50 limit(i) +14.85 limit(ii) +17.01
+  1t W5 2011-22 n  253 fill  84.6% | gross today-size filled  +14.67 missed  +13.65 (win 44% / 41%) | net/signal market +10.88 limit(i)  +9.53 limit(ii) +11.44
+  1t W5 2023-26 n  109 fill  90.8% | gross today-size filled  +34.05 missed  +68.30 (win 54% / 60%) | net/signal market +32.86 limit(i) +27.19 limit(ii) +29.94
+  2t W1 all     n  362 fill  70.7% | gross today-size filled  +21.32 missed  +21.39 (win 48% / 44%) | net/signal market +17.50 limit(i) +12.61 limit(ii) +14.46
+  2t W1 2011-22 n  253 fill  66.0% | gross today-size filled  +13.41 missed  +16.64 (win 44% / 43%) | net/signal market +10.88 limit(i)  +6.68 limit(ii)  +8.26
+  2t W1 2023-26 n  109 fill  81.7% | gross today-size filled  +36.16 missed  +41.82 (win 55% / 50%) | net/signal market +32.86 limit(i) +26.37 limit(ii) +28.84
+  2t W2 all     n  362 fill  77.1% | gross today-size filled  +19.94 missed  +26.06 (win 47% / 47%) | net/signal market +17.50 limit(i) +12.71 limit(ii) +14.69
+  2t W2 2011-22 n  253 fill  73.1% | gross today-size filled  +11.92 missed  +21.54 (win 43% / 46%) | net/signal market +10.88 limit(i)  +6.35 limit(ii)  +8.06
+  2t W2 2023-26 n  109 fill  86.2% | gross today-size filled  +35.70 missed  +46.54 (win 54% / 53%) | net/signal market +32.86 limit(i) +27.45 limit(ii) +30.07
+  2t W5 all     n  362 fill  83.1% | gross today-size filled  +20.37 missed  +26.14 (win 47% / 46%) | net/signal market +17.50 limit(i) +14.11 limit(ii) +16.21
+  2t W5 2011-22 n  253 fill  80.2% | gross today-size filled  +13.21 missed  +19.76 (win 43% / 44%) | net/signal market +10.88 limit(i)  +8.06 limit(ii)  +9.89
+  2t W5 2023-26 n  109 fill  89.9% | gross today-size filled  +35.18 missed  +55.11 (win 54% / 55%) | net/signal market +32.86 limit(i) +28.16 limit(ii) +30.88
+
+=== pdm_gap: 495 trades (0 without an entry bar skipped)
+  1t W1 all     n  495 fill  71.3% | gross today-size filled  +14.85 missed  +32.83 (win 47% / 55%) | net/signal market +17.15 limit(i)  +8.69 limit(ii)  +9.79
+  1t W1 2011-22 n  382 fill  68.3% | gross today-size filled  +16.72 missed  +32.06 (win 48% / 55%) | net/signal market +18.97 limit(i)  +9.78 limit(ii) +10.66
+  1t W1 2023-26 n  113 fill  81.4% | gross today-size filled   +9.55 missed  +37.27 (win 45% / 52%) | net/signal market +10.99 limit(i)  +4.98 limit(ii)  +6.84
+  1t W2 all     n  495 fill  77.2% | gross today-size filled  +13.55 missed  +41.85 (win 47% / 59%) | net/signal market +17.15 limit(i)  +8.41 limit(ii)  +9.58
+  1t W2 2011-22 n  382 fill  74.9% | gross today-size filled  +15.29 missed  +40.31 (win 48% / 59%) | net/signal market +18.97 limit(i)  +9.66 limit(ii) +10.61
+  1t W2 2023-26 n  113 fill  85.0% | gross today-size filled   +8.36 missed  +50.56 (win 44% / 59%) | net/signal market +10.99 limit(i)  +4.16 limit(ii)  +6.11
+  1t W5 all     n  495 fill  83.4% | gross today-size filled  +13.27 missed  +53.96 (win 46% / 66%) | net/signal market +17.15 limit(i)  +8.88 limit(ii) +10.13
+  1t W5 2011-22 n  382 fill  81.9% | gross today-size filled  +14.65 missed  +53.00 (win 47% / 67%) | net/signal market +18.97 limit(i) +10.07 limit(ii) +11.09
+  1t W5 2023-26 n  113 fill  88.5% | gross today-size filled   +8.94 missed  +59.04 (win 44% / 62%) | net/signal market +10.99 limit(i)  +4.86 limit(ii)  +6.89
+  2t W1 all     n  495 fill  64.8% | gross today-size filled  +13.21 missed  +32.56 (win 47% / 55%) | net/signal market +17.15 limit(i)  +6.96 limit(ii)  +7.99
+  2t W1 2011-22 n  382 fill  59.9% | gross today-size filled  +14.67 missed  +31.91 (win 48% / 55%) | net/signal market +18.97 limit(i)  +7.48 limit(ii)  +8.27
+  2t W1 2023-26 n  113 fill  81.4% | gross today-size filled   +9.55 missed  +37.27 (win 45% / 52%) | net/signal market +10.99 limit(i)  +5.18 limit(ii)  +7.04
+  2t W2 all     n  495 fill  72.3% | gross today-size filled  +12.35 missed  +40.02 (win 46% / 58%) | net/signal market +17.15 limit(i)  +7.16 limit(ii)  +8.29
+  2t W2 2011-22 n  382 fill  68.6% | gross today-size filled  +13.81 missed  +38.52 (win 47% / 57%) | net/signal market +18.97 limit(i)  +7.99 limit(ii)  +8.87
+  2t W2 2023-26 n  113 fill  85.0% | gross today-size filled   +8.36 missed  +50.56 (win 44% / 59%) | net/signal market +10.99 limit(i)  +4.37 limit(ii)  +6.33
+  2t W5 all     n  495 fill  79.8% | gross today-size filled  +12.14 missed  +51.09 (win 46% / 64%) | net/signal market +17.15 limit(i)  +7.77 limit(ii)  +8.98
+  2t W5 2011-22 n  382 fill  77.2% | gross today-size filled  +13.22 missed  +49.90 (win 46% / 64%) | net/signal market +18.97 limit(i)  +8.56 limit(ii)  +9.54
+  2t W5 2023-26 n  113 fill  88.5% | gross today-size filled   +8.94 missed  +59.04 (win 44% / 62%) | net/signal market +10.99 limit(i)  +5.08 limit(ii)  +7.11
+
+=== gap_or_retest: 1352 trades (0 without an entry bar skipped)
+  1t W1 all     n 1352 fill  79.5% | gross today-size filled  +13.75 missed  +28.96 (win 46% / 53%) | net/signal market +14.47 limit(i)  +9.20 limit(ii) +10.05
+  1t W1 2011-22 n 1012 fill  75.4% | gross today-size filled  +12.61 missed  +29.01 (win 46% / 54%) | net/signal market +14.26 limit(i)  +7.87 limit(ii)  +8.67
+  1t W1 2023-26 n  340 fill  91.8% | gross today-size filled  +16.53 missed  +28.52 (win 48% / 50%) | net/signal market +15.08 limit(i) +13.17 limit(ii) +14.15
+  1t W2 all     n 1352 fill  85.4% | gross today-size filled  +13.87 missed  +34.41 (win 46% / 56%) | net/signal market +14.47 limit(i) +10.00 limit(ii) +10.90
+  1t W2 2011-22 n 1012 fill  82.4% | gross today-size filled  +12.57 missed  +35.75 (win 46% / 57%) | net/signal market +14.26 limit(i)  +8.58 limit(ii)  +9.44
+  1t W2 2023-26 n  340 fill  94.4% | gross today-size filled  +17.26 missed  +21.85 (win 48% / 47%) | net/signal market +15.08 limit(i) +14.22 limit(ii) +15.25
+  1t W5 all     n 1352 fill  90.2% | gross today-size filled  +12.52 missed  +57.01 (win 46% / 65%) | net/signal market +14.47 limit(i)  +9.35 limit(ii) +10.30
+  1t W5 2011-22 n 1012 fill  88.1% | gross today-size filled  +11.26 missed  +56.70 (win 46% / 65%) | net/signal market +14.26 limit(i)  +8.03 limit(ii)  +8.94
+  1t W5 2023-26 n  340 fill  96.5% | gross today-size filled  +15.96 missed  +60.10 (win 47% / 67%) | net/signal market +15.08 limit(i) +13.28 limit(ii) +14.32
+  2t W1 all     n 1352 fill  72.7% | gross today-size filled  +14.70 missed  +22.64 (win 47% / 51%) | net/signal market +14.47 limit(i)  +9.28 limit(ii) +10.06
+  2t W1 2011-22 n 1012 fill  67.4% | gross today-size filled  +13.70 missed  +22.72 (win 46% / 51%) | net/signal market +14.26 limit(i)  +7.93 limit(ii)  +8.65
+  2t W1 2023-26 n  340 fill  88.5% | gross today-size filled  +16.95 missed  +21.90 (win 48% / 49%) | net/signal market +15.08 limit(i) +13.30 limit(ii) +14.24
+  2t W2 all     n 1352 fill  79.7% | gross today-size filled  +12.53 missed  +33.93 (win 46% / 57%) | net/signal market +14.47 limit(i)  +8.46 limit(ii)  +9.30
+  2t W2 2011-22 n 1012 fill  75.3% | gross today-size filled  +10.58 missed  +35.14 (win 45% / 57%) | net/signal market +14.26 limit(i)  +6.52 limit(ii)  +7.31
+  2t W2 2023-26 n  340 fill  92.9% | gross today-size filled  +17.23 missed  +21.33 (win 48% / 50%) | net/signal market +15.08 limit(i) +14.21 limit(ii) +15.21
+  2t W5 all     n 1352 fill  86.5% | gross today-size filled  +11.22 missed  +52.91 (win 45% / 64%) | net/signal market +14.47 limit(i)  +8.05 limit(ii)  +8.96
+  2t W5 2011-22 n 1012 fill  83.6% | gross today-size filled   +9.43 missed  +53.40 (win 45% / 64%) | net/signal market +14.26 limit(i)  +6.29 limit(ii)  +7.16
+  2t W5 2023-26 n  340 fill  95.0% | gross today-size filled  +15.91 missed  +48.12 (win 47% / 65%) | net/signal market +15.08 limit(i) +13.27 limit(ii) +14.29
+
+=== hw_gap_or_retest_rr075_s1: 1005 trades (0 without an entry bar skipped)
+  1t W1 all     n 1005 fill  84.0% | gross today-size filled   +6.90 missed  +25.47 (win 60% / 70%) | net/signal market  +7.53 limit(i)  +4.02 limit(ii)  +4.91
+  1t W1 2011-22 n  665 fill  80.0% | gross today-size filled   +6.78 missed  +22.87 (win 60% / 68%) | net/signal market  +7.67 limit(i)  +3.73 limit(ii)  +4.58
+  1t W1 2023-26 n  340 fill  91.8% | gross today-size filled   +7.10 missed  +37.83 (win 61% / 79%) | net/signal market  +7.25 limit(i)  +4.56 limit(ii)  +5.54
+  1t W2 all     n 1005 fill  88.4% | gross today-size filled   +7.84 missed  +25.30 (win 61% / 70%) | net/signal market  +7.53 limit(i)  +5.06 limit(ii)  +6.00
+  1t W2 2011-22 n  665 fill  85.3% | gross today-size filled   +7.42 missed  +24.96 (win 60% / 69%) | net/signal market  +7.67 limit(i)  +4.53 limit(ii)  +5.43
+  1t W2 2023-26 n  340 fill  94.4% | gross today-size filled   +8.60 missed  +27.06 (win 62% / 74%) | net/signal market  +7.25 limit(i)  +6.10 limit(ii)  +7.12
+  1t W5 all     n 1005 fill  92.3% | gross today-size filled   +6.89 missed  +45.82 (win 60% / 82%) | net/signal market  +7.53 limit(i)  +4.42 limit(ii)  +5.39
+  1t W5 2011-22 n  665 fill  90.2% | gross today-size filled   +6.35 missed  +43.71 (win 60% / 80%) | net/signal market  +7.67 limit(i)  +3.84 limit(ii)  +4.78
+  1t W5 2023-26 n  340 fill  96.5% | gross today-size filled   +7.89 missed  +57.24 (win 61% / 92%) | net/signal market  +7.25 limit(i)  +5.55 limit(ii)  +6.59
+  2t W1 all     n 1005 fill  78.5% | gross today-size filled   +7.01 missed  +20.35 (win 60% / 67%) | net/signal market  +7.53 limit(i)  +4.03 limit(ii)  +4.87
+  2t W1 2011-22 n  665 fill  73.4% | gross today-size filled   +7.39 missed  +17.20 (win 60% / 65%) | net/signal market  +7.67 limit(i)  +4.04 limit(ii)  +4.83
+  2t W1 2023-26 n  340 fill  88.5% | gross today-size filled   +6.39 missed  +34.65 (win 60% / 77%) | net/signal market  +7.25 limit(i)  +3.99 limit(ii)  +4.94
+  2t W2 all     n 1005 fill  84.2% | gross today-size filled   +7.08 missed  +24.76 (win 60% / 71%) | net/signal market  +7.53 limit(i)  +4.39 limit(ii)  +5.28
+  2t W2 2011-22 n  665 fill  79.7% | gross today-size filled   +6.34 missed  +24.39 (win 59% / 70%) | net/signal market  +7.67 limit(i)  +3.57 limit(ii)  +4.41
+  2t W2 2023-26 n  340 fill  92.9% | gross today-size filled   +8.33 missed  +26.81 (win 61% / 75%) | net/signal market  +7.25 limit(i)  +5.98 limit(ii)  +6.99
+  2t W5 all     n 1005 fill  89.8% | gross today-size filled   +6.14 missed  +42.61 (win 60% / 82%) | net/signal market  +7.53 limit(i)  +3.84 limit(ii)  +4.79
+  2t W5 2011-22 n  665 fill  87.1% | gross today-size filled   +5.32 missed  +41.54 (win 59% / 80%) | net/signal market  +7.67 limit(i)  +3.01 limit(ii)  +3.93
+  2t W5 2023-26 n  340 fill  95.0% | gross today-size filled   +7.61 missed  +48.01 (win 61% / 88%) | net/signal market  +7.25 limit(i)  +5.44 limit(ii)  +6.46
+
+=== so_cascade: 2322 trades (0 without an entry bar skipped)
+  1t W1 all     n 2322 fill  78.9% | gross today-size filled   +8.76 missed  +26.44 (win 40% / 48%) | net/signal market +10.25 limit(i)  +5.33 limit(ii)  +5.99
+  1t W1 2011-22 n 1753 fill  74.4% | gross today-size filled   +8.02 missed  +26.29 (win 39% / 48%) | net/signal market +10.46 limit(i)  +4.48 limit(ii)  +5.10
+  1t W1 2023-26 n  569 fill  92.8% | gross today-size filled  +10.58 missed  +28.00 (win 40% / 49%) | net/signal market  +9.60 limit(i)  +7.97 limit(ii)  +8.75
+  1t W2 all     n 2322 fill  84.5% | gross today-size filled   +8.97 missed  +31.75 (win 40% / 51%) | net/signal market +10.25 limit(i)  +5.89 limit(ii)  +6.60
+  1t W2 2011-22 n 1753 fill  81.5% | gross today-size filled   +8.36 missed  +31.78 (win 40% / 50%) | net/signal market +10.46 limit(i)  +5.18 limit(ii)  +5.86
+  1t W2 2023-26 n  569 fill  94.0% | gross today-size filled  +10.59 missed  +31.51 (win 40% / 53%) | net/signal market  +9.60 limit(i)  +8.08 limit(ii)  +8.87
+  1t W5 all     n 2322 fill  89.3% | gross today-size filled   +8.89 missed  +42.49 (win 40% / 55%) | net/signal market +10.25 limit(i)  +6.15 limit(ii)  +6.90
+  1t W5 2011-22 n 1753 fill  87.1% | gross today-size filled   +8.55 missed  +40.73 (win 40% / 54%) | net/signal market +10.46 limit(i)  +5.71 limit(ii)  +6.44
+  1t W5 2023-26 n  569 fill  96.0% | gross today-size filled   +9.82 missed  +59.81 (win 40% / 65%) | net/signal market  +9.60 limit(i)  +7.51 limit(ii)  +8.31
+  2t W1 all     n 2322 fill  72.7% | gross today-size filled   +8.16 missed  +24.05 (win 40% / 46%) | net/signal market +10.25 limit(i)  +4.66 limit(ii)  +5.27
+  2t W1 2011-22 n 1753 fill  67.1% | gross today-size filled   +7.02 missed  +24.28 (win 39% / 46%) | net/signal market +10.46 limit(i)  +3.53 limit(ii)  +4.09
+  2t W1 2023-26 n  569 fill  90.2% | gross today-size filled  +10.77 missed  +21.66 (win 40% / 46%) | net/signal market  +9.60 limit(i)  +8.13 limit(ii)  +8.89
+  2t W2 all     n 2322 fill  80.1% | gross today-size filled   +8.17 missed  +29.83 (win 39% / 50%) | net/signal market +10.25 limit(i)  +5.14 limit(ii)  +5.81
+  2t W2 2011-22 n 1753 fill  76.0% | gross today-size filled   +7.02 missed  +30.71 (win 39% / 50%) | net/signal market +10.46 limit(i)  +4.01 limit(ii)  +4.65
+  2t W2 2023-26 n  569 fill  92.4% | gross today-size filled  +11.07 missed  +21.19 (win 40% / 51%) | net/signal market  +9.60 limit(i)  +8.62 limit(ii)  +9.40
+  2t W5 all     n 2322 fill  86.5% | gross today-size filled   +7.53 missed  +44.33 (win 39% / 56%) | net/signal market +10.25 limit(i)  +5.00 limit(ii)  +5.72
+  2t W5 2011-22 n 1753 fill  83.8% | gross today-size filled   +6.76 missed  +43.44 (win 39% / 55%) | net/signal market +10.46 limit(i)  +4.19 limit(ii)  +4.90
+  2t W5 2023-26 n  569 fill  94.9% | gross today-size filled   +9.63 missed  +53.03 (win 39% / 66%) | net/signal market  +9.60 limit(i)  +7.48 limit(ii)  +8.27
+
+verdict per leg (limit(i) beats market in BOTH 2011-22 and 2023-26):
+  pdm_mom                      1t W1: worse (-7.62 pts/signal 2023-26, fill 83%) | 1t W2: worse (-6.37 pts/signal 2023-26, fill 87%) | 1t W5: worse (-5.67 pts/signal 2023-26, fill 91%) | 2t W1: worse (-6.49 pts/signal 2023-26, fill 82%) | 2t W2: worse (-5.41 pts/signal 2023-26, fill 86%) | 2t W5: worse (-4.70 pts/signal 2023-26, fill 90%)
+  pdm_gap                      1t W1: worse (-6.01 pts/signal 2023-26, fill 81%) | 1t W2: worse (-6.83 pts/signal 2023-26, fill 85%) | 1t W5: worse (-6.13 pts/signal 2023-26, fill 88%) | 2t W1: worse (-5.81 pts/signal 2023-26, fill 81%) | 2t W2: worse (-6.62 pts/signal 2023-26, fill 85%) | 2t W5: worse (-5.91 pts/signal 2023-26, fill 88%)
+  gap_or_retest                1t W1: worse (-1.91 pts/signal 2023-26, fill 92%) | 1t W2: worse (-0.86 pts/signal 2023-26, fill 94%) | 1t W5: worse (-1.80 pts/signal 2023-26, fill 96%) | 2t W1: worse (-1.78 pts/signal 2023-26, fill 89%) | 2t W2: worse (-0.87 pts/signal 2023-26, fill 93%) | 2t W5: worse (-1.81 pts/signal 2023-26, fill 95%)
+  hw_gap_or_retest_rr075_s1    1t W1: worse (-2.69 pts/signal 2023-26, fill 92%) | 1t W2: worse (-1.15 pts/signal 2023-26, fill 94%) | 1t W5: worse (-1.70 pts/signal 2023-26, fill 96%) | 2t W1: worse (-3.26 pts/signal 2023-26, fill 89%) | 2t W2: worse (-1.27 pts/signal 2023-26, fill 93%) | 2t W5: worse (-1.81 pts/signal 2023-26, fill 95%)
+  so_cascade                   1t W1: worse (-1.63 pts/signal 2023-26, fill 93%) | 1t W2: worse (-1.52 pts/signal 2023-26, fill 94%) | 1t W5: worse (-2.09 pts/signal 2023-26, fill 96%) | 2t W1: worse (-1.47 pts/signal 2023-26, fill 90%) | 2t W2: worse (-0.98 pts/signal 2023-26, fill 92%) | 2t W5: worse (-2.12 pts/signal 2023-26, fill 95%)

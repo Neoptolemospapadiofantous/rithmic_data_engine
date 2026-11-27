@@ -1,0 +1,59 @@
+Forward trades by day category — dry books matching lucidflex_abk, RTH entries since 2026-11-10 (generated 2026-11-27 11:44)
+
+day         gap           first hour  vs gap   5-sess %  prior VIX  hot week  a200+fear
+2026-11-10  medium down   middle      against     -0.5       19.9  no        no
+2026-11-11  large up      choppy      with        -1.6       19.5  no        no
+2026-11-13  medium down   straight    with        -0.3       18.7  no        no
+2026-11-16  large down    straight    with        +4.8       19.3  yes       no
+2026-11-17  small up      straight    -           +0.8       22.9  no        no
+2026-11-18  medium up     choppy      against     -3.3       25.5  no        no
+2026-11-19  large up      straight    against     -2.3       24.6  no        no
+2026-11-20  medium down   middle      with        -6.7       28.4  no        no
+2026-11-23  large up      choppy      with       -10.4       35.9  no        no
+2026-11-24  large down    middle      with        -1.8       26.6  no        no
+2026-11-25  large down    straight    with        -3.0       26.4  no        no
+2026-11-26  medium up     middle      with        -4.0       28.3  no        no
+
+20 trades. Too few to judge anything below ~100 per row; this is a record, not a result.
+
+category                                   trades     net $  winners
+first hour against the gap                      1      -877       0%
+first hour with the gap                        17       695      18%
+gap large                                      13     -4339       8%
+gap medium                                      5      4157      40%
+gap small                                       2     -1636       0%
+no gap (small)                                  2     -1636       0%
+path choppy                                     7     -1783      14%
+path choppy · against 1st hour                  1     -1036       0%
+path choppy · with 1st hour                     6      -747      17%
+path middle                                     4      1251      25%
+path middle · against 1st hour                  1     -1501       0%
+path middle · with 1st hour                     3      2753      33%
+path straight                                   9     -1286      11%
+path straight · against 1st hour                1      -768       0%
+path straight · with 1st hour                   8      -518      12%
+watch: above 200-session avg + VIX >= 20 no     20     -1817      15%
+watch: hot week (5 sessions > +3 %) no         17      -428      18%
+watch: hot week (5 sessions > +3 %) yes         3     -1389       0%
+
+trades:
+  2026-11-11 10:35:01 lucidflex_abk_flags_dry      LONG  with 1st hour       1470.54
+  2026-11-11 11:00:00 lucidflex_abk_cascade_dry    LONG  with 1st hour       -530.46
+  2026-11-13 09:50:00 lucidflex_abk_cascade_dry    SHORT with 1st hour       2486.04
+  2026-11-13 09:59:13 lucidflex_abk_flags_dry      SHORT with 1st hour       -122.46
+  2026-11-16 10:11:01 lucidflex_abk_flags_dry      SHORT with 1st hour       -222.96
+  2026-11-16 10:12:10 lucidflex_abk_flags_dry      SHORT with 1st hour       -336.96
+  2026-11-16 10:30:00 lucidflex_abk_cascade_dry    SHORT with 1st hour       -828.96
+  2026-11-17 09:30:00 lucidflex_abk_weak_dry       LONG  against 1st hour    -767.82
+  2026-11-17 11:00:00 lucidflex_abk_cascade_dry    SHORT with 1st hour       -867.96
+  2026-11-18 09:50:00 lucidflex_abk_cascade_dry    SHORT with 1st hour       -876.96
+  2026-11-20 09:30:01 lucidflex_abk_weak_dry       LONG  against 1st hour   -1501.32
+  2026-11-20 10:23:06 lucidflex_abk_flags_dry      SHORT with 1st hour       4172.04
+  2026-11-23 09:30:00 lucidflex_abk_weak_dry       LONG  with 1st hour       -200.82
+  2026-11-23 09:50:00 lucidflex_abk_cascade_dry    SHORT against 1st hour   -1035.96
+  2026-11-23 10:24:00 lucidflex_abk_flags_dry      LONG  with 1st hour       -308.46
+  2026-11-23 10:37:53 lucidflex_abk_flags_dry      LONG  with 1st hour       -300.96
+  2026-11-24 10:18:58 lucidflex_abk_flags_dry      SHORT with 1st hour       -285.96
+  2026-11-24 11:30:00 lucidflex_abk_cascade_dry    SHORT with 1st hour      -1133.46
+  2026-11-25 09:50:03 lucidflex_abk_flags_dry      SHORT with 1st hour       -308.46
+  2026-11-25 10:32:43 lucidflex_abk_flags_dry      SHORT with 1st hour       -315.96

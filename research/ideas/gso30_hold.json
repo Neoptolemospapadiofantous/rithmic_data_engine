@@ -1,0 +1,25 @@
+{
+ "id": "gso30_hold",
+ "name": "Gap-side ORB30, hold to 15:55 (no target), stop other side (pre-declared variant V2)",
+ "why": "The overnight gap is repositioning that tends to continue into the cash session; a 1-min close beyond the 30-min opening range on the gap's side means the opening auction's resting orders on that side are used up and the stops parked beyond the range add fuel. Founder 2026-11-04 ('30-minute range +6.9 points is fine as a daily one'); pre-registered research/preregistered/2026-11-04_gap_side_orb30.md.",
+ "symbol": "NQ",
+ "confirm": "ES",
+ "to": "2024-12-31",
+ "params": {
+  "k": [
+   1
+  ]
+ },
+ "scan": {
+  "tf": 1,
+  "from": "10:00",
+  "to": "12:00",
+  "when": "!rollwin && !postroll && abs(gap) >= 0.1 && ((gap > 0 && cl(1,1) > rhi(30)) || (gap < 0 && cl(1,1) < rlo(30)))",
+  "dir": "sign(gap)"
+ },
+ "max_trades": 1,
+ "stop": "max(0.05*atr, (gap > 0) * (px - rlo(30)) + (gap < 0) * (rhi(30) - px))",
+ "target": "0",
+ "flat": "15:55",
+ "min_trades": 100
+}

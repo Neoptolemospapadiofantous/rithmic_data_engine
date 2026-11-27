@@ -1,0 +1,31 @@
+{
+  "id": "hw_strong_open_m2",
+  "name": "Strong open 09:50 (follow the first 20 minutes)",
+  "why": "A large move in the first 20 minutes is institutional order flow (overnight orders, fund rebalancing executed at the open, stops above/below overnight levels) that keeps executing through the morning; late traders and trapped fades add to it.",
+  "symbol": "NQ",
+  "confirm": "ES",
+  "params": {
+    "k": [
+      0.2,
+      0.25,
+      0.3,
+      0.35
+    ],
+    "stopk": [
+      0.2,
+      0.25,
+      0.35
+    ]
+  },
+  "checks": [
+    {
+      "at": "09:50",
+      "when": "abs(px - open) > k * atr",
+      "dir": "sign(px - open)"
+    }
+  ],
+  "stop": "2*stopk*atr",
+  "target": "1/2",
+  "flat": "15:55",
+  "to": "2024-12-31"
+}

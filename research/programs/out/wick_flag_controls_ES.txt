@@ -1,0 +1,14 @@
+   [draw 0 means: dir -17.39 time -3.47 day -16.77 vs real -4.76]
+all 1-5m   n  4524  net $ -4.76/trade  t -0.77 | dir  96.8%  post-time  74.0%  day  95.5% | eras 2010-18 -11.62 (2161) 2019-24  +0.45 (1937) 2025-26  +6.38 (426) | +1pt -12.26 +2pt -19.76 | years + 8/17
+   [draw 0 means: dir -10.88 time -15.78 day -29.82 vs real -22.79]
+1m         n  1664  net $-22.79/trade  t -2.98 | dir  39.5%  post-time  29.8%  day  30.5% | eras 2010-18 -38.15 (735) 2019-24  -6.90 (756) 2025-26 -26.94 (173) | +1pt -30.29 +2pt -37.79 | years + 4/17
+   [draw 0 means: dir -26.65 time -8.28 day -1.86 vs real +4.83]
+2m         n  1132  net $ +4.83/trade  t +0.38 | dir  98.0%  post-time  86.8%  day  97.5% | eras 2010-18 -21.87 (556) 2019-24 +31.43 (487) 2025-26 +26.08 (89) | +1pt  -2.67 +2pt -10.17 | years + 11/17
+   [draw 0 means: dir -2.53 time -10.77 day -32.08 vs real +10.35]
+3m         n   795  net $+10.35/trade  t +0.60 | dir  91.2%  post-time  89.5%  day  94.5% | eras 2010-18 +20.86 (390) 2019-24  +1.47 (330) 2025-26  -5.23 (75) | +1pt  +2.85 +2pt  -4.65 | years + 6/17
+   [draw 0 means: dir -47.34 time +16.70 day +12.04 vs real +7.27]
+4m         n   535  net $ +7.27/trade  t +0.34 | dir  68.8%  post-time  68.2%  day  82.0% | eras 2010-18 +24.82 (287) 2019-24 -26.21 (200) 2025-26 +41.82 (48) | +1pt  -0.23 +2pt  -7.73 | years + 9/17
+   [draw 0 means: dir -69.94 time +18.12 day +20.09 vs real -3.02]
+5m         n   398  net $ -3.02/trade  t -0.12 | dir  73.8%  post-time  18.5%  day  59.0% | eras 2010-18  -0.88 (193) 2019-24 -27.27 (164) 2025-26 +83.96 (41) | +1pt -10.52 +2pt -18.02 | years + 8/17
+   [draw 0 means: dir +3.50 time +0.66 day -19.70 vs real +5.73]
+2-5m       n  2860  net $ +5.73/trade  t +0.66 | dir  98.5%  post-time  86.5%  day  99.8% | eras 2010-18  +2.05 (1426) 2019-24  +5.15 (1181) 2025-26 +29.16 (253) | +1pt  -1.77 +2pt  -9.27 | years + 9/17

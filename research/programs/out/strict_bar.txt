@@ -1,0 +1,36 @@
+ready setups: 149; strict t bar 3.73
+  t ≥ 3.73: 57;  + holdout n ≥ 30 and ≥ 50 % of wf: 16
+  distinct families among them: 13
+
+id                                    wf R     t  ho n    ho R  ho/wf   R11
+gap_or_retest_eff                   +0.236  4.86    69  +0.240   1.02  FAIL
+rg_gap_or_retest_vixrise_not        +0.179  4.52    94  +0.132   0.74  FAIL
+rg_gap_or_retest_vixfall            +0.237  4.40    41  +0.173   0.73  PASS
+rg_gap_or_retest_vixlo_not          +0.156  3.93   125  +0.080   0.51  FAIL
+  — gap_or_retest
+vx_gap_or_retest_vtslo_not          +0.209  4.40    62  +0.155   0.74  PASS
+  — vx_gap_or_retest_vtslo
+cascade_orb5_beyond                 +0.142  4.35   192  +0.130   0.92  FAIL
+  — cascade_orb5_beyond
+cascade_pibs_agree_compl            +0.165  4.19   153  +0.167   1.01  FAIL
+  — cascade_pibs_agree
+cascade_pd_compl                    +0.132  4.13   216  +0.115   0.87  FAIL
+  — cascade
+m1_10am_wide                        +0.119  4.02    50  +0.221   1.85  PASS
+  — 10am_wide
+cond_trend_none                     +0.129  3.93   209  +0.092   0.72  FAIL
+  — cond_trend_none
+rg_orbx15_gap_vixrise_not           +0.210  3.93    79  +0.106   0.50  FAIL
+  — orbx15_gap
+so_cascade                          +0.129  3.93   209  +0.092   0.72  FAIL
+  — so_cascade
+vwd_gap_or_retest                   +0.152  3.92   109  +0.080   0.53  FAIL
+  — vwd_gap_or_retest
+m1_10am_all_05r                     +0.127  3.77    50  +0.230   1.81  PASS
+  — 10am_all_05r
+cascade_skip_opex                   +0.125  3.74   203  +0.103   0.82  FAIL
+  — cascade_skip_opex
+union_2r                            +0.095  3.74   249  +0.055   0.58  FAIL
+  — union_2r
+
+all ready with holdout n ≥ 30: 134; median holdout/wf retention 0.34

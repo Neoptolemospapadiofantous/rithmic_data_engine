@@ -22,7 +22,7 @@ def account(i0, book, P, H=252):
     bal = peak = P['start']; best = 0.0; days = 0; i = i0
     while i < len(SES) and i - i0 < H:
         pnl, dip = day_pnl(SES[i], book)
-        if P['dll'] and dip <= -P['dll']: pnl = max(pnl, -P['dll'])
+        if P['dll'] and dip <= -P['dll']: pnl = -P['dll']   # 2026-11-03 DLL fix: the executor flattens at −DLL (was max(p, −DLL), which kept recoveries)
         if bal + dip <= peak - P['dd']: return ('fail', i - i0, None, 0)
         bal += pnl; best = max(best, pnl); peak = max(peak, bal); days += pnl != 0; i += 1
         if bal - P['start'] >= P['target'] and (P['cons'] == 0 or best <= P['cons'] * (bal - P['start'])) and days >= P['min_days']: break
@@ -31,7 +31,7 @@ def account(i0, book, P, H=252):
     passed = i - i0; bal = peak = P['start']; wins = 0; j = i
     while j < len(SES) and j - i0 < H:
         pnl, dip = day_pnl(SES[j], book)
-        if P['dll'] and dip <= -P['dll']: pnl = max(pnl, -P['dll'])
+        if P['dll'] and dip <= -P['dll']: pnl = -P['dll']   # 2026-11-03 DLL fix: the executor flattens at −DLL (was max(p, −DLL), which kept recoveries)
         if bal + dip <= peak - P['dd']: return ('blown', j - i0, passed, 0)
         bal += pnl; peak = max(peak, bal); wins += pnl >= P['win_day'] and pnl > 0; j += 1
         prof = bal - P['start']

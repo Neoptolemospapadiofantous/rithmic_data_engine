@@ -1,0 +1,38 @@
+FLEET BY DAY TYPE — hist_trades, NQ RTH entries, net $ per MNQ per trade. Period 1 = nq_bars 2021-01 → 2023-02, period 2 = nq_hist 2024-03 → 2026-10.
+Only strategies with >= 40 trades in the cell in BOTH periods. 'top 10%' = the best tenth by period-1 result in that cell, read in period 2.
+
+day type                               strats |  avg $/trade          |  % of strategies > 0 | rank corr |   top 10% of P1, in P2
+                                              |         P1        P2 |         P1        P2 |     P1→P2 |    $/trade   % > 0   P1 was
+all: all                                 5300 |      -1.68     -4.99 |        24%        1% |     +0.34 |      -4.55      3%     2.59
+gap: small gap                           4903 |      -1.65     -5.00 |        28%        1% |     +0.17 |      -4.49      2%     3.39
+gap: trade against the gap               5029 |      -2.24     -5.44 |        18%        1% |     +0.29 |      -5.01      1%     2.52
+gap: trade with the gap                  5016 |      -0.98     -4.48 |        32%        3% |     +0.28 |      -3.73     12%     4.34
+gapsize: large gap                       4884 |      -2.00     -5.30 |        26%        1% |     +0.29 |      -4.65      2%     3.48
+gapsize: not large                       5230 |      -1.48     -4.83 |        25%        1% |     +0.18 |      -4.14      4%     2.71
+path: not straight                       4756 |      -2.38     -4.72 |        10%        2% |     +0.18 |      -4.16      4%     1.17
+path: straight, trade against it         3369 |      -1.94     -5.78 |        24%        1% |     -0.11 |      -6.64      0%     4.02
+path: straight, trade with it            3833 |      -1.74     -4.98 |        24%        2% |     +0.17 |      -4.47      6%     4.00
+trend: above 200-day                     5227 |      -2.18     -5.06 |        17%        1% |     +0.28 |      -4.43      3%     2.26
+trend: below 200-day                     4178 |      -0.85     -4.14 |        37%        4% |     -0.08 |      -4.28      3%     3.42
+vix: VIX < 20                            5081 |      -2.55     -5.02 |        12%        1% |     +0.30 |      -4.97      2%     1.99
+vix: VIX >= 20                           4738 |      -1.02     -4.57 |        34%        3% |     +0.08 |      -3.64     10%     3.37
+week: other                              5269 |      -1.61     -4.83 |        26%        1% |     +0.31 |      -4.35      3%     2.74
+week: week up > 3%                       4564 |      -1.96     -5.64 |        21%        1% |     +0.19 |      -5.18      2%     2.95
+
+DOES KNOWING THE DAY TYPE ADD ANYTHING? For each strategy: its result inside the cell minus its own result on all days (the 'lift').
+If day type mattered for strategy choice, the lift would repeat: strategies that gained from a cell in period 1 would gain again in period 2.
+day type                               strats | avg lift P1 avg lift P2 |  rank corr of lift |  top 10% lift in P1 → lift in P2
+gap: small gap                           4903 |       -0.05       -0.04 |              -0.04 |                +0.37  (48% > 0)
+gap: trade against the gap               5029 |       -0.61       -0.41 |              +0.15 |                -0.67  (52% > 0)
+gap: trade with the gap                  5016 |       +0.66       +0.48 |              +0.26 |                +1.26  (73% > 0)
+gapsize: large gap                       4884 |       -0.38       -0.32 |              +0.03 |                -0.62  (39% > 0)
+gapsize: not large                       5230 |       +0.17       +0.14 |              +0.03 |                +0.52  (59% > 0)
+path: not straight                       4756 |       -0.59       +0.26 |              -0.13 |                -0.07  (44% > 0)
+path: straight, trade against it         3369 |       +0.22       -0.70 |              -0.08 |                -1.06  (38% > 0)
+path: straight, trade with it            3833 |       +0.07       -0.03 |              +0.00 |                -0.25  (48% > 0)
+trend: above 200-day                     5227 |       -0.52       -0.07 |              -0.05 |                +0.06  (47% > 0)
+trend: below 200-day                     4178 |       +0.67       +0.84 |              -0.15 |                +0.75  (54% > 0)
+vix: VIX < 20                            5081 |       -0.93       -0.06 |              -0.01 |                +0.00  (53% > 0)
+vix: VIX >= 20                           4738 |       +0.56       +0.38 |              -0.01 |                +0.33  (54% > 0)
+week: other                              5269 |       +0.07       +0.14 |              -0.02 |                +0.40  (62% > 0)
+week: week up > 3%                       4564 |       -0.36       -0.69 |              -0.04 |                -0.21  (37% > 0)

@@ -1,0 +1,5 @@
+[edge_lab] NQ: 5417140 bars, 4192 days, 1058329 order-book minutes
+[edge_lab] ES: 5661883 bars, 4213 days, 0 order-book minutes
+hold_trail: PASS  (oos 481 trades, 18.75 pts/trade net, PF 2.32)  → research/programs/out/hold_manage/reports/hold_trail.md
+hold_partial: PASS  (oos 471 trades, 15.33 pts/trade net, PF 2.06)  → research/programs/out/hold_manage/reports/hold_partial.md
+hold_add: PASS  (oos 423 trades, 28.35 pts/trade net, PF 2.06)  → research/programs/out/hold_manage/reports/hold_add.md

@@ -113,3 +113,35 @@ the same product, one more attempt. Tradeify Select Flex ($165, 2 attempts): 26-
 Momentum 50K** ($86 promo, 4 attempts; rules third-party only: $3,000 target, $2,500 trail, 35 % consistency, 5 qualifying days,
 100 % of the first $10k): 30 % / 30-32 % ≤ 3 mo with the BEST EV (+$186 / +$460 per budget) because of the wider trail and the full
 split — worth verifying on Bulenox's own site. Ranking by speed is unchanged: ~45 % within 3 months is the ceiling on every product.
+**Amendment 6 correction (2026-11-02, out/fast_products.txt second block):** the Bulenox Momentum figure above (+$186-460 EV) assumed the
+$86 fee, 100 % split and NO consistency rule in the funded phase. Bulenox's own pricing page (read 2026-11-02) confirms only $175 list
+(≈ $105 with the 40 % code), $3,000 target, trail up to $2,500 (intraday or EOD, chosen at purchase), no DLL, no min days, 7
+contracts; the split (100 % of the first $10k vs 90/10), the 35-40 % consistency and whether it applies at payout, the payout caps and
+the automation policy are third-party and conflicting. Under the realistic readings (35-40 % consistency at payout, 90/10 or 100 %,
+$105-175): ≤ 3 mo **19-28 % / 18-26 %**, budget gone 18-44 %, EV −$66 to +$49 — WORSE than Lucid Flex 50K at the $80 promo
+(33-38 % / 44-46 %, EV +$178-183 on 2025-26). Bulenox is NOT the pick; Lucid Flex stays.
+
+**Amendment 7 (2026-11-02) — Lucid Flex 50K rules re-read from Lucid's own help centre (44 articles, dateModified up to 2026-10-21)
+and the plan re-simulated (`research/programs/lucid_rules_check.py` → `out/lucid_rules_check.txt`).** Mismatches found: (1) the EOD
+max-loss limit LOCKS once the closing balance exceeds start + $2,100 (fixed at start + $100 from then, eval and funded) and any
+payout request also sets it to start + $100; (2) the default-priced account ($115 list / $80.50 with code VAULT) carries a SOFT $1,200
+daily loss limit (positions closed, locked out for the day, not a breach); (3) default eval consistency is 40 %, 50 % is a paid add-on
+($129 / $90.30 with DLL on); (4) payouts are 50 % of profit, min $500, cap $2,000 per request, 5 payouts then a live account; (5)
+funded size starts at 2 minis / 20 micros until +$1,000 (non-binding for us); flat by 16:45 ET, no overnight; automation and copiers
+allowed; hedging across accounts banned. Results on the actual day sequences (DP sizing, 63 sessions, 4 attempts):
+
+| rules | fit 2019-24 ≤ 3 mo / stake gone | 2025-26 ≤ 3 mo / stake gone |
+|---|---|---|
+| A as modelled (trail, no DLL, 50 %) | 46 % / 21 % | 52 % / 18 % |
+| B + MLL lock | 47 % / 16 % | 56 % / 10 % |
+| **C + soft DLL $1,200 (50 % add-on, DLL on, $90.30)** | **56 % / 6 %** | **60 % / 14 %** |
+| D 40 % default, DLL on, $80.50 → 5 attempts | 36 % / 1 % | 46 % / 4 % |
+| E 40 %, 4 attempts | 30 % / 6 % | 28 % / 12 % |
+| F 50 % add-on, DLL off ($115.50) | 47 % / 16 % | 56 % / 10 % |
+
+The soft daily loss limit is the stop the weak-day leg never had (it caps a 4-6 MNQ no-stop day at $1,200) and the lock stops the
+trail once +$2,100 is banked: together +8-10 points of 3-month odds and a third of the ruin, at no cost. The 40 % default halves the
+speed (a $3,000 target at 40 % needs three good days instead of two) and is not worth the $10 saved. **Plan configuration: Lucid
+Flex 50K, Daily Loss Limit ON, 50 % consistency add-on, $90.30 with code VAULT (4 attempts in $361).** Fixed 4/2 under the same rules:
+58 % / 8 % fit, 52 % / 12 % holdout — the DP table still leads. Not modelled: the $2,000 payout cap (does not bind a first payout of
+$500-1,000) and the MLL reset to +$100 on a payout request, which matters AFTER the first payout: withdraw the minimum and leave room.

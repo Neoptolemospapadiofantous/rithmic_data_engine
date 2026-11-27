@@ -1,0 +1,65 @@
+launch_real_limits.py — research/preregistered/2026-11-10_launch_real_limits.md. Research only.
+Lucid Flex 50K 3/1/3 + Elite Trader Funding EOD 50K 2/1/2 with the deployed per-leg daily flattens and ETF's real EOD rules.
+
+REPRODUCTION (must equal launch_real_limits.txt: lucid variant 2, etf variant 3)
+  lucid_flex_50k  2010-19: reference blows 24 payouts 79 | here blows 24 payouts 79 → OK
+  lucid_flex_50k  2020-26: reference blows 37 payouts 55 | here blows 37 payouts 55 → OK
+  lucid_flex_50k  2025-26: reference blows 5 payouts 13 | here blows 5 payouts 13 → OK
+  etf_eod_50k     2010-19: reference blows 18 payouts 30 | here blows 18 payouts 30 → OK
+  etf_eod_50k     2020-26: reference blows 6 payouts 22 | here blows 6 payouts 22 → OK
+  etf_eod_50k     2025-26: reference blows 4 payouts 4 | here blows 4 payouts 4 → OK
+
+scale factor (today ATR ÷ that day ATR), mean per period: 2010-19 14.42 · 2020-26 2.65 · 2025-26 1.83
+  lucid_flex_50k full book, $ per session: 2010-19 mean +145 sd 1600 · 2020-26 mean +170 sd 1579 · 2025-26 mean +208 sd 1482
+  etf_eod_50k full book, $ per session: 2010-19 mean +99 sd 1084 · 2020-26 mean +119 sd 1090 · 2025-26 mean +155 sd 1015
+
+A1 — FRESH ACCOUNT, FIRST N SESSIONS (every start day; no pass / payout modelled inside the window — as the forward report)
+  account         period   basis   | 6 sessions: blown  locked  locked→blown | 20 sessions: blown  locked  locked→blown
+  lucid_flex_50k  2010-19  closed  |            43.4%   39.4%        3.0%   |             68.7%   46.7%       15.5%
+  lucid_flex_50k  2010-19  path    |            53.0%   35.7%        3.9%   |             75.9%   39.5%       15.4%
+  lucid_flex_50k  2020-26  closed  |            41.9%   40.6%        3.2%   |             65.8%   48.2%       14.4%
+  lucid_flex_50k  2020-26  path    |            51.1%   37.5%        4.4%   |             72.9%   42.5%       15.8%
+  lucid_flex_50k  2025-26  closed  |            30.8%   35.8%        2.5%   |             61.2%   46.6%        9.8%
+  lucid_flex_50k  2025-26  path    |            44.9%   32.4%        4.0%   |             70.4%   40.7%       13.0%
+  etf_eod_50k     2010-19  closed  |            24.8%   31.0%        0.5%   |             59.4%   50.0%       11.0%
+  etf_eod_50k     2010-19  path    |            35.9%   28.5%        0.7%   |             69.2%   40.8%       10.7%
+  etf_eod_50k     2020-26  closed  |            22.4%   32.2%        0.8%   |             53.8%   52.0%       10.6%
+  etf_eod_50k     2020-26  path    |            36.1%   29.5%        1.0%   |             68.1%   41.1%       10.6%
+  etf_eod_50k     2025-26  closed  |            10.9%   31.2%        0.3%   |             40.7%   50.2%        2.3%
+  etf_eod_50k     2025-26  path    |            24.9%   28.3%        0.6%   |             60.3%   39.7%        4.9%
+
+A2 — WHOLE ACCOUNT LIVES, BASELINE: blow-ups by phase and by whether the floor had locked in that life
+  lucid_flex_50k  2010-19: blow-ups 24 | evaluation 21 (3 after a lock; 7 locks → 43% of locks blown, median 4 sessions later) | funded 3 (1 after a lock; 2 locks → 50% blown, median 78 sessions later)
+  lucid_flex_50k  2020-26: blow-ups 37 | evaluation 28 (5 after a lock; 15 locks → 33% of locks blown, median 7 sessions later) | funded 9 (3 after a lock; 4 locks → 75% blown, median 7 sessions later)
+  lucid_flex_50k  2025-26: blow-ups 5 | evaluation 5 (1 after a lock; 2 locks → 50% of locks blown, median 2 sessions later) | funded 0 (0 after a lock; 1 locks → 0% blown, median nan sessions later)
+  etf_eod_50k     2010-19: blow-ups 18 | evaluation 16 (1 after a lock; 4 locks → 25% of locks blown, median 1 sessions later) | funded 2 (0 after a lock; 1 locks → 0% blown, median nan sessions later)
+  etf_eod_50k     2020-26: blow-ups 6 | evaluation 5 (0 after a lock; 2 locks → 0% of locks blown, median nan sessions later) | funded 1 (1 after a lock; 2 locks → 50% blown, median 19 sessions later)
+  etf_eod_50k     2025-26: blow-ups 4 | evaluation 3 (0 after a lock; 2 locks → 0% of locks blown, median nan sessions later) | funded 1 (0 after a lock; 1 locks → 0% blown, median nan sessions later)
+
+B — RULE R (reduced book on days that start locked with room < $1500): Lucid 3/1/3 → 2/1/2, ETF 2/1/2 → 1/1/1
+  account         period   row       blow/yr  net$/yr  %mo pay/yr gap small days
+  lucid_flex_50k  2010-19  baseline      2.6   +15353  56%    8.7   7          0
+  lucid_flex_50k  2010-19  rule R        2.0   +15406  57%    8.7   7         24
+  lucid_flex_50k  2010-19  placebo   (reduced book on 24 random days, 200 draws) net$/yr median +15747, 5-95 % +14507 … +16536 → R not above the placebo median (66% of draws ≥ R)
+  lucid_flex_50k  2020-26  baseline      6.0   +15558  62%    8.9  13          0
+  lucid_flex_50k  2020-26  rule R        3.9   +15728  62%    8.9  13         19
+  lucid_flex_50k  2020-26  placebo   (reduced book on 19 random days, 200 draws) net$/yr median +15558, 5-95 % +14682 … +15876 → R above the placebo median (23% of draws ≥ R)
+  lucid_flex_50k  2025-26  baseline      3.9   +17661  61%   10.0   3          0
+  lucid_flex_50k  2025-26  rule R        6.9   +15771  56%    9.2   4         12
+  lucid_flex_50k  2025-26  placebo   (reduced book on 12 random days, 200 draws) net$/yr median +17661, 5-95 % +10167 … +19048 → R not above the placebo median (88% of draws ≥ R)
+  etf_eod_50k     2010-19  baseline      2.0    +5656  27%    3.3   8          0
+  etf_eod_50k     2010-19  rule R        2.0    +5656  27%    3.3   8         17
+  etf_eod_50k     2010-19  placebo   (reduced book on 17 random days, 200 draws) net$/yr median +5656, 5-95 % +5437 … +5694 → R not above the placebo median (90% of draws ≥ R)
+  etf_eod_50k     2020-26  baseline      1.0    +6470  28%    3.6   4          0
+  etf_eod_50k     2020-26  rule R        1.0    +6470  28%    3.6   4          5
+  etf_eod_50k     2020-26  placebo   (reduced book on 5 random days, 200 draws) net$/yr median +6470, 5-95 % +6470 … +6470 → R not above the placebo median (98% of draws ≥ R)
+  etf_eod_50k     2025-26  baseline      3.1    +3538  22%    3.1   5          0
+  etf_eod_50k     2025-26  rule R        3.1    +3538  22%    3.1   5          0
+  etf_eod_50k     2025-26  placebo   (reduced book on 0 random days, 200 draws) net$/yr median +3538, 5-95 % +3538 … +3538 → R not above the placebo median (100% of draws ≥ R)
+
+VERDICT lucid_flex_50k (pre-registered: fewer blow-ups/yr AND net $/yr ≥ baseline in all three periods): FAIL
+VERDICT etf_eod_50k (pre-registered: fewer blow-ups/yr AND net $/yr ≥ baseline in all three periods): FAIL
+
+EVALUATIONS IN THE BASELINE (description): started → passed
+  lucid_flex_50k  2010-19: 25 → 4 passed (16%), 79 payouts · 2020-26: 38 → 10 passed (26%), 55 payouts · 2025-26: 6 → 1 passed (17%), 13 payouts
+  etf_eod_50k     2010-19: 19 → 3 passed (16%), 30 payouts · 2020-26: 7 → 2 passed (29%), 22 payouts · 2025-26: 5 → 2 passed (40%), 4 payouts

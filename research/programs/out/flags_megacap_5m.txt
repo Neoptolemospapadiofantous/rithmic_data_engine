@@ -1,0 +1,7 @@
+flags_megacap_5m.py — research/preregistered/2026-11-22_flags_megacap_5m.md. Read-only. → out/flags_megacap_5m.txt
+megacaps' change over the last 5 minutes at the minute before entry · 1689 flags with ≥ 6 stocks of data · periods 2018-19 | 2020-24 | 2025-26 · R per flag (n)
+   STRONG (≥ 75 % with the flag)  -0.23 (62) | +0.68 (286) | +0.02 (106) · winners 14 % · the other flags +0.56 | +0.39 | +0.73   → read only
+   MIDDLE                         +0.48 (175) | +0.47 (347) | +0.09 (116) · winners 14 % · the other flags +0.33 | +0.47 | +0.73   → read only
+   WEAK (≤ 37.5 % with the flag)  +0.69 (98) | +0.31 (376) | +1.34 (123) · winners 15 % · the other flags +0.30 | +0.57 | +0.06   → read only
+
+VERDICT: STRONG read only · MIDDLE read only · WEAK read only → FAIL

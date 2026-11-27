@@ -1,0 +1,52 @@
+
+Lucid Flex, edge 50 % 2019-24
+  alone    base $130              paid ≤6 mo   5%  never  76%  median net $  -180
+  alone    B3a strength $65+$65   paid ≤6 mo   3%  never  80%  median net $  -180
+  alone    B3b retest $65+$65     paid ≤6 mo   1%  never  82%  median net $  -180
+  M·M·C·F  base $130              paid ≤6 mo  65%  never   6%  median net $  +420
+  M·M·C·F  B3a strength $65+$65   paid ≤6 mo  64%  never   5%  median net $  +428
+  M·M·C·F  B3b retest $65+$65     paid ≤6 mo  63%  never  14%  median net $  +305
+
+Lucid Flex, edge 50 % 2025-26
+  alone    base $130              paid ≤6 mo   0%  never 100%  median net $   -90
+  alone    B3a strength $65+$65   paid ≤6 mo   0%  never 100%  median net $   -90
+  alone    B3b retest $65+$65     paid ≤6 mo   0%  never 100%  median net $   -90
+  M·M·C·F  base $130              paid ≤6 mo  73%  never  27%  median net $  +457
+  M·M·C·F  B3a strength $65+$65   paid ≤6 mo  73%  never  27%  median net $  +457
+  M·M·C·F  B3b retest $65+$65     paid ≤6 mo  73%  never  27%  median net $  +657
+
+Lucid Flex, edge 0 % 2019-24
+  alone    base $130              paid ≤6 mo   0%  never  99%  median net $  -271
+  alone    B3a strength $65+$65   paid ≤6 mo   0%  never  95%  median net $  -271
+  alone    B3b retest $65+$65     paid ≤6 mo   0%  never 100%  median net $  -180
+  M·M·C·F  base $130              paid ≤6 mo  43%  never  29%  median net $  -695
+  M·M·C·F  B3a strength $65+$65   paid ≤6 mo  43%  never  25%  median net $  -475
+  M·M·C·F  B3b retest $65+$65     paid ≤6 mo  42%  never  37%  median net $  -763
+
+Lucid Flex, edge 0 % 2025-26
+  alone    base $130              paid ≤6 mo   0%  never 100%  median net $  -180
+  alone    B3a strength $65+$65   paid ≤6 mo   0%  never 100%  median net $  -180
+  alone    B3b retest $65+$65     paid ≤6 mo   0%  never 100%  median net $   -90
+  M·M·C·F  base $130              paid ≤6 mo  50%  never  50%  median net $  -937
+  M·M·C·F  B3a strength $65+$65   paid ≤6 mo  50%  never  50%  median net $  -937
+  M·M·C·F  B3b retest $65+$65     paid ≤6 mo  50%  never  50%  median net $  -937
+
+Lucid Pro funded past the buffer, edge 50 % 2019-24
+  base $130              blown  31% | ≥1 payout  33% | cash 6 mo median $    0
+  B3a strength $65+$65   blown  20% | ≥1 payout  33% | cash 6 mo median $    0
+  B3b retest $65+$65     blown  15% | ≥1 payout  22% | cash 6 mo median $    0
+
+Lucid Pro funded past the buffer, edge 50 % 2025-26
+  base $130              blown  16% | ≥1 payout   5% | cash 6 mo median $    0
+  B3a strength $65+$65   blown  20% | ≥1 payout   5% | cash 6 mo median $    0
+  B3b retest $65+$65     blown  16% | ≥1 payout  11% | cash 6 mo median $    0
+
+Lucid Pro funded past the buffer, edge 0 % 2019-24
+  base $130              blown  45% | ≥1 payout  18% | cash 6 mo median $    0
+  B3a strength $65+$65   blown  44% | ≥1 payout  13% | cash 6 mo median $    0
+  B3b retest $65+$65     blown  30% | ≥1 payout  12% | cash 6 mo median $    0
+
+Lucid Pro funded past the buffer, edge 0 % 2025-26
+  base $130              blown  20% | ≥1 payout   0% | cash 6 mo median $    0
+  B3a strength $65+$65   blown  26% | ≥1 payout   0% | cash 6 mo median $    0
+  B3b retest $65+$65     blown  15% | ≥1 payout   0% | cash 6 mo median $    0

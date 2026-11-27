@@ -1,0 +1,22 @@
+xauusd: mean 1-min range / ATR, 03:00-08:00 baseline 0.0200
+   18:00     range x 2.35  bars present 68.1%
+   18:01-04  range x 1.19  bars present 96.2%
+   18:05-14  range x 0.79  bars present 97.5%
+   18:15-29  range x 0.64  bars present 97.1%
+   18:30-59  range x 0.60  bars present 97.2%
+   08:20     range x 2.92  bars present 100.0%
+   overnight 18:00->08:20: mean +0.0275 ATR; 18:00->18:30 part mean +0.0168 ATR; corr(first30, total) +0.14; |first30| mean 0.058 vs |total| 0.317
+     2010-2017: 18:00->18:30 mean +0.0080  18:30->08:20 mean -0.0027 ATR (n 2012)
+     2018-2024: 18:00->18:30 mean +0.0250  18:30->08:20 mean +0.0109 ATR (n 1685)
+     2025-2026: 18:00->18:30 mean +0.0216  18:30->08:20 mean +0.0482 ATR (n 465)
+xagusd: mean 1-min range / ATR, 03:00-08:00 baseline 0.0215
+   18:00     range x 2.40  bars present 65.4%
+   18:01-04  range x 1.10  bars present 90.5%
+   18:05-14  range x 0.84  bars present 91.4%
+   18:15-29  range x 0.63  bars present 88.1%
+   18:30-59  range x 0.58  bars present 87.4%
+   08:20     range x 2.29  bars present 100.0%
+   overnight 18:00->08:20: mean +0.0171 ATR; 18:00->18:30 part mean +0.0257 ATR; corr(first30, total) +0.17; |first30| mean 0.061 vs |total| 0.309
+     2010-2017: 18:00->18:30 mean +0.0189  18:30->08:20 mean -0.0206 ATR (n 1884)
+     2018-2024: 18:00->18:30 mean +0.0356  18:30->08:20 mean -0.0005 ATR (n 1653)
+     2025-2026: 18:00->18:30 mean +0.0110  18:30->08:20 mean +0.0271 ATR (n 342)

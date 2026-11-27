@@ -1,0 +1,32 @@
+##### NQ RTH VWAP
+  NQ RTH B0 1.5R: n 2005 (118/yr) net R/trade -0.306 t -10.71 PF 0.61 win 39% | -16.1 pts/trade at today's size | 2010-18 -0.499 (n 1114) 2019-22 -0.056 (n 509) 2023-26 -0.075 (n 382)
+      fake-level net R/trade -0.255 (n 4307); real − fake per session -0.0168 R, p 0.8730
+  NQ RTH B0 2.0R: n 1988 (117/yr) net R/trade -0.297 t -9.13 PF 0.66 win 33% | -15.1 pts/trade at today's size | 2010-18 -0.491 (n 1105) 2019-22 -0.029 (n 503) 2023-26 -0.087 (n 380)
+      fake-level net R/trade -0.263 (n 4258); real − fake per session -0.0080 R, p 0.6870
+  NQ RTH B1 1.5R: n 4099 (241/yr) net R/trade -0.254 t -12.85 PF 0.67 win 40% | -13.9 pts/trade at today's size | 2010-18 -0.359 (n 2289) 2019-22 -0.116 (n 1024) 2023-26 -0.129 (n 786)
+      fake-level net R/trade -0.238 (n 8401); real − fake per session -0.0112 R, p 0.7188
+  NQ RTH B1 2.0R: n 4015 (236/yr) net R/trade -0.263 t -11.63 PF 0.69 win 33% | -14.3 pts/trade at today's size | 2010-18 -0.356 (n 2234) 2019-22 -0.119 (n 1006) 2023-26 -0.183 (n 775)
+      fake-level net R/trade -0.249 (n 8226); real − fake per session -0.0086 R, p 0.6525
+  NQ RTH B2 1.5R: n 4414 (260/yr) net R/trade -0.233 t -12.19 PF 0.69 win 40% | -12.2 pts/trade at today's size | 2010-18 -0.354 (n 2427) 2019-22 -0.070 (n 1115) 2023-26 -0.104 (n 872)
+      fake-level net R/trade -0.235 (n 7846); real − fake per session -0.0284 R, p 0.9683
+  NQ RTH B2 2.0R: n 4333 (255/yr) net R/trade -0.240 t -11.01 PF 0.71 win 34% | -12.8 pts/trade at today's size | 2010-18 -0.348 (n 2382) 2019-22 -0.120 (n 1091) 2023-26 -0.096 (n 860)
+      fake-level net R/trade -0.236 (n 7705); real − fake per session -0.0347 R, p 0.9772
+  NQ RTH ALL 1.5R: n 7492 (441/yr) net R/trade -0.225 t -15.40 PF 0.70 win 40% | -13.4 pts/trade at today's size | 2010-18 -0.339 (n 3978) 2019-22 -0.123 (n 1929) 2023-26 -0.063 (n 1585)
+  NQ RTH ALL 2.0R: n 7358 (433/yr) net R/trade -0.222 t -13.28 PF 0.73 win 34% | -13.2 pts/trade at today's size | 2010-18 -0.327 (n 3910) 2019-22 -0.147 (n 1897) 2023-26 -0.050 (n 1551)
+##### ES RTH VWAP
+  ES RTH B0 1.5R: n 2272 (134/yr) net R/trade -0.214 t -7.93 PF 0.71 win 42% | -11.5 pts/trade at today's size | 2010-18 -0.337 (n 1188) 2019-22 -0.129 (n 602) 2023-26 -0.017 (n 482)
+  ES RTH B0 2.0R: n 2249 (132/yr) net R/trade -0.210 t -6.79 PF 0.75 win 36% | -10.9 pts/trade at today's size | 2010-18 -0.314 (n 1178) 2019-22 -0.117 (n 593) 2023-26 -0.070 (n 478)
+  ES RTH B1 1.5R: n 4467 (263/yr) net R/trade -0.263 t -13.85 PF 0.66 win 39% | -15.6 pts/trade at today's size | 2010-18 -0.362 (n 2395) 2019-22 -0.184 (n 1125) 2023-26 -0.105 (n 947)
+  ES RTH B1 2.0R: n 4378 (258/yr) net R/trade -0.250 t -11.49 PF 0.70 win 34% | -15.0 pts/trade at today's size | 2010-18 -0.339 (n 2345) 2019-22 -0.209 (n 1102) 2023-26 -0.075 (n 931)
+  ES RTH B2 1.5R: n 5155 (303/yr) net R/trade -0.294 t -16.78 PF 0.63 win 38% | -17.8 pts/trade at today's size | 2010-18 -0.385 (n 2720) 2019-22 -0.182 (n 1301) 2023-26 -0.206 (n 1134)
+  ES RTH B2 2.0R: n 5095 (300/yr) net R/trade -0.310 t -15.61 PF 0.64 win 32% | -18.9 pts/trade at today's size | 2010-18 -0.399 (n 2688) 2019-22 -0.199 (n 1287) 2023-26 -0.224 (n 1120)
+  ES RTH ALL 1.5R: n 7595 (447/yr) net R/trade -0.257 t -17.70 PF 0.66 win 39% | -16.0 pts/trade at today's size | 2010-18 -0.351 (n 4070) 2019-22 -0.195 (n 1933) 2023-26 -0.095 (n 1592)
+  ES RTH ALL 2.0R: n 7488 (440/yr) net R/trade -0.264 t -15.91 PF 0.69 win 33% | -15.7 pts/trade at today's size | 2010-18 -0.350 (n 4014) 2019-22 -0.198 (n 1910) 2023-26 -0.124 (n 1564)
+
+VERDICT RTH VWAP (NQ cells; ES confirmation = ES 2019-26 net R > 0)
+  B0 1.5R: FAIL (eras [-0.499, -0.056, -0.075], t -10.71, PF 0.61, 118/yr, control p 0.8730, ES 2019-26 -0.079)
+  B0 2.0R: FAIL (eras [-0.491, -0.029, -0.087], t -9.13, PF 0.66, 117/yr, control p 0.6870, ES 2019-26 -0.096)
+  B1 1.5R: FAIL (eras [-0.359, -0.116, -0.129], t -12.85, PF 0.67, 241/yr, control p 0.7188, ES 2019-26 -0.148)
+  B1 2.0R: FAIL (eras [-0.356, -0.119, -0.183], t -11.63, PF 0.69, 236/yr, control p 0.6525, ES 2019-26 -0.147)
+  B2 1.5R: FAIL (eras [-0.354, -0.07, -0.104], t -12.19, PF 0.69, 260/yr, control p 0.9683, ES 2019-26 -0.193)
+  B2 2.0R: FAIL (eras [-0.348, -0.12, -0.096], t -11.01, PF 0.71, 255/yr, control p 0.9772, ES 2019-26 -0.211)

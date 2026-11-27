@@ -1,0 +1,31 @@
+{
+ "id": "scaleout_atr",
+ "name": "10:00 scale-out, first target t \u00d7 ATR",
+ "why": "Pre-registered 2026-11-12 (research/preregistered/2026-11-12_scaleout_atr_target.md).",
+ "checks": [
+  {
+   "at": "10:00",
+   "when": "!rollwin && ((er(1,45) >= 0.3) * sign(cl(1,1) - cl(1,46)) * ((cl(1,1) - cl(1,46)) * (px - vwap) > 0) * ((cl(1,1) - cl(1,46)) * (px - open) > 0)) != 0",
+   "dir": "((er(1,45) >= 0.3) * sign(cl(1,1) - cl(1,46)) * ((cl(1,1) - cl(1,46)) * (px - vwap) > 0) * ((cl(1,1) - cl(1,46)) * (px - open) > 0))"
+  }
+ ],
+ "symbol": "NQ",
+ "confirm": "ES",
+ "params": {
+  "t": [
+   0.06,
+   0.08,
+   0.1,
+   0.12,
+   0.15
+  ]
+ },
+ "stop": "0.15*atr",
+ "target": "50",
+ "flat": "15:55",
+ "max_trades": 1,
+ "min_trades": 100,
+ "control_pct": 0.99,
+ "control_seeds": 400,
+ "partial_r": "t/0.15"
+}

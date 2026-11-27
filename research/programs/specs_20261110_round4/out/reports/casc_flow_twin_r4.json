@@ -1,0 +1,257 @@
+{
+  "controls": {
+    "claimed": "dir + (time or day)",
+    "day_mean": -8601.571536083711,
+    "day_pct": 1.0,
+    "dir_mean": 1223.5156636428824,
+    "dir_pct": 0.995,
+    "need_pct": 0.95,
+    "real_net": 6570.666964285713,
+    "seeds": 200,
+    "time_mean": 2084.662187595368,
+    "time_pct": 1.0
+  },
+  "corr": {},
+  "cost": 1.0,
+  "data": {
+    "from": "2023-03-01",
+    "symbol": "NQ",
+    "to": "2026-11-05"
+  },
+  "gates": [
+    {
+      "gate": "screen",
+      "pass": true,
+      "rule": "best variant with >= min_trades nets > 0 after cost"
+    },
+    {
+      "gate": "walk_forward",
+      "pass": true,
+      "rule": ">= 30 out-of-sample trades, net > 0, PF >= 1.05"
+    },
+    {
+      "gate": "controls",
+      "pass": true,
+      "rule": "beats random direction AND (random time or random day) in >= need_pct of seeds"
+    },
+    {
+      "gate": "robustness",
+      "pass": true,
+      "rule": ">= need of the checks, and the latest era positive"
+    },
+    {
+      "gate": "prop_fit",
+      "pass": true,
+      "rule": "break-even eval fee > prop_fee with payouts > 0"
+    }
+  ],
+  "id": "casc_flow_twin_r4",
+  "name": "Strong-open cascade: 09:50, then 10:30/11:00/11:30 (one trade a day) — order-flow days only (twin)",
+  "oos": {
+    "avg_pts": 14.86576236263736,
+    "gross_pts": 15.86576236263736,
+    "months_positive_pct": 0.6470588235294118,
+    "months_positive_pct_2019": 0.6470588235294118,
+    "n": 442,
+    "pf": 1.3615397127892364,
+    "t": 2.6612254322148607,
+    "trades_per_year": 126.28571428571429,
+    "years": 4,
+    "years_positive": 4
+  },
+  "prop": [
+    {
+      "be_fee": 805.7269841269857,
+      "evals": 9,
+      "mnq": 2,
+      "paid": 7251.542857142871,
+      "passes": 6,
+      "payouts": 14,
+      "years": 2.5873015873015874
+    },
+    {
+      "be_fee": 490.5678571428575,
+      "evals": 32,
+      "mnq": 4,
+      "paid": 15698.17142857144,
+      "passes": 11,
+      "payouts": 19,
+      "years": 2.5873015873015874
+    },
+    {
+      "be_fee": 545.7577507598785,
+      "evals": 47,
+      "mnq": 6,
+      "paid": 25650.61428571429,
+      "passes": 16,
+      "payouts": 24,
+      "years": 2.5873015873015874
+    }
+  ],
+  "quick": false,
+  "robust": {
+    "checks": [
+      {
+        "detail": "no trades",
+        "name": "era 2010-18",
+        "ok": false,
+        "ran": false
+      },
+      {
+        "detail": "no trades",
+        "name": "era 2019-22",
+        "ok": false,
+        "ran": false
+      },
+      {
+        "detail": "+14.87 pts/trade, n 442",
+        "name": "era 2023-26",
+        "ok": true,
+        "ran": true
+      },
+      {
+        "detail": "+6350 pts total",
+        "name": "cost × 1.5",
+        "ok": true,
+        "ran": true
+      },
+      {
+        "detail": "+4625 pts total, n 432",
+        "name": "entry 1 bar late",
+        "ok": true,
+        "ran": true
+      },
+      {
+        "detail": "+0 pts total, n 0",
+        "name": "confirm on ES",
+        "ok": false,
+        "ran": true
+      },
+      {
+        "detail": "100% of 54",
+        "name": "plateau (variants net > 0)",
+        "ok": true,
+        "ran": true
+      }
+    ],
+    "eras": [
+      {
+        "avg_pts": null,
+        "era": "2010-18",
+        "n": 0
+      },
+      {
+        "avg_pts": null,
+        "era": "2019-22",
+        "n": 0
+      },
+      {
+        "avg_pts": 14.86576236263736,
+        "era": "2023-26",
+        "n": 442
+      }
+    ],
+    "need": 4,
+    "ok": 4,
+    "ran": 5,
+    "recent_ok": true
+  },
+  "screen": {
+    "best": "k1=0.2 k2=0.35 rr=3 stopk=0.25",
+    "best_avg": 18.740070507369616,
+    "best_t": 3.8359291426406923,
+    "plateau": 1.0,
+    "t_needed": 3.3121176662593586,
+    "variants": 54
+  },
+  "seconds": 0.103458778,
+  "spec": {
+    "checks": [
+      {
+        "at": "09:50",
+        "dir": "sign(px-open)",
+        "when": "flow && (abs(px-open) > k1*atr)"
+      },
+      {
+        "at": "10:30",
+        "dir": "sign(px-open)",
+        "when": "flow && (abs(px-open) > k2*atr)"
+      },
+      {
+        "at": "11:00",
+        "dir": "sign(px-open)",
+        "when": "flow && (abs(px-open) > k2*atr)"
+      },
+      {
+        "at": "11:30",
+        "dir": "sign(px-open)",
+        "when": "flow && (abs(px-open) > k2*atr)"
+      }
+    ],
+    "flat": "15:55",
+    "from": "2023-03-01",
+    "id": "casc_flow_twin_r4",
+    "min_trades": 60,
+    "name": "Strong-open cascade: 09:50, then 10:30/11:00/11:30 (one trade a day) — order-flow days only (twin)",
+    "params": {
+      "k1": [
+        0.2,
+        0.25,
+        0.3
+      ],
+      "k2": [
+        0.25,
+        0.3,
+        0.35
+      ],
+      "rr": [
+        2,
+        3
+      ],
+      "stopk": [
+        0.2,
+        0.25,
+        0.35
+      ]
+    },
+    "stop": "stopk*atr",
+    "target": "rr",
+    "train_months": 6,
+    "why": "Same institutional open flow as strong_open; on days the open is quiet the flow often starts later in the morning (European close, delayed program orders), so re-checking at 10:30-11:30 catches it. D twin, pre-registered 2026-10-17."
+  },
+  "spec_path": "research/programs/specs_20261110_round4/casc_flow_twin_r4.json",
+  "stage_reached": 5,
+  "verdict": "PASS",
+  "walk": {
+    "blind_net": 5503.711359126984,
+    "by_year": [
+      {
+        "n": 58,
+        "net_pts": 136.9241071428572,
+        "year": 2023
+      },
+      {
+        "n": 167,
+        "net_pts": 3924.407142857143,
+        "year": 2024
+      },
+      {
+        "n": 171,
+        "net_pts": 1628.1571428571428,
+        "year": 2025
+      },
+      {
+        "n": 46,
+        "net_pts": 881.1785714285711,
+        "year": 2026
+      }
+    ],
+    "hindsight_net": 17333.319642857146,
+    "months_positive": 22,
+    "months_tested": 39,
+    "months_traded": 38,
+    "oos_net": 6570.666964285715,
+    "train_months": 6,
+    "win": 0.4457013574660634
+  }
+}

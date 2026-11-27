@@ -1,0 +1,28 @@
+ASIA 18:00-02:00 ET — 3870 sessions 2010-26. Description only.
+
+== 1. Can we estimate the Asia RANGE before 18:00? (log range; inputs: the NY range just closed, yesterday's Asia, 5- and 22-day Asia means)
+  R² fit 2010-19 0.58 | judged 2020-26 0.51 (22-day mean alone 0.38); coefficients [0.26 0.08 0.35 0.32]
+  2020-26: the forecast is within ×1.25 of the real range on 38% of nights, within ×1.5 on 62%
+
+== 2. When is Asia's closing side (vs its 18:00 open) known? (distance in units of the 22-session average Asia range)
+  19:00: all  63% · ≥ 0.5 avg range from the open  89% (n 360)
+  20:00: all  67% · ≥ 0.5 avg range from the open  91% (n 531)
+  22:00: all  79% · ≥ 0.5 avg range from the open  96% (n 1076)
+  00:00: all  85% · ≥ 0.5 avg range from the open  99% (n 1283)
+  01:00: all  89% · ≥ 0.5 avg range from the open 100% (n 1323)
+
+== 3. When does Asia make its high and low? (share of sessions with the extreme already in by …)
+  by 19:00: high  28% · low  34% · both   3%
+  by 20:00: high  37% · low  44% · both   6%
+  by 22:00: high  60% · low  67% · both  30%
+  by 00:00: high  74% · low  80% · both  55%
+
+== 4. Do Asia's high and low survive? (share of sessions where the level is NOT taken out)
+  2010-19: London keeps Asia high  34% · low  47% · both   6% | NY keeps Asia high  24% · low  33% | London + NY take neither   0%
+  2020-26: London keeps Asia high  36% · low  48% · both   7% | NY keeps Asia high  27% · low  34% | London + NY take neither   1%
+
+== 5. Asia reach odds: P(a price d × (22-session avg Asia range) away from the current price is touched before 02:00), 2020-26
+  19:00  0.10: 84%  0.20: 68%  0.30: 53%  0.50: 32%  0.75: 17%
+  20:00  0.10: 81%  0.20: 64%  0.30: 49%  0.50: 28%  0.75: 15%
+  22:00  0.10: 74%  0.20: 52%  0.30: 35%  0.50: 16%  0.75:  7%
+  00:00  0.10: 65%  0.20: 39%  0.30: 23%  0.50:  8%  0.75:  3%

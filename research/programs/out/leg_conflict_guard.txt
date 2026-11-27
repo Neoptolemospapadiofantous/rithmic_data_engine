@@ -1,0 +1,50 @@
+leg_conflict_guard.py — research/preregistered/2026-11-10_leg_conflict_guard.md. Research only.
+MODE path, FLAGS_CSV=flags_abkcfg_trades.csv; Lucid Flex 50K 3/1/3 (rules v4), ETF EOD 50K 2/1/2 (real rules v3)
+
+check lucid_flex_50k (3, 1, 3): max |closed − books| = 0.000000 $ · worst path vs engine pworst: mean +1.5 $ (costs now charged from each entry minute)
+check etf_eod_50k (2, 1, 2): max |closed − books| = 0.000000 $ · worst path vs engine pworst: mean +1.0 $ (costs now charged from each entry minute)
+
+(1) CONFLICTS between legs (per year): opposite-side overlap days · avg overlap minutes on such a day · same-side overlap days · max stacked MNQ (limit Lucid 40 / ETF 50) · opposite pairs (A flags, W weak-day, K cascade)
+  2010-19: opposite   6.7 days/yr ·   110 min each · same-side  52.7 days/yr · max stack Lucid 9 / ETF 6 MNQ · pairs AW 3.9, KW 5.5
+  2020-26: opposite  16.4 days/yr ·   124 min each · same-side  61.5 days/yr · max stack Lucid 9 / ETF 6 MNQ · pairs AW 12.5, KW 12.0
+  2025-26: opposite   5.4 days/yr ·    50 min each · same-side  55.5 days/yr · max stack Lucid 9 / ETF 6 MNQ · pairs AW 6.2, KW 3.9
+
+(2) RESOLUTION RULES (no guard)
+row                                            2010-19:  %mo pay/yr blow/yr  net$/yr gap | 2020-26:  %mo pay/yr blow/yr  net$/yr gap | 2025-26:  %mo pay/yr blow/yr  net$/yr gap
+R0 lucid_flex_50k 3/1/3 (skipped 0)            2010-19:  61%    9.2     2.6   +16339   7 | 2020-26:  63%    9.1     5.8   +15863  13 | 2025-26:  61%   10.0     3.9   +17661   3
+R0 etf_eod_50k 2/1/2 (skipped 0)               2010-19:  27%    3.3     1.8    +5732   8 | 2020-26:  28%    3.6     1.5    +6301   4 | 2025-26:  22%    3.1     3.1    +3538   5
+R0 COMBO                                       2010-19:  70%   12.5     4.4   +22071   7 | 2020-26:  72%   12.6     7.3   +22164   4 | 2025-26:  67%   13.1     6.9   +21199   2
+R1 lucid_flex_50k 3/1/3 (skipped 237)          2010-19:  54%    8.7     3.7   +15265  10 | 2020-26:  56%    8.8     3.7   +15449  14 | 2025-26:  56%   10.0     3.9   +17661   4
+R1 etf_eod_50k 2/1/2 (skipped 237)             2010-19:  27%    3.3     2.0    +5656   8 | 2020-26:  27%    3.4     1.3    +6033   5 | 2025-26:  22%    3.1     3.1    +3538   5
+R1 COMBO                                       2010-19:  61%   11.9     5.7   +20921   6 | 2020-26:  67%   12.2     5.0   +21482   5 | 2025-26:  61%   13.1     6.9   +21199   2
+R2 lucid_flex_50k 3/1/3 (skipped 453)          2010-19:  46%    7.2     5.9   +12446  15 | 2020-26:  55%    8.1     3.6   +14294  14 | 2025-26:  61%   10.0     4.6   +17599   3
+R2 etf_eod_50k 2/1/2 (skipped 453)             2010-19:  27%    3.3     2.0    +5666   8 | 2020-26:  27%    3.4     1.0    +6145   5 | 2025-26:  22%    3.1     3.1    +3605   4
+R2 COMBO                                       2010-19:  59%   10.5     7.9   +18111   3 | 2020-26:  65%   11.5     4.5   +20440   5 | 2025-26:  67%   13.1     7.7   +21204   2
+  R3 broker nets = R0 by construction (same fills, same costs); execution risk not modelled.
+  adopt test (pm within 2 pp of best AND net ≥ 90 % of best, all periods): passing ['R0'] → recommended R0
+
+(3) ACCOUNT GUARD on the combined minute path (flatten all + stop for the day at −G)
+row                                            2010-19:  %mo pay/yr blow/yr  net$/yr gap | 2020-26:  %mo pay/yr blow/yr  net$/yr gap | 2025-26:  %mo pay/yr blow/yr  net$/yr gap
+R0 guard none lucid_flex_50k (hit days 0)      2010-19:  61%    9.2     2.6   +16339   7 | 2020-26:  63%    9.1     5.8   +15863  13 | 2025-26:  61%   10.0     3.9   +17661   3
+R0 guard none etf_eod_50k (hit days 0)         2010-19:  27%    3.3     1.8    +5732   8 | 2020-26:  28%    3.6     1.5    +6301   4 | 2025-26:  22%    3.1     3.1    +3538   5
+R0 guard none COMBO                            2010-19:  70%   12.5     4.4   +22071   7 | 2020-26:  72%   12.6     7.3   +22164   4 | 2025-26:  67%   13.1     6.9   +21199   2
+R0 guard -1500 lucid_flex_50k (hit days 221)   2010-19:  30%    4.6    15.4    +6862  28 | 2020-26:  53%    8.1     4.7   +14203  13 | 2025-26:  39%    6.2    10.0   +10229   7
+R0 guard -1500 etf_eod_50k (hit days 65)       2010-19:  27%    3.3     1.8    +5732   8 | 2020-26:  28%    3.6     1.5    +6301   4 | 2025-26:  22%    3.1     3.1    +3538   5
+R0 guard -1500 COMBO                           2010-19:  49%    7.9    17.2   +12594   7 | 2020-26:  65%   11.7     6.2   +20504   4 | 2025-26:  56%    9.2    13.1   +13767   2
+R0 guard -1200 lucid_flex_50k (hit days 630)   2010-19:  27%    4.2    15.7    +6153  27 | 2020-26:  47%    7.1     6.0   +12347  15 | 2025-26:  39%    6.2     9.2   +10291   7
+R0 guard -1200 etf_eod_50k (hit days 111)      2010-19:  27%    3.3     1.8    +5732   8 | 2020-26:  28%    3.6     1.5    +6301   4 | 2025-26:  22%    3.1     3.1    +3538   5
+R0 guard -1200 COMBO                           2010-19:  46%    7.4    17.4   +11885   7 | 2020-26:  62%   10.7     7.5   +18648   4 | 2025-26:  56%    9.2    12.3   +13829   2
+R0 guard -1000 lucid_flex_50k (hit days 1334)  2010-19:  47%    6.5     3.9   +11305   9 | 2020-26:  49%    7.3     5.0   +12717  13 | 2025-26:  33%    4.6    10.0    +7454   8
+R0 guard -1000 etf_eod_50k (hit days 257)      2010-19:  25%    3.1     2.4    +4864   9 | 2020-26:  28%    3.6     1.0    +6470   4 | 2025-26:   6%    0.8    10.0    -3183  11
+R0 guard -1000 COMBO                           2010-19:  56%    9.5     6.4   +16168   9 | 2020-26:  62%   10.9     6.0   +19187   4 | 2025-26:  39%    5.4    20.0    +4272   6
+R0 guard -800 lucid_flex_50k (hit days 1487)   2010-19:   9%    1.3    18.3     +884  76 | 2020-26:  62%    8.8     1.6   +15501   4 | 2025-26:  56%    8.5     3.1   +14949   3
+R0 guard -800 etf_eod_50k (hit days 658)       2010-19:  24%    3.0     3.2    +4387  12 | 2020-26:  27%    3.4     1.0    +6145   5 | 2025-26:  22%    3.1     2.3    +3872   4
+R0 guard -800 COMBO                            2010-19:  29%    4.3    21.5    +5271  12 | 2020-26:  69%   12.2     2.6   +21647   3 | 2025-26:  61%   11.6     5.4   +18821   2
+R0 guard -600 lucid_flex_50k (hit days 1719)   2010-19:   7%    0.9    15.6     +316  39 | 2020-26:  36%    4.9     3.9    +8286  16 | 2025-26:   0%    0.0    15.4    -1303  18
+R0 guard -600 etf_eod_50k (hit days 1429)      2010-19:  21%    2.6     2.8    +3752  11 | 2020-26:  27%    3.4     0.8    +6202   4 | 2025-26:  11%    1.5     5.4     -154  10
+R0 guard -600 COMBO                            2010-19:  27%    3.5    18.4    +4069  11 | 2020-26:  50%    8.3     4.7   +14487   4 | 2025-26:  11%    1.5    20.8    -1457  10
+  adopt test on R0: passing ['R0 guard none'] → recommended R0 guard none
+
+REFERENCE deployed per-leg flattens COMBO      2010-19:  62%   11.9     4.6   +21009   7 | 2020-26:  71%   12.5     7.0   +22028   4 | 2025-26:  67%   13.1     6.9   +21199   2
+
+VERDICT: resolution rule → R0; account guard → R0 guard none (pre-registered adopt test; differences of 1-2 pp are noise)

@@ -1,0 +1,31 @@
+{
+ "id": "m4_cvd_div",
+ "name": "Cumulative-delta divergence at a new RTH high / low (fade)",
+ "why": "A new session extreme made while cumulative aggressor delta is LOWER (higher) than at the previous extreme L minutes ago means the push is no longer funded by aggressive buyers (sellers); the late breakout traders are trapped against passive size and price returns into the range (NexusFi delta divergence; pnd 'Delta-Inertia'). Pre-registered 2026-11-02 (research/preregistered/2026-11-02_mass_microstructure.md) before any run.",
+ "params": {
+  "L": [
+   30,
+   60
+  ],
+  "rr": [
+   0,
+   2
+  ]
+ },
+ "from": "2023-03-01",
+ "train_months": 6,
+ "min_trades": 60,
+ "scan": {
+  "tf": 5,
+  "from": "10:30",
+  "to": "15:00",
+  "when": "1",
+  "dir": "(flow && lo(5,1) <= lod && lod < lag(L, lod) - 0.02*atr && cdelta > lag(L, cdelta) && hod - lod >= 0.4*atr) - (flow && hi(5,1) >= hod && hod > lag(L, hod) + 0.02*atr && cdelta < lag(L, cdelta) && hod - lod >= 0.4*atr)"
+ },
+ "stop": "max(0.1*atr, (flow && lo(5,1) <= lod && lod < lag(L, lod) - 0.02*atr && cdelta > lag(L, cdelta) && hod - lod >= 0.4*atr)*(px - lod) + (flow && hi(5,1) >= hod && hod > lag(L, hod) + 0.02*atr && cdelta < lag(L, cdelta) && hod - lod >= 0.4*atr)*(hod - px) + 0.05*atr)",
+ "target": "rr",
+ "flat": "15:55",
+ "symbol": "NQ",
+ "confirm": "ES",
+ "to": "2024-12-31"
+}

@@ -1,0 +1,28 @@
+{
+ "id": "h100_55_last10",
+ "name": "Last 10 minutes vs the 15:30-15:50 move: s 1 follow, s -1 fade (item 55, price only \u2014 MOC imbalance not owned)",
+ "why": "The 15:50 MOC imbalance publication moves the last ten minutes; the 15:30-15:50 move partly front-runs that imbalance (follow) or is the overshoot the auction offsets (fade). Pre-registered 2026-11-03 (research/preregistered/2026-11-03_h100_time_of_day.md).",
+ "symbol": "NQ",
+ "confirm": "ES",
+ "to": "2024-12-31",
+ "params": {
+  "s": [
+   1,
+   -1
+  ],
+  "k": [
+   0,
+   0.05
+  ]
+ },
+ "checks": [
+  {
+   "at": "15:50",
+   "when": "px != at(15,30) && abs(px - at(15,30)) >= k*atr",
+   "dir": "s*sign(px - at(15,30))"
+  }
+ ],
+ "stop": "0",
+ "target": "0",
+ "flat": "15:59"
+}

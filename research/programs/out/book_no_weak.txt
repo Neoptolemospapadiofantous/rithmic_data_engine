@@ -1,0 +1,9 @@
+1748 sessions 2020-01 → 20261118 · Lucid Pro 50K verified rules, closes at a 5th payout · 5 accounts · one evaluation a week · pessimistic bound · funded = half size
+N0   flags + 10:00                   first payout median  132 sessions · within 2 / 3 months  4 /  9 % · none in a year 26 % · months positive 27 % (2024-26 31 %) · net/yr 2020-23  +14,287 · 2024-26  +19,456 · 12-month net median  +4,403
+                                     funded size on its own:   +9,607 $/yr · deepest drawdown $3,359 · worst closed day $-493 · worst day under the bound $-493
+N1   + cascade (no weak-day)         first payout median  126 sessions · within 2 / 3 months  6 / 19 % · none in a year 13 % · months positive 28 % (2024-26 29 %) · net/yr 2020-23  +14,273 · 2024-26  +21,049 · 12-month net median  +7,522
+                                     funded size on its own:  +12,221 $/yr · deepest drawdown $4,625 · worst closed day $-759 · worst day under the bound $-759
+N2   + cascade + gap retest NQ, ES   first payout median  102 sessions · within 2 / 3 months 13 / 31 % · none in a year  1 % · months positive 34 % (2024-26 31 %) · net/yr 2020-23  +14,613 · 2024-26  +20,906 · 12-month net median  +8,982
+                                     funded size on its own:  +16,933 $/yr · deepest drawdown $6,196 · worst closed day $-955 · worst day under the bound $-955
+OLD  book B with the weak-day long   first payout median   84 sessions · within 2 / 3 months 17 / 36 % · none in a year  0 % · months positive 30 % (2024-26 34 %) · net/yr 2020-23  +20,797 · 2024-26  +28,321 · 12-month net median +15,726
+                                     funded size on its own:  +18,547 $/yr · deepest drawdown $5,483 · worst closed day $-955 · worst day under the bound $-955

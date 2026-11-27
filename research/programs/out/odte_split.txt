@@ -1,0 +1,14 @@
+142 RESEARCH-READY setups with ≥ 20 trades in A and B
+  B < A: 67 %;  C < B: 79 %
+  median R/trade  A 2019-22/05 +0.229 | B 2022/05-24 +0.188 | C 2025-26 +0.065
+  share positive  A 100 % | B 99 % | C 80 %
+
+plan legs (R/trade, n):
+  weak_day_long                no file / too few
+  gap_or_retest                A +0.240 (376)  B +0.202 (283)  C +0.033 (132)
+  hw_gap_or_retest_rr075_s1    A +0.074 (343)  B +0.088 (283)  C +0.046 (132)
+  pdm_mom                      A +0.148 (99)  B +0.378 (82)  C +0.543 (53)
+  pdm_gap                      A +0.497 (111)  B +0.295 (96)  C -0.017 (51)
+  eu_close_cont                A +0.034 (235)  B +0.106 (236)  C +0.189 (140)
+  cascade_noon                 A +0.137 (825)  B +0.098 (647)  C +0.105 (299)
+  monday_long                  no file / too few

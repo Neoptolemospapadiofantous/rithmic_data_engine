@@ -1,0 +1,77 @@
+FUNDED ONLY (account starts already funded) — time to the first payout
+== Tradeify Select Flex 50K
+  P1 baseline          $130: paid ≤1mo   1%  ≤2mo  20%  ≤3mo  51%  ≤6mo  73%  blown first  26%  median   52 sessions
+  P1 baseline          $165: paid ≤1mo   1%  ≤2mo  20%  ≤3mo  49%  ≤6mo  67%  blown first  33%  median   50 sessions
+  P1 baseline          $200: paid ≤1mo   1%  ≤2mo  19%  ≤3mo  46%  ≤6mo  59%  blown first  40%  median   49 sessions
+  P2 steady            $130: paid ≤1mo   2%  ≤2mo  29%  ≤3mo  57%  ≤6mo  73%  blown first  23%  median   48 sessions
+  P2 steady            $165: paid ≤1mo   2%  ≤2mo  31%  ≤3mo  55%  ≤6mo  67%  blown first  29%  median   45 sessions
+  P2 steady            $200: paid ≤1mo   3%  ≤2mo  30%  ≤3mo  54%  ≤6mo  61%  blown first  37%  median   43 sessions
+  P5 runner filtered   $130: paid ≤1mo   0%  ≤2mo   4%  ≤3mo  16%  ≤6mo  71%  blown first  15%  median   90 sessions
+  P5 runner filtered   $165: paid ≤1mo   0%  ≤2mo   4%  ≤3mo  16%  ≤6mo  67%  blown first  22%  median   88 sessions
+  P5 runner filtered   $200: paid ≤1mo   0%  ≤2mo   4%  ≤3mo  16%  ≤6mo  66%  blown first  24%  median   87 sessions
+  P7 balanced wick     $130: paid ≤1mo   0%  ≤2mo   7%  ≤3mo  29%  ≤6mo  80%  blown first   8%  median   79 sessions
+  P7 balanced wick     $165: paid ≤1mo   0%  ≤2mo   7%  ≤3mo  29%  ≤6mo  75%  blown first  20%  median   74 sessions
+  P7 balanced wick     $200: paid ≤1mo   0%  ≤2mo   7%  ≤3mo  29%  ≤6mo  74%  blown first  20%  median   74 sessions
+  P9 10:00 rule + P6   $130: paid ≤1mo   1%  ≤2mo  16%  ≤3mo  48%  ≤6mo  80%  blown first  10%  median   61 sessions
+  P9 10:00 rule + P6   $165: paid ≤1mo   2%  ≤2mo  21%  ≤3mo  56%  ≤6mo  82%  blown first  13%  median   56 sessions
+  P9 10:00 rule + P6   $200: paid ≤1mo   2%  ≤2mo  24%  ≤3mo  58%  ≤6mo  81%  blown first  19%  median   52 sessions
+== Lucid Pro 50K
+  P1 baseline          $130: paid ≤1mo   2%  ≤2mo  11%  ≤3mo  23%  ≤6mo  54%  blown first  30%  median   84 sessions
+  P1 baseline          $165: paid ≤1mo   2%  ≤2mo  11%  ≤3mo  23%  ≤6mo  51%  blown first  36%  median   82 sessions
+  P1 baseline          $200: paid ≤1mo   2%  ≤2mo  11%  ≤3mo  22%  ≤6mo  47%  blown first  42%  median   80 sessions
+  P2 steady            $130: paid ≤1mo   1%  ≤2mo   4%  ≤3mo  14%  ≤6mo  44%  blown first  39%  median   87 sessions
+  P2 steady            $165: paid ≤1mo   2%  ≤2mo   8%  ≤3mo  21%  ≤6mo  48%  blown first  39%  median   77 sessions
+  P2 steady            $200: paid ≤1mo   2%  ≤2mo  10%  ≤3mo  22%  ≤6mo  48%  blown first  43%  median   73 sessions
+  P5 runner filtered   $130: paid ≤1mo   0%  ≤2mo   2%  ≤3mo   4%  ≤6mo  31%  blown first  15%  median  123 sessions
+  P5 runner filtered   $165: paid ≤1mo   0%  ≤2mo   2%  ≤3mo   4%  ≤6mo  31%  blown first  23%  median  123 sessions
+  P5 runner filtered   $200: paid ≤1mo   0%  ≤2mo   2%  ≤3mo   5%  ≤6mo  31%  blown first  25%  median  121 sessions
+  P7 balanced wick     $130: paid ≤1mo   1%  ≤2mo   4%  ≤3mo  14%  ≤6mo  46%  blown first   8%  median  102 sessions
+  P7 balanced wick     $165: paid ≤1mo   1%  ≤2mo   5%  ≤3mo  15%  ≤6mo  46%  blown first  20%  median   98 sessions
+  P7 balanced wick     $200: paid ≤1mo   1%  ≤2mo   5%  ≤3mo  15%  ≤6mo  46%  blown first  21%  median   98 sessions
+  P9 10:00 rule + P6   $130: paid ≤1mo   0%  ≤2mo   1%  ≤3mo   4%  ≤6mo  22%  blown first  15%  median  152 sessions
+  P9 10:00 rule + P6   $165: paid ≤1mo   0%  ≤2mo   2%  ≤3mo   5%  ≤6mo  28%  blown first  18%  median  135 sessions
+  P9 10:00 rule + P6   $200: paid ≤1mo   0%  ≤2mo   2%  ≤3mo   6%  ≤6mo  32%  blown first  26%  median  118 sessions
+
+EVAL SPRINT — 60-session cap, bigger risk: pass / fail / still open, median sessions to pass, fee per pass
+== Tradeify Select Flex 50K (fee $85)
+  P1 baseline          $300: pass  16%  fail  62%  open  22%  median  38 sessions  ≈ $  532 per pass
+  P1 baseline          $450: pass  14%  fail  69%  open  16%  median  37 sessions  ≈ $  596 per pass
+  P1 baseline          $600: pass  13%  fail  73%  open  14%  median  37 sessions  ≈ $  647 per pass
+  P1 baseline          $900: pass  10%  fail  78%  open  12%  median  34 sessions  ≈ $  837 per pass
+  P2 steady            $300: pass  22%  fail  43%  open  35%  median  41 sessions  ≈ $  386 per pass
+  P2 steady            $450: pass  19%  fail  58%  open  23%  median  38 sessions  ≈ $  454 per pass
+  P2 steady            $600: pass  17%  fail  66%  open  17%  median  37 sessions  ≈ $  496 per pass
+  P2 steady            $900: pass  14%  fail  72%  open  14%  median  36 sessions  ≈ $  615 per pass
+  P5 runner filtered   $300: pass   3%  fail  44%  open  53%  median  33 sessions  ≈ $ 2758 per pass
+  P5 runner filtered   $450: pass   3%  fail  57%  open  40%  median  32 sessions  ≈ $ 2864 per pass
+  P5 runner filtered   $600: pass   2%  fail  63%  open  34%  median  31 sessions  ≈ $ 3723 per pass
+  P5 runner filtered   $900: pass   1%  fail  74%  open  25%  median  36 sessions  ≈ $ 7446 per pass
+  P7 balanced wick     $300: pass  12%  fail  37%  open  51%  median  48 sessions  ≈ $  737 per pass
+  P7 balanced wick     $450: pass  11%  fail  52%  open  38%  median  48 sessions  ≈ $  809 per pass
+  P7 balanced wick     $600: pass  10%  fail  58%  open  32%  median  46 sessions  ≈ $  886 per pass
+  P7 balanced wick     $900: pass   7%  fail  69%  open  24%  median  50 sessions  ≈ $ 1201 per pass
+  P9 10:00 rule + P6   $300: pass   8%  fail  26%  open  66%  median  51 sessions  ≈ $ 1111 per pass
+  P9 10:00 rule + P6   $450: pass   9%  fail  41%  open  50%  median  42 sessions  ≈ $  943 per pass
+  P9 10:00 rule + P6   $600: pass   9%  fail  55%  open  36%  median  41 sessions  ≈ $  955 per pass
+  P9 10:00 rule + P6   $900: pass   7%  fail  67%  open  26%  median  40 sessions  ≈ $ 1284 per pass
+== Lucid Pro 50K (fee $50)
+  P1 baseline          $300: pass  40%  fail  58%  open   2%  median  17 sessions  ≈ $  125 per pass
+  P1 baseline          $450: pass  41%  fail  59%  open   0%  median   8 sessions  ≈ $  122 per pass
+  P1 baseline          $600: pass  40%  fail  60%  open   0%  median   5 sessions  ≈ $  126 per pass
+  P1 baseline          $900: pass  38%  fail  62%  open   0%  median   4 sessions  ≈ $  130 per pass
+  P2 steady            $300: pass  50%  fail  42%  open   8%  median  24 sessions  ≈ $  100 per pass
+  P2 steady            $450: pass  47%  fail  52%  open   1%  median  15 sessions  ≈ $  106 per pass
+  P2 steady            $600: pass  47%  fail  53%  open   0%  median  11 sessions  ≈ $  107 per pass
+  P2 steady            $900: pass  46%  fail  54%  open   0%  median   6 sessions  ≈ $  108 per pass
+  P5 runner filtered   $300: pass  53%  fail  42%  open   5%  median  20 sessions  ≈ $   95 per pass
+  P5 runner filtered   $450: pass  47%  fail  52%  open   1%  median  12 sessions  ≈ $  107 per pass
+  P5 runner filtered   $600: pass  43%  fail  56%  open   0%  median   9 sessions  ≈ $  115 per pass
+  P5 runner filtered   $900: pass  41%  fail  59%  open   0%  median   7 sessions  ≈ $  121 per pass
+  P7 balanced wick     $300: pass  57%  fail  37%  open   7%  median  23 sessions  ≈ $   88 per pass
+  P7 balanced wick     $450: pass  52%  fail  47%  open   1%  median  11 sessions  ≈ $   95 per pass
+  P7 balanced wick     $600: pass  52%  fail  48%  open   0%  median  10 sessions  ≈ $   96 per pass
+  P7 balanced wick     $900: pass  45%  fail  55%  open   0%  median   7 sessions  ≈ $  111 per pass
+  P9 10:00 rule + P6   $300: pass  35%  fail  26%  open  39%  median  33 sessions  ≈ $  141 per pass
+  P9 10:00 rule + P6   $450: pass  49%  fail  39%  open  12%  median  23 sessions  ≈ $  103 per pass
+  P9 10:00 rule + P6   $600: pass  47%  fail  49%  open   4%  median  15 sessions  ≈ $  106 per pass
+  P9 10:00 rule + P6   $900: pass  42%  fail  57%  open   1%  median   9 sessions  ≈ $  118 per pass

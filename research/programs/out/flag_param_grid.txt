@@ -1,0 +1,43 @@
+flag_param_grid.py — 2026-11-19, research/preregistered/2026-11-19_param_grid_faster_trigger.md part B. Read-only. Output out/flag_param_grid.txt.
+432 cells (216 replays); net R at 0.25 pt
+
+BASE (today's rule)   2010-19: +0.372 R/trade · 187/yr · +69.5 R/yr | 2020-24: +0.435 R/trade · 208/yr · +90.6 R/yr | 2025-26: +0.416 R/trade · 136/yr · +56.4 R/yr
+WALK-FORWARD          2020-24: +0.335 R/trade · 206/yr · +69.0 R/yr | 2025-26: +0.521 R/trade · 139/yr · +72.7 R/yr
+VERDICT: FAIL (walk-forward total R/yr vs base: 2020-24 +69.0 vs +90.6; 2025-26 +72.7 vs +56.4)
+
+cell picked for each year (best total R on all earlier years):
+  2015: pole ≥ 3.0 · wick ≥ 0.2 · pullback ≤ 0.5 · target 3.0× · to 11:30 · 2SD skip off
+  2016: pole ≥ 3.0 · wick ≥ 0.2 · pullback ≤ 0.5 · target 3.0× · to 11:30 · 2SD skip off
+  2017: pole ≥ 3.0 · wick ≥ 0.2 · pullback ≤ 0.5 · target 3.0× · to 11:30 · 2SD skip off
+  2018: pole ≥ 3.0 · wick ≥ 0.2 · pullback ≤ 0.7 · target 3.0× · to 11:30 · 2SD skip off
+  2019: pole ≥ 3.0 · wick ≥ 0.2 · pullback ≤ 0.5 · target 3.0× · to 11:30 · 2SD skip off
+  2020: pole ≥ 3.0 · wick ≥ 0.2 · pullback ≤ 0.5 · target 3.0× · to 11:30 · 2SD skip off
+  2021: pole ≥ 3.0 · wick ≥ 0.2 · pullback ≤ 0.5 · target 3.0× · to 11:30 · 2SD skip off
+  2022: pole ≥ 2.5 · wick ≥ 0.2 · pullback ≤ 0.7 · target 3.0× · to 11:30 · 2SD skip off
+  2023: pole ≥ 3.0 · wick ≥ 0.2 · pullback ≤ 0.7 · target 3.0× · to 11:30 · 2SD skip off
+  2024: pole ≥ 3.0 · wick ≥ 0.2 · pullback ≤ 0.5 · target 3.0× · to 11:30 · 2SD skip off
+  2025: pole ≥ 3.0 · wick ≥ 0.2 · pullback ≤ 0.7 · target 3.0× · to 11:30 · 2SD skip off
+  2026: pole ≥ 3.0 · wick ≥ 0.2 · pullback ≤ 0.7 · target 3.0× · to 11:30 · 2SD skip off
+
+what each parameter value does — average over all cells with that value: total net R per year (2010-19 / 2020-24 / 2025-26), R/trade and trades/yr 2020-26:
+  pole ≥ × bar      2.0:  +57.0 /  +62.6 /  +70.8   R/trade +0.366   trades/yr 179
+  pole ≥ × bar      2.5:  +60.9 /  +60.3 /  +75.6   R/trade +0.374   trades/yr 174
+  pole ≥ × bar      3.0:  +61.1 /  +64.8 /  +74.0   R/trade +0.411   trades/yr 165
+  pole ≥ × bar      4.0:  +50.1 /  +61.8 /  +79.0   R/trade +0.529   trades/yr 126
+  wick ≥            0.2:  +60.7 /  +63.7 /  +76.4   R/trade +0.401   trades/yr 172
+  wick ≥            0.3:  +56.4 /  +64.8 /  +67.6   R/trade +0.415   trades/yr 161
+  wick ≥            0.4:  +54.6 /  +58.6 /  +80.6   R/trade +0.443   trades/yr 150
+  pullback ≤        0.5:  +58.0 /  +54.6 /  +70.1   R/trade +0.417   trades/yr 144
+  pullback ≤        0.7:  +57.8 /  +67.0 /  +73.2   R/trade +0.424   trades/yr 167
+  pullback ≤        0.9:  +56.0 /  +65.5 /  +81.3   R/trade +0.418   trades/yr 173
+  target × pole     1.5:  +39.2 /  +54.2 /  +70.2   R/trade +0.372   trades/yr 163
+  target × pole     2.0:  +61.1 /  +67.0 /  +76.3   R/trade +0.444   trades/yr 161
+  target × pole     3.0:  +71.6 /  +65.8 /  +78.1   R/trade +0.443   trades/yr 160
+  window to          90:  +55.9 /  +63.2 /  +78.7   R/trade +0.455   trades/yr 151
+  window to         120:  +58.6 /  +61.5 /  +71.0   R/trade +0.384   trades/yr 171
+  2 SD skip       False:  +58.7 /  +69.5 /  +70.0   R/trade +0.424   trades/yr 168
+  2 SD skip        True:  +55.9 /  +55.2 /  +79.7   R/trade +0.415   trades/yr 154
+
+does the ranking carry forward? Spearman of cell totals 2010-19 vs 2020-26: +0.45; cells beating the base on total R in 2020-26: 22 of 432
+in-sample best 2010-19 (selection-biased): pole ≥ 3.0 · wick ≥ 0.2 · pullback ≤ 0.5 · target 3.0× · to 11:30 · 2SD skip off → 2010-19: +0.495 R/trade · 176/yr · +87.1 R/yr | 2020-24: +0.396 R/trade · 196/yr · +77.8 R/yr | 2025-26: +0.511 R/trade · 125/yr · +63.8 R/yr
+hindsight best 2020-26 (NOT usable, shown for scale): pole ≥ 4.0 · wick ≥ 0.2 · pullback ≤ 0.9 · target 2.0× · to 11:00 · 2SD skip off → 2010-19: +0.390 R/trade · 146/yr · +57.1 R/yr | 2020-24: +0.596 R/trade · 157/yr · +93.9 R/yr | 2025-26: +0.842 R/trade · 106/yr · +89.7 R/yr

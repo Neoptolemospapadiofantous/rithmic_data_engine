@@ -1,0 +1,50 @@
+vwap_sd_sessions.py — 2026-11-19, research/preregistered/2026-11-19_vwap_sd_sessions.md. Read-only. Output out/vwap_sd_sessions.txt.
+
+SESSION TESTS — net R per trade (n) by period; t on NQ 2020-26; ES 2010-19 / 2020-26
+T1 break of 1 SD     Asia 18:30-02:00     -0.138 (704)  -0.070 (1234)  +0.014 (338)   t -2.50   ES -0.193 / -0.091   win 58 %   FAIL
+T1 break of 1 SD     London 02:00-09:00   -0.133 (1861)  -0.033 (1282)  +0.036 (336)   t -0.87   ES -0.141 / -0.046   win 55 %   FAIL
+T1 break of 1 SD     NY open 09:45-11:00  -0.069 (2094)  +0.002 (1220)  +0.036 (325)   t +0.50   ES -0.078 / -0.055   win 62 %   FAIL
+T1 break of 1 SD     NY rest 11:00-15:00  -0.000 (2215)  +0.017 (1192)  -0.010 (315)   t +0.53   ES -0.050 / -0.011   win 58 %   FAIL
+
+T2 break of 2 SD     Asia 18:30-02:00     -0.110 (616)  -0.024 (1177)  +0.043 (327)   t -0.44   ES -0.175 / -0.020   win 60 %   FAIL
+T2 break of 2 SD     London 02:00-09:00   -0.060 (1537)  +0.008 (1135)  +0.024 (275)   t +0.48   ES -0.104 / -0.037   win 58 %   FAIL
+T2 break of 2 SD     NY open 09:45-11:00  -0.060 (1759)  +0.027 (1092)  +0.005 (293)   t +1.07   ES -0.089 / -0.005   win 63 %   FAIL
+T2 break of 2 SD     NY rest 11:00-15:00  +0.034 (1642)  +0.041 (903)  -0.047 (228)   t +0.91   ES +0.011 / -0.023   win 58 %   FAIL
+
+T3 band walk         Asia 18:30-02:00     +0.013 (873)  -0.028 (1259)  +0.232 (340)   t +0.33   ES -0.166 / -0.034   win 17 %   FAIL
+T3 band walk         London 02:00-09:00   -0.098 (2000)  +0.046 (1285)  -0.003 (337)   t +0.65   ES -0.175 / -0.013   win 28 %   FAIL
+T3 band walk         NY open 09:45-11:00  -0.016 (2210)  +0.288 (1226)  +0.136 (327)   t +3.57   ES -0.067 / +0.114   win 24 %   FAIL (lead: NQ since 2020)
+T3 band walk         NY rest 11:00-15:00  +0.039 (2274)  +0.077 (1218)  -0.026 (321)   t +1.33   ES +0.048 / +0.039   win 37 %   FAIL
+
+T4 VWAP reclaim      Asia 18:30-02:00     -0.116 (839)  -0.030 (1198)  -0.067 (316)   t -1.74   ES -0.118 / -0.077   win 59 %   FAIL
+T4 VWAP reclaim      London 02:00-09:00   -0.082 (1658)  +0.006 (1023)  +0.009 (255)   t +0.27   ES -0.108 / -0.042   win 57 %   FAIL
+T4 VWAP reclaim      NY open 09:45-11:00  -0.043 (1696)  +0.020 (982)  +0.022 (266)   t +0.90   ES -0.087 / -0.057   win 64 %   FAIL
+T4 VWAP reclaim      NY rest 11:00-15:00  -0.015 (1504)  -0.049 (835)  -0.021 (212)   t -1.60   ES -0.045 / +0.002   win 54 %   FAIL
+
+FILTERS ON THE HAND TRADES (skip = the trades the rule would not take; net R)
+F1 flags, wrong side of VWAP (z < 0): PASS
+    2010-19: all 1775 +0.372 (tot +661) | skipped 8 -1.152 | kept 1767 +0.379 (tot +670)
+    2020-26: all 1293 +0.431 (tot +557) | skipped 7 -1.023 | kept 1286 +0.439 (tot +564)
+    2025-26: all 251 +0.416 (tot +104) | skipped 1 -1.024 | kept 250 +0.422 (tot +105)
+F2 flags, beyond 2 SD (z > 2): FAIL
+    2010-19: all 1775 +0.372 (tot +661) | skipped 137 -0.025 | kept 1638 +0.405 (tot +664)
+    2020-26: all 1293 +0.431 (tot +557) | skipped 108 +0.395 | kept 1185 +0.434 (tot +515)
+    2025-26: all 251 +0.416 (tot +104) | skipped 24 -1.025 | kept 227 +0.568 (tot +129)
+M1 10:00 momentum, z < 1: FAIL
+    2010-19: all 318 +0.212 (tot +68) | skipped 67 +0.158 | kept 251 +0.227 (tot +57)
+    2020-24: all 182 +0.571 (tot +104) | skipped 32 +0.526 | kept 150 +0.580 (tot +87)
+    2025-26: all 59 +0.363 (tot +21) | skipped 8 +0.251 | kept 51 +0.380 (tot +19)
+M2 10:00 momentum, z > 2: FAIL
+    2010-19: all 318 +0.212 (tot +68) | skipped 30 -0.241 | kept 288 +0.260 (tot +75)
+    2020-24: all 182 +0.571 (tot +104) | skipped 26 +0.325 | kept 156 +0.611 (tot +95)
+    2025-26: all 59 +0.363 (tot +21) | skipped 7 +0.066 | kept 52 +0.403 (tot +21)
+
+description — net R by z (SDs from VWAP on the trade's side), 2010-19 / 2020-26:
+  flags           z  -inf … 0   : -1.152 (n 8) / -1.023 (n 7)
+  flags           z     0 … 1   : +0.576 (n 649) / +0.309 (n 446)
+  flags           z     1 … 2   : +0.306 (n 981) / +0.524 (n 732)
+  flags           z     2 … inf : -0.025 (n 137) / +0.395 (n 108)
+  10:00 momentum  z  -inf … 0   : +nan (n 0) / +nan (n 0)
+  10:00 momentum  z     0 … 1   : +0.158 (n 67) / +0.471 (n 40)
+  10:00 momentum  z     1 … 2   : +0.291 (n 221) / +0.580 (n 168)
+  10:00 momentum  z     2 … inf : -0.241 (n 30) / +0.270 (n 33)

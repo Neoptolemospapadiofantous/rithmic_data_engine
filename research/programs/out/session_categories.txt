@@ -1,0 +1,52 @@
+SESSION CATEGORIES — the same fixed rules per session (TREND: |net| ≥ 0.6 range + close in the outer 20 %; REVERSAL: first hour
+≥ 0.25 range one way, close the other side of the session open; RANGE: |net| < 0.25 range; DRIFT: the rest). Description only.
+
+== ASIA 18:00-02:00
+  2010-19 (2347): TREND UP 15% · TREND DOWN 10% · DRIFT UP 25% · DRIFT DOWN 21% · RANGE 23% · REVERSAL UP 4% · REVERSAL DOWN 3%
+  2020-24 (1269): TREND UP 15% · TREND DOWN 8% · DRIFT UP 24% · DRIFT DOWN 23% · RANGE 25% · REVERSAL UP 3% · REVERSAL DOWN 2%
+  2025-26 (469): TREND UP 19% · TREND DOWN 9% · DRIFT UP 21% · DRIFT DOWN 24% · RANGE 19% · REVERSAL UP 3% · REVERSAL DOWN 4%
+
+== LONDON 02:00-09:30
+  2010-19 (2357): TREND UP 14% · TREND DOWN 10% · DRIFT UP 26% · DRIFT DOWN 22% · RANGE 23% · REVERSAL UP 3% · REVERSAL DOWN 3%
+  2020-24 (1267): TREND UP 15% · TREND DOWN 11% · DRIFT UP 24% · DRIFT DOWN 24% · RANGE 23% · REVERSAL UP 2% · REVERSAL DOWN 3%
+  2025-26 (469): TREND UP 14% · TREND DOWN 9% · DRIFT UP 25% · DRIFT DOWN 23% · RANGE 26% · REVERSAL UP 1% · REVERSAL DOWN 2%
+
+== NY 09:30-16:00
+  2010-19 (2357): TREND UP 17% · TREND DOWN 9% · DRIFT UP 23% · DRIFT DOWN 21% · RANGE 19% · REVERSAL UP 6% · REVERSAL DOWN 5%
+  2020-24 (1269): TREND UP 20% · TREND DOWN 13% · DRIFT UP 21% · DRIFT DOWN 19% · RANGE 17% · REVERSAL UP 5% · REVERSAL DOWN 4%
+  2025-26 (469): TREND UP 15% · TREND DOWN 10% · DRIFT UP 24% · DRIFT DOWN 23% · RANGE 19% · REVERSAL UP 5% · REVERSAL DOWN 4%
+
+== Does the night's type change NY's type? P(NY type | night type) − P(NY type), percentage points; chi-square p
+  Asia → NY, FIT 2010-19: n 2347, chi-square p 0.287
+    after Asia TREND UP      (n  347): no NY type moves ≥ 4 pp
+    after Asia TREND DOWN    (n  225): DRIFT UP -4
+    after Asia DRIFT UP      (n  579): no NY type moves ≥ 4 pp
+    after Asia DRIFT DOWN    (n  491): no NY type moves ≥ 4 pp
+    after Asia RANGE         (n  529): no NY type moves ≥ 4 pp
+    after Asia REVERSAL UP   (n  104): DRIFT UP +6, DRIFT DOWN -6
+    after Asia REVERSAL DOWN (n   72): TREND UP -6, DRIFT UP -10, RANGE +9
+  Asia → NY, JUDGE 2020-26: n 1738, chi-square p 0.664
+    after Asia TREND UP      (n  284): no NY type moves ≥ 4 pp
+    after Asia TREND DOWN    (n  145): DRIFT UP +5
+    after Asia DRIFT UP      (n  404): no NY type moves ≥ 4 pp
+    after Asia DRIFT DOWN    (n  402): no NY type moves ≥ 4 pp
+    after Asia RANGE         (n  403): no NY type moves ≥ 4 pp
+    after Asia REVERSAL UP   (n   56): TREND UP +12, TREND DOWN +5, DRIFT UP -6, DRIFT DOWN -8
+    after Asia REVERSAL DOWN (n   44): TREND DOWN -6, RANGE +7, REVERSAL DOWN -4
+
+  London → NY, FIT 2010-19: n 2357, chi-square p 0.991
+    after London TREND UP      (n  319): no NY type moves ≥ 4 pp
+    after London TREND DOWN    (n  234): no NY type moves ≥ 4 pp
+    after London DRIFT UP      (n  611): no NY type moves ≥ 4 pp
+    after London DRIFT DOWN    (n  515): no NY type moves ≥ 4 pp
+    after London RANGE         (n  540): no NY type moves ≥ 4 pp
+    after London REVERSAL UP   (n   75): TREND UP -4, DRIFT DOWN +6
+    after London REVERSAL DOWN (n   63): DRIFT UP +4
+  London → NY, JUDGE 2020-26: n 1736, chi-square p 0.378
+    after London TREND UP      (n  254): no NY type moves ≥ 4 pp
+    after London TREND DOWN    (n  176): TREND UP -4
+    after London DRIFT UP      (n  420): TREND UP +5
+    after London DRIFT DOWN    (n  407): no NY type moves ≥ 4 pp
+    after London RANGE         (n  410): no NY type moves ≥ 4 pp
+    after London REVERSAL DOWN (n   41): TREND UP -12, RANGE +7, REVERSAL UP +4
+

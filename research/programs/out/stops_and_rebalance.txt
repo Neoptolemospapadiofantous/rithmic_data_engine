@@ -1,0 +1,21 @@
+1. live round trips: 45 (2026-09-21 → 2026-10-09); strategies Counter({'ORB': 30, 'FIB_PB_1M_DEEP': 6, 'TREND_ST': 2, 'SIG_NY_KELTNER_BTP': 2, 'SIG_LDN_EARLY_EMA_PB_1M': 2, 'INCIDENT': 1, 'DRILL': 1, 'ORB_TEST': 1})
+   exit exchange_stop    n  34 slippage ticks mean +1.41 median +1.0 p90 +2.0 max +13
+   exit stop_loss        n   7 slippage ticks mean +2.00 median +1.0 p90 +4.0 max +4
+   exit book_tp          n   2 slippage ticks mean +3.50 median +3.5 p90 +4.7 max +5
+   exit broker_auto_liquidation n   1 slippage ticks mean +0.00 median +0.0 p90 +0.0 max +0
+   entry_slippage_ticks     n 44 mean +4.59 median +4.0 p90 +8.7
+   entry_true_slip_ticks    n 44 mean +4.59 median +4.0 p90 +8.7
+   entry_price_chase_ticks  n 44 mean +1.11 median +1.0 p90 +2.0
+   submit → fill ms: median 1174, p90 32405  (note: includes resting stop / limit time for non-market orders)
+
+2. core rebalancing (QQQ, T-bills when flat): CAGR / Sharpe / max DD / rebalance trades per year / turnover per year (× balance)
+  1986-2026
+    daily      10.8% / 0.77 / 21.8% / 194.1 trades /  12.1×
+    weekly     11.0% / 0.78 / 22.7% /  44.3 trades /   9.3×
+    monthly    11.1% / 0.76 / 25.4% /  15.8 trades /   7.7×
+    band 20%   11.0% / 0.77 / 22.8% /  18.5 trades /   8.3×
+  2011-2026
+    daily      13.0% / 0.86 / 21.4% / 214.6 trades /  13.5×
+    weekly     12.8% / 0.84 / 22.7% /  47.1 trades /  10.1×
+    monthly    13.7% / 0.84 / 25.4% /  15.2 trades /   8.3×
+    band 20%   13.5% / 0.88 / 21.0% /  19.8 trades /   8.8×

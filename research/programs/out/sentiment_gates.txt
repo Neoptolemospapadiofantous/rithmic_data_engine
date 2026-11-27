@@ -1,0 +1,25 @@
+sessions 20100701 → 20261015 (3842); VIX9D 3980 (20110104→20261030), equity P/C 3199 (200713→20191004), AAII 2047 (19870724→20261029), FINRA QQQ 2074 (20180801→20261030)
+
+G1 VIX9D/VIX (bottom <0.9, top >=1.1)
+  gap retest (R)               2011-24: bottom n 383  +0.065  middle n 749  +0.142     top n  82  +0.283   Welch t (top−bottom) +1.42
+  gap retest (R)               2025-26: bottom n  41  +0.102  middle n  81  -0.048     top n   5  +0.683   Welch t (top−bottom) +0.80
+  day long 09:30→15:55 (pts)   2011-24: bottom n1033  +0.282  middle n2149  +0.534     top n 204  +4.761   Welch t (top−bottom) +0.48
+  day long 09:30→15:55 (pts)   2025-26: bottom n 133 -33.427  middle n 160 +20.841     top n  12 +135.583   Welch t (top−bottom) +0.77
+
+G2 equity put/call quintile (to 2019-10)
+  gap retest (R)               2011-24: bottom n 106  +0.030  middle n 971  +0.127     top n 143  +0.215   Welch t (top−bottom) +1.19
+  gap retest (R)               2025-26: bottom n   0    +nan  middle n 132  +0.038     top n   0    +nan   Welch t (top−bottom) +nan
+  day long 09:30→15:55 (pts)   2011-24: bottom n 444  -1.167  middle n2575  +0.747     top n 385  +1.888   Welch t (top−bottom) +0.90
+  day long 09:30→15:55 (pts)   2025-26: bottom n   0    +nan  middle n 313  +1.802     top n   0    +nan   Welch t (top−bottom) +nan
+
+G3 AAII bull-bear quintile (52 w)
+  gap retest (R)               2011-24: bottom n 323  +0.206  middle n 623  +0.110     top n 274  +0.083   Welch t (top−bottom) -1.23
+  gap retest (R)               2025-26: bottom n  42  +0.096  middle n  71  +0.101     top n  19  -0.329   Welch t (top−bottom) -1.31
+  day long 09:30→15:55 (pts)   2011-24: bottom n 788  +1.946  middle n1869  -0.985     top n 747  +3.265   Welch t (top−bottom) +0.24
+  day long 09:30→15:55 (pts)   2025-26: bottom n  94 +13.191  middle n 173 +13.069     top n  46 -63.848   Welch t (top−bottom) -1.48
+
+G4 FINRA QQQ short-volume quintile
+  gap retest (R)               2011-24: bottom n 134  +0.319  middle n 390  +0.193     top n 121  +0.186   Welch t (top−bottom) -0.88
+  gap retest (R)               2025-26: bottom n  12  +0.341  middle n  87  +0.023     top n  33  -0.033   Welch t (top−bottom) -0.86
+  day long 09:30→15:55 (pts)   2011-24: bottom n 313  -4.533  middle n 861  +2.613     top n 277  +4.293   Welch t (top−bottom) +0.73
+  day long 09:30→15:55 (pts)   2025-26: bottom n  41 -33.921  middle n 192  +3.286     top n  80 +16.547   Welch t (top−bottom) +1.00

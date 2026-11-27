@@ -1,0 +1,47 @@
+first cash ≤2 / ≤3 / ≤6 months % | never % | net $ (paid − fees, 12 months)
+== edge kept 50 %
+ 2019-24
+   Lucid Flex: M eval, G2 funded (plan)          16/ 35/ 59 never  31 net $ +627
+   Lucid Flex: funded G2E1 (extra leg 1 MNQ)     24/ 43/ 55 never  45 net $+1204
+   Lucid Flex: funded G2 + 2nd leg same day      22/ 40/ 49 never  51 net $ +614
+      … with day-stop at +$150                   16/ 28/ 36 never  64 net $ +297
+   Tradeify Select Flex: book M                  16/ 33/ 51 never  45 net $ +195
+   Tradeify Select Flex: book PHG                13/ 35/ 77 never   9 net $ +375
+   Lucid Flex on MES (6 / 4 MES)                 20/ 37/ 55 never  45 net $+1134
+   MIX 5 × Lucid Flex M                          19/ 43/ 75 never  10 net $+3104
+   MIX 3 Lucid M + 2 Tradeify Select PHG         20/ 47/ 86 never   1 net $+2598
+   MIX 3 Lucid M (NQ) + 2 Lucid MES              24/ 51/ 82 never  14 net $+4111
+ 2025-26
+   Lucid Flex: M eval, G2 funded (plan)          38/ 47/ 76 never  24 net $ +579
+   Lucid Flex: funded G2E1 (extra leg 1 MNQ)     44/ 56/ 68 never  32 net $+1962
+   Lucid Flex: funded G2 + 2nd leg same day      35/ 50/ 59 never  41 net $+1280
+      … with day-stop at +$150                   26/ 32/ 53 never  47 net $ +627
+   Tradeify Select Flex: book M                  35/ 50/ 76 never  24 net $ +424
+   Tradeify Select Flex: book PHG                21/ 29/ 68 never  32 net $ +233
+   Lucid Flex on MES (6 / 4 MES)                 24/ 38/ 65 never  35 net $ +306
+   MIX 5 × Lucid Flex M                          38/ 43/ 90 never  10 net $+3165
+   MIX 3 Lucid M + 2 Tradeify Select PHG         38/ 43/ 90 never  10 net $+2522
+   MIX 3 Lucid M (NQ) + 2 Lucid MES              38/ 43/ 95 never   5 net $+2620
+== edge kept 0 %  (zero-edge control)
+ 2019-24
+   Lucid Flex: M eval, G2 funded (plan)           8/ 19/ 31 never  63 net $ +178
+   Lucid Flex: funded G2E1 (extra leg 1 MNQ)     18/ 29/ 39 never  61 net $ +523
+   Lucid Flex: funded G2 + 2nd leg same day      12/ 23/ 31 never  69 net $ +246
+      … with day-stop at +$150                   11/ 18/ 24 never  76 net $  +82
+   Tradeify Select Flex: book M                   7/ 19/ 37 never  60 net $  -19
+   Tradeify Select Flex: book PHG                 5/ 15/ 39 never  51 net $  -47
+   Lucid Flex on MES (6 / 4 MES)                 16/ 27/ 36 never  64 net $ +327
+   MIX 5 × Lucid Flex M                          10/ 24/ 43 never  46 net $ +831
+   MIX 3 Lucid M + 2 Tradeify Select PHG         10/ 29/ 63 never  20 net $ +380
+   MIX 3 Lucid M (NQ) + 2 Lucid MES              14/ 35/ 59 never  39 net $+1139
+ 2025-26
+   Lucid Flex: M eval, G2 funded (plan)          32/ 41/ 41 never  59 net $ +338
+   Lucid Flex: funded G2E1 (extra leg 1 MNQ)     32/ 47/ 62 never  38 net $+1441
+   Lucid Flex: funded G2 + 2nd leg same day      24/ 24/ 24 never  76 net $ +706
+      … with day-stop at +$150                   24/ 24/ 24 never  76 net $ +349
+   Tradeify Select Flex: book M                  29/ 38/ 68 never  32 net $ +337
+   Tradeify Select Flex: book PHG                18/ 26/ 26 never  74 net $  +46
+   Lucid Flex on MES (6 / 4 MES)                 21/ 35/ 65 never  35 net $ +172
+   MIX 5 × Lucid Flex M                          33/ 38/ 38 never  62 net $+1560
+   MIX 3 Lucid M + 2 Tradeify Select PHG         33/ 38/ 38 never  62 net $+1312
+   MIX 3 Lucid M (NQ) + 2 Lucid MES              33/ 43/ 81 never  19 net $+1378

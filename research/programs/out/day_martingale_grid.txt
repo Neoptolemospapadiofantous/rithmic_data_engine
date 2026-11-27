@@ -1,0 +1,69 @@
+day_martingale_grid.py — 2026-11-19, research/preregistered/2026-11-19_day_martingale_grid.md. Read-only. Output out/day_martingale_grid.txt.
+3784 flags (up to 4 a day) on 2114 days · 1 U = the risk of the day's first flag · per cell: net U a year 2010-19 / 2020-24 / 2025-26 · green days · worst day · deepest drawdown · largest size
+
+BASE (today's rule):
+  size ×1.0 after a loss · up to 2 flags · normal exit    · keep going     :  +69.5 /  +90.6 /  +91.6 U/yr · green  21 % · worst day   -2.6 · drawdown    75 · max size ×1.0 · t +0.00  
+
+ALL 48 CELLS, best 2020-24 first:
+  size ×2.0 after a loss · up to 2 flags · normal exit    · stop after a win:  +94.5 / +135.1 /  +92.4 U/yr · green  22 % · worst day   -3.9 · drawdown   100 · max size ×2.0 · t +3.65  
+  size ×2.0 after a loss · up to 2 flags · normal exit    · keep going     :  +95.0 / +133.5 /  +89.7 U/yr · green  22 % · worst day   -3.9 · drawdown   102 · max size ×2.0 · t +3.61  
+  size ×2.0 after a loss · up to 3 flags · normal exit    · stop after a win: +115.9 / +132.6 / +106.8 U/yr · green  24 % · worst day   -8.8 · drawdown   172 · max size ×4.0 · t +2.10  
+  size ×2.0 after a loss · up to 4 flags · normal exit    · stop after a win: +101.1 / +131.2 / +111.0 U/yr · green  25 % · worst day  -18.3 · drawdown   264 · max size ×8.0 · t +1.22  
+  size ×2.0 after a loss · up to 3 flags · normal exit    · keep going     : +121.9 / +128.9 / +103.1 U/yr · green  24 % · worst day   -8.8 · drawdown   159 · max size ×4.0 · t +2.19  
+  size ×2.0 after a loss · up to 4 flags · normal exit    · keep going     : +108.3 / +126.2 / +104.5 U/yr · green  25 % · worst day  -18.3 · drawdown   228 · max size ×8.0 · t +1.28  
+  size ×1.5 after a loss · up to 2 flags · normal exit    · stop after a win:  +81.8 / +113.6 /  +93.3 U/yr · green  21 % · worst day   -3.2 · drawdown    85 · max size ×1.5 · t +3.60  PASS
+  size ×1.5 after a loss · up to 3 flags · normal exit    · stop after a win:  +93.8 / +112.2 / +101.4 U/yr · green  24 % · worst day   -5.9 · drawdown   121 · max size ×2.2 · t +1.99  
+  size ×1.5 after a loss · up to 2 flags · normal exit    · keep going     :  +82.3 / +112.0 /  +90.7 U/yr · green  21 % · worst day   -3.2 · drawdown    87 · max size ×1.5 · t +3.61  
+  size ×1.5 after a loss · up to 4 flags · normal exit    · stop after a win:  +87.6 / +111.6 / +103.2 U/yr · green  24 % · worst day   -9.9 · drawdown   160 · max size ×3.4 · t +1.35  
+  size ×1.5 after a loss · up to 3 flags · normal exit    · keep going     :  +98.4 / +109.0 /  +98.0 U/yr · green  24 % · worst day   -5.9 · drawdown   113 · max size ×2.2 · t +2.08  
+  size ×1.5 after a loss · up to 4 flags · normal exit    · keep going     :  +92.5 / +107.5 /  +97.9 U/yr · green  24 % · worst day   -9.9 · drawdown   139 · max size ×3.4 · t +1.42  
+  size ×1.0 after a loss · up to 2 flags · normal exit    · stop after a win:  +69.1 /  +92.2 /  +94.2 U/yr · green  21 % · worst day   -2.6 · drawdown    72 · max size ×1.0 · t +0.49  
+  size ×1.0 after a loss · up to 3 flags · normal exit    · stop after a win:  +74.5 /  +91.6 /  +97.9 U/yr · green  24 % · worst day   -3.8 · drawdown    84 · max size ×1.0 · t +0.83  
+  size ×1.0 after a loss · up to 4 flags · normal exit    · stop after a win:  +72.6 /  +91.4 /  +98.4 U/yr · green  24 % · worst day   -4.9 · drawdown    95 · max size ×1.0 · t +0.54  
+  size ×1.0 after a loss · up to 2 flags · normal exit    · keep going     :  +69.5 /  +90.6 /  +91.6 U/yr · green  21 % · worst day   -2.6 · drawdown    75 · max size ×1.0 · t +0.00  
+  size ×1.0 after a loss · up to 3 flags · normal exit    · keep going     :  +77.5 /  +88.7 /  +94.6 U/yr · green  24 % · worst day   -3.8 · drawdown    81 · max size ×1.0 · t +0.92  
+  size ×1.0 after a loss · up to 4 flags · normal exit    · keep going     :  +75.4 /  +87.9 /  +94.0 U/yr · green  24 % · worst day   -4.9 · drawdown    86 · max size ×1.0 · t +0.55  
+  size ×0.5 after a loss · up to 2 flags · normal exit    · stop after a win:  +56.4 /  +70.7 /  +95.2 U/yr · green  21 % · worst day   -1.9 · drawdown    60 · max size ×1.0 · t -3.32  
+  size ×0.5 after a loss · up to 3 flags · normal exit    · stop after a win:  +57.7 /  +70.6 /  +96.1 U/yr · green  23 % · worst day   -2.2 · drawdown    61 · max size ×1.0 · t -2.99  
+  size ×0.5 after a loss · up to 4 flags · normal exit    · stop after a win:  +57.5 /  +70.6 /  +96.1 U/yr · green  23 % · worst day   -2.3 · drawdown    63 · max size ×1.0 · t -3.01  
+  size ×0.5 after a loss · up to 2 flags · normal exit    · keep going     :  +56.8 /  +69.1 /  +92.5 U/yr · green  21 % · worst day   -1.9 · drawdown    62 · max size ×1.0 · t -3.61  
+  size ×0.5 after a loss · up to 3 flags · normal exit    · keep going     :  +59.2 /  +68.1 /  +93.1 U/yr · green  23 % · worst day   -2.2 · drawdown    62 · max size ×1.0 · t -3.09  
+  size ×0.5 after a loss · up to 4 flags · normal exit    · keep going     :  +58.6 /  +67.6 /  +92.5 U/yr · green  23 % · worst day   -2.3 · drawdown    62 · max size ×1.0 · t -3.22  
+  size ×0.5 after a loss · up to 2 flags · breakeven exit · stop after a win:  +43.4 /  +50.5 /  +93.2 U/yr · green  14 % · worst day   -1.9 · drawdown    72 · max size ×1.0 · t -3.86  
+  size ×0.5 after a loss · up to 4 flags · breakeven exit · stop after a win:  +43.1 /  +49.4 /  +95.6 U/yr · green  14 % · worst day   -2.3 · drawdown    75 · max size ×1.0 · t -3.88  
+  size ×0.5 after a loss · up to 3 flags · breakeven exit · stop after a win:  +43.2 /  +49.2 /  +95.3 U/yr · green  14 % · worst day   -2.2 · drawdown    74 · max size ×1.0 · t -3.88  
+  size ×0.5 after a loss · up to 2 flags · breakeven exit · keep going     :  +43.8 /  +48.8 /  +90.5 U/yr · green  14 % · worst day   -1.9 · drawdown    73 · max size ×1.0 · t -4.00  
+  size ×1.0 after a loss · up to 2 flags · breakeven exit · stop after a win:  +40.1 /  +48.3 /  +91.6 U/yr · green  14 % · worst day   -2.6 · drawdown    71 · max size ×1.0 · t -4.18  
+  size ×0.5 after a loss · up to 4 flags · breakeven exit · keep going     :  +45.2 /  +47.3 /  +92.5 U/yr · green  14 % · worst day   -2.3 · drawdown    76 · max size ×1.0 · t -3.88  
+  size ×0.5 after a loss · up to 3 flags · breakeven exit · keep going     :  +45.1 /  +47.1 /  +92.4 U/yr · green  14 % · worst day   -2.2 · drawdown    75 · max size ×1.0 · t -3.90  
+  size ×1.0 after a loss · up to 2 flags · breakeven exit · keep going     :  +40.6 /  +46.7 /  +88.9 U/yr · green  14 % · worst day   -2.6 · drawdown    72 · max size ×1.0 · t -4.31  
+  size ×1.0 after a loss · up to 3 flags · breakeven exit · stop after a win:  +35.2 /  +46.5 /  +93.6 U/yr · green  14 % · worst day   -3.8 · drawdown    79 · max size ×1.0 · t -4.52  
+  size ×1.0 after a loss · up to 4 flags · breakeven exit · stop after a win:  +33.2 /  +45.6 /  +93.8 U/yr · green  14 % · worst day   -4.9 · drawdown    82 · max size ×1.0 · t -4.66  
+  size ×1.5 after a loss · up to 4 flags · breakeven exit · stop after a win:  +20.9 /  +44.9 /  +77.6 U/yr · green  14 % · worst day   -9.9 · drawdown   116 · max size ×3.4 · t -5.41  
+  size ×1.5 after a loss · up to 3 flags · breakeven exit · stop after a win:  +24.4 /  +44.1 /  +81.5 U/yr · green  14 % · worst day   -5.9 · drawdown   116 · max size ×2.2 · t -5.38  
+  size ×1.0 after a loss · up to 3 flags · breakeven exit · keep going     :  +38.7 /  +44.0 /  +90.4 U/yr · green  14 % · worst day   -3.8 · drawdown    74 · max size ×1.0 · t -4.39  
+  size ×1.0 after a loss · up to 4 flags · breakeven exit · keep going     :  +37.3 /  +43.0 /  +90.0 U/yr · green  14 % · worst day   -4.9 · drawdown    74 · max size ×1.0 · t -4.48  
+  size ×1.5 after a loss · up to 2 flags · breakeven exit · stop after a win:  +33.7 /  +42.7 /  +83.2 U/yr · green  14 % · worst day   -3.2 · drawdown    84 · max size ×1.5 · t -5.01  
+  size ×1.5 after a loss · up to 4 flags · breakeven exit · keep going     :  +27.4 /  +41.6 /  +72.9 U/yr · green  14 % · worst day   -9.9 · drawdown    95 · max size ×3.4 · t -5.02  
+  size ×1.5 after a loss · up to 3 flags · breakeven exit · keep going     :  +29.4 /  +41.3 /  +78.0 U/yr · green  14 % · worst day   -5.9 · drawdown   113 · max size ×2.2 · t -5.06  
+  size ×1.5 after a loss · up to 2 flags · breakeven exit · keep going     :  +34.1 /  +41.0 /  +80.5 U/yr · green  14 % · worst day   -3.2 · drawdown    85 · max size ×1.5 · t -5.15  
+  size ×2.0 after a loss · up to 3 flags · breakeven exit · stop after a win:  +13.3 /  +32.6 /  +75.5 U/yr · green  14 % · worst day   -8.8 · drawdown   161 · max size ×4.0 · t -6.28  
+  size ×2.0 after a loss · up to 2 flags · breakeven exit · stop after a win:  +27.4 /  +32.3 /  +73.7 U/yr · green  14 % · worst day   -3.9 · drawdown   103 · max size ×2.0 · t -6.00  
+  size ×2.0 after a loss · up to 2 flags · breakeven exit · keep going     :  +27.8 /  +30.7 /  +71.0 U/yr · green  14 % · worst day   -3.9 · drawdown   105 · max size ×2.0 · t -6.15  
+  size ×2.0 after a loss · up to 3 flags · breakeven exit · keep going     :  +19.7 /  +29.4 /  +71.7 U/yr · green  14 % · worst day   -8.8 · drawdown   155 · max size ×4.0 · t -5.76  
+  size ×2.0 after a loss · up to 4 flags · breakeven exit · stop after a win:   +4.1 /  +26.1 /  +74.0 U/yr · green  14 % · worst day  -18.3 · drawdown   200 · max size ×8.0 · t -6.30  
+  size ×2.0 after a loss · up to 4 flags · breakeven exit · keep going     :  +13.2 /  +22.0 /  +68.1 U/yr · green  14 % · worst day  -18.3 · drawdown   164 · max size ×8.0 · t -5.71  
+
+PASS cells: 1 of 48
+each lever, average over the other settings (U a year 2010-19 / 2020-24 / 2025-26 · green days · deepest drawdown):
+   size after a loss × 0.5:  +50.8 /  +59.1 /  +93.7 ·  18 % ·    68
+   size after a loss × 1.0:  +55.3 /  +68.0 /  +93.2 ·  19 % ·    79
+   size after a loss × 1.5:  +58.8 /  +76.8 /  +88.2 ·  19 % ·   110
+   size after a loss × 2.0:  +61.9 /  +80.1 /  +86.8 ·  19 % ·   159
+   flags a day 2:  +56.0 /  +72.4 /  +88.3 ·  18 % ·    82
+   flags a day 3:  +59.2 /  +71.0 /  +91.8 ·  19 % ·   106
+   flags a day 4:  +54.9 /  +69.6 /  +91.4 ·  19 % ·   124
+   breakeven exit False:  +81.6 / +100.5 /  +97.0 ·  23 % ·   108
+   breakeven exit True:  +31.8 /  +41.5 /  +84.0 ·  14 % ·   100
+   stop after a win False:  +58.2 /  +69.7 /  +88.7 ·  18 % ·   101
+   stop after a win True:  +55.2 /  +72.3 /  +92.3 ·  18 % ·   107

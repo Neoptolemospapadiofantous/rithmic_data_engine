@@ -1,0 +1,43 @@
+31062 replay rows over 38 months
+2023-06 done 618 
+2023-04 done 956 
+2023-05 done 1136 
+2023-03 done 719 
+2023-07 done 907 
+2023-09 done 633 
+2023-08 done 1070 
+2023-11 done 896 
+2023-10 done 1044 
+2023-12 done 566 
+2024-01 done 1061 
+2024-03 done 586 
+2024-02 done 921 
+2024-04 done 965 
+2024-05 done 1063 
+2024-06 done 583 
+2024-07 done 1080 
+2024-09 done 582 
+2024-08 done 1145 
+2024-10 done 1164 
+2024-12 done 544 
+2024-11 done 842 
+2025-02 done 880 
+2025-01 done 932 
+2025-06 done 556 
+2025-03 done 573 
+2025-05 done 989 
+2025-04 done 980 
+2025-07 done 968 
+2025-08 done 1002 
+2025-09 done 638 
+2025-10 done 1106 
+2025-12 done 544 
+2026-03 done 0 terminate called after throwing an instance of 'std::runtime_error'
+  what():  DBN: cannot open /home/theone/Desktop/bot/data/raw/mbo/2026-03.dbn.zst
+
+2026-03 done 0 terminate called after throwing an instance of 'std::runtime_error'
+  what():  DBN: cannot open /home/theone/Desktop/bot/data/raw/mbo/2026-03.dbn.zst
+
+2025-11 done 854 
+2026-01 done 926 
+2026-02 done 792 

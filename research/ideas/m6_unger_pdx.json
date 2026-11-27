@@ -1,0 +1,29 @@
+{
+ "id": "m6_unger_pdx",
+ "name": "Unger: afternoon break of yesterday's extreme (long near the prior high, short near the prior low)",
+ "why": "A break of yesterday's high/low after midday is driven by late trend-followers and stops resting beyond the prior extreme; Unger's Nasdaq trend system (live since 2018) enters from 11:00 Chicago at prior high - 10 pts / prior low + 35 pts. Pre-registered 2026-11-02 (research/preregistered/2026-11-02_mass_quantblogs.md).",
+ "symbol": "NQ",
+ "confirm": "ES",
+ "to": "2024-12-31",
+ "params": {
+  "a": [
+   0.1,
+   0
+  ],
+  "b": [
+   0.35,
+   0
+  ]
+ },
+ "scan": {
+  "tf": 5,
+  "from": "12:00",
+  "to": "15:00",
+  "when": "!rollwin && ((op(5,1) <= ph - a*atr && cl(5,1) > ph - a*atr) || (op(5,1) >= pl + b*atr && cl(5,1) < pl + b*atr))",
+  "dir": "(cl(5,1) > ph - a*atr) - (cl(5,1) < pl + b*atr)"
+ },
+ "max_trades": 1,
+ "stop": "0.25*atr",
+ "target": "0",
+ "flat": "15:55"
+}

@@ -1,0 +1,905 @@
+hole_recheck_edge_lab.py — research/preregistered/2026-11-11_hole_recheck_edge_lab.md. Read-only.
+
+898 setups with a report on both data sets. Net pts/trade at the spec's own cost; walk-forward (out-of-sample) trades.
+setup                        | verdict as is → filled | WF n, pts, t as is → filled | 2025-26 n, pts as is → filled | hole months n, pts, t | result
+all_open                     | FAIL → FAIL |   449  -4.34 t -2.08 →   487  -3.95 t -1.95 |  258   -5.29 →  374   -2.25 |  100   +3.43 t +0.43 | HOLDS
+all_range                    | FAIL → FAIL |   659  -2.95 t -1.73 →   760  -1.92 t -0.95 |  232   -0.64 →  333   +1.97 |   88   +6.96 t +0.56 | CHANGED (2025-26 sign)
+all_vwap                     | FAIL → FAIL |   914  -1.94 t -1.17 →  1001  -2.35 t -1.37 |  185   +0.62 →  270   +1.02 |   74   -0.62 t -0.06 | HOLDS
+asia_open_drive              | FAIL → FAIL |   572  -2.86 t -1.98 →   648  -2.35 t -1.74 |   68   +3.28 →   59   -2.53 |   30   -7.48 t -0.48 | CHANGED (2025-26 sign)
+asiabox_break_of             | FAIL → FAIL |   350  -7.34 t -1.67 →   356  -7.90 t -1.81 |  279   +0.95 →  292   +0.73 |    0    +nan t  +nan | HOLDS
+asiabox_break_price          | FAIL → FAIL |  1200  -1.59 t -1.04 →  1231  -1.25 t -0.81 |  309   -1.25 →  447   +0.39 |  122   +4.13 t +0.48 | CHANGED (2025-26 sign)
+asiabox_sweep_of             | FAIL → FAIL |   382 +10.43 t +2.08 →   384  +9.77 t +1.95 |  199   +4.38 →  207   +6.89 |    0    +nan t  +nan | HOLDS
+asiabox_sweep_price          | FAIL → FAIL |  1390  -0.37 t -0.18 →  1533  -1.05 t -0.51 |  291   +4.60 →  422   +4.74 |  115   +6.45 t +0.45 | HOLDS
+bb_on                        | FAIL → FAIL |   176  +3.10 t +0.61 →   191  +3.02 t +0.62 |   47   -0.34 →   67   +2.86 |   18   +6.54 t +0.31 | CHANGED (2025-26 sign)
+bb_on_gap                    | FAIL → FAIL |   149  +7.57 t +1.27 →   162  +6.65 t +1.28 |   26  +24.87 →   39  +20.13 |   11   +4.41 t +0.15 | HOLDS
+bb_on_gap_hw                 | PASS → FAIL |   176  +3.95 t +1.56 →   189  +2.74 t +1.07 |   26   +7.42 →   39   +6.20 |   11   +1.93 t +0.09 | CHANGED (controls)
+bb_or                        | FAIL → FAIL |   303  +0.56 t +0.22 →   320  -1.12 t -0.43 |   23   +1.75 →   33   -0.20 |   10   -4.70 t -0.16 | CHANGED (robustness)
+bb_or_gap                    | FAIL → FAIL |   121  -0.93 t -0.19 →   123  -1.59 t -0.33 |   25   +0.54 →   13  -16.88 |    5  -48.90 t -6.32 | CHANGED (2025-26 sign)
+bb_pd                        | FAIL → FAIL |   173  +0.31 t +0.12 →   173  +0.31 t +0.12 |   12  -18.76 →   23  -25.68 |    9  -43.11 t -1.82 | HOLDS
+bb_pd_gap                    | FAIL → FAIL |    74  -1.08 t -0.28 →    74  -1.08 t -0.28 |   17  -31.53 →   28  -33.37 |    9  -55.08 t -2.42 | HOLDS
+bdh_1550                     | FAIL → FAIL |    38  -2.59 t -1.41 →    38  -2.59 t -1.41 |   13   +0.65 →   14   +0.07 |    0    +nan t  +nan | HOLDS
+bdh_dm_1450                  | FAIL → FAIL |   352  -1.62 t -2.10 →   365  -2.23 t -2.79 |  116   -0.43 →  169   -1.64 |   47   -5.56 t -1.37 | HOLDS
+bdh_fail_reverse             | FAIL → FAIL |   251  -3.34 t -0.98 →   280  -5.32 t -1.46 |  103   +3.06 →  155   +2.43 |   48   +3.95 t +0.23 | HOLDS
+bdh_opt                      | PASS → FAIL |  1343  +6.21 t +2.90 →  1402  +5.92 t +2.56 |  126  +19.20 →  184  +11.74 |   51   -2.83 t -0.11 | CHANGED (controls)
+bdh_opt_hw                   | FAIL → FAIL |  1281  +3.05 t +1.62 →  1333  +2.43 t +1.26 |  122  +15.34 →  181   +1.03 |   52  -28.54 t -1.31 | HOLDS
+bdh_orb15_gap                | FAIL → FAIL |  1339  +5.73 t +2.92 →  1338  +5.24 t +2.77 |  131   +1.29 →  196   -5.01 |   57  -18.75 t -0.91 | CHANGED (2025-26 sign)
+bdh_orb15_mid_10             | FAIL → FAIL |  1846  +3.28 t +1.64 →  1862  +2.95 t +1.47 |  265   +3.24 →  384   -4.37 |  104  -22.49 t -1.61 | CHANGED (2025-26 sign)
+bdh_orb15_mid                | FAIL → FAIL |  2011  +2.83 t +1.60 →  2099  +1.58 t +0.93 |  269   +3.10 →  391   -2.46 |  107  -16.45 t -1.19 | CHANGED (robustness, prop_fit)
+bdh_orb5                     | FAIL → FAIL |  1073  +0.89 t +0.36 →  1197  +0.64 t +0.25 |  273   +9.59 →  397   +6.12 |  108   -5.55 t -0.37 | HOLDS
+bdh_orb_retest               | FAIL → FAIL |   487  -1.08 t -0.72 →   487  -1.08 t -0.72 |  110   -6.97 →  159   -8.68 |   44   -8.26 t -0.85 | HOLDS
+bdh_prevbar_scalp            | FAIL → FAIL |   132  -0.94 t -0.76 →   136  -0.90 t -0.73 |   12   +2.07 →   16   +2.43 |    2   +6.81 t  +nan | HOLDS
+biggap_fill                  | FAIL → FAIL |   406  +8.96 t +1.29 →   459  +4.98 t +0.73 |   90  +41.03 →  143  +16.75 |   44  -35.74 t -1.18 | HOLDS
+biggap_go                    | FAIL → FAIL |   543  +0.50 t +0.13 →   566  +1.03 t +0.25 |   90  -10.30 →  143  +11.84 |   44  +51.42 t +1.39 | CHANGED (2025-26 sign)
+bond_shock_day               | FAIL → FAIL |   726  -3.46 t -0.67 →   737  -4.69 t -0.90 |   47  -15.46 →   60   -9.92 |   11  +22.96 t +0.33 | HOLDS
+bos_ema_gap                  | PASS → PASS |  1353  +5.12 t +2.99 →  1420  +4.47 t +2.56 |  152  +15.99 →  226   +8.71 |   64   -5.42 t -0.35 | HOLDS
+bos_ema_gap_hw               | PASS → FAIL |  1331  +3.56 t +2.48 →  1379  +2.06 t +1.39 |  152   +9.94 →  226   +2.91 |   64   -8.78 t -0.70 | CHANGED (controls)
+bos_ema_gx                   | FAIL → FAIL |   828  -0.96 t -0.69 →   951  -0.37 t -0.22 |  251   -0.46 →  362   +0.83 |   96   +2.14 t +0.21 | CHANGED (2025-26 sign)
+bos_ema_ldn                  | FAIL → FAIL |   867  -0.31 t -0.18 →   981  -0.20 t -0.12 |  225   +4.52 →  333   +6.23 |   95  +13.52 t +1.56 | HOLDS
+bos_ema_ny15                 | FAIL → FAIL |  2342  +1.63 t +1.27 →  2464  +1.20 t +0.92 |  265  +10.65 →  387   +4.50 |  106   -5.16 t -0.42 | HOLDS
+bos_ema_ny                   | FAIL → FAIL |  2232  +1.72 t +1.29 →  2335  +0.53 t +0.39 |  268   +8.62 →  391   +2.78 |  107  -10.98 t -0.90 | HOLDS
+cal_1330_mom                 | FAIL → FAIL |   378  -3.41 t -1.25 →   378  -3.41 t -1.25 |  129   -5.67 →  180   -8.23 |   45  -10.13 t -0.69 | HOLDS
+cal_fomc_am                  | FAIL → FAIL |    46  +3.55 t +0.43 →    46  +3.55 t +0.43 |   10  -36.67 →   14  -39.91 |    4  -48.00 t -0.82 | HOLDS
+cal_fomc_pm                  | FAIL → FAIL |    60  -1.20 t -0.14 →    62  -5.59 t -0.61 |   10   +9.00 →   14   -7.59 |    4  -49.06 t -0.55 | CHANGED (2025-26 sign)
+cal_friday                   | FAIL → FAIL |   260  -3.52 t -0.49 →   264  -7.27 t -0.91 |   59  -26.37 →   84  -22.11 |   22  -10.75 t -0.19 | HOLDS
+cal_lastday                  | FAIL → FAIL |   107 +10.76 t +1.11 →   112 +11.77 t +1.19 |   17  -83.79 →   23  -43.74 |    6  +85.88 t +0.72 | HOLDS
+cal_lunch_mom                | FAIL → FAIL |   933  +2.24 t +0.75 →   959  +2.01 t +0.68 |  147  +10.71 →  209   +7.02 |   53   -3.73 t -0.24 | HOLDS
+cal_lunch_rev                | FAIL → FAIL |   287  +0.68 t +0.12 →   287  +0.68 t +0.12 |  147  -16.07 →  209  -10.80 |   53   +6.82 t +0.37 | HOLDS
+cal_nfp                      | FAIL → FAIL |    25  -7.90 t -0.72 →    27 -14.15 t -1.29 |    7  -19.47 →   10  +58.40 |    2 +410.21 t  +nan | CHANGED (screen)
+cal_prehol                   | FAIL → FAIL |   111  -1.12 t -0.11 →   115  -1.30 t -0.11 |   17  +21.06 →   24   -7.15 |    6 -111.67 t -0.71 | CHANGED (robustness)
+cal_tom3                     | FAIL → FAIL |   294  +6.01 t +0.71 →   315 +11.87 t +1.35 |   48  +33.50 →   69  +51.91 |   18 +100.53 t +1.54 | HOLDS
+casc_book_confirm            | FAIL → FAIL |    50  +1.58 t +0.10 →    50  +1.58 t +0.10 |  113  +21.96 →  113  +21.96 |    0    +nan t  +nan | HOLDS
+casc_flow                    | PASS → PASS |   400 +19.00 t +3.30 →   420 +17.83 t +3.17 |  197  +22.93 →  206  +23.21 |    0    +nan t  +nan | HOLDS
+casc_flow_twin               | PASS → PASS |   442 +14.87 t +2.66 →   468 +14.23 t +2.59 |  213  +18.73 →  225  +19.55 |    0    +nan t  +nan | HOLDS
+cascade_asia_2h              | PASS → PASS |   313  +5.46 t +2.86 →   370  +4.35 t +2.28 |  116  +12.96 →  179   +7.13 |   57   +2.64 t +0.43 | HOLDS
+cascade_asia_hold            | FAIL → FAIL |   386  +2.44 t +1.01 →   450  +1.94 t +0.79 |  123  +16.70 →  188   +9.43 |   59   +4.86 t +0.62 | HOLDS
+cascade_earn                 | FAIL → FAIL |   217  +7.04 t +1.23 →   217  +7.04 t +1.23 |   18  +72.75 →   18  +72.75 |    0    +nan t  +nan | HOLDS
+cascade_ema_filter           | PASS → FAIL |  2122  +3.82 t +2.50 →  2210  +3.01 t +1.94 |  220  +11.47 →  314   +5.63 |   86  -12.52 t -0.86 | CHANGED (controls)
+cascade_es_agree             | PASS → PASS |  2130  +4.45 t +2.90 →  2217  +3.72 t +2.38 |  200  +16.35 →  331   +4.20 |   91  -11.62 t -0.81 | HOLDS
+cascade_es_agree_compl       | FAIL → FAIL |   613  +4.94 t +1.76 →   645  +3.37 t +1.17 |   57  +13.53 →   99   +9.33 |   37   -7.85 t -0.34 | HOLDS
+cascade_fail_reverse         | FAIL → FAIL |   256  +5.03 t +1.18 →   253  +5.25 t +1.23 |   55   -4.71 →   83  -12.49 |   26  -23.64 t -1.05 | HOLDS
+cascade_gap_agree            | PASS → PASS |   906  +8.93 t +3.79 →   943  +8.76 t +3.69 |   99  +11.16 →  145   +5.07 |   42  -16.28 t -0.79 | HOLDS
+cascade_gap_agree_compl      | FAIL → FAIL |  1276  +3.22 t +1.54 →  1343  +2.66 t +1.23 |  139  +14.21 →  198   +4.64 |   52   -4.92 t -0.24 | HOLDS
+cascade_gap_agree_g05        | PASS → PASS |   996  +9.28 t +4.05 →  1036  +9.21 t +3.99 |  108  +12.51 →  158   +7.44 |   45  -15.96 t -0.78 | HOLDS
+cascade_gap_agree_g2         | PASS → PASS |   742  +9.51 t +3.75 →   779  +8.57 t +3.29 |   70   +1.97 →  109   +0.94 |   35   -9.97 t -0.41 | HOLDS
+cascade_gap_agree_g3         | FAIL → FAIL |   596  +8.18 t +2.93 →   629  +7.52 t +2.61 |   58   +2.02 →   93   +4.31 |   32   -2.31 t -0.09 | HOLDS
+cascade_gap_agree_pr         | PASS → PASS |   884 +10.27 t +4.18 →   919  +9.96 t +4.03 |   97  +11.05 →  141   +4.18 |   41  -14.32 t -0.68 | HOLDS
+cascade_gx_agree             | PASS → PASS |  1297  +6.85 t +3.68 →  1347  +6.80 t +3.57 |  127  +12.43 →  188  +10.35 |   56   -3.15 t -0.17 | HOLDS
+cascade_gx_agree_compl       | FAIL → FAIL |   958  +2.62 t +1.04 →  1008  +1.18 t +0.46 |  119  +14.07 →  169   +3.22 |   43  -23.19 t -1.03 | HOLDS
+cascade_ldn_agree            | PASS → PASS |  1229  +6.28 t +3.03 →  1278  +6.04 t +2.82 |  137  +12.98 →  188  +10.87 |   49   -6.66 t -0.35 | HOLDS
+cascade_ldn_agree_compl      | FAIL → FAIL |  1100  +4.94 t +2.26 →  1154  +4.25 t +1.88 |  126   +9.91 →  192   +1.26 |   57  -19.57 t -1.00 | HOLDS
+cascade_london_2h            | FAIL → FAIL |   731  -0.45 t -0.50 →   754  -1.01 t -1.09 |  103   +0.99 →  163   -1.67 |   46   -6.23 t -1.10 | CHANGED (2025-26 sign)
+cascade_london_hold          | FAIL → FAIL |   667  -2.02 t -1.48 →   705  -1.86 t -1.29 |  103   -0.70 →  155   -3.81 |   45  -10.45 t -1.37 | HOLDS
+cascade_noearn               | PASS → PASS |  2191  +4.23 t +2.89 →  2289  +3.25 t +2.18 |  231  +11.00 →  293   +9.21 |   84  -11.53 t -0.72 | HOLDS
+cascade_noon                 | PASS → FAIL |  3468  +3.97 t +3.43 →  3607  +3.38 t +2.76 |  313  +11.93 →  452   +6.70 |  123   -8.00 t -0.56 | CHANGED (controls)
+cascade_noon_hw              | FAIL → FAIL |  3015  +1.52 t +1.52 →  3154  +1.08 t +1.04 |  313   +7.59 →  452   +3.03 |  123  -10.87 t -0.96 | HOLDS
+cascade_ny_2h                | FAIL → FAIL |  1874  +2.38 t +1.83 →  1959  +1.84 t +1.38 |  199   +6.15 →  286   +2.31 |   75  -13.11 t -1.08 | HOLDS
+cascade_on_break             | PASS → PASS |  2033  +4.66 t +2.97 →  2110  +4.49 t +2.74 |  171  +17.62 →  280   +9.65 |   72   +2.57 t +0.13 | HOLDS
+cascade_on_break_compl       | FAIL → FAIL |   626  +4.60 t +1.43 →   662  +3.71 t +1.14 |   89   -1.01 →  113   -8.29 |   33  -28.20 t -1.28 | HOLDS
+cascade_orb15_beyond         | PASS → PASS |  2162  +4.90 t +3.13 →  2249  +4.18 t +2.63 |  227   +9.91 →  332   +2.21 |   94  -14.78 t -1.05 | HOLDS
+cascade_orb15_beyond_compl   | FAIL → FAIL |   594  +5.45 t +1.80 →   621  +4.55 t +1.48 |   83  +25.80 →  120  +19.73 |   30   -2.56 t -0.10 | HOLDS
+cascade_orb15_narrow         | PASS → PASS |  1199  +5.40 t +2.64 →  1234  +5.01 t +2.40 |  131  +10.08 →  180   +6.28 |   48   +7.36 t +0.30 | HOLDS
+cascade_orb15_narrow_compl   | FAIL → FAIL |  1055  +4.66 t +1.92 →  1117  +3.44 t +1.42 |  112  +14.41 →  166   +8.10 |   49   -7.08 t -0.34 | HOLDS
+cascade_orb5_beyond          | PASS → PASS |  2337  +5.95 t +3.97 →  2430  +5.23 t +3.43 |  243  +14.85 →  298  +12.75 |   81   -9.77 t -0.59 | HOLDS
+cascade_orb5_beyond_compl    | FAIL → FAIL |    94 -11.33 t -2.08 →   100 -17.02 t -3.10 |   12   +0.98 →   20  -11.32 |    7  -24.43 t -0.81 | CHANGED (screen)
+cascade_pd                   | FAIL → FAIL |   200  -0.13 t -0.02 →   211  -0.36 t -0.07 |   31   +5.81 →   44  +13.87 |   11  +24.40 t +0.45 | HOLDS
+cascade_pd_compl             | PASS → PASS |  2370  +5.26 t +3.54 →  2466  +4.73 t +3.14 |  251  +14.83 →  366   +7.47 |  102  -12.90 t -0.93 | HOLDS
+cascade_pibs_agree           | FAIL → FAIL |   980  +1.33 t +0.56 →  1035  +1.04 t +0.41 |  110  +13.82 →  163  +10.51 |   47   +3.80 t +0.15 | HOLDS
+cascade_pibs_agree_compl     | PASS → PASS |  1619  +7.34 t +3.92 →  1683  +5.69 t +2.97 |  188  +13.84 →  234   +2.66 |   61  -24.12 t -1.52 | HOLDS
+cascade_pyramid              | FAIL → FAIL |  2366  +4.94 t +2.49 →  2461  +4.68 t +2.25 |  251   +3.72 →  311  +10.16 |   84   -1.88 t -0.08 | HOLDS
+cascade_rates_move           | FAIL → FAIL |   371  +5.56 t +1.20 →   374  +4.94 t +1.07 |   32   -1.93 →   44  -26.06 |   10  -86.09 t -1.97 | HOLDS
+cascade_rates_move_compl     | PASS → PASS |  1975  +5.07 t +3.24 →  2068  +4.24 t +2.59 |  206  +16.06 →  299  +10.72 |   83   -8.09 t -0.51 | HOLDS
+cascade_reentry              | PASS → PASS |  3532  +3.90 t +3.29 →  3694  +3.75 t +3.02 |  383  +10.37 →  558   +6.15 |  152   -6.27 t -0.57 | HOLDS
+cascade_rvol                 | FAIL → FAIL |   929  +4.95 t +2.10 →   963  +4.80 t +1.93 |   95  +10.25 →  129   +6.05 |   28  +17.43 t +0.55 | HOLDS
+cascade_rvol_compl           | PASS → PASS |  1605  +4.93 t +2.66 →  1680  +4.92 t +2.55 |  180  +17.03 →  268   +9.86 |   79  -10.50 t -0.69 | HOLDS
+cascade_skip_opex            | PASS → PASS |  2257  +4.53 t +2.99 →  2350  +4.03 t +2.59 |  242  +12.94 →  299  +11.11 |   81   -9.12 t -0.56 | HOLDS
+cascade_skip_opex_compl      | FAIL → FAIL |    41 +16.36 t +1.22 →    41 +16.36 t +1.22 |    9  +14.62 →   12   -8.16 |    3  -76.48 t -2.31 | CHANGED (2025-26 sign)
+cascade_t0945                | PASS → FAIL |  2467  +3.61 t +2.62 →  2565  +3.71 t +2.60 |  247  +13.74 →  364   +8.99 |  104   -2.19 t -0.15 | CHANGED (controls)
+cascade_t0955                | PASS → PASS |  2362  +4.39 t +2.95 →  2465  +4.34 t +2.80 |  244  +14.20 →  358   +9.76 |  101   +1.87 t +0.13 | HOLDS
+cascade_t1000                | PASS → PASS |  2475  +4.14 t +2.83 →  2592  +3.43 t +2.25 |  249  +13.18 →  366   +6.99 |  104   -7.13 t -0.46 | HOLDS
+cascade_tokyo_2h             | FAIL → FAIL |   501  -1.33 t -1.07 →   539  -1.14 t -0.90 |   82   -5.57 →  145   -1.80 |   57   +1.22 t +0.20 | HOLDS
+cascade_tokyo_hold           | FAIL → FAIL |   638  -0.34 t -0.26 →   697  -0.41 t -0.29 |   87   -0.94 →  145   +2.01 |   57   +0.12 t +0.01 | CHANGED (2025-26 sign)
+cascade_trail                | FAIL → FAIL |  2322  +2.68 t +2.10 →  2420  +2.40 t +1.81 |  251   +7.46 →  311   +8.99 |   84   -5.15 t -0.30 | HOLDS
+cascade_ts_calm              | PASS → PASS |  2096  +5.27 t +3.45 →  2187  +4.80 t +3.04 |  216  +17.44 →  274  +13.82 |   75   -6.83 t -0.40 | HOLDS
+cascade_ts_fear              | FAIL → FAIL |   144  -1.75 t -0.22 →   148  -3.02 t -0.39 |   25  +23.19 →   29  +20.71 |    4   +5.19 t +0.06 | HOLDS
+cascade_vvix_high            | PASS → PASS |   816  +9.35 t +2.99 →   835  +9.34 t +2.98 |  105  +20.24 →  125  +18.24 |   20   +7.72 t +0.22 | HOLDS
+cascade_vvix_high_compl      | PASS → FAIL |  1516  +2.68 t +1.80 →  1593  +1.31 t +0.84 |  138   +9.17 →  231   +0.62 |   80  -13.70 t -0.77 | CHANGED (controls)
+ce_band_fade                 | FAIL → FAIL |   776  -4.18 t -2.24 →   806  -4.26 t -2.27 |  125   -1.15 →  190   +2.55 |   56   +6.87 t +0.55 | CHANGED (2025-26 sign)
+ce_gap_fill                  | FAIL → FAIL |   564  -0.20 t -0.08 →   568  -1.12 t -0.47 |   93   +4.32 →  141   -0.86 |   40  -16.30 t -0.94 | CHANGED (screen, robustness)
+ce_late_trend                | FAIL → FAIL |   698  +1.61 t +0.80 →   734  +1.47 t +0.69 |   78   +1.44 →  107   -3.54 |   26  -15.06 t -0.93 | CHANGED (prop_fit)
+ce_vwap_side                 | FAIL → FAIL |  1398  +1.51 t +1.06 →  1464  +1.47 t +0.96 |  143  +23.96 →  209  +16.55 |   59   +4.15 t +0.25 | HOLDS
+cnbox_break_of               | FAIL → FAIL |    56  +7.09 t +0.80 →    56  +7.09 t +0.80 |   68   +9.74 →   69  +10.97 |    0    +nan t  +nan | HOLDS
+cnbox_break_price            | FAIL → FAIL |   344  +0.86 t +0.27 →   366  +2.18 t +0.67 |   87   +7.85 →  109  +10.89 |   21  +19.50 t +0.82 | HOLDS
+cnbox_sweep_of               | FAIL → FAIL |    48  +6.60 t +0.67 →    48  +6.60 t +0.67 |   30  +14.15 →   30  +14.15 |    0    +nan t  +nan | HOLDS
+cnbox_sweep_price            | FAIL → FAIL |   409  +0.19 t +0.08 →   420  -0.30 t -0.12 |   74  +15.00 →   95   +7.93 |   20  -25.25 t -1.29 | HOLDS
+compression_breakout         | FAIL → FAIL |   533  +4.61 t +1.39 →   548  +3.61 t +1.08 |   69   +8.44 →  101   -4.15 |   28  -36.14 t -1.43 | CHANGED (robustness)
+cond_brk_nofomc              | FAIL → FAIL |  1412  +1.79 t +0.82 →  1482  +1.04 t +0.48 |  299   +3.99 →  433   -1.18 |  119  -16.54 t -1.42 | CHANGED (walk_forward)
+cond_brk_none                | FAIL → FAIL |  1407  +2.38 t +1.05 →  1501  +1.19 t +0.53 |  309   +3.67 →  447   -1.12 |  123  -15.46 t -1.34 | CHANGED (walk_forward, robustness)
+cond_brk_none__tape_trend    | PASS → PASS |  1876  +3.34 t +2.25 →  1964  +3.09 t +1.99 |  193  +14.26 →  273  +13.88 |   69  +16.52 t +0.97 | HOLDS
+cond_brk_trend50             | FAIL → FAIL |   759  +5.65 t +1.93 →   858  +5.66 t +1.89 |  174  +14.84 →  273  +11.54 |   81   +6.14 t +0.41 | HOLDS
+cond_brk_vix20               | FAIL → FAIL |   605  -0.43 t -0.12 →   622  +0.42 t +0.11 |   82   -1.55 →   99   -0.14 |   16   -4.57 t -0.14 | HOLDS
+cond_brk_vixlow              | FAIL → FAIL |   772  +2.49 t +1.08 →   891  -0.47 t -0.19 |  227   +5.55 →  348   -1.41 |  107  -17.08 t -1.37 | CHANGED (screen, walk_forward, robustness)
+cond_brk_vts                 | FAIL → FAIL |   110  -4.96 t -0.62 →   116  -3.67 t -0.46 |   32   +6.81 →   38   +8.88 |    6  +19.94 t +0.38 | HOLDS
+cond_brk_vvix                | FAIL → FAIL |   908  +4.18 t +1.56 →   936  +4.49 t +1.65 |  138  +10.17 →  166  +10.92 |   27   +8.21 t +0.31 | HOLDS
+cond_pull_nofomc             | FAIL → FAIL |  1703  +1.73 t +0.96 →  1833  +2.20 t +1.19 |  295   +8.31 →  425   +6.47 |  115   +5.93 t +0.47 | HOLDS
+cond_pull_none               | FAIL → FAIL |  1682  +2.27 t +1.21 →  1816  +2.53 t +1.33 |  305   +8.34 →  439   +5.54 |  119   +2.31 t +0.19 | HOLDS
+cond_pull_none__tape_trend   | FAIL → FAIL |  1995  +0.16 t +0.11 →  2089  +0.21 t +0.15 |  257   +7.16 →  367   +4.17 |   96   +2.47 t +0.21 | HOLDS
+cond_pull_trend50            | FAIL → FAIL |   860  +1.37 t +0.53 →   950  +1.22 t +0.48 |  188   +7.85 →  278   +5.43 |   73   -5.00 t -0.34 | HOLDS
+cond_pull_vix20              | FAIL → FAIL |   648  +1.10 t +0.32 →   651  +0.76 t +0.22 |   82  -11.79 →   98   -5.87 |   15  +29.88 t +1.01 | HOLDS
+cond_pull_vixlow             | FAIL → FAIL |   908  +4.14 t +1.82 →  1026  +3.25 t +1.35 |  223  +18.02 →  341  +11.35 |  104   +1.39 t +0.10 | HOLDS
+cond_pull_vts                | FAIL → FAIL |   163  +0.25 t +0.03 →   167  +0.12 t +0.02 |   33   -7.21 →   38   -7.11 |    5  -23.25 t -0.34 | HOLDS
+cond_pull_vvix               | FAIL → FAIL |   908  +2.00 t +0.74 →   935  +2.24 t +0.83 |  137   +7.89 →  164   +7.06 |   26   +6.58 t +0.24 | HOLDS
+cond_rev_nofomc              | FAIL → FAIL |  1014  +0.54 t +0.25 →  1089  -0.51 t -0.24 |  228   -3.74 →  325   -6.69 |   86  -13.81 t -0.95 | HOLDS
+cond_rev_none                | FAIL → FAIL |  1025  -0.08 t -0.04 →  1104  -1.30 t -0.64 |  238   -3.29 →  339   -6.98 |   90  -16.10 t -1.14 | HOLDS
+cond_rev_none__tape_rev      | FAIL → FAIL |  1532  -0.05 t -0.04 →  1600  -0.80 t -0.51 |  151   +1.25 →  231   -3.88 |   70  -14.80 t -0.92 | CHANGED (prop_fit)
+cond_rev_trend50             | FAIL → FAIL |   626  +0.58 t +0.29 →   629  +1.24 t +0.61 |  123  -12.31 →  187   -4.99 |   48   +0.99 t +0.07 | HOLDS
+cond_rev_vix20               | FAIL → FAIL |   472  +2.35 t +0.70 →   484  +1.20 t +0.36 |   64   +9.50 →   76   +2.53 |   11  -29.82 t -1.43 | HOLDS
+cond_rev_vixlow              | FAIL → FAIL |   617  -0.57 t -0.25 →   605  -1.15 t -0.50 |  174   -7.99 →  263   -9.30 |   79   -9.32 t -0.59 | HOLDS
+cond_rev_vts                 | FAIL → FAIL |    90  +0.16 t +0.02 →    90  +0.16 t +0.02 |   27   -5.22 →   31   -6.10 |    4  -11.97 t -0.29 | HOLDS
+cond_rev_vvix                | FAIL → FAIL |   607  +2.20 t +0.72 →   629  +1.78 t +0.59 |  104   +1.27 →  126   -1.38 |   21  -23.47 t -0.85 | CHANGED (2025-26 sign)
+cond_trend_nofomc            | PASS → PASS |  2306  +4.78 t +3.18 →  2405  +4.05 t +2.64 |  246  +14.47 →  357   +7.17 |   98  -13.56 t -0.95 | HOLDS
+cond_trend_none              | PASS → PASS |  2333  +4.93 t +3.33 →  2429  +4.18 t +2.77 |  251  +13.00 →  311  +10.37 |   84  -11.53 t -0.72 | HOLDS
+cond_trend_none__tape_trend  | FAIL → FAIL |  1915  +3.19 t +1.94 →  1979  +2.74 t +1.62 |  199  +17.01 →  277  +14.59 |   69  +11.83 t +0.62 | HOLDS
+cond_trend_trend50           | FAIL → FAIL |  1165  +5.07 t +2.35 →  1228  +4.61 t +2.09 |  129  +17.41 →  203   +8.27 |   60  -20.57 t -1.25 | HOLDS
+cond_trend_vix20             | FAIL → FAIL |   625  +3.20 t +0.89 →   636  +2.94 t +0.82 |   62   -3.25 →   74   -3.45 |   12   -4.45 t -0.10 | HOLDS
+cond_trend_vixlow            | PASS → PASS |  1681  +5.59 t +3.78 →  1773  +4.87 t +3.04 |  162  +25.55 →  246  +14.66 |   72  -11.27 t -0.65 | HOLDS
+cond_trend_vts               | FAIL → FAIL |   144  -1.75 t -0.22 →   148  -3.02 t -0.39 |   25  +23.19 →   29  +20.71 |    4   +5.19 t +0.06 | HOLDS
+cond_trend_vvix              | FAIL → FAIL |   816  +9.35 t +2.99 →   835  +9.34 t +2.98 |  105  +20.24 →  125  +18.24 |   20   +7.72 t +0.22 | HOLDS
+cpi_fade                     | FAIL → FAIL |    87 -10.82 t -0.95 →    92 -10.06 t -0.85 |   14  -20.74 →   21  -15.73 |    6  +79.67 t +2.18 | HOLDS
+cta_cross_0930               | FAIL → FAIL |   174  -1.11 t -0.15 →   184  -4.99 t -0.65 |   26   +1.68 →   49  -29.39 |   17  -96.90 t -2.99 | CHANGED (2025-26 sign)
+cta_cross_1800               | FAIL → FAIL |   214  +7.37 t +0.90 →   234  -1.95 t -0.21 |   26  +59.09 →   49  +15.33 |   17  -86.76 t -1.97 | HOLDS
+daily_1005                   | FAIL → FAIL |  1674  +4.82 t +2.15 →  1717  +3.70 t +1.66 |  273   +1.42 →  397   -2.62 |  108  -15.01 t -0.98 | CHANGED (2025-26 sign)
+data_drift                   | FAIL → FAIL |   301  +0.93 t +0.49 →   302  +0.84 t +0.44 |   32   -4.48 →   45   -3.97 |   11  -10.86 t -0.72 | HOLDS
+dir_breakout                 | PASS → PASS |   620  +5.31 t +1.71 →   661  +6.64 t +2.07 |   89  +19.26 →  130  +17.33 |   34   +9.58 t +0.33 | HOLDS
+dir_breakout__tape_trend     | PASS → PASS |   633  +5.00 t +1.75 →   667  +4.86 t +1.65 |   68  +33.97 →  102  +29.55 |   27  +27.28 t +0.84 | HOLDS
+dir_ema14                    | PASS → PASS |   707  +7.33 t +2.33 →   761  +6.56 t +2.02 |  112  +17.80 →  166  +10.86 |   46  -10.37 t -0.45 | HOLDS
+dir_ema_pb                   | PASS → PASS |   507  +8.38 t +2.13 →   559  +7.92 t +1.95 |  106  +22.64 →  158  +17.35 |   45   +2.98 t +0.13 | HOLDS
+dir_fib38                    | FAIL → FAIL |   425  -1.14 t -0.36 →   468  -1.23 t -0.36 |   78  +13.54 →  121  +11.83 |   37   +5.60 t +0.22 | HOLDS
+dir_market                   | PASS → PASS |   862  +5.55 t +2.09 →   906  +5.24 t +1.91 |  112   +7.53 →  167   +5.29 |   47   -3.88 t -0.15 | HOLDS
+dir_market__tape_trend       | FAIL → FAIL |   706  +2.38 t +0.87 →   734  +3.11 t +1.10 |   81  +27.08 →  109  +25.55 |   23   +5.82 t +0.15 | HOLDS
+dir_market_hw                | FAIL → FAIL |   851  -0.32 t -0.18 →   906  -0.90 t -0.46 |  112   +4.49 →  167   -0.31 |   47  -15.82 t -0.80 | CHANGED (2025-26 sign)
+dir_or_retest                | FAIL → FAIL |   495  +6.40 t +1.85 →   537  +8.24 t +2.17 |   78  +19.78 →  120  +20.69 |   37  +26.29 t +0.89 | HOLDS
+dir_trend60                  | PASS → PASS |   870  +7.21 t +2.89 →   915  +7.60 t +2.92 |  105  +29.62 →  150  +27.57 |   38  +19.34 t +0.71 | HOLDS
+dir_vwap_pb                  | FAIL → FAIL |   446  +3.91 t +1.05 →   491  +4.44 t +1.11 |   90   +2.31 →  135   +6.23 |   38  +10.62 t +0.39 | HOLDS
+dp_base                      | PASS → FAIL |  1781  +4.76 t +3.15 →  1872  +4.18 t +2.68 |  203  +14.19 →  299   +7.83 |   83  -10.49 t -0.78 | CHANGED (controls)
+dp_phase                     | FAIL → FAIL |   522  +5.10 t +1.90 →   556  +5.13 t +1.79 |   55  +43.24 →   89  +28.87 |   30   +1.44 t +0.06 | HOLDS
+dp_phase_not                 | FAIL → FAIL |   584  +0.55 t +0.26 →   580  +1.04 t +0.50 |   61   -8.38 →   91  -16.50 |   25  -48.12 t -2.71 | HOLDS
+dpa_10                       | FAIL → FAIL |   435  -0.06 t -0.02 →   483  +1.79 t +0.52 |   91   +5.60 →  139  +10.06 |   42  +26.73 t +1.37 | HOLDS
+dpa_20                       | FAIL → FAIL |   485  +1.33 t +0.41 →   542  +2.93 t +0.86 |   87   +2.36 →  139   +9.81 |   42  +23.52 t +1.21 | HOLDS
+dpa_5                        | FAIL → FAIL |   353  -2.61 t -0.86 →   395  +1.80 t +0.52 |   90  +12.35 →  132  +20.77 |   35  +42.14 t +1.88 | HOLDS
+dpf10_notstraight_confirm    | PASS → PASS |   158 +31.79 t +4.01 →   163 +24.03 t +3.04 |   39  +38.96 →   52  +14.58 |   12  -74.96 t -2.42 | HOLDS
+dpf10_notstraight_confirm_hw | PASS → PASS |   160 +19.84 t +3.73 →   165 +14.00 t +2.50 |   39  +28.36 →   52  +10.11 |   12  -54.09 t -1.89 | HOLDS
+dpf10_straight_compl         | FAIL → FAIL |    24 +10.11 t +0.61 →    24 +10.11 t +0.61 |   10  -31.26 →   17  -10.02 |    6  +37.26 t +0.79 | HOLDS
+ema9_vwap_first_1000         | FAIL → FAIL |  2289  +2.57 t +1.72 →  2401  +2.50 t +1.63 |  275   +9.82 →  387   +6.12 |   99  -11.99 t -0.77 | HOLDS
+ema9_vwap_first_1100         | PASS → PASS |  2480  +2.18 t +1.55 →  2610  +2.31 t +1.60 |  293   +9.24 →  423  +10.48 |  115   +0.18 t +0.02 | HOLDS
+ema_asia                     | FAIL → FAIL |   748  +0.88 t +0.65 →   791  -0.65 t -0.50 |  273   +1.86 →  397   +0.12 |  108   -9.92 t -2.07 | HOLDS
+ema_cross_5m                 | FAIL → FAIL |  2995  -1.57 t -1.58 →  3255  -1.82 t -1.86 |  277   +2.91 →  405   -1.35 |  115   -9.14 t -0.89 | CHANGED (2025-26 sign)
+ema_cross_vwap               | PASS → PASS |   963  +6.56 t +2.45 →  1060  +5.80 t +2.15 |  212  +13.70 →  306   +8.86 |   86   -1.92 t -0.13 | HOLDS
+ema_cross_vwap__tape_trend   | FAIL → FAIL |  1207  +3.35 t +1.88 →  1259  +2.27 t +1.25 |  130  +19.71 →  192  +13.30 |   54   -2.86 t -0.14 | HOLDS
+ema_ldn                      | FAIL → FAIL |   310  -4.46 t -2.90 →   378  -3.55 t -2.05 |  273   -1.93 →  397   +0.47 |  108   +4.26 t +0.84 | CHANGED (2025-26 sign)
+ema_ny                       | FAIL → FAIL |  1207  +2.39 t +1.32 →  1272  +1.55 t +0.87 |  273  +10.31 →  397   +2.43 |  108  -17.70 t -1.51 | HOLDS
+ema_pullback_60              | FAIL → FAIL |  4010  +1.14 t +1.19 →  4297  +1.37 t +1.39 |  674   +2.32 →  980   +4.34 |  270  +10.34 t +1.38 | HOLDS
+ema_pullback_htf             | FAIL → FAIL |  1682  +2.27 t +1.21 →  1816  +2.53 t +1.33 |  305   +8.34 →  439   +5.54 |  119   +2.31 t +0.19 | HOLDS
+eqbox_break_of               | FAIL → FAIL |   322  +5.52 t +1.11 →   322  +5.52 t +1.11 |  192   +6.57 →  199   +5.32 |    0    +nan t  +nan | HOLDS
+eqbox_break_price            | FAIL → FAIL |  1536  +1.06 t +0.60 →  1539  +0.62 t +0.35 |  254   +2.50 →  362   -7.60 |   99  -32.09 t -2.63 | CHANGED (screen)
+eqbox_sweep_of               | FAIL → FAIL |    91 -11.89 t -1.89 →    91 -11.89 t -1.89 |   94   -4.33 →   96   -3.71 |    0    +nan t  +nan | HOLDS
+eqbox_sweep_price            | FAIL → FAIL |   426  -5.00 t -2.11 →   519  -2.63 t -1.01 |  240   -3.26 →  341   +1.68 |   89   +8.60 t +0.86 | CHANGED (2025-26 sign)
+etf_base                     | FAIL → FAIL |   899  +5.74 t +2.11 →   938  +4.50 t +1.58 |  108  +15.79 →  157   +7.67 |   41  -25.67 t -0.99 | HOLDS
+etf_brk_15                   | FAIL → FAIL |   631  +6.25 t +1.92 →   670  +5.17 t +1.51 |   87  +22.51 →  126  +11.76 |   33  -22.99 t -0.77 | HOLDS
+etf_brk_1                    | FAIL → FAIL |   788  +6.07 t +2.02 →   837  +6.65 t +2.10 |  108  +20.18 →  157  +18.87 |   41   -4.03 t -0.15 | HOLDS
+etf_brk_5                    | FAIL → FAIL |   679  +4.73 t +1.61 →   723  +5.26 t +1.67 |  102  +22.05 →  146  +19.46 |   37   -0.29 t -0.01 | HOLDS
+etf_pb_15                    | FAIL → FAIL |   130  +7.32 t +1.19 →   135  +5.60 t +0.89 |   19  +25.51 →   24  +12.00 |    4  -21.66 t -0.30 | HOLDS
+etf_pb_1                     | FAIL → FAIL |   706  +4.10 t +1.26 →   755  +3.63 t +1.06 |  107  +16.12 →  156  +10.06 |   41  -15.98 t -0.58 | HOLDS
+etf_pb_5                     | FAIL → FAIL |   392  +2.96 t +0.84 →   421  +5.31 t +1.32 |   65  +10.91 →   94  +18.98 |   24  +34.77 t +0.89 | HOLDS
+eu_close_cont                | PASS → PASS |  1044  +8.22 t +3.21 →  1092  +8.03 t +3.00 |  166  +36.17 →  237  +21.49 |   62  -12.26 t -0.62 | HOLDS
+eu_close_cont_vf             | PASS → PASS |   307 +15.69 t +2.92 →   327 +16.06 t +2.86 |   24  +84.30 →   44  +55.86 |   16  +15.74 t +0.32 | HOLDS
+eu_close_cont_vr             | FAIL → FAIL |   358  +0.30 t +0.07 →   371  -0.46 t -0.11 |   51  +56.75 →   64  +40.68 |   12  -16.07 t -0.54 | HOLDS
+exhaustion_fade              | FAIL → FAIL |   127  +3.13 t +0.61 →   139  +2.36 t +0.46 |   15   +9.99 →   19  +11.86 |    3  +53.37 t +0.61 | HOLDS
+exhaustion_fade__tape_rev    | FAIL → FAIL |   115  +0.01 t +0.00 →   123  -4.07 t -0.82 |   19  +39.93 →   25  +26.22 |    5  +46.07 t +0.75 | HOLDS
+fc2_any2                     | FAIL → FAIL |   504  +0.88 t +0.32 →   533  +0.59 t +0.22 |   98   +4.32 →  128   +3.22 |   24   -3.18 t -0.17 | HOLDS
+fc2_any3                     | FAIL → FAIL |   378  +3.67 t +1.39 →   394  +3.75 t +1.40 |   59  +10.28 →   76  +11.80 |   13   +8.69 t +0.30 | HOLDS
+fc2_base                     | FAIL → FAIL |   491  +1.78 t +0.63 →   525  +1.37 t +0.49 |  112   +3.09 →  144   +2.12 |   26   -4.07 t -0.22 | HOLDS
+fc2_early                    | FAIL → FAIL |   266  -5.49 t -1.55 →   284  -6.50 t -1.81 |   58   -7.77 →   76   -8.39 |   15  -22.12 t -0.78 | HOLDS
+fc2_ema                      | FAIL → FAIL |   491  +1.78 t +0.63 →   525  +1.37 t +0.49 |  112   +3.09 →  144   +2.12 |   26   -4.07 t -0.22 | HOLDS
+fc2_first                    | FAIL → FAIL |   520  +0.93 t +0.35 →   548  +0.33 t +0.13 |   99   +5.58 →  128   +2.89 |   24   -8.88 t -0.47 | HOLDS
+fc2_gap                      | FAIL → FAIL |   277  +0.53 t +0.19 →   290  +2.44 t +0.83 |   44   -6.27 →   60   +3.37 |   14  +22.29 t +0.90 | CHANGED (walk_forward, robustness)
+fc2_level                    | FAIL → FAIL |   135  +3.15 t +0.59 →   143  +3.60 t +0.66 |   30  +15.80 →   38  +14.85 |    6  +13.21 t +0.28 | HOLDS
+fc2_slope                    | FAIL → FAIL |   439  +3.56 t +1.15 →   461  +3.09 t +0.99 |   79   +3.28 →  102   +2.73 |   18   -4.14 t -0.17 | HOLDS
+fc2_vixfall                  | FAIL → PASS |   224  +5.66 t +1.82 →   235  +6.97 t +2.18 |   28  +28.34 →   38  +24.85 |    7   +1.82 t +0.05 | CHANGED (controls)
+fc3_any2                     | FAIL → PASS |   524  +5.37 t +2.23 →   561  +6.92 t +2.56 |   72  +13.44 →  108  +13.29 |   31  +14.19 t +0.80 | CHANGED (robustness)
+fc3_any3                     | PASS → PASS |   378  +8.27 t +2.60 →   399  +8.04 t +2.54 |   49  +19.90 →   72  +21.33 |   18  +29.61 t +1.19 | HOLDS
+fc3_base                     | FAIL → PASS |   600  +4.69 t +2.11 →   639  +6.52 t +2.62 |   86  +12.90 →  123  +13.77 |   32  +17.41 t +1.00 | CHANGED (controls, robustness)
+fc3_early                    | PASS → PASS |   278  +8.60 t +2.44 →   278  +8.60 t +2.44 |   33  +18.11 →   45  +15.96 |   10  -16.12 t -0.36 | HOLDS
+fc3_ema                      | FAIL → PASS |   600  +4.69 t +2.11 →   639  +6.52 t +2.62 |   86  +12.90 →  123  +13.77 |   32  +17.41 t +1.00 | CHANGED (controls, robustness)
+fc3_first                    | FAIL → PASS |   496  +5.48 t +2.16 →   532  +6.67 t +2.39 |   80  +14.42 →  114  +13.59 |   29  +12.71 t +0.67 | CHANGED (robustness)
+fc3_gap                      | FAIL → PASS |   283  +7.42 t +2.13 →   309  +7.20 t +2.11 |   40  +21.44 →   63  +19.83 |   20  +21.41 t +1.22 | CHANGED (controls)
+fc3_level                    | FAIL → PASS |   140 +10.52 t +1.72 →   148 +12.42 t +2.06 |   23  +27.96 →   31  +32.56 |    4  +64.81 t +1.80 | CHANGED (controls)
+fc3_slope                    | FAIL → FAIL |   434  +5.81 t +2.05 →   444  +5.23 t +1.85 |   56  +18.88 →   79  +12.66 |   18   -4.74 t -0.18 | HOLDS
+fc3_vixfall                  | PASS → PASS |   187 +12.03 t +2.35 →   203 +13.87 t +2.68 |   27  +30.05 →   43  +32.05 |   14  +20.36 t +0.71 | HOLDS
+fc5_any2                     | PASS → PASS |   490  +8.52 t +3.12 →   516  +8.51 t +2.97 |   52  +12.37 →   79   +9.00 |   22  -12.92 t -0.54 | HOLDS
+fc5_any3                     | PASS → PASS |   323 +14.15 t +4.09 →   339 +15.19 t +4.14 |   36  +14.63 →   52  +22.60 |   14  +35.62 t +1.00 | HOLDS
+fc5_base                     | PASS → PASS |   524  +7.56 t +2.92 →   548  +7.19 t +2.68 |   60   +9.44 →   89  +10.07 |   24   -3.81 t -0.15 | HOLDS
+fc5_early                    | PASS → PASS |   211  +9.39 t +2.05 →   223 +10.25 t +2.08 |   23  +26.66 →   35  +26.21 |    9  -10.33 t -0.19 | HOLDS
+fc5_ema                      | PASS → PASS |   524  +7.56 t +2.92 →   548  +7.19 t +2.68 |   60   +9.44 →   89  +10.07 |   24   -3.81 t -0.15 | HOLDS
+fc5_first                    | PASS → PASS |   506  +8.12 t +3.07 →   529  +7.60 t +2.77 |   58  +11.41 →   86  +10.76 |   23   -6.87 t -0.26 | HOLDS
+fc5_gap                      | PASS → PASS |   243 +13.00 t +3.33 →   258 +13.74 t +3.28 |   33  +11.61 →   48  +16.07 |   13  +18.35 t +0.48 | HOLDS
+fc5_level                    | PASS → PASS |   178 +12.75 t +2.83 →   185 +12.64 t +2.78 |   19  +28.95 →   26  +23.86 |    6  +22.17 t +0.49 | HOLDS
+fc5_slope                    | PASS → PASS |   379 +10.87 t +3.27 →   397 +10.68 t +3.05 |   36  +29.45 →   54  +18.70 |   15  -15.00 t -0.45 | HOLDS
+fc5_vixfall                  | PASS → PASS |   171 +16.28 t +3.39 →   181 +18.68 t +3.72 |   12  +35.21 →   22  +41.55 |    8  +25.09 t +0.64 | HOLDS
+flag1m_gx                    | FAIL → FAIL |   158  -3.26 t -1.01 →   164  -4.03 t -1.24 |   14   -3.16 →   22   -2.48 |    6   -6.88 t -0.30 | HOLDS
+flag1m_ny                    | FAIL → FAIL |   734  +1.53 t +1.10 →   765  +1.34 t +0.96 |  103   -6.33 →  143   -1.88 |   33  +13.72 t +0.86 | HOLDS
+flag5_trend                  | PASS → PASS |   524  +7.56 t +2.92 →   548  +7.19 t +2.68 |   60   +9.44 →   89  +10.07 |   24   -3.81 t -0.15 | HOLDS
+flag5_trend_hw               | PASS → PASS |   514  +4.97 t +2.29 →   545  +4.58 t +2.11 |   48  +12.76 →   73   +3.53 |   21  -26.73 t -1.24 | HOLDS
+fomc_fade                    | FAIL → FAIL |    29 +13.14 t +0.48 →    29 +13.14 t +0.48 |    5   +5.36 →    2  -27.91 |    1 -182.56 t  +nan | CHANGED (2025-26 sign)
+fomc_predrift                | FAIL → FAIL |    52  -1.70 t -0.22 →    52  -1.70 t -0.22 |   10  -36.67 →   14  -39.91 |    4  -48.00 t -0.82 | HOLDS
+fomc_rev                     | FAIL → FAIL |    67 -12.56 t -1.26 →    71  -7.30 t -0.59 |   10   +3.35 →   14  +25.48 |    4  +80.81 t +0.52 | HOLDS
+fomc_rev_not                 | FAIL → FAIL |   440  -2.87 t -1.11 →   440  -2.87 t -1.11 |  303   -2.40 →  437   -3.94 |  118  -10.49 t -1.22 | HOLDS
+fr_gap                       | PASS → PASS |   243 +13.00 t +3.33 →   258 +13.74 t +3.28 |   33  +11.61 →   48  +16.07 |   13  +18.35 t +0.48 | HOLDS
+fr_gap_not                   | PASS → FAIL |   240  +7.25 t +1.89 →   249  +5.98 t +1.51 |   15  +39.42 →   25  +16.79 |    8  -47.69 t -1.24 | CHANGED (controls)
+fr_lvl                       | PASS → PASS |   178 +12.75 t +2.83 →   185 +12.64 t +2.78 |   19  +28.95 →   26  +23.86 |    6  +22.17 t +0.49 | HOLDS
+fr_lvl_not                   | FAIL → FAIL |   350  +5.69 t +1.88 →   354  +6.13 t +2.04 |   43   -2.10 →   67   +0.81 |   20  -15.69 t -0.56 | CHANGED (2025-26 sign)
+fr_lvl_vwd                   | PASS → PASS |   136 +15.15 t +2.73 →   142 +15.07 t +2.68 |   12  +59.50 →   18  +44.07 |    5  +28.40 t +0.52 | HOLDS
+fr_lvl_vwd_not               | FAIL → FAIL |   405  +4.79 t +1.71 →   414  +4.80 t +1.70 |   49   -0.64 →   74   +1.41 |   21  -15.37 t -0.58 | CHANGED (2025-26 sign)
+fr_rv                        | FAIL → FAIL |   202  +5.12 t +1.11 →   202  +5.12 t +1.11 |   20   +2.02 →   27   -8.48 |    5  -50.48 t -0.87 | CHANGED (2025-26 sign)
+fr_rv_not                    | PASS → PASS |   293  +9.70 t +3.24 →   314 +10.45 t +3.17 |   40  +17.21 →   62  +19.25 |   19   +5.70 t +0.21 | HOLDS
+fr_sma                       | PASS → PASS |   289  +7.64 t +2.83 →   312  +7.44 t +2.41 |   37   -0.44 →   60   +0.18 |   17   +8.04 t +0.28 | CHANGED (2025-26 sign)
+fr_sma_not                   | FAIL → FAIL |   194 +13.95 t +2.60 →   200 +12.54 t +2.35 |   14  +49.44 →   19  +24.76 |    6  -61.15 t -1.26 | HOLDS
+fr_vix                       | FAIL → FAIL |   132  +8.71 t +1.24 →   137  +7.78 t +1.13 |   12   +5.78 →   17   -0.78 |    5  -16.52 t -0.38 | CHANGED (2025-26 sign)
+fr_vix_not                   | PASS → PASS |   336  +7.49 t +2.79 →   360  +7.99 t +2.64 |   43  +16.18 →   67  +15.78 |   19   -1.82 t -0.06 | HOLDS
+fr_vwd                       | PASS → PASS |   379 +10.87 t +3.27 →   397 +10.68 t +3.05 |   36  +29.45 →   54  +18.70 |   15  -15.00 t -0.45 | HOLDS
+fr_vwd_not                   | FAIL → FAIL |   141  +2.70 t +0.73 →   145  +3.97 t +1.01 |   26  -16.16 →   38   -5.41 |   10   +4.67 t +0.18 | HOLDS
+fri_pm_go                    | FAIL → FAIL |   131  +1.40 t +0.35 →   135  -0.89 t -0.22 |   29  -17.99 →   40   -7.28 |   10  +23.72 t +0.61 | HOLDS
+friday_derisk                | FAIL → FAIL |   303  -2.49 t -1.01 →   323  -1.49 t -0.58 |   23  +23.90 →   33  +26.92 |    9  +37.78 t +1.42 | HOLDS
+gap_breakout                 | PASS → PASS |  1413  +6.51 t +3.13 →  1434  +6.35 t +3.05 |  160   +1.37 →  236   -2.84 |   68   -9.23 t -0.49 | CHANGED (2025-26 sign)
+gap_breakout_hw              | FAIL → FAIL |  1048  +1.92 t +0.93 →  1058  +1.79 t +0.87 |  160   +0.52 →  236   -3.34 |   68   -5.93 t -0.37 | CHANGED (2025-26 sign)
+gap_breakout_pr              | PASS → PASS |  1397  +6.73 t +3.24 →  1417  +6.59 t +3.16 |  157   +0.27 →  230   -3.00 |   66   -4.17 t -0.22 | CHANGED (2025-26 sign)
+gap_ema_pb                   | FAIL → FAIL |  1270  -0.38 t -0.21 →  1335  -1.62 t -0.81 |  225   +8.47 →  330   +3.51 |   92   -5.64 t -0.32 | HOLDS
+gap_fade_m1                  | FAIL → FAIL |   376  +1.01 t +0.55 →   386  +0.58 t +0.31 |   70   -2.11 →   94   -2.42 |   23   -0.72 t -0.05 | HOLDS
+gap_fade_m2                  | FAIL → FAIL |   385  +2.77 t +1.20 →   388  +2.76 t +1.18 |   70   -7.91 →   94   -4.18 |   23   +4.34 t +0.28 | HOLDS
+gap_fade_open                | FAIL → FAIL |  1513  +2.00 t +0.96 →  1567  +1.91 t +0.85 |   81  +47.09 →  130  +30.47 |   41   -7.20 t -0.20 | HOLDS
+gap_fade_open__tape_rev      | FAIL → FAIL |   994  +2.32 t +0.79 →  1025  +1.60 t +0.53 |  101  +19.68 →  165  +15.55 |   46  +17.55 t +0.59 | HOLDS
+gap_fail                     | FAIL → FAIL |   252  +0.23 t +0.06 →   266  -4.33 t -0.97 |   33  +20.62 →   48  +10.13 |   15  -12.95 t -0.53 | HOLDS
+gap_fib38                    | FAIL → FAIL |  1097  -0.07 t -0.03 →  1175  +0.20 t +0.09 |  164  +10.18 →  242   +9.80 |   68  +23.91 t +1.20 | HOLDS
+gap_go_early                 | FAIL → FAIL |   418  +3.22 t +1.44 →   456  +3.26 t +1.21 |   33  +12.66 →   93  +12.65 |   34  +18.64 t +1.33 | HOLDS
+gap_market                   | FAIL → FAIL |  1404  +1.94 t +0.96 →  1479  +1.31 t +0.61 |  229   +3.32 →  334   +2.36 |   92   +2.72 t +0.15 | HOLDS
+gap_or_retest                | PASS → PASS |  1356  +8.67 t +4.05 →  1436  +8.23 t +3.82 |  146   +9.18 →  216   +4.29 |   63   -4.24 t -0.22 | HOLDS
+gap_or_retest__tape_trend    | PASS → PASS |  1043  +5.96 t +2.66 →  1087  +5.85 t +2.53 |  101  +19.19 →  145  +16.31 |   40  +17.56 t +0.72 | HOLDS
+gap_or_retest_eff            | PASS → PASS |   762 +13.51 t +4.63 →   801 +11.44 t +3.79 |   76  +34.49 →  115  +15.64 |   34  -26.40 t -0.96 | HOLDS
+gap_or_retest_eff_not        | FAIL → FAIL |   677  +5.39 t +1.67 →   730  +6.11 t +1.89 |  100  -10.18 →  148   -3.64 |   43  +16.41 t +0.74 | HOLDS
+gap_or_retest_pd             | FAIL → FAIL |   127  -2.09 t -0.35 →   130  -3.23 t -0.55 |   27  -17.59 →   44  -16.19 |   14   +0.28 t +0.01 | HOLDS
+gap_or_retest_pd_compl       | PASS → PASS |  1326  +8.65 t +3.96 →  1406  +8.36 t +3.81 |  145   +9.80 →  215   +6.13 |   63   +0.69 t +0.04 | HOLDS
+gap_or_retest_pr             | PASS → PASS |  1310  +9.27 t +4.25 →  1387  +8.89 t +4.05 |  143   +8.35 →  210   +4.47 |   61   +1.39 t +0.07 | HOLDS
+gap_trend60                  | PASS → FAIL |  1749  +2.84 t +1.54 →  1815  +1.74 t +0.92 |  211   +1.94 →  310   -2.31 |   87  -13.60 t -0.84 | CHANGED (controls, robustness)
+gap_vwap_pb                  | FAIL → FAIL |  1640  +2.35 t +1.25 →  1674  +1.38 t +0.73 |  222   +8.08 →  326   +0.89 |   91  -10.67 t -0.75 | HOLDS
+gor_early                    | PASS → PASS |  1154  +7.82 t +3.30 →  1194  +7.66 t +3.21 |  126   +6.52 →  184   +0.25 |   51  -12.31 t -0.57 | HOLDS
+gor_event                    | FAIL → FAIL |   208  +3.95 t +0.73 →   219  +5.03 t +0.90 |   23   +7.23 →   35  +29.50 |   11  +89.34 t +2.02 | HOLDS
+gor_flow                     | PASS → PASS |   217 +14.82 t +1.91 →   217 +14.82 t +1.91 |  113  +11.36 →  117  +10.00 |    0    +nan t  +nan | HOLDS
+gor_flow_twin                | FAIL → FAIL |   256 +12.74 t +1.72 →   256 +12.74 t +1.72 |  144   +9.28 →  151   +7.88 |    0    +nan t  +nan | HOLDS
+gor_gap                      | PASS → PASS |  1402  +7.47 t +3.51 →  1473  +7.04 t +3.28 |  164   +6.61 →  241   +2.61 |   69   -7.56 t -0.42 | HOLDS
+gor_gap_hw                   | PASS → PASS |  1306  +3.68 t +2.12 →  1359  +3.45 t +1.97 |  109   +7.90 →  165   +4.48 |   50   +2.35 t +0.13 | HOLDS
+gor_hw                       | PASS → PASS |  1139  +4.80 t +2.49 →  1184  +4.99 t +2.59 |  146  +10.17 →  216   +2.58 |   63   -9.11 t -0.56 | HOLDS
+gor_late                     | PASS → PASS |   549  +6.92 t +2.18 →   590  +7.19 t +2.22 |   75  +25.41 →  116  +21.80 |   36  +32.23 t +1.42 | HOLDS
+gor_noevent                  | PASS → PASS |  1082  +9.02 t +3.75 →  1140  +8.17 t +3.38 |  123   +9.54 →  181   -0.59 |   52  -24.04 t -1.20 | CHANGED (2025-26 sign)
+gor_or30                     | PASS → PASS |  1166  +8.77 t +3.93 →  1229  +8.46 t +3.76 |  129   +5.41 →  192   +4.64 |   56   +4.40 t +0.22 | HOLDS
+gor_or5                      | PASS → PASS |  1536  +6.11 t +3.06 →  1542  +5.91 t +2.96 |  167   +0.81 →  246   -2.61 |   71   -7.26 t -0.39 | CHANGED (2025-26 sign)
+gor_wide                     | FAIL → PASS |  1015  +1.82 t +0.92 →  1059  +1.33 t +0.65 |  146  +10.15 →  216   +4.72 |   63   -2.43 t -0.15 | CHANGED (prop_fit)
+grid_cascade                 | PASS → PASS |  2694  +4.36 t +2.93 →  2815  +3.91 t +2.47 |  273  +17.98 →  399  +13.70 |  112   +3.65 t +0.22 | HOLDS
+grid_weak_day_1200           | FAIL → FAIL |   849  +1.16 t +0.40 →   856  +2.07 t +0.72 |   49  +60.44 →   60  +54.17 |   10  +23.90 t +0.70 | HOLDS
+grid_weak_day_1400           | FAIL → FAIL |   852  +1.42 t +0.35 →   868  +2.40 t +0.60 |   49  +84.66 →   60  +76.31 |   10  +40.35 t +0.45 | HOLDS
+grid_weak_day_1555           | PASS → PASS |   880  +6.54 t +1.51 →   901  +7.48 t +1.73 |   49 +110.51 →   60 +100.79 |   10  +49.20 t +0.40 | HOLDS
+gx_ema_follow                | FAIL → FAIL |  2633  +0.82 t +0.53 →  2895  +1.53 t +0.95 |  654   +6.12 →  870   +8.12 |  254   +8.34 t +0.90 | HOLDS
+gx_ema_run1                  | FAIL → FAIL |  2088  +0.81 t +0.48 →  2227  +0.91 t +0.51 |  313   +9.49 →  452   +7.32 |  123   +2.67 t +0.18 | HOLDS
+gx_ema_run                   | FAIL → FAIL |  3059  +1.02 t +0.75 →  3299  +1.85 t +1.27 |  696   +2.92 → 1051   +3.96 |  315   +4.07 t +0.62 | HOLDS
+gx_orb15_break               | FAIL → FAIL |   352  -0.79 t -0.42 →   473  -0.81 t -0.45 |  284   +1.65 →  405   +1.04 |  107   -0.30 t -0.06 | HOLDS
+gx_orb15_sweep               | FAIL → FAIL |   751  -1.66 t -2.29 →   751  -1.66 t -2.29 |  247   -1.62 →  349   -0.59 |   91   +3.05 t +0.62 | HOLDS
+gx_orb5_break                | FAIL → FAIL |   647  -0.18 t -0.13 →   740  -0.05 t -0.04 |  299   +1.53 →  433   +1.30 |  118   +0.31 t +0.08 | HOLDS
+half_hour_last               | FAIL → FAIL |   527  -0.89 t -0.52 →   608  -1.35 t -0.78 |  273   -4.08 →  397   -0.93 |  108   +8.71 t +1.53 | HOLDS
+highvix_vwap_fade            | FAIL → FAIL |   333  -5.32 t -1.47 →   341  -5.26 t -1.48 |    9  +15.13 →   12  -10.52 |    3  -87.45 t -71.51 | CHANGED (2025-26 sign)
+hw_fade_band_rr033_s1        | FAIL → FAIL |   529  -1.54 t -1.30 →   529  -1.54 t -1.30 |  626   -1.55 →  902   -1.00 |  246   +0.27 t +0.11 | HOLDS
+hw_fade_band_rr033_s2        | FAIL → FAIL |   659  -2.41 t -1.75 →   814  -3.94 t -1.89 |  619   -1.39 →  894   -1.18 |  245   -1.52 t -0.32 | HOLDS
+hw_fade_band_rr05_s1         | FAIL → FAIL |   203  -3.72 t -1.34 →   203  -3.72 t -1.34 |  626   -1.77 →  902   -1.10 |  246   +0.58 t +0.20 | HOLDS
+hw_fade_band_rr05_s2         | FAIL → FAIL |   389  -7.86 t -1.80 →   665  -2.43 t -0.59 |  610   -3.59 →  883   -3.26 |  243   -4.59 t -0.79 | HOLDS
+hw_fade_band_rr075_s1        | FAIL → FAIL |   485  -5.40 t -2.57 →   493  -5.18 t -2.41 |  625   -3.14 →  901   -3.34 |  246   -5.18 t -1.44 | HOLDS
+hw_fade_band_rr075_s2        | FAIL → FAIL |   484  -5.92 t -2.42 →   573  -6.04 t -2.28 |  587   -3.64 →  856   -0.53 |  239   +5.68 t +0.82 | HOLDS
+hw_fade_band_rr1_s1          | FAIL → FAIL |   194  -5.98 t -1.67 →   194  -5.98 t -1.67 |  624   -4.25 →  900   -4.71 |  246   -7.96 t -1.95 | HOLDS
+hw_fade_band_rr1_s2          | FAIL → FAIL |   571  -3.52 t -1.54 →   571  -3.52 t -1.54 |  570   -2.26 →  826   -0.88 |  229   +0.07 t +0.01 | HOLDS
+hw_fade_pd_rr033_s1          | FAIL → FAIL |  1380  +0.02 t +0.03 →  1474  -0.45 t -0.51 |  329   +1.17 →  470   +0.84 |  131   +1.99 t +0.38 | HOLDS
+hw_fade_pd_rr033_s2          | FAIL → FAIL |  1397  +0.33 t +0.28 →  1488  -0.34 t -0.28 |  325   +2.19 →  461   +1.75 |  126   +2.49 t +0.39 | HOLDS
+hw_fade_pd_rr05_s1           | FAIL → FAIL |  1202  -0.22 t -0.21 →  1251  -1.05 t -0.97 |  315   +1.96 →  452   +0.44 |  127   -1.86 t -0.28 | HOLDS
+hw_fade_pd_rr05_s2           | FAIL → FAIL |  1235  -0.46 t -0.34 →  1235  -0.46 t -0.34 |  300   -1.66 →  429   -2.47 |  119   -2.34 t -0.28 | HOLDS
+hw_fade_pd_rr075_s1          | FAIL → FAIL |  1089  -1.03 t -0.83 →  1089  -1.03 t -0.83 |  329   -0.67 →  470   -1.35 |  131   -1.98 t -0.40 | HOLDS
+hw_fade_pd_rr075_s2          | FAIL → FAIL |   916  -1.36 t -0.76 →   916  -1.36 t -0.76 |  272   -3.94 →  391   -5.54 |  109   -8.32 t -0.78 | HOLDS
+hw_fade_pd_rr1_s1            | FAIL → FAIL |  1143  -1.21 t -0.93 →  1143  -1.21 t -0.93 |  320   -2.21 →  458   -2.89 |  128   -3.24 t -0.56 | HOLDS
+hw_fade_pd_rr1_s2            | FAIL → FAIL |   865  -1.24 t -0.60 →   865  -1.24 t -0.60 |  255   -5.78 →  367  -10.84 |  102  -21.74 t -1.79 | HOLDS
+hw_flag5_trend_rr033_s1      | FAIL → FAIL |   366  +0.41 t +0.22 →   377  -0.46 t -0.26 |   67   +4.18 →  102   -1.59 |   28  -15.53 t -1.25 | CHANGED (robustness)
+hw_flag5_trend_rr033_s2      | PASS → PASS |   515  +2.74 t +1.34 →   547  +3.51 t +1.68 |   63   +9.56 →   95  +11.66 |   26  +12.44 t +0.78 | HOLDS
+hw_flag5_trend_rr05_s1       | FAIL → FAIL |   427  +0.47 t +0.26 →   447  -0.63 t -0.32 |   64   +3.95 →   97   -1.08 |   26  -16.94 t -1.17 | CHANGED (2025-26 sign)
+hw_flag5_trend_rr05_s2       | PASS → PASS |   538  +7.13 t +2.85 →   563  +6.56 t +2.50 |   48  +12.08 →   92   +4.55 |   24   -8.10 t -0.32 | HOLDS
+hw_flag5_trend_rr075_s1      | PASS → PASS |   467  +4.65 t +2.21 →   498  +4.42 t +2.04 |   63   +9.66 →   94   +6.79 |   26   -5.04 t -0.30 | HOLDS
+hw_flag5_trend_rr075_s2      | PASS → PASS |   575 +10.32 t +3.81 →   595  +9.73 t +3.45 |   60   +5.41 →   89   +6.52 |   24   -4.02 t -0.15 | HOLDS
+hw_flag5_trend_rr1_s1        | PASS → FAIL |   487  +5.78 t +2.49 →   507  +4.21 t +1.75 |   48  +12.76 →   73   +3.53 |   21  -26.73 t -1.24 | CHANGED (controls)
+hw_flag5_trend_rr1_s2        | PASS → PASS |   546 +10.71 t +3.58 →   571 +10.74 t +3.43 |   60   +5.01 →   89   +9.48 |   24   +6.12 t +0.21 | HOLDS
+hw_gap_or_retest_rr033_s1    | FAIL → FAIL |   900  +0.50 t +0.41 →   900  +0.50 t +0.41 |  146   +0.08 →  216   -2.97 |   63   -9.63 t -0.90 | CHANGED (2025-26 sign)
+hw_gap_or_retest_rr033_s2    | FAIL → FAIL |   863  -0.73 t -0.29 →   877  -0.85 t -0.34 |  146   +4.14 →  216   +1.27 |   63   -2.67 t -0.15 | HOLDS
+hw_gap_or_retest_rr05_s1     | PASS → PASS |   990  +3.08 t +1.88 →  1035  +3.19 t +1.96 |  146   +5.79 →  216   +0.96 |   63   -8.34 t -0.66 | HOLDS
+hw_gap_or_retest_rr05_s2     | PASS → PASS |   875  +1.63 t +0.55 →   912  +1.86 t +0.62 |  146  +10.15 →  216   +4.72 |   63   -2.43 t -0.15 | HOLDS
+hw_gap_or_retest_rr075_s1    | PASS → PASS |  1005  +5.22 t +2.69 →  1042  +5.13 t +2.61 |  146  +12.02 →  216   +3.89 |   63  -11.29 t -0.76 | HOLDS
+hw_gap_or_retest_rr075_s1_pr | PASS → PASS |   999  +5.31 t +2.75 →  1030  +5.34 t +2.76 |  143  +10.87 →  210   +3.27 |   61   -9.73 t -0.66 | HOLDS
+hw_gap_or_retest_rr075_s2    | PASS → PASS |  1067  +7.01 t +2.44 →  1137  +6.20 t +2.14 |  146   -1.01 →  216   -2.66 |   63   -5.09 t -0.23 | HOLDS
+hw_gap_or_retest_rr1_s1      | PASS → PASS |  1116  +5.60 t +2.76 →  1161  +5.76 t +2.85 |  146  +10.17 →  216   +2.58 |   63   -9.11 t -0.56 | HOLDS
+hw_gap_or_retest_rr1_s1_pr   | PASS → PASS |  1066  +5.78 t +2.76 →  1109  +6.00 t +2.88 |  143   +8.71 →  210   +2.73 |   61   -3.63 t -0.22 | HOLDS
+hw_gap_or_retest_rr1_s2      | PASS → PASS |  1194  +7.26 t +2.51 →  1264  +6.52 t +2.21 |  146   +4.75 →  216   +3.46 |   63   +0.04 t +0.00 | HOLDS
+hw_orbx15_gap_rr033_s1       | FAIL → FAIL |   636  +0.42 t +0.24 →   655  -1.05 t -0.59 |  113  +10.04 →  175   +0.32 |   55  -16.18 t -1.23 | HOLDS
+hw_orbx15_gap_rr033_s2       | FAIL → FAIL |   825  +0.98 t +0.41 →   883  -0.64 t -0.25 |  113  +11.07 →  175   +2.81 |   55  -10.14 t -0.46 | HOLDS
+hw_orbx15_gap_rr05_s1        | FAIL → FAIL |   684  -0.13 t -0.07 →   703  -1.30 t -0.68 |  113  +11.22 →  206   -3.38 |   63  -11.14 t -1.15 | CHANGED (screen, prop_fit)
+hw_orbx15_gap_rr05_s2        | FAIL → FAIL |   845  +2.44 t +0.80 →   870  +0.50 t +0.16 |  113  +15.16 →  175   +4.61 |   55  -10.60 t -0.44 | HOLDS
+hw_orbx15_gap_rr075_s1       | FAIL → FAIL |   882  +2.44 t +1.17 →   928  +0.82 t +0.38 |  113  +14.30 →  175   +4.95 |   55   -6.83 t -0.38 | HOLDS
+hw_orbx15_gap_rr075_s2       | FAIL → FAIL |   990  +5.00 t +1.62 →  1050  +4.18 t +1.30 |  135  +11.63 →  175   +2.07 |   55   -0.74 t -0.03 | HOLDS
+hw_orbx15_gap_rr1_s1         | FAIL → FAIL |   975  +3.47 t +1.50 →  1020  +1.93 t +0.84 |  113  +21.20 →  175   +8.49 |   55   -6.47 t -0.34 | HOLDS
+hw_orbx15_gap_rr1_s2         | FAIL → FAIL |  1146  +5.71 t +1.91 →  1210  +5.01 t +1.61 |  135  +11.85 →  206   +7.24 |   63   -1.53 t -0.06 | HOLDS
+hw_pdm_gap_rr033_s1          | FAIL → FAIL |   485  +3.23 t +2.91 →   497  +3.69 t +3.32 |   53  +15.34 →   73  +12.30 |   18  +17.32 t +1.78 | HOLDS
+hw_pdm_gap_rr033_s2          | PASS → PASS |   480  +1.64 t +0.79 →   496  +3.00 t +1.43 |   54   +5.88 →   69   +5.91 |   13  +15.18 t +0.70 | HOLDS
+hw_pdm_gap_rr05_s1           | FAIL → PASS |   477  +1.82 t +1.20 →   497  +2.43 t +1.55 |   53  +15.46 →   69   +6.77 |   13   -3.70 t -0.18 | CHANGED (robustness)
+hw_pdm_gap_rr05_s2           | PASS → PASS |   456  +3.99 t +1.52 →   471  +3.23 t +1.19 |   51  +13.54 →   75   +6.65 |   21  -11.29 t -0.46 | HOLDS
+hw_pdm_gap_rr075_s1          | PASS → PASS |   492  +3.42 t +1.89 →   512  +3.93 t +2.09 |   53  +13.11 →   78  +14.81 |   18  +36.12 t +2.47 | HOLDS
+hw_pdm_gap_rr075_s2          | FAIL → FAIL |   463  +4.27 t +1.35 →   480  +2.06 t +0.64 |   53  +19.31 →   75  +17.09 |   21   +7.12 t +0.25 | HOLDS
+hw_pdm_gap_rr1_s1            | PASS → PASS |   473  +7.12 t +3.43 →   501  +7.19 t +3.37 |   53  +16.21 →   78  +11.94 |   18  +34.09 t +2.09 | HOLDS
+hw_pdm_gap_rr1_s2            | FAIL → PASS |   471  +6.28 t +1.80 →   494  +5.68 t +1.57 |   51  +22.82 →   75  +22.35 |   21  +15.25 t +0.48 | CHANGED (robustness)
+hw_pdm_mom_rr033_s1          | PASS → PASS |   361  +3.55 t +2.82 →   383  +2.65 t +1.84 |   56  +16.21 →   79   +9.87 |   20   -9.89 t -0.65 | HOLDS
+hw_pdm_mom_rr033_s2          | PASS → PASS |   393  +5.58 t +2.48 →   414  +3.13 t +1.21 |   56  +28.04 →   79  +14.83 |   20  -27.07 t -0.92 | HOLDS
+hw_pdm_mom_rr05_s1           | PASS → PASS |   400  +5.15 t +3.28 →   420  +3.95 t +2.31 |   56  +23.05 →   79  +15.05 |   20  -10.48 t -0.59 | HOLDS
+hw_pdm_mom_rr05_s2           | PASS → PASS |   428  +8.39 t +2.98 →   449  +7.45 t +2.46 |   56  +38.48 →   79  +27.19 |   20  -11.23 t -0.34 | HOLDS
+hw_pdm_mom_rr075_s1          | PASS → PASS |   358  +5.72 t +2.62 →   375  +5.11 t +2.23 |   56  +23.00 →   79  +16.07 |   20   -9.05 t -0.43 | HOLDS
+hw_pdm_mom_rr075_s2          | PASS → PASS |   399  +7.71 t +2.13 →   422  +7.49 t +1.95 |   56  +43.10 →   79  +31.62 |   20  -12.18 t -0.34 | HOLDS
+hw_pdm_mom_rr1_s1            | PASS → PASS |   400  +8.62 t +3.63 →   422  +7.63 t +3.04 |   56  +31.02 →   79  +21.52 |   20  -12.75 t -0.55 | HOLDS
+hw_pdm_mom_rr1_s2            | PASS → PASS |   411  +9.70 t +2.40 →   434  +9.96 t +2.35 |   56  +56.94 →   79  +44.62 |   20   -3.18 t -0.08 | HOLDS
+ib_break                     | PASS → PASS |  1580  +4.48 t +2.22 →  1654  +4.27 t +2.07 |  101  +26.61 →  154  +20.11 |   47   +9.39 t +0.54 | HOLDS
+ib_fade                      | FAIL → FAIL |   910  -1.71 t -1.07 →   910  -1.71 t -1.07 |  236  -11.72 →  346   -9.87 |   96   -7.03 t -0.57 | HOLDS
+ib_narrow                    | PASS → PASS |   928  +7.91 t +3.73 →   986  +9.13 t +3.95 |  101  +11.99 →  154  +14.14 |   47  +19.14 t +0.88 | HOLDS
+if_gap                       | PASS → PASS |   415 +12.44 t +3.73 →   418 +11.26 t +3.39 |   53  +17.97 →   77   -0.66 |   22  -48.18 t -2.05 | CHANGED (2025-26 sign)
+if_mom                       | PASS → PASS |   415 +14.07 t +4.06 →   417 +14.63 t +4.22 |   55  +46.48 →   78  +34.79 |   20  -12.12 t -0.42 | HOLDS
+if_mom_vband_05r             | PASS → PASS |   198 +12.42 t +4.33 →   219 +10.25 t +3.34 |   48  +20.72 →   69  +11.31 |   18  -17.89 t -0.94 | HOLDS
+if_mom_vband_compl           | FAIL → FAIL |    26 +47.18 t +2.43 →    28 +49.42 t +2.43 |    8 +108.06 →   10 +102.16 |    2  +78.59 t  +nan | HOLDS
+if_mom_vband_confirm         | PASS → PASS |   185 +23.52 t +3.36 →   206 +21.13 t +3.08 |   48  +33.71 →   69  +23.46 |   18  -22.19 t -0.79 | HOLDS
+if_mom_vband_confirm_hw      | PASS → PASS |   198 +14.87 t +3.60 →   219 +12.26 t +2.90 |   48  +23.67 →   69  +12.64 |   18  -26.75 t -1.15 | HOLDS
+iw_cont                      | FAIL → FAIL |    59  +7.72 t +1.22 →    66 +11.84 t +1.39 |   14  +37.30 →   21  +40.39 |    5  +14.00 t +0.17 | HOLDS
+iw_rev                       | FAIL → FAIL |    30  -0.91 t -0.11 →    30  -0.91 t -0.11 |   14  -19.80 →   16  -22.19 |    2  -38.88 t  +nan | HOLDS
+last_hour                    | FAIL → FAIL |  1218  +2.87 t +2.03 →  1267  +2.65 t +1.90 |  230   +1.39 →  324   +1.63 |   84   +1.80 t +0.24 | HOLDS
+last_hour_all                | FAIL → FAIL |  1434  +1.66 t +1.30 →  1553  +1.52 t +1.22 |  313   +1.47 →  452   +0.98 |  123   +0.60 t +0.10 | HOLDS
+late_hv_pool                 | PASS → PASS |   897  +3.60 t +1.91 →   945  +3.43 t +1.81 |   95  +11.30 →  145   +7.63 |   46   +2.17 t +0.16 | HOLDS
+late_so                      | FAIL → FAIL |  1223  +3.18 t +1.60 →  1251  +2.91 t +1.45 |  136  +14.07 →  107  +16.30 |   26  -10.66 t -0.36 | HOLDS
+ldn_orb15_break              | FAIL → FAIL |   909  -1.20 t -1.03 →   999  -1.64 t -1.29 |  312   -1.81 →  451   -1.02 |  123   -0.78 t -0.11 | HOLDS
+ldn_orb15_sweep              | FAIL → FAIL |  1392  -0.98 t -0.78 →  1518  -0.66 t -0.50 |  280   -2.71 →  406   +0.29 |  112   +3.90 t +0.44 | CHANGED (screen)
+ldn_orb5_break               | FAIL → FAIL |   558  -0.40 t -0.25 →   574  -1.17 t -0.74 |  312   -1.61 →  451   -1.54 |  123   -2.36 t -0.52 | HOLDS
+ldn_pd                       | FAIL → FAIL |   175  +0.07 t +0.03 →   190  +2.78 t +0.78 |   46   -2.72 →   65   +8.09 |   16  +53.82 t +1.61 | CHANGED (walk_forward)
+ldnbox_break_of              | FAIL → FAIL |   318  -3.28 t -0.66 →   321  -3.22 t -0.65 |  232   +8.17 →  241   +7.64 |    0    +nan t  +nan | HOLDS
+ldnbox_break_price           | FAIL → FAIL |  1347  -1.05 t -0.60 →  1411  -1.29 t -0.74 |  303   +0.08 →  433   -1.70 |  116   -8.09 t -1.00 | CHANGED (prop_fit)
+ldnbox_sweep_of              | FAIL → FAIL |    98  -8.30 t -0.98 →    99  -7.28 t -0.87 |   92   -2.48 →   93   -1.47 |    0    +nan t  +nan | HOLDS
+ldnbox_sweep_price           | FAIL → FAIL |  1417  +0.47 t +0.36 →  1523  -0.67 t -0.49 |  269   +3.67 →  395   +0.67 |  113   -5.68 t -0.68 | HOLDS
+ldr_es                       | FAIL → FAIL |  1086  +2.05 t +1.01 →  1100  +1.07 t +0.51 |  150   -0.53 →   92   -7.64 |   27  -45.66 t -1.51 | HOLDS
+london_fade                  | FAIL → FAIL |   786  +1.24 t +0.73 →   799  +0.73 t +0.42 |  121   +2.12 →   57   -3.14 |   13   -6.52 t -0.19 | CHANGED (walk_forward)
+london_open_drive            | FAIL → FAIL |   547  -3.17 t -2.28 →   563  -4.39 t -3.00 |   26   -5.61 →   35   -6.38 |    6  -15.16 t -2.64 | HOLDS
+lunch_long                   | FAIL → FAIL |   995  -0.44 t -0.26 →  1113  -1.03 t -0.55 |  273   -3.37 →  397   +1.30 |  108   +9.56 t +0.89 | CHANGED (2025-26 sign)
+lunch_short                  | FAIL → FAIL |   243  -4.69 t -0.91 →   251  -3.62 t -0.71 |  273   -1.47 →  397   -3.02 |  108   -7.77 t -0.89 | HOLDS
+m1_10am_all_05r              | PASS → PASS |   387  +7.47 t +4.77 →   408  +6.68 t +3.87 |   53  +24.50 →   74  +15.28 |   18  -15.27 t -0.78 | HOLDS
+m1_10am_all                  | PASS → PASS |   420 +19.00 t +4.51 →   441 +18.07 t +4.16 |   53  +63.14 →   74  +47.61 |   18  -14.01 t -0.34 | HOLDS
+m1_10am_all_hw               | PASS → PASS |   453  +8.98 t +3.50 →   474  +7.37 t +2.70 |   53  +37.44 →   74  +25.93 |   18  -16.35 t -0.54 | HOLDS
+m1_10am_wide                 | PASS → PASS |   417 +11.46 t +4.31 →   438 +10.09 t +3.54 |   53  +44.26 →   74  +32.65 |   18   -8.21 t -0.23 | HOLDS
+m1dir_bos_ema                | FAIL → FAIL |   236  +9.86 t +2.24 →   246  +8.79 t +2.01 |   27   +1.05 →   38   -0.14 |    8  -14.40 t -0.30 | CHANGED (2025-26 sign)
+m1dir_bos_ema_gap            | FAIL → FAIL |    60 +17.28 t +1.83 →    69 +17.92 t +1.99 |    9  +10.69 →   17   +6.88 |    7   +4.90 t +0.09 | HOLDS
+m1dir_choch_ema              | FAIL → FAIL |    62  +9.55 t +0.90 →    64  +6.67 t +0.64 |    9  +17.77 →   16  +12.86 |    6   +9.90 t +0.23 | HOLDS
+m1dir_ema                    | FAIL → FAIL |   364  +6.03 t +1.75 →   382  +7.25 t +2.02 |   46  +31.22 →   64  +31.89 |   14  +37.62 t +1.05 | HOLDS
+m3_volctl_close              | PASS → PASS |   393  +5.80 t +2.17 →   407  +4.94 t +1.86 |   25  +43.47 →   37  +28.44 |   10   +9.05 t +0.60 | HOLDS
+midday_break                 | FAIL → FAIL |   939  +3.83 t +1.53 →   965  +3.52 t +1.37 |  105   +9.13 →  142   +2.52 |   31  -15.26 t -0.50 | HOLDS
+mobox_break_of               | FAIL → FAIL |    27 +18.30 t +1.16 →    27 +18.30 t +1.16 |   25  +27.18 →   27  +22.95 |    0    +nan t  +nan | HOLDS
+mobox_break_price            | FAIL → FAIL |   247  +3.97 t +1.19 →   260  +4.15 t +1.18 |   40  +17.06 →   53  +18.53 |    9  +40.78 t +1.27 | HOLDS
+mobox_sweep_of               | FAIL → FAIL |     2 +156.91 t +4.72 →     2 +156.91 t +4.72 |    9  +32.88 →   10  +30.44 |    0    +nan t  +nan | HOLDS
+mobox_sweep_price            | FAIL → FAIL |   176  +2.78 t +0.70 →   187  -0.77 t -0.18 |   47   -6.62 →   59  -11.87 |   10  -26.94 t -1.15 | HOLDS
+mom_scan_1                   | PASS → FAIL |  2837  +3.71 t +2.74 →  2955  +3.53 t +2.54 |  243  +21.29 →  352  +13.65 |   96   -4.28 t -0.25 | CHANGED (controls)
+mom_scan_3                   | PASS → PASS |  4263  +3.44 t +3.06 →  4473  +3.60 t +3.11 |  429  +17.15 →  605  +13.50 |  153   +4.95 t +0.38 | HOLDS
+mom_scan_3_ema14             | FAIL → FAIL |  2578  +2.43 t +1.71 →  2684  +2.30 t +1.58 |  277  +12.81 →  412   +8.23 |  119   +2.32 t +0.18 | HOLDS
+mom_scan_3_ema               | PASS → PASS |  2946  +3.33 t +2.32 →  3060  +2.95 t +2.01 |  378  +17.26 →  552  +10.70 |  151   -1.91 t -0.16 | HOLDS
+mom_scan_3_pb                | PASS → PASS |  2328  +3.86 t +2.58 →  2425  +4.18 t +2.71 |  211  +21.06 →  308  +20.88 |   83  +10.17 t +0.55 | HOLDS
+mom_scan_3_pb_hw             | FAIL → FAIL |  2161  +1.60 t +1.34 →  2227  +1.82 t +1.43 |  218  +14.19 →  321  +12.58 |   88   +1.85 t +0.12 | HOLDS
+monday_fade                  | FAIL → FAIL |   145  +4.88 t +0.46 →   149  +1.95 t +0.18 |   22  +34.68 →   37  -23.66 |   13  -62.23 t -1.01 | CHANGED (screen, walk_forward)
+monday_long_1100             | PASS → PASS |   397  +6.81 t +1.66 →   421  +6.48 t +1.49 |   51   -2.97 →   75   +2.79 |   21   -3.31 t -0.11 | CHANGED (2025-26 sign)
+monday_long                  | PASS → PASS |   423 +14.89 t +2.52 →   447 +14.56 t +2.33 |   51  +55.14 →   75  +40.28 |   21  -20.71 t -0.40 | HOLDS
+monday_long_hw               | PASS → FAIL |   406  +5.33 t +1.34 →   430  +2.65 t +0.61 |   51  +30.12 →   75   +6.81 |   21  -55.99 t -1.33 | CHANGED (controls)
+month_end_rebalance          | FAIL → FAIL |   175  +6.10 t +0.73 →   187  +5.94 t +0.66 |   20  +81.22 →   33  +61.08 |   11  +31.75 t +0.38 | HOLDS
+msel_gor_c                   | PASS → PASS |   772 +11.90 t +4.28 →   808 +12.18 t +4.33 |   75   +7.05 →  111   +6.82 |   31   +5.16 t +0.18 | HOLDS
+msel_gor_l                   | FAIL → FAIL |   551  +2.51 t +0.77 →   567  +1.96 t +0.60 |   73   +8.03 →  115   +6.00 |   37   +0.89 t +0.03 | HOLDS
+msel_gor_l_c                 | PASS → PASS |   281  +8.29 t +1.82 →   303  +9.48 t +2.04 |   32   -0.48 →   54   +9.43 |   18  +19.07 t +0.47 | CHANGED (2025-26 sign)
+msel_gor_q                   | PASS → PASS |   740 +11.14 t +3.82 →   768 +10.64 t +3.63 |   73  +10.33 →  101   +2.33 |   26  -11.55 t -0.41 | HOLDS
+msel_gor_v                   | PASS → PASS |   465 +19.44 t +5.10 →   471 +15.88 t +4.25 |   45  +39.48 →   68  +12.32 |   21  -64.29 t -2.40 | HOLDS
+msel_m3_l                    | FAIL → FAIL |   748  +1.75 t +0.58 →   796  +0.42 t +0.14 |  118  +12.10 →  134  +10.53 |   38   -6.56 t -0.24 | HOLDS
+msel_pair                    | PASS → PASS |   755  +7.86 t +4.60 →   776  +6.30 t +3.53 |   86  +20.79 →  122   +9.74 |   32  -23.00 t -1.29 | HOLDS
+msel_pair_a2                 | PASS → PASS |   182 +12.05 t +3.41 →   188  +9.28 t +2.50 |   23  +35.12 →   34  +12.30 |   10  -45.82 t -1.65 | HOLDS
+msel_pair_a3                 | PASS → FAIL |   135 +11.29 t +3.12 →   140  +8.44 t +2.17 |   16  +22.32 →   25   +5.74 |    8  -35.30 t -1.04 | CHANGED (robustness)
+msel_pair_c                  | PASS → PASS |   675  +7.96 t +4.51 →   703  +7.04 t +3.81 |   76  +20.03 →  106  +12.63 |   26  -12.31 t -0.61 | HOLDS
+msel_pair_l                  | PASS → PASS |   255  +7.52 t +2.65 →   259  +6.02 t +2.08 |   38  +11.71 →   59   -2.48 |   19  -38.59 t -1.88 | CHANGED (2025-26 sign)
+msel_pair_l_a2               | FAIL → FAIL |    19 +11.90 t +0.93 →    21  -0.11 t -0.01 |    6  +39.06 →   13   +8.84 |    6  -31.35 t -0.72 | HOLDS
+msel_pair_l_c                | PASS → PASS |   205  +5.71 t +1.90 →   208  +4.32 t +1.41 |   32   +9.61 →   49   -0.97 |   15  -33.13 t -1.47 | CHANGED (2025-26 sign)
+msel_pair_q                  | PASS → PASS |   461  +7.78 t +3.44 →   476  +7.51 t +3.19 |   48  +27.98 →   63  +21.19 |   13   -0.20 t -0.01 | HOLDS
+msel_pair_v                  | PASS → PASS |   191 +12.74 t +2.98 →   192 +10.27 t +2.39 |   30  +29.35 →   43  +12.02 |   11  -46.17 t -1.63 | HOLDS
+msel_pm                      | PASS → PASS |   461  +9.99 t +4.60 →   484  +9.43 t +4.13 |   56  +31.02 →   79  +21.52 |   20  -12.75 t -0.55 | HOLDS
+msel_pm_c                    | PASS → PASS |   408  +9.78 t +4.25 →   428  +9.44 t +3.89 |   53  +31.59 →   73  +23.60 |   17   -9.95 t -0.39 | HOLDS
+msel_pm_l                    | PASS → PASS |   147 +10.99 t +3.01 →   159  +9.51 t +2.46 |   22  +26.60 →   35  +17.42 |   11  -10.70 t -0.37 | HOLDS
+msel_pm_l_c                  | PASS → PASS |   127  +9.52 t +2.52 →   131  +8.97 t +2.31 |   21  +23.83 →   33  +13.06 |   10  -21.15 t -0.71 | HOLDS
+msel_sc_c                    | PASS → PASS |  1542  +6.37 t +3.46 →  1610  +6.10 t +3.22 |  152  +13.83 →  223   +6.08 |   62  -18.89 t -1.08 | HOLDS
+msel_sc_g                    | PASS → PASS |   906  +8.93 t +3.79 →   943  +8.76 t +3.69 |   99  +11.16 →  145   +5.07 |   42  -16.28 t -0.79 | HOLDS
+msel_sc_l                    | FAIL → FAIL |   924  +2.55 t +1.03 →   971  +1.09 t +0.43 |  115   +6.35 →  163   +5.15 |   48   -3.89 t -0.18 | HOLDS
+msel_sc_l_c                  | FAIL → FAIL |   601  +1.60 t +0.56 →   637  +0.88 t +0.30 |   71   +7.48 →  109   +3.31 |   31  -13.21 t -0.51 | HOLDS
+msel_sc_l_g                  | FAIL → FAIL |   407  +3.02 t +0.87 →   424  +2.97 t +0.79 |   49  +20.41 →   75  +19.08 |   23  +24.47 t +0.77 | HOLDS
+msel_sc_q                    | PASS → PASS |  1425  +5.00 t +2.89 →  1464  +4.88 t +2.70 |  129  +17.80 →  176  +22.25 |   44  +10.98 t +0.41 | HOLDS
+msel_sc_v                    | PASS → PASS |   696  +8.51 t +3.06 →   728  +8.38 t +2.90 |   76  +31.41 →  101  +26.83 |   28   -7.72 t -0.29 | HOLDS
+msel_so_c                    | PASS → PASS |  1036  +6.84 t +2.78 →  1091  +6.94 t +2.75 |  118  +12.75 →  173   +7.74 |   47  -14.36 t -0.67 | HOLDS
+msel_so_l                    | FAIL → FAIL |   461  +4.24 t +1.13 →   484  +3.89 t +1.01 |   74   +3.69 →   54  +13.43 |   18   +6.67 t +0.17 | HOLDS
+nd_open                      | FAIL → FAIL |   338  -7.82 t -3.26 →   348  -8.08 t -3.34 |   89   -9.00 →  136   -8.29 |   44   -7.60 t -0.52 | HOLDS
+nd_range                     | FAIL → FAIL |   639  -1.33 t -0.85 →   687  -0.93 t -0.51 |   85  +14.68 →  133  +10.94 |   45   +4.34 t +0.25 | HOLDS
+nd_vwap                      | FAIL → FAIL |   408  -6.89 t -3.21 →   435  -6.96 t -3.10 |  102  -10.07 →  156   -7.79 |   51   -3.69 t -0.26 | HOLDS
+news_fade                    | FAIL → FAIL |   199 +11.47 t +1.00 →   211 +11.46 t +1.02 |   28  +56.15 →   40  +32.08 |   11  -16.22 t -0.26 | HOLDS
+nf_bkv_cxl_so                | FAIL → FAIL |     0  +0.00 t +0.00 →     0  +0.00 t +0.00 |    0    +nan →    0    +nan |    0    +nan t  +nan | HOLDS
+nf_bkv_cxl_so_v2             | FAIL → FAIL |     0  +0.00 t +0.00 →     0  +0.00 t +0.00 |    0    +nan →    0    +nan |    0    +nan t  +nan | HOLDS
+nf_bkv_cxl_so_v3             | FAIL → FAIL |   163 +19.41 t +2.07 →   163 +19.41 t +2.07 |  103   +8.91 →  103   +8.91 |    0    +nan t  +nan | HOLDS
+nf_bkv_thin_gor              | FAIL → FAIL |     0  +0.00 t +0.00 →     0  +0.00 t +0.00 |    5  +73.19 →    5  +73.19 |    0    +nan t  +nan | HOLDS
+nf_bkv_thin_gor_v2           | FAIL → FAIL |    30 -20.09 t -0.91 →    30 -20.09 t -0.91 |   45  -17.44 →   45  -17.44 |    0    +nan t  +nan | HOLDS
+nf_bkv_thin_so               | FAIL → FAIL |     0  +0.00 t +0.00 →     0  +0.00 t +0.00 |    2 +141.54 →    2 +141.54 |    0    +nan t  +nan | HOLDS
+nf_bkv_thin_so_v2            | FAIL → FAIL |    76  +3.80 t +0.26 →    76  +3.80 t +0.26 |   64   +4.35 →   64   +4.35 |    0    +nan t  +nan | HOLDS
+nf_bkv_thin_so_v3            | FAIL → FAIL |   204 +19.52 t +2.21 →   204 +19.52 t +2.21 |  113  +11.64 →  113  +11.64 |    0    +nan t  +nan | HOLDS
+nf_ema9vwap_ldn              | FAIL → FAIL |   693  -0.64 t -0.41 →   718  -1.82 t -1.17 |  127   +2.10 →  171   -4.31 |   39  -17.09 t -1.36 | CHANGED (2025-26 sign)
+nf_ema9vwap_ldn_hold         | FAIL → FAIL |   869  +0.55 t +0.16 →   919  +0.05 t +0.01 |  131  +27.40 →  181  +17.41 |   44   -3.85 t -0.14 | HOLDS
+nf_ema9vwap_ny               | FAIL → FAIL |  2827  -0.70 t -0.44 →  3031  -1.18 t -0.74 |  396   -0.21 →  588   -3.02 |  163   -9.88 t -0.86 | HOLDS
+nf_gapd_asia                 | FAIL → FAIL |   705  +2.83 t +0.94 →   753  +2.24 t +0.60 |  104  +12.88 →  155  +10.93 |   44   +1.82 t +0.06 | HOLDS
+nf_gapd_london               | FAIL → FAIL |   632  +2.41 t +0.70 →   645  +1.66 t +0.49 |   75  -14.78 →  110  -15.67 |   29   -7.51 t -0.28 | HOLDS
+nf_gapd_london_gor           | FAIL → FAIL |   473  +8.92 t +2.20 →   486  +8.30 t +2.03 |   55   +2.45 →   78   -9.85 |   20  -28.44 t -0.92 | CHANGED (2025-26 sign)
+nf_macro_usd_rehedge         | FAIL → FAIL |   179  -2.42 t -0.57 →   189  +2.40 t +0.49 |    7   -5.19 →   35  +26.69 |   10 +122.22 t +2.61 | CHANGED (screen, walk_forward)
+nf_macro_y10_open            | FAIL → FAIL |   301  +4.11 t +0.60 →   314  +4.14 t +0.59 |   47  -10.75 →   60   -7.39 |   11  +18.08 t +0.25 | HOLDS
+nf_macro_y10_rehedge         | FAIL → FAIL |   191  +7.01 t +0.95 →   197  +6.98 t +0.95 |   23  +48.61 →   29  +39.82 |    5   +0.81 t +0.01 | HOLDS
+nf_rel_fade                  | FAIL → FAIL |   143  -0.01 t -0.00 →   154  +3.11 t +0.46 |   31   -0.66 →   42  +10.94 |   10  +59.66 t +1.16 | CHANGED (walk_forward)
+nf_rel_follow                | FAIL → FAIL |   106  -7.61 t -1.10 →   106  -7.61 t -1.10 |   10  +18.09 →   14   -9.15 |    3  -75.13 t -13.39 | CHANGED (2025-26 sign)
+nf_rel_open_follow           | FAIL → FAIL |   214  +0.80 t +0.14 →   229  +2.49 t +0.41 |   34  +15.57 →   41  +50.46 |   13 +131.19 t +1.33 | HOLDS
+nf_seas_month_first          | FAIL → FAIL |    92  -5.91 t -0.43 →    99  -1.28 t -0.08 |   16  +52.96 →   23  +69.24 |    6 +151.08 t +1.78 | HOLDS
+nf_seas_prehol               | FAIL → FAIL |   126  +9.12 t +0.98 →   133  +8.45 t +0.85 |   17  +14.03 →   24   +8.90 |    6  -27.56 t -0.25 | HOLDS
+nf_seas_yearturn             | FAIL → FAIL |    22 -23.25 t -1.20 →    22 -23.25 t -1.20 |    7  -37.97 →    7  -37.97 |    0    +nan t  +nan | HOLDS
+nf_vts_cascade               | FAIL → FAIL |   809  +4.43 t +1.51 →   815  +4.16 t +1.41 |   91   -3.12 →  115   -9.04 |   24  -31.50 t -1.03 | HOLDS
+nf_vts_weak_day              | FAIL → FAIL |   296 +16.61 t +1.49 →   310 +16.52 t +1.42 |   40 +116.87 →   54  +90.37 |   13   +4.96 t +0.04 | HOLDS
+nf_vvix_weak_day             | FAIL → FAIL |   424 +15.90 t +1.83 →   437 +15.10 t +1.67 |   71  +61.68 →   57 +105.82 |   10  +65.20 t +0.53 | HOLDS
+nf_xm_es_lead                | FAIL → FAIL |   113  +2.81 t +0.40 →   117  +8.95 t +1.18 |    7  +18.33 →   11  +80.50 |    4 +189.29 t +3.24 | HOLDS
+nf_xm_rs_fade                | FAIL → FAIL |   357  -7.56 t -3.07 →   367  -6.58 t -2.45 |   10   +1.64 →   20  +38.45 |    8 +116.68 t +1.66 | HOLDS
+nf_xm_rs_follow              | PASS → PASS |   781  +9.53 t +2.86 →   835  +8.53 t +2.61 |   92  +10.78 →  146   +3.87 |   45  -18.94 t -0.78 | HOLDS
+npocbox_break_of             | FAIL → FAIL |   130  -5.24 t -0.88 →   130  -5.24 t -0.88 |   65  +10.02 →   68   +7.39 |    0    +nan t  +nan | HOLDS
+npocbox_break_price          | FAIL → FAIL |   901  -1.75 t -0.88 →   937  -1.64 t -0.81 |  123   -1.99 →  174   -2.29 |   45   -3.30 t -0.15 | HOLDS
+npocbox_sweep_of             | FAIL → FAIL |    55  +1.20 t +0.13 →    55  +1.20 t +0.13 |   35  +11.56 →   35  +11.56 |    0    +nan t  +nan | HOLDS
+npocbox_sweep_price          | FAIL → FAIL |   506  -1.09 t -0.35 →   563  +0.46 t +0.15 |  131  +10.63 →  188  +12.23 |   52  +13.90 t +1.06 | HOLDS
+nq_es_diverge                | FAIL → FAIL |   344  -1.92 t -0.99 →   362  -0.60 t -0.26 |   16  +19.98 →   34   +7.00 |   14   -1.50 t -0.06 | HOLDS
+nq_es_follow                 | PASS → PASS |   666  +4.33 t +2.35 →   713  +4.30 t +2.11 |   79  +18.97 →  126  +13.35 |   38   -6.53 t -0.34 | HOLDS
+ny5_cont                     | FAIL → FAIL |  3515  +1.00 t +1.06 →  3797  +0.95 t +0.99 |  687   +4.96 →  969   +3.46 |  245   -1.21 t -0.20 | HOLDS
+ny5_cont_close               | PASS → FAIL |  3181  +2.74 t +2.05 →  3404  +2.12 t +1.57 |  511   +9.99 →  721   +4.62 |  185  -10.02 t -1.08 | CHANGED (prop_fit)
+on_overshoot_fade            | FAIL → FAIL |   346  +0.51 t +0.14 →   355  -2.19 t -0.57 |   95   +9.57 →  150   -7.39 |   47  -40.24 t -2.49 | CHANGED (screen)
+onbox_break_of               | FAIL → FAIL |   189  -2.55 t -0.38 →   189  -2.55 t -0.38 |  172   +5.30 →  178   +3.29 |    0    +nan t  +nan | HOLDS
+onbox_break_price            | FAIL → FAIL |  1742  +0.37 t +0.22 →  1767  +0.39 t +0.23 |  264   -1.55 →  366   -3.19 |   91   -7.11 t -0.47 | HOLDS
+onbox_sweep_of               | FAIL → FAIL |   122  +3.31 t +0.52 →   122  +3.31 t +0.52 |   66   +0.30 →   66   +0.30 |    0    +nan t  +nan | HOLDS
+onbox_sweep_price            | FAIL → FAIL |  1025  -0.08 t -0.04 →  1104  -1.30 t -0.64 |  238   -3.29 →  339   -6.98 |   90  -16.10 t -1.14 | HOLDS
+onvwap_fade                  | FAIL → FAIL |   807  -3.78 t -0.92 →   815  -3.36 t -0.81 |  199   -0.11 →  186  -11.09 |   61  -11.35 t -0.50 | HOLDS
+onvwap_go                    | FAIL → FAIL |  1268  +3.40 t +1.10 →  1355  +5.19 t +1.59 |  116  +32.72 →  293  +22.99 |   83  +29.01 t +1.25 | HOLDS
+open_momentum_all            | FAIL → FAIL |  2715  +1.45 t +0.70 →  2854  +0.50 t +0.24 |  313  +15.44 →  452   +8.02 |  123   -2.22 t -0.11 | HOLDS
+opex_fade                    | FAIL → FAIL |    26  -2.48 t -0.30 →    30  +1.80 t +0.18 |    5  +12.03 →    6  +30.47 |    1 +122.70 t  +nan | HOLDS
+opex_friday_short            | FAIL → FAIL |    86 +20.91 t +1.59 →    86 +20.91 t +1.59 |   10  +83.77 →   14  +21.35 |    4 -134.70 t -1.90 | HOLDS
+opex_pm_fade                 | FAIL → FAIL |    10 +14.41 t +0.91 →    14 +17.28 t +0.75 |    7   -9.84 →   10  +19.46 |    3  +87.83 t +1.34 | CHANGED (2025-26 sign)
+opex_pm_go                   | FAIL → FAIL |     9 -21.20 t -0.69 →     9 -21.20 t -0.69 |    7   +1.48 →   10  -22.51 |    3  -75.36 t -1.45 | CHANGED (2025-26 sign)
+opex_soq                     | FAIL → FAIL |    76 +14.43 t +1.30 →    76 +14.43 t +1.30 |   10  +34.40 →   14   -5.50 |    4 -105.25 t -1.32 | CHANGED (2025-26 sign)
+opex_soq_not                 | FAIL → FAIL |   275  -1.58 t -0.24 →   296  -1.81 t -0.27 |   49  +20.76 →   70  +13.06 |   18  -11.74 t -0.28 | HOLDS
+orb15                        | FAIL → FAIL |  2149  +2.69 t +1.35 →  2258  +1.34 t +0.67 |  310  +18.09 →  449   -4.04 |  123  -24.21 t -1.93 | CHANGED (walk_forward)
+orb15_break_of               | FAIL → FAIL |   435  +2.51 t +0.70 →   440  +2.11 t +0.59 |  222  +14.25 →  232  +12.71 |    0    +nan t  +nan | HOLDS
+orb15_break_price            | FAIL → FAIL |  1407  +2.38 t +1.05 →  1501  +1.19 t +0.53 |  309   +3.67 →  447   -1.12 |  123  -15.46 t -1.34 | CHANGED (walk_forward, robustness)
+orb15_of                     | FAIL → FAIL |   396  +4.09 t +0.77 →   416  +1.90 t +0.37 |  122  +20.35 →  127  +20.22 |    0    +nan t  +nan | HOLDS
+orb15_rangeflow              | FAIL → FAIL |   350  +6.37 t +1.15 →   365  +4.73 t +0.88 |  224  +12.80 →  236  +13.01 |    0    +nan t  +nan | HOLDS
+orb15_sweep_of               | FAIL → FAIL |    43  +3.57 t +0.28 →    44  +1.83 t +0.15 |   77   -5.66 →   83   -3.53 |    0    +nan t  +nan | HOLDS
+orb15_sweep_price            | FAIL → FAIL |  1562  -2.47 t -1.98 →  1660  -2.93 t -2.21 |  261   +0.64 →  383   -0.55 |  108   -2.47 t -0.29 | CHANGED (2025-26 sign)
+orb5                         | FAIL → FAIL |  2281  +1.73 t +1.08 →  2420  +1.11 t +0.69 |  313   +3.24 →  452   +3.81 |  123   +0.39 t +0.03 | HOLDS
+orb5_liqpull                 | FAIL → FAIL |   400  +6.52 t +1.30 →   400  +6.52 t +1.30 |  184  +13.11 →  184  +13.11 |    0    +nan t  +nan | HOLDS
+orb5_of                      | FAIL → FAIL |   433  +5.49 t +1.10 →   454  +2.88 t +0.59 |  189  +13.78 →  195  +14.04 |    0    +nan t  +nan | HOLDS
+orb5_rangeflow               | FAIL → FAIL |   404  +7.28 t +1.36 →   420  +5.43 t +1.04 |  255   +8.53 →  267   +9.90 |    0    +nan t  +nan | HOLDS
+orb5_sweep_price             | FAIL → FAIL |  1200  -1.67 t -0.84 →  1321  -0.35 t -0.18 |  259   +5.01 →  380   +7.64 |  109  +12.05 t +1.35 | HOLDS
+orb5_zar                     | PASS → PASS |  2816  +2.56 t +1.72 →  2955  +2.09 t +1.51 |  312  +10.03 →  451   +5.01 |  123  -15.09 t -1.22 | HOLDS
+orb                          | FAIL → FAIL |  2789  +1.47 t +1.00 →  2928  +1.45 t +0.98 |  309   +2.85 →  452   +3.89 |  123   -1.57 t -0.10 | HOLDS
+orb__tape_trend              | FAIL → FAIL |  2671  +0.83 t +0.60 →  2783  +0.73 t +0.51 |  270  +12.71 →  393  +10.93 |  107   +9.57 t +0.53 | HOLDS
+orbx15_all                   | PASS → PASS |  1611  +6.25 t +3.06 →  1672  +5.44 t +2.60 |  164  +13.30 →  187   +3.05 |   49   -4.99 t -0.24 | HOLDS
+orbx15_all_not               | FAIL → FAIL |  1364  +1.03 t +0.36 →  1376  +1.26 t +0.45 |  266  +10.94 →  340  -11.26 |   94  -19.18 t -1.29 | CHANGED (screen)
+orbx15_base                  | FAIL → FAIL |  2068  +3.40 t +1.64 →  2174  +2.13 t +1.01 |  310  +18.09 →  449   -4.04 |  123  -24.21 t -1.93 | CHANGED (2025-26 sign)
+orbx15_flow                  | FAIL → FAIL |   485  +8.31 t +1.37 →   499  +7.69 t +1.29 |  295  +17.97 →  309  +16.53 |    0    +nan t  +nan | HOLDS
+orbx15_flow_not              | FAIL → FAIL |   136 -27.31 t -3.17 →   163 -22.26 t -2.55 |  139   +2.66 →  272  -14.48 |  123  -33.62 t -2.30 | CHANGED (screen)
+orbx15_gap                   | PASS → PASS |  1345  +7.75 t +3.56 →  1390  +6.66 t +3.06 |  135   +9.70 →  206   -1.68 |   63  -25.44 t -1.60 | CHANGED (2025-26 sign)
+orbx15_gap_not               | FAIL → FAIL |  1198  +0.28 t +0.09 →  1238  -1.00 t -0.32 |  230  +18.73 →  331   +1.60 |   89  -44.47 t -2.85 | HOLDS
+orbx15_gap_pr                | PASS → PASS |  1324  +8.84 t +3.96 →  1378  +7.54 t +3.39 |  132   +8.43 →  200   -2.49 |   61  -22.14 t -1.36 | CHANGED (2025-26 sign)
+orbx15_path                  | PASS → PASS |  2435  +3.96 t +2.16 →  2541  +2.86 t +1.54 |  286  +19.71 →  406  +10.21 |  104  -13.00 t -0.73 | HOLDS
+orbx15_path_not              | FAIL → FAIL |  1096  +0.15 t +0.05 →  1114  +0.72 t +0.23 |  202   -9.33 →  303  -15.33 |   92  -28.21 t -2.08 | HOLDS
+orbx15_rvol                  | FAIL → FAIL |   859  +2.64 t +0.88 →   885  +2.81 t +0.89 |  117  +29.74 →  107  +24.70 |   24  +84.50 t +1.51 | HOLDS
+orbx15_rvol_not              | FAIL → FAIL |  1684  +2.76 t +1.18 →  1771  +1.53 t +0.64 |  259  +11.79 →  380   -0.27 |  107  -15.88 t -1.15 | CHANGED (walk_forward, robustness)
+orbx15_vix                   | FAIL → FAIL |   611  +0.08 t +0.02 →   628  +0.37 t +0.08 |   83   -5.42 →  100   -3.19 |   16   +1.42 t +0.04 | HOLDS
+orbx15_vix_not               | PASS → FAIL |  1600  +3.64 t +1.92 →  1698  +1.59 t +0.80 |  227  +18.28 →  294   +0.52 |   90  -26.44 t -1.54 | CHANGED (controls)
+orbx15_vwap                  | FAIL → FAIL |  2068  +3.40 t +1.64 →  2174  +2.13 t +1.01 |  310  +18.09 →  449   -4.04 |  123  -24.21 t -1.93 | CHANGED (2025-26 sign)
+orbx15_vwap_not              | FAIL → FAIL |   361  +7.34 t +1.80 →   373  +6.36 t +1.54 |   48  +29.03 →   72  +19.02 |   20   +2.50 t +0.06 | HOLDS
+orbx5_all                    | PASS → PASS |  1917  +3.83 t +2.26 →  1998  +3.54 t +1.93 |  182   +6.07 →  263   +9.08 |   69   -0.38 t -0.02 | HOLDS
+orbx5_all_not                | FAIL → FAIL |  1455  -0.92 t -0.42 →  1550  -1.13 t -0.51 |  295   -0.03 →  428   -0.26 |  118   -4.80 t -0.34 | HOLDS
+orbx5_base                   | FAIL → FAIL |  2112  +2.46 t +1.36 →  2251  +1.65 t +0.90 |  313   +3.24 →  452   +3.81 |  123   +0.39 t +0.03 | HOLDS
+orbx5_flow                   | FAIL → FAIL |   510  +9.62 t +1.72 →   524  +9.40 t +1.70 |  307  +12.62 →  321  +12.14 |    0    +nan t  +nan | HOLDS
+orbx5_flow_not               | FAIL → FAIL |   145 -22.33 t -3.03 →   180 -19.17 t -2.75 |  183   -9.44 →  316   -1.25 |  123   +8.40 t +0.64 | HOLDS
+orbx5_gap                    | PASS → FAIL |  1521  +6.51 t +3.17 →  1537  +5.65 t +2.88 |  162   -0.08 →  243   -7.50 |   73  -24.08 t -1.53 | CHANGED (controls)
+orbx5_gap_not                | FAIL → FAIL |  1235  -1.08 t -0.42 →  1346  -0.93 t -0.35 |  257   +6.42 →  368   +6.09 |   99   +0.03 t +0.00 | HOLDS
+orbx5_path                   | FAIL → PASS |  2377  +3.60 t +2.05 →  2506  +3.41 t +1.88 |  311  +18.10 →  440  +12.93 |  113   +0.39 t +0.02 | CHANGED (controls)
+orbx5_path_not               | FAIL → FAIL |  1017  +0.39 t +0.16 →  1014  +0.66 t +0.27 |  272  -11.71 →  400  -10.82 |  116  -10.84 t -0.79 | HOLDS
+orbx5_rvol                   | FAIL → FAIL |  1027  +1.20 t +0.46 →  1068  +0.60 t +0.24 |  127   -3.45 →  180   +4.79 |   45  +25.47 t +1.01 | CHANGED (2025-26 sign)
+orbx5_rvol_not               | FAIL → FAIL |  1295  +1.49 t +0.59 →  1421  +0.51 t +0.19 |  274  +10.06 →  400   +4.08 |  112   -4.51 t -0.31 | HOLDS
+orbx5_vix                    | FAIL → FAIL |   528  +4.64 t +0.99 →   545  +4.75 t +1.01 |   83  -12.40 →  100   +8.87 |   16  -17.77 t -0.47 | CHANGED (2025-26 sign)
+orbx5_vix_not                | FAIL → FAIL |  1421  +1.68 t +0.85 →  1543  +1.42 t +0.70 |  230   +8.89 →  352   +9.03 |  107   +5.59 t +0.36 | HOLDS
+orbx5_vwap                   | FAIL → FAIL |  2112  +2.46 t +1.36 →  2251  +1.65 t +0.90 |  313   +3.24 →  452   +3.81 |  123   +0.39 t +0.03 | HOLDS
+orbx5_vwap_not               | FAIL → FAIL |   946  +5.40 t +1.96 →   961  +4.75 t +1.72 |  132   -9.80 →  190   -6.86 |   49  -10.85 t -0.54 | HOLDS
+overnight_asia               | FAIL → FAIL |  1714  +0.81 t +0.50 →  1841  +1.49 t +0.79 |  138   -2.73 →  198   +9.05 |   54  +37.19 t +1.49 | CHANGED (walk_forward)
+overnight_drift              | FAIL → PASS |  1957  +1.95 t +0.91 →  2077  +2.87 t +1.18 |  138   +7.52 →  198  +11.93 |   54  +33.88 t +0.85 | CHANGED (controls)
+overnight_trend_open         | FAIL → FAIL |   644  +2.04 t +0.67 →   666  +3.36 t +0.91 |   81   -3.58 →  117   +9.43 |   31  +36.49 t +1.13 | CHANGED (robustness)
+p2_cont1400                  | PASS → PASS |   657  +7.17 t +2.67 →   689  +7.60 t +2.79 |   60  +17.64 →   92  +17.23 |   30  +16.35 t +0.76 | HOLDS
+p2_cont1400_ss               | FAIL → PASS |   697  +4.41 t +2.02 →   729  +4.93 t +2.19 |   60   +7.39 →   92  +10.51 |   30  +18.44 t +0.91 | CHANGED (controls, robustness)
+pat_3bar                     | PASS → FAIL |  1771  +2.42 t +1.61 →  1863  +1.63 t +1.06 |  310   +5.86 →  447   +3.94 |  121   -6.04 t -0.78 | CHANGED (controls)
+pat_3bar_casc                | FAIL → FAIL |  1593  +1.23 t +0.95 →  1700  +0.77 t +0.56 |  228   +9.24 →  335   +6.23 |   94   -1.83 t -0.15 | HOLDS
+pat_3bar_hw                  | FAIL → FAIL |  1727  +2.32 t +1.90 →  1864  +1.82 t +1.44 |  310  +10.30 →  447   +4.98 |  121   -6.87 t -0.74 | HOLDS
+pat_double                   | FAIL → FAIL |  2010  +1.63 t +1.22 →  2125  +1.60 t +1.13 |  273   +7.57 →  388   +5.67 |  100   +4.28 t +0.33 | HOLDS
+pat_double_casc              | PASS → PASS |  1810  +3.29 t +2.43 →  1906  +3.21 t +2.25 |  231  +12.47 →  327   +9.32 |   82   +4.50 t +0.32 | HOLDS
+pat_engulf                   | FAIL → FAIL |  1489  -0.84 t -0.55 →  1529  -0.98 t -0.65 |  304   -3.06 →  439   -1.37 |  119   +5.20 t +0.63 | HOLDS
+pat_engulf_casc              | FAIL → FAIL |  1243  +2.71 t +1.62 →  1274  +2.70 t +1.60 |  188   -0.16 →  271   +1.48 |   71   +8.44 t +0.62 | CHANGED (2025-26 sign)
+pat_engulf_mtf               | FAIL → FAIL |  1156  +2.45 t +1.35 →  1227  +2.81 t +1.52 |  250   -2.24 →  366   +0.24 |  101  +10.00 t +0.80 | CHANGED (2025-26 sign)
+pat_engulf_mtf_casc          | FAIL → FAIL |  1076  +2.41 t +1.33 →  1087  +2.17 t +1.20 |  173   -3.82 →  247   -2.34 |   64   +4.67 t +0.33 | HOLDS
+pat_flag                     | FAIL → PASS |   200  +1.37 t +0.42 →   218  +5.92 t +1.67 |   32   +1.61 →   50  +20.64 |   14  +44.13 t +1.82 | CHANGED (controls, prop_fit)
+pat_flag_casc                | FAIL → PASS |   199  +3.12 t +0.96 →   215  +6.31 t +1.83 |   30   +0.35 →   47  +17.45 |   13  +34.40 t +1.44 | CHANGED (controls)
+pat_inside                   | FAIL → FAIL |   857  -2.55 t -1.65 →   914  -2.79 t -1.77 |  246   -4.51 →  364   -0.64 |  106   +9.70 t +1.19 | HOLDS
+pat_inside_casc              | FAIL → FAIL |   653  +1.21 t +0.63 →   666  +0.77 t +0.40 |  129   +0.20 →  192   -1.57 |   54   -2.67 t -0.18 | CHANGED (walk_forward)
+pat_outside                  | FAIL → FAIL |   568  -3.31 t -1.20 →   601  -4.39 t -1.65 |  220   -2.10 →  319   -3.02 |   86   -0.83 t -0.07 | HOLDS
+pat_outside_casc             | FAIL → FAIL |   661  -0.36 t -0.18 →   677  -1.52 t -0.72 |  106   -4.18 →  161   -3.23 |   48   -1.90 t -0.12 | HOLDS
+pat_pin                      | FAIL → FAIL |  1262  -2.63 t -1.62 →  1270  -2.71 t -1.67 |  295   -1.82 →  424   -1.15 |  113   +0.96 t +0.08 | HOLDS
+pat_pin_casc                 | FAIL → FAIL |  1201  +0.40 t +0.24 →  1223  +0.53 t +0.32 |  163   -2.58 →  231   -0.60 |   60   +3.45 t +0.23 | HOLDS
+pat_structure                | FAIL → FAIL |  1607  +1.10 t +0.68 →  1730  +1.04 t +0.61 |  285   +5.52 →  408   +3.94 |  108   +5.20 t +0.42 | HOLDS
+pat_structure_casc           | FAIL → FAIL |  1952  +2.22 t +1.62 →  2061  +1.77 t +1.24 |  249   +8.55 →  358   +4.05 |   94   -1.62 t -0.13 | HOLDS
+pd_bigdown_stop              | FAIL → FAIL |   405  +3.79 t +0.77 →   435  -0.32 t -0.06 |   67  +31.65 →   97   +4.61 |   26  -66.89 t -1.59 | HOLDS
+pd_bigdown_wide              | FAIL → FAIL |   336  +9.59 t +1.80 →   366  +6.23 t +1.12 |   67  +36.96 →   97  +18.89 |   26  -27.40 t -0.70 | HOLDS
+pd_hold                      | FAIL → FAIL |   537  +3.02 t +0.98 →   565  +2.19 t +0.68 |   81   +0.27 →  117   +0.16 |   30   +0.56 t +0.02 | HOLDS
+pd_monday_stop               | FAIL → FAIL |   448  +5.49 t +1.27 →   472  +3.10 t +0.67 |   51  +38.14 →   75  +16.77 |   21  -50.56 t -1.06 | HOLDS
+pd_monday_wide               | PASS → FAIL |   475  +9.66 t +3.30 →   494  +6.17 t +1.87 |   51  +11.84 →   75   -3.09 |   21  -31.83 t -0.83 | CHANGED (controls)
+pd_weak_stop                 | FAIL → FAIL |   442  -0.07 t -0.01 →   454  -0.92 t -0.17 |   29  +52.48 →   37  +64.59 |    7 +103.92 t +0.95 | HOLDS
+pd_weak_wide                 | FAIL → FAIL |   423  +6.55 t +1.41 →   431  +6.53 t +1.37 |   29  +80.37 →   37  +64.15 |    7   -9.84 t -0.11 | HOLDS
+pdbox_break_of               | FAIL → FAIL |   123  -5.78 t -0.84 →   123  -5.78 t -0.84 |   96   +3.35 →   99   +3.10 |    0    +nan t  +nan | HOLDS
+pdbox_break_price            | FAIL → FAIL |  1035  +0.48 t +0.25 →  1099  +1.16 t +0.57 |  137   +5.92 →  201   +7.90 |   58  +13.03 t +0.73 | HOLDS
+pdbox_sweep_of               | FAIL → FAIL |    40  -6.14 t -0.71 →    40  -6.14 t -0.71 |   27   +6.63 →   28   +4.64 |    0    +nan t  +nan | HOLDS
+pdbox_sweep_price            | FAIL → FAIL |   795  -1.97 t -1.03 →   831  -3.33 t -1.72 |  145   +8.35 →  210   +2.93 |   62   -9.58 t -0.87 | HOLDS
+pdm_cascade                  | FAIL → FAIL |   589  +2.10 t +0.88 →   615  +3.20 t +1.29 |   79  +12.21 →  109   +6.12 |   25  -21.18 t -0.85 | HOLDS
+pdm_cascade_confirm          | FAIL → FAIL |   193 +17.19 t +3.01 →   210 +12.57 t +2.13 |   67   +3.86 →   98   -5.83 |   24  -36.66 t -1.43 | CHANGED (2025-26 sign)
+pdm_gap_05r                  | PASS → PASS |   189  +9.53 t +2.83 →   197  +6.76 t +1.95 |   53  +15.46 →   77   +2.04 |   22  -33.42 t -1.99 | HOLDS
+pdm_gap                      | PASS → PASS |   496 +11.48 t +3.98 →   524 +11.86 t +4.05 |   53  +17.97 →   75  +12.23 |   21  -10.82 t -0.40 | HOLDS
+pdm_gap_confirm              | PASS → PASS |   216 +25.73 t +3.92 →   224 +22.34 t +3.46 |   53  +17.97 →   77   -0.66 |   22  -48.18 t -2.05 | CHANGED (2025-26 sign)
+pdm_gap_hw                   | PASS → PASS |   222 +14.50 t +3.28 →   230 +11.73 t +2.63 |   53  +16.21 →   77   -1.21 |   22  -42.69 t -2.19 | CHANGED (2025-26 sign)
+pdm_gap_hw_pr                | PASS → PASS |   218 +14.25 t +3.17 →   225 +11.92 t +2.64 |   52  +15.52 →   73   +0.53 |   20  -34.34 t -1.68 | HOLDS
+pdm_gap_pr                   | PASS → PASS |   477 +11.81 t +3.99 →   501 +12.69 t +4.25 |   49  +15.71 →   71  +10.04 |   20   -6.53 t -0.23 | HOLDS
+pdm_gap_wide                 | PASS → PASS |   216 +11.29 t +2.04 →   224  +7.29 t +1.30 |   53  +19.34 →   77   +2.07 |   22  -38.88 t -1.45 | HOLDS
+pdm_mom_05r                  | PASS → PASS |   235 +12.19 t +4.72 →   258 +10.71 t +3.91 |   56  +23.05 →   79  +15.05 |   20  -10.48 t -0.59 | HOLDS
+pdm_mom                      | PASS → PASS |   365 +14.25 t +3.79 →   388 +13.81 t +3.56 |   56  +44.33 →   79  +33.42 |   20  -12.12 t -0.42 | HOLDS
+pdm_mom_confirm              | PASS → PASS |   226 +27.65 t +4.43 →   249 +25.73 t +4.15 |   56  +44.33 →   79  +33.42 |   20  -12.12 t -0.42 | HOLDS
+pdm_mom_hw                   | PASS → PASS |   237 +16.29 t +4.23 →   260 +14.71 t +3.71 |   56  +31.02 →   79  +21.52 |   20  -12.75 t -0.55 | HOLDS
+pdm_mom_wide                 | PASS → PASS |   235 +15.60 t +3.31 →   258 +13.06 t +2.70 |   56  +38.48 →   79  +27.19 |   20  -11.23 t -0.34 | HOLDS
+pdx_fade                     | FAIL → FAIL |   434  -5.49 t -2.12 →   432  -5.81 t -2.25 |   98   -9.82 →  137   -9.94 |   34   -4.53 t -0.42 | HOLDS
+pdx_late_confirm             | FAIL → FAIL |   100 +15.09 t +1.80 →   115 +16.29 t +1.98 |   30  +34.22 →   45  +30.91 |   14  +14.94 t +0.49 | HOLDS
+pm_drive                     | FAIL → FAIL |  1055  -0.66 t -0.51 →  1126  -0.25 t -0.19 |  157   +1.40 →  219   +2.95 |   52  +10.22 t +0.93 | HOLDS
+postclose_drift              | FAIL → FAIL |   136  +1.61 t +0.65 →   128  +1.93 t +0.77 |   44   -4.55 →   60   -4.67 |   15   -4.94 t -0.30 | HOLDS
+pre_holiday                  | FAIL → FAIL |   126  +8.65 t +0.95 →   133  +8.01 t +0.81 |   17  +14.03 →   24   +4.27 |    6  -22.32 t -0.23 | HOLDS
+quad_close                   | FAIL → FAIL |     0  +0.00 t +0.00 →     0  +0.00 t +0.00 |    0    +nan →    0    +nan |    0    +nan t  +nan | HOLDS
+quiet_1135_m1                | FAIL → FAIL |   134  +0.49 t +0.11 →   136  -1.81 t -0.38 |   12  -10.71 →   20  -13.32 |    8  -17.24 t -0.34 | HOLDS
+quiet_1135_open              | FAIL → FAIL |   327  +3.55 t +0.95 →   348  +2.56 t +0.65 |   73  +15.91 →  104   +5.35 |   27  -16.59 t -0.67 | HOLDS
+quiet_1135_vwap              | FAIL → FAIL |   404  -1.76 t -0.59 →   407  -1.78 t -0.60 |   73   -1.15 →  104  -10.77 |   27  -32.58 t -1.45 | HOLDS
+quiet_pm_break               | FAIL → FAIL |   395  +1.14 t +0.41 →   421  +1.56 t +0.56 |   76   +0.62 →  106   +2.35 |   28  +10.72 t +0.68 | HOLDS
+range_absorption             | FAIL → FAIL |    69  -2.34 t -0.29 →    69  -2.34 t -0.29 |   40  -15.08 →   42  -13.15 |    0    +nan t  +nan | HOLDS
+range_day_fade               | FAIL → FAIL |   488  +0.72 t +0.26 →   524  -0.64 t -0.22 |   58   +5.09 →   79   +4.19 |   19   -1.23 t -0.04 | HOLDS
+range_day_fade__tape_rev     | FAIL → FAIL |   529  -0.78 t -0.32 →   574  -0.17 t -0.07 |   46  +20.90 →   65  +11.54 |   17  -15.90 t -0.51 | HOLDS
+rd_open                      | FAIL → FAIL |   114  +0.82 t +0.19 →   117  +2.20 t +0.49 |   16  +14.72 →   19  +17.17 |    3  +57.58 t +0.91 | HOLDS
+rd_range                     | FAIL → FAIL |   467  -1.79 t -0.88 →   502  -1.91 t -0.85 |   65   +7.49 →  100   +4.93 |   32   +6.76 t +0.28 | HOLDS
+rd_vwap                      | FAIL → FAIL |   588  -2.02 t -0.89 →   635  +0.11 t +0.04 |   86   +9.61 →  137  +16.21 |   45  +23.81 t +1.08 | HOLDS
+rdir_absorb                  | FAIL → FAIL |     1 +66.00 t +0.00 →     1 +66.00 t +0.00 |    7  +18.73 →    8   +7.56 |    0    +nan t  +nan | HOLDS
+rdir_delta                   | FAIL → FAIL |   170 +14.80 t +1.91 →   171 +14.06 t +1.81 |  101  +17.19 →  106  +18.87 |    0    +nan t  +nan | HOLDS
+rdir_m1                      | PASS → PASS |    90 +34.81 t +3.02 →    90 +34.81 t +3.02 |   52  +67.11 →   55  +71.24 |    0    +nan t  +nan | HOLDS
+rdir_m1_delta                | PASS → PASS |    68 +37.29 t +2.91 →    68 +37.29 t +2.91 |   39  +60.67 →   40  +61.89 |    0    +nan t  +nan | HOLDS
+rdir_ondelta                 | FAIL → FAIL |    77  -6.61 t -0.66 →    77  -6.61 t -0.66 |   57  -21.11 →   61  -26.20 |    0    +nan t  +nan | HOLDS
+rdir_price                   | FAIL → FAIL |   437  +7.05 t +1.25 →   458  +7.20 t +1.29 |  271   +4.47 →  286   +5.75 |    0    +nan t  +nan | HOLDS
+rdir_price_delta             | FAIL → FAIL |   158 +16.36 t +1.94 →   159 +15.56 t +1.85 |   94  +17.07 →   98  +19.80 |    0    +nan t  +nan | HOLDS
+rdir_price_delta_compl       | FAIL → FAIL |   394  +8.57 t +1.47 →   416  +8.27 t +1.43 |  264   +4.66 →  279   +5.96 |    0    +nan t  +nan | HOLDS
+rg_ema_asia                  | FAIL → FAIL |   822  +1.59 t +1.44 →   946  +0.86 t +0.77 |  256   +5.42 →  375   +2.69 |  104   -3.28 t -0.66 | HOLDS
+rg_ema_ldn                   | FAIL → FAIL |   487  -1.42 t -0.77 →   582  -1.17 t -0.66 |  248   +0.22 →  353   -0.49 |   92   -0.13 t -0.03 | CHANGED (2025-26 sign)
+rg_ema_ny                    | FAIL → FAIL |  2091  +0.70 t +0.61 →  2187  +0.15 t +0.13 |  237  +13.18 →  348   +5.70 |   95  -15.54 t -1.33 | HOLDS
+rg_fade_asia                 | FAIL → FAIL |   675  -0.44 t -0.38 →   675  -0.44 t -0.38 |  224   -3.77 →  330   -2.30 |   91   +4.07 t +0.53 | HOLDS
+rg_fade_ldn                  | FAIL → FAIL |   436  +1.39 t +0.59 →   510  -2.06 t -0.94 |  212   +8.36 →  303   +1.58 |   76  -10.83 t -1.54 | HOLDS
+rg_fade_ny                   | FAIL → FAIL |   402  -5.14 t -2.81 →   462  -5.12 t -2.12 |  214   -9.32 →  305   -9.59 |   81  -11.52 t -1.41 | HOLDS
+rg_flag5_trend_fri           | FAIL → FAIL |    69  +4.73 t +0.64 →    72  +6.84 t +0.87 |   10   +7.29 →   14  +14.04 |    4  +30.91 t +0.42 | HOLDS
+rg_flag5_trend_fri_not       | PASS → PASS |   438  +7.89 t +2.78 →   458  +7.17 t +2.46 |   50   +9.87 →   75  +10.22 |   20  -14.50 t -0.57 | HOLDS
+rg_flag5_trend_mon           | FAIL → FAIL |    72  +4.47 t +0.66 →    77  +7.48 t +1.04 |   17   -1.34 →   22  +10.52 |    3  -21.50 t -0.46 | CHANGED (2025-26 sign)
+rg_flag5_trend_mon_not       | PASS → PASS |   431  +9.62 t +3.27 →   451  +8.77 t +2.88 |   43  +15.57 →   67   +7.49 |   21  -10.91 t -0.43 | HOLDS
+rg_flag5_trend_narrow        | FAIL → FAIL |    90  -1.54 t -0.28 →    96  +1.13 t +0.18 |    9  -15.46 →   15   +0.49 |    5   -2.52 t -0.06 | CHANGED (walk_forward, robustness)
+rg_flag5_trend_narrow_not    | PASS → PASS |   419 +10.64 t +3.64 →   435  +9.00 t +3.00 |   44  +16.60 →   67  +11.75 |   19   -6.64 t -0.22 | HOLDS
+rg_flag5_trend_trend         | PASS → PASS |   289  +7.64 t +2.83 →   312  +7.44 t +2.41 |   37   -0.44 →   60   +0.18 |   17   +8.04 t +0.28 | CHANGED (2025-26 sign)
+rg_flag5_trend_trend_not     | FAIL → FAIL |   194 +13.95 t +2.60 →   200 +12.54 t +2.35 |   14  +49.44 →   19  +24.76 |    6  -61.15 t -1.26 | HOLDS
+rg_flag5_trend_up5           | FAIL → FAIL |    57  +1.17 t +0.21 →    63  +3.26 t +0.47 |   11  -11.81 →   19   -5.77 |    7   -8.29 t -0.22 | HOLDS
+rg_flag5_trend_up5_not       | PASS → PASS |   424  +8.68 t +2.99 →   440  +8.29 t +2.74 |   49  +15.09 →   70  +14.07 |   17   -4.25 t -0.13 | HOLDS
+rg_flag5_trend_vixfall       | PASS → PASS |   171 +16.28 t +3.39 →   181 +18.68 t +3.72 |   12  +35.21 →   22  +41.55 |    8  +25.09 t +0.64 | HOLDS
+rg_flag5_trend_vixfall_not   | FAIL → FAIL |   310  +6.40 t +1.94 →   324  +3.96 t +1.16 |   42   +9.80 →   59   -1.47 |   15  -28.20 t -0.87 | CHANGED (2025-26 sign)
+rg_flag5_trend_vixhi         | FAIL → FAIL |   132  +8.71 t +1.24 →   137  +7.78 t +1.13 |   12   +5.78 →   17   -0.78 |    5  -16.52 t -0.38 | CHANGED (2025-26 sign)
+rg_flag5_trend_vixhi_not     | PASS → PASS |   336  +7.49 t +2.79 →   360  +7.99 t +2.64 |   43  +16.18 →   67  +15.78 |   19   -1.82 t -0.06 | HOLDS
+rg_flag5_trend_vixlo         | FAIL → FAIL |   175  +1.74 t +0.73 →   177  +1.11 t +0.46 |    7  -15.27 →   11   +8.88 |    1  -78.75 t  +nan | CHANGED (robustness)
+rg_flag5_trend_vixlo_not     | FAIL → FAIL |   327  +9.95 t +2.59 →   347  +8.26 t +2.10 |   53  +12.70 →   78   +9.02 |   23   -0.55 t -0.02 | HOLDS
+rg_flag5_trend_vixrise       | FAIL → FAIL |   126  +2.47 t +0.45 →   128  +1.17 t +0.21 |   16  +18.83 →   22   -7.07 |    6  -76.12 t -2.13 | CHANGED (2025-26 sign)
+rg_flag5_trend_vixrise_not   | PASS → PASS |   374  +9.28 t +3.02 →   396 +10.52 t +3.25 |   44   +3.79 →   67  +10.30 |   18   +9.53 t +0.36 | HOLDS
+rg_flag5_trend_wide          | PASS → PASS |    99 +16.64 t +2.20 →   104 +18.29 t +2.33 |   15  +33.42 →   23  +38.89 |    7  +44.98 t +0.92 | HOLDS
+rg_flag5_trend_wide_not      | PASS → FAIL |   360  +7.22 t +2.42 →   375  +5.46 t +1.77 |   45   +4.03 →   66   -0.89 |   17  -32.82 t -1.36 | CHANGED (controls)
+rg_gap_or_retest_fri         | PASS → PASS |   259 +12.67 t +2.82 →   263 +12.63 t +2.80 |   26  -17.55 →   42  -16.55 |   14   -0.64 t -0.01 | HOLDS
+rg_gap_or_retest_fri_not     | PASS → PASS |  1086  +7.74 t +3.20 →  1140  +7.40 t +3.05 |  120  +14.97 →  174   +9.32 |   49   -5.27 t -0.25 | HOLDS
+rg_gap_or_retest_mon         | FAIL → FAIL |   192  +5.55 t +1.07 →   192  +4.97 t +0.96 |   28   +3.55 →   40   -6.95 |   10  -67.06 t -2.23 | CHANGED (2025-26 sign)
+rg_gap_or_retest_mon_not     | PASS → PASS |  1063 +10.41 t +4.19 →  1128 +10.29 t +4.13 |  118  +12.49 →  176   +9.42 |   53  +13.99 t +0.68 | HOLDS
+rg_gap_or_retest_narrow      | PASS → PASS |   287 +14.84 t +3.25 →   300 +14.72 t +3.21 |   32   +6.43 →   45   +8.00 |   11   +6.74 t +0.17 | HOLDS
+rg_gap_or_retest_narrow_not  | PASS → PASS |  1045  +7.06 t +2.88 →  1094  +6.44 t +2.60 |  114   +9.95 →  171   +3.31 |   52   -6.57 t -0.31 | HOLDS
+rg_gap_or_retest_trend       | PASS → PASS |   698  +7.63 t +2.66 →   748  +8.46 t +2.89 |   79  +10.22 →  129  +14.70 |   38  +33.09 t +1.61 | HOLDS
+rg_gap_or_retest_trend_not   | PASS → PASS |   622 +10.35 t +3.18 →   620 +10.34 t +3.24 |   67   +7.95 →   87   -4.87 |   25  -55.11 t -2.00 | CHANGED (2025-26 sign)
+rg_gap_or_retest_up5         | FAIL → FAIL |   220  +6.83 t +1.45 →   238  +6.52 t +1.35 |   25   +1.77 →   41   +6.28 |   14  +30.76 t +0.74 | HOLDS
+rg_gap_or_retest_up5_not     | PASS → PASS |  1155  +8.80 t +3.75 →  1185  +7.85 t +3.29 |  121  +10.71 →  175   +3.82 |   49  -14.25 t -0.67 | HOLDS
+rg_gap_or_retest_vixfall     | PASS → PASS |   465 +19.44 t +5.10 →   471 +15.88 t +4.25 |   45  +39.48 →   68  +12.32 |   21  -64.29 t -2.40 | HOLDS
+rg_gap_or_retest_vixfall_not | FAIL → FAIL |   757  +4.58 t +1.73 →   792  +2.75 t +1.03 |  101   -4.32 →  148   +0.60 |   42  +25.78 t +1.08 | CHANGED (2025-26 sign)
+rg_gap_or_retest_vixhi       | PASS → PASS |   386 +14.79 t +2.76 →   394 +15.29 t +2.87 |   39  +18.84 →   47  +22.36 |    8  +39.52 t +0.80 | HOLDS
+rg_gap_or_retest_vixhi_not   | PASS → PASS |  1019  +6.58 t +3.34 →  1081  +5.71 t +2.66 |  107  +16.69 →  169   +7.42 |   55   -7.01 t -0.35 | HOLDS
+rg_gap_or_retest_vixlo       | FAIL → FAIL |   310  +5.05 t +1.75 →   310  +5.05 t +1.75 |   10  -16.27 →   18   -6.98 |    6  -62.37 t -1.83 | HOLDS
+rg_gap_or_retest_vixlo_not   | PASS → PASS |   920 +11.12 t +3.72 →   982 +10.27 t +3.46 |  136  +11.05 →  198   +5.31 |   57   +1.87 t +0.09 | HOLDS
+rg_gap_or_retest_vixrise     | FAIL → FAIL |   336  -1.24 t -0.32 →   336  -1.24 t -0.32 |   44  -13.47 →   59  -14.73 |   14  -13.96 t -0.43 | HOLDS
+rg_gap_or_retest_vixrise_not | PASS → PASS |   935 +14.43 t +5.36 →   990 +12.66 t +4.64 |  102  +27.16 →  157  +15.75 |   49   -5.39 t -0.25 | HOLDS
+rg_gap_or_retest_wide        | FAIL → FAIL |   297  -1.43 t -0.32 →   315  +1.04 t +0.22 |   49   +1.46 →   67  +12.28 |   18  +41.75 t +1.36 | HOLDS
+rg_gap_or_retest_wide_not    | PASS → PASS |  1005 +11.91 t +4.90 →  1038 +10.83 t +4.41 |   97  +16.24 →  149   +2.89 |   45  -22.17 t -1.08 | HOLDS
+rg_orbx15_gap_fri            | PASS → PASS |   263 +13.64 t +2.72 →   276 +12.77 t +2.39 |   24  +34.66 →   40  +15.18 |   14   +2.00 t +0.03 | HOLDS
+rg_orbx15_gap_fri_not        | PASS → FAIL |  1049  +7.07 t +2.97 →  1097  +6.37 t +2.56 |  111  +16.34 →  166   +2.17 |   49  -31.98 t -1.85 | CHANGED (controls)
+rg_orbx15_gap_mon            | FAIL → FAIL |   207  +9.69 t +1.74 →   207  +7.99 t +1.42 |   26   +8.25 →   40  -13.59 |   12  -99.92 t -7.32 | CHANGED (2025-26 sign)
+rg_orbx15_gap_mon_not        | PASS → PASS |  1120  +9.00 t +3.63 →  1169  +8.19 t +3.34 |  109  +10.04 →  166   +1.20 |   51   -7.92 t -0.43 | HOLDS
+rg_orbx15_gap_narrow         | PASS → PASS |   262 +13.71 t +2.83 →   267 +12.87 t +2.64 |   28  +11.10 →   42   +5.36 |   11  -12.89 t -0.35 | HOLDS
+rg_orbx15_gap_narrow_not     | PASS → PASS |  1036  +7.36 t +2.96 →  1081  +5.50 t +2.21 |  106  +10.01 →  162   -1.78 |   51  -24.59 t -1.33 | CHANGED (2025-26 sign)
+rg_orbx15_gap_trend          | PASS → PASS |   656  +7.20 t +2.32 →   703  +7.01 t +2.13 |   72  +21.50 →  105  +13.68 |   32  +13.88 t +0.53 | HOLDS
+rg_orbx15_gap_trend_not      | PASS → FAIL |   631  +8.22 t +2.56 →   626  +7.40 t +2.33 |   63   -3.79 →   87  -20.70 |   28  -69.52 t -4.29 | CHANGED (controls)
+rg_orbx15_gap_up5            | FAIL → FAIL |   220  +2.23 t +0.49 →   237  +6.20 t +1.20 |   23  +12.95 →   39  +42.90 |   14  +65.39 t +1.54 | HOLDS
+rg_orbx15_gap_up5_not        | PASS → FAIL |  1126  +7.72 t +3.18 →  1147  +6.09 t +2.53 |  112   +9.03 →  167   -5.41 |   49  -41.40 t -2.54 | CHANGED (controls)
+rg_orbx15_gap_vixfall        | PASS → PASS |   426 +13.42 t +3.47 →   442 +13.56 t +3.21 |   42  +47.43 →   65  +28.87 |   20  -24.48 t -0.58 | HOLDS
+rg_orbx15_gap_vixfall_not    | FAIL → FAIL |   796  +2.63 t +1.05 →   834  +2.59 t +0.96 |   93   -1.04 →  141   -7.00 |   43  -11.20 t -0.54 | HOLDS
+rg_orbx15_gap_vixhi          | PASS → PASS |   345 +14.21 t +2.54 →   352 +13.82 t +2.47 |   38  +11.53 →   45  +11.00 |    7   +8.12 t +0.15 | HOLDS
+rg_orbx15_gap_vixhi_not      | PASS → PASS |   990  +4.89 t +2.36 →  1044  +3.29 t +1.51 |   97  +22.76 →  161   +3.02 |   56  -27.19 t -1.19 | HOLDS
+rg_orbx15_gap_vixlo          | FAIL → FAIL |   370  +1.03 t +0.44 →   375  +0.84 t +0.35 |   10  -15.71 →   18   -0.62 |    6  -49.15 t -1.35 | HOLDS
+rg_orbx15_gap_vixlo_not      | PASS → PASS |   824 +11.65 t +3.49 →   875  +9.33 t +2.84 |  125  +11.73 →  188   -1.78 |   57  -22.95 t -1.33 | CHANGED (2025-26 sign)
+rg_orbx15_gap_vixrise        | FAIL → FAIL |   359  -2.24 t -0.62 →   373  -2.51 t -0.65 |   32   +0.65 →   46   -2.48 |   13   -0.48 t -0.01 | CHANGED (2025-26 sign)
+rg_orbx15_gap_vixrise_not    | PASS → PASS |   897 +11.42 t +4.13 →   914  +9.79 t +3.62 |   90  +26.45 →  147   +6.03 |   50  -30.47 t -1.71 | HOLDS
+rg_orbx15_gap_wide           | FAIL → FAIL |   302  +3.38 t +0.71 →   318  +6.87 t +1.33 |   39  +24.19 →   55  +38.29 |   16  +72.64 t +1.50 | HOLDS
+rg_orbx15_gap_wide_not       | PASS → PASS |   978  +9.45 t +3.78 →   993  +7.50 t +3.12 |   85  +24.24 →  137   -2.76 |   44  -54.25 t -3.77 | CHANGED (2025-26 sign)
+rg_pdm_mom_fri               | FAIL → FAIL |    17 +26.09 t +1.26 →    19 +12.84 t +0.62 |    8  +38.83 →   14   +1.06 |    6  -49.29 t -1.19 | HOLDS
+rg_pdm_mom_fri_not           | PASS → PASS |   302 +12.59 t +3.16 →   319 +13.34 t +3.21 |   48  +45.25 →   65  +40.39 |   14   +3.82 t +0.10 | HOLDS
+rg_pdm_mom_mon               | FAIL → FAIL |    25 +26.19 t +1.40 →    29 +35.97 t +1.94 |   13  +51.42 →   17  +62.16 |    3  +83.37 t +0.93 | HOLDS
+rg_pdm_mom_mon_not           | PASS → PASS |   313 +12.96 t +3.21 →   324 +10.29 t +2.54 |   43  +42.19 →   62  +25.54 |   17  -28.97 t -0.97 | HOLDS
+rg_pdm_mom_narrow            | FAIL → FAIL |    83  +8.20 t +0.97 →    88  +8.96 t +1.07 |   15  +46.51 →   20  +40.27 |    4   -7.60 t -0.15 | HOLDS
+rg_pdm_mom_narrow_not        | PASS → PASS |   246 +17.89 t +3.96 →   264 +16.86 t +3.56 |   41  +43.53 →   59  +31.10 |   16  -13.24 t -0.38 | HOLDS
+rg_pdm_mom_trend             | FAIL → FAIL |   180  +5.02 t +1.07 →   196  +6.27 t +1.26 |   25  +24.84 →   41  +23.09 |   13  +15.30 t +0.43 | HOLDS
+rg_pdm_mom_trend_not         | PASS → PASS |   187 +22.32 t +3.86 →   194 +20.65 t +3.50 |   31  +60.05 →   38  +44.57 |    7  -63.03 t -1.34 | HOLDS
+rg_pdm_mom_up5               | FAIL → FAIL |    18 +20.12 t +1.29 →    23 +15.38 t +0.93 |   14  +26.58 →   18  +24.83 |    3  -11.53 t -0.14 | HOLDS
+rg_pdm_mom_up5_not           | PASS → PASS |   311 +11.22 t +2.83 →   330 +10.82 t +2.63 |   42  +50.25 →   61  +35.95 |   17  -12.22 t -0.38 | HOLDS
+rg_pdm_mom_vixfall           | PASS → PASS |   119 +19.82 t +2.53 →   129 +18.19 t +2.29 |   20  +56.82 →   31  +38.34 |    9  -26.50 t -0.66 | HOLDS
+rg_pdm_mom_vixfall_not       | PASS → PASS |   231  +7.67 t +1.89 →   243  +7.72 t +1.80 |   36  +37.39 →   48  +30.24 |   11   -0.35 t -0.01 | HOLDS
+rg_pdm_mom_vixhi             | FAIL → FAIL |    89  +8.80 t +0.97 →    91  +8.08 t +0.90 |   10   +0.02 →   12  -18.02 |    2 -108.27 t  +nan | CHANGED (2025-26 sign)
+rg_pdm_mom_vixhi_not         | PASS → PASS |   243 +14.85 t +3.62 →   263 +14.95 t +3.39 |   47  +51.38 →   67  +40.87 |   17   -4.49 t -0.14 | HOLDS
+rg_pdm_mom_vixlo             | FAIL → FAIL |    75  +5.29 t +1.19 →    75  +5.29 t +1.19 |    6  +33.15 →   11  +49.47 |    2  -27.32 t  +nan | HOLDS
+rg_pdm_mom_vixlo_not         | PASS → PASS |   256 +18.29 t +3.51 →   274 +16.40 t +3.09 |   50  +45.67 →   68  +30.82 |   18  -10.43 t -0.32 | HOLDS
+rg_pdm_mom_vixrise           | FAIL → FAIL |    74  +8.28 t +1.15 →    80  +2.08 t +0.29 |   12  +50.47 →   18   +8.85 |    6  -74.40 t -3.12 | HOLDS
+rg_pdm_mom_vixrise_not       | PASS → PASS |   282 +13.58 t +3.18 →   299 +14.83 t +3.33 |   44  +42.66 →   61  +40.67 |   14  +14.58 t +0.38 | HOLDS
+rg_pdm_mom_wide              | FAIL → FAIL |    67 +18.82 t +1.89 →    75 +17.46 t +1.70 |   17  +28.97 →   25  +21.65 |    7   -8.67 t -0.15 | HOLDS
+rg_pdm_mom_wide_not          | PASS → PASS |   274  +8.40 t +2.03 →   289  +8.35 t +1.96 |   39  +51.03 →   54  +38.87 |   13  -13.97 t -0.41 | HOLDS
+rgm_F_acr                    | FAIL → FAIL |  1257  +0.09 t +0.06 →  1342  -0.04 t -0.02 |  164   -9.08 →  249   -5.41 |   75   +8.49 t +0.51 | HOLDS
+rgm_F_acr_not                | FAIL → FAIL |   743  -1.36 t -0.76 →   838  -1.01 t -0.55 |  180   +1.62 →  263   +2.69 |   70   +8.91 t +0.83 | HOLDS
+rgm_F_all                    | FAIL → FAIL |  1294  -2.74 t -1.99 →  1370  -3.16 t -2.18 |  230   +2.12 →  342   -0.63 |   98   -6.02 t -0.68 | CHANGED (2025-26 sign)
+rgm_F_eff                    | FAIL → FAIL |   193  -7.31 t -1.74 →   192  -6.97 t -1.66 |   65   -8.47 →   91  -12.11 |   21  -27.21 t -1.62 | HOLDS
+rgm_F_eff_not                | FAIL → FAIL |  1328  -1.84 t -1.44 →  1401  -2.23 t -1.56 |  220   +0.96 →  329   -0.53 |   95   -2.85 t -0.31 | CHANGED (screen)
+rgm_F_gap                    | FAIL → FAIL |  1042  -2.83 t -1.72 →  1077  -3.93 t -2.21 |  191   -3.93 →  287   -4.06 |   84   -4.74 t -0.49 | HOLDS
+rgm_F_gap_not                | FAIL → FAIL |   310  +1.00 t +0.44 →   314  +0.27 t +0.12 |   39  +31.74 →   55  +17.23 |   14  -13.73 t -0.61 | HOLDS
+rgm_F_onr                    | FAIL → FAIL |   521  -0.17 t -0.07 →   585  -1.50 t -0.62 |   94   +9.55 →  158   +4.92 |   52   -2.10 t -0.18 | HOLDS
+rgm_F_onr_not                | FAIL → FAIL |   844  -4.13 t -2.30 →   857  -4.29 t -2.34 |  136   -3.02 →  184   -5.40 |   46  -10.45 t -0.78 | HOLDS
+rgm_F_orw                    | FAIL → FAIL |   816  -2.86 t -1.76 →   880  -1.85 t -0.97 |  124   -0.09 →  181   +2.41 |   54   +8.56 t +0.63 | CHANGED (2025-26 sign)
+rgm_F_orw_not                | FAIL → FAIL |   601  +1.14 t +0.47 →   628  -0.30 t -0.12 |  106   +2.01 →  161   -4.05 |   44  -23.91 t -2.30 | CHANGED (screen)
+rgm_F_pdt                    | FAIL → FAIL |   499  -1.12 t -0.47 →   505  -2.59 t -1.10 |  119   +6.92 →  181   +0.76 |   55   -8.79 t -0.72 | HOLDS
+rgm_F_pdt_not                | FAIL → FAIL |   780  -2.52 t -1.40 →   812  -3.02 t -1.58 |  111   -3.03 →  161   -2.20 |   43   -2.48 t -0.19 | HOLDS
+rgm_F_vix                    | FAIL → FAIL |   529  -0.59 t -0.18 →   537  -0.80 t -0.24 |   58   +3.27 →   71   -2.96 |   12  -28.52 t -1.56 | CHANGED (2025-26 sign)
+rgm_F_vix_not                | FAIL → FAIL |   630  -2.53 t -1.69 →   729  -3.10 t -1.48 |  172   +1.73 →  271   -0.03 |   86   -2.88 t -0.29 | CHANGED (2025-26 sign)
+rgm_T_acr                    | FAIL → FAIL |  1561  +3.82 t +1.64 →  1637  +3.43 t +1.46 |  224   +9.67 →  317   +8.51 |   81   +6.18 t +0.34 | HOLDS
+rgm_T_acr_not                | PASS → PASS |  1701  +5.18 t +2.67 →  1781  +4.05 t +2.06 |  227  +14.22 →  332   +6.21 |   93  -15.81 t -1.21 | HOLDS
+rgm_T_all                    | FAIL → FAIL |  1766  +5.00 t +2.29 →  1887  +4.16 t +1.91 |  267   +9.79 →  388   +2.28 |  106  -17.37 t -1.23 | HOLDS
+rgm_T_eff                    | PASS → PASS |  1535  +7.18 t +3.05 →  1616  +6.18 t +2.53 |  170  +21.62 →  251  +10.52 |   73  -15.84 t -0.78 | HOLDS
+rgm_T_eff_not                | FAIL → FAIL |  1669  +3.43 t +1.58 →  1767  +3.02 t +1.40 |  261   +3.51 →  379   -1.91 |  104  -15.53 t -1.11 | CHANGED (2025-26 sign)
+rgm_T_gap                    | PASS → FAIL |  1827  +5.15 t +2.59 →  1871  +4.32 t +2.20 |  224  +11.09 →  326   +1.39 |   90  -20.09 t -1.32 | CHANGED (controls)
+rgm_T_gap_not                | FAIL → FAIL |   191  -8.59 t -1.90 →   210  -4.50 t -0.87 |   43  +19.24 →   62  +24.58 |   16  +22.82 t +0.58 | HOLDS
+rgm_T_onr                    | FAIL → FAIL |   541  -1.01 t -0.27 →   557  -1.30 t -0.36 |   99   +1.00 →  168   -5.54 |   57  -16.60 t -0.97 | CHANGED (2025-26 sign)
+rgm_T_onr_not                | FAIL → FAIL |  1185  +5.33 t +2.14 →  1237  +5.15 t +2.06 |  168  +22.24 →  220  +13.38 |   49  -19.66 t -1.13 | HOLDS
+rgm_T_orw                    | FAIL → FAIL |   994  +2.63 t +1.07 →  1053  +2.00 t +0.82 |  153   +8.18 →  212   -0.57 |   56  -20.94 t -1.43 | CHANGED (2025-26 sign)
+rgm_T_orw_not                | FAIL → FAIL |   815  +7.46 t +2.19 →   861  +6.23 t +1.85 |  114  +11.95 →  176   +5.71 |   50  -13.38 t -0.53 | HOLDS
+rgm_T_pdt                    | FAIL → FAIL |   627  +2.51 t +0.67 →   695  +2.04 t +0.55 |  140  +12.42 →  208  +15.55 |   60   -6.03 t -0.34 | HOLDS
+rgm_T_pdt_not                | FAIL → FAIL |  1112  +5.08 t +2.16 →  1121  +3.70 t +1.58 |  127   +6.89 →  180   +0.65 |   46   -8.35 t -0.35 | HOLDS
+rgm_T_vix                    | FAIL → FAIL |   594  +1.06 t +0.27 →   609  +1.14 t +0.30 |   64  +13.33 →   79  +11.67 |   14   +9.76 t +0.31 | HOLDS
+rgm_T_vix_not                | FAIL → FAIL |  1377  +4.53 t +2.14 →  1483  +3.06 t +1.41 |  203  +17.38 →  309   +5.76 |   92  -20.94 t -1.37 | HOLDS
+rnbox_break_of               | PASS → PASS |   334 +12.31 t +2.43 →   337 +12.48 t +2.48 |  209  +19.49 →  219  +16.97 |    0    +nan t  +nan | HOLDS
+rnbox_break_price            | FAIL → FAIL |  1427  -0.94 t -0.51 →  1435  -1.13 t -0.61 |  308   +2.44 →  447   -0.64 |  123   -7.65 t -0.96 | CHANGED (screen)
+rnbox_sweep_of               | FAIL → FAIL |   108 -17.08 t -2.52 →   108 -17.08 t -2.52 |   72  -13.91 →   77  -15.18 |    0    +nan t  +nan | HOLDS
+rnbox_sweep_price            | FAIL → FAIL |   863  -3.04 t -2.09 →   866  -2.79 t -1.91 |  258   -2.22 →  373   -4.38 |  105  -12.49 t -1.49 | HOLDS
+rv_close                     | FAIL → FAIL |   397  +0.20 t +0.08 →   453  +1.48 t +0.58 |  142   -1.18 →  196   +3.57 |   48  +16.54 t +1.59 | CHANGED (walk_forward)
+rv_lunch                     | FAIL → FAIL |   149  -8.07 t -1.85 →   151  -6.98 t -1.63 |   62  -11.71 →   80  -23.68 |   16  -61.94 t -2.95 | HOLDS
+rv_pdx                       | FAIL → FAIL |   161  +0.50 t +0.13 →   161  +0.50 t +0.13 |   37   +2.18 →   56   -8.59 |   13  -30.65 t -1.09 | CHANGED (2025-26 sign)
+rv_stretch                   | FAIL → FAIL |   286  -2.44 t -1.32 →   286  -2.44 t -1.32 |  277   -3.64 →  395   -2.96 |  103   +0.64 t +0.08 | HOLDS
+s4_day_short                 | PASS → PASS |   417 +24.60 t +3.24 →   457 +13.48 t +1.74 |  121  +54.33 →  178  +21.12 |   49  -60.81 t -1.69 | HOLDS
+sc_continue                  | FAIL → FAIL |   517  -2.06 t -0.87 →   550  -1.22 t -0.47 |   39   +7.29 →   58  +14.18 |   18  +27.48 t +1.27 | HOLDS
+scalp_daily_1005             | FAIL → FAIL |   780  +0.25 t +0.25 →   829  +0.29 t +0.30 |  273   +0.55 →  397   +0.15 |  108   -2.43 t -0.53 | HOLDS
+scalp_m1_1000                | PASS → PASS |   365  +2.75 t +2.65 →   371  +1.91 t +1.78 |   53   +9.20 →   74   +2.67 |   18  -19.89 t -1.64 | HOLDS
+scalp_mom_vwap               | FAIL → FAIL |   820  +0.03 t +0.04 →   901  +0.26 t +0.27 |  184   +3.60 →  265   +4.00 |   68   +2.20 t +0.38 | HOLDS
+sess_cont_t                  | PASS → PASS |  1453  +5.64 t +3.08 →  1496  +6.51 t +3.48 |  189   -3.52 →  252  +14.56 |   59  +13.64 t +0.81 | CHANGED (2025-26 sign)
+shock_fade_rel120            | FAIL → FAIL |   351  -2.68 t -0.84 →   385  -2.82 t -0.81 |   75   -2.83 →  115   +7.34 |   37  +35.27 t +1.27 | CHANGED (2025-26 sign)
+shock_fade_rel               | FAIL → FAIL |   426  +0.38 t +0.18 →   466  +0.38 t +0.16 |   75   -1.86 →  115   -0.57 |   37   +4.75 t +0.31 | HOLDS
+smc_fvg_dp                   | FAIL → FAIL |  1371  +2.06 t +1.73 →  1444  +2.08 t +1.66 |  145   +4.02 →  208   +4.47 |   53  +10.25 t +0.75 | HOLDS
+smc_fvg_fill                 | FAIL → FAIL |   573  -2.90 t -1.18 →   573  -2.90 t -1.18 |  313   -2.49 →  452   -2.33 |  123   -1.79 t -0.22 | HOLDS
+smc_fvg_fill_lux             | FAIL → FAIL |  1646  -0.94 t -0.66 →  1731  -0.26 t -0.18 |  293   +3.35 →  424   +6.42 |  117  +16.59 t +1.52 | HOLDS
+smc_ob_dp                    | FAIL → FAIL |   856  +2.72 t +1.53 →   897  +2.00 t +1.08 |   94  +13.57 →  137   +1.94 |   36  -20.72 t -1.27 | HOLDS
+smc_ob_retest                | FAIL → FAIL |  2005  -0.66 t -0.52 →  2015  -0.73 t -0.57 |  307   -4.47 →  441   -5.56 |  119   -6.24 t -0.62 | HOLDS
+smc_ob_retest_lux            | FAIL → FAIL |   925  -0.64 t -0.41 →   955  -1.45 t -0.87 |   46   -0.85 →   63   -0.09 |   16   -5.21 t -0.17 | HOLDS
+so_cascade                   | PASS → PASS |  2333  +4.93 t +3.33 →  2429  +4.18 t +2.77 |  251  +13.00 →  311  +10.37 |   84  -11.53 t -0.72 | HOLDS
+so_cascade__tape_trend       | FAIL → FAIL |  1915  +3.19 t +1.94 →  1979  +2.74 t +1.62 |  199  +17.01 →  277  +14.59 |   69  +11.83 t +0.62 | HOLDS
+so_cascade_eff               | PASS → PASS |  2107  +4.57 t +3.00 →  2192  +4.27 t +2.73 |  221  +11.84 →  311   +8.96 |   79   -0.17 t -0.01 | HOLDS
+so_cascade_eff_not           | FAIL → FAIL |   770  +5.79 t +2.21 →   831  +3.95 t +1.45 |  114  +17.91 →  176   +7.33 |   57  -14.74 t -0.80 | HOLDS
+so_cascade_hw                | PASS → PASS |  2149  +1.68 t +1.44 →  2247  +1.29 t +1.10 |  215  +12.63 →  311   +6.76 |   84   -7.22 t -0.56 | HOLDS
+so_cascade_nofomc            | PASS → PASS |  2306  +4.78 t +3.18 →  2405  +4.05 t +2.64 |  246  +14.47 →  357   +7.17 |   98  -13.56 t -0.95 | HOLDS
+so_cascade_wide              | PASS → PASS |  1977  +1.96 t +1.53 →  2079  +1.77 t +1.33 |  215  +12.19 →  311  +10.88 |   84   +7.31 t +0.52 | HOLDS
+strong_open                  | FAIL → PASS |  1120  +4.28 t +1.90 →  1175  +4.29 t +1.84 |  137  +11.37 →  198   +5.38 |   52  -21.98 t -1.12 | CHANGED (controls)
+strong_open__tape_trend      | FAIL → PASS |   797  +4.66 t +1.78 →   828  +4.23 t +1.60 |   77  +23.56 →   87  +34.90 |   23  +14.15 t +0.34 | CHANGED (controls)
+strong_open_hw               | PASS → PASS |  1051  +1.88 t +1.09 →  1112  +1.61 t +0.92 |  137  +14.44 →  198   +9.94 |   52   -6.53 t -0.38 | HOLDS
+strong_open_wide             | FAIL → FAIL |  1021  +2.10 t +1.14 →  1082  +2.97 t +1.51 |  137  +16.85 →  198  +17.10 |   52  +13.15 t +0.70 | HOLDS
+sw_conf_base                 | FAIL → FAIL |  1299  -0.87 t -0.54 →  1391  -2.93 t -1.76 |  303   +7.27 →  437   +2.12 |  119  -10.59 t -1.01 | HOLDS
+sw_conf_flow                 | FAIL → FAIL |   498  +0.96 t +0.30 →   498  +0.96 t +0.30 |  260   +3.01 →  272   +2.88 |    0    +nan t  +nan | HOLDS
+sw_conf_fresh                | FAIL → FAIL |   794  +0.18 t +0.09 →   861  -1.53 t -0.72 |  266   +6.11 →  390   +0.52 |  109   -9.69 t -1.30 | HOLDS
+sw_conf_gap                  | FAIL → FAIL |   685  -0.97 t -0.73 →   770  -1.13 t -0.77 |  193   +4.10 →  278   +2.10 |   74   +0.14 t +0.02 | HOLDS
+sw_conf_quiet                | FAIL → FAIL |   417  +0.97 t +0.50 →   427  +0.39 t +0.20 |  101   +8.00 →  125   +3.30 |   24  -19.05 t -1.21 | HOLDS
+sw_conf_size                 | FAIL → FAIL |  1412  +0.26 t +0.17 →  1483  -1.00 t -0.62 |  290   +6.52 →  420   +0.25 |  115  -13.65 t -1.23 | HOLDS
+sw_conf_slope                | FAIL → FAIL |  1051  +0.45 t +0.26 →  1112  -1.01 t -0.55 |  263   +7.57 →  377   +2.33 |  105  -11.69 t -1.11 | HOLDS
+sw_conf_v2                   | FAIL → FAIL |  1044  +0.34 t +0.19 →  1157  -1.32 t -0.68 |  297   +7.24 →  429   +3.10 |  117   -8.74 t -0.80 | HOLDS
+sw_conf_v3                   | FAIL → FAIL |   902  +1.11 t +0.60 →   912  +0.19 t +0.11 |  280   +3.75 →  401   -1.83 |  107  -15.17 t -1.32 | CHANGED (walk_forward)
+sw_conf_vix                  | FAIL → FAIL |   395  -2.64 t -1.09 →   402  -3.50 t -1.44 |   97   +1.31 →  138   +0.13 |   37   -7.69 t -0.39 | HOLDS
+sw_conf_vws                  | FAIL → FAIL |  1173  -1.81 t -1.08 →  1219  -1.94 t -1.10 |  289   +0.53 →  415   -1.05 |  111  -10.58 t -0.85 | CHANGED (2025-26 sign)
+td_afternoon                 | FAIL → FAIL |   524  -0.49 t -0.31 →   548  +0.26 t +0.16 |   86   -2.43 →  113   +1.09 |   23  +36.60 t +3.02 | CHANGED (2025-26 sign)
+td_vwap_pb                   | FAIL → FAIL |   402  +2.34 t +0.76 →   441  +1.34 t +0.43 |  127  +12.87 →  172   +8.53 |   40   -5.71 t -0.35 | HOLDS
+trend_box2                   | FAIL → FAIL |   455  +2.10 t +0.95 →   495  +2.62 t +1.13 |  102  -11.21 →  152   -6.80 |   43   +3.70 t +0.26 | HOLDS
+trend_day_pb                 | FAIL → FAIL |   903  +3.91 t +1.75 →   953  +4.47 t +1.83 |  134  +26.41 →  164  +23.56 |   42  +12.21 t +0.47 | HOLDS
+ts_vwap30_confirm            | FAIL → FAIL |   348  +1.12 t +0.70 →   490  +0.63 t +0.46 |  396   +1.47 →  538   +0.93 |  117   -2.28 t -0.82 | HOLDS
+tue_turn                     | FAIL → FAIL |   159  +8.32 t +0.99 →   170  +7.99 t +0.91 |   20  +79.53 →   30  +56.26 |    9  +18.94 t +0.26 | HOLDS
+tue_turn_not                 | FAIL → FAIL |   139  +1.99 t +0.24 →   150 +10.50 t +1.04 |   37  -14.02 →   52  +18.41 |   13  +95.50 t +1.28 | CHANGED (screen, robustness)
+tuesday_turnaround           | FAIL → FAIL |   152 +11.32 t +1.32 →   159 +13.59 t +1.52 |    8 +110.44 →   19 +108.28 |    4 +134.19 t +1.02 | HOLDS
+turn_of_month                | FAIL → FAIL |   466  +4.95 t +0.80 →   497  +5.90 t +0.85 |   48  +33.50 →   69  +51.91 |   18 +100.53 t +1.54 | HOLDS
+union_2r                     | PASS → PASS |  2744  +4.13 t +2.98 →  2865  +4.42 t +3.10 |  263   +4.47 →  384   +3.36 |  105   -3.32 t -0.21 | HOLDS
+union_scalp_3                | FAIL → FAIL |  1234  -0.04 t -0.05 →  1515  +0.07 t +0.09 |  477   +0.35 →  710   +0.75 |  198   +1.25 t +0.39 | HOLDS
+union_scalp                  | FAIL → FAIL |   399  -2.71 t -1.73 →   489  -2.76 t -1.79 |  231   -2.52 →  338   -1.52 |   91   -0.31 t -0.06 | HOLDS
+va_80                        | FAIL → FAIL |   712  +0.00 t +0.00 →   744  +0.35 t +0.13 |   90   +5.42 →  122   +3.25 |   28   -1.87 t -0.09 | HOLDS
+va_break                     | FAIL → FAIL |  1171  -1.55 t -0.77 →  1228  -2.53 t -1.18 |  168   +0.28 →  147   +5.73 |   40  +16.68 t +0.66 | HOLDS
+vabox_break_of               | FAIL → FAIL |   134  -9.41 t -1.43 →   134  -9.41 t -1.43 |  106   +2.22 →  109   +2.02 |    0    +nan t  +nan | HOLDS
+vabox_break_price            | FAIL → FAIL |   965  -1.83 t -0.96 →  1017  -2.05 t -1.01 |  152   -1.62 →  218   -0.66 |   59   -4.81 t -0.26 | HOLDS
+vabox_sweep_of               | FAIL → FAIL |    56 -14.19 t -1.58 →    56 -14.19 t -1.58 |   44   -0.69 →   45   -2.43 |    0    +nan t  +nan | HOLDS
+vabox_sweep_price            | FAIL → FAIL |   751  -2.48 t -1.05 →   787  -4.74 t -1.92 |  154   +3.38 →  220   -8.24 |   60  -34.61 t -2.11 | CHANGED (screen)
+vol_target_delever           | FAIL → FAIL |   196 -15.92 t -2.12 →   206 -16.21 t -2.12 |   12 -127.04 →   12 -127.04 |    0    +nan t  +nan | HOLDS
+vwap_fade                    | FAIL → FAIL |  2253  -1.12 t -1.14 →  2385  -0.92 t -0.89 |   27  +13.80 →   38  +10.85 |    9  +18.68 t +0.67 | HOLDS
+vwap_fade__tape_rev          | FAIL → FAIL |  2296  -0.05 t -0.05 →  2438  +0.16 t +0.16 |   18  +52.56 →   26  +47.30 |    6  +68.77 t +1.09 | HOLDS
+vwap_follow                  | PASS → PASS |  3411  +1.82 t +1.75 →  3608  +1.16 t +1.13 |  514   +8.28 →  744   +1.49 |  203  -13.51 t -1.70 | HOLDS
+vwap_hold_trend              | FAIL → FAIL |   718  -0.15 t -0.08 →   740  -0.93 t -0.43 |  166   +2.27 →   70  +11.43 |   12   +8.21 t +0.30 | HOLDS
+vwap_reclaim                 | FAIL → FAIL |  1739  -0.44 t -0.37 →  1851  -0.10 t -0.07 |  265   -5.22 →  390   -1.41 |  111  +14.65 t +1.22 | HOLDS
+vwap_side_ema                | PASS → FAIL |  3130  +3.20 t +2.09 →  3391  +1.84 t +1.20 |  603   +8.95 →  731   +1.84 |  196   -5.87 t -0.50 | CHANGED (controls)
+vwbbox_break_of              | FAIL → FAIL |   321  +2.64 t +0.56 →   321  +2.77 t +0.59 |  206  +11.65 →  215   +9.35 |    0    +nan t  +nan | HOLDS
+vwbbox_break_price           | FAIL → FAIL |  1053  -1.28 t -0.56 →  1119  -1.74 t -0.76 |  275   -0.42 →  397   -4.23 |  110  -12.65 t -1.02 | HOLDS
+vwbbox_sweep_of              | FAIL → FAIL |   173  -2.08 t -0.39 →   174  -2.33 t -0.44 |  111   -0.68 →  114   -2.80 |    0    +nan t  +nan | HOLDS
+vwbbox_sweep_price           | FAIL → FAIL |   646  -5.56 t -3.68 →   643  -5.30 t -3.54 |  293   -2.04 →  421   -2.26 |  113   -2.95 t -0.36 | HOLDS
+vwd_gap_or_retest            | PASS → PASS |  1141  +8.90 t +3.77 →  1196  +8.10 t +3.43 |  119  +19.16 →  180   +6.84 |   54  -18.57 t -0.93 | HOLDS
+vwd_gap_or_retest_not        | FAIL → FAIL |   693  +3.26 t +1.13 →   743  +4.59 t +1.55 |   96   +6.22 →  141  +13.21 |   40  +41.29 t +1.88 | HOLDS
+vwd_orbx15_gap               | PASS → PASS |  1306  +7.12 t +3.26 →  1359  +6.89 t +3.12 |  130   +9.10 →  194   +1.74 |   57  -15.35 t -0.88 | HOLDS
+vwd_orbx15_gap_not           | PASS → FAIL |   737  +7.33 t +2.49 →   746  +4.99 t +1.72 |   96   +4.48 →  143   -5.67 |   41  -25.48 t -1.42 | CHANGED (controls)
+vwd_pdm_gap                  | PASS → PASS |   451 +11.46 t +3.70 →   463 +11.04 t +3.52 |   48  +15.12 →   72   +9.87 |   21  -10.82 t -0.40 | HOLDS
+vwd_pdm_gap_not              | FAIL → FAIL |   377  +0.73 t +0.25 →   388  -0.02 t -0.01 |   52   -1.07 →   68   +6.53 |   14  +31.62 t +1.36 | CHANGED (2025-26 sign)
+vwd_pdm_mom                  | PASS → PASS |   308 +13.20 t +3.24 →   326 +13.24 t +3.12 |   47  +49.06 →   65  +39.29 |   15  -10.11 t -0.28 | HOLDS
+vwd_pdm_mom_not              | FAIL → FAIL |    30  +4.36 t +0.40 →    35  +1.15 t +0.10 |    9  +19.65 →    6  +57.69 |    1  +60.75 t  +nan | HOLDS
+vx_gap_or_retest_bigprev     | FAIL → FAIL |   166  +3.68 t +0.63 →   178  +2.46 t +0.40 |   22  +26.46 →   34  +15.08 |   10  -15.92 t -0.28 | HOLDS
+vx_gap_or_retest_bigprev_not | PASS → PASS |  1128  +9.67 t +4.11 →  1179  +9.27 t +3.92 |  124   +6.11 →  182   +2.27 |   53   -2.04 t -0.10 | HOLDS
+vx_gap_or_retest_ontight     | FAIL → FAIL |     8 -14.57 t -2.87 →     8 -14.57 t -2.87 |    1 +272.48 →    2 +164.49 |    1  +56.50 t  +nan | HOLDS
+vx_gap_or_retest_ontight_not | PASS → PASS |  1340  +8.77 t +4.11 →  1406  +8.33 t +3.88 |  145   +7.36 →  214   +2.79 |   62   -5.22 t -0.27 | HOLDS
+vx_gap_or_retest_onwide      | PASS → FAIL |   857  +6.75 t +2.66 →   887  +6.59 t +2.57 |   98   -3.87 →  153   -2.72 |   48   +2.29 t +0.10 | CHANGED (controls)
+vx_gap_or_retest_onwide_not  | PASS → PASS |   528 +10.67 t +3.11 →   543  +9.76 t +2.83 |   48  +35.81 →   63  +21.29 |   15  -25.16 t -0.79 | HOLDS
+vx_gap_or_retest_skewhi      | PASS → FAIL |   362 +11.94 t +2.22 →   385  +8.51 t +1.59 |  116  +10.12 →  163   +2.43 |   40  -15.77 t -0.69 | CHANGED (controls)
+vx_gap_or_retest_skewhi_not  | PASS → PASS |   981  +6.59 t +2.97 →   993  +6.77 t +3.03 |   30   +5.54 →   53  +10.00 |   23  +15.80 t +0.47 | HOLDS
+vx_gap_or_retest_usdfall     | FAIL → FAIL |   178  +1.52 t +0.32 →   183  -0.07 t -0.01 |   21  +14.45 →   26   +0.78 |    5  -56.62 t -1.87 | HOLDS
+vx_gap_or_retest_usdfall_not | PASS → PASS |  1118  +9.66 t +3.95 →  1183  +9.02 t +3.67 |  125   +8.29 →  190   +4.77 |   58   +0.27 t +0.01 | HOLDS
+vx_gap_or_retest_usdrise     | PASS → FAIL |   176 +13.95 t +2.14 →   184 +12.93 t +1.98 |   12  +38.58 →   20  +13.10 |    6   +4.77 t +0.06 | CHANGED (controls)
+vx_gap_or_retest_usdrise_not | PASS → PASS |  1189  +6.65 t +3.04 →  1243  +6.30 t +2.84 |  134   +6.54 →  196   +3.39 |   57   -5.19 t -0.26 | HOLDS
+vx_gap_or_retest_vixc5       | PASS → PASS |   427 +11.86 t +3.26 →   439 +10.86 t +2.96 |   44  +20.67 →   67   +8.97 |   21  -18.66 t -0.60 | HOLDS
+vx_gap_or_retest_vixc5_not   | FAIL → FAIL |   897  +5.42 t +2.04 →   933  +4.38 t +1.63 |  102   +4.22 →  149   +2.18 |   42   +2.96 t +0.12 | HOLDS
+vx_gap_or_retest_vixpcthi    | PASS → PASS |   481 +10.17 t +2.35 →   500 +11.64 t +2.70 |   64  +17.48 →   83  +24.62 |   19  +48.68 t +1.63 | HOLDS
+vx_gap_or_retest_vixpcthi_not | PASS → PASS |   776  +9.56 t +3.62 →   797  +7.09 t +2.64 |   82  +20.07 →  133   +4.26 |   44  -21.20 t -0.97 | HOLDS
+vx_gap_or_retest_vixpctlo    | FAIL → FAIL |   415  +5.43 t +1.91 →   415  +5.43 t +1.91 |   27   +6.48 →   55  -12.35 |   22  -37.48 t -1.21 | CHANGED (2025-26 sign)
+vx_gap_or_retest_vixpctlo_not | PASS → PASS |   906 +10.75 t +3.75 →   948 +11.04 t +3.85 |  119   +9.79 →  161   +9.97 |   41  +13.59 t +0.57 | HOLDS
+vx_gap_or_retest_vtshi       | PASS → PASS |    77 +30.57 t +2.35 →    79 +30.90 t +2.39 |   15  +84.90 →   17  +80.08 |    2  +43.94 t  +nan | HOLDS
+vx_gap_or_retest_vtshi_not   | PASS → PASS |  1315  +6.26 t +3.12 →  1355  +5.71 t +2.81 |  131   +3.26 →  199   -0.56 |   61   -6.41 t -0.34 | CHANGED (2025-26 sign)
+vx_gap_or_retest_vtslo       | FAIL → FAIL |   556  +6.05 t +1.96 →   610  +4.63 t +1.39 |   77  +14.96 →  131   +4.66 |   47   -8.41 t -0.39 | HOLDS
+vx_gap_or_retest_vtslo_not   | PASS → PASS |   665 +13.45 t +3.84 →   681 +13.84 t +3.95 |   69   +2.72 →   85   +3.71 |   16   +8.00 t +0.20 | HOLDS
+vx_gap_or_retest_vvixhi      | PASS → PASS |   241 +18.68 t +2.58 →   248 +18.79 t +2.62 |   24  +13.28 →   31  +41.11 |    7  +22.59 t +0.42 | HOLDS
+vx_gap_or_retest_vvixhi_not  | PASS → PASS |  1116  +7.02 t +3.34 →  1166  +6.15 t +2.80 |  122   +8.37 →  185   +3.50 |   56   -4.06 t -0.20 | HOLDS
+vx_gap_or_retest_vvixlo      | PASS → PASS |   431  +7.88 t +2.84 →   437  +7.48 t +2.62 |   13  +84.28 →   39   +2.20 |   21  -52.06 t -1.86 | HOLDS
+vx_gap_or_retest_vvixlo_not  | PASS → PASS |   871  +9.47 t +3.16 →   915  +9.89 t +3.31 |  133   +1.83 →  177   +4.75 |   42  +19.66 t +0.82 | HOLDS
+vx_gap_or_retest_y10fall     | FAIL → FAIL |   144  +8.50 t +1.18 →   149  +8.48 t +1.18 |   12  +17.06 →   17  +14.39 |    5   +7.98 t +0.13 | HOLDS
+vx_gap_or_retest_y10fall_not | PASS → PASS |  1305  +8.58 t +4.05 →  1363  +7.99 t +3.67 |  134  +10.70 →  199   +5.63 |   58   -2.89 t -0.15 | HOLDS
+vx_gap_or_retest_y10rise     | FAIL → FAIL |   141  +7.20 t +0.96 →   153  +8.74 t +1.14 |   17  +40.56 →   29  +34.86 |   10  +24.03 t +0.51 | HOLDS
+vx_gap_or_retest_y10rise_not | PASS → PASS |  1159  +8.79 t +3.98 →  1205  +8.49 t +3.82 |  129   +5.04 →  187   -0.45 |   53   -9.58 t -0.46 | CHANGED (2025-26 sign)
+vx_orbx15_gap_bigprev        | FAIL → FAIL |   182  +2.52 t +0.43 →   194  +6.69 t +1.04 |   15  +61.10 →   26  +62.96 |    9  +57.86 t +0.87 | HOLDS
+vx_orbx15_gap_bigprev_not    | PASS → PASS |  1116  +8.82 t +3.55 →  1121  +7.39 t +3.09 |  115   +7.13 →  174   -5.91 |   53  -31.57 t -1.95 | CHANGED (2025-26 sign)
+vx_orbx15_gap_ontight        | FAIL → FAIL |     8  -6.09 t -0.95 →     8  -6.09 t -0.95 |    2 +110.32 →    3 +116.46 |    1 +128.75 t  +nan | HOLDS
+vx_orbx15_gap_ontight_not    | PASS → PASS |  1331  +7.79 t +3.57 →  1370  +6.63 t +3.05 |  133   +8.18 →  203   -3.42 |   62  -27.93 t -1.75 | CHANGED (2025-26 sign)
+vx_orbx15_gap_onwide         | PASS → FAIL |   813  +6.93 t +2.47 →   833  +5.55 t +2.02 |   90   -1.92 →  145  -11.92 |   47  -31.99 t -1.69 | CHANGED (controls)
+vx_orbx15_gap_onwide_not     | PASS → PASS |   495 +10.05 t +2.84 →   510  +9.68 t +2.71 |   45  +32.94 →   61  +22.67 |   16   -6.22 t -0.21 | HOLDS
+vx_orbx15_gap_skewhi         | PASS → FAIL |   337 +14.32 t +2.40 →   362 +10.60 t +1.89 |  108  +23.16 →  156   +7.22 |   40  -29.40 t -1.15 | CHANGED (controls)
+vx_orbx15_gap_skewhi_not     | PASS → PASS |   954  +6.06 t +2.74 →   959  +5.73 t +2.60 |   27  +14.94 →   50   +4.62 |   23   -7.49 t -0.23 | HOLDS
+vx_orbx15_gap_usdfall        | FAIL → FAIL |   181  +4.22 t +0.84 →   188  +2.96 t +0.58 |   19  +35.87 →   26  +18.27 |    6  -12.88 t -0.29 | HOLDS
+vx_orbx15_gap_usdfall_not    | PASS → PASS |  1119  +8.22 t +3.36 →  1164  +7.49 t +3.03 |  116   +8.39 →  180   -1.43 |   57  -22.15 t -1.28 | CHANGED (2025-26 sign)
+vx_orbx15_gap_usdrise        | FAIL → FAIL |   174  +9.92 t +1.53 →   179  +9.29 t +1.41 |   12  +66.53 →   20  +24.94 |    6  -22.48 t -0.37 | HOLDS
+vx_orbx15_gap_usdrise_not    | PASS → PASS |  1171  +6.93 t +2.98 →  1222  +5.86 t +2.52 |  123   +4.15 →  186   -4.54 |   57  -25.75 t -1.55 | CHANGED (2025-26 sign)
+vx_orbx15_gap_vixc5          | PASS → PASS |   401 +13.94 t +3.58 →   426 +13.37 t +3.27 |   38  +31.44 →   60  +25.16 |   20  +11.22 t +0.34 | HOLDS
+vx_orbx15_gap_vixc5_not      | FAIL → FAIL |   894  +4.96 t +1.84 →   915  +2.92 t +1.11 |   97   +1.18 →  143  -10.47 |   41  -36.92 t -1.94 | CHANGED (robustness)
+vx_orbx15_gap_vixpcthi       | PASS → PASS |   447 +10.00 t +2.26 →   463  +9.86 t +2.23 |   60  +10.91 →   77   +5.55 |   17  -13.36 t -0.41 | HOLDS
+vx_orbx15_gap_vixpcthi_not   | PASS → PASS |   807  +9.30 t +3.55 →   850  +7.24 t +2.75 |   75  +31.19 →  129  +13.48 |   46  -11.93 t -0.48 | HOLDS
+vx_orbx15_gap_vixpctlo       | FAIL → FAIL |   454  +2.54 t +0.91 →   464  +1.62 t +0.54 |   25   +9.67 →   56   -9.83 |   24  -34.35 t -1.25 | CHANGED (2025-26 sign)
+vx_orbx15_gap_vixpctlo_not   | PASS → PASS |   896  +9.84 t +3.36 →   928  +8.85 t +3.13 |  110   +9.70 →  150   +1.37 |   39  -19.96 t -1.01 | HOLDS
+vx_orbx15_gap_vtshi          | PASS → PASS |    78 +23.55 t +1.82 →    80 +24.06 t +1.88 |   14  +88.95 →   16  +86.01 |    2  +65.44 t  +nan | HOLDS
+vx_orbx15_gap_vtshi_not      | PASS → PASS |  1229  +6.97 t +3.10 →  1266  +5.83 t +2.61 |  121   +0.53 →  190   -9.06 |   61  -28.42 t -1.78 | CHANGED (2025-26 sign)
+vx_orbx15_gap_vtslo          | FAIL → FAIL |   613  +5.99 t +1.94 →   658  +3.36 t +1.09 |   72   +2.17 →  128   +6.83 |   48  -13.83 t -0.57 | HOLDS
+vx_orbx15_gap_vtslo_not      | PASS → PASS |   636 +12.66 t +3.60 →   650 +12.79 t +3.63 |   63  +18.30 →   78  +13.76 |   15   -5.32 t -0.15 | HOLDS
+vx_orbx15_gap_vvixhi         | FAIL → FAIL |   225 +13.88 t +1.96 →   231 +12.35 t +1.76 |   24  +41.63 →   30  +28.23 |    6  -25.36 t -0.50 | HOLDS
+vx_orbx15_gap_vvixhi_not     | PASS → PASS |  1007  +6.93 t +2.95 →  1059  +5.93 t +2.47 |  111   +2.79 →  148   +5.62 |   49   -8.88 t -0.36 | HOLDS
+vx_orbx15_gap_vvixlo         | PASS → FAIL |   458  +4.69 t +1.85 →   464  +3.89 t +1.46 |   12 +114.65 →   41   +0.81 |   23  -63.31 t -2.92 | CHANGED (controls)
+vx_orbx15_gap_vvixlo_not     | PASS → PASS |   844  +8.25 t +2.76 →   880  +8.53 t +2.89 |  123   -0.54 →  165   -2.29 |   40   -3.67 t -0.17 | HOLDS
+vx_orbx15_gap_y10fall        | FAIL → FAIL |   152  +2.55 t +0.36 →   157  +1.02 t +0.15 |   12  +21.44 →   17   +1.75 |    5  -45.50 t -0.86 | HOLDS
+vx_orbx15_gap_y10fall_not    | PASS → PASS |  1280  +8.59 t +4.01 →  1331  +7.51 t +3.48 |  123  +10.34 →  189   +0.26 |   58  -20.18 t -1.18 | HOLDS
+vx_orbx15_gap_y10rise        | FAIL → FAIL |   170 +13.30 t +1.89 →   179 +10.99 t +1.53 |   13  +71.01 →   24  +38.96 |    9  -12.76 t -0.28 | HOLDS
+vx_orbx15_gap_y10rise_not    | PASS → PASS |  1181  +7.23 t +3.27 →  1227  +6.02 t +2.73 |  122   +3.16 →  182   -7.04 |   54  -27.56 t -1.61 | CHANGED (2025-26 sign)
+weak_day_flight              | PASS → PASS |   210 +29.86 t +2.80 →   213 +29.91 t +2.73 |   27  +92.17 →   31  +89.43 |    4  +70.94 t +0.37 | HOLDS
+weak_day_flight_compl        | FAIL → FAIL |   134 +27.49 t +1.18 →   140 +29.26 t +1.25 |   13 +305.38 →   19 +230.68 |    5  +54.50 t +0.26 | HOLDS
+weak_day_gapdown             | FAIL → FAIL |   211  +8.46 t +0.70 →   220  +8.12 t +0.68 |   12  +78.54 →   16  +19.34 |    3 -257.83 t -2.49 | HOLDS
+weak_day_gapup               | FAIL → FAIL |   336  +5.55 t +0.76 →   349  +4.76 t +0.62 |   28  +33.93 →   43  +40.11 |   14  +54.93 t +0.71 | HOLDS
+weak_day_long                | PASS → PASS |   826 +11.64 t +2.12 →   839 +12.70 t +2.31 |   49 +110.51 →   60 +100.79 |   10  +49.20 t +0.40 | HOLDS
+weak_day_long__tape_rev      | FAIL → FAIL |   603  +3.89 t +0.57 →   606  +3.05 t +0.46 |   41  +95.35 →   60  +55.12 |   16  -57.03 t -0.57 | HOLDS
+weak_day_stop                | PASS → PASS |   895  +7.42 t +1.60 →   926  +6.53 t +1.37 |   49 +127.81 →   60 +119.93 |   10  +80.09 t +0.72 | HOLDS
+weak_day_ts                  | FAIL → FAIL |   223 +25.66 t +1.65 →   229 +25.28 t +1.63 |   20 +189.56 →   25 +139.31 |    5  -61.70 t -0.38 | HOLDS
+weak_day_usd                 | FAIL → FAIL |    65 +16.25 t +0.85 →    65 +16.25 t +0.85 |    8 +112.09 →   11  +88.68 |    3  +26.25 t +0.10 | HOLDS
+weak_day_usd_compl           | FAIL → FAIL |   297 +22.43 t +1.91 →   304 +23.13 t +1.94 |   41 +110.20 →   28 +193.86 |    4 +167.69 t +0.72 | HOLDS
+weekend_gap_fade             | FAIL → FAIL |    96  +9.49 t +1.59 →   102  +5.22 t +0.84 |   26   +0.58 →   37   +3.58 |   10  +20.17 t +0.46 | HOLDS
+wk_breakout                  | FAIL → FAIL |   483  +1.71 t +0.49 →   511  +1.61 t +0.44 |   70   -5.76 →   98   +9.81 |   25  -17.30 t -0.61 | CHANGED (2025-26 sign)
+wk_ema_pb                    | FAIL → FAIL |   652  +2.28 t +0.65 →   692  +1.92 t +0.53 |   94  +12.11 →  134   +7.35 |   35  -21.11 t -0.71 | HOLDS
+wk_fib38                     | FAIL → FAIL |   483  +2.54 t +0.69 →   513  +3.39 t +0.90 |   67  +32.88 →   97  +26.89 |   27  +14.19 t +0.47 | HOLDS
+wk_market                    | FAIL → FAIL |   605  +6.07 t +1.64 →   645  +4.95 t +1.26 |   94  +26.68 →  134  +15.12 |   35  -23.03 t -0.74 | HOLDS
+wk_or_retest                 | FAIL → PASS |   482  +2.89 t +0.76 →   506  +4.11 t +1.08 |   67   -7.29 →   91   -2.90 |   21   -3.50 t -0.12 | CHANGED (controls, robustness)
+wk_trend60                   | FAIL → FAIL |   614  -2.08 t -0.72 →   628  -4.01 t -1.35 |   89   +3.45 →  128   -0.76 |   34  -13.39 t -0.60 | CHANGED (2025-26 sign)
+wk_vwap_pb                   | PASS → FAIL |   708  +4.11 t +1.21 →   747  +4.08 t +1.14 |   93  +26.65 →  132  +19.81 |   34   -5.51 t -0.17 | CHANGED (controls)
+wkbox_break_of               | FAIL → FAIL |    45  -6.15 t -0.56 →    45  -6.15 t -0.56 |   45   -4.08 →   48   +2.81 |    0    +nan t  +nan | CHANGED (2025-26 sign)
+wkbox_break_price            | FAIL → FAIL |   428  +2.59 t +0.88 →   460  +0.27 t +0.09 |   69  +10.99 →  101   -2.21 |   28  -29.83 t -1.35 | CHANGED (walk_forward, robustness, prop_fit)
+wkbox_sweep_of               | FAIL → FAIL |    12  -0.70 t -0.03 →    12  -0.70 t -0.03 |    1  -47.34 →    1  -47.34 |    0    +nan t  +nan | HOLDS
+wkbox_sweep_price            | FAIL → FAIL |   517  -2.78 t -1.29 →   526  -2.29 t -1.02 |   80   +1.13 →  115   -8.51 |   31  -27.86 t -2.08 | CHANGED (screen)
+wy_range                     | FAIL → FAIL |   848  +5.06 t +1.12 →   904  +6.32 t +1.35 |  129  +20.82 →  185  +20.22 |   53   +8.84 t +0.27 | HOLDS
+wy_range_vol                 | FAIL → FAIL |   399  +4.43 t +0.77 →   413  +1.87 t +0.31 |   75  +23.78 →  114   +9.85 |   37  -29.89 t -0.90 | HOLDS
+wy_trend                     | FAIL → FAIL |   585  +0.46 t +0.11 →   635  +3.44 t +0.73 |   87   +9.81 →  136  +13.69 |   39  +52.27 t +1.76 | HOLDS
+x23_absorb_loose             | FAIL → FAIL |   266  +2.53 t +0.28 →   285  +3.08 t +0.36 |  168   +0.21 →  182   +2.45 |    0    +nan t  +nan | HOLDS
+x23_cascade_roll_all         | PASS → PASS |  1751  +5.40 t +2.76 →  1817  +4.51 t +2.24 |  226  +12.05 →  329   +3.63 |   91  -18.06 t -1.12 | HOLDS
+x23_cascade_roll_no          | PASS → PASS |  1690  +6.30 t +3.17 →  1768  +5.38 t +2.63 |  202  +12.68 →  294   +5.15 |   80  -14.53 t -0.83 | HOLDS
+x23_cascade_roll_only        | FAIL → FAIL |   187  +0.79 t +0.13 →   187  +0.79 t +0.13 |   24   +6.76 →   35   -9.11 |   11  -43.74 t -1.00 | CHANGED (screen, robustness)
+x23_intraday_mom             | FAIL → FAIL |   553  -1.69 t -1.15 →   618  -1.22 t -0.81 |  115   -4.08 →  171   -1.48 |   47   +6.64 t +1.07 | HOLDS
+x23_letf_close_1530          | FAIL → FAIL |   476  +1.36 t +0.94 →   511  +1.71 t +1.19 |   65   -2.90 →  100   +0.43 |   33   +7.54 t +0.96 | CHANGED (controls)
+x23_letf_close_1545          | FAIL → FAIL |   479  +2.55 t +2.21 →   513  +2.24 t +1.94 |   61   +3.42 →   96   +0.65 |   32   -3.59 t -0.53 | HOLDS
+zfl_a                        | FAIL → FAIL |   389  -3.25 t -2.34 →   428  -3.18 t -2.01 |   86   +4.76 →  125   +4.09 |   30  +13.60 t +1.07 | HOLDS
+zfl_a_nozone                 | FAIL → FAIL |   879  -0.57 t -0.54 →   909  -0.78 t -0.80 |  203   -4.10 →  311   -3.04 |   94   -2.37 t -0.47 | HOLDS
+zfl_b                        | FAIL → FAIL |   177  -1.91 t -0.98 →   190  -1.99 t -0.80 |   26  +15.56 →   39   +9.35 |   11   +4.30 t +0.14 | HOLDS
+zfl_b_nozone                 | FAIL → FAIL |   328  -1.46 t -1.15 →   329  -1.59 t -1.25 |   79   -7.09 →  112   -3.96 |   26   -3.10 t -0.27 | HOLDS
+
+HOLDS: 700 of 898. Verdict PASS as is 306, PASS filled 291; PASS → FAIL: ['bb_on_gap_hw', 'bdh_opt', 'bos_ema_gap_hw', 'cascade_ema_filter', 'cascade_noon', 'cascade_t0945', 'cascade_vvix_high_compl', 'dp_base', 'fr_gap_not', 'gap_trend60', 'hw_flag5_trend_rr1_s1', 'mom_scan_1', 'monday_long_hw', 'msel_pair_a3', 'ny5_cont_close', 'orbx15_vix_not', 'orbx5_gap', 'pat_3bar', 'pd_monday_wide', 'rg_flag5_trend_wide_not', 'rg_orbx15_gap_fri_not', 'rg_orbx15_gap_trend_not', 'rg_orbx15_gap_up5_not', 'rgm_T_gap', 'vwap_side_ema', 'vwd_orbx15_gap_not', 'vx_gap_or_retest_onwide', 'vx_gap_or_retest_skewhi', 'vx_gap_or_retest_usdrise', 'vx_orbx15_gap_onwide', 'vx_orbx15_gap_skewhi', 'vx_orbx15_gap_vvixlo', 'wk_vwap_pb']; FAIL → PASS: ['fc2_vixfall', 'fc3_any2', 'fc3_base', 'fc3_ema', 'fc3_first', 'fc3_gap', 'fc3_level', 'gor_wide', 'hw_pdm_gap_rr05_s1', 'hw_pdm_gap_rr1_s2', 'orbx5_path', 'overnight_drift', 'p2_cont1400_ss', 'pat_flag', 'pat_flag_casc', 'strong_open', 'strong_open__tape_trend', 'wk_or_retest']
+Hole months, pooled over the NQ setups that pass all gates on filled data: 11492 trades, -6.94 pts/trade (t -5.21) — descriptive (setups share days)

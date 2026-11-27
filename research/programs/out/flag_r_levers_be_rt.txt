@@ -1,0 +1,28 @@
+net R per trade on its own stop at today's cost (risk-sized: $ = R × $130); arm D = gap-side flags
+
+variant                                  2010-18                   2019-22                   2023-26                   all
+s_wick_t_1_x_0 (BASE) +0.228 t+2.2 n 756    +0.405 t+2.4 n 374    +0.310 t+1.8 n 315    +0.292 t+3.7
+be                    +0.103 t+1.3 n 839    +0.265 t+2.0 n 415    +0.201 t+1.4 n 352    +0.166 t+2.7
+rt3                   +0.081 t+1.2 n 747    +0.152 t+1.6 n 363    +0.103 t+1.0 n 313    +0.104 t+2.1
+be_rt3                +0.029 t+0.5 n 813    +0.092 t+1.1 n 396    +0.035 t+0.4 n 345    +0.046 t+1.1
+rt2                   +0.018 t+0.3 n 741    +0.057 t+0.7 n 360    +0.029 t+0.3 n 311    +0.030 t+0.8
+be_rt2                -0.013 t-0.3 n 782    +0.002 t+0.0 n 382    +0.024 t+0.3 n 324    -0.001 t-0.0
+rt1.5                 -0.032 t-0.7 n 733    -0.005 t-0.1 n 354    +0.029 t+0.4 n 304    -0.012 t-0.3
+
+WALK-FORWARD 2016-26: each year the variant with the best net R per trade over the earlier years (≥ 100 trades)
+  2016: s_wick_t_1_x_0       (train +0.263) → +0.272 n115   base +0.272 n115
+  2017: s_wick_t_1_x_0       (train +0.264) → -0.087 n 78   base -0.087 n78
+  2018: s_wick_t_1_x_0       (train +0.223) → +0.265 n 95   base +0.265 n95
+  2019: s_wick_t_1_x_0       (train +0.228) → +0.739 n 94   base +0.739 n94
+  2020: s_wick_t_1_x_0       (train +0.285) → +0.039 n 83   base +0.039 n83
+  2021: s_wick_t_1_x_0       (train +0.263) → +0.541 n 87   base +0.541 n87
+  2022: s_wick_t_1_x_0       (train +0.287) → +0.289 n110   base +0.289 n110
+  2023: s_wick_t_1_x_0       (train +0.287) → -0.032 n 96   base -0.032 n96
+  2024: s_wick_t_1_x_0       (train +0.262) → +0.841 n105   base +0.841 n105
+  2025: s_wick_t_1_x_0       (train +0.308) → +0.294 n 88   base +0.294 n88
+  2026: s_wick_t_1_x_0       (train +0.307) → -0.514 n 26   base -0.514 n26
+  pooled: walk-forward +0.306 R/trade (n 977) vs base +0.306 (n 977); per-day difference +0.000 R (paired t +nan); 2023-26 +0.000 (t +nan)
+
+LEVER 4 GAP SIZE (|gap| ÷ ATR terciles cut on 2010-22: < 0.187 / 0.187-0.469 / ≥ 0.469)
+  2010-22: small +0.186 n 377 t+1.2 | mid +0.456 n 376 t+2.8 | big +0.219 n 377 t+1.5
+  2023-26: small +0.903 n  97 t+2.4 | mid +0.135 n 117 t+0.5 | big -0.056 n 101 t-0.2

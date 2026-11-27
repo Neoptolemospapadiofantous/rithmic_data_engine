@@ -42,7 +42,9 @@ int main(int argc, char** argv) {
       const int wm = (int)((s.t[i] % 86400) / 60);
       const double p[4] = {o, h, l, c};
       for (int k = 0; k < 4; ++k) {
-        st.on_tick(OrbTick{(r + k * 14) * 1'000'000LL, p[k], 1, k % 2 == 0});
+        // 2026-11-11: each print carries a quarter of the bar's volume (was size 1 → every VWAP in the replay was an UNWEIGHTED
+        // average of the bars; a VWAP-touch rule (mom_pullback) then disagreed with the research on ~12 % of trades)
+        st.on_tick(OrbTick{(r + k * 14) * 1'000'000LL, p[k], (int)std::max(1.0, std::round(s.v[i] / 4.0)), k % 2 == 0});
         if (flat_now) { flat_now = false; if (pos.dir) close_pos(p[k], s.t[i], "eod"); }
         if (pend && !pos.dir) {                      // market entry at this print (the executor sends at the signal)
           pos.dir = pdir; pos.e = p[k]; pos.units = pu; pos.mode = pmode; pos.emin = wm; pos.mae = 0;

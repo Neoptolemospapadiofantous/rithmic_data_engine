@@ -1,0 +1,6 @@
+[edge_lab] NQ: 5238192 bars, 4061 days, 1058329 order-book minutes
+[edge_lab] ES: 5483551 bars, 4083 days, 0 order-book minutes
+gor_base__full: PASS  (oos 1356 trades, 8.67 pts/trade net, PF 1.36)  → research/programs/specs_20261109_openside/out/reports/gor_base__full.md
+gor_side5__full: PASS  (oos 1352 trades, 9.15 pts/trade net, PF 1.39)  → research/programs/specs_20261109_openside/out/reports/gor_side5__full.md
+gor_side5_not__full: FAIL at SCREEN  (oos 147 trades, -8.06 pts/trade net, PF 0.77)  → research/programs/specs_20261109_openside/out/reports/gor_side5_not__full.md
+gor_side10__full: PASS  (oos 1180 trades, 9.31 pts/trade net, PF 1.38)  → research/programs/specs_20261109_openside/out/reports/gor_side10__full.md

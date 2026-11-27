@@ -1,0 +1,65 @@
+sessions 3973 20100701..20261016; choice starts 254 (2016-20), judge starts 153 (2022-24); candidates 150
+
+== singles, CHOICE 2016-20, edge 50 %: top 25 (paid $ / payouts / breach % | P(day>=150) % / trades/yr / avg loss day $, 2016-21)
+  cascade_gap_agree                          3 MNQ    1472 / 1.09 /  96 | 43.6 /  64.2 /   -556
+  vx_gap_or_retest_vixpcthi                  3 MNQ    1461 / 1.09 /  67 | 44.7 /  36.2 /   -572
+  cascade_gap_agree_g05                      3 MNQ    1418 / 1.04 /  96 | 43.7 /  69.0 /   -567
+  vwd_pdm_gap                                3 MNQ    1361 / 1.09 /  72 | 47.8 /  30.0 /   -488
+  cascade_gap_agree_pr                       3 MNQ    1284 / 0.92 /  97 | 44.4 /  62.0 /   -572
+  vx_orbx15_gap_vixc5                        3 MNQ    1271 / 0.97 /  78 | 43.5 /  31.0 /   -520
+  m1_10am_all                                3 MNQ    1247 / 0.91 /  80 | 42.5 /  31.0 /   -605
+  vx_gap_or_retest_vixpctlo_not              3 MNQ    1243 / 0.93 /  97 | 43.8 /  60.2 /   -609
+  fc5_any3                                   3 MNQ    1236 / 1.04 /  87 | 55.2 /  23.8 /   -542
+  cascade_gap_agree                          2 MNQ    1231 / 1.29 /  96 | 42.6 /  64.2 /   -371
+  cascade_gap_agree_g05                      2 MNQ    1217 / 1.23 /  96 | 42.0 /  69.0 /   -378
+  pdm_gap                                    3 MNQ    1128 / 1.07 /  72 | 48.9 /  31.0 /   -486
+  pdm_gap_pr                                 3 MNQ    1127 / 1.00 /  83 | 47.7 /  29.3 /   -488
+  cascade_gap_agree_pr                       2 MNQ    1116 / 1.15 /  97 | 43.3 /  62.0 /   -381
+  cascade_reentry                            3 MNQ    1110 / 0.92 / 100 | 38.2 / 177.2 /   -471
+  cascade_on_break                           3 MNQ    1106 / 0.84 / 100 | 39.3 / 131.5 /   -527
+  cascade_gap_agree_g2                       3 MNQ    1089 / 0.81 / 100 | 44.1 /  52.5 /   -568
+  rg_flag5_trend_fri_not                     3 MNQ    1088 / 1.15 /  90 | 49.4 /  29.3 /   -526
+  cascade_gap_agree_g05                      1 MNQ    1087 / 1.64 /  68 | 33.6 /  69.0 /   -189
+  vx_orbx15_gap_vixpctlo_not                 3 MNQ    1073 / 0.80 / 100 | 39.1 /  61.8 /   -547
+  vx_gap_or_retest_vixpcthi                  2 MNQ    1057 / 1.15 /  65 | 42.9 /  36.2 /   -381
+  vwd_pdm_gap                                2 MNQ    1038 / 1.24 /  59 | 45.0 /  30.0 /   -325
+  bdh_opt                                    3 MNQ    1028 / 0.76 /  98 | 35.7 /  90.2 /   -487
+  vx_gap_or_retest_vixpctlo_not              2 MNQ    1024 / 1.10 /  93 | 41.3 /  60.2 /   -406
+  fc5_any2                                   3 MNQ    1018 / 1.09 /  94 | 48.5 /  33.0 /   -517
+  incumbent hw_gap_or_retest_rr075_s1 3 MNQ:    242 / 0.33 /  75 | 57.0 / 70.5 / -601.1  rank 412
+  incumbent hw_gap_or_retest_rr075_s1 2 MNQ:    194 / 0.35 /  66 | 55.8 / 70.5 / -400.7  rank 423
+  incumbent hw_gap_or_retest_rr075_s1 1 MNQ:    139 / 0.27 /  29 | 38.8 / 70.5 / -200.4  rank 431
+
+== pairs (top-20 singles), CHOICE 2016-20, edge 50 %: top 10
+  vwd_pdm_gap + fr_vwd  3 MNQ    2047 / 1.48 /  85
+  vwd_pdm_gap + fc5_slope  3 MNQ    2047 / 1.48 /  85
+  pdm_gap + fr_vwd  3 MNQ    1929 / 1.49 /  92
+  pdm_gap + fc5_slope  3 MNQ    1929 / 1.49 /  92
+  fc5_any3 + pdm_gap  3 MNQ    1830 / 1.46 /  88
+  pdm_gap_pr + fr_vwd  3 MNQ    1822 / 1.38 /  91
+  pdm_gap_pr + fc5_slope  3 MNQ    1822 / 1.38 /  91
+  vx_gap_or_retest_vixpcthi + vx_orbx15_gap_vixc5  3 MNQ    1791 / 1.32 /  85
+  vx_orbx15_gap_vixc5 + fc5_any3  2 MNQ    1762 / 1.80 /  83
+  vx_orbx15_gap_vixc5 + fc5_any3  3 MNQ    1756 / 1.28 /  98
+
+CHOSEN: vwd_pdm_gap + fr_vwd at 3 MNQ (choice paid 2047, breach 85 %); options searched 1020
+
+== JUDGE 2022-24 starts (paths to 2025-12): paid $ [90 % quarter-block CI] / payouts / breach % | P(day>=150) / trades/yr / avg loss $ (2022-25)
+ edge 100 %  chosen     2067 [ 1346, 2854] / 1.79 /  90 ( 14 before a payout) | 45.5 /  55.5 /   -449
+             incumbent    972 [  659, 1299] / 1.59 / 100 ( 17 before a payout) | 59.3 / 109.2 /   -366
+             chosen − incumbent  +1095 [ +286,+1915]
+ edge  50 %  chosen      812 [  413, 1233] / 0.88 / 100 ( 46 before a payout) | 45.5 /  55.5 /   -494
+             incumbent    594 [  382,  826] / 1.05 / 100 ( 35 before a payout) | 59.3 / 109.2 /   -380
+             chosen − incumbent   +218 [ -200, +667]
+ edge   0 %  chosen      274 [  159,  386] / 0.37 / 100 ( 65 before a payout) | 43.2 /  55.5 /   -543
+             incumbent    453 [  240,  699] / 0.80 / 100 ( 47 before a payout) | 59.0 / 109.2 /   -392
+             chosen − incumbent   -179 [ -447,  +50]
+
+== context, JUDGE edge 50 %: incumbent sizes and the choice-window top-5 singles
+  incumbent 1 MNQ     636 / 1.10 /  51
+  incumbent 3 MNQ     634 / 0.91 / 100
+  cascade_gap_agree                          3 MNQ     942 / 0.86 / 100
+  vx_gap_or_retest_vixpcthi                  3 MNQ      91 / 0.07 /  77
+  cascade_gap_agree_g05                      3 MNQ     681 / 0.66 / 100
+  vwd_pdm_gap                                3 MNQ     779 / 1.07 /  97
+  cascade_gap_agree_pr                       3 MNQ     889 / 0.84 / 100

@@ -1,0 +1,41 @@
+today ATR 479 | base 1452 trades | per-session R: 2010-18 +0.0976  2019-22 +0.1686  2023-26 +0.1369
+pole_x3      n  873/ 441/ 381  vs base/session 2019-22 -0.0198  2023-26 -0.0297  p 0.8840
+pole_x5      n  568/ 259/ 225  vs base/session 2019-22 -0.0200  2023-26 -0.0318  p 0.8072
+pole_x6      n  310/ 146/ 126  vs base/session 2019-22 -0.0088  2023-26 -0.0376  p 0.7166
+pole_up50    n  851/ 401/ 342  vs base/session 2019-22 +0.0070  2023-26 +0.0065  p 0.3170
+pole_up70    n  458/ 271/ 229  vs base/session 2019-22 +0.0064  2023-26 -0.0409  p 0.7182
+pull_10_40   n  686/ 348/ 285  vs base/session 2019-22 -0.0134  2023-26 -0.0090  p 0.7286
+pull_20_50   n  696/ 351/ 301  vs base/session 2019-22 -0.0129  2023-26 -0.0057  p 0.7138
+pull_20_60   n  732/ 369/ 313  vs base/session 2019-22 -0.0174  2023-26 +0.0060  p 0.6302
+pull_15_65   n  796/ 393/ 335  vs base/session 2019-22 +0.0030  2023-26 +0.0104  p 0.3180
+flagrange35  n  660/ 338/ 283  vs base/session 2019-22 +0.0031  2023-26 -0.0157  p 0.6178
+flagrange65  n  756/ 374/ 322  vs base/session 2019-22 +0.0000  2023-26 +0.0000  p 1.0000
+wick40       n  800/ 402/ 354  vs base/session 2019-22 +0.0521  2023-26 +0.0144  p 0.0222
+wick60       n  564/ 286/ 255  vs base/session 2019-22 -0.0158  2023-26 -0.0105  p 0.7062
+pos60        n  671/ 340/ 294  vs base/session 2019-22 +0.0082  2023-26 +0.0061  p 0.2678
+straight45   n  923/ 436/ 371  vs base/session 2019-22 +0.0177  2023-26 -0.0339  p 0.6142
+straight65   n  571/ 285/ 255  vs base/session 2019-22 -0.0117  2023-26 -0.0335  p 0.8240
+polebars10   n  612/ 289/ 229  vs base/session 2019-22 -0.0605  2023-26 -0.0660  p 0.9910
+flagbars8    n  693/ 356/ 304  vs base/session 2019-22 -0.0112  2023-26 -0.0140  p 0.8418
+
+verdicts (PASS = both eras up AND BH-FDR q 0.05 AND count rules; ES check runs on PASS cells only)
+  pole_x3      FAIL
+  pole_x5      FAIL
+  pole_x6      FAIL
+  pole_up50    FAIL
+  pole_up70    FAIL
+  pull_10_40   FAIL
+  pull_20_50   FAIL
+  pull_20_60   FAIL
+  pull_15_65   FAIL
+  flagrange35  FAIL
+  flagrange65  FAIL
+  wick40       FAIL
+  wick60       FAIL
+  pos60        FAIL
+  straight45   FAIL
+  straight65   FAIL
+  polebars10   FAIL
+  flagbars8    FAIL
+
+PASS cells: none

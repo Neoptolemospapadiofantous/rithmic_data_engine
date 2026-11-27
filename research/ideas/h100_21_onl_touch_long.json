@@ -1,0 +1,28 @@
+{
+ "id": "h100_21_onl_touch_long",
+ "name": "H100 #21: buy the first RTH touch of the overnight low on an uptrend day (price above VWAP)",
+ "why": "Overnight shorts and late sellers pile into a test of the night's low; on a day buyers control (price above / VWAP rising) resting bids at the obvious level absorb them and trapped shorts cover. Pre-registered 2026-11-03 (research/preregistered/2026-11-03_h100_session_levels.md).",
+ "symbol": "NQ",
+ "confirm": "ES",
+ "to": "2024-12-31",
+ "flat": "15:55",
+ "params": {
+  "tr": [
+   0,
+   1
+  ],
+  "sp": [
+   0,
+   1
+  ]
+ },
+ "scan": {
+  "tf": 1,
+  "from": "09:31",
+  "to": "15:00",
+  "when": "open > onl && lag(1, lod) > onl && lod <= onl && ((tr == 0 && px > vwap) || (tr == 1 && vwap > lag(30, vwap)))",
+  "dir": "1"
+ },
+ "stop": "(1 - sp) * 10 + sp * 0.1 * atr",
+ "target": "2"
+}

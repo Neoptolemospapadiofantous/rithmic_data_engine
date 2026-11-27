@@ -1,0 +1,20 @@
+TWO EVALUATIONS A DAY, NO MONEY LIMIT — Lucid Pro 50K, NY flags in the evaluation, funded = all four at 1 MNQ each, 12 months per start
+starts 895 (20211126 → 20251105; → 2023 491, 2024-25 404) · flag days a year ≈ 133 · flags a year ≈ 206
+
+EVALUATION AT 4 NQ
+  fee $50: evaluations bought 57 (fees $2,864) · funded accounts 8.4 · payouts 11.5 (cash $18,281) · 12-month net mean $+15,417, median $+9,787, worst 10 % $+869, best 10 % $+36,131
+             ends below zero 7% · deepest out of pocket: median $-1,500, worst 10 % $-2,600 · first cash median 4.5 months (never 2%) · above zero for good from month 5.0 (never 7%)
+  fee $103.2: evaluations bought 57 (fees $5,910) · funded accounts 8.4 · payouts 11.5 (cash $18,281) · 12-month net mean $+12,370, median $+5,196, worst 10 % $-2,484, best 10 % $+33,427
+             ends below zero 20% · deepest out of pocket: median $-3,302, worst 10 % $-5,366 · first cash median 4.5 months (never 2%) · above zero for good from month 6.1 (never 20%)
+  fee $103.20 by era: starts → 2023 net $+2,690 (below zero 36%, 56 evaluations) · starts 2024-25 net $+24,135 (below zero 0%, 59 evaluations) · 2 ticks: net $+11,223 (below zero 21%)
+  checks: 1 beats one account at both fees ok · 2 losing starts within limits ok · 3 both eras > 0 ok · 4 2 ticks > 0 ok → PASS
+
+EVALUATION AT 2 NQ
+  fee $50: evaluations bought 42 (fees $2,115) · funded accounts 8.5 · payouts 10.8 (cash $17,016) · 12-month net mean $+14,901, median $+6,798, worst 10 % $+882, best 10 % $+36,327
+             ends below zero 7% · deepest out of pocket: median $-950, worst 10 % $-1,800 · first cash median 4.6 months (never 2%) · above zero for good from month 5.0 (never 7%)
+  fee $103.2: evaluations bought 42 (fees $4,366) · funded accounts 8.5 · payouts 10.8 (cash $17,016) · 12-month net mean $+12,650, median $+4,561, worst 10 % $-1,997, best 10 % $+34,239
+             ends below zero 21% · deepest out of pocket: median $-2,100, worst 10 % $-3,715 · first cash median 4.6 months (never 2%) · above zero for good from month 5.4 (never 21%)
+  fee $103.20 by era: starts → 2023 net $+3,459 (below zero 30%, 41 evaluations) · starts 2024-25 net $+23,821 (below zero 9%, 44 evaluations) · 2 ticks: net $+11,613 (below zero 24%)
+  checks: 1 beats one account at both fees ok · 2 losing starts within limits ok · 3 both eras > 0 ok · 4 2 ticks > 0 ok → PASS
+
+VERDICT: PASS — 2 of 2 evaluation sizes pass all four checks (4 NQ, 2 NQ)

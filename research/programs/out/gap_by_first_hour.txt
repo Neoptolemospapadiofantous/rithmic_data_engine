@@ -1,0 +1,34 @@
+NQ RTH sessions with a gap and a first hour: 3740  (2010-07-22 .. 2026-11-18)
+
+1. First-hour category by gap size (row %)
+  small <0.15      n 1098 (29.4% of days) | straight 33.1%  middle 32.3%  choppy 34.6%
+  medium 0.15-0.5  n 1653 (44.2% of days) | straight 36.3%  middle 33.7%  choppy 30.0%
+  large >0.5       n  989 (26.4% of days) | straight 43.2%  middle 28.6%  choppy 28.2%
+
+2. Does the first hour go WITH the gap?  (first-hour direction = gap direction)
+  small <0.15      gap up   n  581 first hour with the gap  50.1% | eras 51.2% 47.9% 49.6% | gap filled in 1h  83.3% by close  89.8%
+  small <0.15      gap down n  517 first hour with the gap  47.4% | eras 47.1% 45.3% 50.5% | gap filled in 1h  85.9% by close  91.5%
+  medium 0.15-0.5  gap up   n  964 first hour with the gap  50.0% | eras 47.8% 49.8% 56.5% | gap filled in 1h  41.6% by close  59.6%
+  medium 0.15-0.5  gap down n  689 first hour with the gap  43.3% | eras 43.0% 44.3% 42.8% | gap filled in 1h  44.8% by close  66.0%
+  large >0.5       gap up   n  549 first hour with the gap  53.9% | eras 57.4% 54.2% 47.1% | gap filled in 1h   8.7% by close  28.4%
+  large >0.5       gap down n  440 first hour with the gap  48.6% | eras 48.4% 47.2% 51.0% | gap filled in 1h   8.4% by close  31.1%
+
+3. Each first-hour category, split by whether the first hour went WITH or AGAINST the gap (gaps >= 0.15 ATR only)
+   category  gap     n    share  trend-day  closes on 1st-hour side (eras)            closes on gap side   rest of day in 1st-hour dir (ATR)
+   straight  with     520  19.7%    65.8%      83.7%  (83.8% 84.6% 82.4%)       83.7%        +0.027
+   straight  against  507  19.2%    59.8%      84.0%  (81.6% 84.4% 89.0%)       15.6%        +0.034
+   straight  no gap   363           55.4%      84.0%  (85.2% 76.3% 90.1%)                    -0.005
+   middle    with     411  15.6%    47.2%      73.0%  (68.9% 77.6% 76.7%)       73.0%        +0.048
+   middle    against  429  16.2%    41.3%      68.5%  (69.9% 61.7% 75.0%)       31.0%        +0.024
+   middle    no gap   355           41.1%      64.8%  (59.9% 67.6% 75.7%)                    -0.011
+   choppy    with     359  13.6%    38.7%      53.5%  (52.3% 55.2% 54.5%)       54.9%        +0.005
+   choppy    against  416  15.7%    38.5%      57.9%  (56.8% 53.3% 66.7%)       41.6%        +0.015
+   choppy    no gap   380           35.5%      55.8%  (56.3% 58.9% 50.7%)                    -0.012
+
+4. Same, by gap direction (gaps >= 0.15 ATR): straight first hour only
+   gap up   first hour up    n  320  trend-day  69.7%  closes on 1st-hour side  85.9% (87.3% 84.7% 84.3%)  gap filled by close  10.6%
+   gap up   first hour down  n  272  trend-day  56.2%  closes on 1st-hour side  83.8% (81.8% 82.8% 90.0%)  gap filled by close  86.4%
+   gap down first hour up    n  235  trend-day  63.8%  closes on 1st-hour side  84.3% (81.4% 85.9% 87.9%)  gap filled by close  83.4%
+   gap down first hour down  n  200  trend-day  59.5%  closes on 1st-hour side  80.0% (78.0% 84.3% 79.6%)  gap filled by close  13.0%
+
+check vs the study (all days): straight 37.2% trend 60.9% side 83.9%  middle 32.0% trend 43.3% side 69.0%  choppy 30.9% trend 37.6% side 55.8%

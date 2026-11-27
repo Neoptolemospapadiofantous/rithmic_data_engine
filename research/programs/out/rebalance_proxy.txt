@@ -1,0 +1,6 @@
+sessions 20110103 → 20261014 (3691); NQ 09:30 → 15:55 points, 1-pt cost; bond proxy = −7 × Δ10y yield (FRED)
+signal                                   |                2011-18 |                2019-24 |                2025-26 | 2011-24 t
+unconditional long day                   |  -0.12 pts n 1919 |  +1.32 pts n 1461 |  +0.43 pts n  309
+threshold (|dev| > 0.5 %)                |  +0.76 pts n  761 |  +5.68 pts n  534 | +29.27 pts n  123 | t 1.06
+calendar (last 5 sessions)               |  +4.41 pts n  380 |  +6.53 pts n  288 | +32.40 pts n   68 | t 1.28
+first session of the month (reversal)    |  +8.38 pts n   94 |  +5.53 pts n   72 |  -8.18 pts n   17 | t 0.85

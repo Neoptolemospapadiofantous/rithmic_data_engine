@@ -1,0 +1,176 @@
+
+## SELECT DAILY — backtest as is
+  2019-24 GOR 1 MNQ      our daily stop none  | blown   0% | ≥1 payout  89% | payouts/6 mo median  3 | cash in 6 mo median $  954 (≈$ 159/mo), mean $ 161/mo
+  2019-24 GOR 1 MNQ      our daily stop $500  | blown   0% | ≥1 payout  89% | payouts/6 mo median  3 | cash in 6 mo median $  954 (≈$ 159/mo), mean $ 161/mo
+  2019-24 GOR 1 MNQ      our daily stop $300  | blown   0% | ≥1 payout  89% | payouts/6 mo median  3 | cash in 6 mo median $  954 (≈$ 159/mo), mean $ 161/mo
+  2019-24 GOR 2 MNQ      our daily stop none  | blown  45% | ≥1 payout  95% | payouts/6 mo median  5 | cash in 6 mo median $ 1878 (≈$ 313/mo), mean $ 327/mo
+  2019-24 GOR 2 MNQ      our daily stop $500  | blown  45% | ≥1 payout  95% | payouts/6 mo median  5 | cash in 6 mo median $ 1878 (≈$ 313/mo), mean $ 327/mo
+  2019-24 GOR 2 MNQ      our daily stop $300  | blown  26% | ≥1 payout  94% | payouts/6 mo median  5 | cash in 6 mo median $ 1890 (≈$ 315/mo), mean $ 312/mo
+  2019-24 Book M 1 MNQ   our daily stop none  | blown  68% | ≥1 payout  92% | payouts/6 mo median  5 | cash in 6 mo median $ 2278 (≈$ 380/mo), mean $ 420/mo
+  2019-24 Book M 1 MNQ   our daily stop $500  | blown  56% | ≥1 payout  92% | payouts/6 mo median  5 | cash in 6 mo median $ 2098 (≈$ 350/mo), mean $ 425/mo
+  2019-24 Book M 1 MNQ   our daily stop $300  | blown  45% | ≥1 payout  94% | payouts/6 mo median  6 | cash in 6 mo median $ 2686 (≈$ 448/mo), mean $ 446/mo
+  2019-24 Book M 2 MNQ   our daily stop none  | blown  98% | ≥1 payout  84% | payouts/6 mo median  3 | cash in 6 mo median $ 1874 (≈$ 312/mo), mean $ 528/mo
+  2019-24 Book M 2 MNQ   our daily stop $500  | blown  98% | ≥1 payout  85% | payouts/6 mo median  3 | cash in 6 mo median $ 1968 (≈$ 328/mo), mean $ 481/mo
+  2019-24 Book M 2 MNQ   our daily stop $300  | blown  99% | ≥1 payout  83% | payouts/6 mo median  3 | cash in 6 mo median $ 2166 (≈$ 361/mo), mean $ 424/mo
+  2019-24 cascade 1 MNQ  our daily stop none  | blown  10% | ≥1 payout  95% | payouts/6 mo median  6 | cash in 6 mo median $ 2143 (≈$ 357/mo), mean $ 372/mo
+  2019-24 cascade 1 MNQ  our daily stop $500  | blown  10% | ≥1 payout  95% | payouts/6 mo median  6 | cash in 6 mo median $ 2143 (≈$ 357/mo), mean $ 372/mo
+  2019-24 cascade 1 MNQ  our daily stop $300  | blown  10% | ≥1 payout  95% | payouts/6 mo median  6 | cash in 6 mo median $ 2143 (≈$ 357/mo), mean $ 372/mo
+  2019-24 flags $65      our daily stop none  | blown   2% | ≥1 payout  94% | payouts/6 mo median  4 | cash in 6 mo median $ 1692 (≈$ 282/mo), mean $ 277/mo
+  2019-24 flags $65      our daily stop $500  | blown   2% | ≥1 payout  94% | payouts/6 mo median  4 | cash in 6 mo median $ 1692 (≈$ 282/mo), mean $ 277/mo
+  2019-24 flags $65      our daily stop $300  | blown   2% | ≥1 payout  94% | payouts/6 mo median  4 | cash in 6 mo median $ 1692 (≈$ 282/mo), mean $ 277/mo
+  2019-24 flags $130     our daily stop none  | blown  49% | ≥1 payout  91% | payouts/6 mo median  4 | cash in 6 mo median $ 2899 (≈$ 483/mo), mean $ 483/mo
+  2019-24 flags $130     our daily stop $500  | blown  49% | ≥1 payout  91% | payouts/6 mo median  4 | cash in 6 mo median $ 2899 (≈$ 483/mo), mean $ 483/mo
+  2019-24 flags $130     our daily stop $300  | blown  40% | ≥1 payout  89% | payouts/6 mo median  4 | cash in 6 mo median $ 2847 (≈$ 474/mo), mean $ 458/mo
+  2025-26 GOR 1 MNQ      our daily stop none  | blown  26% | ≥1 payout  85% | payouts/6 mo median  2 | cash in 6 mo median $  712 (≈$ 119/mo), mean $ 142/mo
+  2025-26 GOR 1 MNQ      our daily stop $500  | blown  26% | ≥1 payout  85% | payouts/6 mo median  2 | cash in 6 mo median $  712 (≈$ 119/mo), mean $ 142/mo
+  2025-26 GOR 1 MNQ      our daily stop $300  | blown  26% | ≥1 payout  85% | payouts/6 mo median  2 | cash in 6 mo median $  712 (≈$ 119/mo), mean $ 142/mo
+  2025-26 GOR 2 MNQ      our daily stop none  | blown  44% | ≥1 payout  89% | payouts/6 mo median  5 | cash in 6 mo median $ 1739 (≈$ 290/mo), mean $ 319/mo
+  2025-26 GOR 2 MNQ      our daily stop $500  | blown  44% | ≥1 payout  89% | payouts/6 mo median  5 | cash in 6 mo median $ 1739 (≈$ 290/mo), mean $ 319/mo
+  2025-26 GOR 2 MNQ      our daily stop $300  | blown  43% | ≥1 payout  89% | payouts/6 mo median  4 | cash in 6 mo median $ 1567 (≈$ 261/mo), mean $ 348/mo
+  2025-26 Book M 1 MNQ   our daily stop none  | blown  43% | ≥1 payout  92% | payouts/6 mo median  9 | cash in 6 mo median $ 3516 (≈$ 586/mo), mean $ 615/mo
+  2025-26 Book M 1 MNQ   our daily stop $500  | blown  41% | ≥1 payout  95% | payouts/6 mo median  9 | cash in 6 mo median $ 3516 (≈$ 586/mo), mean $ 648/mo
+  2025-26 Book M 1 MNQ   our daily stop $300  | blown  36% | ≥1 payout  95% | payouts/6 mo median  7 | cash in 6 mo median $ 2941 (≈$ 490/mo), mean $ 449/mo
+  2025-26 Book M 2 MNQ   our daily stop none  | blown  82% | ≥1 payout  89% | payouts/6 mo median  6 | cash in 6 mo median $ 2976 (≈$ 496/mo), mean $ 644/mo
+  2025-26 Book M 2 MNQ   our daily stop $500  | blown  61% | ≥1 payout  87% | payouts/6 mo median  5 | cash in 6 mo median $ 3133 (≈$ 522/mo), mean $ 578/mo
+  2025-26 Book M 2 MNQ   our daily stop $300  | blown  93% | ≥1 payout  87% | payouts/6 mo median  6 | cash in 6 mo median $ 3986 (≈$ 664/mo), mean $ 552/mo
+  2025-26 cascade 1 MNQ  our daily stop none  | blown  25% | ≥1 payout  97% | payouts/6 mo median  4 | cash in 6 mo median $ 1904 (≈$ 317/mo), mean $ 298/mo
+  2025-26 cascade 1 MNQ  our daily stop $500  | blown  25% | ≥1 payout  97% | payouts/6 mo median  4 | cash in 6 mo median $ 1904 (≈$ 317/mo), mean $ 298/mo
+  2025-26 cascade 1 MNQ  our daily stop $300  | blown  25% | ≥1 payout  97% | payouts/6 mo median  4 | cash in 6 mo median $ 1904 (≈$ 317/mo), mean $ 298/mo
+  2025-26 flags $65      our daily stop none  | blown   2% | ≥1 payout  69% | payouts/6 mo median  3 | cash in 6 mo median $ 1266 (≈$ 211/mo), mean $ 153/mo
+  2025-26 flags $65      our daily stop $500  | blown   2% | ≥1 payout  69% | payouts/6 mo median  3 | cash in 6 mo median $ 1266 (≈$ 211/mo), mean $ 153/mo
+  2025-26 flags $65      our daily stop $300  | blown   2% | ≥1 payout  69% | payouts/6 mo median  3 | cash in 6 mo median $ 1266 (≈$ 211/mo), mean $ 153/mo
+  2025-26 flags $130     our daily stop none  | blown  49% | ≥1 payout  77% | payouts/6 mo median  4 | cash in 6 mo median $ 2412 (≈$ 402/mo), mean $ 311/mo
+  2025-26 flags $130     our daily stop $500  | blown  49% | ≥1 payout  77% | payouts/6 mo median  4 | cash in 6 mo median $ 2412 (≈$ 402/mo), mean $ 311/mo
+  2025-26 flags $130     our daily stop $300  | blown  72% | ≥1 payout  67% | payouts/6 mo median  1 | cash in 6 mo median $  810 (≈$ 135/mo), mean $ 165/mo
+
+## SELECT DAILY — edge kept 50 %
+  2019-24 GOR 1 MNQ      our daily stop none  | blown   0% | ≥1 payout  84% | payouts/6 mo median  2 | cash in 6 mo median $  622 (≈$ 104/mo), mean $ 116/mo
+  2019-24 GOR 1 MNQ      our daily stop $500  | blown   0% | ≥1 payout  84% | payouts/6 mo median  2 | cash in 6 mo median $  622 (≈$ 104/mo), mean $ 116/mo
+  2019-24 GOR 1 MNQ      our daily stop $300  | blown   0% | ≥1 payout  84% | payouts/6 mo median  2 | cash in 6 mo median $  622 (≈$ 104/mo), mean $ 116/mo
+  2019-24 GOR 2 MNQ      our daily stop none  | blown  57% | ≥1 payout  94% | payouts/6 mo median  3 | cash in 6 mo median $ 1244 (≈$ 207/mo), mean $ 230/mo
+  2019-24 GOR 2 MNQ      our daily stop $500  | blown  57% | ≥1 payout  94% | payouts/6 mo median  3 | cash in 6 mo median $ 1244 (≈$ 207/mo), mean $ 230/mo
+  2019-24 GOR 2 MNQ      our daily stop $300  | blown  40% | ≥1 payout  91% | payouts/6 mo median  4 | cash in 6 mo median $ 1246 (≈$ 208/mo), mean $ 228/mo
+  2019-24 Book M 1 MNQ   our daily stop none  | blown  77% | ≥1 payout  90% | payouts/6 mo median  4 | cash in 6 mo median $ 1617 (≈$ 269/mo), mean $ 295/mo
+  2019-24 Book M 1 MNQ   our daily stop $500  | blown  72% | ≥1 payout  90% | payouts/6 mo median  4 | cash in 6 mo median $ 1692 (≈$ 282/mo), mean $ 292/mo
+  2019-24 Book M 1 MNQ   our daily stop $300  | blown  57% | ≥1 payout  90% | payouts/6 mo median  3 | cash in 6 mo median $ 1495 (≈$ 249/mo), mean $ 293/mo
+  2019-24 Book M 2 MNQ   our daily stop none  | blown  99% | ≥1 payout  79% | payouts/6 mo median  2 | cash in 6 mo median $ 1561 (≈$ 260/mo), mean $ 375/mo
+  2019-24 Book M 2 MNQ   our daily stop $500  | blown  99% | ≥1 payout  79% | payouts/6 mo median  2 | cash in 6 mo median $ 1560 (≈$ 260/mo), mean $ 310/mo
+  2019-24 Book M 2 MNQ   our daily stop $300  | blown 100% | ≥1 payout  75% | payouts/6 mo median  2 | cash in 6 mo median $ 1269 (≈$ 212/mo), mean $ 266/mo
+  2019-24 cascade 1 MNQ  our daily stop none  | blown  28% | ≥1 payout  94% | payouts/6 mo median  3 | cash in 6 mo median $ 1324 (≈$ 221/mo), mean $ 236/mo
+  2019-24 cascade 1 MNQ  our daily stop $500  | blown  28% | ≥1 payout  94% | payouts/6 mo median  3 | cash in 6 mo median $ 1324 (≈$ 221/mo), mean $ 236/mo
+  2019-24 cascade 1 MNQ  our daily stop $300  | blown  28% | ≥1 payout  94% | payouts/6 mo median  3 | cash in 6 mo median $ 1324 (≈$ 221/mo), mean $ 236/mo
+  2019-24 flags $65      our daily stop none  | blown   6% | ≥1 payout  91% | payouts/6 mo median  3 | cash in 6 mo median $ 1122 (≈$ 187/mo), mean $ 192/mo
+  2019-24 flags $65      our daily stop $500  | blown   6% | ≥1 payout  91% | payouts/6 mo median  3 | cash in 6 mo median $ 1122 (≈$ 187/mo), mean $ 192/mo
+  2019-24 flags $65      our daily stop $300  | blown   6% | ≥1 payout  91% | payouts/6 mo median  3 | cash in 6 mo median $ 1122 (≈$ 187/mo), mean $ 192/mo
+  2019-24 flags $130     our daily stop none  | blown  61% | ≥1 payout  86% | payouts/6 mo median  3 | cash in 6 mo median $ 1992 (≈$ 332/mo), mean $ 350/mo
+  2019-24 flags $130     our daily stop $500  | blown  61% | ≥1 payout  86% | payouts/6 mo median  3 | cash in 6 mo median $ 1971 (≈$ 329/mo), mean $ 345/mo
+  2019-24 flags $130     our daily stop $300  | blown  77% | ≥1 payout  74% | payouts/6 mo median  2 | cash in 6 mo median $ 1183 (≈$ 197/mo), mean $ 243/mo
+  2025-26 GOR 1 MNQ      our daily stop none  | blown  26% | ≥1 payout  82% | payouts/6 mo median  2 | cash in 6 mo median $  631 (≈$ 105/mo), mean $ 120/mo
+  2025-26 GOR 1 MNQ      our daily stop $500  | blown  26% | ≥1 payout  82% | payouts/6 mo median  2 | cash in 6 mo median $  631 (≈$ 105/mo), mean $ 120/mo
+  2025-26 GOR 1 MNQ      our daily stop $300  | blown  26% | ≥1 payout  82% | payouts/6 mo median  2 | cash in 6 mo median $  631 (≈$ 105/mo), mean $ 120/mo
+  2025-26 GOR 2 MNQ      our daily stop none  | blown  44% | ≥1 payout  87% | payouts/6 mo median  4 | cash in 6 mo median $ 1367 (≈$ 228/mo), mean $ 259/mo
+  2025-26 GOR 2 MNQ      our daily stop $500  | blown  44% | ≥1 payout  87% | payouts/6 mo median  4 | cash in 6 mo median $ 1367 (≈$ 228/mo), mean $ 259/mo
+  2025-26 GOR 2 MNQ      our daily stop $300  | blown  41% | ≥1 payout  89% | payouts/6 mo median  4 | cash in 6 mo median $ 1253 (≈$ 209/mo), mean $ 288/mo
+  2025-26 Book M 1 MNQ   our daily stop none  | blown  44% | ≥1 payout  90% | payouts/6 mo median  6 | cash in 6 mo median $ 2513 (≈$ 419/mo), mean $ 450/mo
+  2025-26 Book M 1 MNQ   our daily stop $500  | blown  44% | ≥1 payout  90% | payouts/6 mo median  6 | cash in 6 mo median $ 2513 (≈$ 419/mo), mean $ 456/mo
+  2025-26 Book M 1 MNQ   our daily stop $300  | blown  92% | ≥1 payout  87% | payouts/6 mo median  4 | cash in 6 mo median $ 1634 (≈$ 272/mo), mean $ 267/mo
+  2025-26 Book M 2 MNQ   our daily stop none  | blown  98% | ≥1 payout  80% | payouts/6 mo median  3 | cash in 6 mo median $ 1842 (≈$ 307/mo), mean $ 455/mo
+  2025-26 Book M 2 MNQ   our daily stop $500  | blown 100% | ≥1 payout  75% | payouts/6 mo median  2 | cash in 6 mo median $ 1042 (≈$ 174/mo), mean $ 252/mo
+  2025-26 Book M 2 MNQ   our daily stop $300  | blown 100% | ≥1 payout  69% | payouts/6 mo median  2 | cash in 6 mo median $ 1140 (≈$ 190/mo), mean $ 278/mo
+  2025-26 cascade 1 MNQ  our daily stop none  | blown  30% | ≥1 payout  90% | payouts/6 mo median  3 | cash in 6 mo median $ 1358 (≈$ 226/mo), mean $ 218/mo
+  2025-26 cascade 1 MNQ  our daily stop $500  | blown  30% | ≥1 payout  90% | payouts/6 mo median  3 | cash in 6 mo median $ 1358 (≈$ 226/mo), mean $ 218/mo
+  2025-26 cascade 1 MNQ  our daily stop $300  | blown  30% | ≥1 payout  90% | payouts/6 mo median  3 | cash in 6 mo median $ 1358 (≈$ 226/mo), mean $ 218/mo
+  2025-26 flags $65      our daily stop none  | blown   0% | ≥1 payout  69% | payouts/6 mo median  2 | cash in 6 mo median $  806 (≈$ 134/mo), mean $ 118/mo
+  2025-26 flags $65      our daily stop $500  | blown   0% | ≥1 payout  69% | payouts/6 mo median  2 | cash in 6 mo median $  806 (≈$ 134/mo), mean $ 118/mo
+  2025-26 flags $65      our daily stop $300  | blown   0% | ≥1 payout  69% | payouts/6 mo median  2 | cash in 6 mo median $  806 (≈$ 134/mo), mean $ 118/mo
+  2025-26 flags $130     our daily stop none  | blown  41% | ≥1 payout  79% | payouts/6 mo median  3 | cash in 6 mo median $ 1845 (≈$ 308/mo), mean $ 244/mo
+  2025-26 flags $130     our daily stop $500  | blown  41% | ≥1 payout  79% | payouts/6 mo median  3 | cash in 6 mo median $ 1845 (≈$ 308/mo), mean $ 244/mo
+  2025-26 flags $130     our daily stop $300  | blown  69% | ≥1 payout  64% | payouts/6 mo median  1 | cash in 6 mo median $  535 (≈$  89/mo), mean $ 115/mo
+
+## LUCID PRO — backtest as is
+  2019-24 GOR 1 MNQ      our daily stop none  | blown   0% | ≥1 payout  81% | payouts/6 mo median  1 | cash in 6 mo median $  578 (≈$  96/mo), mean $ 127/mo
+  2019-24 GOR 1 MNQ      our daily stop $500  | blown   0% | ≥1 payout  81% | payouts/6 mo median  1 | cash in 6 mo median $  578 (≈$  96/mo), mean $ 127/mo
+  2019-24 GOR 1 MNQ      our daily stop $300  | blown   0% | ≥1 payout  81% | payouts/6 mo median  1 | cash in 6 mo median $  578 (≈$  96/mo), mean $ 127/mo
+  2019-24 GOR 2 MNQ      our daily stop none  | blown  28% | ≥1 payout  85% | payouts/6 mo median  2 | cash in 6 mo median $ 1587 (≈$ 264/mo), mean $ 268/mo
+  2019-24 GOR 2 MNQ      our daily stop $500  | blown  28% | ≥1 payout  85% | payouts/6 mo median  2 | cash in 6 mo median $ 1587 (≈$ 264/mo), mean $ 268/mo
+  2019-24 GOR 2 MNQ      our daily stop $300  | blown  25% | ≥1 payout  76% | payouts/6 mo median  2 | cash in 6 mo median $ 1608 (≈$ 268/mo), mean $ 238/mo
+  2019-24 Book M 1 MNQ   our daily stop none  | blown  35% | ≥1 payout  68% | payouts/6 mo median  1 | cash in 6 mo median $ 1542 (≈$ 257/mo), mean $ 332/mo
+  2019-24 Book M 1 MNQ   our daily stop $500  | blown  27% | ≥1 payout  65% | payouts/6 mo median  1 | cash in 6 mo median $ 1475 (≈$ 246/mo), mean $ 281/mo
+  2019-24 Book M 1 MNQ   our daily stop $300  | blown  20% | ≥1 payout  71% | payouts/6 mo median  1 | cash in 6 mo median $ 1636 (≈$ 273/mo), mean $ 284/mo
+  2019-24 Book M 2 MNQ   our daily stop none  | blown  64% | ≥1 payout  51% | payouts/6 mo median  1 | cash in 6 mo median $ 1697 (≈$ 283/mo), mean $ 283/mo
+  2019-24 Book M 2 MNQ   our daily stop $500  | blown  47% | ≥1 payout  59% | payouts/6 mo median  1 | cash in 6 mo median $ 1800 (≈$ 300/mo), mean $ 315/mo
+  2019-24 Book M 2 MNQ   our daily stop $300  | blown  43% | ≥1 payout  42% | payouts/6 mo median  0 | cash in 6 mo median $    0 (≈$   0/mo), mean $ 220/mo
+  2019-24 cascade 1 MNQ  our daily stop none  | blown   9% | ≥1 payout  81% | payouts/6 mo median  1 | cash in 6 mo median $ 1472 (≈$ 245/mo), mean $ 265/mo
+  2019-24 cascade 1 MNQ  our daily stop $500  | blown   9% | ≥1 payout  81% | payouts/6 mo median  1 | cash in 6 mo median $ 1472 (≈$ 245/mo), mean $ 265/mo
+  2019-24 cascade 1 MNQ  our daily stop $300  | blown   9% | ≥1 payout  81% | payouts/6 mo median  1 | cash in 6 mo median $ 1472 (≈$ 245/mo), mean $ 265/mo
+  2019-24 flags $65      our daily stop none  | blown   0% | ≥1 payout  52% | payouts/6 mo median  1 | cash in 6 mo median $ 1325 (≈$ 221/mo), mean $ 152/mo
+  2019-24 flags $65      our daily stop $500  | blown   0% | ≥1 payout  52% | payouts/6 mo median  1 | cash in 6 mo median $ 1325 (≈$ 221/mo), mean $ 152/mo
+  2019-24 flags $65      our daily stop $300  | blown   0% | ≥1 payout  52% | payouts/6 mo median  1 | cash in 6 mo median $ 1325 (≈$ 221/mo), mean $ 152/mo
+  2019-24 flags $130     our daily stop none  | blown  17% | ≥1 payout  51% | payouts/6 mo median  1 | cash in 6 mo median $ 1800 (≈$ 300/mo), mean $ 170/mo
+  2019-24 flags $130     our daily stop $500  | blown  17% | ≥1 payout  51% | payouts/6 mo median  1 | cash in 6 mo median $ 1800 (≈$ 300/mo), mean $ 170/mo
+  2019-24 flags $130     our daily stop $300  | blown  19% | ≥1 payout  44% | payouts/6 mo median  0 | cash in 6 mo median $    0 (≈$   0/mo), mean $ 141/mo
+  2025-26 GOR 1 MNQ      our daily stop none  | blown  21% | ≥1 payout  72% | payouts/6 mo median  1 | cash in 6 mo median $  516 (≈$  86/mo), mean $ 122/mo
+  2025-26 GOR 1 MNQ      our daily stop $500  | blown  21% | ≥1 payout  72% | payouts/6 mo median  1 | cash in 6 mo median $  516 (≈$  86/mo), mean $ 122/mo
+  2025-26 GOR 1 MNQ      our daily stop $300  | blown  21% | ≥1 payout  72% | payouts/6 mo median  1 | cash in 6 mo median $  516 (≈$  86/mo), mean $ 122/mo
+  2025-26 GOR 2 MNQ      our daily stop none  | blown  43% | ≥1 payout  77% | payouts/6 mo median  2 | cash in 6 mo median $ 1495 (≈$ 249/mo), mean $ 253/mo
+  2025-26 GOR 2 MNQ      our daily stop $500  | blown  43% | ≥1 payout  77% | payouts/6 mo median  2 | cash in 6 mo median $ 1495 (≈$ 249/mo), mean $ 253/mo
+  2025-26 GOR 2 MNQ      our daily stop $300  | blown  43% | ≥1 payout  80% | payouts/6 mo median  1 | cash in 6 mo median $  934 (≈$ 156/mo), mean $ 265/mo
+  2025-26 Book M 1 MNQ   our daily stop none  | blown  43% | ≥1 payout  82% | payouts/6 mo median  2 | cash in 6 mo median $ 2758 (≈$ 460/mo), mean $ 377/mo
+  2025-26 Book M 1 MNQ   our daily stop $500  | blown  39% | ≥1 payout  89% | payouts/6 mo median  2 | cash in 6 mo median $ 2907 (≈$ 485/mo), mean $ 405/mo
+  2025-26 Book M 1 MNQ   our daily stop $300  | blown  28% | ≥1 payout  80% | payouts/6 mo median  1 | cash in 6 mo median $ 1646 (≈$ 274/mo), mean $ 297/mo
+  2025-26 Book M 2 MNQ   our daily stop none  | blown  51% | ≥1 payout  74% | payouts/6 mo median  1 | cash in 6 mo median $ 1800 (≈$ 300/mo), mean $ 482/mo
+  2025-26 Book M 2 MNQ   our daily stop $500  | blown  48% | ≥1 payout  59% | payouts/6 mo median  1 | cash in 6 mo median $ 1800 (≈$ 300/mo), mean $ 292/mo
+  2025-26 Book M 2 MNQ   our daily stop $300  | blown  44% | ≥1 payout  54% | payouts/6 mo median  1 | cash in 6 mo median $ 1800 (≈$ 300/mo), mean $ 179/mo
+  2025-26 cascade 1 MNQ  our daily stop none  | blown   7% | ≥1 payout  90% | payouts/6 mo median  1 | cash in 6 mo median $ 1177 (≈$ 196/mo), mean $ 235/mo
+  2025-26 cascade 1 MNQ  our daily stop $500  | blown   7% | ≥1 payout  90% | payouts/6 mo median  1 | cash in 6 mo median $ 1177 (≈$ 196/mo), mean $ 235/mo
+  2025-26 cascade 1 MNQ  our daily stop $300  | blown   7% | ≥1 payout  90% | payouts/6 mo median  1 | cash in 6 mo median $ 1177 (≈$ 196/mo), mean $ 235/mo
+  2025-26 flags $65      our daily stop none  | blown   2% | ≥1 payout  23% | payouts/6 mo median  0 | cash in 6 mo median $    0 (≈$   0/mo), mean $  60/mo
+  2025-26 flags $65      our daily stop $500  | blown   2% | ≥1 payout  23% | payouts/6 mo median  0 | cash in 6 mo median $    0 (≈$   0/mo), mean $  60/mo
+  2025-26 flags $65      our daily stop $300  | blown   2% | ≥1 payout  23% | payouts/6 mo median  0 | cash in 6 mo median $    0 (≈$   0/mo), mean $  60/mo
+  2025-26 flags $130     our daily stop none  | blown  30% | ≥1 payout  28% | payouts/6 mo median  0 | cash in 6 mo median $    0 (≈$   0/mo), mean $  84/mo
+  2025-26 flags $130     our daily stop $500  | blown  30% | ≥1 payout  28% | payouts/6 mo median  0 | cash in 6 mo median $    0 (≈$   0/mo), mean $  84/mo
+  2025-26 flags $130     our daily stop $300  | blown  34% | ≥1 payout   2% | payouts/6 mo median  0 | cash in 6 mo median $    0 (≈$   0/mo), mean $   5/mo
+
+## LUCID PRO — edge kept 50 %
+  2019-24 GOR 1 MNQ      our daily stop none  | blown   0% | ≥1 payout  69% | payouts/6 mo median  1 | cash in 6 mo median $  504 (≈$  84/mo), mean $  89/mo
+  2019-24 GOR 1 MNQ      our daily stop $500  | blown   0% | ≥1 payout  69% | payouts/6 mo median  1 | cash in 6 mo median $  504 (≈$  84/mo), mean $  89/mo
+  2019-24 GOR 1 MNQ      our daily stop $300  | blown   0% | ≥1 payout  69% | payouts/6 mo median  1 | cash in 6 mo median $  504 (≈$  84/mo), mean $  89/mo
+  2019-24 GOR 2 MNQ      our daily stop none  | blown  44% | ≥1 payout  75% | payouts/6 mo median  1 | cash in 6 mo median $  846 (≈$ 141/mo), mean $ 186/mo
+  2019-24 GOR 2 MNQ      our daily stop $500  | blown  44% | ≥1 payout  75% | payouts/6 mo median  1 | cash in 6 mo median $  846 (≈$ 141/mo), mean $ 186/mo
+  2019-24 GOR 2 MNQ      our daily stop $300  | blown  34% | ≥1 payout  70% | payouts/6 mo median  1 | cash in 6 mo median $  912 (≈$ 152/mo), mean $ 175/mo
+  2019-24 Book M 1 MNQ   our daily stop none  | blown  43% | ≥1 payout  57% | payouts/6 mo median  1 | cash in 6 mo median $ 1043 (≈$ 174/mo), mean $ 188/mo
+  2019-24 Book M 1 MNQ   our daily stop $500  | blown  35% | ≥1 payout  49% | payouts/6 mo median  0 | cash in 6 mo median $    0 (≈$   0/mo), mean $ 148/mo
+  2019-24 Book M 1 MNQ   our daily stop $300  | blown  31% | ≥1 payout  47% | payouts/6 mo median  0 | cash in 6 mo median $    0 (≈$   0/mo), mean $ 152/mo
+  2019-24 Book M 2 MNQ   our daily stop none  | blown  79% | ≥1 payout  38% | payouts/6 mo median  0 | cash in 6 mo median $    0 (≈$   0/mo), mean $ 147/mo
+  2019-24 Book M 2 MNQ   our daily stop $500  | blown  68% | ≥1 payout  35% | payouts/6 mo median  0 | cash in 6 mo median $    0 (≈$   0/mo), mean $ 134/mo
+  2019-24 Book M 2 MNQ   our daily stop $300  | blown  65% | ≥1 payout  23% | payouts/6 mo median  0 | cash in 6 mo median $    0 (≈$   0/mo), mean $  89/mo
+  2019-24 cascade 1 MNQ  our daily stop none  | blown  14% | ≥1 payout  59% | payouts/6 mo median  1 | cash in 6 mo median $  887 (≈$ 148/mo), mean $ 138/mo
+  2019-24 cascade 1 MNQ  our daily stop $500  | blown  14% | ≥1 payout  59% | payouts/6 mo median  1 | cash in 6 mo median $  887 (≈$ 148/mo), mean $ 138/mo
+  2019-24 cascade 1 MNQ  our daily stop $300  | blown  14% | ≥1 payout  59% | payouts/6 mo median  1 | cash in 6 mo median $  887 (≈$ 148/mo), mean $ 138/mo
+  2019-24 flags $65      our daily stop none  | blown   4% | ≥1 payout  30% | payouts/6 mo median  0 | cash in 6 mo median $    0 (≈$   0/mo), mean $  77/mo
+  2019-24 flags $65      our daily stop $500  | blown   4% | ≥1 payout  30% | payouts/6 mo median  0 | cash in 6 mo median $    0 (≈$   0/mo), mean $  77/mo
+  2019-24 flags $65      our daily stop $300  | blown   4% | ≥1 payout  30% | payouts/6 mo median  0 | cash in 6 mo median $    0 (≈$   0/mo), mean $  77/mo
+  2019-24 flags $130     our daily stop none  | blown  31% | ≥1 payout  33% | payouts/6 mo median  0 | cash in 6 mo median $    0 (≈$   0/mo), mean $ 104/mo
+  2019-24 flags $130     our daily stop $500  | blown  31% | ≥1 payout  32% | payouts/6 mo median  0 | cash in 6 mo median $    0 (≈$   0/mo), mean $  97/mo
+  2019-24 flags $130     our daily stop $300  | blown  49% | ≥1 payout  18% | payouts/6 mo median  0 | cash in 6 mo median $    0 (≈$   0/mo), mean $  54/mo
+  2025-26 GOR 1 MNQ      our daily stop none  | blown  18% | ≥1 payout  67% | payouts/6 mo median  1 | cash in 6 mo median $  478 (≈$  80/mo), mean $  89/mo
+  2025-26 GOR 1 MNQ      our daily stop $500  | blown  18% | ≥1 payout  67% | payouts/6 mo median  1 | cash in 6 mo median $  478 (≈$  80/mo), mean $  89/mo
+  2025-26 GOR 1 MNQ      our daily stop $300  | blown  18% | ≥1 payout  67% | payouts/6 mo median  1 | cash in 6 mo median $  478 (≈$  80/mo), mean $  89/mo
+  2025-26 GOR 2 MNQ      our daily stop none  | blown  43% | ≥1 payout  72% | payouts/6 mo median  1 | cash in 6 mo median $  826 (≈$ 138/mo), mean $ 193/mo
+  2025-26 GOR 2 MNQ      our daily stop $500  | blown  43% | ≥1 payout  72% | payouts/6 mo median  1 | cash in 6 mo median $  826 (≈$ 138/mo), mean $ 193/mo
+  2025-26 GOR 2 MNQ      our daily stop $300  | blown  39% | ≥1 payout  80% | payouts/6 mo median  1 | cash in 6 mo median $  835 (≈$ 139/mo), mean $ 216/mo
+  2025-26 Book M 1 MNQ   our daily stop none  | blown  43% | ≥1 payout  75% | payouts/6 mo median  1 | cash in 6 mo median $ 1399 (≈$ 233/mo), mean $ 246/mo
+  2025-26 Book M 1 MNQ   our daily stop $500  | blown  39% | ≥1 payout  75% | payouts/6 mo median  1 | cash in 6 mo median $ 1400 (≈$ 233/mo), mean $ 249/mo
+  2025-26 Book M 1 MNQ   our daily stop $300  | blown  57% | ≥1 payout  51% | payouts/6 mo median  1 | cash in 6 mo median $  835 (≈$ 139/mo), mean $ 135/mo
+  2025-26 Book M 2 MNQ   our daily stop none  | blown  69% | ≥1 payout  61% | payouts/6 mo median  1 | cash in 6 mo median $ 1800 (≈$ 300/mo), mean $ 303/mo
+  2025-26 Book M 2 MNQ   our daily stop $500  | blown  79% | ≥1 payout  30% | payouts/6 mo median  0 | cash in 6 mo median $    0 (≈$   0/mo), mean $  88/mo
+  2025-26 Book M 2 MNQ   our daily stop $300  | blown  82% | ≥1 payout  26% | payouts/6 mo median  0 | cash in 6 mo median $    0 (≈$   0/mo), mean $  79/mo
+  2025-26 cascade 1 MNQ  our daily stop none  | blown  16% | ≥1 payout  64% | payouts/6 mo median  1 | cash in 6 mo median $ 1049 (≈$ 175/mo), mean $ 145/mo
+  2025-26 cascade 1 MNQ  our daily stop $500  | blown  16% | ≥1 payout  64% | payouts/6 mo median  1 | cash in 6 mo median $ 1049 (≈$ 175/mo), mean $ 145/mo
+  2025-26 cascade 1 MNQ  our daily stop $300  | blown  16% | ≥1 payout  64% | payouts/6 mo median  1 | cash in 6 mo median $ 1049 (≈$ 175/mo), mean $ 145/mo
+  2025-26 flags $65      our daily stop none  | blown   0% | ≥1 payout   5% | payouts/6 mo median  0 | cash in 6 mo median $    0 (≈$   0/mo), mean $  12/mo
+  2025-26 flags $65      our daily stop $500  | blown   0% | ≥1 payout   5% | payouts/6 mo median  0 | cash in 6 mo median $    0 (≈$   0/mo), mean $  12/mo
+  2025-26 flags $65      our daily stop $300  | blown   0% | ≥1 payout   5% | payouts/6 mo median  0 | cash in 6 mo median $    0 (≈$   0/mo), mean $  12/mo
+  2025-26 flags $130     our daily stop none  | blown  16% | ≥1 payout   5% | payouts/6 mo median  0 | cash in 6 mo median $    0 (≈$   0/mo), mean $  15/mo
+  2025-26 flags $130     our daily stop $500  | blown  16% | ≥1 payout   5% | payouts/6 mo median  0 | cash in 6 mo median $    0 (≈$   0/mo), mean $  15/mo
+  2025-26 flags $130     our daily stop $300  | blown  44% | ≥1 payout   0% | payouts/6 mo median  0 | cash in 6 mo median $    0 (≈$   0/mo), mean $   0/mo

@@ -1,0 +1,8 @@
+target 0.25 R        both sides first two a day | 2019-22 1.28/day win 70.5% R/trade -0.178 avg win +0.20 R | 2023-26 1.36/day win 72.1% R/trade -0.159 avg win +0.20 R
+target 0.25 R        gap side   first two a day | 2019-22 0.66/day win 71.2% R/trade -0.171 avg win +0.19 R | 2023-26 0.67/day win 73.0% R/trade -0.148 avg win +0.20 R
+target 0.5 R         both sides first two a day | 2019-22 1.28/day win 62.2% R/trade -0.128 avg win +0.45 R | 2023-26 1.37/day win 64.5% R/trade -0.095 avg win +0.45 R
+target 0.5 R         gap side   first two a day | 2019-22 0.66/day win 64.3% R/trade -0.097 avg win +0.44 R | 2023-26 0.68/day win 65.7% R/trade -0.079 avg win +0.45 R
+measured move (bot)  both sides first two a day | 2019-22 1.30/day win 13.1% R/trade +0.185 avg win +7.10 R | 2023-26 1.38/day win 11.3% R/trade +0.008 avg win +7.14 R
+measured move (bot)  gap side   first two a day | 2019-22 0.66/day win 15.0% R/trade +0.398 avg win +7.32 R | 2023-26 0.69/day win 14.4% R/trade +0.306 avg win +7.30 R
+
+$ per trade at today's cost: a win of 0.25 R is $100 only at $400 risk per trade (e.g. 10 MNQ on a 20-pt stop); a loss then costs ≈ $400-430.

@@ -1,0 +1,24 @@
+{
+ "id": "h100_23_on_brk_retest",
+ "name": "H100 #23: break of the overnight high (low), then a 5m retest that holds \u2192 follow, flat at the close",
+ "why": "Shorts above the overnight high are stopped on the break; the retest that holds shows the old resistance is now bought (role reversal), and late shorts who sold the retest are trapped. Pre-registered 2026-11-03 (research/preregistered/2026-11-03_h100_session_levels.md).",
+ "symbol": "NQ",
+ "confirm": "ES",
+ "to": "2024-12-31",
+ "flat": "15:55",
+ "params": {
+  "rr": [
+   2,
+   0
+  ]
+ },
+ "scan": {
+  "tf": 5,
+  "from": "09:40",
+  "to": "13:00",
+  "when": "open < onh && open > onl && ((lag(5, hod) > onh + 0.1 * atr && lo(5,1) <= onh && cl(5,1) > onh) || (lag(5, lod) < onl - 0.1 * atr && hi(5,1) >= onl && cl(5,1) < onl))",
+  "dir": "(lag(5, hod) > onh + 0.1 * atr && lo(5,1) <= onh && cl(5,1) > onh) - (lag(5, lod) < onl - 0.1 * atr && hi(5,1) >= onl && cl(5,1) < onl)"
+ },
+ "stop": "0.3 * atr",
+ "target": "rr"
+}

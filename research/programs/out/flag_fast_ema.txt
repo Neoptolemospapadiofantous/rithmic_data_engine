@@ -1,0 +1,50 @@
+flag_fast_ema.py — 2026-11-19, research/preregistered/2026-11-19_flag_fast_ema.md. Read-only. Output out/flag_fast_ema.txt.
+3068 of 3068 trades matched to bars (0 not in the bar cache); net R per trade at 0.25 pt cost
+
+FILTERS (skip = the trades the rule would not take)
+E1 wrong side of EMA 9: FAIL
+    2010-19: all 1775 +0.372 (tot +661) | skipped 370 +0.484 | kept 1405 +0.343 (tot +481)
+    2020-26: all 1293 +0.431 (tot +557) | skipped 307 +0.528 | kept 986 +0.401 (tot +395)
+    2025-26: all 251 +0.416 (tot +104) | skipped 58 +0.815 | kept 193 +0.296 (tot +57)
+E2 EMA 9 slope against: FAIL
+    2010-19: all 1775 +0.372 (tot +661) | skipped 378 +0.243 | kept 1397 +0.407 (tot +569)
+    2020-26: all 1293 +0.431 (tot +557) | skipped 301 +0.531 | kept 992 +0.400 (tot +397)
+    2025-26: all 251 +0.416 (tot +104) | skipped 61 +1.123 | kept 190 +0.189 (tot +36)
+E3 EMA 9 not beyond EMA 20: FAIL
+    2010-19: all 1775 +0.372 (tot +661) | skipped 16 +0.356 | kept 1759 +0.372 (tot +655)
+    2020-26: all 1293 +0.431 (tot +557) | skipped 16 -0.476 | kept 1277 +0.442 (tot +565)
+    2025-26: all 251 +0.416 (tot +104) | skipped 5 -1.013 | kept 246 +0.445 (tot +109)
+E4 stretched > 1 R past EMA 9: FAIL
+    2010-19: all 1775 +0.372 (tot +661) | skipped 224 +0.350 | kept 1551 +0.375 (tot +582)
+    2020-26: all 1293 +0.431 (tot +557) | skipped 196 +0.852 | kept 1097 +0.356 (tot +390)
+    2025-26: all 251 +0.416 (tot +104) | skipped 41 +0.998 | kept 210 +0.302 (tot +63)
+E5 no touch of EMA 9 in 5 bars: FAIL
+    2010-19: all 1775 +0.372 (tot +661) | skipped 379 +0.494 | kept 1396 +0.339 (tot +473)
+    2020-26: all 1293 +0.431 (tot +557) | skipped 230 +0.656 | kept 1063 +0.382 (tot +406)
+    2025-26: all 251 +0.416 (tot +104) | skipped 39 -0.281 | kept 212 +0.544 (tot +115)
+
+EXITS (same entries; re-simulated on 1m bars)
+    check — replay pts vs X0 re-simulation, net R/trade: 2010-19 +0.372 vs +0.370 · 2020-26 +0.431 vs +0.431 · 2025-26 +0.416 vs +0.416 · correlation 1.000
+X0 base stop / target
+    2010-19: +0.370 R/trade (tot +657), win 15 %, median winner +8.30 R, ≥ 3 R 14 %
+    2020-26: +0.431 R/trade (tot +557), win 14 %, median winner +8.95 R, ≥ 3 R 13 %
+    2025-26: +0.416 R/trade (tot +104), win 14 %, median winner +9.01 R, ≥ 3 R 12 %
+X1 exit on close across EMA 9: FAIL
+    2010-19: -0.082 R/trade (tot -145), win 26 %, median winner +1.21 R, ≥ 3 R 5 %
+    2020-26: +0.040 R/trade (tot +52), win 29 %, median winner +1.27 R, ≥ 3 R 6 %
+    2025-26: +0.061 R/trade (tot +15), win 33 %, median winner +1.04 R, ≥ 3 R 8 %
+X2 exit on close across EMA 20: FAIL
+    2010-19: -0.026 R/trade (tot -46), win 25 %, median winner +1.71 R, ≥ 3 R 8 %
+    2020-26: +0.099 R/trade (tot +128), win 27 %, median winner +2.00 R, ≥ 3 R 10 %
+    2025-26: +0.052 R/trade (tot +13), win 28 %, median winner +2.17 R, ≥ 3 R 10 %
+X3 EMA 9 exit after +1 R: FAIL
+    2010-19: -0.052 R/trade (tot -92), win 32 %, median winner +1.20 R, ≥ 3 R 6 %
+    2020-26: +0.062 R/trade (tot +81), win 33 %, median winner +1.33 R, ≥ 3 R 7 %
+    2025-26: +0.103 R/trade (tot +26), win 35 %, median winner +1.27 R, ≥ 3 R 10 %
+
+description — net R/trade by distance of the last close from EMA 9, in R, on the trade's side (2010-19 / 2020-26):
+   -inf … 0    R: +0.484 (n 370) / +0.528 (n 307)
+      0 … 0.25 R: +0.172 (n 322) / +0.453 (n 214)
+   0.25 … 0.5  R: +0.309 (n 356) / +0.071 (n 214)
+    0.5 … 1    R: +0.472 (n 503) / +0.321 (n 362)
+      1 … inf  R: +0.350 (n 224) / +0.852 (n 196)

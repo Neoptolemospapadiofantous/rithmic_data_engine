@@ -1,0 +1,50 @@
+futures_oi_price.py — research/preregistered/2026-11-10_futures_oi_price.md. Read-only.
+
+== NQ: 46,784 open-interest records of outright contracts, 40 contracts, 2010-06-06 → 2026-11-09; price sessions 4116
+   step 0 2010-14: receive hour NY (share %): 02h 30%, 07h 27%, 09h 22%, 10h 9%, 16h 6% | before 09:00: 62%
+   step 0 2015-19: receive hour NY (share %): 09h 34%, 07h 21%, 02h 21%, 21h 10%, 16h 4% | before 09:00: 41%
+   step 0 2020-26: receive hour NY (share %): 09h 36%, 21h 31%, 10h 13%, 13h 10%, 22h 6% | before 09:00: 1%
+   sessions with an open-interest record received in the 24 h before 09:00: 98% | total OI median 279,404
+   kept sessions 3114 of 4116 (roll zone dropped 924)
+== ES: 55,570 open-interest records of outright contracts, 40 contracts, 2010-06-06 → 2026-11-09; price sessions 4138
+   step 0 2010-14: receive hour NY (share %): 02h 30%, 07h 26%, 09h 21%, 10h 9%, 16h 6% | before 09:00: 62%
+   step 0 2015-19: receive hour NY (share %): 09h 34%, 07h 21%, 02h 21%, 21h 9%, 16h 4% | before 09:00: 42%
+   step 0 2020-26: receive hour NY (share %): 09h 36%, 21h 32%, 10h 13%, 13h 10%, 22h 6% | before 09:00: 1%
+   sessions with an open-interest record received in the 24 h before 09:00: 98% | total OI median 2,749,470
+   kept sessions 3119 of 4138 (roll zone dropped 924)
+
+== Classes (description): signed return of D on YESTERDAY's side, 09:30 → 15:55, gross bp
+   NQ 2010-19: up+OI up  -1.3 (n 595, t -0.5) | up+OI down  +2.3 (n 411, t +0.5) | down+OI up  -6.5 (n 374, t -1.4) | down+OI down  -7.3 (n 420, t -1.7) || continue yesterday  -3.0 (t -1.5) · always long  +3.1 (t +1.6)
+   NQ 2020-26: up+OI up  +4.5 (n 417, t +0.9) | up+OI down  -8.0 (n 296, t -1.2) | down+OI up  -6.9 (n 324, t -1.0) | down+OI down -12.0 (n 277, t -1.5) || continue yesterday  -4.6 (t -1.4) · always long  +3.9 (t +1.2)
+   NQ 2025-26: up+OI up  +8.4 (n 112, t +1.1) | up+OI down -12.8 (n 77, t -1.0) | down+OI up -11.3 (n 81, t -1.0) | down+OI down -18.5 (n 83, t -1.0) || continue yesterday  -7.1 (t -1.1) · always long  +6.8 (t +1.1)
+   ES 2010-19: up+OI up  -0.7 (n 659, t -0.3) | up+OI down  +3.9 (n 353, t +1.1) | down+OI up  -9.3 (n 479, t -2.8) | down+OI down  -1.1 (n 318, t -0.3) || continue yesterday  -2.1 (t -1.3) · always long  +3.2 (t +2.0)
+   ES 2020-26: up+OI up  -1.8 (n 445, t -0.5) | up+OI down  -1.9 (n 278, t -0.4) | down+OI up -16.6 (n 310, t -2.7) | down+OI down  -5.7 (n 277, t -1.1) || continue yesterday  -6.2 (t -2.5) · always long  +4.1 (t +1.7)
+   ES 2025-26: up+OI up  -7.0 (n 117, t -0.9) | up+OI down +13.8 (n 70, t +1.8) | down+OI up -32.8 (n 81, t -2.2) | down+OI down  +4.9 (n 83, t +0.6) || continue yesterday  -6.0 (t -1.2) · always long  +6.8 (t +1.4)
+
+== Cells: direction = sign(dOI) (continue yesterday on new positions, fade it on closing positions); entry 09:30 open; net of $5
+   exit 15:55, all sessions
+     NQ 2010-19: n 1800 (180/yr) net -1.98 bp (t -1.01) | control median -0.28 p95 +2.89 beats 20%
+     NQ 2020-26: n 1314 (188/yr) net +2.26 bp (t +0.69) | control median +0.35 p95 +5.25 beats 72%
+     NQ 2025-26: n 353 (176/yr) net +3.61 bp (t +0.56) | control median +0.57 p95 +10.66 beats 69%
+     ES 2010-26: n 3119 net +1.37 bp (t +0.99)
+     → fail: net not > 0 in all three periods; 2010-19 t -1.01 < 3; not above control p95 in 2010-19
+   exit 15:55, |z| ≥ 1
+     NQ 2010-19: n 46 (5/yr) net +2.44 bp (t +0.18) | control median +11.48 p95 +28.54 beats 21%
+     NQ 2020-26: n 55 (8/yr) net -10.18 bp (t -0.38) | control median +12.16 p95 +46.12 beats 30%
+     NQ 2025-26: n 16 (8/yr) net -55.02 bp (t -0.64) | control median +49.79 p95 +132.94 beats 27%
+     ES 2010-26: n 18 net +17.40 bp (t +0.49)
+     → fail: net not > 0 in all three periods; 2010-19 t +0.18 < 3; not above control p95 in 2010-19; not above control median in 2020-26
+   exit 10:30, all sessions
+     NQ 2010-19: n 1800 (180/yr) net -1.16 bp (t -1.07) | control median -0.55 p95 +1.22 beats 29%
+     NQ 2020-26: n 1314 (188/yr) net -0.12 bp (t -0.07) | control median -0.06 p95 +2.76 beats 47%
+     NQ 2025-26: n 353 (176/yr) net +1.71 bp (t +0.55) | control median +0.23 p95 +4.97 beats 68%
+     ES 2010-26: n 3119 net -0.99 bp (t -1.48)
+     → fail: net not > 0 in all three periods; 2010-19 t -1.07 < 3; not above control p95 in 2010-19; not above control median in 2020-26; ES net ≤ 0
+   exit 10:30, |z| ≥ 1
+     NQ 2010-19: n 46 (5/yr) net +0.78 bp (t +0.09) | control median +0.71 p95 +13.43 beats 51%
+     NQ 2020-26: n 55 (8/yr) net +2.13 bp (t +0.22) | control median +2.76 p95 +17.81 beats 47%
+     NQ 2025-26: n 16 (8/yr) net +2.45 bp (t +0.10) | control median +7.77 p95 +41.86 beats 42%
+     ES 2010-26: n 18 net +17.38 bp (t +0.79)
+     → fail: 2010-19 t +0.09 < 3; not above control p95 in 2010-19; not above control median in 2020-26
+
+VERDICT (pre-registered): FAIL (0/4 cells) — exit 15:55, all sessions: fail; exit 15:55, |z| ≥ 1: fail; exit 10:30, all sessions: fail; exit 10:30, |z| ≥ 1: fail

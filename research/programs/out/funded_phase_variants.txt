@@ -1,0 +1,8 @@
+FUNDED book (eval fixed: 4/leg gor+eu+weak)                    | 2019-24                                            | 2025-26
+all five legs at 1 MNQ (current plan)                          | <=2mo  14 <=3mo  31 | gone  28 | EV $ -59          | <=2mo  22 <=3mo  40 | gone  42 | EV $+126
+gap retest 0.75R only, 2 MNQ (other session finding)           | <=2mo   4 <=3mo  16 | gone  26 | EV $-144          | <=2mo  22 <=3mo  38 | gone  30 | EV $ +60
+gap retest 0.75R only, 3 MNQ                                   | <=2mo  11 <=3mo  24 | gone  29 | EV $ -97          | <=2mo  28 <=3mo  46 | gone  28 | EV $+217
+gap retest 0.75R + take/skip model, 2 MNQ                      | <=2mo   6 <=3mo  16 | gone  25 | EV $-143          | <=2mo  14 <=3mo  28 | gone  38 | EV $ -47
+gap retest 0.75R 2 + eu_close_cont 1                           | <=2mo   7 <=3mo  18 | gone  26 | EV $-130          | <=2mo  24 <=3mo  38 | gone  34 | EV $+137
+gap retest 0.75R 2 + eu 1 + weak 1                             | <=2mo  12 <=3mo  28 | gone  27 | EV $ -65          | <=2mo  24 <=3mo  42 | gone  42 | EV $+159
+all five at 2 MNQ                                              | <=2mo  23 <=3mo  37 | gone  36 | EV $ -14          | <=2mo  28 <=3mo  36 | gone  52 | EV $ +81

@@ -1,0 +1,71 @@
+09:30-11:00 NY 1-5m flags, 3 MNQ, $ net per flag-day
+  trail         ALL                    $ +17.6 green  45% flags/day 1.95 t +2.24 yrs+ 12/17 worst $-1025 | 11-18  +18.5 19-24  +21.0 25-26  +25.8
+  trail         FIRST                  $  +9.7 green  46% flags/day 1.00 t +1.80 yrs+ 11/17 worst $-477 | 11-18  +10.5 19-24   +7.7 25-26  +27.3
+  trail         GREEN-UNTIL            $ +12.4 green  54% flags/day 1.39 t +1.94 yrs+ 12/17 worst $-1025 | 11-18  +10.6 19-24  +12.2 25-26  +38.8
+  trail         GREEN-UNTIL stop $300  $ +12.1 green  53% flags/day 1.34 t +1.94 yrs+ 11/17 worst $-571 | 11-18   +9.7 19-24  +12.9 25-26  +35.9
+  trail         GREEN-UNTIL stop $600  $ +12.6 green  54% flags/day 1.39 t +1.97 yrs+ 12/17 worst $-1025 | 11-18  +11.0 19-24  +12.2 25-26  +38.8
+  measured move ALL                    $ +54.8 green  27% flags/day 1.51 t +4.24 yrs+ 15/17 worst $-1102 | 11-18  +51.1 19-24  +77.7 25-26  +20.0
+  measured move FIRST                  $ +33.5 green  18% flags/day 1.00 t +3.23 yrs+ 15/17 worst $-477 | 11-18  +32.4 19-24  +43.6 25-26  +33.6
+  measured move GREEN-UNTIL            $ +53.9 green  27% flags/day 1.44 t +4.33 yrs+ 14/17 worst $-1102 | 11-18  +50.1 19-24  +74.7 25-26  +22.4
+  measured move GREEN-UNTIL stop $300  $ +51.7 green  26% flags/day 1.38 t +4.24 yrs+ 15/17 worst $-625 | 11-18  +45.4 19-24  +74.7 25-26  +23.6
+  measured move GREEN-UNTIL stop $600  $ +53.6 green  27% flags/day 1.43 t +4.31 yrs+ 14/17 worst $-1006 | 11-18  +49.6 19-24  +74.7 25-26  +22.4
+
+######## edge kept 50 %
+== 2019-24 (125 starts)
+  2 × M (plan)                                             any paid ≤2/≤3/≤6 mo  17/ 36/ 63  none  26  net mean $ +1208 median $  +621  accts paid 1.37
+  2 × trail GREEN-UNTIL, funded same                       any paid ≤2/≤3/≤6 mo   0/  1/  5  none  83  net mean $   +75 median $   -90  accts paid 0.33
+  2 × trail GREEN-UNTIL, funded gap retest                 any paid ≤2/≤3/≤6 mo   0/  1/  6  none  82  net mean $  +669 median $  -135  accts paid 0.36
+  M + trail GREEN-UNTIL                                    any paid ≤2/≤3/≤6 mo  15/ 34/ 57  none  26  net mean $  +938 median $  +290  accts paid 0.85
+  2 × trail GREEN-UNTIL stop $300, funded same             any paid ≤2/≤3/≤6 mo   0/  1/  5  none  82  net mean $   +70 median $   -90  accts paid 0.35
+  2 × trail GREEN-UNTIL stop $300, funded gap retest       any paid ≤2/≤3/≤6 mo   0/  1/  6  none  81  net mean $  +699 median $   -90  accts paid 0.38
+  M + trail GREEN-UNTIL stop $300                          any paid ≤2/≤3/≤6 mo  15/ 34/ 57  none  25  net mean $  +951 median $  +290  accts paid 0.86
+  2 × measured move GREEN-UNTIL, funded same               any paid ≤2/≤3/≤6 mo   2/  6/ 31  none  34  net mean $  +819 median $  +730  accts paid 1.23
+  2 × measured move GREEN-UNTIL, funded gap retest         any paid ≤2/≤3/≤6 mo   3/  6/ 35  none  14  net mean $ +1558 median $  +808  accts paid 1.68
+  M + measured move GREEN-UNTIL                            any paid ≤2/≤3/≤6 mo  17/ 36/ 66  none   5  net mean $ +1375 median $ +1050  accts paid 1.51
+  2 × measured move GREEN-UNTIL stop $300, funded same     any paid ≤2/≤3/≤6 mo   2/  6/ 30  none  30  net mean $  +870 median $  +808  accts paid 1.34
+  2 × measured move GREEN-UNTIL stop $300, funded gap retest any paid ≤2/≤3/≤6 mo   3/  6/ 32  none  20  net mean $ +1455 median $  +718  accts paid 1.50
+  M + measured move GREEN-UNTIL stop $300                  any paid ≤2/≤3/≤6 mo  17/ 36/ 64  none   9  net mean $ +1331 median $  +702  accts paid 1.43
+== 2025-26 (21 starts)
+  2 × M (plan)                                             any paid ≤2/≤3/≤6 mo  38/ 43/ 81  none  19  net mean $ +1540 median $  +722  accts paid 1.52
+  2 × trail GREEN-UNTIL, funded same                       any paid ≤2/≤3/≤6 mo   0/  0/  0  none 100  net mean $  -133 median $   -90  accts paid 0.00
+  2 × trail GREEN-UNTIL, funded gap retest                 any paid ≤2/≤3/≤6 mo   0/  0/  0  none 100  net mean $  -133 median $   -90  accts paid 0.00
+  M + trail GREEN-UNTIL                                    any paid ≤2/≤3/≤6 mo  38/ 43/ 76  none  24  net mean $  +746 median $  +271  accts paid 0.76
+  2 × trail GREEN-UNTIL stop $300, funded same             any paid ≤2/≤3/≤6 mo   0/  0/  0  none 100  net mean $  -144 median $  -181  accts paid 0.00
+  2 × trail GREEN-UNTIL stop $300, funded gap retest       any paid ≤2/≤3/≤6 mo   0/  0/  0  none 100  net mean $  -144 median $  -181  accts paid 0.00
+  M + trail GREEN-UNTIL stop $300                          any paid ≤2/≤3/≤6 mo  38/ 43/ 76  none  24  net mean $  +744 median $  +316  accts paid 0.76
+  2 × measured move GREEN-UNTIL, funded same               any paid ≤2/≤3/≤6 mo   0/  0/  0  none 100  net mean $  -260 median $  -271  accts paid 0.00
+  2 × measured move GREEN-UNTIL, funded gap retest         any paid ≤2/≤3/≤6 mo  10/ 24/ 29  none  71  net mean $  +135 median $  -181  accts paid 0.33
+  M + measured move GREEN-UNTIL                            any paid ≤2/≤3/≤6 mo  38/ 43/ 76  none  24  net mean $  +893 median $  +180  accts paid 0.95
+  2 × measured move GREEN-UNTIL stop $300, funded same     any paid ≤2/≤3/≤6 mo   0/  0/  0  none 100  net mean $  -230 median $  -271  accts paid 0.00
+  2 × measured move GREEN-UNTIL stop $300, funded gap retest any paid ≤2/≤3/≤6 mo  10/ 29/ 38  none  62  net mean $  +220 median $  -181  accts paid 0.43
+  M + measured move GREEN-UNTIL stop $300                  any paid ≤2/≤3/≤6 mo  38/ 43/ 76  none  24  net mean $  +894 median $  +225  accts paid 0.95
+
+######## edge kept 0 %  (zero-edge control)
+== 2019-24 (125 starts)
+  2 × M (plan)                                             any paid ≤2/≤3/≤6 mo  10/ 20/ 33  none  58  net mean $  +297 median $  -361  accts paid 0.73
+  2 × trail GREEN-UNTIL, funded same                       any paid ≤2/≤3/≤6 mo   0/  1/  5  none  85  net mean $    -4 median $  -181  accts paid 0.30
+  2 × trail GREEN-UNTIL, funded gap retest                 any paid ≤2/≤3/≤6 mo   0/  1/  6  none  82  net mean $  +623 median $  -181  accts paid 0.34
+  M + trail GREEN-UNTIL                                    any paid ≤2/≤3/≤6 mo   8/ 18/ 30  none  54  net mean $  +453 median $  -226  accts paid 0.52
+  2 × trail GREEN-UNTIL stop $300, funded same             any paid ≤2/≤3/≤6 mo   0/  1/  2  none  98  net mean $  -161 median $  -181  accts paid 0.04
+  2 × trail GREEN-UNTIL stop $300, funded gap retest       any paid ≤2/≤3/≤6 mo   0/  1/  6  none  83  net mean $  +579 median $  -181  accts paid 0.33
+  M + trail GREEN-UNTIL stop $300                          any paid ≤2/≤3/≤6 mo   8/ 18/ 30  none  54  net mean $  +439 median $  -226  accts paid 0.52
+  2 × measured move GREEN-UNTIL, funded same               any paid ≤2/≤3/≤6 mo   0/  0/  8  none  73  net mean $   -12 median $  -361  accts paid 0.52
+  2 × measured move GREEN-UNTIL, funded gap retest         any paid ≤2/≤3/≤6 mo   1/  3/ 12  none  79  net mean $  +453 median $  -361  accts paid 0.36
+  M + measured move GREEN-UNTIL                            any paid ≤2/≤3/≤6 mo   8/ 18/ 33  none  54  net mean $  +356 median $  -316  accts paid 0.53
+  2 × measured move GREEN-UNTIL stop $300, funded same     any paid ≤2/≤3/≤6 mo   0/  0/  7  none  82  net mean $  -170 median $  -361  accts paid 0.30
+  2 × measured move GREEN-UNTIL stop $300, funded gap retest any paid ≤2/≤3/≤6 mo   1/  3/ 12  none  70  net mean $  +351 median $  -361  accts paid 0.54
+  M + measured move GREEN-UNTIL stop $300                  any paid ≤2/≤3/≤6 mo   8/ 18/ 33  none  50  net mean $  +326 median $   +92  accts paid 0.62
+== 2025-26 (21 starts)
+  2 × M (plan)                                             any paid ≤2/≤3/≤6 mo  33/ 38/ 38  none  62  net mean $  +929 median $  -361  accts paid 0.71
+  2 × trail GREEN-UNTIL, funded same                       any paid ≤2/≤3/≤6 mo   0/  0/  0  none 100  net mean $  -133 median $   -90  accts paid 0.00
+  2 × trail GREEN-UNTIL, funded gap retest                 any paid ≤2/≤3/≤6 mo   0/  0/  0  none 100  net mean $  -133 median $   -90  accts paid 0.00
+  M + trail GREEN-UNTIL                                    any paid ≤2/≤3/≤6 mo  33/ 38/ 38  none  62  net mean $  +449 median $  -226  accts paid 0.38
+  2 × trail GREEN-UNTIL stop $300, funded same             any paid ≤2/≤3/≤6 mo   0/  0/  0  none 100  net mean $  -178 median $  -181  accts paid 0.00
+  2 × trail GREEN-UNTIL stop $300, funded gap retest       any paid ≤2/≤3/≤6 mo   0/  0/  0  none 100  net mean $  -178 median $  -181  accts paid 0.00
+  M + trail GREEN-UNTIL stop $300                          any paid ≤2/≤3/≤6 mo  33/ 38/ 38  none  62  net mean $  +428 median $  -271  accts paid 0.38
+  2 × measured move GREEN-UNTIL, funded same               any paid ≤2/≤3/≤6 mo   0/ 10/ 10  none  90  net mean $  -202 median $  -181  accts paid 0.10
+  2 × measured move GREEN-UNTIL, funded gap retest         any paid ≤2/≤3/≤6 mo  10/ 24/ 33  none  67  net mean $  +102 median $  -181  accts paid 0.43
+  M + measured move GREEN-UNTIL                            any paid ≤2/≤3/≤6 mo  33/ 38/ 48  none  52  net mean $  +581 median $  -271  accts paid 0.62
+  2 × measured move GREEN-UNTIL stop $300, funded same     any paid ≤2/≤3/≤6 mo   0/  0/  0  none 100  net mean $  -232 median $  -271  accts paid 0.00
+  2 × measured move GREEN-UNTIL stop $300, funded gap retest any paid ≤2/≤3/≤6 mo  10/ 29/ 38  none  62  net mean $  +186 median $  -181  accts paid 0.43
+  M + measured move GREEN-UNTIL stop $300                  any paid ≤2/≤3/≤6 mo  33/ 38/ 43  none  57  net mean $  +582 median $  -271  accts paid 0.57

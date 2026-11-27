@@ -1,0 +1,47 @@
+gross R per trade (before cost) by year; target-hit %; slope per year (t) — research/programs/out/wick_flag_replay_{A,gap}.csv
+
+all flags: slope +0.0125 R/yr (t +1.14)
+  2010: -0.175 R  n  95  target hit  9.5%
+  2011: -0.003 R  n 217  target hit 13.4%
+  2012: +0.359 R  n 194  target hit 15.5%
+  2013: +0.209 R  n 183  target hit 13.1%
+  2014: +0.117 R  n 179  target hit 12.8%
+  2015: +0.228 R  n 142  target hit 14.8%
+  2016: +0.433 R  n 190  target hit 16.8%
+  2017: -0.195 R  n 182  target hit  9.3%
+  2018: +0.399 R  n 199  target hit 14.6%
+  2019: +0.555 R  n 192  target hit 19.3%
+  2020: +0.086 R  n 170  target hit 10.6%
+  2021: +0.346 R  n 187  target hit 15.0%
+  2022: +0.364 R  n 212  target hit 15.6%
+  2023: -0.019 R  n 189  target hit 11.1%
+  2024: +0.202 R  n 216  target hit 13.4%
+  2025: +0.068 R  n 183  target hit 10.9%
+  2026: +0.484 R  n  59  target hit 13.6%
+  2010-14: +0.129 R (t +1.5, n 868), target hit 13.2%
+  2015-19: +0.293 R (t +3.0, n 905), target hit 15.0%
+  2020-22: +0.275 R (t +2.1, n 569), target hit 13.9%
+  2023-26: +0.125 R (t +1.1, n 647), target hit 12.1%
+
+gap side only: slope +0.0037 R/yr (t +0.22)
+  2010: -0.105 R  n  42  target hit 11.9%
+  2011: +0.388 R  n 107  target hit 18.7%
+  2012: +0.663 R  n 104  target hit 18.3%
+  2013: +0.044 R  n  88  target hit 11.4%
+  2014: +0.407 R  n  77  target hit 16.9%
+  2015: +0.390 R  n  68  target hit 17.6%
+  2016: +0.349 R  n 117  target hit 15.4%
+  2017: +0.016 R  n  80  target hit 11.2%
+  2018: +0.392 R  n 105  target hit 13.3%
+  2019: +0.782 R  n  97  target hit 21.6%
+  2020: +0.082 R  n  91  target hit 11.0%
+  2021: +0.471 R  n  97  target hit 16.5%
+  2022: +0.543 R  n 116  target hit 17.2%
+  2023: +0.036 R  n 100  target hit 11.0%
+  2024: +0.989 R  n 112  target hit 21.4%
+  2025: +0.380 R  n  90  target hit 14.4%
+  2026: -0.276 R  n  31  target hit  6.5%
+  2010-14: +0.338 R (t +2.5, n 418), target hit 16.0%
+  2015-19: +0.398 R (t +2.8, n 467), target hit 15.8%
+  2020-22: +0.382 R (t +2.2, n 304), target hit 15.1%
+  2023-26: +0.420 R (t +2.4, n 333), target hit 15.0%

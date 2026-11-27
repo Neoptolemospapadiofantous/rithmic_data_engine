@@ -1,0 +1,186 @@
+MORE TESTS — intraday state at entry, target plateau, cost stress, bootstrap (pre-registered 2026-11-13_more_tests.md)
+net pts per trade per era 2010-18 / 2019-22 / 2023-24 / 2025-26 look; decisions use the first three
+
+======================================================================================================================
+gap_or_retest (NQ)
+  all trades                     +0.42(n 561)  +16.11(n 451)  +16.89(n 208)       -       
+  E. state known at entry
+   efficiency 09:30→entry   0.2-0.4    +1.92(n 126)  +16.94(n 109)  +26.76(n  53)       -        KEEP-only candidate
+   efficiency 09:30→entry   <0.2       -0.64(n 364)  +10.36(n 259)   +8.62(n 129)       -        
+   efficiency 09:30→entry   >=0.4      +3.18(n  71)  +32.97(n  83)  +37.76(n  26)       -        
+   range so far / ATR       0.4-0.7    +2.69(n 258)  +19.09(n 200)  +22.99(n 101)       -        KEEP-only candidate
+   range so far / ATR       <0.4       -1.09(n 221)  +16.21(n 181)  +10.93(n  88)       -        
+   range so far / ATR       >=0.7      -2.67(n  82)   +7.37(n  70)  +12.04(n  19)       -        
+   trade side of VWAP       yes        +0.42(n 561)  +16.11(n 451)  +16.89(n 208)       -        
+   move since open          with       +0.42(n 561)  +16.11(n 451)  +16.89(n 208)       -        
+  F. target plateau (same stop)
+   2.0R                         +0.42(n 561)  +16.11(n 451)  +16.89(n 208)       -       
+   2.5R                         +0.39(n 561)  +17.04(n 451)  +17.88(n 208)       -       
+   3.0R                         +0.82(n 561)  +17.48(n 451)  +19.75(n 208)       -       
+   3.5R                         +1.00(n 561)  +15.54(n 451)  +20.15(n 208)       -       
+   4.0R                         +0.83(n 561)  +14.93(n 451)  +20.31(n 208)       -       
+   targets at/above 2R in all three eras: [3.0]
+  G. cost stress (net per trade)
+   +0.00 pts                    +0.42(n 561)  +16.11(n 451)  +16.89(n 208)       -        survives 2019-24
+   +1.00 pts                    -0.58(n 561)  +15.11(n 451)  +15.89(n 208)       -        survives 2019-24
+   +2.00 pts                    -1.58(n 561)  +14.11(n 451)  +14.89(n 208)       -        survives 2019-24
+
+======================================================================================================================
+gap_breakout (NQ)
+  all trades                     +0.84(n 557)  +13.61(n 486)  +10.42(n 225)       -       
+  E. state known at entry
+   efficiency 09:30→entry   0.2-0.4    +2.56(n 133)  +13.75(n 115)   -3.23(n  57)       -        
+   efficiency 09:30→entry   <0.2       -0.74(n 295)  +11.91(n 234)   +8.28(n 115)       -        
+   efficiency 09:30→entry   >=0.4      +2.67(n 129)  +16.39(n 137)  +29.73(n  53)       -        KEEP-only candidate
+   range so far / ATR       0.4-0.7    +4.59(n 190)  +14.93(n 161)   +6.33(n  81)       -        
+   range so far / ATR       <0.4       -0.17(n 304)  +14.75(n 276)  +13.58(n 131)       -        
+   range so far / ATR       >=0.7      -5.62(n  63)   +2.86(n  49)   +4.10(n  13)       -        
+   trade side of VWAP       yes        +0.84(n 557)  +13.61(n 486)  +10.42(n 225)       -        
+   move since open          with       +0.84(n 557)  +13.61(n 486)  +10.42(n 225)       -        
+  F. target plateau (same stop)
+   2.0R                         +0.84(n 557)  +13.61(n 486)  +10.42(n 225)       -       
+   2.5R                         +0.34(n 557)  +14.48(n 486)  +12.19(n 225)       -       
+   3.0R                         +0.94(n 557)  +15.62(n 486)  +12.72(n 225)       -       
+   3.5R                         +1.16(n 557)  +15.46(n 486)  +14.23(n 225)       -       
+   4.0R                         +1.12(n 557)  +14.87(n 486)  +13.98(n 225)       -       
+   targets at/above 2R in all three eras: [3.0, 3.5]
+  G. cost stress (net per trade)
+   +0.00 pts                    +0.84(n 557)  +13.61(n 486)  +10.42(n 225)       -        survives 2019-24
+   +1.00 pts                    -0.16(n 557)  +12.61(n 486)   +9.42(n 225)       -        survives 2019-24
+   +2.00 pts                    -1.16(n 557)  +11.61(n 486)   +8.42(n 225)       -        survives 2019-24
+
+======================================================================================================================
+cascade_noon (NQ)
+  all trades                     -0.01(n1683)   +7.22(n 983)   +5.95(n 489)  +12.09(n 313)
+  E. state known at entry
+   efficiency 09:30→entry   0.2-0.4    +0.36(n 443)   +8.55(n 243)   +9.56(n 146)  +12.13(n  81) KEEP-only candidate
+   efficiency 09:30→entry   <0.2       -0.56(n 953)   +4.74(n 575)   +6.05(n 258)   +7.55(n 169) 
+   efficiency 09:30→entry   >=0.4      +1.24(n 287)  +13.90(n 165)   -0.54(n  85)  +24.20(n  63) 
+   range so far / ATR       0.4-0.7    -0.15(n1063)   +5.31(n 616)   +7.86(n 295)   +0.66(n 176) 
+   range so far / ATR       <0.4       -0.15(n 244)  +10.20(n 149)   +6.13(n 100)  +13.99(n  59) 
+   range so far / ATR       >=0.7      +0.47(n 376)  +10.60(n 218)   -0.23(n  94)  +36.45(n  78) 
+   trade side of VWAP       no         -2.17(n  84)  -16.65(n  66)  +27.79(n  24)   +4.67(n  18) 
+   trade side of VWAP       yes        +0.10(n1599)   +8.94(n 917)   +4.83(n 465)  +12.54(n 295) 
+   move since open          against    -9.44(n   4)  -70.06(n   1)       -        +173.51(n   1) 
+   move since open          with       +0.01(n1679)   +7.30(n 982)   +5.95(n 489)  +11.57(n 312) 
+  G. cost stress (net per trade)
+   +0.00 pts                    -0.01(n1683)   +7.22(n 983)   +5.95(n 489)  +12.09(n 313) survives 2019-24
+   +1.00 pts                    -1.01(n1683)   +6.22(n 983)   +4.95(n 489)  +11.09(n 313) survives 2019-24
+   +2.00 pts                    -2.01(n1683)   +5.22(n 983)   +3.95(n 489)  +10.09(n 313) survives 2019-24
+
+======================================================================================================================
+so_cascade (NQ)
+  all trades                     +1.04(n1086)   +7.70(n 667)   +7.67(n 360)  +11.21(n 220)
+  E. state known at entry
+   efficiency 09:30→entry   0.2-0.4    +0.55(n 388)   +5.11(n 235)  +12.34(n 146)   +4.76(n  90) 
+   efficiency 09:30→entry   <0.2       +0.53(n 437)   +6.88(n 275)   +9.34(n 128)  +11.38(n  66) 
+   efficiency 09:30→entry   >=0.4      +2.64(n 261)  +13.02(n 157)   -2.76(n  86)  +20.10(n  64) 
+   range so far / ATR       0.4-0.7    +1.62(n 674)   +5.34(n 418)   +9.85(n 224)   +2.93(n 115) 
+   range so far / ATR       <0.4       +0.99(n 104)  +18.05(n  64)   +5.56(n  72)   +8.81(n  44) 
+   range so far / ATR       >=0.7      -0.21(n 308)   +9.47(n 185)   +2.38(n  64)  +28.55(n  61) 
+   trade side of VWAP       no         -7.63(n   8)  -48.29(n   8)  +35.17(n   7)  +47.03(n   4) 
+   trade side of VWAP       yes        +1.11(n1078)   +8.38(n 659)   +7.12(n 353)  +10.55(n 216) 
+   move since open          with       +1.04(n1086)   +7.70(n 667)   +7.67(n 360)  +11.21(n 220) 
+  G. cost stress (net per trade)
+   +0.00 pts                    +1.04(n1086)   +7.70(n 667)   +7.67(n 360)  +11.21(n 220) survives 2019-24
+   +1.00 pts                    +0.04(n1086)   +6.70(n 667)   +6.67(n 360)  +10.21(n 220) survives 2019-24
+   +2.00 pts                    -0.96(n1086)   +5.70(n 667)   +5.67(n 360)   +9.21(n 220) survives 2019-24
+
+======================================================================================================================
+es_cascade (ES)
+  all trades                     +0.20(n1057)   +2.06(n 523)   +1.23(n 340)   +2.66(n 223)
+  E. state known at entry
+   efficiency 09:30→entry   0.2-0.4    +0.06(n 380)   +1.88(n 215)   +1.84(n 112)   +1.58(n  68) 
+   efficiency 09:30→entry   <0.2       +0.11(n 452)   +1.05(n 162)   +2.00(n 150)   +3.40(n 111) 
+   efficiency 09:30→entry   >=0.4      +0.64(n 225)   +3.44(n 146)   -1.15(n  78)   +2.44(n  44) 
+   range so far / ATR       0.4-0.7    +0.39(n 636)   +1.13(n 301)   +1.23(n 197)   +2.91(n 124) 
+   range so far / ATR       <0.4       +0.23(n 152)   +5.19(n 118)   +0.57(n  86)   +2.02(n  33) 
+   range so far / ATR       >=0.7      -0.24(n 269)   +1.18(n 104)   +2.19(n  57)   +2.50(n  66) 
+   trade side of VWAP       no         +5.90(n   8)  -17.91(n   2)   -0.47(n   4)  +56.41(n   2) 
+   trade side of VWAP       yes        +0.16(n1049)   +2.13(n 521)   +1.25(n 336)   +2.17(n 221) 
+   move since open          with       +0.20(n1057)   +2.06(n 523)   +1.23(n 340)   +2.66(n 223) 
+  G. cost stress (net per trade)
+   +0.00 pts                    +0.20(n1057)   +2.06(n 523)   +1.23(n 340)   +2.66(n 223) survives 2019-24
+   +0.25 pts                    -0.05(n1057)   +1.81(n 523)   +0.98(n 340)   +2.41(n 223) survives 2019-24
+   +0.50 pts                    -0.30(n1057)   +1.56(n 523)   +0.73(n 340)   +2.16(n 223) survives 2019-24
+
+======================================================================================================================
+es_gap_or_retest (ES)
+  all trades                     -0.48(n 426)   +2.74(n 479)   +2.35(n 224)       -       
+  E. state known at entry
+   efficiency 09:30→entry   0.2-0.4    -1.66(n  99)   +2.55(n 140)   +2.57(n  49)       -        
+   efficiency 09:30→entry   <0.2       -0.28(n 277)   +1.76(n 275)   +2.66(n 152)       -        
+   efficiency 09:30→entry   >=0.4      +0.79(n  50)   +7.37(n  64)   -0.13(n  23)       -        
+   range so far / ATR       0.4-0.7    -0.37(n 196)   +0.74(n 181)   +5.00(n  87)       -        
+   range so far / ATR       <0.4       -0.70(n 195)   +3.97(n 245)   +1.11(n 116)       -        
+   range so far / ATR       >=0.7      +0.16(n  35)   +3.90(n  53)   -1.74(n  21)       -        
+   trade side of VWAP       yes        -0.48(n 426)   +2.74(n 479)   +2.35(n 224)       -        
+   move since open          with       -0.48(n 426)   +2.74(n 479)   +2.35(n 224)       -        
+  F. target plateau (same stop)
+   2.0R                         -0.48(n 426)   +2.74(n 479)   +2.35(n 224)       -       
+   2.5R                         -0.41(n 426)   +2.96(n 479)   +2.46(n 224)       -       
+   3.0R                         -0.23(n 426)   +2.88(n 479)   +2.75(n 224)       -       
+   3.5R                         -0.27(n 426)   +2.97(n 479)   +2.42(n 224)       -       
+   4.0R                         -0.15(n 426)   +2.77(n 479)   +2.47(n 224)       -       
+   targets at/above 2R in all three eras: [2.5, 3.0, 3.5]
+  G. cost stress (net per trade)
+   +0.00 pts                    -0.48(n 426)   +2.74(n 479)   +2.35(n 224)       -        survives 2019-24
+   +0.25 pts                    -0.73(n 426)   +2.49(n 479)   +2.10(n 224)       -        survives 2019-24
+   +0.50 pts                    -0.98(n 426)   +2.24(n 479)   +1.85(n 224)       -        survives 2019-24
+
+======================================================================================================================
+weak_day_long (NQ)
+  all trades                     +1.37(n 375)  +19.89(n 268)   -1.25(n 118)  +60.24(n  65)
+  G. cost stress (net per trade)
+   +0.00 pts                    +1.37(n 375)  +19.89(n 268)   -1.25(n 118)  +60.24(n  65) FAILS 2019-24
+   +1.00 pts                    +0.37(n 375)  +18.89(n 268)   -2.25(n 118)  +59.24(n  65) FAILS 2019-24
+   +2.00 pts                    -0.63(n 375)  +17.89(n 268)   -3.25(n 118)  +58.24(n  65) FAILS 2019-24
+
+======================================================================================================================
+monday_long (NQ)
+  all trades                     -0.29(n 195)  +14.60(n 113)  +29.55(n  64)       -       
+  G. cost stress (net per trade)
+   +0.00 pts                    -0.29(n 195)  +14.60(n 113)  +29.55(n  64)       -        survives 2019-24
+   +1.00 pts                    -1.29(n 195)  +13.60(n 113)  +28.55(n  64)       -        survives 2019-24
+   +2.00 pts                    -2.29(n 195)  +12.60(n 113)  +27.55(n  64)       -        survives 2019-24
+
+======================================================================================================================
+hold_m1_1000 (NQ)
+  all trades                     +1.83(n 190)  +25.11(n 137)  +30.95(n  67)  +46.26(n  53)
+  E. state known at entry
+   efficiency 09:30→entry   0.2-0.4    -0.38(n  78)  +38.66(n  47)  +37.06(n  29)  +55.14(n  20) 
+   efficiency 09:30→entry   >=0.4      +3.36(n 112)  +18.04(n  90)  +26.28(n  38)  +40.87(n  33) 
+   range so far / ATR       0.4-0.7    +1.63(n 100)  +28.87(n  83)  +28.11(n  40)  +80.17(n  20) 
+   range so far / ATR       <0.4       +1.43(n  24)  +18.66(n  20)  +11.71(n  10)  +54.55(n   8) 
+   range so far / ATR       >=0.7      +2.26(n  66)  +19.73(n  34)  +48.95(n  17)  +16.48(n  25) 
+   trade side of VWAP       yes        +1.83(n 190)  +25.11(n 137)  +30.95(n  67)  +46.26(n  53) 
+   move since open          with       +1.83(n 190)  +25.11(n 137)  +30.95(n  67)  +46.26(n  53) 
+  G. cost stress (net per trade)
+   +0.00 pts                    +1.83(n 190)  +25.11(n 137)  +30.95(n  67)  +46.26(n  53) survives 2019-24
+   +1.00 pts                    +0.83(n 190)  +24.11(n 137)  +29.95(n  67)  +45.26(n  53) survives 2019-24
+   +2.00 pts                    -0.17(n 190)  +23.11(n 137)  +28.95(n  67)  +44.26(n  53) survives 2019-24
+
+======================================================================================================================
+H. money path, 1 micro per trade (MNQ $2/pt, MES $5/pt), trades 2019-01 → end, monthly block bootstrap 5,000×
+   edge               months median $/yr 5th pct $/yr P(losing yr) median maxDD 95th maxDD
+   gap_or_retest          72       3,550        1,192         0.6%        1,428      1,993
+   gap_breakout           72       2,935          890         0.5%        1,620      2,324
+   cascade_noon           95       3,426       -1,120        10.5%        3,715      6,514
+   so_cascade             95       2,626         -895        11.2%        3,066      5,226
+   es_cascade             95       1,243         -987        17.7%        2,207      3,902
+   es_gap_or_retest       72       1,529         -125         6.3%        1,266      2,070
+   weak_day_long          95       2,124       -2,486        23.2%        4,801      9,074
+   monday_long            61       1,441       -1,067        16.7%        2,076      3,872
+   hold_m1_1000           95       1,915          343         2.0%          785      1,299
+   BOOK (all nine)        95      18,263        5,489         0.8%        7,563     10,984
+   (max drawdown is over a path as long as the real 2019+ history; the book sums trades — overlapping same-market
+    positions on one account are NOT netted, so the book row is an upper bound on size)
+
+RULE OUTCOMES:
+  gap_or_retest: keep-only candidate efficiency 09:30→entry 0.2-0.4
+  gap_or_retest: keep-only candidate range so far / ATR 0.4-0.7
+  gap_or_retest: plateau [3.0]
+  gap_breakout: keep-only candidate efficiency 09:30→entry >=0.4
+  gap_breakout: plateau [3.0, 3.5]
+  cascade_noon: keep-only candidate efficiency 09:30→entry 0.2-0.4
+  es_gap_or_retest: plateau [2.5, 3.0, 3.5]

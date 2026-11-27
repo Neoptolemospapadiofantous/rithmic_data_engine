@@ -1,0 +1,79 @@
+
+######## cost view: edge  (153 legs, 3478 sessions 20110701–20261015)
+  book M on training starts (274): ≤3mo 15.3 never 65.7
+ -- eval greedy (funded = M_gor075 @2)
+   step 1: + union_2r                           train ≤3mo  18.2 never  60.6 (gain +18.2)
+   step 2: + rg_orbx15_gap_narrow_not           train ≤3mo  20.1 never  62.8 (gain +1.8)
+   step 3: + M_weak                             train ≤3mo  21.2 never  62.8 (gain +1.1)
+   step 4: + rg_pdm_mom_narrow_not              train ≤3mo  21.9 never  62.4 (gain +0.7)
+ -- funded greedy (eval = selected)
+   step 1: + cascade_reentry                    train ≤3mo  41.6 never  49.3 (gain +41.6)
+   step 2: + hw_pdm_mom_rr1_s1                  train ≤3mo  45.6 never  46.0 (gain +4.0)
+ -- funded greedy (eval = M)
+   step 1: + cascade_reentry                    train ≤3mo  44.5 never  26.3 (gain +44.5)
+   step 2: + cascade_gap_agree                  train ≤3mo  47.8 never  26.3 (gain +3.3)
+  selected eval ['union_2r', 'rg_orbx15_gap_narrow_not', 'M_weak'] / funded ['cascade_reentry', 'hw_pdm_mom_rr1_s1']; M eval + funded ['cascade_reentry', 'cascade_gap_agree']
+ == test 2022-25, edge 50 %
+  M                                            ≤3mo  32.6 [21.8,43.7] never  29.5 [17.9,41.9] EV   +652
+  S (eval+funded searched)                     ≤3mo  39.4 [28.9,50.3] never  53.4 [40.2,66.0] EV   +453 | vs M Δ≤3mo  +6.7 [ -5.2,+18.0] Δnever +23.8 [ +8.6,+39.6]
+  S_eval + M funded                            ≤3mo  37.8 [26.4,49.2] never  34.2 [22.7,46.6] EV   +586 | vs M Δ≤3mo  +5.2 [ -4.6,+14.3] Δnever  +4.7 [ -7.3,+17.7]
+  M eval + searched funded                     ≤3mo  42.0 [29.4,54.4] never  43.5 [30.2,57.0] EV   +366 | vs M Δ≤3mo  +9.3 [ +2.1,+16.9] Δnever +14.0 [ +2.6,+26.2]
+ == test 2022-25, ZERO edge
+  M                                            ≤3mo  24.9 [14.5,36.3] never  52.3 [38.5,65.8] EV   +162
+  S (eval+funded searched)                     ≤3mo  33.2 [21.8,44.2] never  60.1 [47.4,73.2] EV    +97 | vs M Δ≤3mo  +8.3 [ -4.7,+20.7] Δnever  +7.8 [ -7.2,+23.1]
+  S_eval + M funded                            ≤3mo  24.4 [13.9,36.3] never  56.5 [45.0,68.2] EV   +134 | vs M Δ≤3mo  -0.5 [ -8.8, +8.8] Δnever  +4.1 [ -7.8,+15.5]
+  M eval + searched funded                     ≤3mo  26.9 [16.5,38.3] never  61.1 [47.9,74.1] EV    -65 | vs M Δ≤3mo  +2.1 [ -8.9,+13.1] Δnever  +8.8 [ -2.6,+21.1]
+ == test 2022-25, edge 100 %
+  M                                            ≤3mo  45.6 [32.3,59.0] never  16.1 [ 6.7,27.2] EV  +1134
+  S (eval+funded searched)                     ≤3mo  44.6 [30.4,58.4] never  53.9 [39.2,68.6] EV   +959 | vs M Δ≤3mo  -1.0 [-14.7,+11.9] Δnever +37.8 [+19.3,+55.7]
+  S_eval + M funded                            ≤3mo  49.7 [37.4,61.4] never  22.3 [14.0,31.6] EV   +982 | vs M Δ≤3mo  +4.1 [ -4.7,+13.2] Δnever  +6.2 [ -4.2,+16.4]
+  M eval + searched funded                     ≤3mo  50.3 [36.8,64.0] never  34.7 [20.7,49.7] EV   +751 | vs M Δ≤3mo  +4.7 [ -6.2,+16.1] Δnever +18.7 [ +5.7,+33.2]
+ == test 2025 only, edge 50 %
+  M                                            ≤3mo  42.6 [14.6,73.3] never  36.2 [ 8.9,59.6] EV   +284
+  S (eval+funded searched)                     ≤3mo  59.6 [50.0,69.6] never  36.2 [21.7,50.0] EV   +387 | vs M Δ≤3mo +17.0 [ -4.3,+37.5] Δnever  +0.0 [-14.6,+17.4]
+  S_eval + M funded                            ≤3mo  31.9 [ 6.2,60.9] never  53.2 [26.1,75.0] EV   +377 | vs M Δ≤3mo -10.6 [-25.0, +4.3] Δnever +17.0 [ -4.3,+37.5]
+  M eval + searched funded                     ≤3mo  59.6 [31.2,83.3] never  29.8 [16.7,43.5] EV   +254 | vs M Δ≤3mo +17.0 [ -8.7,+41.7] Δnever  -6.4 [-25.0,+13.0]
+ == test 2025 only, ZERO edge
+  M                                            ≤3mo  38.3 [12.5,65.2] never  59.6 [33.3,85.4] EV   +105
+  S (eval+funded searched)                     ≤3mo  57.4 [45.8,69.6] never  38.3 [21.7,54.2] EV   +157 | vs M Δ≤3mo +19.1 [ -4.3,+41.7] Δnever -21.3 [-43.8, +4.3]
+  S_eval + M funded                            ≤3mo  29.8 [ 4.2,56.5] never  70.2 [43.5,95.8] EV   +136 | vs M Δ≤3mo  -8.5 [-25.0, +8.7] Δnever +10.6 [ -8.7,+29.2]
+  M eval + searched funded                     ≤3mo  44.7 [20.8,66.7] never  36.2 [21.7,50.0] EV    +70 | vs M Δ≤3mo  +6.4 [-17.4,+25.0] Δnever -23.4 [-41.7, -4.3]
+ == test 2025 only, edge 100 %
+  M                                            ≤3mo  44.7 [14.6,78.3] never  21.3 [ 0.0,41.7] EV   +566
+  S (eval+funded searched)                     ≤3mo  61.7 [50.0,73.9] never  34.0 [17.4,50.0] EV   +610 | vs M Δ≤3mo +17.0 [ -4.3,+37.5] Δnever +12.8 [-10.6,+37.8]
+  S_eval + M funded                            ≤3mo  42.6 [12.5,73.9] never  31.9 [ 0.0,57.4] EV   +526 | vs M Δ≤3mo  -2.1 [ -4.3, +0.0] Δnever +10.6 [ +0.0,+31.2]
+  M eval + searched funded                     ≤3mo  61.7 [31.2,87.0] never  10.6 [ 0.0,20.8] EV   +486 | vs M Δ≤3mo +17.0 [ -8.7,+41.7] Δnever -10.6 [-21.7, +0.0]
+
+######## cost view: today  (153 legs, 3478 sessions 20110701–20261015)
+  book M on training starts (274): ≤3mo 15.3 never 62.0
+  selected eval ['union_2r', 'rg_orbx15_gap_narrow_not', 'M_weak'] / funded ['cascade_reentry', 'hw_pdm_mom_rr1_s1']; M eval + funded ['cascade_reentry', 'cascade_gap_agree']
+ == test 2022-25, edge 50 %
+  M                                            ≤3mo  32.6 [21.8,43.7] never  29.5 [17.9,41.9] EV   +630
+  S (eval+funded searched)                     ≤3mo  38.9 [28.2,50.3] never  54.9 [41.5,67.5] EV   +440 | vs M Δ≤3mo  +6.2 [ -5.8,+17.5] Δnever +25.4 [ +9.7,+41.1]
+  S_eval + M funded                            ≤3mo  37.3 [26.2,48.5] never  38.9 [29.0,49.5] EV   +444 | vs M Δ≤3mo  +4.7 [ -4.7,+13.5] Δnever  +9.3 [ -2.1,+21.8]
+  M eval + searched funded                     ≤3mo  40.9 [28.3,53.6] never  46.6 [32.6,60.7] EV   +335 | vs M Δ≤3mo  +8.3 [ +0.5,+16.4] Δnever +17.1 [ +4.7,+30.1]
+ == test 2022-25, ZERO edge
+  M                                            ≤3mo  24.9 [14.5,36.3] never  52.3 [38.5,65.8] EV   +134
+  S (eval+funded searched)                     ≤3mo  33.2 [21.8,44.2] never  60.1 [47.4,73.2] EV    +97 | vs M Δ≤3mo  +8.3 [ -4.7,+20.7] Δnever  +7.8 [ -7.2,+23.1]
+  S_eval + M funded                            ≤3mo  24.4 [13.9,36.3] never  56.5 [45.0,68.2] EV   +101 | vs M Δ≤3mo  -0.5 [ -8.8, +8.8] Δnever  +4.1 [ -7.8,+15.5]
+  M eval + searched funded                     ≤3mo  26.9 [16.5,38.3] never  61.1 [47.9,74.1] EV    -67 | vs M Δ≤3mo  +2.1 [ -8.9,+13.1] Δnever  +8.8 [ -2.6,+21.1]
+ == test 2022-25, edge 100 %
+  M                                            ≤3mo  42.0 [29.2,55.2] never  16.6 [ 7.2,27.6] EV  +1041
+  S (eval+funded searched)                     ≤3mo  44.6 [30.4,58.4] never  53.9 [39.2,68.6] EV   +943 | vs M Δ≤3mo  +2.6 [-11.5,+16.1] Δnever +37.3 [+19.0,+55.0]
+  S_eval + M funded                            ≤3mo  47.7 [35.6,59.7] never  22.8 [14.7,32.0] EV   +938 | vs M Δ≤3mo  +5.7 [ -3.5,+15.0] Δnever  +6.2 [ -4.1,+16.1]
+  M eval + searched funded                     ≤3mo  49.7 [36.3,63.5] never  35.2 [21.0,50.0] EV   +778 | vs M Δ≤3mo  +7.8 [ -4.1,+19.2] Δnever +18.7 [ +5.7,+33.2]
+ == test 2025 only, edge 50 %
+  M                                            ≤3mo  42.6 [14.6,73.3] never  36.2 [ 8.9,59.6] EV   +277
+  S (eval+funded searched)                     ≤3mo  59.6 [50.0,69.6] never  36.2 [21.7,50.0] EV   +384 | vs M Δ≤3mo +17.0 [ -4.3,+37.5] Δnever  +0.0 [-14.6,+17.4]
+  S_eval + M funded                            ≤3mo  31.9 [ 6.2,60.9] never  53.2 [26.1,75.0] EV   +340 | vs M Δ≤3mo -10.6 [-25.0, +4.3] Δnever +17.0 [ -4.3,+37.5]
+  M eval + searched funded                     ≤3mo  59.6 [31.2,83.3] never  29.8 [16.7,43.5] EV   +247 | vs M Δ≤3mo +17.0 [ -8.7,+41.7] Δnever  -6.4 [-25.0,+13.0]
+ == test 2025 only, ZERO edge
+  M                                            ≤3mo  38.3 [12.5,65.2] never  59.6 [33.3,85.4] EV   +103
+  S (eval+funded searched)                     ≤3mo  57.4 [45.8,69.6] never  38.3 [21.7,54.2] EV   +160 | vs M Δ≤3mo +19.1 [ -4.3,+41.7] Δnever -21.3 [-43.8, +4.3]
+  S_eval + M funded                            ≤3mo  29.8 [ 4.2,56.5] never  70.2 [43.5,95.8] EV    +70 | vs M Δ≤3mo  -8.5 [-25.0, +8.7] Δnever +10.6 [ -8.7,+29.2]
+  M eval + searched funded                     ≤3mo  44.7 [20.8,66.7] never  36.2 [21.7,50.0] EV    +71 | vs M Δ≤3mo  +6.4 [-17.4,+25.0] Δnever -23.4 [-41.7, -4.3]
+ == test 2025 only, edge 100 %
+  M                                            ≤3mo  44.7 [14.6,78.3] never  23.4 [ 0.0,45.8] EV   +471
+  S (eval+funded searched)                     ≤3mo  61.7 [50.0,73.9] never  34.0 [17.4,50.0] EV   +595 | vs M Δ≤3mo +17.0 [ -4.3,+37.5] Δnever +10.6 [-10.6,+34.0]
+  S_eval + M funded                            ≤3mo  42.6 [12.5,73.9] never  31.9 [ 0.0,57.4] EV   +517 | vs M Δ≤3mo  -2.1 [ -4.3, +0.0] Δnever  +8.5 [ +0.0,+25.0]
+  M eval + searched funded                     ≤3mo  59.6 [31.2,83.3] never  12.8 [ 0.0,25.0] EV   +459 | vs M Δ≤3mo +14.9 [-13.0,+41.7] Δnever -10.6 [-21.7, +0.0]

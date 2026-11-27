@@ -1,0 +1,53 @@
+trade level (current best arm D: R/session +0.169 / +0.137, 0.38 / 0.40 a day)
+  C0 gap, all charts, to 15:00   | 2019-22 0.66/day R/trade +0.398 R/session +0.2643  dropped 0 (+nan/trade, total +0.0 R) | 2023-26 0.69/day R/trade +0.306 R/session +0.2097  dropped 0 (+nan/trade, total +0.0 R)
+  C1 to 11:00 + veto             | 2019-22 0.37/day R/trade +0.390 R/session +0.1448  dropped 79 (+1.20/trade, total +94.6 R) | 2023-26 0.40/day R/trade +0.288 R/session +0.1163  dropped 67 (+0.62/trade, total +41.3 R)
+  C2 to 15:00 + veto             | 2019-22 0.57/day R/trade +0.299 R/session +0.1698  dropped 263 (+0.34/trade, total +88.4 R) | 2023-26 0.62/day R/trade +0.250 R/session +0.1556  dropped 155 (+0.55/trade, total +85.9 R)
+  C3 + veto + earnings skip      | 2019-22 0.51/day R/trade +0.359 R/session +0.1836  dropped 376 (+0.34/trade, total +126.5 R) | 2023-26 0.56/day R/trade +0.247 R/session +0.1392  dropped 253 (+0.42/trade, total +107.4 R)
+
+edge 50 % 2019-24
+  alone    current best $130    paid ≤3 mo   0%  ≤6 mo   5%  never  75%  median net $  -180
+  alone    C0                   paid ≤3 mo   3%  ≤6 mo  16%  never  67%  median net $  -361
+  alone    C1                   paid ≤3 mo   0%  ≤6 mo   1%  never  91%  median net $  -271
+  alone    C2                   paid ≤3 mo   3%  ≤6 mo  10%  never  80%  median net $  -361
+  alone    C3                   paid ≤3 mo   1%  ≤6 mo   5%  never  86%  median net $  -271
+  M·M·C·F  current best $130    paid ≤3 mo  29%  ≤6 mo  65%  never   6%  median net $  +361
+  M·M·C·F  C0                   paid ≤3 mo  29%  ≤6 mo  67%  never   9%  median net $  +161
+  M·M·C·F  C1                   paid ≤3 mo  29%  ≤6 mo  63%  never   8%  median net $  +421
+  M·M·C·F  C2                   paid ≤3 mo  29%  ≤6 mo  64%  never   9%  median net $  +248
+  M·M·C·F  C3                   paid ≤3 mo  29%  ≤6 mo  64%  never   8%  median net $  +287
+
+edge 50 % 2025-26
+  alone    current best $130    paid ≤3 mo   0%  ≤6 mo   0%  never 100%  median net $   -90
+  alone    C0                   paid ≤3 mo   0%  ≤6 mo  10%  never  90%  median net $  -271
+  alone    C1                   paid ≤3 mo   0%  ≤6 mo   0%  never 100%  median net $  -180
+  alone    C2                   paid ≤3 mo   0%  ≤6 mo   0%  never 100%  median net $  -180
+  alone    C3                   paid ≤3 mo   0%  ≤6 mo   0%  never 100%  median net $  -180
+  M·M·C·F  current best $130    paid ≤3 mo  43%  ≤6 mo  73%  never  27%  median net $  +457
+  M·M·C·F  C0                   paid ≤3 mo  43%  ≤6 mo  73%  never  27%  median net $  +252
+  M·M·C·F  C1                   paid ≤3 mo  43%  ≤6 mo  73%  never  27%  median net $  +322
+  M·M·C·F  C2                   paid ≤3 mo  43%  ≤6 mo  73%  never  27%  median net $  +276
+  M·M·C·F  C3                   paid ≤3 mo  43%  ≤6 mo  73%  never  27%  median net $  +276
+
+edge 0 % 2019-24
+  alone    current best $130    paid ≤3 mo   0%  ≤6 mo   0%  never  98%  median net $  -271
+  alone    C0                   paid ≤3 mo   1%  ≤6 mo  10%  never  73%  median net $  -361
+  alone    C1                   paid ≤3 mo   0%  ≤6 mo   0%  never 100%  median net $  -361
+  alone    C2                   paid ≤3 mo   1%  ≤6 mo   4%  never  91%  median net $  -361
+  alone    C3                   paid ≤3 mo   0%  ≤6 mo   0%  never 100%  median net $  -361
+  M·M·C·F  current best $130    paid ≤3 mo  17%  ≤6 mo  43%  never  27%  median net $  -530
+  M·M·C·F  C0                   paid ≤3 mo  17%  ≤6 mo  43%  never  36%  median net $  -494
+  M·M·C·F  C1                   paid ≤3 mo  17%  ≤6 mo  42%  never  35%  median net $  -475
+  M·M·C·F  C2                   paid ≤3 mo  17%  ≤6 mo  43%  never  28%  median net $  -447
+  M·M·C·F  C3                   paid ≤3 mo  17%  ≤6 mo  42%  never  32%  median net $  -494
+
+edge 0 % 2025-26
+  alone    current best $130    paid ≤3 mo   0%  ≤6 mo   0%  never 100%  median net $  -180
+  alone    C0                   paid ≤3 mo   0%  ≤6 mo  13%  never  87%  median net $  -271
+  alone    C1                   paid ≤3 mo   0%  ≤6 mo   0%  never 100%  median net $  -180
+  alone    C2                   paid ≤3 mo   0%  ≤6 mo   0%  never 100%  median net $  -180
+  alone    C3                   paid ≤3 mo   0%  ≤6 mo   0%  never 100%  median net $  -180
+  M·M·C·F  current best $130    paid ≤3 mo  27%  ≤6 mo  50%  never  50%  median net $  -937
+  M·M·C·F  C0                   paid ≤3 mo  27%  ≤6 mo  50%  never  50%  median net $ -1027
+  M·M·C·F  C1                   paid ≤3 mo  27%  ≤6 mo  50%  never  50%  median net $  -937
+  M·M·C·F  C2                   paid ≤3 mo  27%  ≤6 mo  50%  never  50%  median net $ -1027
+  M·M·C·F  C3                   paid ≤3 mo  27%  ≤6 mo  50%  never  50%  median net $  -982

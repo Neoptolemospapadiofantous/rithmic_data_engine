@@ -1,0 +1,20 @@
+  pair 1R                      769 trades,   769 days,  +5.83 pts/trade
+  gap retest 11:30+model       714 trades,   714 days, +16.24 pts/trade
+  eu_close_cont (VIX skip)     722 trades,   722 days,  +9.09 pts/trade
+  flag 5m+slope                375 trades,   372 days, +10.86 pts/trade
+  weak×VIX day                 824 trades,   824 days, +13.20 pts/trade
+research 3-leg (weak, gor+model, pair): 2019-24 mean day $+21, days traded 813/1472; 2025-26 mean $+48, traded 177/313
+engine 3-leg (hold, gor no model, path_dir): 2019-24 mean day $+9, days traded 790/1472; 2025-26 mean $+37, traded 158/313
+
+== DP solved on research 3-leg (weak, gor+model, pair) (2019-24 bins), run on the same book's actual sequences
+  DP optimal sizing                | 2019-24 (fit): <=1mo   1 <=2mo  15 <=3mo  39 | all 4 gone  20 | 2025-26: <=1mo   8 <=2mo  32 <=3mo  58 | all 4 gone  22
+  fixed eval 4 / funded 1          | 2019-24 (fit): <=1mo   1 <=2mo  15 <=3mo  36 | all 4 gone  22 | 2025-26: <=1mo  10 <=2mo  32 <=3mo  50 | all 4 gone  30
+  fixed eval 4 / funded 2          | 2019-24 (fit): <=1mo   3 <=2mo  27 <=3mo  45 | all 4 gone  28 | 2025-26: <=1mo   6 <=2mo  34 <=3mo  48 | all 4 gone  46
+
+== DP solved on engine 3-leg (hold, gor no model, path_dir) (2019-24 bins), run on the same book's actual sequences
+  DP optimal sizing                | 2019-24 (fit): <=1mo   1 <=2mo   4 <=3mo  20 | all 4 gone  25 | 2025-26: <=1mo   0 <=2mo  10 <=3mo  32 | all 4 gone  30
+  fixed eval 4 / funded 1          | 2019-24 (fit): <=1mo   1 <=2mo   2 <=3mo   9 | all 4 gone  22 | 2025-26: <=1mo   2 <=2mo  14 <=3mo  36 | all 4 gone  16
+  fixed eval 4 / funded 2          | 2019-24 (fit): <=1mo   1 <=2mo   6 <=3mo  12 | all 4 gone  26 | 2025-26: <=1mo   0 <=2mo   6 <=3mo  22 | all 4 gone  36
+
+== DP solved on RESEARCH bins, run on ENGINE sequences (the transfer test)
+  research DP on engine days       | 2019-24 (fit): <=1mo   1 <=2mo   4 <=3mo  19 | all 4 gone  16 | 2025-26: <=1mo   2 <=2mo   6 <=3mo  22 | all 4 gone  24

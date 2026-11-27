@@ -1,0 +1,16 @@
+22: every session, equal ~$360 budget
+  kept 100 %  Lucid Flex 50K       × M: 2019-24: ≤3mo  49 never  23 EV  +907 | 2025-26: ≤3mo  48 never  12 EV  +683
+  kept 100 %  Tradeify Growth 25K  × M: 2019-24: ≤3mo  41 never  45 EV  +896 | 2025-26: ≤3mo  58 never  41 EV  +768
+  kept  50 %  Lucid Flex 50K       × M: 2019-24: ≤3mo  37 never  29 EV  +418 | 2025-26: ≤3mo  41 never  17 EV  +555
+  kept  50 %  Tradeify Growth 25K  × M: 2019-24: ≤3mo  32 never  51 EV  +397 | 2025-26: ≤3mo  55 never  43 EV  +477
+
+23: Lucid Flex 50K × M sizing, edge kept 50 %
+  eval 3 / funded 1: 2019-24: ≤3mo   5 never  29 EV  +325 | 2025-26: ≤3mo  24 never  74 EV  -110
+  eval 3 / funded 2: 2019-24: ≤3mo  39 never  16 EV  +730 | 2025-26: ≤3mo  53 never  18 EV  +440
+  eval 3 / funded 3: 2019-24: ≤3mo  40 never  37 EV  +485 | 2025-26: ≤3mo  56 never  41 EV  +659
+  eval 4 / funded 1: 2019-24: ≤3mo   5 never  38 EV  +288 | 2025-26: ≤3mo  26 never  71 EV   -94
+  eval 4 / funded 2: 2019-24: ≤3mo  37 never  29 EV  +435 | 2025-26: ≤3mo  41 never  18 EV  +535
+  eval 4 / funded 3: 2019-24: ≤3mo  43 never  47 EV  +285 | 2025-26: ≤3mo  41 never  59 EV  +571
+  eval 5 / funded 1: 2019-24: ≤3mo   4 never  49 EV  +183 | 2025-26: ≤3mo  24 never  74 EV  -124
+  eval 5 / funded 2: 2019-24: ≤3mo  31 never  44 EV  +299 | 2025-26: ≤3mo  38 never  32 EV  +401
+  eval 5 / funded 3: 2019-24: ≤3mo  39 never  53 EV  +220 | 2025-26: ≤3mo  44 never  56 EV  +510

@@ -1,0 +1,28 @@
+{
+ "id": "gor_pz_asia_compl",
+ "name": "Gap retest NOT in discount (longs) / premium (shorts) of the asia session range",
+ "why": "gap_or_retest gated on the asia range equilibrium: the gap's repositioning joined where it is cheap relative to an accepted range. Pre-registered research/preregistered/2026-11-05_session_premium_discount.md.",
+ "symbol": "NQ",
+ "confirm": "ES",
+ "to": "2024-12-31",
+ "params": {
+  "stopk": [
+   0.25,
+   0.35
+  ]
+ },
+ "scan": {
+  "tf": 5,
+  "from": "09:35",
+  "to": "14:00",
+  "when": "(sign(gap) * (px - 0.5*((whi(18,0,2,0))+(wlo(18,0,2,0)))) >= 0) && (!rollwin && abs(gap) >= 0.1 && ((sign(gap) > 0 && lo(5,1) <= rhi(15) && cl(5,1) > rhi(15)) || (sign(gap) < 0 && hi(5,1) >= rlo(15) && cl(5,1) < rlo(15))))",
+  "dir": "sign(gap)"
+ },
+ "max_trades": 1,
+ "stop": "stopk*atr",
+ "target": "2",
+ "flat": "15:55",
+ "min_trades": 100,
+ "control_pct": 0.9983,
+ "control_seeds": 1000
+}

@@ -1,0 +1,34 @@
+{
+ "id": "hold_trail",
+ "name": "10:00 hold, managed (hold_trail)",
+ "why": "Pre-registered 2026-11-12 (research/preregistered/2026-11-12_manage_the_hold.md M2).",
+ "checks": [
+  {
+   "at": "10:00",
+   "when": "!rollwin && ((er(1,45) >= 0.3) * sign(cl(1,1) - cl(1,46)) * ((cl(1,1) - cl(1,46)) * (px - vwap) > 0) * ((cl(1,1) - cl(1,46)) * (px - open) > 0)) != 0",
+   "dir": "((er(1,45) >= 0.3) * sign(cl(1,1) - cl(1,46)) * ((cl(1,1) - cl(1,46)) * (px - vwap) > 0) * ((cl(1,1) - cl(1,46)) * (px - open) > 0))"
+  }
+ ],
+ "symbol": "NQ",
+ "confirm": "ES",
+ "params": {
+  "s": [
+   0.15,
+   0.25
+  ],
+  "tr": [
+   1,
+   2,
+   3
+  ]
+ },
+ "stop": "s*atr",
+ "target": "50",
+ "flat": "15:55",
+ "max_trades": 1,
+ "min_trades": 100,
+ "control_pct": 0.99,
+ "control_seeds": 400,
+ "be_r": "1",
+ "trail_r": "tr"
+}

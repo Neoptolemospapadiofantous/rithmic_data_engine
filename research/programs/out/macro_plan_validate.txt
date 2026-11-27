@@ -1,0 +1,25 @@
+1. SENSITIVITY — the headline numbers with roll weeks and post-hole sessions removed
+                                               as reported  without roll w  without 200 se    without both
+sessions                                            3561.0          3232.0          3330.0          3019.0
+straight %                                            37.2            37.2            37.2            37.3
+straight holds %                                      83.8            84.0            84.2            84.1
+…against gap holds %                                  83.9            84.3            84.5            84.5
+…against gap: gap filled %                            84.9            85.2            85.4            85.9
+small gap filled %                                    90.4            90.7            90.6            90.9
+large gap filled %                                    29.9            31.2            30.2            31.7
+range VIX<15 %                                         0.9             0.9             0.9             0.9
+range VIX>=30 %                                        3.0             2.9             3.0             2.9
+up days %                                             54.1            53.6            54.1            53.8
+straight after wk>3% %                                25.7            25.5            26.0            25.7
+10:00 straight right %                                78.5            78.7            79.1            78.9
+10:00 pts left                                        24.1            25.0            28.8            28.4
+
+2. CONTROL — is 'the first hour's side' more than the upward drift? Same days, a RANDOM side instead of the first hour's (200 draws)
+   straight days: first hour's side holds 83.8%   random side 49.9% (max of 200 draws 54.0%)   always-up 53.0%
+
+3. LOOK-AHEAD CHECK — label a day with the NEXT day's first hour instead (a label that cannot know today): should fall to ~50 %
+   today's close on the side of TOMORROW's straight first hour: 50.6% (n 1323)
+
+4. STABILITY — 'straight first hour holds', by year
+   2011:85%  2012:89%  2013:84%  2014:85%  2015:72%  2016:84%  2017:83%  2018:82%  2019:85%  2020:74%  2021:84%  2022:84%  2023:81%  2024:87%  2025:91%  2026:89%
+   lowest year 72%, highest 91%

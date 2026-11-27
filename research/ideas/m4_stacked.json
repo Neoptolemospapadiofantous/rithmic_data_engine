@@ -1,0 +1,31 @@
+{
+ "id": "m4_stacked",
+ "name": "Three consecutive 5-minute bars dominated by one aggressor side (stacked-imbalance proxy) - follow",
+ "why": "Stacked imbalances = an urgent buyer (seller) lifting offers bar after bar; practitioners follow 3+ in a row as initiative that has not finished its order (footprint 'stacked imbalance', NexusFi / FuturesHive). Proxy: bar-level aggressor share, we own no price-level footprint in the cache. Pre-registered 2026-11-02 (research/preregistered/2026-11-02_mass_microstructure.md) before any run.",
+ "params": {
+  "s": [
+   0.081,
+   0.116
+  ],
+  "rr": [
+   0,
+   2
+  ]
+ },
+ "from": "2023-03-01",
+ "train_months": 6,
+ "min_trades": 60,
+ "scan": {
+  "tf": 5,
+  "from": "10:00",
+  "to": "15:00",
+  "when": "1",
+  "dir": "(flow && dsum(5,1) >= s*vsum(5,1) && lag(5, dsum(5,1)) >= s*lag(5, vsum(5,1)) && lag(10, dsum(5,1)) >= s*lag(10, vsum(5,1)) && cl(5,1) > op(5,3)) - (flow && dsum(5,1) <= -s*vsum(5,1) && lag(5, dsum(5,1)) <= -s*lag(5, vsum(5,1)) && lag(10, dsum(5,1)) <= -s*lag(10, vsum(5,1)) && cl(5,1) < op(5,3))"
+ },
+ "stop": "0.25*atr",
+ "target": "rr",
+ "flat": "15:55",
+ "symbol": "NQ",
+ "confirm": "ES",
+ "to": "2024-12-31"
+}

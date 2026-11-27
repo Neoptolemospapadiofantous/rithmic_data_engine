@@ -1,0 +1,26 @@
+{
+ "id": "h100_91_gor_narrow",
+ "name": "gap_or_retest, entries \u226510:00 only on a narrow 30-min opening (F91)",
+ "why": "Pasted hypothesis 91 (trend vs range day): a wide 30-minute opening (> the median 0.41 ATR) marks a trend day, where the opening flow (the leg's own counterparty) keeps pushing. Pre-registered research/preregistered/2026-11-03_h100_filters_earnings.md.",
+ "symbol": "NQ",
+ "confirm": "ES",
+ "to": "2024-12-31",
+ "params": {
+  "stopk": [
+   0.25,
+   0.35
+  ]
+ },
+ "scan": {
+  "tf": 5,
+  "from": "09:35",
+  "to": "14:00",
+  "when": "(!rollwin && abs(gap) >= 0.1 && ((sign(gap) > 0 && lo(5,1) <= rhi(15) && cl(5,1) > rhi(15)) || (sign(gap) < 0 && hi(5,1) >= rlo(15) && cl(5,1) < rlo(15)))) && (t >= 600 && rhi(30) - rlo(30) <= 0.41*atr)",
+  "dir": "sign(gap)"
+ },
+ "max_trades": 1,
+ "stop": "stopk*atr",
+ "target": "2",
+ "flat": "15:55",
+ "min_trades": 100
+}

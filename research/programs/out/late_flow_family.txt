@@ -1,0 +1,48 @@
+family count: 26 spec ids + 3 scratch ideas = 29 ideas; 138 variants
+bars: R9 t >= 3.00; family-adjusted (one-sided Bonferroni 0.05/29 ideas) z >= 2.92; over 138 variants z >= 3.38
+members with a WF trade file: bdh_1550 (38), exhaustion_fade (125), exhaustion_fade__tape_rev (114), fri_pm_go (131), friday_derisk (300), half_hour_last (527), last_hour (1208), last_hour_all (1420), late_hv_pool (890), m3_volctl_close (390), opex_pm_fade (10), opex_pm_go (9), p2_cont1400 (653), p2_cont1400_ss (693), rv_close (392), td_afternoon (523), x23_intraday_mom (546), x23_letf_close_1530 (471), x23_letf_close_1545 (474)
+no WF file (not scored by readiness): m4_eod_delta, m6_qr_gao_vix, quad_close, ta_letf_1545_close, ta_letf_1550_close, w2_mend_close, wi_on_lasthalf
+
+== cost MAIN 1.36
+  pool A cost 1.36: n 1126 (74/yr), net +7.31 pts/trade today-size = $+14.6/MNQ, R +0.0379, t 2.75, PF 1.26, years+ 10/16
+      2011-18          n  345  $ +14.2/MNQ  R +0.0282  t +1.25
+      2019-24          n  716  $ +14.1/MNQ  R +0.0402  t +2.34
+      holdout 2025-26  n   65  $ +22.6/MNQ  R +0.0647  t +1.05
+      trades by member: p2_cont1400 653, m3_volctl_close 299, x23_letf_close_1545 174
+      sign-randomisation: 0.1 % of 2,000 random-direction pools reach t >= 2.75
+      stop at 1 MNQ today-size: mean $350, 95th pct $614  (R11: ≤ $400)
+      95th-pct one-year max drawdown at 1 MNQ: $2422 (R11: ≤ $1,000); median $1136; mean year $+1079
+  pool B cost 1.36: n 1735 (114/yr), net +5.96 pts/trade today-size = $+11.9/MNQ, R +0.0343, t 2.94, PF 1.22, years+ 9/16
+      2011-18          n  531  $  +9.4/MNQ  R +0.0179  t +1.17
+      2019-24          n 1088  $ +14.5/MNQ  R +0.0465  t +2.97
+      holdout 2025-26  n  116  $  -1.3/MNQ  R -0.0059  t -0.09
+      trades by member: last_hour 773, p2_cont1400 653, m3_volctl_close 244, x23_letf_close_1530 38, x23_letf_close_1545 27
+  pool C cost 1.36: n 2275 (149/yr), net +2.50 pts/trade today-size = $+5.0/MNQ, R -0.0042, t 1.54, PF 1.09, years+ 9/16
+      2011-18          n  814  $  -3.9/MNQ  R -0.0348  t -0.69
+      2019-24          n 1239  $ +12.3/MNQ  R +0.0207  t +2.75
+      holdout 2025-26  n  222  $  -3.1/MNQ  R -0.0310  t -0.38
+      trades by member: last_hour 636, p2_cont1400 454, friday_derisk 241, m3_volctl_close 205, half_hour_last 178, td_afternoon 172, exhaustion_fade 125, fri_pm_go 119, rv_close 57, x23_intraday_mom 39, x23_letf_close_1545 16, x23_letf_close_1530 12, bdh_1550 9, opex_pm_go 6, opex_pm_fade 6
+
+== cost readiness v2 view
+  pool A cost 1.97: n 1126 (74/yr), net +6.69 pts/trade today-size = $+13.4/MNQ, R +0.0325, t 2.52, PF 1.24, years+ 10/16
+      2011-18          n  345  $ +13.0/MNQ  R +0.0229  t +1.14
+      2019-24          n  716  $ +12.8/MNQ  R +0.0347  t +2.14
+      holdout 2025-26  n   65  $ +21.3/MNQ  R +0.0593  t +1.00
+      trades by member: p2_cont1400 653, m3_volctl_close 299, x23_letf_close_1545 174
+  pool B cost 1.97: n 1735 (114/yr), net +5.34 pts/trade today-size = $+10.7/MNQ, R +0.0293, t 2.64, PF 1.20, years+ 9/16
+      2011-18          n  531  $  +8.2/MNQ  R +0.0120  t +1.02
+      2019-24          n 1088  $ +13.3/MNQ  R +0.0420  t +2.72
+      holdout 2025-26  n  116  $  -2.5/MNQ  R -0.0109  t -0.18
+      trades by member: last_hour 773, p2_cont1400 653, m3_volctl_close 244, x23_letf_close_1530 38, x23_letf_close_1545 27
+  pool C cost 1.97: n 2275 (149/yr), net +1.89 pts/trade today-size = $+3.8/MNQ, R -0.0109, t 1.16, PF 1.07, years+ 9/16
+      2011-18          n  814  $  -5.1/MNQ  R -0.0417  t -0.91
+      2019-24          n 1239  $ +11.1/MNQ  R +0.0147  t +2.47
+      holdout 2025-26  n  222  $  -4.4/MNQ  R -0.0405  t -0.53
+      trades by member: last_hour 636, p2_cont1400 454, friday_derisk 241, m3_volctl_close 205, half_hour_last 178, td_afternoon 172, exhaustion_fade 125, fri_pm_go 119, rv_close 57, x23_intraday_mom 39, x23_letf_close_1545 16, x23_letf_close_1530 12, bdh_1550 9, opex_pm_go 6, opex_pm_fade 6
+
+members alone (MAIN cost), for reference:
+  p2_cont1400            n  653  $ +19.3/MNQ  t 2.43
+  m3_volctl_close        n  390  $ +17.3/MNQ  t 1.92
+  x23_letf_close_1545    n  474  $  +5.6/MNQ  t 1.75
+  x23_letf_close_1530    n  471  $  +3.2/MNQ  t 0.67
+  last_hour              n 1208  $  +6.1/MNQ  t 1.49

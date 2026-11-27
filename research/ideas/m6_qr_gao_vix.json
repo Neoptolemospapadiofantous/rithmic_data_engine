@@ -1,0 +1,25 @@
+{
+ "id": "m6_qr_gao_vix",
+ "name": "QuantRocket/Gao: first and penultimate half hours agree, VIX >= 20, trade the last half hour",
+ "why": "Gao-Han-Li-Zhou as implemented by QuantRocket: when the first half hour (from the prior close) and the 15:00-15:30 half hour agree, late-informed traders and leveraged-ETF/dealer hedging push the last half hour the same way; the QuantRocket write-up finds it works only when VIX >= 20. Pre-registered 2026-11-02 (research/preregistered/2026-11-02_mass_quantblogs.md).",
+ "symbol": "NQ",
+ "confirm": "ES",
+ "to": "2024-12-31",
+ "params": {
+  "vmin": [
+   20,
+   0
+  ]
+ },
+ "checks": [
+  {
+   "at": "15:30",
+   "when": "!rollwin && vix >= vmin && sign(at(10,0) - pc) != 0 && sign(at(10,0) - pc) == sign(px - at(15,0))",
+   "dir": "sign(at(10,0) - pc)"
+  }
+ ],
+ "stop": "0",
+ "target": "0",
+ "flat": "15:59",
+ "min_trades": 100
+}

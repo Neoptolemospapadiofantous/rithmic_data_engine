@@ -1,0 +1,10 @@
+order-book minutes with a spread: 307700; dates 20230301 → 20261102
+gap retest                   trades with book   317 | mean spread at entry 0.49 pts, at exit 0.47 | market-order cost = half-spreads 0.48 + commission 0.91 = 1.39 pts round trip (research assumes 1.0; the 25K sims 3.5)
+10:00 momentum               trades with book   106 | mean spread at entry 0.66 pts, at exit 0.44 | market-order cost = half-spreads 0.55 + commission 0.91 = 1.46 pts round trip (research assumes 1.0; the 25K sims 3.5)
+10:00 gap                    trades with book   108 | mean spread at entry 0.69 pts, at exit 0.48 | market-order cost = half-spreads 0.59 + commission 0.91 = 1.50 pts round trip (research assumes 1.0; the 25K sims 3.5)
+eu_close_cont                trades with book   286 | mean spread at entry 0.45 pts, at exit 0.49 | market-order cost = half-spreads 0.47 + commission 0.91 = 1.38 pts round trip (research assumes 1.0; the 25K sims 3.5)
+5m flag + slope              trades with book    86 | mean spread at entry 0.45 pts, at exit 0.44 | market-order cost = half-spreads 0.44 + commission 0.91 = 1.35 pts round trip (research assumes 1.0; the 25K sims 3.5)
+weak day (09:30 → 15:55)     trades with book   181 | mean spread at entry 0.52 pts, at exit 0.52 | market-order cost = half-spreads 0.52 + commission 0.91 = 1.43 pts round trip (research assumes 1.0; the 25K sims 3.5)
+cascade                      trades with book   535 | mean spread at entry 0.48 pts, at exit 0.52 | market-order cost = half-spreads 0.50 + commission 0.91 = 1.41 pts round trip (research assumes 1.0; the 25K sims 3.5)
+
+mean spread (pts) by half hour: 09:30=0.55 10:00=0.51 10:30=0.46 11:00=0.45 11:30=0.44 12:00=0.44 12:30=0.44 13:00=0.45 13:30=0.43 14:00=0.44 14:30=0.44 15:00=0.44 15:30=0.45

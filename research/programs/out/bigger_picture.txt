@@ -1,0 +1,29 @@
+THE BIGGER PICTURE — NQ regular hours 2011-26. Description only: what each timeframe looks like and what is known when.
+
+== 1. Type mix per timeframe (same rules as the sessions; "first part" = the first ~sixth of the period)
+  YEAR     (  16): TREND UP 50% · TREND DOWN 6% · DRIFT UP 25% · DRIFT DOWN 0% · RANGE 19% · REVERSAL UP 0% · REVERSAL DOWN 0%
+  QUARTER  (  64): TREND UP 31% · TREND DOWN 3% · DRIFT UP 22% · DRIFT DOWN 14% · RANGE 25% · REVERSAL UP 5% · REVERSAL DOWN 0%
+  MONTH    ( 190): TREND UP 28% · TREND DOWN 5% · DRIFT UP 22% · DRIFT DOWN 18% · RANGE 18% · REVERSAL UP 3% · REVERSAL DOWN 5%
+  WEEK     ( 821): TREND UP 25% · TREND DOWN 11% · DRIFT UP 20% · DRIFT DOWN 17% · RANGE 18% · REVERSAL UP 5% · REVERSAL DOWN 4%
+  DAY (NY) (3969): TREND UP 18% · TREND DOWN 11% · DRIFT UP 22% · DRIFT DOWN 21% · RANGE 18% · REVERSAL UP 5% · REVERSAL DOWN 5%
+
+== 2. When is the closing side of the period's open known? P(closes on the side it is on now), by share of the period gone
+     and by distance from the open in units of the period's average range (last 12 periods)
+  YEAR     25% gone: all  70% · far (≥0.5)  83% (n   6) | 50% gone: all  90% · far (≥0.5)  89% (n   9) | 75% gone: all  90% · far (≥0.5)  90% (n  10)
+  QUARTER  25% gone: all  67% · far (≥0.5) 100% (n  13) | 50% gone: all  84% · far (≥0.5)  92% (n  26) | 75% gone: all  81% · far (≥0.5) 100% (n  25)
+  MONTH    25% gone: all  68% · far (≥0.5)  80% (n  35) | 50% gone: all  80% · far (≥0.5)  88% (n  60) | 75% gone: all  87% · far (≥0.5)  99% (n  74)
+  WEEK     25% gone: all  60% · far (≥0.5)  76% (n  59) | 50% gone: all  69% · far (≥0.5)  86% (n 162) | 75% gone: all  84% · far (≥0.5)  98% (n 296)
+  DAY      (from out/day_type_when_known.txt) 10:00: all 67% · ≥0.5 ATR 86% | 12:00: 80% · 94% | 14:00: 86% · 99%
+
+== 3. How the timeframes nest — does today close the way the bigger picture is going so far?
+  today closes (vs its open) the way the week so far     is going: 51.1% of 3130 days (50 % = no link)
+  today closes (vs its open) the way the month so far    is going: 52.1% of 3764 days (50 % = no link)
+  today closes (vs its open) the way the quarter so far  is going: 52.8% of 3891 days (50 % = no link)
+  today closes (vs its open) the way the year so far     is going: 52.9% of 3941 days (50 % = no link)
+  today closes the way YESTERDAY closed: 49.9% of 3946 days
+
+== 4. The 10:00 hold vs the bigger picture (walk-forward trades, R per trade; description — trend50 / gap were already tested as features)
+  with the week    so far: 197 trades +0.362R | against: 170 trades +0.533R
+  with the month   so far: 235 trades +0.428R | against: 197 trades +0.449R
+  with the quarter so far: 243 trades +0.470R | against: 211 trades +0.372R
+  with the year    so far: 251 trades +0.386R | against: 213 trades +0.451R

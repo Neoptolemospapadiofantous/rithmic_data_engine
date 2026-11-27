@@ -1,0 +1,23 @@
+first cash ≤2 / ≤3 / ≤6 months % | never % | net $ (paid − fees, 12 months)
+== edge kept 50 %
+ 2019-24
+   Lucid Flex 50% cons: M eval, G2               16/ 35/ 59 never  31 net $ +627
+   Lucid Flex 40% cons: M eval, G2                8/ 25/ 46 never  49 net $ +489
+   Lucid 50% G2E1                                24/ 43/ 55 never  45 net $+1204
+   Lucid 40% G2E1                                20/ 31/ 41 never  59 net $ +942
+ 2025-26
+   Lucid Flex 50% cons: M eval, G2               38/ 47/ 76 never  24 net $ +579
+   Lucid Flex 40% cons: M eval, G2               35/ 44/ 68 never  32 net $ +517
+   Lucid 50% G2E1                                44/ 56/ 68 never  32 net $+1962
+   Lucid 40% G2E1                                38/ 50/ 65 never  35 net $+1745
+== edge kept 0 %  (zero-edge control)
+ 2019-24
+   Lucid Flex 50% cons: M eval, G2                8/ 19/ 31 never  63 net $ +178
+   Lucid Flex 40% cons: M eval, G2                5/ 12/ 22 never  75 net $  +96
+   Lucid 50% G2E1                                18/ 29/ 39 never  61 net $ +523
+   Lucid 40% G2E1                                14/ 24/ 35 never  65 net $ +466
+ 2025-26
+   Lucid Flex 50% cons: M eval, G2               32/ 41/ 41 never  59 net $ +338
+   Lucid Flex 40% cons: M eval, G2               29/ 38/ 38 never  62 net $ +296
+   Lucid 50% G2E1                                32/ 47/ 62 never  38 net $+1441
+   Lucid 40% G2E1                                29/ 44/ 59 never  41 net $+1316

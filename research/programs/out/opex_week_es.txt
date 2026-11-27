@@ -1,0 +1,7 @@
+ES 2010-18: not OPEX week -0.298 (n 511)  OPEX week -0.040 (n 130)  diff -0.259
+ES 2019-26: not OPEX week -0.191 (n 533)  OPEX week -0.621 (n 141)  diff +0.430
+ES 2010-26 diff +0.099, p 0.3254 → FAIL
+NQ quarterly OPEX week 2010-18: +0.306 R (n 48)
+NQ quarterly OPEX week 2019-26: -0.276 R (n 46)
+NQ monthly OPEX week 2010-18: +0.048 R (n 123)
+NQ monthly OPEX week 2019-26: -0.021 R (n 105)

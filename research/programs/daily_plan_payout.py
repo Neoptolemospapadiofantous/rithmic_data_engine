@@ -45,7 +45,7 @@ def account(i0, qty, pres, horizon):
     bal = peak = P['start']; best = 0.0; days = 0; i = i0
     while i < len(SES) and i - i0 < horizon:
         pnl, dip = day_pnl(SES[i], qty, pres)
-        if dip <= -P['dll']: pnl = max(pnl, -P['dll'])
+        if dip <= -P['dll']: pnl = -P['dll']   # 2026-11-03 DLL fix: the executor flattens at −DLL (was max(p, −DLL), which kept recoveries)
         if bal + dip <= peak - P['dd']: return ('fail', i - i0, None)
         bal += pnl; best = max(best, pnl); peak = max(peak, bal); days += pnl != 0; i += 1
         if bal - P['start'] >= P['target'] and best <= P['cons'] * (bal - P['start']) and days >= P['min_days']: break
@@ -54,7 +54,7 @@ def account(i0, qty, pres, horizon):
     bal = peak = P['start']; cyc = 0.0; j = i
     while j < len(SES) and j - i0 < horizon:
         pnl, dip = day_pnl(SES[j], qty, pres)
-        if dip <= -P['dll']: pnl = max(pnl, -P['dll'])
+        if dip <= -P['dll']: pnl = -P['dll']   # 2026-11-03 DLL fix: the executor flattens at −DLL (was max(p, −DLL), which kept recoveries)
         if bal + dip <= peak - P['dd']: return ('blown', j - i0, None)
         bal += pnl; cyc += pnl; peak = max(peak, bal); j += 1
         if bal >= P['start'] + P['buffer'] and cyc > 0:

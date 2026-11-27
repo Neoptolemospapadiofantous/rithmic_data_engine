@@ -1,0 +1,58 @@
+volume_exits.py — research/preregistered/2026-11-20_volume_exits.md. Read-only. → out/volume_exits.txt
+mean net per trade in % of ATR14 [points], 2010-19 | 2020-26 | 2025-26 · total and max drawdown in ATR units · twin = share of 200 random-timing twins the rule beats on total
+
+strong-open cascade (NQ) — 2913 trades
+    unchanged                       +2.98 [ +1.58] |  +5.79 [+12.81] |  +4.28 [+12.60] · total  +119.7 ATR · maxDD   7.9 · win 39 %
+    X1 climax WITH → take profit    +1.93 [ +1.05] |  +4.49 [ +9.34] |  +4.19 [+11.87] · total   +86.2 ATR · maxDD   9.1 · win 50 % · fires 37 % (median 48 min in) · twin 2 %   FAIL
+    X2 climax AGAINST → out         +2.38 [ +1.48] |  +5.04 [+10.79] |  +3.26 [ +9.47] · total  +100.4 ATR · maxDD   5.7 · win 44 % · fires 41 % (median 71 min in) · twin 34 %   FAIL
+    X3 dry stall → out              +2.56 [ +1.36] |  +4.92 [+10.50] |  +3.16 [ +8.56] · total  +102.2 ATR · maxDD   7.8 · win 41 % · fires 28 % (median 69 min in) · twin 20 %   FAIL
+
+cascade + noon (NQ) — 3783 trades
+    unchanged                       +2.09 [ +1.05] |  +4.91 [+11.16] |  +4.01 [+12.42] · total  +121.9 ATR · maxDD   8.8 · win 47 %
+    X1 climax WITH → take profit    +1.09 [ +0.55] |  +4.04 [ +8.75] |  +3.46 [+10.45] · total   +86.2 ATR · maxDD   7.9 · win 57 % · fires 39 % (median 53 min in) · twin 4 %   FAIL
+    X2 climax AGAINST → out         +1.00 [ +0.61] |  +4.10 [ +9.09] |  +2.66 [ +8.63] · total   +85.1 ATR · maxDD  11.2 · win 48 % · fires 50 % (median 66 min in) · twin 2 %   FAIL
+    X3 dry stall → out              +1.88 [ +0.98] |  +4.12 [ +9.00] |  +3.75 [+10.43] · total  +105.3 ATR · maxDD  10.4 · win 46 % · fires 43 % (median 67 min in) · twin 51 %   FAIL
+
+strong open (NQ) — 1532 trades
+    unchanged                       +3.07 [ +1.46] |  +6.66 [+13.61] |  +4.37 [+10.43] · total   +69.4 ATR · maxDD   5.3 · win 37 %
+    X1 climax WITH → take profit    +2.35 [ +1.13] |  +6.04 [+12.16] |  +5.15 [+12.97] · total   +59.0 ATR · maxDD   6.6 · win 47 % · fires 34 % (median 50 min in) · twin 19 %   FAIL
+    X2 climax AGAINST → out         +2.80 [ +1.44] |  +6.34 [+12.60] |  +3.26 [ +7.72] · total   +65.0 ATR · maxDD   4.5 · win 42 % · fires 37 % (median 77 min in) · twin 50 %   FAIL
+    X3 dry stall → out              +3.34 [ +1.69] |  +6.18 [+11.93] |  +2.37 [ +2.75] · total   +68.9 ATR · maxDD   6.2 · win 41 % · fires 23 % (median 67 min in) · twin 71 %   FAIL
+
+gap or retest (NQ) — 1707 trades
+    unchanged                       +3.72 [ +2.34] |  +7.50 [+17.51] |  +2.01 [ +7.90] · total   +89.2 ATR · maxDD   6.9 · win 48 %
+    X1 climax WITH → take profit    +1.69 [ +1.29] |  +5.58 [+14.05] |  +2.28 [ +9.43] · total   +55.3 ATR · maxDD   6.1 · win 60 % · fires 43 % (median 50 min in) · twin 0 %   FAIL
+    X2 climax AGAINST → out         +2.43 [ +1.67] |  +6.17 [+15.31] |  +1.84 [ +7.50] · total   +66.9 ATR · maxDD   4.6 · win 51 % · fires 53 % (median 67 min in) · twin 22 %   FAIL
+    X3 dry stall → out              +3.92 [ +2.36] |  +6.64 [+14.95] |  +2.68 [ +9.60] · total   +85.4 ATR · maxDD   5.7 · win 48 % · fires 35 % (median 76 min in) · twin 95 %   FAIL
+
+gap breakout (NQ) — 1834 trades
+    unchanged                       +2.13 [ +1.40] |  +5.75 [+13.74] |  +0.03 [ +2.64] · total   +65.7 ATR · maxDD   8.7 · win 46 %
+    X1 climax WITH → take profit    +0.67 [ +0.63] |  +4.71 [+11.53] |  +0.26 [ +3.49] · total   +42.0 ATR · maxDD   9.9 · win 56 % · fires 39 % (median 48 min in) · twin 4 %   FAIL
+    X2 climax AGAINST → out         +1.53 [ +1.11] |  +5.23 [+12.66] |  -0.32 [ +1.10] · total   +55.3 ATR · maxDD   5.8 · win 49 % · fires 48 % (median 70 min in) · twin 44 %   FAIL
+    X3 dry stall → out              +2.20 [ +1.33] |  +5.16 [+12.09] |  +0.72 [ +4.91] · total   +62.1 ATR · maxDD   8.7 · win 45 % · fires 31 % (median 79 min in) · twin 75 %   FAIL
+
+ORB best-of (bdh_opt) (NQ) — 1408 trades
+    unchanged                       +2.76 [ +1.74] |  +5.90 [+14.66] |  +3.30 [+13.08] · total   +56.8 ATR · maxDD  12.2 · win 46 %
+    X1 climax WITH → take profit    +1.36 [ +0.96] |  +4.62 [+12.36] |  +4.25 [+15.33] · total   +37.8 ATR · maxDD   7.2 · win 59 % · fires 46 % (median 61 min in) · twin 5 %   FAIL
+    X2 climax AGAINST → out         +1.64 [ +1.06] |  +4.88 [+12.63] |  +3.02 [+11.59] · total   +41.6 ATR · maxDD   4.2 · win 49 % · fires 58 % (median 85 min in) · twin 9 %   FAIL
+    X3 dry stall → out              +3.86 [ +2.33] |  +5.28 [+12.63] |  +3.10 [+12.81] · total   +62.5 ATR · maxDD   7.7 · win 47 % · fires 33 % (median 81 min in) · twin 97 %   FAIL
+
+5m flag, trend day (NQ) — 711 trades
+    unchanged                       +5.03 [ +3.11] |  +5.40 [+12.75] |  +0.47 [ +7.59] · total   +36.9 ATR · maxDD   2.5 · win 51 %
+    X1 climax WITH → take profit    +2.12 [ +1.62] |  +3.04 [ +7.92] |  +0.65 [ +7.31] · total   +18.0 ATR · maxDD   2.8 · win 58 % · fires 35 % (median 26 min in) · twin 0 %   FAIL
+    X2 climax AGAINST → out         +1.43 [ +1.32] |  +2.66 [ +5.83] |  -2.90 [ -7.50] · total   +14.1 ATR · maxDD   3.4 · win 48 % · fires 41 % (median 20 min in) · twin 0 %   FAIL
+    X3 dry stall → out              +3.77 [ +2.51] |  +3.96 [ +9.70] |  +0.12 [ +6.99] · total   +27.4 ATR · maxDD   3.2 · win 50 % · fires 26 % (median 61 min in) · twin 11 %   FAIL
+
+ES cascade (ES) — 2775 trades
+    unchanged                       +1.44 [ +0.27] |  +5.04 [ +2.51] |  +7.41 [ +4.12] · total   +79.0 ATR · maxDD  11.3 · win 45 %
+    X1 climax WITH → take profit    +0.87 [ +0.22] |  +3.31 [ +1.62] |  +6.61 [ +3.57] · total   +50.5 ATR · maxDD  16.5 · win 58 % · fires 46 % (median 49 min in) · twin 4 %   FAIL
+    X2 climax AGAINST → out         +1.01 [ +0.25] |  +3.84 [ +1.81] |  +5.43 [ +2.98] · total   +58.6 ATR · maxDD  11.7 · win 47 % · fires 54 % (median 68 min in) · twin 17 %   FAIL
+    X3 dry stall → out              +1.62 [ +0.28] |  +3.99 [ +1.93] |  +6.11 [ +3.64] · total   +70.6 ATR · maxDD   9.7 · win 45 % · fires 40 % (median 69 min in) · twin 56 %   FAIL
+
+ES gap or retest (ES) — 1839 trades
+    unchanged                       +0.58 [ +0.16] |  +5.65 [ +3.22] |  -0.05 [ +1.03] · total   +47.6 ATR · maxDD  17.4 · win 46 %
+    X1 climax WITH → take profit    +0.29 [ +0.20] |  +3.64 [ +2.28] |  +2.41 [ +2.63] · total   +29.7 ATR · maxDD  11.3 · win 60 % · fires 47 % (median 45 min in) · twin 4 %   FAIL
+    X2 climax AGAINST → out         +0.58 [ +0.18] |  +4.65 [ +2.85] |  +3.04 [ +2.83] · total   +40.3 ATR · maxDD   9.9 · win 48 % · fires 59 % (median 63 min in) · twin 43 %   FAIL
+    X3 dry stall → out              +0.80 [ +0.21] |  +4.73 [ +2.47] |  -0.00 [ +0.86] · total   +43.3 ATR · maxDD  13.2 · win 45 % · fires 40 % (median 74 min in) · twin 55 %   FAIL
+
+0 of 27 cells pass (≈ 1.4 would beat the twin bar alone by chance)

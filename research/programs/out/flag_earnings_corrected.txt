@@ -1,0 +1,12 @@
+gap-side trades 1445 (20100722-20261012); earnings sessions in file 390
+E (earnings sessions) n 146 on 95 days: mean -0.250 R t -1.33
+O (other sessions)    n 1299 on 869 days: mean +0.353 R t +4.13
+DIFF E − O -0.603 R
+  2010-18: E n 66 -0.346  O n 690 +0.283  diff -0.630
+  2019-26: E n 80 -0.170  O n 609 +0.432  diff -0.602
+permutation (5000, within year, by session): two-sided p 0.0232; null sd 0.269, 95% band -0.501 … +0.553
+
+VERDICT: EARNINGS WORSE
+
+descriptive only — by reporting ticker (a session with two reporters counts for both):
+descriptive only — E trades per year: 2010:1 2011:8 2012:15 2013:8 2014:2 2015:3 2016:12 2017:5 2018:12 2019:12 2020:5 2021:13 2022:16 2023:12 2024:15 2025:4 2026:3

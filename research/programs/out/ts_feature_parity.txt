@@ -1,0 +1,41 @@
+engine signals 17 days; edge_lab trades 20 days
+engine-only days: []  edge_lab-only days: [20260102, 20260304, 20260305]
+common days 17: direction agree 17/17
+feature      n  mean|Δ|   max|Δ| nan eng/lab  worst day
+move        17   0.0132   0.0590     0/0      20260108 eng 0.7673 lab 0.7083
+gap         17   0.0827   1.0637     0/0      20260120 eng 0.5728 lab 1.6365
+on_rng      17   0.0279   0.0560     0/0      20260108 eng 0.7527 lab 0.6967
+on_pos      17   0.0000   0.0000     0/0      20260121 eng 0.2361 lab 0.2361
+on_break    17   0.0085   0.0274     0/0      20260225 eng 0.3584 lab 0.3310
+vwap        17   0.0106   0.0273     0/0      20260108 eng 0.3107 lab 0.2834
+room_pd     17   0.1048   1.3202     0/0      20260120 eng -0.0333 lab -1.3535
+pullback    17   0.0025   0.0086     0/0      20260105 eng 0.0740 lab 0.0654
+rng_sofar   17   0.0208   0.0641     0/0      20260108 eng 0.8615 lab 0.7974
+pret        16   0.1558   1.0341     1/0      20260121 eng -0.8959 lab -1.9300
+pibs        17   0.0389   0.5844     0/0      20260120 eng 0.1051 lab 0.6895
+prng        17   0.1055   0.6399     0/0      20260217 eng 0.2843 lab 0.9242
+vix         17   0.0000   0.0000     0/0      20260225 eng 19.5500 lab 19.5500
+vixc1       17   0.0000   0.0000     0/0      20260109 eng 0.0046 lab 0.0046
+vixpct      17   0.0000   0.0000     0/0      20260217 eng 0.7937 lab 0.7937
+flow        17   0.0000   0.0000     0/0      20260120 eng -0.0097 lab -0.0097
+dow         17   0.0000   0.0000     0/0      20260303 eng 2.0000 lab 2.0000
+
+per common day:
+  20260105 dir eng +1 lab +1  px 25673.00  pred eng -0.052 lab +0.032  take eng 0 lab 1
+  20260106 dir eng +1 lab +1  px 25710.50  pred eng +0.392 lab +0.334  take eng 1 lab 1
+  20260108 dir eng -1 lab -1  px 25603.25  pred eng +0.241 lab +0.425  take eng 1 lab 1
+  20260109 dir eng +1 lab +1  px 25799.75  pred eng +0.281 lab +0.161  take eng 1 lab 1
+  20260114 dir eng -1 lab -1  px 25585.00  pred eng -0.164 lab -0.241  take eng 0 lab 0
+  20260120 dir eng -1 lab -1  px 25227.50  pred eng +0.259 lab -0.024  take eng 1 lab 0
+  20260121 dir eng +1 lab +1  px 25235.75  pred eng +0.106 lab +0.060  take eng 1 lab 1
+  20260127 dir eng +1 lab +1  px 26037.25  pred eng -0.043 lab -0.100  take eng 0 lab 0
+  20260130 dir eng -1 lab -1  px 25794.00  pred eng -0.016 lab +0.189  take eng 0 lab 1
+  20260204 dir eng -1 lab -1  px 25194.25  pred eng +0.117 lab +0.411  take eng 1 lab 1
+  20260205 dir eng -1 lab -1  px 24559.75  pred eng -0.256 lab -0.203  take eng 0 lab 0
+  20260206 dir eng +1 lab +1  px 24931.50  pred eng +0.445 lab +0.375  take eng 1 lab 1
+  20260217 dir eng -1 lab -1  px 24531.50  pred eng +0.196 lab -0.020  take eng 1 lab 0
+  20260223 dir eng -1 lab -1  px 24866.50  pred eng +0.419 lab +0.166  take eng 1 lab 1
+  20260225 dir eng +1 lab +1  px 25319.00  pred eng +0.485 lab +0.561  take eng 1 lab 1
+  20260226 dir eng -1 lab -1  px 25216.25  pred eng +0.775 lab +0.637  take eng 1 lab 1
+  20260303 dir eng -1 lab -1  px 24502.25  pred eng +0.133 lab +0.115  take eng 1 lab 1
+decision agreement 13/17

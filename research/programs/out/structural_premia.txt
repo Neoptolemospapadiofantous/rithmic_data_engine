@@ -1,0 +1,14 @@
+NQ sessions 3846 2010-07-01 → 2026-10-15
+
+A. NQ drift, vol-targeted 15 %, after cost
+  FULL      CAGR  18.5%  Sharpe 1.03  max DD  22.6%  worst year  -19.1% (2022)  losing years 2/17  | mean year 2011-18 +15.5% 2019-24 +21.2% 2025-26 +16.6%
+  OVERNIGHT CAGR  12.1%  Sharpe 1.02  max DD  17.7%  worst year   -8.7% (2022)  losing years 2/17  | mean year 2011-18 +9.4% 2019-24 +11.0% 2025-26 +21.7%
+  INTRADAY  CAGR   5.2%  Sharpe 0.44  max DD  25.9%  worst year  -11.4% (2022)  losing years 6/17  | mean year 2011-18 +4.2% 2019-24 +8.9% 2025-26 -4.1%
+
+B. volatility risk premium (VIX vs realised ES vol over the next 21 sessions), 2010-07-02 → 2026-03-13, 3844 days
+  mean gap +3.30 vol pts (median +4.34); positive on 83 % of days
+  short-variance proxy mean +1.35 vol pts; worst 1 % of days -55.0; worst day -299.3 (2020-02-20)
+  2010-2018: mean gap +3.48, positive 84 %
+  2019-2024: mean gap +3.52, positive 83 %
+  2025-2026: mean gap +0.86, positive 81 %
+  worst windows (start date, proxy): 2020-02-20 -299, 2020-02-19 -289, 2020-02-14 -274, 2020-02-21 -272, 2020-02-18 -251

@@ -1,0 +1,6 @@
+trades on US exchange holidays: 1 (R/trade -1.026) on 1 days: [20101231]
+trades on other short sessions (early closes, short-data days): 0 (R/trade +nan)
+holidays in the cache WITH RTH bars: 2; without: 149
+all                                    | 2010-18 +0.262 R/trade (n 756) +0.0976/session | 2019-22 +0.443 R/trade (n 374) +0.1686/session | 2023-26 +0.341 R/trade (n 322) +0.1369/session
+without holidays                       | 2010-18 +0.264 R/trade (n 755) +0.0982/session | 2019-22 +0.443 R/trade (n 374) +0.1688/session | 2023-26 +0.341 R/trade (n 322) +0.1369/session
+without holidays + short + post-roll   | 2010-18 +0.260 R/trade (n 733) +0.0955/session | 2019-22 +0.463 R/trade (n 368) +0.1762/session | 2023-26 +0.350 R/trade (n 313) +0.1389/session

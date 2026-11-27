@@ -1,0 +1,172 @@
+{
+ "ideas": [
+  {
+   "id": "ms1103_l_cc_frozen",
+   "venue": "lighter",
+   "markets": [
+    "CC"
+   ],
+   "size_usd": 14,
+   "why": "2026-11-03 market screen (research/preregistered/2026-11-03_mm_market_screen.md)"
+  },
+  {
+   "id": "ms1103_l_cc_w8",
+   "venue": "lighter",
+   "markets": [
+    "CC"
+   ],
+   "size_usd": 14,
+   "params": {
+    "half_width_ticks": 8
+   },
+   "why": "2026-11-03 market screen (research/preregistered/2026-11-03_mm_market_screen.md)"
+  },
+  {
+   "id": "ms1103_l_crv_frozen",
+   "venue": "lighter",
+   "markets": [
+    "CRV"
+   ],
+   "size_usd": 14,
+   "why": "2026-11-03 market screen (research/preregistered/2026-11-03_mm_market_screen.md)"
+  },
+  {
+   "id": "ms1103_l_crv_w8",
+   "venue": "lighter",
+   "markets": [
+    "CRV"
+   ],
+   "size_usd": 14,
+   "params": {
+    "half_width_ticks": 8
+   },
+   "why": "2026-11-03 market screen (research/preregistered/2026-11-03_mm_market_screen.md)"
+  },
+  {
+   "id": "ms1103_l_dot_frozen",
+   "venue": "lighter",
+   "markets": [
+    "DOT"
+   ],
+   "size_usd": 14,
+   "why": "2026-11-03 market screen (research/preregistered/2026-11-03_mm_market_screen.md)"
+  },
+  {
+   "id": "ms1103_l_dot_w8",
+   "venue": "lighter",
+   "markets": [
+    "DOT"
+   ],
+   "size_usd": 14,
+   "params": {
+    "half_width_ticks": 8
+   },
+   "why": "2026-11-03 market screen (research/preregistered/2026-11-03_mm_market_screen.md)"
+  },
+  {
+   "id": "ms1103_l_eigen_frozen",
+   "venue": "lighter",
+   "markets": [
+    "EIGEN"
+   ],
+   "size_usd": 14,
+   "why": "2026-11-03 market screen (research/preregistered/2026-11-03_mm_market_screen.md)"
+  },
+  {
+   "id": "ms1103_l_eigen_w8",
+   "venue": "lighter",
+   "markets": [
+    "EIGEN"
+   ],
+   "size_usd": 14,
+   "params": {
+    "half_width_ticks": 8
+   },
+   "why": "2026-11-03 market screen (research/preregistered/2026-11-03_mm_market_screen.md)"
+  },
+  {
+   "id": "ms1103_l_ethfi_frozen",
+   "venue": "lighter",
+   "markets": [
+    "ETHFI"
+   ],
+   "size_usd": 14,
+   "why": "2026-11-03 market screen (research/preregistered/2026-11-03_mm_market_screen.md)"
+  },
+  {
+   "id": "ms1103_l_ethfi_w8",
+   "venue": "lighter",
+   "markets": [
+    "ETHFI"
+   ],
+   "size_usd": 14,
+   "params": {
+    "half_width_ticks": 8
+   },
+   "why": "2026-11-03 market screen (research/preregistered/2026-11-03_mm_market_screen.md)"
+  },
+  {
+   "id": "ms1103_l_fil_frozen",
+   "venue": "lighter",
+   "markets": [
+    "FIL"
+   ],
+   "size_usd": 14,
+   "why": "2026-11-03 market screen (research/preregistered/2026-11-03_mm_market_screen.md)"
+  },
+  {
+   "id": "ms1103_l_fil_w8",
+   "venue": "lighter",
+   "markets": [
+    "FIL"
+   ],
+   "size_usd": 14,
+   "params": {
+    "half_width_ticks": 8
+   },
+   "why": "2026-11-03 market screen (research/preregistered/2026-11-03_mm_market_screen.md)"
+  },
+  {
+   "id": "ms1103_l_gmx_frozen",
+   "venue": "lighter",
+   "markets": [
+    "GMX"
+   ],
+   "size_usd": 14,
+   "why": "2026-11-03 market screen (research/preregistered/2026-11-03_mm_market_screen.md)"
+  },
+  {
+   "id": "ms1103_l_gmx_w8",
+   "venue": "lighter",
+   "markets": [
+    "GMX"
+   ],
+   "size_usd": 14,
+   "params": {
+    "half_width_ticks": 8
+   },
+   "why": "2026-11-03 market screen (research/preregistered/2026-11-03_mm_market_screen.md)"
+  },
+  {
+   "id": "ms1103_l_ondo_frozen",
+   "venue": "lighter",
+   "markets": [
+    "ONDO"
+   ],
+   "size_usd": 14,
+   "why": "2026-11-03 market screen (research/preregistered/2026-11-03_mm_market_screen.md)"
+  },
+  {
+   "id": "ms1103_l_ondo_w8",
+   "venue": "lighter",
+   "markets": [
+    "ONDO"
+   ],
+   "size_usd": 14,
+   "params": {
+    "half_width_ticks": 8
+   },
+   "why": "2026-11-03 market screen (research/preregistered/2026-11-03_mm_market_screen.md)"
+  }
+ ]
+}

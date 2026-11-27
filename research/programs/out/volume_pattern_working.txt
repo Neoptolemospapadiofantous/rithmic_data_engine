@@ -1,0 +1,103 @@
+volume_pattern_working.py — research/preregistered/2026-11-20_volume_pattern_working.md. Read-only. → out/volume_pattern_working.txt
+net after $5, in % of ATR14 (points in brackets) · 2010-19 | 2020-24 | 2025-26 · PATTERN = quiet 20 minutes then a loud trigger bar, both clock-adjusted
+
+arm F flags (1m, gap side) (NQ) — 3068 trades, 2606 readable (85 %), pattern on 0 % = 1 a year
+    all readable                  +2.45 [ +1.43] n 1495 |  +2.00 [ +4.76] n  912 |  +1.77 [ +7.92] n  199
+    PATTERN                       -1.39 [ +0.18] n    7 | +41.00 [+120.12] n    2 |   +nan [  +nan] n    0
+      the rest                    +2.47 [ +1.43] n 1488 |  +1.92 [ +4.50] n  910 |  +1.77 [ +7.92] n  199
+    quiet only (any trigger)      +1.30 [ +0.63] n  254 |  +4.57 [+10.89] n   94 |  +1.15 [ +1.36] n   21
+    loud only (any window)        +2.42 [ +0.70] n   81 | +17.63 [+33.31] n   21 |  +8.42 [+52.75] n    4
+    pattern, not clock-adjusted  +21.93 [+14.54] n    6 | +11.84 [+39.50] n    3 |   +nan [  +nan] n    0
+    2020-26 pattern +41.00 vs rest +1.89, t +0.00 · rest still positive in both halves: yes   FAIL
+
+10:00 momentum (NQ) — 580 trades, 579 readable (100 %), pattern on 2 % = 1 a year
+    all readable                  +3.19 [ +2.20] n  318 |  +8.69 [+19.33] n  181 |  +4.17 [+15.74] n   80
+    PATTERN                       +0.77 [ +0.11] n    8 | +50.84 [+160.56] n    1 |  +7.42 [+23.22] n    1
+      the rest                    +3.25 [ +2.25] n  310 |  +8.45 [+18.55] n  180 |  +4.12 [+15.64] n   79
+    quiet only (any trigger)      +5.21 [ +3.49] n   71 | +11.55 [+29.27] n   22 |  +0.42 [ +4.84] n    6
+    loud only (any window)        +1.19 [ +0.34] n   49 | +13.79 [+29.74] n   18 |  +1.78 [ +6.68] n    8
+    pattern, not clock-adjusted  +17.21 [ +4.21] n    4 |   +nan [  +nan] n    0 |   +nan [  +nan] n    0
+    2020-26 pattern +29.13 vs rest +7.13, t +0.00 · rest still positive in both halves: yes   FAIL
+
+strong-open cascade (NQ) — 2940 trades, 2909 readable (99 %), pattern on 2 % = 3 a year
+    all readable                  +2.70 [ +1.47] n 1740 |  +6.21 [+13.19] n  935 |  +4.61 [+13.37] n  234
+    PATTERN                       -3.81 [ -2.51] n   38 |  -1.20 [ -7.47] n    8 | -25.12 [-54.19] n    1
+      the rest                    +2.84 [ +1.56] n 1702 |  +6.27 [+13.37] n  927 |  +4.74 [+13.65] n  233
+    quiet only (any trigger)      +4.07 [ +1.44] n  359 |  +9.62 [+22.27] n  108 |  -7.60 [-22.19] n   30
+    loud only (any window)        -1.90 [ -0.62] n  282 |  +2.64 [ +8.41] n  108 | +14.99 [+37.87] n   32
+    pattern, not clock-adjusted   -1.57 [ -1.24] n   46 | +13.47 [+24.84] n   17 |  -1.78 [ +1.87] n    2
+    2020-26 pattern -3.86 vs rest +5.96, t -0.89 · rest still positive in both halves: yes   FAIL
+
+cascade + noon (NQ) — 3793 trades, 3667 readable (97 %), pattern on 2 % = 4 a year
+    all readable                  +2.43 [ +1.17] n 2153 |  +5.23 [+11.23] n 1218 |  +4.29 [+13.08] n  296
+    PATTERN                       +1.33 [ -0.31] n   59 |  -8.99 [-15.22] n    9 | -26.16 [-55.88] n    2
+      the rest                    +2.46 [ +1.21] n 2094 |  +5.33 [+11.43] n 1209 |  +4.50 [+13.55] n  294
+    quiet only (any trigger)      +3.59 [ +1.10] n  478 |  +0.76 [ +3.43] n  175 |  -6.99 [-22.72] n   49
+    loud only (any window)        -1.31 [ +0.02] n  357 |  +0.55 [ +4.03] n  135 | +15.26 [+38.29] n   37
+    pattern, not clock-adjusted   -1.68 [ -0.35] n   73 |  +4.86 [ +8.86] n   17 |  +7.17 [+20.50] n    2
+    2020-26 pattern -12.11 vs rest +5.17, t -2.02 · rest still positive in both halves: yes   FAIL
+
+strong open (NQ) — 1550 trades, 1535 readable (99 %), pattern on 1 % = 1 a year
+    all readable                  +2.90 [ +1.39] n  916 |  +7.26 [+15.06] n  490 |  +4.43 [+10.55] n  129
+    PATTERN                       +0.91 [ -1.59] n   13 | -25.14 [-44.42] n    3 | -25.12 [-54.19] n    1
+      the rest                    +2.93 [ +1.43] n  903 |  +7.46 [+15.42] n  487 |  +4.66 [+11.06] n  128
+    quiet only (any trigger)      +6.17 [ +1.80] n  149 |  +1.86 [ +9.39] n   44 | -12.87 [-39.14] n   16
+    loud only (any window)        -3.33 [ -1.07] n  142 |  -4.31 [ -9.19] n   53 | +19.11 [+54.80] n   17
+    pattern, not clock-adjusted  -10.82 [ -5.13] n   21 | +14.89 [+16.29] n    5 |  -1.78 [ +1.87] n    2
+    2020-26 pattern -25.14 vs rest +6.88, t -19.16 · rest still positive in both halves: yes   FAIL
+
+gap or retest (NQ) — 1710 trades, 1687 readable (99 %), pattern on 3 % = 3 a year
+    all readable                  +3.90 [ +2.42] n 1009 |  +8.41 [+18.50] n  543 |  +2.01 [ +7.90] n  135
+    PATTERN                       -1.36 [ -2.99] n   37 |  -0.70 [ -3.53] n   10 |  -6.02 [-14.00] n    4
+      the rest                    +4.10 [ +2.63] n  972 |  +8.58 [+18.91] n  533 |  +2.26 [ +8.57] n  131
+    quiet only (any trigger)      -1.18 [ -1.52] n  115 | +10.33 [+27.19] n   40 | -12.37 [-30.38] n   11
+    loud only (any window)        +1.31 [ +0.61] n  358 |  +6.35 [+17.23] n  134 |  -2.01 [ -5.37] n   24
+    pattern, not clock-adjusted   -2.18 [ -3.21] n   45 |  +0.35 [ -3.29] n   18 |  -6.44 [ -5.51] n    5
+    2020-26 pattern -2.22 vs rest +7.33, t -0.82 · rest still positive in both halves: yes   FAIL
+
+gap breakout (NQ) — 1838 trades, 1211 readable (66 %), pattern on 3 % = 2 a year
+    all readable                  +1.02 [ +0.94] n  714 |  +5.97 [+13.87] n  394 |  +0.91 [ +4.31] n  103
+    PATTERN                       -5.37 [ -4.72] n   21 |  -5.16 [-27.31] n    7 | -18.85 [-68.08] n    3
+      the rest                    +1.22 [ +1.11] n  693 |  +6.18 [+14.61] n  387 |  +1.50 [ +6.49] n  100
+    quiet only (any trigger)      -7.20 [ -4.99] n   68 |  +8.21 [+21.48] n   29 |  +7.97 [+20.28] n    8
+    loud only (any window)        +0.97 [ +1.81] n  268 |  +5.31 [+12.85] n  114 |  -1.19 [ -1.91] n   23
+    pattern, not clock-adjusted  -13.69 [ -6.45] n   27 | +16.01 [+26.63] n   12 | -16.17 [-43.95] n    4
+    2020-26 pattern -9.27 vs rest +5.22, t -1.02 · rest still positive in both halves: yes   FAIL
+
+ORB best-of (bdh_opt) (NQ) — 1409 trades, 1401 readable (99 %), pattern on 3 % = 2 a year
+    all readable                  +2.82 [ +1.79] n  833 |  +6.20 [+13.66] n  453 |  +3.30 [+13.08] n  115
+    PATTERN                       +0.76 [ -0.96] n   28 |  +7.57 [+15.39] n    9 |  -6.69 [-18.69] n    4
+      the rest                    +2.90 [ +1.88] n  805 |  +6.17 [+13.62] n  444 |  +3.66 [+14.22] n  111
+    quiet only (any trigger)      -2.71 [ -1.76] n   96 | +14.96 [+39.00] n   33 | -11.55 [-28.25] n   10
+    loud only (any window)        -0.34 [ -0.07] n  272 |  +4.17 [+13.29] n  102 | -11.83 [-34.83] n   16
+    pattern, not clock-adjusted   +2.36 [ -1.44] n   38 |  -8.03 [-16.38] n   15 | -10.38 [-17.90] n    5
+    2020-26 pattern +3.18 vs rest +5.67, t -0.18 · rest still positive in both halves: yes   FAIL
+
+5m flag, trend day (NQ) — 711 trades, 670 readable (94 %), pattern on 4 % = 2 a year
+    all readable                  +5.64 [ +3.47] n  353 |  +6.43 [+13.83] n  263 |  +0.92 [ +9.05] n   54
+    PATTERN                       +4.88 [ +1.36] n   23 |  +2.28 [ +9.30] n    5 |   +nan [  +nan] n    0
+      the rest                    +5.69 [ +3.62] n  330 |  +6.51 [+13.92] n  258 |  +0.92 [ +9.05] n   54
+    quiet only (any trigger)      +7.06 [ +3.56] n   42 |  -3.14 [ -6.29] n   15 |  +8.48 [+20.00] n    1
+    loud only (any window)        +2.68 [ +1.00] n  164 |  +3.68 [ +6.27] n   90 |  -1.65 [ -2.98] n   17
+    pattern, not clock-adjusted   -0.19 [ -1.58] n   21 |  +6.52 [+24.73] n    7 |   +nan [  +nan] n    0
+    2020-26 pattern +2.28 vs rest +5.54, t -0.18 · rest still positive in both halves: yes   FAIL
+
+ES cascade (ES) — 2781 trades, 2762 readable (99 %), pattern on 2 % = 3 a year
+    all readable                  +1.36 [ +0.26] n 1684 |  +4.60 [ +2.28] n  863 |  +7.61 [ +4.22] n  215
+    PATTERN                      +17.41 [ +2.14] n   33 | -27.89 [-15.11] n    5 | +10.00 [ +5.85] n    5
+      the rest                    +1.03 [ +0.22] n 1651 |  +4.79 [ +2.38] n  858 |  +7.55 [ +4.19] n  210
+    quiet only (any trigger)      +5.29 [ +0.87] n  347 |  +5.98 [ +2.51] n  118 |  +5.38 [ +3.62] n   32
+    loud only (any window)        +4.68 [ +1.01] n  294 |  +6.02 [ +2.98] n  111 |  +9.56 [ +4.00] n   30
+    pattern, not clock-adjusted   +7.81 [ +1.39] n   48 |  -1.37 [ -0.95] n   19 |  +3.41 [ +2.12] n    7
+    2020-26 pattern -8.94 vs rest +5.34, t -1.18 · rest still positive in both halves: yes   FAIL
+
+ES gap or retest (ES) — 1841 trades, 1830 readable (99 %), pattern on 3 % = 3 a year
+    all readable                  +0.52 [ +0.16] n 1108 |  +6.66 [ +3.46] n  594 |  +0.08 [ +1.11] n  128
+    PATTERN                       +4.89 [ -0.32] n   45 | +24.61 [ +9.95] n    9 |   +nan [  +nan] n    0
+      the rest                    +0.34 [ +0.18] n 1063 |  +6.38 [ +3.36] n  585 |  +0.08 [ +1.11] n  128
+    quiet only (any trigger)      +1.50 [ -0.36] n  125 | +11.41 [ +5.55] n   45 |  +1.46 [ +2.96] n   15
+    loud only (any window)        -3.17 [ -0.86] n  415 |  +9.57 [ +4.96] n  152 |  +0.33 [ +0.98] n   17
+    pattern, not clock-adjusted   +7.70 [ +0.86] n   49 |  +6.86 [ +2.31] n   13 | -35.16 [-21.69] n    1
+    2020-26 pattern +24.61 vs rest +5.25, t +1.43 · rest still positive in both halves: yes   FAIL
+
+0 of 11 strategies pass (≈ 0.3 expected by chance)

@@ -1,0 +1,77 @@
+/home/theone/Desktop/rithmic_engine/research/programs/session_behaviour.py:48: FutureWarning: DataFrameGroupBy.apply operated on the grouping columns. This behavior is deprecated, and in a future version of pandas the grouping columns will be excluded from the operation. Either pass `include_groups=False` to exclude the groupings or explicitly select the grouping columns after groupby to silence this warning.
+  E = ses[(ses.yr >= a) & (ses.yr <= b)]; tot = (E.v / E.n).mean() * 0 + E.groupby('s').apply(lambda x: (x.v / x.n).mean()).sum(); tot_vpm[en] = tot
+/home/theone/miniconda3/lib/python3.13/site-packages/numpy/lib/_nanfunctions_impl.py:1215: RuntimeWarning: Mean of empty slice
+  return np.nanmean(a, axis, out=out, keepdims=keepdims)
+/home/theone/miniconda3/lib/python3.13/site-packages/numpy/lib/_nanfunctions_impl.py:1215: RuntimeWarning: Mean of empty slice
+  return np.nanmean(a, axis, out=out, keepdims=keepdims)
+/home/theone/Desktop/rithmic_engine/research/programs/session_behaviour.py:48: FutureWarning: DataFrameGroupBy.apply operated on the grouping columns. This behavior is deprecated, and in a future version of pandas the grouping columns will be excluded from the operation. Either pass `include_groups=False` to exclude the groupings or explicitly select the grouping columns after groupby to silence this warning.
+  E = ses[(ses.yr >= a) & (ses.yr <= b)]; tot = (E.v / E.n).mean() * 0 + E.groupby('s').apply(lambda x: (x.v / x.n).mean()).sum(); tot_vpm[en] = tot
+/home/theone/miniconda3/lib/python3.13/site-packages/numpy/lib/_nanfunctions_impl.py:1215: RuntimeWarning: Mean of empty slice
+  return np.nanmean(a, axis, out=out, keepdims=keepdims)
+/home/theone/Desktop/rithmic_engine/research/programs/session_behaviour.py:48: FutureWarning: DataFrameGroupBy.apply operated on the grouping columns. This behavior is deprecated, and in a future version of pandas the grouping columns will be excluded from the operation. Either pass `include_groups=False` to exclude the groupings or explicitly select the grouping columns after groupby to silence this warning.
+  E = ses[(ses.yr >= a) & (ses.yr <= b)]; tot = (E.v / E.n).mean() * 0 + E.groupby('s').apply(lambda x: (x.v / x.n).mean()).sum(); tot_vpm[en] = tot
+/home/theone/miniconda3/lib/python3.13/site-packages/numpy/lib/_nanfunctions_impl.py:1215: RuntimeWarning: Mean of empty slice
+  return np.nanmean(a, axis, out=out, keepdims=keepdims)
+NQ sessions, 1m cache 2010-07 → 2026-10; bps = basis points of price; ET times
+
+session                era       days range bps  bps/hr vol/min %   eff   VR5  VR30 h1→h2 same h2 w/ h1 bps 15m rng pts cost/15m
+globex_open 18-20      2010-17   1857      15.5     7.8       0.5  0.42  0.77  0.64      42.5%        -0.47         2.0     0.93
+asia 20-03             2010-17   1894      30.0     4.3       0.5  0.45  0.75  0.70      45.9%        -0.06         2.0     0.93
+london 03-08           2010-17   1901      41.7     8.3       1.5  0.44  0.84  0.75      45.2%        -0.92         2.9     0.65
+ny_pre 08-09:30        2010-17   1901      26.9    17.9       4.3  0.44  0.82  0.54      45.2%        -0.53         3.5     0.53
+ny_open 09:30-10       2010-17   1868      44.6    89.3      38.0  0.47  0.87   nan      47.4%        -1.16        10.9     0.17
+ny_morning 10-11:30    2010-17   1868      55.4    36.9      21.6  0.47  0.91  0.66      50.0%        +0.53         7.1     0.26
+ny_lunch 11:30-14      2010-17   1854      47.4    19.0      11.5  0.45  0.90  0.74      46.2%        -0.47         4.9     0.38
+ny_pm 14-16            2010-17   1817      44.9    22.5      15.4  0.44  0.91  0.68      47.7%        +0.43         5.4     0.35
+post 16-17             2010-17   1698      17.9    17.9       6.7  0.46  0.85   nan      45.6%        +0.19         3.0     0.62
+
+globex_open 18-20      2018-22   1291      30.0    15.0       1.3  0.46  0.98  0.82      50.4%        -0.07         9.8     0.19
+asia 20-03             2018-22   1292      53.5     7.6       1.3  0.46  0.92  0.83      48.4%        -0.59         9.1     0.20
+london 03-08           2018-22   1292      58.9    11.8       2.4  0.43  0.93  0.86      44.8%        -2.09        12.5     0.15
+ny_pre 08-09:30        2018-22   1290      36.5    24.4       5.1  0.44  0.91  0.63      47.9%        -0.11        14.8     0.13
+ny_open 09:30-10       2018-22   1267      63.4   126.8      36.1  0.46  1.00   nan      50.5%        -0.69        46.0     0.04
+ny_morning 10-11:30    2018-22   1269      75.8    50.5      21.4  0.48  1.00  0.69      48.1%        +0.02        29.9     0.06
+ny_lunch 11:30-14      2018-22   1268      66.5    26.6      12.5  0.44  0.98  0.81      46.5%        -0.73        20.9     0.09
+ny_pm 14-16            2018-22   1227      66.2    33.1      15.1  0.47  0.98  0.74      50.3%        +0.25        23.1     0.08
+post 16-17             2018-22   1227      23.3    23.3       4.9  0.46  0.93  0.43      51.3%        +1.12        10.1     0.18
+
+globex_open 18-20      2023-26    850      24.2    12.1       1.3  0.47  1.00  0.71      52.8%        +1.17        13.5     0.14
+asia 20-03             2023-26    848      38.8     5.5       1.1  0.47  0.93  0.83      51.3%        +0.56        11.5     0.16
+london 03-08           2023-26    847      47.9     9.6       2.1  0.42  0.94  0.87      45.7%        -2.08        18.2     0.10
+ny_pre 08-09:30        2023-26    848      35.8    23.9       5.4  0.45  0.94  0.65      47.4%        -0.71        24.8     0.07
+ny_open 09:30-10       2023-26    834      53.3   106.7      35.7  0.50  0.96   nan      53.2%        +0.79        69.0     0.03
+ny_morning 10-11:30    2023-26    834      67.6    45.0      21.8  0.47  0.98  0.73      51.8%        +0.58        47.8     0.04
+ny_lunch 11:30-14      2023-26    834      59.6    23.9      13.0  0.45  0.95  0.80      51.4%        +2.16        32.5     0.06
+ny_pm 14-16            2023-26    803      51.7    25.9      15.1  0.44  0.95  0.70      48.8%        -0.99        31.8     0.06
+post 16-17             2023-26    803      17.8    17.8       4.6  0.43  1.00  0.47      47.8%        +0.32        14.0     0.13
+
+LEAD-LAG — does a session's move carry into the next one? (2010-26 / 2023-26)
+  globex_open 18-20      → asia 20-03             2010-26: same sign  47.2%  next move with prior  -0.16 bps (t -0.2, n 3995)
+  globex_open 18-20      → asia 20-03             2023-26: same sign  51.2%  next move with prior  +1.65 bps (t +1.4, n 848)
+  asia 20-03             → london 03-08           2010-26: same sign  48.8%  next move with prior  -0.50 bps (t -0.8, n 4033)
+  asia 20-03             → london 03-08           2023-26: same sign  48.1%  next move with prior  -0.83 bps (t -0.6, n 847)
+  london 03-08           → ny_pre 08-09:30        2010-26: same sign  49.9%  next move with prior  +0.35 bps (t +0.7, n 4038)
+  london 03-08           → ny_pre 08-09:30        2023-26: same sign  52.7%  next move with prior  +0.95 bps (t +0.9, n 847)
+  ny_pre 08-09:30        → ny_open 09:30-10       2010-26: same sign  48.8%  next move with prior  -1.09 bps (t -1.7, n 3968)
+  ny_pre 08-09:30        → ny_open 09:30-10       2023-26: same sign  49.5%  next move with prior  -0.16 bps (t -0.1, n 834)
+  ny_open 09:30-10       → ny_morning 10-11:30    2010-26: same sign  50.8%  next move with prior  +1.39 bps (t +1.7, n 3967)
+  ny_open 09:30-10       → ny_morning 10-11:30    2023-26: same sign  51.6%  next move with prior  +1.68 bps (t +1.0, n 833)
+  ny_morning 10-11:30    → ny_lunch 11:30-14      2010-26: same sign  50.8%  next move with prior  +0.72 bps (t +0.9, n 3956)
+  ny_morning 10-11:30    → ny_lunch 11:30-14      2023-26: same sign  51.8%  next move with prior  +0.18 bps (t +0.1, n 834)
+  ny_lunch 11:30-14      → ny_pm 14-16            2010-26: same sign  49.9%  next move with prior  +0.96 bps (t +1.1, n 3847)
+  ny_lunch 11:30-14      → ny_pm 14-16            2023-26: same sign  48.6%  next move with prior  -0.63 bps (t -0.4, n 803)
+  ny_pm 14-16            → post 16-17             2010-26: same sign  49.2%  next move with prior  -0.19 bps (t -0.5, n 3727)
+  ny_pm 14-16            → post 16-17             2023-26: same sign  48.9%  next move with prior  -0.46 bps (t -0.6, n 803)
+  OVERNIGHT 18-09:30 → NY 09:30-16 2010-26: same sign  50.0%  NY with overnight  +0.29 bps (t +0.2, n 3811)
+  OVERNIGHT 18-09:30 → NY 09:30-16 2023-26: same sign  46.4%  NY with overnight  -6.62 bps (t -1.8, n 802)
+
+DRIFT — mean session return, bps (t) 2010-26 / 2023-26
+  globex_open 18-20       +0.32 (t +0.8)    +0.15 (t +0.2)
+  asia 20-03              +2.67 (t +4.2)    +0.90 (t +0.8)
+  london 03-08            +1.02 (t +1.6)    +0.93 (t +0.7)
+  ny_pre 08-09:30         -0.06 (t -0.1)    +0.56 (t +0.5)
+  ny_open 09:30-10        +1.05 (t +1.6)    +0.77 (t +0.5)
+  ny_morning 10-11:30     +0.17 (t +0.2)    -0.39 (t -0.2)
+  ny_lunch 11:30-14       +0.81 (t +1.0)    +4.04 (t +2.1)
+  ny_pm 14-16             +0.73 (t +0.8)    -0.41 (t -0.2)
+  post 16-17              +1.05 (t +2.7)    +0.86 (t +1.0)

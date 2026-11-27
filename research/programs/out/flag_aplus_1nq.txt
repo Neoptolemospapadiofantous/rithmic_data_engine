@@ -1,0 +1,44 @@
+P1 ridge grade A       | 2019-22 A+ +0.714 (n 84) others +0.365 (n 290) | 2023-26 A+ -0.009 (n 55) others +0.413 (n 267)
+P2 best matrix cells   | 2019-22 A+ +0.633 (n 91) others +0.382 (n 283) | 2023-26 A+ +0.839 (n 93) others +0.139 (n 229)
+
+edge 50 % 2019-24
+  alone    every flag $130 risk   paid ≤3 mo   0%  ≤6 mo   5%  never  75%  median net $  -180
+  alone    every flag 1 NQ        paid ≤3 mo   0%  ≤6 mo   1%  never  99%  median net $  -361
+  alone    P1 A+ ridge 1 NQ       paid ≤3 mo   0%  ≤6 mo   0%  never 100%  median net $  -180
+  alone    P2 A+ cells 1 NQ       paid ≤3 mo   0%  ≤6 mo   0%  never 100%  median net $  -271
+  M·M·C·F  every flag $130 risk   paid ≤3 mo  29%  ≤6 mo  65%  never   6%  median net $  +361
+  M·M·C·F  every flag 1 NQ        paid ≤3 mo  29%  ≤6 mo  63%  never  13%  median net $  +185
+  M·M·C·F  P1 A+ ridge 1 NQ       paid ≤3 mo  29%  ≤6 mo  63%  never  13%  median net $  +188
+  M·M·C·F  P2 A+ cells 1 NQ       paid ≤3 mo  29%  ≤6 mo  63%  never  10%  median net $  +470
+
+edge 50 % 2025-26
+  alone    every flag $130 risk   paid ≤3 mo   0%  ≤6 mo   0%  never 100%  median net $   -90
+  alone    every flag 1 NQ        paid ≤3 mo   0%  ≤6 mo   0%  never 100%  median net $  -361
+  alone    P1 A+ ridge 1 NQ       paid ≤3 mo   0%  ≤6 mo   0%  never 100%  median net $   -90
+  alone    P2 A+ cells 1 NQ       paid ≤3 mo   0%  ≤6 mo   0%  never 100%  median net $  -180
+  M·M·C·F  every flag $130 risk   paid ≤3 mo  43%  ≤6 mo  73%  never  27%  median net $  +457
+  M·M·C·F  every flag 1 NQ        paid ≤3 mo  43%  ≤6 mo  73%  never  27%  median net $  +141
+  M·M·C·F  P1 A+ ridge 1 NQ       paid ≤3 mo  43%  ≤6 mo  73%  never  27%  median net $  +322
+  M·M·C·F  P2 A+ cells 1 NQ       paid ≤3 mo  43%  ≤6 mo  73%  never  27%  median net $  +231
+
+edge 0 % 2019-24
+  alone    every flag $130 risk   paid ≤3 mo   0%  ≤6 mo   0%  never  98%  median net $  -271
+  alone    every flag 1 NQ        paid ≤3 mo   0%  ≤6 mo   0%  never 100%  median net $  -361
+  alone    P1 A+ ridge 1 NQ       paid ≤3 mo   0%  ≤6 mo   0%  never 100%  median net $  -271
+  alone    P2 A+ cells 1 NQ       paid ≤3 mo   0%  ≤6 mo   0%  never 100%  median net $  -361
+  M·M·C·F  every flag $130 risk   paid ≤3 mo  17%  ≤6 mo  43%  never  27%  median net $  -530
+  M·M·C·F  every flag 1 NQ        paid ≤3 mo  17%  ≤6 mo  44%  never  37%  median net $  -876
+  M·M·C·F  P1 A+ ridge 1 NQ       paid ≤3 mo  17%  ≤6 mo  42%  never  39%  median net $  -882
+  M·M·C·F  P2 A+ cells 1 NQ       paid ≤3 mo  17%  ≤6 mo  43%  never  38%  median net $  -766
+
+edge 0 % 2025-26
+  alone    every flag $130 risk   paid ≤3 mo   0%  ≤6 mo   0%  never 100%  median net $  -180
+  alone    every flag 1 NQ        paid ≤3 mo   0%  ≤6 mo   0%  never 100%  median net $  -361
+  alone    P1 A+ ridge 1 NQ       paid ≤3 mo   0%  ≤6 mo   0%  never 100%  median net $   -90
+  alone    P2 A+ cells 1 NQ       paid ≤3 mo   0%  ≤6 mo   0%  never 100%  median net $  -180
+  M·M·C·F  every flag $130 risk   paid ≤3 mo  27%  ≤6 mo  50%  never  50%  median net $  -937
+  M·M·C·F  every flag 1 NQ        paid ≤3 mo  27%  ≤6 mo  50%  never  50%  median net $ -1117
+  M·M·C·F  P1 A+ ridge 1 NQ       paid ≤3 mo  27%  ≤6 mo  50%  never  50%  median net $  -891
+  M·M·C·F  P2 A+ cells 1 NQ       paid ≤3 mo  27%  ≤6 mo  50%  never  50%  median net $ -1072
+
+A+ trades per year 2019-26: P1 18, P2 24, every flag 89

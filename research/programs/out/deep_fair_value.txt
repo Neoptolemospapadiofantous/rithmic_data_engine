@@ -1,0 +1,80 @@
+deep_fair_value.py — 2026-11-20, research/preregistered/2026-11-20_deep_fair_value.md. Read-only. Output out/deep_fair_value.txt.
+net R per trade at 0.25 pt; exit = half at +1R, rest stop to entry, flat at session end; one trade per session
+
+RTH  · profile prior RTH · return to edge: FAIL
+    2010-19 -0.033 (n 1322, 139/yr, win 50 %)   2020-24 -0.038 (n 731, 146/yr, win 49 %)   2025-26 -0.031 (n 247, 134/yr, win 50 %)   t 2020-26 -0.97
+    control (no acceptance) 2010-19 -0.045 (n 1580)   2020-26 +0.005 (n 1173)   |   short -0.042 (n 1001)   long -0.028 (n 1299)
+RTH  · profile prior RTH · return to POC: FAIL
+    2010-19 -0.049 (n 768, 81/yr, win 49 %)   2020-24 -0.028 (n 422, 84/yr, win 49 %)   2025-26 +0.124 (n 149, 81/yr, win 54 %)   t 2020-26 +0.23
+    control (no acceptance) 2010-19 -0.053 (n 973)   2020-26 +0.016 (n 745)   |   short +0.002 (n 548)   long -0.040 (n 791)
+RTH  · profile developing · return to edge: FAIL
+    2010-19 -0.072 (n 1599, 168/yr, win 49 %)   2020-24 +0.092 (n 908, 182/yr, win 54 %)   2025-26 -0.081 (n 320, 173/yr, win 50 %)   t 2020-26 +1.41
+    control (no acceptance) 2010-19 +0.002 (n 2029)   2020-26 +0.047 (n 1496)   |   short -0.061 (n 1302)   long +0.014 (n 1525)
+RTH  · profile developing · return to POC: FAIL
+    2010-19 -0.149 (n 1092, 115/yr, win 45 %)   2020-24 -0.043 (n 594, 119/yr, win 48 %)   2025-26 -0.126 (n 217, 117/yr, win 46 %)   t 2020-26 -1.68
+    control (no acceptance) 2010-19 -0.124 (n 1476)   2020-26 +0.007 (n 1087)   |   short -0.111 (n 885)   long -0.115 (n 1018)
+ASIA · profile prior RTH · return to edge: FAIL
+    2010-19 -0.071 (n 853, 90/yr, win 50 %)   2020-24 +0.038 (n 490, 98/yr, win 53 %)   2025-26 -0.090 (n 216, 117/yr, win 47 %)   t 2020-26 -0.03
+    control (no acceptance) 2010-19 -0.124 (n 1101)   2020-26 +0.049 (n 905)   |   short -0.121 (n 690)   long +0.025 (n 869)
+ASIA · profile prior RTH · return to POC: FAIL
+    2010-19 -0.115 (n 217, 23/yr, win 54 %)   2020-24 -0.083 (n 135, 27/yr, win 47 %)   2025-26 -0.251 (n 79, 43/yr, win 41 %)   t 2020-26 -1.91
+    control (no acceptance) 2010-19 -0.012 (n 312)   2020-26 -0.131 (n 305)   |   short -0.156 (n 180)   long -0.111 (n 251)
+ASIA · profile developing · return to edge: FAIL
+    2010-19 -0.133 (n 1777, 187/yr, win 49 %)   2020-24 -0.050 (n 1012, 202/yr, win 49 %)   2025-26 +0.082 (n 380, 205/yr, win 52 %)   t 2020-26 -0.41
+    control (no acceptance) 2010-19 -0.094 (n 2159)   2020-26 -0.001 (n 1680)   |   short -0.109 (n 1617)   long -0.051 (n 1552)
+ASIA · profile developing · return to POC: FAIL
+    2010-19 -0.104 (n 1420, 149/yr, win 50 %)   2020-24 -0.069 (n 794, 159/yr, win 49 %)   2025-26 +0.052 (n 307, 166/yr, win 51 %)   t 2020-26 -1.00
+    control (no acceptance) 2010-19 -0.090 (n 1833)   2020-26 -0.001 (n 1415)   |   short -0.089 (n 1309)   long -0.058 (n 1212)
+
+0 of 8 cells pass
+
+ROUND 2 — WITH CONTEXT (RTH; read at the close before the fill; twin = market entry when acceptance completes, same read)
+prior RTH · return to edge · GAP: FAIL
+    2010-19 -0.004 (n 986, 104/yr, win 51 %)   2020-24 +0.011 (n 539, 108/yr, win 51 %)   2025-26 -0.030 (n 198, 107/yr, win 48 %)   t 2020-26 -0.01   |   twin 2010-19 +0.065 (n 1724)  2020-26 +0.062 (n 1289, t +1.71)
+prior RTH · return to edge · PATH: FAIL
+    2010-19 +0.011 (n 537, 57/yr, win 50 %)   2020-24 +0.072 (n 300, 60/yr, win 51 %)   2025-26 -0.017 (n 92, 50/yr, win 51 %)   t 2020-26 +0.82   |   twin 2010-19 +0.027 (n 1378)  2020-26 +0.053 (n 1006, t +1.31)
+prior RTH · return to edge · VWAP: FAIL
+    2010-19 +0.007 (n 791, 83/yr, win 50 %)   2020-24 +0.005 (n 446, 89/yr, win 50 %)   2025-26 -0.082 (n 140, 76/yr, win 46 %)   t 2020-26 -0.32   |   twin 2010-19 +0.014 (n 1689)  2020-26 +0.030 (n 1265, t +0.83)
+prior RTH · return to edge · ALL: PASS
+    2010-19 +0.156 (n 166, 17/yr, win 56 %)   2020-24 +0.348 (n 95, 19/yr, win 60 %)   2025-26 +0.087 (n 24, 13/yr, win 54 %)   t 2020-26 +2.46   |   twin 2010-19 +0.103 (n 814)  2020-26 +0.162 (n 596, t +2.88)
+prior RTH · return to POC · GAP: FAIL
+    2010-19 -0.043 (n 573, 60/yr, win 49 %)   2020-24 -0.010 (n 308, 62/yr, win 49 %)   2025-26 +0.053 (n 119, 64/yr, win 52 %)   t 2020-26 +0.13   |   twin 2010-19 +0.065 (n 1724)  2020-26 +0.062 (n 1289, t +1.71)
+prior RTH · return to POC · PATH: FAIL
+    2010-19 -0.087 (n 132, 14/yr, win 50 %)   2020-24 -0.173 (n 69, 14/yr, win 45 %)   2025-26 -0.133 (n 27, 15/yr, win 48 %)   t 2020-26 -1.57   |   twin 2010-19 +0.027 (n 1378)  2020-26 +0.053 (n 1006, t +1.31)
+prior RTH · return to POC · VWAP: FAIL
+    2010-19 -0.040 (n 194, 20/yr, win 53 %)   2020-24 -0.142 (n 110, 22/yr, win 44 %)   2025-26 -0.012 (n 38, 21/yr, win 45 %)   t 2020-26 -1.11   |   twin 2010-19 +0.014 (n 1689)  2020-26 +0.030 (n 1265, t +0.83)
+prior RTH · return to POC · ALL: FAIL
+    2010-19 +0.384 (n 10, 1/yr, win 60 %)   2020-24 -0.260 (n 6, 1/yr, win 50 %)   2025-26 -1.006 (n 1, 1/yr, win 0 %)   t 2020-26 -1.21   |   twin 2010-19 +0.103 (n 814)  2020-26 +0.162 (n 596, t +2.88)
+developing · return to edge · GAP: FAIL
+    2010-19 -0.054 (n 1006, 106/yr, win 50 %)   2020-24 +0.184 (n 580, 116/yr, win 56 %)   2025-26 -0.134 (n 205, 111/yr, win 47 %)   t 2020-26 +2.33   |   twin 2010-19 +0.083 (n 1473)  2020-26 +0.058 (n 1085, t +1.63)
+developing · return to edge · PATH: FAIL
+    2010-19 -0.045 (n 979, 103/yr, win 50 %)   2020-24 +0.104 (n 547, 109/yr, win 55 %)   2025-26 -0.132 (n 202, 109/yr, win 47 %)   t 2020-26 +0.96   |   twin 2010-19 +0.072 (n 1766)  2020-26 +0.071 (n 1315, t +2.14)
+developing · return to edge · VWAP: FAIL
+    2010-19 -0.046 (n 1502, 158/yr, win 50 %)   2020-24 +0.091 (n 845, 169/yr, win 54 %)   2025-26 -0.080 (n 306, 165/yr, win 49 %)   t 2020-26 +1.33   |   twin 2010-19 +0.038 (n 2254)  2020-26 +0.055 (n 1658, t +1.88)
+developing · return to edge · ALL: FAIL
+    2010-19 -0.015 (n 437, 46/yr, win 52 %)   2020-24 +0.235 (n 254, 51/yr, win 57 %)   2025-26 -0.158 (n 95, 51/yr, win 46 %)   t 2020-26 +1.95   |   twin 2010-19 +0.187 (n 897)  2020-26 +0.100 (n 678, t +2.20)
+developing · return to POC · GAP: FAIL
+    2010-19 -0.152 (n 627, 66/yr, win 45 %)   2020-24 +0.089 (n 358, 72/yr, win 52 %)   2025-26 -0.210 (n 135, 73/yr, win 43 %)   t 2020-26 +0.13   |   twin 2010-19 +0.083 (n 1473)  2020-26 +0.058 (n 1085, t +1.63)
+developing · return to POC · PATH: FAIL
+    2010-19 -0.136 (n 378, 40/yr, win 46 %)   2020-24 -0.067 (n 206, 41/yr, win 46 %)   2025-26 -0.002 (n 84, 45/yr, win 49 %)   t 2020-26 -0.72   |   twin 2010-19 +0.072 (n 1766)  2020-26 +0.071 (n 1315, t +2.14)
+developing · return to POC · VWAP: FAIL
+    2010-19 -0.107 (n 555, 58/yr, win 48 %)   2020-24 +0.006 (n 311, 62/yr, win 50 %)   2025-26 -0.064 (n 107, 58/yr, win 46 %)   t 2020-26 -0.20   |   twin 2010-19 +0.038 (n 2254)  2020-26 +0.055 (n 1658, t +1.88)
+developing · return to POC · ALL: FAIL
+    2010-19 -0.143 (n 139, 15/yr, win 47 %)   2020-24 +0.009 (n 82, 16/yr, win 48 %)   2025-26 -0.119 (n 24, 13/yr, win 46 %)   t 2020-26 -0.18   |   twin 2010-19 +0.187 (n 897)  2020-26 +0.100 (n 678, t +2.20)
+
+1 of 16 context cells pass
+
+ROUND 3 — THE CONTEXT TWIN vs THE 10:00 MOMENTUM TRADE
+10:00 trade on this cache: 2010-19 +0.206 (n 318, 33/yr, win 59 %)   2020-24 +0.579 (n 182, 36/yr, win 68 %)   2025-26 +0.278 (n 80, 43/yr, win 61 %)   t 2020-26 +5.29   R/yr +6.9 / +21.1 / +12.0
+twin, prior RTH profile, all three reads: 2010-19 +0.103 (n 814, 86/yr, win 52 %)   2020-24 +0.218 (n 430, 86/yr, win 55 %)   2025-26 +0.015 (n 166, 90/yr, win 50 %)   median entry 9:45
+    A signal day, same side, entry before 10:00: 2010-19 +1.036 (n 130, 14/yr, win 87 %)   2020-24 +1.321 (n 86, 17/yr, win 87 %)   2025-26 +1.108 (n 30, 16/yr, win 87 %)   t 2020-26 +8.53
+    B signal day, same side, entry 10:00 or later: 2010-19 +0.197 (n 13, 1/yr, win 62 %)   2020-24 +0.376 (n 11, 2/yr, win 73 %)   2025-26 +0.654 (n 8, 4/yr, win 75 %)   t 2020-26 +1.95
+    C signal day, opposite side: 2010-19 -1.051 (n 3, 0/yr, win 0 %)   2020-24 +1.496 (n 3, 1/yr, win 100 %)   2025-26 +nan (n 0, 0/yr, win nan %)   t 2020-26 +2.94
+    D no 10:00 signal: 2010-19 -0.075 (n 668, 70/yr, win 45 %)   2020-24 -0.087 (n 330, 66/yr, win 45 %)   2025-26 -0.281 (n 128, 69/yr, win 40 %)   t 2020-26 -2.62   → not a new trade (FAIL)
+    book 10:00 + class D, R/yr: +1.6 / +15.4 / -7.4   (10:00 alone +6.9 / +21.1 / +12.0)
+twin, developing profile, all three reads: 2010-19 +0.187 (n 897, 94/yr, win 57 %)   2020-24 +0.112 (n 486, 97/yr, win 55 %)   2025-26 +0.071 (n 192, 104/yr, win 54 %)   median entry 10:58
+    A signal day, same side, entry before 10:00: 2010-19 +nan (n 0, 0/yr, win nan %)   2020-24 +nan (n 0, 0/yr, win nan %)   2025-26 +nan (n 0, 0/yr, win nan %)   t 2020-26 +0.00
+    B signal day, same side, entry 10:00 or later: 2010-19 +0.126 (n 112, 12/yr, win 54 %)   2020-24 +0.296 (n 75, 15/yr, win 64 %)   2025-26 +0.444 (n 29, 16/yr, win 62 %)   t 2020-26 +2.67
+    C signal day, opposite side: 2010-19 -1.051 (n 3, 0/yr, win 0 %)   2020-24 +0.495 (n 1, 0/yr, win 100 %)   2025-26 -1.006 (n 1, 1/yr, win 0 %)   t 2020-26 +0.00
+    D no 10:00 signal: 2010-19 +0.201 (n 782, 82/yr, win 57 %)   2020-24 +0.078 (n 410, 82/yr, win 53 %)   2025-26 +0.010 (n 162, 88/yr, win 53 %)   t 2020-26 +1.20   → not a new trade (FAIL)
+    book 10:00 + class D, R/yr: +23.4 / +27.4 / +12.9   (10:00 alone +6.9 / +21.1 / +12.0)

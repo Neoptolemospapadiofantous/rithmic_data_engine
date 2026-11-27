@@ -1,0 +1,28 @@
+hand_prop_sim.py — 2026-11-19, research/preregistered/2026-11-19_hand_prop_sim.md. Read-only. Output out/hand_prop_sim.txt.
+150 starts (48 from 2024) · 5 accounts · one evaluation a week · pessimistic bound · columns: early = starts before 2024, late = from 2024
+
+CHOSEN on starts before 2024 (highest 2-month share with a 12-month median net > 0), top 8:
+  Lucid Pro 50K (best-day 40 B    eval ×1.5 funded ×1   | within 2 months: early  21 % · late  19 % | within 3:  39 /  44 % | median first payout   85 /   68 | late: none in a year   0 % · 12-month net median  +17,670 (early   +5,359) · worst tenth   -1,663 · net > 0 in  88 %
+  Lucid Pro 50K (best-day 40 B    eval ×2   funded ×1.5 | within 2 months: early  21 % · late  15 % | within 3:  32 /  35 % | median first payout  106 /   76 | late: none in a year   0 % · 12-month net median  +15,480 (early   +2,696) · worst tenth   -1,663 · net > 0 in  69 %
+  Lucid Pro 50K (best-day 40 B    eval ×1.5 funded ×1.5 | within 2 months: early  21 % · late  15 % | within 3:  36 /  35 % | median first payout   90 /   76 | late: none in a year   0 % · 12-month net median  +15,583 (early   +2,992) · worst tenth   -1,663 · net > 0 in  69 %
+  Lucid Pro 50K (best-day 40 B    eval ×2   funded ×0.5 | within 2 months: early  20 % · late  25 % | within 3:  38 /  50 % | median first payout   84 /   65 | late: none in a year   0 % · 12-month net median  +23,417 (early   +7,903) · worst tenth     -797 · net > 0 in  88 %
+  Lucid Pro 50K (best-day 40 B    eval ×2   funded ×1   | within 2 months: early  20 % · late  19 % | within 3:  36 /  44 % | median first payout  100 /   68 | late: none in a year   0 % · 12-month net median  +19,868 (early   +5,669) · worst tenth   -1,663 · net > 0 in  88 %
+  Lucid Pro 50K (best-day 40 B    eval ×3   funded ×0.5 | within 2 months: early  19 % · late  42 % | within 3:  38 /  60 % | median first payout   83 /   52 | late: none in a year   0 % · 12-month net median  +17,730 (early   +7,678) · worst tenth   +5,046 · net > 0 in 100 %
+  Lucid Pro 50K (best-day 40 B    eval ×1.5 funded ×0.5 | within 2 months: early  19 % · late  23 % | within 3:  36 /  48 % | median first payout   94 /   66 | late: none in a year   0 % · 12-month net median  +22,688 (early   +7,471) · worst tenth   +2,131 · net > 0 in  90 %
+  Lucid Pro 50K (best-day 40 B    eval ×1   funded ×1.5 | within 2 months: early  17 % · late  15 % | within 3:  29 /  33 % | median first payout  106 /   82 | late: none in a year   0 % · 12-month net median  +16,762 (early   +4,637) · worst tenth     +550 · net > 0 in 100 %
+
+THE PICK read on starts from 2024: paid within 2 months on 19 % of starts, within 3 on 44 %, 12-month net median +17,670
+REACHABLE (≥ 50 % within 42 sessions from 2024, net median > 0): NO
+
+For reference — the best LATE 2-month share anywhere in the grid (hindsight, not a pick):
+  Lucid Pro 50K (best-day 40 B    eval ×3   funded ×0.5 | within 2 months: early  19 % · late  42 % | within 3:  38 /  60 % | median first payout   83 /   52 | late: none in a year   0 % · 12-month net median  +17,730 (early   +7,678) · worst tenth   +5,046 · net > 0 in 100 %
+  Lucid Pro 50K (best-day 40 B    eval ×3   funded ×1   | within 2 months: early  16 % · late  35 % | within 3:  31 /  52 % | median first payout  104 /   58 | late: none in a year   0 % · 12-month net median   +9,409 (early   +5,050) · worst tenth   +4,843 · net > 0 in 100 %
+  LucidDaily 50K EOD         B    eval ×1.5 funded ×1.5 | within 2 months: early   9 % · late  33 % | within 3:  19 /  50 % | median first payout  146 /   62 | late: none in a year   0 % · 12-month net median   -5,459 (early     +223) · worst tenth   -7,818 · net > 0 in  46 %
+  Lucid Pro 50K (best-day 40 B    eval ×3   funded ×1.5 | within 2 months: early  16 % · late  31 % | within 3:  29 /  46 % | median first payout  104 /   72 | late: none in a year   0 % · 12-month net median   +5,138 (early   +4,721) · worst tenth   -1,663 · net > 0 in  67 %
+  LucidDaily 50K EOD         B    eval ×1   funded ×1.5 | within 2 months: early   9 % · late  31 % | within 3:  22 /  50 % | median first payout  139 /   62 | late: none in a year   0 % · 12-month net median   +4,346 (early   +9,095) · worst tenth   -3,973 · net > 0 in  56 %
+
+Per plan, the pick-rule winner:
+  Lucid Flex 50K             B    eval ×1   funded ×1   | within 2 months: early   7 % · late  29 % | within 3:  19 /  46 % | median first payout  160 /   70 | late: none in a year   0 % · 12-month net median  +16,287 (early   +7,338) · worst tenth  +13,154 · net > 0 in 100 %
+  Lucid Pro 50K (best-day 40 B    eval ×1.5 funded ×1   | within 2 months: early  21 % · late  19 % | within 3:  39 /  44 % | median first payout   85 /   68 | late: none in a year   0 % · 12-month net median  +17,670 (early   +5,359) · worst tenth   -1,663 · net > 0 in  88 %
+  LucidDaily 50K EOD         B    eval ×1.5 funded ×1.5 | within 2 months: early   9 % · late  33 % | within 3:  19 /  50 % | median first payout  146 /   62 | late: none in a year   0 % · 12-month net median   -5,459 (early     +223) · worst tenth   -7,818 · net > 0 in  46 %
+  Tradeify Select Flex 50K   B    eval ×1   funded ×1   | within 2 months: early   9 % · late  29 % | within 3:  23 /  46 % | median first payout  144 /   70 | late: none in a year   0 % · 12-month net median  +10,378 (early   +6,718) · worst tenth   +3,170 · net > 0 in 100 %

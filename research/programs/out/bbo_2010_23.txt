@@ -1,0 +1,27 @@
+bbo_2010_23.py — research/preregistered/2026-11-10_bbo_2010_23.md. Read-only.
+
+quotes: 4,440,418 one-per-minute snapshots 2010-06-06 → 2023-02-28; median spread 2 tick, median size bid+ask 10
+
+== Part A: arm F 1m flags × top-of-book snapshot — 2429 trades (1181 discovery 2010-07..2016-12, 1248 judge 2017-01..2023-02)
+feature coverage: IMB1 100%, IMB3 100% | all trades: discovery +0.241 R/trade, judge +0.556 R/trade
+-- IMB1: split at the discovery median -0.0185 — hypothesis: ABOVE (stacked on our side) is better
+  disc : above n  593 +0.180 R | below n  588 +0.302 R | above−below -0.122 R (one-sided p 0.710) | $/yr per NQ: all +2,479, above-half only +960
+  judge: above n  706 +0.341 R | below n  542 +0.837 R | above−below -0.495 R (one-sided p 0.975) | $/yr per NQ: all +17,369, above-half only +4,860
+  VERDICT IMB1: FAIL — judge diff -0.495 R (needs ≥ +0.15, p 0.975 < 0.05), discovery sign −, $/yr above-half +4,860 vs all +17,369
+-- IMB3: split at the discovery median -0.0046 — hypothesis: ABOVE (stacked on our side) is better
+  disc : above n  591 +0.212 R | below n  590 +0.270 R | above−below -0.058 R (one-sided p 0.609) | $/yr per NQ: all +2,479, above-half only +1,170
+  judge: above n  642 +0.568 R | below n  606 +0.544 R | above−below +0.024 R (one-sided p 0.458) | $/yr per NQ: all +17,369, above-half only +9,075
+  VERDICT IMB3: FAIL — judge diff +0.024 R (needs ≥ +0.15, p 0.458 < 0.05), discovery sign −, $/yr above-half +9,075 vs all +17,369
+-- description (no PASS)
+  disc : spread ≤ 1 tick n 955 +0.268 R | wider n 226 +0.126 R || size ≥ its 20-session median n 650 +0.233 R | thinner n 531 +0.251 R
+  judge: spread ≤ 1 tick n 531 +0.542 R | wider n 717 +0.567 R || size ≥ its 20-session median n 690 +0.651 R | thinner n 558 +0.439 R
+VERDICT Part A (pre-registered): FAIL (0/2 features)
+
+== Part B: opening book (09:31-09:45 snapshots) → rest-of-day realised volatility (09:45-15:59) — fit 1546 sessions 2010-16, judge 1508 sessions 2017-01..2023-02
+  fit-period coefficients (t): const +0.149 (+1.3), h1 +0.384 (+13.0), h5 +0.169 (+4.1), h22 +0.098 (+2.7), lo +0.315 (+15.6), SIZE -0.022 (-1.1), SPRD +0.157 (+3.6)
+  judge-period refit (signs only): const +0.292 (+3.5), h1 +0.286 (+9.1), h5 +0.146 (+3.4), h22 +0.214 (+5.5), lo +0.346 (+14.8), SIZE -0.079 (-2.7), SPRD +0.147 (+4.0)
+  frozen fit, out of sample: R² baseline 0.7819 | + SIZE + SPRD 0.7836 | gain +0.0017 | squared-error difference t (NW 5) +1.33
+     baseline + SIZE only: R² 0.7824 (gain +0.0005, t +2.10)
+     baseline + SPRD only: R² 0.7830 (gain +0.0011, t +0.88)
+  refit yearly (expanding), out of sample: R² baseline 0.7822 | + SIZE + SPRD 0.7847 | gain +0.0024 | t +2.19
+VERDICT Part B (pre-registered): FAIL — out-of-sample R² gain +0.0017 (needs ≥ +0.01), t +1.33 (needs ≥ 2.5); hypothesised sign on both periods: SIZE<0 yes, SPRD>0 yes

@@ -1,0 +1,135 @@
+# Gap-side ORB30 — research/preregistered/2026-11-04_gap_side_orb30.md
+today ATR 307.0 · cost readiness v2 (1.36 + 0.010×ATR on 10:00/10:01 fills else 0.002×ATR, +0.5 on a stop) · sessions 3800 20100722..20261015
+trades loaded (fixed rule): gso30 1428 · hold 1428 · against 1472 · plain ORB30 3613 · dropped (no day/ATR) 0/0/0/0
+resim check gso30: |gross diff| ≤ 0.25 pt on 1376/1428 trades (max 2.75) — differences = bars that open through the stop (edge_lab fills at the open) or edge_lab ATR-day edge cases
+
+## 1. Results at today's size and today's cost (pts per MNQ-trade = NQ points; $ = ×2 per MNQ)
+ walk-forward window 2011-07 → 2024-12
+  V1 gso30 wf file (standard)  n  689 (49.2/yr)  +9.80 pts/trade · PF 1.19 · t +1.97 · win  56% · +0.057 R · yrs+ 7/11 · 2×cost +7.26 · $  +964/yr/MNQ · max DD $ 3066/MNQ
+  V1 gso30 fixed rule, every day n 1243 (88.8/yr)  +4.86 pts/trade · PF 1.09 · t +1.31 · win  54% · +0.031 R · yrs+ 9/14 · 2×cost +2.32 · $  +863/yr/MNQ · max DD $ 7090/MNQ
+  V2 hold wf file              n  798 (57.0/yr) +11.15 pts/trade · PF 1.20 · t +2.11 · win  52% · +0.096 R · yrs+ 8/13 · 2×cost +8.61 · $ +1271/yr/MNQ · max DD $ 5531/MNQ
+  V2 hold fixed rule           n 1243 (88.8/yr)  +8.38 pts/trade · PF 1.14 · t +1.93 · win  49% · +0.070 R · yrs+ 10/14 · 2×cost +5.83 · $ +1489/yr/MNQ · max DD $ 7873/MNQ
+  control: against the gap     n 1246 (89.0/yr)  -2.75 pts/trade · PF 0.95 · t -0.75 · win  50% · -0.018 R · yrs+ 6/14 · 2×cost -5.18 · $  -490/yr/MNQ · max DD $13600/MNQ
+  control: plain ORB30 1R      n 3101 (221.5/yr)  -3.37 pts/trade · PF 0.94 · t -1.46 · win  49% · -0.028 R · yrs+ 5/14 · 2×cost -5.90 · $ -1493/yr/MNQ · max DD $40091/MNQ
+ SEALED HOLDOUT 2025-01 → 2026-10-16 (looked at once)
+  V1 gso30 wf file (standard)  n   94 (47.0/yr)  -1.75 pts/trade · PF 0.97 · t -0.13 · win  53% · +0.009 R · yrs+ 1/2 · 2×cost -4.57 · $  -165/yr/MNQ · max DD $ 1793/MNQ
+  V1 gso30 fixed rule, every day n  102 (51.0/yr)  +1.90 pts/trade · PF 1.03 · t +0.14 · win  54% · +0.028 R · yrs+ 1/2 · 2×cost -0.93 · $  +194/yr/MNQ · max DD $ 1793/MNQ
+  V2 hold wf file              n   94 (47.0/yr)  +0.09 pts/trade · PF 1.00 · t +0.01 · win  52% · +0.026 R · yrs+ 1/2 · 2×cost -2.73 · $    +9/yr/MNQ · max DD $ 1946/MNQ
+  V2 hold fixed rule           n  102 (51.0/yr)  +1.96 pts/trade · PF 1.03 · t +0.14 · win  53% · +0.036 R · yrs+ 1/2 · 2×cost -0.87 · $  +200/yr/MNQ · max DD $ 1946/MNQ
+  control: against the gap     n  132 (66.0/yr) +23.14 pts/trade · PF 1.52 · t +2.00 · win  58% · +0.118 R · yrs+ 2/2 · 2×cost +20.69 · $ +3055/yr/MNQ · max DD $ 1593/MNQ
+  control: plain ORB30 1R      n  290 (145.0/yr)  +7.32 pts/trade · PF 1.14 · t +0.96 · win  55% · +0.035 R · yrs+ 2/2 · 2×cost +4.68 · $ +2123/yr/MNQ · max DD $ 3822/MNQ
+
+ per year, fixed rule (pts/trade, n) — V1 1R | V2 hold | against gap | plain ORB30
+  2011    +1.64 ( 47) |  +12.25 ( 47) |  -16.05 ( 44) |   -5.17 (118)
+  2012   -12.24 ( 94) |  -18.67 ( 94) |   +9.09 ( 98) |   -3.58 (233)
+  2013   -13.80 ( 91) |  -15.96 ( 91) |   +3.68 ( 85) |  -10.96 (233)
+  2014   +10.89 ( 92) |  +19.64 ( 92) |  -20.08 ( 85) |  -12.84 (228)
+  2015   +15.72 ( 79) |  +20.01 ( 79) |  -13.43 ( 76) |   -6.97 (196)
+  2016   -11.83 ( 88) |   -8.12 ( 88) |   +0.13 ( 86) |  -14.87 (236)
+  2017    +3.31 ( 87) |  +10.69 ( 87) |  -16.22 ( 96) |   -9.35 (234)
+  2018    -0.36 (105) |   +0.66 (105) |   -4.28 ( 98) |   -6.47 (233)
+  2019    +8.48 ( 92) |   -0.83 ( 92) |   -4.37 ( 97) |   +2.37 (222)
+  2020    -1.00 ( 92) |  +13.66 ( 92) |   -6.31 ( 98) |  -14.11 (233)
+  2021   +26.75 ( 98) |  +27.12 ( 98) |   +7.89 ( 97) |  +10.27 (233)
+  2022   +18.63 ( 94) |  +15.69 ( 94) |  +10.12 ( 92) |  +10.31 (233)
+  2023    +6.47 ( 97) |  +16.02 ( 97) |   -3.17 (100) |   +4.34 (232)
+  2024   +14.13 ( 87) |  +28.90 ( 87) |   +4.53 ( 94) |   +8.47 (237)
+  2025    -7.94 ( 83) |   -5.62 ( 83) |  +20.06 (109) |   +3.84 (235)
+  2026   +44.90 ( 19) |  +35.07 ( 19) |  +37.77 ( 23) |  +22.17 ( 55)
+
+## 2. Reconciliation with the +6.9 baseline (orb_break_model: OOS 2013-24, gap side = FIRST break, no postroll filter)
+  fixed rule 2013-24           n 1102 (91.8/yr)  +6.46 pts/trade · PF 1.12 · t +1.63 · win  54% · +0.042 R · yrs+ 8/12 · 2×cost +3.92 · $ +1186/yr/MNQ · max DD $ 5834/MNQ
+  first break was gap side 2013-24 n  942 (78.5/yr)  +6.26 pts/trade · PF 1.11 · t +1.44 · win  54% · +0.038 R · yrs+ 7/12 · 2×cost +3.66 · $  +983/yr/MNQ · max DD $ 5465/MNQ
+  gap-side break AFTER an against break n  160 (13.3/yr)  +7.59 pts/trade · PF 1.16 · t +0.81 · win  56% · +0.065 R · yrs+ 7/12 · 2×cost +5.46 · $  +202/yr/MNQ · max DD $ 2153/MNQ
+
+## 3. Overlap, 2011-07 → 2024-12 (gso30 fixed rule vs each leg's walk-forward trades)
+  leg                          leg days | gso30 days with the leg | same direction | leg days with gso30 | corr daily P&L all sessions | shared days
+  gap_or_retest                 1220 |  999 / 1243 = 80.4% | 100.0% | 81.9% | +0.64 | +0.76
+  gor075 (funded leg)            873 |  714 / 1243 = 57.4% | 100.0% | 81.8% | +0.41 | +0.61
+  pd_gap 1R                      444 |  366 / 1243 = 29.4% | 100.0% | 82.4% | +0.27 | +0.50
+  pd_mom 1R                      309 |  122 / 1243 =  9.8% |  89.3% | 39.5% | +0.12 | +0.49
+  cascade                       2113 |  805 / 1243 = 64.8% |  78.6% | 38.1% | +0.28 | +0.51
+  10:00 pair                     684 |  430 / 1243 = 34.6% |  97.0% | 62.9% | +0.25 | +0.48
+  book M (gor075+cascade+pair)  2498 | 1089 / 1243 = 87.6% |  86.0% | 43.6% | +0.30 | +0.51
+  gso30 on days book M is flat n  154 (11.0/yr) -50.53 pts/trade · PF 0.29 · t -6.92 · win  29% · -0.411 R · yrs+ 1/11 · 2×cost -52.93 · $ -1112/yr/MNQ · max DD $16058/MNQ
+  gso30 on days book M trades  n 1089 (77.8/yr) +12.69 pts/trade · PF 1.24 · t +3.15 · win  57% · +0.093 R · yrs+ 12/14 · 2×cost +10.14 · $ +1975/yr/MNQ · max DD $ 4398/MNQ
+
+## 4. Prop fit (fresh FUNDED accounts, 12-month horizon, a start every 5th session; edge kept 50 % unless noted)
+ $ risk per trade on 1 MNQ (stop = the whole 30-min range from the fill, today's size): 2014-24 median $261, p10 $160, p90 $451, p99 $715, max $1101 · holdout median $288, p90 $505, max $802
+   (raw range at today's ATR 307: median 131 pts from the fill; vol-sized contracts = clamp(round(q × 131 / stop), 1, 5))
+ incumbent funded leg (gap retest 0.75R, 2 MNQ) under THIS cost model: Flex $472/yr, blown before 1st payout 32 % (funded_trend_days report: 31 % with its flat 1.36 cost) · Growth 25K $383/yr blown 63 %
+
+ scaling curve — choice window starts 2014-03 → 2024-12 (paths capped 2024-12-31)
+  spec                         | Lucid Flex 50K funded: $/yr [90% CI] · payouts/yr · blown<1st · ≤3mo · med wk | Growth 25K funded: $/yr · pays/yr · blown · med wk | Flex eval: pass ≤6mo · blown · med wk | worst day $ (dip) · DLL hits 1200/600 · trades/yr
+  gso30 alone 1 MNQ            | $  510 [  413,  607] · 0.91 ·  31% ·  38% ·  10.0 | $  270 · 0.31 ·  70% ·   9.8 |   3% ·  29% ·  19.8 |   -763 (  -818) · 0/10 ·  90.3
+  gso30 alone 2 MNQ            | $  666 [  515,  819] · 0.80 ·  48% ·  48% ·   4.8 | $  284 · 0.29 ·  77% ·   5.0 |  27% ·  70% ·   9.2 |  -1525 ( -1636) · 10/150 ·  90.3
+  gso30 alone 3 MNQ            | $  778 [  590,  979] · 0.68 ·  57% ·  41% ·   4.0 | $  197 · 0.20 ·  84% ·   5.0 |  29% ·  69% ·   5.4 |  -2288 ( -2454) · 57/394 ·  90.3
+  gso30 alone 4 MNQ            | $  778 [  585, 1001] · 0.56 ·  65% ·  34% ·   4.0 | $  248 · 0.25 ·  84% ·   7.0 |  27% ·  71% ·   3.8 |  -3051 ( -3273) · 150/521 ·  90.3
+  gso30 alone 5 MNQ            | $  761 [  558,  994] · 0.49 ·  72% ·  27% ·   3.8 | $   99 · 0.10 ·  92% ·   6.8 |  24% ·  74% ·   3.2 |  -3813 ( -4091) · 276/620 ·  90.3
+  gso30 alone vol q=1          | $  517 [  416,  621] · 0.93 ·  28% ·  41% ·   9.2 | $  268 · 0.31 ·  72% ·   9.0 |   3% ·  31% ·  17.6 |   -763 (  -818) · 0/10 ·  90.3
+  gso30 alone vol q=2          | $  610 [  466,  771] · 0.83 ·  43% ·  52% ·   5.2 | $  328 · 0.35 ·  75% ·   4.6 |  22% ·  70% ·  11.0 |   -763 (  -818) · 0/99 ·  90.3
+  gso30 alone vol q=3          | $  667 [  502,  848] · 0.69 ·  55% ·  44% ·   4.2 | $  242 · 0.24 ·  82% ·   4.6 |  27% ·  71% ·   6.4 |  -1063 ( -1063) · 0/436 ·  90.3
+  gso30 alone vol q=4          | $  678 [  498,  876] · 0.54 ·  65% ·  34% ·   3.8 | $  204 · 0.20 ·  84% ·   5.2 |  25% ·  74% ·   3.8 |  -1354 ( -1354) · 40/520 ·  90.3
+  gso30 alone vol q=5          | $  747 [  553,  965] · 0.53 ·  66% ·  33% ·   4.0 | $  216 · 0.22 ·  84% ·   6.2 |  29% ·  70% ·   3.6 |  -1602 ( -1602) · 212/568 ·  90.3
+  gso30 hold alone 1 MNQ       | $  562 [  447,  681] · 0.89 ·  30% ·  40% ·   9.2 | $  203 · 0.22 ·  77% ·   8.4 |  10% ·  29% ·  17.6 |   -777 (  -833) · 0/10 ·  90.3
+  gso30 hold alone 2 MNQ       | $  652 [  476,  846] · 0.64 ·  57% ·  40% ·   5.0 | $  181 · 0.18 ·  85% ·   6.2 |  20% ·  76% ·   7.2 |  -1555 ( -1666) · 10/163 ·  90.3
+  gso30 hold alone 3 MNQ       | $  752 [  558,  984] · 0.55 ·  65% ·  32% ·   4.2 | $  193 · 0.19 ·  84% ·   7.8 |  19% ·  77% ·   4.0 |  -2332 ( -2498) · 60/419 ·  90.3
+  incumbent gor075 2 MNQ       | $  472 [  351,  604] · 0.85 ·  32% ·  38% ·   6.2 | $  383 · 0.44 ·  63% ·   6.4 |  15% ·  42% ·  14.2 |   -489 (  -489) · 0/0 ·  78.4
+  book M 2 MNQ                 | $  632 [  502,  782] · 0.85 ·  42% ·  56% ·   3.0 | $  277 · 0.29 ·  81% ·   3.6 |  34% ·  64% ·   8.6 |   -493 (  -493) · 0/0 · 185.5
+  book M 2 + gso30 1           | $  542 [  436,  669] · 0.77 ·  43% ·  56% ·   3.2 | $  227 · 0.24 ·  82% ·   3.8 |  26% ·  73% ·   8.2 |   -648 (  -648) · 0/1 · 193.1
+  book M 2 + gso30 2           | $  545 [  423,  693] · 0.73 ·  48% ·  51% ·   2.8 | $  204 · 0.21 ·  85% ·   3.0 |  25% ·  74% ·   7.0 |  -1295 ( -1295) · 1/44 · 193.1
+  book M 2 + gso30 3           | $  567 [  436,  724] · 0.71 ·  51% ·  49% ·   2.6 | $  199 · 0.20 ·  85% ·   2.6 |  23% ·  77% ·   5.2 |  -1943 ( -1943) · 9/152 · 193.1
+  book M 2 + gso30 4           | $  644 [  488,  834] · 0.73 ·  53% ·  47% ·   2.4 | $  181 · 0.18 ·  86% ·   2.6 |  24% ·  75% ·   4.4 |  -2591 ( -2591) · 44/211 · 193.1
+  book M 2 + gso30 5           | $  642 [  506,  803] · 0.68 ·  54% ·  45% ·   2.4 | $  146 · 0.15 ·  88% ·   3.0 |  25% ·  74% ·   3.8 |  -3238 ( -3238) · 92/255 · 193.1
+  book M 2 + gso30 vol q=1     | $  578 [  456,  726] · 0.82 ·  42% ·  57% ·   3.0 | $  238 · 0.25 ·  81% ·   3.6 |  26% ·  72% ·   8.0 |   -648 (  -648) · 0/1 · 193.1
+  book M 2 + gso30 vol q=2     | $  554 [  426,  709] · 0.74 ·  49% ·  50% ·   2.6 | $  232 · 0.24 ·  84% ·   2.6 |  26% ·  72% ·   6.8 |   -719 (  -719) · 0/52 · 193.1
+  book M 2 + gso30 vol q=3     | $  585 [  445,  751] · 0.71 ·  53% ·  47% ·   2.4 | $  201 · 0.20 ·  85% ·   2.6 |  24% ·  76% ·   4.6 |  -1036 ( -1036) · 0/206 · 193.1
+
+ same, edge kept 100 % (Flex funded $/yr | blown):
+  gso30 alone 1 MNQ            $  671 |  30%
+  gso30 alone 2 MNQ            $  913 |  45%
+  gso30 alone 3 MNQ            $ 1080 |  51%
+  gso30 alone 4 MNQ            $ 1201 |  60%
+  gso30 alone 5 MNQ            $ 1200 |  67%
+  gso30 alone vol q=1          $  753 |  28%
+  gso30 alone vol q=2          $  881 |  38%
+  gso30 alone vol q=3          $  956 |  49%
+  gso30 alone vol q=4          $  929 |  60%
+  gso30 alone vol q=5          $ 1025 |  65%
+  gso30 hold alone 1 MNQ       $  931 |  28%
+  gso30 hold alone 2 MNQ       $ 1018 |  48%
+  gso30 hold alone 3 MNQ       $ 1228 |  56%
+  incumbent gor075 2 MNQ       $  774 |  24%
+  book M 2 MNQ                 $  916 |  37%
+  book M 2 + gso30 1           $  792 |  36%
+  book M 2 + gso30 2           $  804 |  38%
+  book M 2 + gso30 3           $  771 |  44%
+  book M 2 + gso30 4           $  885 |  46%
+  book M 2 + gso30 5           $ 1107 |  46%
+  book M 2 + gso30 vol q=1     $  809 |  35%
+  book M 2 + gso30 vol q=2     $  811 |  40%
+  book M 2 + gso30 vol q=3     $  805 |  44%
+
+ does adding gso30 to book M raise payouts? (book M + gso30) − book M, Flex funded $/yr, 90 % quarter-block CI; blown before 1st
+  + gso30 1 MNQ:    -90 [ -172,   -17] $/yr · blown 43 vs 42 % (diff CI [-2, +4] pp)
+  + gso30 2 MNQ:    -87 [ -179,    -5] $/yr · blown 48 vs 42 % (diff CI [+1, +11] pp)
+  + gso30 3 MNQ:    -65 [ -157,   +26] $/yr · blown 51 vs 42 % (diff CI [+4, +15] pp)
+  + gso30 4 MNQ:    +12 [  -93,  +121] $/yr · blown 53 vs 42 % (diff CI [+6, +17] pp)
+  + gso30 5 MNQ:    +10 [  -79,  +102] $/yr · blown 54 vs 42 % (diff CI [+7, +19] pp)
+
+ gso30 alone vs the incumbent funded leg (Flex $/yr diff, 90 % CI)
+  1 MNQ:    +39 [ -100,  +171]
+  2 MNQ:   +194 [  +39,  +347]
+  3 MNQ:   +306 [ +119,  +475]
+  4 MNQ:   +307 [ +120,  +492]
+  5 MNQ:   +289 [  +72,  +510]
+
+ RECOMMENDED SIZE (largest with blown-before-1st ≤ incumbent 32 % on Flex 50K): fixed 1 MNQ · vol-sized q=1
+
+ holdout starts 2025-01 → 2025-09 (paths to 2026-10-15; NQ cache has no bars 2026-03-20 … 09-18) — reported, not used to choose
+  incumbent gor075 2 MNQ       Flex $ 1032 blown  14% med wk   4.8 · Growth $  551 blown  67%
+  book M 2 MNQ                 Flex $  805 blown  53% med wk   2.6 · Growth $  222 blown  86%
+  gso30 alone 1 MNQ            Flex $  248 blown   0% med wk  11.0 · Growth $   97 blown  89%
+  gso30 alone 2 MNQ            Flex $  356 blown  72% med wk   4.4 · Growth $  217 blown  78%
+  gso30 alone 3 MNQ            Flex $  508 blown  75% med wk   3.6 · Growth $  306 blown  78%
+  book M 2 + gso30 2           Flex $  807 blown  61% med wk   2.6 · Growth $  333 blown  83%

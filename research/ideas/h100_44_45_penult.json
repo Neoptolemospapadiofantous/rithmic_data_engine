@@ -1,0 +1,24 @@
+{
+ "id": "h100_44_45_penult",
+ "name": "15:00-15:30 half hour sign predicts the last half hour; a 1 = only when the RTH first half hour agrees (items 44/45)",
+ "why": "Gao et al.: the twelfth half hour carries late-informed flow and the start of end-of-day rebalancing that continues into the close; agreement with the first half hour marks days where the same side keeps buying. Pre-registered 2026-11-03 (research/preregistered/2026-11-03_h100_time_of_day.md).",
+ "symbol": "NQ",
+ "confirm": "ES",
+ "to": "2024-12-31",
+ "params": {
+  "a": [
+   0,
+   1
+  ]
+ },
+ "checks": [
+  {
+   "at": "15:30",
+   "when": "px != at(15,0) && (a == 0 || sign(at(10,0) - open) == sign(px - at(15,0)))",
+   "dir": "sign(px - at(15,0))"
+  }
+ ],
+ "stop": "0",
+ "target": "0",
+ "flat": "15:59"
+}

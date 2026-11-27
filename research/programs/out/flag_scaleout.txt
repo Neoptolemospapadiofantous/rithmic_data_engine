@@ -1,0 +1,122 @@
+trade level
+  arm D (measured move)          | 2019-22 0.38/day win 20.3% R/trade +0.443 R/session +0.1686 | 2023-26 0.40/day win 18.6% R/trade +0.341 R/session +0.1369
+  V1 half at 0.25 R + be         | 2019-22 0.40/day win 49.7% R/trade +0.080 R/session +0.0318 | 2023-26 0.36/day win 68.7% R/trade -0.047 R/session -0.0171
+                                 vs arm D per session -0.1369 / -0.1540  p 1.0000 → FAIL
+  V2 half at 0.25 R + betrail    | 2019-22 0.39/day win 56.3% R/trade -0.073 R/session -0.0282 | 2023-26 0.36/day win 69.4% R/trade -0.081 R/session -0.0295
+                                 vs arm D per session -0.1968 / -0.1664  p 1.0000 → FAIL
+  V3 half at 0.5 R + be          | 2019-22 0.36/day win 61.0% R/trade +0.171 R/session +0.0619 | 2023-26 0.37/day win 66.0% R/trade +0.005 R/session +0.0018
+                                 vs arm D per session -0.1067 / -0.1351  p 0.9998 → FAIL
+  V4 half at 0.5 R + betrail     | 2019-22 0.37/day win 62.2% R/trade -0.045 R/session -0.0166 | 2023-26 0.37/day win 66.2% R/trade -0.018 R/session -0.0068
+                                 vs arm D per session -0.1852 / -0.1436  p 1.0000 → FAIL
+
+edge 50 % 2019-24
+  alone    current best $130  paid ≤3 mo   0%  ≤6 mo   5%  never  75%  median net $  -180
+  alone    V1 $130            paid ≤3 mo   0%  ≤6 mo   0%  never 100%  median net $   -90
+  alone    V1 $195            paid ≤3 mo   0%  ≤6 mo   0%  never 100%  median net $  -180
+  alone    V1 $260            paid ≤3 mo   0%  ≤6 mo   0%  never 100%  median net $  -271
+  alone    V2 $130            paid ≤3 mo   0%  ≤6 mo   0%  never 100%  median net $   -90
+  alone    V2 $195            paid ≤3 mo   0%  ≤6 mo   0%  never 100%  median net $  -180
+  alone    V2 $260            paid ≤3 mo   0%  ≤6 mo   0%  never 100%  median net $  -180
+  alone    V3 $130            paid ≤3 mo   0%  ≤6 mo   0%  never 100%  median net $   -90
+  alone    V3 $195            paid ≤3 mo   0%  ≤6 mo   0%  never 100%  median net $  -180
+  alone    V3 $260            paid ≤3 mo   0%  ≤6 mo   0%  never  97%  median net $  -271
+  alone    V4 $130            paid ≤3 mo   0%  ≤6 mo   0%  never 100%  median net $   -90
+  alone    V4 $195            paid ≤3 mo   0%  ≤6 mo   0%  never 100%  median net $   -90
+  alone    V4 $260            paid ≤3 mo   0%  ≤6 mo   0%  never 100%  median net $  -180
+  M·M·C·F  current best $130  paid ≤3 mo  29%  ≤6 mo  65%  never   6%  median net $  +361
+  M·M·C·F  V1 $130            paid ≤3 mo  29%  ≤6 mo  63%  never  14%  median net $  +315
+  M·M·C·F  V1 $195            paid ≤3 mo  29%  ≤6 mo  63%  never  12%  median net $  +260
+  M·M·C·F  V1 $260            paid ≤3 mo  29%  ≤6 mo  63%  never   8%  median net $  +149
+  M·M·C·F  V2 $130            paid ≤3 mo  29%  ≤6 mo  63%  never  14%  median net $  +315
+  M·M·C·F  V2 $195            paid ≤3 mo  29%  ≤6 mo  63%  never  14%  median net $  +251
+  M·M·C·F  V2 $260            paid ≤3 mo  29%  ≤6 mo  63%  never  14%  median net $  +225
+  M·M·C·F  V3 $130            paid ≤3 mo  29%  ≤6 mo  63%  never  14%  median net $  +271
+  M·M·C·F  V3 $195            paid ≤3 mo  29%  ≤6 mo  63%  never  13%  median net $  +242
+  M·M·C·F  V3 $260            paid ≤3 mo  29%  ≤6 mo  63%  never  10%  median net $  +141
+  M·M·C·F  V4 $130            paid ≤3 mo  29%  ≤6 mo  63%  never  14%  median net $  +271
+  M·M·C·F  V4 $195            paid ≤3 mo  29%  ≤6 mo  63%  never  14%  median net $  +251
+  M·M·C·F  V4 $260            paid ≤3 mo  29%  ≤6 mo  63%  never  14%  median net $  +231
+
+edge 50 % 2025-26
+  alone    current best $130  paid ≤3 mo   0%  ≤6 mo   0%  never 100%  median net $   -90
+  alone    V1 $130            paid ≤3 mo   0%  ≤6 mo   0%  never 100%  median net $   -90
+  alone    V1 $195            paid ≤3 mo   0%  ≤6 mo   0%  never 100%  median net $   -90
+  alone    V1 $260            paid ≤3 mo   0%  ≤6 mo   0%  never 100%  median net $   -90
+  alone    V2 $130            paid ≤3 mo   0%  ≤6 mo   0%  never 100%  median net $   -90
+  alone    V2 $195            paid ≤3 mo   0%  ≤6 mo   0%  never 100%  median net $   -90
+  alone    V2 $260            paid ≤3 mo   0%  ≤6 mo   0%  never 100%  median net $  -135
+  alone    V3 $130            paid ≤3 mo   0%  ≤6 mo   0%  never 100%  median net $   -90
+  alone    V3 $195            paid ≤3 mo   0%  ≤6 mo   0%  never 100%  median net $   -90
+  alone    V3 $260            paid ≤3 mo   0%  ≤6 mo   0%  never 100%  median net $   -90
+  alone    V4 $130            paid ≤3 mo   0%  ≤6 mo   0%  never 100%  median net $   -90
+  alone    V4 $195            paid ≤3 mo   0%  ≤6 mo   0%  never 100%  median net $   -90
+  alone    V4 $260            paid ≤3 mo   0%  ≤6 mo   0%  never 100%  median net $  -135
+  M·M·C·F  current best $130  paid ≤3 mo  43%  ≤6 mo  73%  never  27%  median net $  +447
+  M·M·C·F  V1 $130            paid ≤3 mo  43%  ≤6 mo  73%  never  27%  median net $  +412
+  M·M·C·F  V1 $195            paid ≤3 mo  43%  ≤6 mo  73%  never  27%  median net $  +412
+  M·M·C·F  V1 $260            paid ≤3 mo  43%  ≤6 mo  73%  never  27%  median net $  +412
+  M·M·C·F  V2 $130            paid ≤3 mo  43%  ≤6 mo  73%  never  27%  median net $  +412
+  M·M·C·F  V2 $195            paid ≤3 mo  43%  ≤6 mo  73%  never  27%  median net $  +412
+  M·M·C·F  V2 $260            paid ≤3 mo  43%  ≤6 mo  73%  never  27%  median net $  +412
+  M·M·C·F  V3 $130            paid ≤3 mo  43%  ≤6 mo  73%  never  27%  median net $  +412
+  M·M·C·F  V3 $195            paid ≤3 mo  43%  ≤6 mo  73%  never  27%  median net $  +412
+  M·M·C·F  V3 $260            paid ≤3 mo  43%  ≤6 mo  73%  never  27%  median net $  +412
+  M·M·C·F  V4 $130            paid ≤3 mo  43%  ≤6 mo  73%  never  27%  median net $  +412
+  M·M·C·F  V4 $195            paid ≤3 mo  43%  ≤6 mo  73%  never  27%  median net $  +412
+  M·M·C·F  V4 $260            paid ≤3 mo  43%  ≤6 mo  73%  never  27%  median net $  +412
+
+edge 0 % 2019-24
+  alone    current best $130  paid ≤3 mo   0%  ≤6 mo   0%  never  98%  median net $  -271
+  alone    V1 $130            paid ≤3 mo   0%  ≤6 mo   0%  never 100%  median net $   -90
+  alone    V1 $195            paid ≤3 mo   0%  ≤6 mo   0%  never 100%  median net $  -180
+  alone    V1 $260            paid ≤3 mo   0%  ≤6 mo   0%  never 100%  median net $  -271
+  alone    V2 $130            paid ≤3 mo   0%  ≤6 mo   0%  never 100%  median net $   -90
+  alone    V2 $195            paid ≤3 mo   0%  ≤6 mo   0%  never 100%  median net $   -90
+  alone    V2 $260            paid ≤3 mo   0%  ≤6 mo   0%  never 100%  median net $   -90
+  alone    V3 $130            paid ≤3 mo   0%  ≤6 mo   0%  never 100%  median net $   -90
+  alone    V3 $195            paid ≤3 mo   0%  ≤6 mo   0%  never 100%  median net $  -180
+  alone    V3 $260            paid ≤3 mo   0%  ≤6 mo   0%  never 100%  median net $  -271
+  alone    V4 $130            paid ≤3 mo   0%  ≤6 mo   0%  never 100%  median net $   -90
+  alone    V4 $195            paid ≤3 mo   0%  ≤6 mo   0%  never 100%  median net $   -90
+  alone    V4 $260            paid ≤3 mo   0%  ≤6 mo   0%  never 100%  median net $   -90
+  M·M·C·F  current best $130  paid ≤3 mo  17%  ≤6 mo  43%  never  28%  median net $  -530
+  M·M·C·F  V1 $130            paid ≤3 mo  17%  ≤6 mo  42%  never  39%  median net $  -675
+  M·M·C·F  V1 $195            paid ≤3 mo  17%  ≤6 mo  42%  never  35%  median net $  -680
+  M·M·C·F  V1 $260            paid ≤3 mo  17%  ≤6 mo  42%  never  29%  median net $  -695
+  M·M·C·F  V2 $130            paid ≤3 mo  17%  ≤6 mo  42%  never  39%  median net $  -675
+  M·M·C·F  V2 $195            paid ≤3 mo  17%  ≤6 mo  42%  never  39%  median net $  -675
+  M·M·C·F  V2 $260            paid ≤3 mo  17%  ≤6 mo  42%  never  39%  median net $  -675
+  M·M·C·F  V3 $130            paid ≤3 mo  17%  ≤6 mo  42%  never  39%  median net $  -675
+  M·M·C·F  V3 $195            paid ≤3 mo  17%  ≤6 mo  42%  never  38%  median net $  -766
+  M·M·C·F  V3 $260            paid ≤3 mo  17%  ≤6 mo  42%  never  33%  median net $  -838
+  M·M·C·F  V4 $130            paid ≤3 mo  17%  ≤6 mo  42%  never  39%  median net $  -675
+  M·M·C·F  V4 $195            paid ≤3 mo  17%  ≤6 mo  42%  never  39%  median net $  -675
+  M·M·C·F  V4 $260            paid ≤3 mo  17%  ≤6 mo  42%  never  39%  median net $  -675
+
+edge 0 % 2025-26
+  alone    current best $130  paid ≤3 mo   0%  ≤6 mo   0%  never 100%  median net $  -180
+  alone    V1 $130            paid ≤3 mo   0%  ≤6 mo   0%  never 100%  median net $   -90
+  alone    V1 $195            paid ≤3 mo   0%  ≤6 mo   0%  never 100%  median net $   -90
+  alone    V1 $260            paid ≤3 mo   0%  ≤6 mo   0%  never 100%  median net $   -90
+  alone    V2 $130            paid ≤3 mo   0%  ≤6 mo   0%  never 100%  median net $   -90
+  alone    V2 $195            paid ≤3 mo   0%  ≤6 mo   0%  never 100%  median net $   -90
+  alone    V2 $260            paid ≤3 mo   0%  ≤6 mo   0%  never 100%  median net $  -135
+  alone    V3 $130            paid ≤3 mo   0%  ≤6 mo   0%  never 100%  median net $   -90
+  alone    V3 $195            paid ≤3 mo   0%  ≤6 mo   0%  never 100%  median net $   -90
+  alone    V3 $260            paid ≤3 mo   0%  ≤6 mo   0%  never 100%  median net $   -90
+  alone    V4 $130            paid ≤3 mo   0%  ≤6 mo   0%  never 100%  median net $   -90
+  alone    V4 $195            paid ≤3 mo   0%  ≤6 mo   0%  never 100%  median net $   -90
+  alone    V4 $260            paid ≤3 mo   0%  ≤6 mo   0%  never 100%  median net $  -135
+  M·M·C·F  current best $130  paid ≤3 mo  27%  ≤6 mo  50%  never  50%  median net $  -937
+  M·M·C·F  V1 $130            paid ≤3 mo  27%  ≤6 mo  50%  never  50%  median net $  -846
+  M·M·C·F  V1 $195            paid ≤3 mo  27%  ≤6 mo  50%  never  50%  median net $  -846
+  M·M·C·F  V1 $260            paid ≤3 mo  27%  ≤6 mo  50%  never  50%  median net $  -846
+  M·M·C·F  V2 $130            paid ≤3 mo  27%  ≤6 mo  50%  never  50%  median net $  -846
+  M·M·C·F  V2 $195            paid ≤3 mo  27%  ≤6 mo  50%  never  50%  median net $  -846
+  M·M·C·F  V2 $260            paid ≤3 mo  27%  ≤6 mo  50%  never  50%  median net $  -846
+  M·M·C·F  V3 $130            paid ≤3 mo  27%  ≤6 mo  50%  never  50%  median net $  -846
+  M·M·C·F  V3 $195            paid ≤3 mo  27%  ≤6 mo  50%  never  50%  median net $  -846
+  M·M·C·F  V3 $260            paid ≤3 mo  27%  ≤6 mo  50%  never  50%  median net $  -846
+  M·M·C·F  V4 $130            paid ≤3 mo  27%  ≤6 mo  50%  never  50%  median net $  -846
+  M·M·C·F  V4 $195            paid ≤3 mo  27%  ≤6 mo  50%  never  50%  median net $  -846
+  M·M·C·F  V4 $260            paid ≤3 mo  27%  ≤6 mo  50%  never  50%  median net $  -846

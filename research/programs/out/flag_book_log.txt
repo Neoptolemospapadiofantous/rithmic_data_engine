@@ -1,0 +1,10 @@
+order book at the flag break — lucidflex_abk_flags_dry since 2026-11-10: 10 flags, 10 with a book reading → 10 of 100 (not judged — a count, not a result)
+  IMB  split -0.0009: at/above n   3 +2.67 R | below n   7 +2.59 R | above − below +0.08 R   [hypothesis: at/above is better]
+  dIMB split +0.0008: at/above n   0 +nan R | below n  10 +2.62 R   [descriptive]
+  AGG  split +0.4988: at/above n   4 +8.05 R | below n   6 -1.01 R | above − below +9.06 R   [descriptive]
+    2026-11-20 10:23 SHORT net +23.59 R · IMB -0.0295 · dIMB -0.0497 · AGG +0.508 · take_profit
+    2026-11-23 10:24 LONG  net -1.00 R · IMB -0.0038 · dIMB -0.0047 · AGG +0.486 · stop_loss
+    2026-11-23 10:37 LONG  net -1.01 R · IMB -0.0089 · dIMB -0.0059 · AGG +0.481 · stop_loss
+    2026-11-24 10:18 SHORT net -1.01 R · IMB +0.0035 · dIMB -0.0034 · AGG +0.498 · stop_loss
+    2026-11-25 09:50 SHORT net -1.01 R · IMB -0.0180 · dIMB -0.0068 · AGG +0.495 · stop_loss
+    2026-11-25 10:32 SHORT net -1.01 R · IMB -0.0033 · dIMB -0.0041 · AGG +0.482 · stop_loss

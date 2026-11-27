@@ -1,0 +1,37 @@
+net R per trade on its own stop at today's cost (risk-sized: $ = R × $130); arm D = gap-side flags
+
+variant                                  2010-18                   2019-22                   2023-26                   all
+s_cap_t_split_x_0     +0.222 t+2.1 n 756    +0.526 t+2.9 n 374    +0.404 t+2.1 n 315    +0.340 t+4.0
+s_wick_t_split_x_0    +0.221 t+2.1 n 756    +0.526 t+2.9 n 374    +0.404 t+2.1 n 315    +0.340 t+4.0
+s_wick_t_1.25_x_0     +0.161 t+1.5 n 756    +0.553 t+2.9 n 374    +0.464 t+2.3 n 315    +0.328 t+3.8
+s_cap_t_1.25_x_0      +0.161 t+1.5 n 756    +0.553 t+2.9 n 374    +0.464 t+2.3 n 315    +0.328 t+3.8
+s_flag_t_split_x_0    +0.226 t+2.2 n 722    +0.539 t+3.0 n 355    +0.317 t+1.8 n 292    +0.326 t+4.0
+s_flag_t_1.25_x_0     +0.170 t+1.6 n 722    +0.558 t+3.0 n 355    +0.374 t+2.0 n 292    +0.314 t+3.8
+s_wick_t_1_x_60       +0.230 t+2.2 n 756    +0.405 t+2.4 n 374    +0.315 t+1.8 n 315    +0.294 t+3.7
+s_cap_t_1_x_0         +0.229 t+2.2 n 756    +0.405 t+2.4 n 374    +0.310 t+1.8 n 315    +0.292 t+3.7
+s_wick_t_1_x_0 (BASE) +0.228 t+2.2 n 756    +0.405 t+2.4 n 374    +0.310 t+1.8 n 315    +0.292 t+3.7
+firstpb               +0.189 t+1.8 n 718    +0.453 t+2.7 n 367    +0.337 t+1.8 n 293    +0.291 t+3.6
+s_wick_t_1_x_30       +0.206 t+2.0 n 760    +0.416 t+2.5 n 374    +0.313 t+1.8 n 315    +0.283 t+3.6
+s_flag_t_1_x_0        +0.221 t+2.2 n 722    +0.427 t+2.6 n 355    +0.237 t+1.5 n 292    +0.278 t+3.7
+s_wick_t_1_x_15       +0.182 t+1.8 n 775    +0.338 t+2.1 n 379    +0.329 t+1.9 n 317    +0.254 t+3.3
+s_flag_t_0.75_x_0     +0.113 t+1.3 n 721    +0.300 t+2.2 n 355    +0.126 t+0.9 n 292    +0.164 t+2.5
+s_cap_t_0.75_x_0      +0.111 t+1.3 n 755    +0.267 t+1.9 n 374    +0.159 t+1.1 n 315    +0.162 t+2.4
+s_wick_t_0.75_x_0     +0.111 t+1.3 n 755    +0.267 t+1.9 n 374    +0.159 t+1.1 n 315    +0.162 t+2.4
+
+WALK-FORWARD 2016-26: each year the variant with the best net R per trade over the earlier years (≥ 100 trades)
+  2016: s_flag_t_1_x_0       (train +0.280) → +0.177 n112   base +0.272 n115
+  2017: s_wick_t_1_x_60      (train +0.267) → -0.087 n 78   base -0.087 n78
+  2018: s_wick_t_1_x_60      (train +0.225) → +0.267 n 95   base +0.265 n95
+  2019: s_wick_t_1_x_60      (train +0.230) → +0.739 n 94   base +0.739 n94
+  2020: s_flag_t_split_x_0   (train +0.291) → +0.214 n 80   base +0.039 n83
+  2021: s_flag_t_split_x_0   (train +0.284) → +0.614 n 82   base +0.541 n87
+  2022: s_cap_t_split_x_0    (train +0.318) → +0.363 n110   base +0.289 n110
+  2023: s_flag_t_split_x_0   (train +0.329) → +0.109 n 86   base -0.032 n96
+  2024: s_flag_t_split_x_0   (train +0.313) → +0.695 n 99   base +0.841 n105
+  2025: s_cap_t_split_x_0    (train +0.349) → +0.478 n 88   base +0.294 n88
+  2026: s_cap_t_split_x_0    (train +0.357) → -0.578 n 26   base -0.514 n26
+  pooled: walk-forward +0.337 R/trade (n 950) vs base +0.306 (n 977); per-day difference +0.032 R (paired t +0.78); 2023-26 +0.035 (t +0.37)
+
+LEVER 4 GAP SIZE (|gap| ÷ ATR terciles cut on 2010-22: < 0.187 / 0.187-0.469 / ≥ 0.469)
+  2010-22: small +0.186 n 377 t+1.2 | mid +0.456 n 376 t+2.8 | big +0.219 n 377 t+1.5
+  2023-26: small +0.903 n  97 t+2.4 | mid +0.135 n 117 t+0.5 | big -0.056 n 101 t-0.2

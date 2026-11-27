@@ -1,0 +1,19 @@
+gap-side trades 1445 (20100722-20261012); earnings sessions in file 382
+E (earnings sessions) n 150 on 97 days: mean -0.272 R t -1.48
+O (other sessions)    n 1295 on 867 days: mean +0.357 R t +4.17
+DIFF E − O -0.630 R
+  2010-18: E n 68 -0.369  O n 688 +0.287  diff -0.656
+  2019-26: E n 82 -0.192  O n 607 +0.437  diff -0.629
+permutation (5000, within year, by session): two-sided p 0.0184; null sd 0.264, 95% band -0.488 … +0.552
+
+VERDICT: EARNINGS WORSE
+
+descriptive only — by reporting ticker (a session with two reporters counts for both):
+  AAPL   n  26 mean -0.835
+  MSFT   n  46 mean +0.022
+  AMZN   n  24 mean -0.127
+  META   n  38 mean -0.675
+  GOOGL  n  35 mean -0.091
+  TSLA   n  46 mean -0.207
+  NVDA   n  13 mean -0.422
+descriptive only — E trades per year: 2010:3 2011:8 2012:15 2013:8 2014:2 2015:3 2016:12 2017:5 2018:12 2019:12 2020:5 2021:13 2022:16 2023:12 2024:15 2025:4 2026:5

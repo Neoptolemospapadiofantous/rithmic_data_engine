@@ -1,0 +1,49 @@
+1192647 trades in 672 cells; TRAIN days 403, TEST days 369. R = real fills, 0.20-pt commission.
+
+######## NY  — cells 672, eligible (≥150 train trades, ≥0.5/day) 545
+   grid health: TEST R > 0 in 73% of cells; rank corr TRAIN vs TEST +0.16 (eligible only +0.20); mean TEST R over all cells +0.047
+   CHOSEN N3000 pole4x pb15-50 strict tgt MM         TRAIN +0.252 (0.53/day) → TEST +0.212 t+1.6 n173 (0.47/day)
+   top 2  N3000 pole3x pb15-50 strict tgt MM         TRAIN +0.225 (0.71/day) → TEST +0.188 t+1.7 n241 (0.65/day)
+   top 3  N3000 pole4x pb15-50 strict tgt 2R         TRAIN +0.183 (0.57/day) → TEST +0.158 t+1.5 n187 (0.51/day)
+   top 4  N3000 pole3x pb15-35 strict tgt MM         TRAIN +0.176 (0.59/day) → TEST +0.125 t+1.0 n205 (0.56/day)
+   top 5  N3000 pole3x pb15-50 none tgt MM           TRAIN +0.168 (1.43/day) → TEST +0.194 t+2.5 n448 (1.21/day)
+   top 6  N2000 pole5x pb15-35 loose tgt MM          TRAIN +0.163 (0.64/day) → TEST +0.017 t+0.1 n201 (0.54/day)
+   top 7  N2000 pole4x pb15-50 strict tgt MM         TRAIN +0.150 (0.72/day) → TEST +0.108 t+1.0 n243 (0.66/day)
+   top 8  N3000 pole4x pb15-50 strict tgt 1.5R       TRAIN +0.150 (0.60/day) → TEST +0.165 t+1.9 n192 (0.52/day)
+   top 9  N3000 pole4x pb15-50 none tgt MM           TRAIN +0.147 (1.01/day) → TEST +0.248 t+2.5 n308 (0.83/day)
+   top10  N2000 pole3x pb15-35 strict tgt MM         TRAIN +0.143 (0.74/day) → TEST +0.094 t+0.8 n261 (0.71/day)
+   top-10 group TEST mean +0.151; 10/10 positive
+   chosen, first 2 a day on TEST: +0.227 t+1.7 n171
+
+######## ASIA  — cells 672, eligible (≥150 train trades, ≥0.5/day) 37
+   grid health: TEST R > 0 in 61% of cells; rank corr TRAIN vs TEST -0.08 (eligible only -0.20); mean TEST R over all cells +0.033
+   CHOSEN N500 pole3x pb15-50 none tgt 2R            TRAIN +0.133 (0.60/day) → TEST +0.031 t+0.4 n267 (0.72/day)
+   top 2  N500 pole3x pb15-50 none tgt 1R            TRAIN +0.114 (0.64/day) → TEST +0.011 t+0.2 n304 (0.82/day)
+   top 3  N500 pole3x pb15-50 loose tgt 2R           TRAIN +0.102 (0.51/day) → TEST +0.030 t+0.3 n213 (0.58/day)
+   top 4  N500 pole3x pb15-50 none tgt 1.5R          TRAIN +0.089 (0.61/day) → TEST -0.011 t-0.2 n281 (0.76/day)
+   top 5  N500 pole3x pb15-50 loose tgt 1R           TRAIN +0.083 (0.54/day) → TEST +0.012 t+0.2 n239 (0.65/day)
+   top 6  N500 pole3x pb15-50 loose tgt 1.5R         TRAIN +0.059 (0.51/day) → TEST -0.021 t-0.3 n223 (0.60/day)
+   top 7  N300 pole3x pb15-50 loose tgt 1R           TRAIN +0.006 (0.83/day) → TEST +0.013 t+0.2 n324 (0.88/day)
+   top 8  N300 pole4x pb15-35 none tgt MM            TRAIN +0.005 (0.54/day) → TEST +0.004 t+0.0 n197 (0.53/day)
+   top 9  N300 pole3x pb15-50 loose tgt 2R           TRAIN -0.012 (0.76/day) → TEST +0.058 t+0.7 n294 (0.80/day)
+   top10  N300 pole3x pb15-50 none tgt 2R            TRAIN -0.016 (0.96/day) → TEST +0.019 t+0.3 n401 (1.09/day)
+   top-10 group TEST mean +0.015; 8/10 positive
+   chosen, first 2 a day on TEST: +0.036 t+0.4 n260
+
+######## LONDON  — cells 672, eligible (≥150 train trades, ≥0.5/day) 114
+   grid health: TEST R > 0 in 40% of cells; rank corr TRAIN vs TEST +0.27 (eligible only -0.26); mean TEST R over all cells +0.009
+   CHOSEN N500 pole4x pb15-35 none tgt 1.5R          TRAIN +0.108 (0.70/day) → TEST -0.134 t-1.7 n227 (0.62/day)
+   top 2  N750 pole4x pb15-50 none tgt 2R            TRAIN +0.104 (0.62/day) → TEST -0.180 t-1.9 n164 (0.44/day)
+   top 3  N500 pole4x pb15-35 none tgt 1R            TRAIN +0.095 (0.75/day) → TEST -0.134 t-2.1 n237 (0.64/day)
+   top 4  N500 pole4x pb15-35 none tgt 2R            TRAIN +0.088 (0.67/day) → TEST -0.111 t-1.2 n216 (0.59/day)
+   top 5  N500 pole3x pb15-35 loose tgt 1R           TRAIN +0.084 (0.67/day) → TEST -0.196 t-2.9 n210 (0.57/day)
+   top 6  N500 pole4x pb15-35 loose tgt 1R           TRAIN +0.082 (0.55/day) → TEST -0.215 t-2.9 n170 (0.46/day)
+   top 7  N750 pole3x pb15-35 none tgt 2R            TRAIN +0.074 (0.58/day) → TEST -0.167 t-1.8 n184 (0.50/day)
+   top 8  N500 pole3x pb15-35 none tgt 1.5R          TRAIN +0.068 (0.87/day) → TEST -0.106 t-1.5 n287 (0.78/day)
+   top 9  N500 pole5x pb15-50 none tgt 2R            TRAIN +0.067 (0.52/day) → TEST -0.078 t-0.7 n142 (0.38/day)
+   top10  N500 pole3x pb15-35 none tgt 2R            TRAIN +0.058 (0.84/day) → TEST -0.122 t-1.5 n275 (0.75/day)
+   top-10 group TEST mean -0.144; 0/10 positive
+   chosen, first 2 a day on TEST: -0.194 t-2.4 n213
+   (hindsight best TEST cell NY: N750 pole6x pb15-50 strict tgt 2R +0.360 — selection bias reference, not a result)
+   (hindsight best TEST cell ASIA: N750 pole3x pb15-35 none tgt 1R +0.183 — selection bias reference, not a result)
+   (hindsight best TEST cell LONDON: N750 pole3x pb15-50 strict tgt MM +0.098 — selection bias reference, not a result)

@@ -1,0 +1,59 @@
+flagimp_exit — 1m gap-side wick flag (arm D, wf_tfs 1, 09:45-11:00), exits. 1 NQ, $5 cost a trade.
+variant                                      period                 trades  win%     $ 1NQ     $/yr   R/tr | d$/sess   d$ sum      t      p
+BASE measured move                           DISC 2010-07..2019-12     571  17.2      8285      867  0.155 |
+BASE measured move                           CONF 2020-01..2026-11     418  17.2     49265     7193  0.440 |
+V1 thirds 1R/1x/2x pole                      DISC 2010-07..2019-12     571  17.2      6556      686  0.092 |   -3.78    -1729  -0.90  0.367
+V1 thirds 1R/1x/2x pole                      CONF 2020-01..2026-11     419  17.2     43549     6358  0.400 |  -17.43    -5716  -0.84  0.402
+V2 runner 1/2 at pole, rest BE to 15:55      DISC 2010-07..2019-12     571  17.2     11302     1183  0.235 |    6.60     3017   1.39  0.166
+V2 runner 1/2 at pole, rest BE to 15:55      CONF 2020-01..2026-11     418  17.2     60475     8829  0.571 |   34.18    11210   1.35  0.177
+V3 5m close back in flag after +1R           DISC 2010-07..2019-12     572  27.3      1480      155 -0.005 |  -14.89    -6805  -2.03  0.043
+V3 5m close back in flag after +1R           CONF 2020-01..2026-11     417  31.2     29850     4358  0.271 |  -59.19   -19415  -1.77  0.076
+V4 time exit 11:30                           DISC 2010-07..2019-12     571  21.0      8410      880  0.176 |    0.27      125   0.07  0.948
+V4 time exit 11:30                           CONF 2020-01..2026-11     418  20.6     37570     5485  0.316 |  -35.66   -11695  -1.77  0.076
+V5 time exit 13:00                           DISC 2010-07..2019-12     571  18.4      8275      866  0.186 |   -0.02      -10  -0.01  0.991
+V5 time exit 13:00                           CONF 2020-01..2026-11     418  17.7     44725     6530  0.391 |  -13.84    -4540  -1.31  0.189
+V6 target 2x pole                            DISC 2010-07..2019-12     571  12.4     12420     1300  0.233 |    9.05     4135   1.02  0.307
+V6 target 2x pole                            CONF 2020-01..2026-11     418  14.8     78965    11529  0.732 |   90.55    29700   2.06  0.039
+d  time exit 12:00 (descriptive)             DISC 2010-07..2019-12     571  19.6      7640      800  0.169 |   -1.41     -645  -0.44  0.661
+d  time exit 12:00 (descriptive)             CONF 2020-01..2026-11     418  18.7     40365     5893  0.331 |  -27.13    -8900  -1.75  0.080
+d  split 1/2@1x+1/2@1.5x (descriptive)       DISC 2010-07..2019-12     571  17.2      9453      990  0.149 |    2.56     1168   0.77  0.441
+d  split 1/2@1x+1/2@1.5x (descriptive)       CONF 2020-01..2026-11     418  17.2     63622     9289  0.560 |   43.77    14357   2.64  0.008
+
+VERDICTS (pass = diff > 0 both periods AND (conf t >= 2 OR Holm p < 0.05) AND conf $/yr >= base):
+  V1 thirds 1R/1x/2x pole                      disc d   -3.78/sess (t -0.90)  conf d  -17.43/sess (t -0.84, Holm p 0.530)  -> FAIL
+  V2 runner 1/2 at pole, rest BE to 15:55      disc d   +6.60/sess (t +1.39)  conf d  +34.18/sess (t +1.35, Holm p 0.530)  -> FAIL
+  V3 5m close back in flag after +1R           disc d  -14.89/sess (t -2.03)  conf d  -59.19/sess (t -1.77, Holm p 0.382)  -> FAIL
+  V4 time exit 11:30                           disc d   +0.27/sess (t +0.07)  conf d  -35.66/sess (t -1.77, Holm p 0.382)  -> FAIL
+  V5 time exit 13:00                           disc d   -0.02/sess (t -0.01)  conf d  -13.84/sess (t -1.31, Holm p 0.530)  -> FAIL
+  V6 target 2x pole                            disc d   +9.05/sess (t +1.02)  conf d  +90.55/sess (t +2.06, Holm p 0.237)  -> PASS
+
+Where the base edge lives (base trades still open at the cut; their $ under the base vs under the cut):
+  cut 11:30 DISC 2010-07..2019-12: 53 trades cut, $ at the cut +9515; whole-variant diff vs base +125
+  cut 11:30 CONF 2020-01..2026-11: 42 trades cut, $ at the cut +28855; whole-variant diff vs base -11695
+  cut 12:00 DISC 2010-07..2019-12: 31 trades cut, $ at the cut +5320; whole-variant diff vs base -645
+  cut 12:00 CONF 2020-01..2026-11: 25 trades cut, $ at the cut +21055; whole-variant diff vs base -8900
+  cut 13:00 DISC 2010-07..2019-12: 16 trades cut, $ at the cut +3300; whole-variant diff vs base -10
+  cut 13:00 CONF 2020-01..2026-11: 11 trades cut, $ at the cut +12400; whole-variant diff vs base -4540
+
+Exit reasons (all years):
+  BASE                                         eod 7, stop 819, target 163
+  V1 thirds 1R/1x/2x pole                      eod 66, stop 857, target 67
+  V2 runner 1/2 at pole, rest BE to 15:55      eod 124, stop 865
+  V3 5m close back in flag after +1R           eod 2, inside5 267, stop 622, target 98
+  V4 time exit 11:30                           stop 778, target 116, time 95
+  V5 time exit 13:00                           stop 810, target 152, time 27
+  V6 target 2x pole                            eod 66, stop 856, target 67
+  d  time exit 12:00 (descriptive)             stop 799, target 134, time 56
+  d  split 1/2@1x+1/2@1.5x (descriptive)       eod 33, stop 849, target 107
+
+Per-year $ difference vs base (1 NQ):
+  variant                                        2010   2011   2012   2013   2014   2015   2016   2017   2018   2019   2020   2021   2022   2023   2024   2025   2026
+  V1 thirds 1R/1x/2x pole                         -67   -682   -305   -107     15    273   -598    585   1453  -2297   -842    963   -945     90  -8475   3355    138
+  V2 runner 1/2 at pole, rest BE to 15:55        -120    163   -288     20    517   -185    847    973   1960   -870   1200   2515   6270   1083  -6008   4647   1502
+  V3 5m close back in flag after +1R               90  -2090   -370     80    135    165  -1570    140  -2045  -1340  -3660  -1065 -10025    115  -4685  -1950   1855
+  V4 time exit 11:30                              -80  -1190   -105    325    170    370   -480    170    275    670   1285  -1985  -7225   -415  -4565    595    615
+  V5 time exit 13:00                              245    -60   -165    205    105      0    -25    315   -800    170    425  -2105  -2930   1710  -1640      0      0
+  V6 target 2x pole                              -255   -380   -850   -140    415    710    370   1880   5010  -2625   1230   5980  11925    510  -4165  11605   2615
+  d  time exit 12:00 (descriptive)                215   -885   -155    310     70    180   -370    165    -70   -105    930  -2760  -5115    195  -3270   1120      0
+  d  split 1/2@1x+1/2@1.5x (descriptive)           39   -356   -246   -190    -97     87   -204    483   1387    266   2283   2228   3208    666   -788   5652   1109
+  BASE $                                         -200   1490   -840   -355    905     75   1790   -620   1315   4725   2230   4075  14910   -265  20090   5980   2245

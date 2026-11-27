@@ -1,0 +1,86 @@
+metric: pts/trade at today size (gross × 307 / ATR) − 1.5 pt; kept vs complement; 2011-24 unless marked; raw@1.0 = edge_lab net kept/compl
+
+=== so_cascade: 2322 trades (2011-24 2113, 2025-26 209); base 2011-24 +11.14, 2025-26 +9.43
+  F91 wide 30-min opening (≥10:00)   kept  494 ( 42%)   +4.14 | base   +6.69 | compl  689   +8.52 | rand-skip  18.2% | k−c 11-18   -4.21 19-24   -4.47 hold  +44.55 (kept 41) | raw@1.0  +0.56/ +4.50 | fail
+  F91b wide first hour (≥10:30)      kept  619 ( 52%)   +9.06 | base   +6.69 | compl  564   +4.08 | rand-skip  72.0% | k−c 11-18   +7.12 19-24   +2.49 hold  +12.01 (kept 47) | raw@1.0  +3.30/ +2.37 | fail
+  F92 VIX bucket 11-18 / 19-24 / 25-26:  <15:   +3.9 (590) /  +10.0 (258) /  +19.0 ( 18) | 15-20:  +19.3 (329) /  +17.7 (348) /  +16.2 (137) | 20-30:   +8.2 (121) /  +11.5 (331) /  -17.6 ( 48) | ≥30:  +16.4 ( 46) /   +6.7 ( 90) /  +43.1 (  6)
+  F93 rv/iv not rich                 kept 1427 ( 68%)  +11.90 | base  +11.14 | compl  686   +9.57 | rand-skip  58.0% | k−c 11-18   +7.23 19-24   -2.33 hold   +6.30 (kept 141) | raw@1.0  +4.48/ +3.84 | fail
+  F94 open outside prior range       kept  865 ( 41%)  +17.53 | base  +11.14 | compl 1248   +6.72 | rand-skip  97.5% | k−c 11-18  +15.25 19-24   +6.05 hold  -28.64 (kept 98) | raw@1.0  +5.72/ +3.27 | fail
+  F94 4-way 2011-24: up-out  +26.5 (515) | up-in  +11.1 (631) | dn-out   +4.3 (350) | dn-in   +2.2 (617)
+  F97 ES confirms in 5 min           kept 1356 ( 64%)  +14.56 | base  +11.14 | compl  757   +5.03 | rand-skip  95.4% | k−c 11-18   +4.51 19-24  +14.83 hold  +20.82 (kept 149) | raw@1.0  +6.23/ +0.77 | candidate
+  F98d skip |y10c| ≥ 7 bp            kept 1762 ( 83%)  +11.95 | base  +11.14 | compl  351   +7.08 | rand-skip  61.7% | k−c 11-18  +20.67 19-24   -2.35 hold  +42.84 (kept 183) | raw@1.0  +3.76/ +6.83 | fail
+  F99 skip CPI/NFP/FOMC              kept 1858 ( 88%)  +10.73 | base  +11.14 | compl  255  +14.19 | rand-skip  33.8% | k−c 11-18   -6.12 19-24   -0.64 hold  +45.31 (kept 185) | raw@1.0  +4.16/ +5.08 | fail
+  F99b skip CPI/NFP/FOMC/PPI         kept 1762 ( 83%)  +10.62 | base  +11.14 | compl  351  +13.79 | rand-skip  35.7% | k−c 11-18   -3.11 19-24   -3.32 hold  +26.96 (kept 173) | raw@1.0  +4.10/ +5.13 | fail
+
+=== gap_or_retest: 1352 trades (2011-24 1220, 2025-26 132); base 2011-24 +16.58, 2025-26 +4.15
+  F91 wide 30-min opening (≥10:00)   kept  311 ( 41%)  +14.39 | base  +11.22 | compl  449   +9.03 | rand-skip  69.0% | k−c 11-18   +5.08 19-24   +6.05 hold   -5.50 (kept 39) | raw@1.0  +8.77/ +6.43 | fail
+  F91b wide first hour (≥10:30)      kept  132 ( 37%)   +7.52 | base   +6.58 | compl  227   +6.03 | rand-skip  51.5% | k−c 11-18  +23.53 19-24  -19.93 hold  +93.81 (kept 11) | raw@1.0  +4.33/ +7.69 | fail
+  F92 VIX bucket 11-18 / 19-24 / 25-26:  <15:   +4.0 (323) /  +20.0 (138) /   -4.8 (  9) | 15-20:  +22.0 (144) /  +24.9 (232) /   +9.2 ( 86) | 20-30:  +17.4 ( 59) /  +19.4 (222) /  -17.0 ( 31) | ≥30:  -23.9 ( 35) /  +40.8 ( 67) /  +53.6 (  6)
+  F93 rv/iv not rich                 kept  841 ( 69%)  +17.49 | base  +16.58 | compl  379  +14.55 | rand-skip  68.8% | k−c 11-18   +0.51 19-24   +5.70 hold   -9.71 (kept 87) | raw@1.0 +10.24/ +6.33 | fail
+  F94 open outside prior range       kept  569 ( 47%)  +14.62 | base  +16.58 | compl  651  +18.29 | rand-skip  25.4% | k−c 11-18   +0.92 19-24   -7.83 hold   +9.18 (kept 61) | raw@1.0  +7.68/+10.21 | fail
+  F94 4-way 2011-24: up-out  +22.9 (359) | up-in  +18.5 (364) | dn-out   +0.4 (210) | dn-in  +18.0 (287)
+  F97 ES confirms in 5 min           kept 1139 ( 93%)  +15.80 | base  +16.58 | compl   81  +27.49 | rand-skip  13.2% | k−c 11-18  -13.97 19-24  -13.38 hold   +1.56 (kept 130) | raw@1.0  +8.89/+11.03 | fail
+  F98d skip |y10c| ≥ 7 bp            kept 1004 ( 82%)  +16.41 | base  +16.58 | compl  216  +17.36 | rand-skip  52.3% | k−c 11-18   +7.41 19-24   -1.14 hold  -22.42 (kept 111) | raw@1.0  +8.57/+11.17 | fail
+  F99 skip CPI/NFP/FOMC              kept 1068 ( 88%)  +15.12 | base  +16.58 | compl  152  +26.85 | rand-skip  14.3% | k−c 11-18   -9.66 19-24  -14.04 hold   -6.53 (kept 116) | raw@1.0  +8.56/+12.33 | fail
+  F99b skip CPI/NFP/FOMC/PPI         kept 1023 ( 84%)  +16.27 | base  +16.58 | compl  197  +18.16 | rand-skip  41.0% | k−c 11-18   -3.65 19-24   -0.90 hold  +10.14 (kept 111) | raw@1.0  +9.10/ +8.66 | fail
+
+=== hw_gap_or_retest_rr075_s1: 1005 trades (2011-24 873, 2025-26 132); base 2011-24 +8.89, 2025-26 +4.98
+  F91 wide 30-min opening (≥10:00)   kept  219 ( 41%)   +4.56 | base   +7.49 | compl  315   +9.54 | rand-skip  23.8% | k−c 11-18   -1.81 19-24   -6.10 hold   +8.03 (kept 39) | raw@1.0  +1.56/ +5.68 | fail
+  F91b wide first hour (≥10:30)      kept   85 ( 35%)   -6.63 | base   +6.33 | compl  159  +13.26 | rand-skip   1.8% | k−c 11-18  -12.21 19-24  -23.07 hold  +95.15 (kept 11) | raw@1.0  -4.18/ +9.16 | fail
+  F92 VIX bucket 11-18 / 19-24 / 25-26:  <15:   +5.0 (135) /   +4.0 (127) /  -46.3 (  9) | 15-20:  +14.0 ( 76) /  +11.6 (215) /   +5.7 ( 86) | 20-30:  +29.8 ( 34) /   +0.9 (217) /   +9.7 ( 31) | ≥30:  -14.9 (  2) /  +27.6 ( 67) /  +47.7 (  6)
+  F93 rv/iv not rich                 kept  581 ( 67%)   +8.55 | base   +8.89 | compl  292   +9.56 | rand-skip  37.5% | k−c 11-18   +0.14 19-24   -1.29 hold  +13.55 (kept 87) | raw@1.0  +5.06/ +3.94 | fail
+  F94 open outside prior range       kept  413 ( 47%)  +11.63 | base   +8.89 | compl  460   +6.43 | rand-skip  81.0% | k−c 11-18   +8.52 19-24   +3.84 hold  +24.56 (kept 61) | raw@1.0  +6.36/ +3.19 | fail
+  F94 4-way 2011-24: up-out  +14.0 (256) | up-in   +9.9 (254) | dn-out   +7.8 (157) | dn-in   +2.1 (206)
+  F97 ES confirms in 5 min           kept  821 ( 94%)   +8.02 | base   +8.89 | compl   52  +22.64 | rand-skip   8.5% | k−c 11-18  -33.31 19-24   -3.77 hold  +20.22 (kept 130) | raw@1.0  +4.49/ +7.83 | fail
+  F98d skip |y10c| ≥ 7 bp            kept  698 ( 80%)   +8.43 | base   +8.89 | compl  175  +10.73 | rand-skip  36.8% | k−c 11-18  +10.09 19-24   -5.73 hold  -42.07 (kept 111) | raw@1.0  +3.91/ +7.78 | fail
+  F99 skip CPI/NFP/FOMC              kept  770 ( 88%)   +7.43 | base   +8.89 | compl  103  +19.79 | rand-skip   9.8% | k−c 11-18  -26.04 19-24   -6.46 hold  -25.13 (kept 116) | raw@1.0  +4.30/ +7.59 | fail
+  F99b skip CPI/NFP/FOMC/PPI         kept  738 ( 85%)   +7.67 | base   +8.89 | compl  135  +15.56 | rand-skip  16.4% | k−c 11-18  -23.81 19-24   -0.74 hold   +1.60 (kept 111) | raw@1.0  +4.61/ +5.12 | fail
+
+=== pdm_gap: 495 trades (2011-24 444, 2025-26 51); base 2011-24 +20.79, 2025-26 -1.32
+  F91 wide 30-min opening (≥10:00)   kept  249 ( 56%)  +26.78 | base  +20.79 | compl  195  +13.14 | rand-skip  91.3% | k−c 11-18   +0.12 19-24  +28.83 hold  +20.48 (kept 30) | raw@1.0 +15.19/ +7.01 | fail
+  F91b wide first hour (≥10:30)      kept  222 ( 63%)  +23.08 | base  +16.23 | compl  131   +4.63 | rand-skip  96.0% | k−c 11-18  +13.98 19-24  +26.85 hold -147.32 (kept 7) | raw@1.0 +11.66/ +6.18 | fail
+  F92 VIX bucket 11-18 / 19-24 / 25-26:  <15:   +4.8 (126) /  +17.8 ( 40) /  +36.9 (  4) | 15-20:  +20.4 ( 72) /  +30.4 ( 70) /   -5.2 ( 33) | 20-30:  +22.7 ( 25) /  +34.1 ( 72) /  -14.5 ( 11) | ≥30:  +12.2 ( 14) /  +44.6 ( 25) /  +39.3 (  3)
+  F93 rv/iv not rich                 kept  299 ( 67%)  +28.59 | base  +20.79 | compl  145   +4.70 | rand-skip  98.2% | k−c 11-18  +19.85 19-24  +28.64 hold  +29.43 (kept 36) | raw@1.0 +15.66/ +3.21 | candidate
+  F94 open outside prior range       kept  236 ( 53%)  +14.76 | base  +20.79 | compl  208  +27.63 | rand-skip   9.8% | k−c 11-18  -12.72 19-24  -11.60 hold  -47.49 (kept 23) | raw@1.0  +8.56/+15.04 | fail
+  F94 4-way 2011-24: up-out  +12.3 (154) | up-in  +30.0 (123) | dn-out  +19.4 (82) | dn-in  +24.2 (85)
+  F97 ES confirms in 5 min           kept  255 ( 57%)  +16.68 | base  +20.79 | compl  189  +26.33 | rand-skip  10.1% | k−c 11-18   -8.97 19-24  -10.50 hold   -1.54 (kept 40) | raw@1.0 +10.90/+12.53 | fail
+  F98d skip |y10c| ≥ 7 bp            kept  371 ( 84%)  +20.55 | base  +20.79 | compl   73  +21.99 | rand-skip  35.5% | k−c 11-18   +5.89 19-24   +3.66 hold  -16.30 (kept 42) | raw@1.0 +10.56/+16.86 | fail
+  F99 skip CPI/NFP/FOMC              kept  397 ( 89%)  +16.99 | base  +20.79 | compl   47  +52.90 | rand-skip   0.9% | k−c 11-18  -34.48 19-24  -38.60 hold  -43.29 (kept 45) | raw@1.0 +10.35/+22.16 | fail
+  F99b skip CPI/NFP/FOMC/PPI         kept  382 ( 86%)  +16.01 | base  +20.79 | compl   62  +50.23 | rand-skip   0.5% | k−c 11-18  -32.33 19-24  -39.34 hold  -25.21 (kept 44) | raw@1.0 +10.09/+20.85 | fail
+
+=== pdm_mom: 362 trades (2011-24 309, 2025-26 53); base 2011-24 +16.10, 2025-26 +41.67
+  F91 wide 30-min opening (≥10:00)   kept  210 ( 68%)  +22.98 | base  +16.10 | compl   99   +1.49 | rand-skip  96.1% | k−c 11-18   +8.57 19-24  +31.81 hold  -39.44 (kept 43) | raw@1.0 +13.16/ -0.45 | fail
+  F91b wide first hour (≥10:30)      kept   73 ( 60%)   +8.70 | base  +11.05 | compl   49  +14.54 | rand-skip  34.1% | k−c 11-18   -5.44 19-24   -5.98 hold    +nan (kept 0) | raw@1.0  +0.85/ +5.26 | fail
+  F92 VIX bucket 11-18 / 19-24 / 25-26:  <15:   +9.6 ( 66) /  +20.8 ( 51) /  +43.0 (  6) | 15-20:  +26.1 ( 45) /  +16.1 ( 62) /  +49.5 ( 39) | 20-30:  -12.2 ( 15) /  +18.2 ( 56) /   +2.5 (  8) | ≥30:  -78.3 (  2) /  +35.9 ( 12) /     — (  0)
+  F93 rv/iv not rich                 kept  179 ( 58%)  +14.04 | base  +16.10 | compl  130  +18.92 | rand-skip  22.7% | k−c 11-18  -33.73 19-24  +15.49 hold  +54.25 (kept 35) | raw@1.0 +11.06/ +5.69 | fail
+  F94 open outside prior range       kept  143 ( 46%)  +27.61 | base  +16.10 | compl  166   +6.17 | rand-skip  95.2% | k−c 11-18  +11.06 19-24  +28.94 hold  -17.22 (kept 20) | raw@1.0 +16.03/ +2.56 | fail
+  F94 4-way 2011-24: up-out  +40.0 (90) | up-in  +12.7 (83) | dn-out   +6.5 (53) | dn-in   -0.3 (83)
+  F97 ES confirms in 5 min           kept  203 ( 66%)  +10.39 | base  +16.10 | compl  106  +27.03 | rand-skip  10.5% | k−c 11-18   +7.13 19-24  -33.01 hold  +31.28 (kept 43) | raw@1.0  +4.70/+16.65 | fail
+  F98d skip |y10c| ≥ 7 bp            kept  250 ( 81%)  +13.93 | base  +16.10 | compl   59  +25.26 | rand-skip  27.3% | k−c 11-18  +43.56 19-24  -26.32 hold  +30.72 (kept 48) | raw@1.0  +4.89/+25.34 | fail
+  F99 skip CPI/NFP/FOMC              kept  279 ( 90%)  +13.99 | base  +16.10 | compl   30  +35.69 | rand-skip  16.5% | k−c 11-18   -9.95 19-24  -26.81 hold   +4.98 (kept 51) | raw@1.0  +7.52/+20.67 | fail
+  F99b skip CPI/NFP/FOMC/PPI         kept  269 ( 87%)  +17.02 | base  +16.10 | compl   40   +9.87 | rand-skip  69.2% | k−c 11-18  +15.19 19-24   +4.34 hold   +4.98 (kept 51) | raw@1.0  +8.69/ +9.51 | fail
+
+=== weak_day_long: 824 trades (2011-24 761, 2025-26 63); base 2011-24 +15.59, 2025-26 +61.54
+  F92 VIX bucket 11-18 / 19-24 / 25-26:  <15:  +17.2 (151) /  +33.5 ( 73) /  -27.6 (  4) | 15-20:  -18.6 (102) /   -8.4 (114) /  -25.0 ( 14) SKIP-RULE | 20-30:  +37.9 ( 90) /   +5.2 (136) /  +85.5 ( 38) | ≥30:  +15.6 ( 32) /  +80.3 ( 63) / +155.4 (  7)
+  F93 rv/iv rich (MR)                kept  193 ( 25%)  -11.28 | base  +15.59 | compl  568  +24.72 | rand-skip   4.2% | k−c 11-18  -11.43 19-24  -60.10 hold  -63.91 (kept 14) | raw@1.0  -4.80/+11.66 | fail
+  F94 open outside prior range       kept  260 ( 34%)  +10.90 | base  +15.59 | compl  501  +18.03 | rand-skip  42.4% | k−c 11-18  -19.67 19-24   +3.87 hold -111.53 (kept 24) | raw@1.0  +6.82/ +7.83 | fail
+  F94 4-way 2011-24: up-out  +43.6 (68) | up-in  +19.8 (383) | dn-out   -0.7 (192) | dn-in  +12.2 (118)
+  F97 ES confirms in 5 min           kept  356 ( 47%)  +22.06 | base  +15.59 | compl  405   +9.90 | rand-skip  84.4% | k−c 11-18  +17.56 19-24   +6.27 hold  -31.28 (kept 22) | raw@1.0 +11.06/ +4.34 | fail
+  F98d skip |y10c| ≥ 7 bp            kept  612 ( 80%)  +19.62 | base  +15.59 | compl  149   -0.97 | rand-skip  73.2% | k−c 11-18   +7.88 19-24  +31.12 hold  -84.49 (kept 48) | raw@1.0  +9.89/ -2.38 | fail
+  F99 skip CPI/NFP/FOMC              kept  670 ( 88%)  +16.93 | base  +15.59 | compl   91   +5.74 | rand-skip  58.7% | k−c 11-18  +28.23 19-24   -3.22 hold +162.92 (kept 51) | raw@1.0  +8.03/ +3.49 | fail
+  F99b skip CPI/NFP/FOMC/PPI         kept  632 ( 83%)  +16.96 | base  +15.59 | compl  129   +8.90 | rand-skip  61.2% | k−c 11-18   -4.08 19-24  +18.84 hold +162.92 (kept 51) | raw@1.0  +8.44/ +2.80 | fail
+
+=== F100 share of 2-month OOS blocks net > 0 (edge_lab raw net, blocks with trades) | 1-month share from the readiness json
+  so_cascade                   2011-24  69.7% of 76 | 2019-26  80.0% of 45 | trades/blk 27.3 | monthly 56.2% (2019+ 61.8%) → 70 % rule DROP
+  gap_or_retest                2011-24  67.6% of 71 | 2019-26  77.3% of 44 | trades/blk 17.1 | monthly 54.5% (2019+ 70.1%) → 70 % rule DROP
+  hw_gap_or_retest_rr075_s1    2011-24  67.3% of 52 | 2019-26  68.2% of 44 | trades/blk 16.8 | monthly 49.7% (2019+ 64.4%) → 70 % rule DROP
+  pdm_gap                      2011-24  55.0% of 80 | 2019-26  64.4% of 45 | trades/blk  5.6 | monthly 53.4% (2019+ 59.6%) → 70 % rule DROP
+  pdm_mom                      2011-24  54.5% of 77 | 2019-26  65.1% of 43 | trades/blk  4.3 | monthly 47.2% (2019+ 58.6%) → 70 % rule DROP
+  weak_day_long                2011-24  60.0% of 70 | 2019-26  62.5% of 40 | trades/blk 10.6 | monthly 50.0% (2019+ 51.7%) → 70 % rule DROP
+
+=== Earnings proxy: NQ overnight move (prior 15:59 close → 09:24 close) on big-tech 8-K 2.02 reaction sessions vs other days
+  sessions 3705, earn 332; |ON|/ATR median earn 0.410 vs other 0.279
+  E1 09:30→15:55 with ON               earn 306   +6.05 (hit 54.2%) vs other 3086   -0.53 (hit 50.0%) | diff  +6.59 p 0.297 | 2025-26 earn 26  -87.64 vs  -23.76 | fail
+  E1 09:30→15:55 with ON |ON|≥0.25ATR  earn 203   +0.55 (hit 55.2%) vs other 1682   -2.20 (hit 51.3%) | diff  +2.75 p 0.422 | 2025-26 earn 19 -106.19 vs  -31.27 | fail
+  E2 09:30→10:00 with ON               earn 306  -14.16 (hit 44.1%) vs other 3086   -3.67 (hit 49.3%) | diff -10.50 p 0.971 | 2025-26 earn 26  -27.41 vs   +0.48 | fail
+  E2 09:30→10:00 with ON |ON|≥0.25ATR  earn 203  -18.88 (hit 43.3%) vs other 1682   -2.62 (hit 50.1%) | diff -16.26 p 0.992 | 2025-26 earn 19  -22.82 vs   -7.08 | fail

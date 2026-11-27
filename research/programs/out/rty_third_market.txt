@@ -1,0 +1,19 @@
+# RTY third market — preregistered/2026-11-11_rty_third_market.md (RTY.c.0 1m, ET wall-clock cache)
+rty_bdh_opt: FAIL at CONTROLS  (oos 766 trades, 0.95 pts/trade net, PF 1.19)
+rty_cascade_noon: FAIL at WALK-FORWARD  (oos 1760 trades, 0.03 pts/trade net, PF 1.01)
+rty_flag5_trend: FAIL at SCREEN  (oos 136 trades, -0.87 pts/trade net, PF 0.83)
+rty_gap_breakout: FAIL at WALK-FORWARD  (oos 711 trades, 0.24 pts/trade net, PF 1.04)
+rty_gap_or_retest: FAIL at CONTROLS  (oos 704 trades, 0.52 pts/trade net, PF 1.09)
+rty_monday_long: FAIL at CONTROLS  (oos 216 trades, 1.01 pts/trade net, PF 1.13)
+rty_so_cascade: FAIL at WALK-FORWARD  (oos 1442 trades, 0.00 pts/trade net, PF 1.00)
+rty_strong_open: FAIL at CONTROLS  (oos 710 trades, 0.44 pts/trade net, PF 1.08)
+rty_weak_day_long: FAIL at CONTROLS  (oos 310 trades, 1.86 pts/trade net, PF 1.19)
+rty_bdh_opt:  pass — 766 out-of-sample trades, +0.95 pts/trade net, PF 1.19, t 1.92 
+rty_cascade_noon:  FAIL — 1760 out-of-sample trades, +0.03 pts/trade net, PF 1.01, t 0.10 
+rty_flag5_trend:  FAIL — 136 out-of-sample trades, -0.87 pts/trade net, PF 0.83, t -0.90 
+rty_gap_breakout:  FAIL — 711 out-of-sample trades, +0.24 pts/trade net, PF 1.04, t 0.49 
+rty_gap_or_retest:  pass — 704 out-of-sample trades, +0.52 pts/trade net, PF 1.09, t 0.99 
+rty_monday_long:  pass — 216 out-of-sample trades, +1.01 pts/trade net, PF 1.13, t 0.73 
+rty_so_cascade:  FAIL — 1442 out-of-sample trades, +0.00 pts/trade net, PF 1.00, t 0.00 
+rty_strong_open:  pass — 710 out-of-sample trades, +0.44 pts/trade net, PF 1.08, t 0.84 
+rty_weak_day_long:  pass — 310 out-of-sample trades, +1.86 pts/trade net, PF 1.19, t 1.13 
