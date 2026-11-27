@@ -7,6 +7,29 @@ Dates are in ISO-8601 order (newest first).
 
 ---
 
+## 2026-11-27 — Stack: shared account simulator, calendar-aware research runner, trade-list refresh, stop-slippage report, scorecard timer, commits (founder: "do all of them")
+- **`research/programs/prop_pipeline.py`** — ONE implementation of the Lucid Pro 50K account for research programs (lists, flag days,
+  funded book, `run_pipeline`, `summarize`, `events`). It reproduces today's published figures exactly (61 % / 4.7 months / +$3,775 and
+  66 % / 4.6 / +$4,120) and its `events()` is now the fourth implementation in `research/lean/prop_rules/check.sh` (0 differences).
+- **`scripts/research_run.sh`** follows the CME calendar: no guard on a holiday, the guard ends 30 minutes after an early close; anything
+  unreadable keeps the full 09:00–16:30 ET window. Verified end to end on today's early close with a throwaway registration (removed).
+- **`scripts/trade_lists_refresh.sh`** + `deploy/trade-lists-refresh.{service,timer}` (INSTALLED, Tue–Sat 00:20 ET): frozen Databento cache +
+  the collector's bars_1m → `…/databento_20261110/edge_lab_live/` on the second drive; edge_lab `--trades` on the six specs and the flag
+  replay; ~26 s. Lists are identical to the frozen ones up to 2026-11-05 and now run to 2026-11-26. The frozen lists are never touched;
+  `prop_pipeline.lists(live=True)` reads the refreshed ones.
+- **`scripts/stop_slippage_report.sh`** → `data/stop_slippage/report.md`: every dry stop exit and stop-order entry against the collector's
+  NQ ticks. First 30 days, 130 stop exits: the first trade through the stop is on average **1.5 ticks** past it (median 1, 9 in 10 ≤ 4);
+  the worst trade within 100 ms 4.5 ticks, within 250 ms 6.0, within 1 s 10.4. Entries 1.7 / 4.4 / 5.6 / 8.8. The research's "1 tick" is
+  the floor, "2 ticks" the realistic case; a client-side (trailed) stop is much worse than a resting one.
+- **`prop-scorecard.timer` INSTALLED** (weekdays 16:25 ET; it had never been installed — last card 2026-11-05) and backfilled quietly
+  2026-11-06 → 2026-11-27.
+- **Disk:** the Lean toolchain (3.1 GB) moved to the second drive (`~/.elan` → `/media/…/tools/elan`, symlink; check still PASS). Main disk
+  94 %, 55 GB free. NOT done (needs sudo): `sudo scripts/pg_move_cold_tables.sh` (≈ 73 GB to the second drive; CME is closed until Sunday
+  18:00 ET). Nothing was deleted.
+- **Git:** seven commits on `feat/paper-fleet-audit-wave` (research, Lean, notes, product code, configs, scripts + deploy, docs) — the
+  uncommitted work of 2026-11-03 → 2026-11-27. Left out: `build-fair/ build-flow/ build-ftd/ .vscode/ sim_days.json` and ten research
+  output files over 4 MB. Not pushed. `~/Desktop/bot` (the dashboard) not committed.
+
 ## 2026-11-27 — Stage switch: evaluation (2 NQ) → funded (1 MNQ) for the flag book (founder: "build the stage switch")
 - `config/lucidpro_eval_flags_config.json` (20 MNQ a flag) and `config/lucidpro_funded_flags_config.json` (1 MNQ): the deployed arm F rule
   unchanged, Lucid Pro 50K limits (max loss $2,000 trailing, `drawdown_floor_lock` 50,100, stop + flatten at −$1,100 inside the $1,200 daily
