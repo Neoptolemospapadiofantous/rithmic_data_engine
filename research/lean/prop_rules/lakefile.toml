@@ -1,0 +1,9 @@
+name = "prop_rules"
+defaultTargets = ["PropRules", "oracle"]
+
+[[lean_lib]]
+name = "PropRules"
+
+[[lean_exe]]
+name = "oracle"
+root = "Main"
