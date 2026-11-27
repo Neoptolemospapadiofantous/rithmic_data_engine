@@ -41,6 +41,9 @@ Status is computed every day at 00:10 UTC by `scripts/mm_gates.sh` (`mm-gates.ti
 | **G3 · Pilot** | $250 live: $10 quotes, 15 markets, 2 weeks | real fills within 20% of the paper engine's; real slippage ≤ 1 bps; P&L sign agrees with paper | fill rate under half of paper, or markout 2× worse than paper |
 | **G4 · Scale** | $2,000 → $5,000 → $10,000 | each step holds G3's numbers for 2 weeks before the next | markout degrades with size: the strategy is at capacity |
 
+Before any money beyond the pilot: the execution gate `docs/mm_execution_gate.md` (X0–X9, 2026-11-04) — is the paper
+setting the one we can actually run (tier, fees, latency, request capacity), and does it survive running it.
+
 G1 and G2 run in parallel from today. G3 needs Phase 4 (account, key, order signing, server) built during G2.
 
 ## 4. Workstreams
@@ -172,6 +175,24 @@ Leverage is never used to reach a size: losses scale with position size, not mar
   Premium speed: only speed is robust (+4.3 bps vs Standard-from-Tokyo); best setting (max 3 quotes) +2.14 bps before the
   0.4 bps fee, fragile; every filter idea (trend/VWAP, flow, regime gate, lean, wider) lowers net. Forward A/B
   paper_prem44inv3 vs paper_prem44, adopt rule ≥ 7/10 days + total.
+- 2026-11-05 — **Founder: "we want to make the tests look as much as real life — all ticks, expenses".** The p44 A/B
+  (control / join0 / join1 / wide15, 57 markets each) ran with no request cap and no volume quota, 15 ms delays, no funding,
+  free taker exits and up to $980 of paper inventory — none of which one live account has. Replaced as the A/B judge by
+  20 LIVE-REPLICA paper accounts (`mm_paper --live-replica`, `scripts/mm_replica.sh`, unit `mm-replica@<variant>_<MARKET>`):
+  4 variants (ctl / j0 / j1 / w15) × the 5 TRADE markets (TIA, ZRO, SPX, BCH, GRAM), one market per process = one account,
+  with the live TIA config as deployed on Tokyo: $14 quotes, max 1 quote of inventory, maker 0.4 / taker 2.8 bps
+  (Premium, 0 LIT — docs.lighter.xyz trading fees, read 11-05), 45 ms order and cancel delay in exchange time (Tokyo
+  live journal 11-04/05: create→ack p50 37 / p90 40 ms over 2,574, cancel p50 37 / p90 50 ms over 2,558, + ~8 ms feed),
+  the quota with NO credits (one create per 16 s free slot, dead-man re-arm every 100 s takes a slot), live exits (a closing
+  side ignores the gates, rests ≥ 16 s, moves only when behind), hourly funding from market_stats (% per hour, settled on
+  the hour), day stop −$2.50, total stop −$5 (halts for good), position stop −$0.50, max hold 2 h, cooldown 15 min.
+  Margin is NOT modelled on purpose: at $14 × (1 position + 2 quotes) / 10× = $4.20 on $30 (14 %) the 60 % halt cannot fire
+  before the −$5 total stop. Not modellable: other bots reacting to our visible order (only live vs its twin shows it).
+  Running cost: Tokyo t3.medium ≈ $1.68/day at public AWS prices (not the bill). Judge: `scripts/mm_replica_report.sh`
+  (nightly in mm_gates → `data/mm_gates/replica/`). **Pre-registered rule:** after ≥ 3 complete UTC days, a variant may
+  restart live only if, summed over its 5 markets, net $ > the control's, net per account-day > $1.68 (the server), and
+  its $-weighted 10 s markout is not worse than the control's. paper_p44_join0 / wide15 stopped (disabled); prem44inv3
+  and p44_join1 keep running for the trade list and the Premium market ranking only. Day 1 of the old A/B is void.
 
 ## RL phase 1 — contextual bandit on counterfactual labels (2026-10-28, founder: "lets build it")
 Built: `mm_rl_label` (one row per 10-s window: the state at the window start + the markout-adjusted $ each quoting action — always

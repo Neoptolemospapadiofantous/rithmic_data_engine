@@ -7,6 +7,1306 @@ Dates are in ISO-8601 order (newest first).
 
 ---
 
+## 2026-11-27 — Stage switch: evaluation (2 NQ) → funded (1 MNQ) for the flag book (founder: "build the stage switch")
+- `config/lucidpro_eval_flags_config.json` (20 MNQ a flag) and `config/lucidpro_funded_flags_config.json` (1 MNQ): the deployed arm F rule
+  unchanged, Lucid Pro 50K limits (max loss $2,000 trailing, `drawdown_floor_lock` 50,100, stop + flatten at −$1,100 inside the $1,200 daily
+  limit), `dry_run: true`, on the Tradeify login like every dry book. Both pass `nq_executor --config X --check-config`.
+- `scripts/stage_switch.sh` — `status · watch · start-eval · to-funded --account ID · set-login --prefix P --account ID · stop · selftest`.
+  Keeps the stage in `data/stage/lucidpro_flags.json`, reads the stage's closed result from `live_trades`, trails the max-loss level on
+  end-of-day results (locks at +$100), and on PASS / FAIL / BREACH stops the unit (when `auto_stop`, the default while dry) and sends one
+  Telegram line; `PAYOUT_READY` when the funded result is above the buffer with the 40 % rule met. It never changes `dry_run` or a rule,
+  refuses to START a unit on weekdays 09:25–16:05 ET, waits for an open position before stopping a passed evaluation, and a refused start
+  leaves the stage file untouched. `selftest`: 15 cases pass; simulated start → pass → to-funded flow and the real database read checked.
+- `deploy/stage-switch-watch.{service,timer}` (every minute 09:30–16:10 ET on weekdays) — written, NOT installed.
+- Nothing started: no unit, no stage file. Not built: the other three funded legs on the same account (the plan's blocker).
+
+## 2026-11-27 — Plan: the funded 10:00 trade at 2 MNQ (founder's decision); the plan written into the go-live document
+- `docs/golive_plan_2026-12.md`: new section "The plan — 2026-11-27" — evaluation = NY flags at 2 NQ, one Lucid Pro 50K at a time; funded =
+  flags, cascade, weak-day long at 1 MNQ each and the 10:00 hold at 2 MNQ; second account after the first payout; what was decided against.
+  It states that the 2 MNQ on the 10:00 trade is a judgement call (missed its registered bar twice by a small margin), not a tested pass.
+- Dashboard `~/Desktop/bot/frontend/src/components/flags/AccountPanel.tsx` (front end only): the funded plan line and the funded preset
+  now say 10:00 trade 2 MNQ (about $300 of risk). Type-check clean.
+- No executor config or dry book changed (m10so_t1 + m10so_hold already trade 1 + 1 MNQ of the 10:00 signal as the scale-out).
+
+## 2026-11-27 — Research: the 10:00 trade at double size, on unseen starts — NOT CONFIRMED by a hair
+`research/preregistered/2026-11-27_hold_double_size.md` / `programs/hold_double_size.py` → `out/hold_double_size.txt`. On 428 starts
+2020-01 → 2021-11: first cash within 6 months 89 % vs 89 % (0.4 points short; 85 % vs 89 % at 2 ticks), median 3.1 vs 3.7 months,
+net +$5,235 vs +$4,922, evaluations 3.2 vs 3.9. Triple is no better than double. Ledger row in research/README.md. No config changed.
+
+## 2026-11-27 — Research: the 10:00 trade on the side of an unfilled gap — not confirmed on RTY; it is the known gap-side agreement
+`research/preregistered/2026-11-27_hold_unfilled_gap.md` / `programs/hold_unfilled_gap.py` → `out/hold_unfilled_gap.txt`. RTY kept − rest
+−0.34 R (p 0.19); on NQ / ES a gap on the trade's side is almost never filled by 10:00, so the read is with-vs-against the gap; skipping
+against-the-gap trades slows the plan. Forward tag registered from 2026-11-30. Ledger row in research/README.md. No config changed.
+
+## 2026-11-27 — Research: is the morning "straight" at the entry (seven at-entry measures, NQ + ES twins) — FAIL 0 of 14
+`research/preregistered/2026-11-27_straight_at_entry_battery.md` / `programs/straight_at_entry_battery.py` →
+`out/straight_at_entry_battery.txt`. Five measures roughly double the odds of a trend day in both periods, none lifts the trades'
+result in 2010-19; best lead: the 10:00 trade on the side of an unfilled gap (+0.38 / +0.57 / +0.65 R). Ledger row in research/README.md.
+
+## 2026-11-27 — Research: is there a regime at all (the trades' own clustering, two slow market states) — FAIL 0 of 20
+`research/preregistered/2026-11-27_own_regime_clustering.md` / `programs/own_regime_clustering.py` → `out/own_regime_clustering.txt`.
+Monthly results of every list and of the book have no serial correlation (−0.13 … +0.03); the own-record filter and the 20-session
+trend / volatility states separate nothing. Ledger row in research/README.md. No config changed.
+
+## 2026-11-27 — Research: ES 10:00 hold in the funded book / NQ 10:00 at double weight — FAIL 0 of 3 (mild improvements below the bar)
+`research/preregistered/2026-11-27_es_hold_in_funded_book.md` / `programs/es_hold_in_funded_book.py` → `out/es_hold_in_funded_book.txt`.
+Ledger row in research/README.md. No config changed.
+
+## 2026-11-27 — Research: the 10:00 hold with the 60-minute trend on ES — not confirmed; ES 10:00 hold trade list built
+`research/programs/inputs_hold/hold_es.json` → `out/hold_es_edge_lab/` (edge_lab PASS on ES: 386 trades, PF 1.73) and
+`research/preregistered/2026-11-27_hold_h1_bias_es_confirm.md` / `programs/hold_h1_bias_es_confirm.py` → `out/hold_h1_bias_es_confirm.txt`:
+with the 60-minute trend +0.17 / +0.34 / +0.28 R, p 0.16 — same sign as NQ, not significant. Correction in the regime-battery ledger
+row: dealer gamma had already been tested on the NQ option data on 2026-11-11 (0 of 5). No config changed.
+
+## 2026-11-27 — Research: variance risk premium, turbulence / absorption, statistical jump model — FAIL 0 of 43
+`research/preregistered/2026-11-27_regime_battery_vrp_turbulence_jump.md` (+ amendment 1) /
+`programs/regime_battery_vrp_turbulence_jump.py` → `out/regime_battery_vrp_turbulence_jump.txt`. Three regime reads from published work on
+the five trade lists: none is a candidate; the variance premium flips sign between periods on the flags, turbulence only repeats the
+post-2020 "bigger days pay more". Run directly after the 13:15 ET early close (runner guard not used; collector 0 dropped batches).
+Ledger row in research/README.md. No config changed.
+
+## 2026-11-27 — Research: higher-timeframe bias confirmation — FAIL 0 of 35
+`research/preregistered/2026-11-27_htf_bias_confirmation.md` / `programs/htf_bias_confirmation.py` → `out/htf_bias_confirmation.txt`:
+daily (20 / 50 / 200), weekly, 4-hour and 60-minute bias at 09:30 as a confirmation on flags, 10:00 hold, cascade, gap retest and the
+weak-day long. Nothing passes; the 10:00 hold leans with the 60-minute and 50-day bias since 2020 (forward watch). Run directly at
+13:0x ET (runner guard not used; collector 0 dropped batches). Ledger row in research/README.md. No config changed.
+
+## 2026-11-27 — Research: gap retest swap (FAIL 0 of 2) and the two-state HMM regime filter (FAIL 0 of 9)
+- `research/preregistered/2026-11-27_gap_retest_swap.md` / `programs/gap_retest_swap.py` → `out/gap_retest_swap.txt`: swapping cascade +
+  weak-day long for the gap retest halves the 2020-26 drawdown but is no better per drawdown in the unseen 2011-19 period and is slower
+  for 2024-25 starts.
+- `research/preregistered/2026-11-27_hmm_regime_filter.md` (+ amendment 1) / `programs/hmm_regime_filter.py` → `out/hmm_regime_filter.txt`:
+  the LSEG article's regime neither filters nor sides our trades; its own rule loses to buy and hold on NQ.
+- Both were run directly at 12:56 ET on the founder's word ("run everything now"; CME early close 13:15 ET) — `research_run.sh` refuses
+  weekdays 09:00-16:30 ET and was not used; `data/research_runs/runs.jsonl` carries the verdicts with that note. Collector: 0 dropped batches.
+  The two one-shot timers set up for 16:32 / 16:34 ET were stopped. Ledger rows in research/README.md. No config changed.
+
+## 2026-11-27 — Research: one-day pass (LucidPro) vs daily payouts (LucidDaily) for the fastest first payout — FAIL 0 of 6
+`research/preregistered/2026-11-27_fastest_first_payout.md`, `research/programs/fastest_first_payout.py` → `out/fastest_first_payout.txt`
+(+ `research/programs/inputs_calendar/fomc_days.txt` from the calendar table). The daily-payout plan is slower in every comparison: its
+40 % rule sits in the evaluation, which the flags pass slowly. Ledger row in research/README.md. No config changed.
+
+## 2026-11-27 — Research: two evaluations a day with no money limit — PASS 2 of 2 (upper bound)
+`research/preregistered/2026-11-27_two_accounts_daily_budget.md`, `research/programs/two_accounts_daily_budget.py` →
+`out/two_accounts_daily_budget.txt`. Buying a new Lucid Pro evaluation whenever a flag has no account to trade on (≤ 2 a day) nets a mean
++$12.4-12.7k over 12 months at list price (median +$4.6-5.2k, ~20 % of starts below zero), using 42-57 evaluations a year — the flags
+cannot absorb $6,000 a month. Ledger row in research/README.md. No config changed.
+
+## 2026-11-27 — Research: two evaluation accounts a day (four readings) — FAIL 0 of 6
+`research/preregistered/2026-11-27_two_accounts_a_day.md`, `research/programs/two_accounts_a_day.py` → `out/two_accounts_a_day.txt`
+(+ `out/sess_trail_5y/`: the five overnight windows' 0.5 R-trail trade lists 2021-11-26 → 2026-11-25). A second evaluation account
+does not bring the first payout sooner in any reading; it earns 1.5-1.8× over 12 months for ~2× the evaluations and more losing starts.
+Ledger row in research/README.md. Nothing changed in configs or on the dashboard.
+
+## 2026-11-27 — Research: pass big, fund small (Lucid Pro 50K) — PASS 1 of 4; /flags account panel shows the plan
+- `research/preregistered/2026-11-27_pass_big_fund_small.md`, `research/programs/pass_big_fund_small.py` → `out/pass_big_fund_small.txt`
+  (run once through `scripts/research_run.sh`; ledger row in research/README.md). Evaluation on the NY flags at 2 NQ, funded on a small
+  book, $300 budget, 1 tick of slippage: only "all four at 1 MNQ each" passes all five checks (61 % paid within 6 months at $50 an
+  evaluation, 42 % at list price); the big-evaluation split beats an evaluation at funded size by 36-40 points in three of four books.
+- Dashboard (`~/Desktop/bot/frontend/src/components/flags/AccountPanel.tsx`, front end only): a "Plan — pass big, fund small" line under
+  the account tiles (text follows the account's stage) and two new size presets in the settings ("evaluation · pass big (2 NQ flags)",
+  "funded · small (1 MNQ each)"). Existing presets and the saved account are unchanged. Type-check clean; read back from the live page.
+- No executor config, rule or dry book changed.
+
+## 2026-11-27 — flags_daily: a CME holiday / early close is a calendar halt, not a mismatch; go-live plan status audit
+- `scripts/flags_daily.sh`: when the executor's own log shows `HALTED:CME holiday / early close` for the day, the arm is reported as
+  `CALENDAR HALT … replay flags not taken: N (not a mismatch)` and no alert is raised. Why: on 2026-11-26 (Thanksgiving, 13:00 ET
+  close) the three flag books halted entries by design, the replay (no calendar) took a 10:18 long, and the forward report turned RED
+  on "flag entries differ from the replay". Re-run for 11-26: exit 0; `abk_forward_report.sh` → both accounts AMBER.
+- `docs/golive_plan_2026-12.md`: "Status audit — 2026-11-27" — gate by gate, and the blocker that three executors cannot trade one
+  account (account-wide instance lock + net reconciler) with the four ways forward. No rule or config changed.
+
+## 2026-11-26 — Lean 4: the prop-account rules proved, and every simulator compared against them (founder: "how can we add lean programming to test all of our math" → "sure")
+`research/lean/prop_rules/` (new; Lean 4.36 in `~/.elan`, 3.1 GB, installed today). Research checker only — never in the trading path.
+- `PropRules.lean`: Lucid Pro 50K as one state machine in integer cents (evaluation → funded → payout / breach → new evaluation),
+  numbers as read from Lucid's help centre 2026-11-19 and pasted by the founder today. PROVED for any list of days: the breach line
+  never moves down, never passes start + $100 and a live account is always above it; an account closes exactly when the day ends at
+  or below the line; every approved payout is ≥ $500, ≤ its cap, leaves the buffer untouched, meets the cycle minimum and the 40 %
+  rule, resets the cycle and cannot itself breach; earned = balance + paid + balances left in closed stages, to the cent.
+- `Main.lean` (`.lake/build/bin/oracle`) runs those rules over a day list; `cpp_oracle.cpp` chains `src/paper/payout_sim.hpp`
+  (plan `lucid_pro_50k`) the same way; `compare.py` diffs Lean vs the Python chain behind today's Lucid numbers vs the C++ simulator
+  on the two real 5-year day lists (`fixtures/`) + 30 seeded random / exact-edge lists (640k days, 9,770 events): 0 differences.
+  Three deliberately wrong variants (41 % rule, wrong cap, breach line off by 1 cent) are each caught.
+- Finding: `payout_sim.hpp` does not model the cycle's $500 minimum profit (its own comment) — over those inputs that changes 2 events.
+- Run: `research/lean/prop_rules/check.sh` (~10 s; skips cleanly without Lean). Not wired into `make hermes`.
+- Limits: rule logic only. It does not check the trade lists fed in, intraday breaches on open loss, Lucid's live-review pool after
+  payout 5, or whether Lucid applies a rule the way it is written here.
+
+## 2026-11-26 — Executor: one `[FEED-LAG]` line a minute (founder: "check the flags mismatch", "add the feed delay logging")
+Why: 2026-11-25 09:49 ET the three dry flag books skipped the replay's first flag — `Signal SKIPPED — feed 17.7s behind (max 5.0s)` —
+and took the next one a minute later (25,130.25 instead of 25,160.25; both lost). The stale-feed guard worked as designed;
+`flags-daily.service` ends "failed" on any executor-vs-replay mismatch, which is what it showed. Cause of the delay not found in
+the logs: the collector wrote every second (no gap, no dropped batch); a Postgres checkpoint 5 × the usual size ended at 09:49:13;
+main disk 93 % full, swap full. First feed-delay skip in 11 flag signals of this book (2026-10-01 09:48 had one of 28 s).
+- `src/execution/notification_router.hpp`: `notif::FeedLagMinute` (worst and latest tick delay since the last `take()`).
+- `src/execution/executor_main.cpp` (pg feed only): every processed tick's delay vs the wall clock is tracked; at each minute
+  change one line `[FEED-LAG] ET=HH:MM previous minute: worst X s, latest Y s over N ticks (entries skipped above Z s)`, with
+  `— OVER THE LIMIT` when the worst exceeded `feed_max_lag_s`. No trading logic changed. The first one or two lines after a start
+  show the warm-up catch-up (≈ 135 s) — expected.
+- `tests/execution/test_orb_strategy.cpp`: `feed_lag_minute_tracks_worst_and_latest` (25/25).
+- Built in `build-exp/` first, then `build/nq_executor` at 18:15 ET (after hours); `--check-config` OK. Dry books restarted on the
+  new binary (all were `dry_run: true` and flat), four at a time; `flags_sess_asia` left on the old binary because its window was
+  open — it gets the line at its next restart. Normal delay reads 0.1–0.5 s.
+- Also on the ledger: backlog item 53, the 2-bar reversal after a big level — FAIL (`research/README.md`, 2026-11-26).
+
+## 2026-11-26 — Research round: levels, time of day, the cloud macro plan, credit stress (founder: "I wanna test flags or pullbacks on levels" … "document everything")
+Summary with every number: `docs/research_2026-11-26.md`. Ledger rows: `research/README.md` (seven new rows dated 2026-11-25 / 26).
+No trading rule, config or running unit changed. Nothing in `build/` was rebuilt.
+- Eight pre-registered runs through `scripts/research_run.sh` (pre-registrations in `research/preregistered/2026-11-25_*` and
+  `2026-11-26_*`, programs in `research/programs/`, outputs in `research/programs/out/`): `flag_on_level` (0 of 11),
+  `flag_on_level_all` (0 of 44), `flag_turn_after_fail` (FAIL), `cloud_plan_new_parts` (0 of 38), `macro_regimes_revalidate`
+  (1 of 59: cascade after credit widened — not robust), `leads_confirm_es` (0 of 3), `credit_sizing` (0 of 4).
+- `research/programs/wick_flag_replay.cpp`: research-only option `GATE_FILE=csv` (date, minute, side) — a signal is taken only on a
+  listed day, after that minute, on that side; everything else is released as not executed. Unset = unchanged (ungated output
+  byte-identical to `out/flags_abkcfg_trades_filled.csv`). Built as `build-exp/wick_flag_replay_gate`; `data/flags_forward/wick_flag_replay`
+  is rebuilt by `scripts/flags_daily.sh` on its next run because the source is newer (same behaviour without the variable).
+- Data: eight public FRED series downloaded to `data/regime/fred_20261126/` (DFII10, WALCL, WTREGEN, RRPONTSYD, BAA10Y, DGS10, DGS2,
+  DTWEXBGS; plus BAMLH0A0HYM2, which FRED now serves for 3 years only). `fredgraph.csv` needs `&cosd=2009-01-01` from this box —
+  the full-history request times out.
+- Descriptive, not pre-registered: the deployed flag rule replayed one entry window at a time (edge 09:30–11:00, ≈ 0 from 11:30,
+  negative after 13:30) — in the `flag_turn_after_fail` ledger row.
+- Page: `research/programs/out/macro_trades_3d/` (`index.html` + `trades.json`, 6,914 trades × 7 macro readings) published as a
+  private artifact, https://claude.ai/artifact/VcmAbS1DevS1sutf8mjwqw.
+- Backlog: item 53 in `research/backlog_2026-11-22.md` (2-bar reversal after a BIG level; open, not pre-registered).
+
+## 2026-11-25 — Main disk full: room made without deleting data, nightly disk-tidy
+
+Founder: "make sure all of our data we optimize and make room on our pc" — "can we reduce their size?" — "test it and do it".
+The main disk was at 100 % (1.8 GB free): the 02:40 Postgres dump and the 08:00 desk cycle both failed with "No space left".
+After the work below it has 65 GB free.
+
+- **Local dumps**: `scripts/local_backup.sh` keeps 1 dump on the main disk (was 3) and 7 on the second drive (was 14, `DEST_KEEP`);
+  dumps are now ~11 GB each. The failed dump was re-run by hand and succeeded.
+- **`scripts/log_rotate.sh`** (new): for each `data/logs/*.log` above 100 MB the part older than 3 days is compressed to
+  `rithmic_archive/logs/` on the second drive, verified by sha256, then cut off the front of the live file in place
+  (`fallocate --collapse-range`). Writers use append mode and are not restarted. Tested on a scratch log with a live
+  appender (original bytes intact, no appended line lost); the first real run moved 10.2 GB from 26 logs.
+- **`scripts/mbo_offload.sh`** (new): closed Bitstamp MBO day files move to `rithmic_archive/mbo/bitstamp/` on the second
+  drive after a sha256 match; a symlink stays at the old path (88 days, 35 GB moved). Read them with `zstd -dc < file` — the
+  zstd CLI refuses a symlink given as an argument.
+- **Found, not fixed:** 58 of the 88 Bitstamp day files fail `zstd -t`. Each collector restart leaves a cut frame followed
+  by a new one, so a plain `zstd -dc` stops at the first cut (ethusd 2026-11-14: 61 MB of ~8 GB). Every frame still decodes
+  from its own magic number (`28 b5 2f fd`) up to the cut, so only the unflushed tail at each restart is missing. The files
+  were like this before the move (sha256 equal). A reader of this archive must decode frame by frame.
+- **`deploy/disk-tidy.{service,timer}`** (installed, 04:10 local nightly): runs both scripts, log `data/logs/disk_tidy.log`.
+- **`scripts/pg_move_cold_tables.sh`** (new, NOT run — needs sudo): moves `mm_paper_quotes` (46 GB) and `paper_signals`
+  (23 GB) with their indexes to a tablespace on the second drive; probe table first, 15 s lock timeout with retries,
+  `--check`, `--back`. After it runs, those two tables depend on the second drive being mounted.
+- Also: 48 logs untouched since 11-10 compressed to `rithmic_archive/logs_20261125/`; the uv download cache (11 GB) cleared;
+  the dashboard front end runs as the transient user unit `dashboard-frontend-dev` (3 GB cap; does not survive a reboot).
+- Database is 270 GB on the main disk: `ticks` 131 GB (35 GB heap + 96 GB indexes), `bbo` 51 GB. Not changed.
+
+---
+
+## 2026-11-24 — StarNet desk: standing search for a new filter or an uncorrelated strategy, and a daily review
+
+Founder: "at starnet to keep doing tests until something is found" — "new filter" — "or uncorrelated strategy" — "and a daily review".
+- `~/starnet-work/memory/DESK.md`: section "2026-11-24 FOUNDER DIRECTIVE" — the two targets, what FOUND means, this week's closed doors.
+- `scripts/starnet/desk_cycle.sh`: each cycle publishes `research_data/FOUNDER_BOOK_DAILY.csv` (the working trades' daily $ per 1 MNQ
+  through 2024-12-31 only — the holdout stays sealed; from `research/programs/out/founder_book_daily_insample.csv`) and every desk idea's
+  `<id>.monthly.csv`, so the crew can measure overlap with the founder's book (closes the "no agent can measure overlap" gap in the briefs).
+- StarNet job `REVIEW: daily search review for the founder (23:10)` (agent SABLE, Opus, id 567f4c22-…): writes `desk/<stamp>-REVIEW.md` every day.
+- `scripts/starnet/desk_watch.sh check`: sends the review's "Today in short" block to Telegram once per file; alerts after 26 h without one.
+Not changed: adapter caps (40 calls/h, 300/day, shared with the MM and Crispfolk jobs — the desk ran at 271/300 on 2026-11-24).
+
+## 2026-11-24 — Gap retest dry twin: 45-minute path gate + 0.5 R trail (`leg_gap_or_retest_trail`)
+
+Founder: "yes add the dry twin" after research/preregistered/2026-11-24_gor_trail_drawdown.md (T2 PASS, candidate).
+- `src/execution/trend_strategy.hpp`: `gr_path_n` / `gr_path_min` (skip the retest, day spent, when the signed efficiency of the last
+  N one-minute closes before the entry is ≤ the cut; < 10 closes = kept) and `gr_trail_r` (once the trade is k × R in favour the stop
+  trails k × R behind the best price, ratcheted at each completed 1-minute bar after the signal bar; the target stays). Defaults off —
+  every existing gap_or_retest config is unchanged.
+- `src/execution/executor_main.cpp`: an armed gap-retest trail goes through `check_external_stop`; the bracket's target is checked
+  beside it (that path has no target leg).
+- `tests/execution/test_trend_strategy.cpp`: gate skip, gate pass, trail arming at +0.5 R, ratchet, never loosens, cleared on close.
+- `config/leg_gap_or_retest_trail_config.json`: DRY RUN, 1 MNQ, the plain leg plus `gr_path_n 45`, `gr_path_min 0.14`, `gr_trail_r 0.5`.
+  The plain `leg_gap_or_retest` keeps running beside it.
+Known difference from the backtest: the backtest fills a trailed exit at the stop less 2 ticks even when the next bar opens beyond it.
+
+## 2026-11-24 — Prop plan switched to Lucid Pro 50K in the scorecard and the forward report (founder: "ok so we choose lucid pro", "switch the dry books and report to lucid pro rules")
+- `src/paper/payout_sim.hpp`: new plan `lucid_pro_50k` (eval $3,000 in one day, no consistency; $2,000 end-of-day trail locking at $50,100;
+  $1,200 daily loss limit of the "DLL On" version, modelled soft — ASSUMED; payouts above a $2,100 buffer, caps $2,000 then $2,500, ≥ $500,
+  best day ≤ 40 % of the cycle, 90/10). Not modelled: the cycle's own $500 minimum profit. `test_payout_sim` 41/41 (built in `build-exp/`).
+- `scripts/prop_scorecard.sh`: every `lucid*` book is now scored against `lucid_pro_50k` (was `lucid_flex_50k`; `PROP_PLAN_<book>` overrides).
+- `scripts/abk_forward_report.sh`: the Lucid account is reported as Lucid Pro 50K with the $1,200 daily limit counted on every day and a
+  progress line (evaluation → funded → payouts under the Pro rules, closed P&L). The key `lucidflex` (units, DB labels, benchmark) is kept.
+- `config/lucidflex_abk_*_config.json`: a `_note_plan` only — the loss limit is the same on Pro, no trading parameter changed, no restart.
+  `docs/golive_plan_2026-12.md` names Lucid Pro. `build/` not rebuilt (the scorecard reads the header text; no executor uses the plan table).
+
+## 2026-11-22 — Pre-registered test runner + backlog queue on the desk cycle; Markov day-type and backlog tests (founder: "build it", "do both, run all the open tests too")
+- `scripts/research_run.sh <pre-registration name> [args]`: runs one pre-registered research program once (refuses weekdays 09:00–16:30 ET and a
+  test that already has an output), records the program's own VERDICT line in `data/research_runs/runs.jsonl`.
+- `scripts/starnet/desk_backlog.sh`, called by `desk_cycle.sh` every 4 h: runs what is listed in `research/backlog_queue.txt`, writes new verdicts to
+  `~/starnet-work/desk/<stamp>-BACKLOG.md`, publishes `research_data/BACKLOG.md` (newest `research/backlog_*.md`) and `RESEARCH_RUNS.jsonl` to the crew.
+  The crew cannot queue tests (read-only clone); a founder session does, with a pre-registration.
+- StarNet STEER prompt: reads BACKLOG.md and the newest `*-BACKLOG.md`, and ends with a `## Founder queue` section (tests edge_lab cannot express).
+  Job backup `~/.local/share/rithmic-desk/backups/cron-jobs-pre-backlog-20261122.json`.
+- Research run today (all in research/README.md, mapping of the 52-item backlog in `research/backlog_2026-11-22.md`): day-type Markov chain FAIL as a
+  predictor; backlog batch 1 and 2 ALL FAIL; raw order book at the 20+ box break 0 of 4 (`research/programs/box_break_mbo.cpp`, built outside `build/`).
+- No engine code, config or live path changed.
+
+## 2026-11-20 — StarNet NQ edge desk switched back on (founder: "go for this")
+- StarNet jobs RESEARCHER, REGIMES, FLOWLAB, FLOWS, SKEPTIC, STEER, BRIEF and CURATOR re-enabled (off since 2026-10-26, "replaced by the MM desk"); `rithmic-research-sync.timer`
+  enabled again (cycle every 4 h). MM-STEER / MM-BRIEF and the Crispfolk jobs untouched; adapter caps unchanged (40 calls/h, 300/day, shared).
+  Job list before the change: `~/.local/share/rithmic-desk/backups/cron-jobs-pre-nq-resume-20261120.json`.
+- `scripts/starnet/desk_cycle.sh` copies `research/README.md` to the clone's `research_data/FOUNDER_LEDGER.md` every cycle (the ledger is uncommitted, so the
+  read-only clone could not see it); three lines appended to `~/starnet-work/memory/DESK.md` (read the ledger, what is traded by hand, the $5 cost bar).
+- Off again: disable the eight jobs in StarNet → routines and `systemctl --user disable --now rithmic-research-sync.timer`.
+- First cycle wrote NOTHING (36 calls): RESEARCHER and REGIMES lost their tools mid-run — the 2026-10-23 failure again. Cause found: claude-bridge denied 12 named
+  CLI tools but CLI 2.1.329 registers 20 more (SendMessage, Cron*, RemoteTrigger, ToolSearch, …); the model switched to native calls and could not return to the
+  harness tools (one run messaged another Claude session). Fix in `~/claude-bridge/claude_service.py`: `--tools ""` (CLI init event lists 0 tools); bridge
+  restarted, `/complete` verified; logged in SHARED.md §5. Backup `~/.local/share/rithmic-desk/backups/claude_service.py.pre-20261120`. Uncommitted there.
+- Second cause, found on the re-test (17 turns, 14 tool calls, still no file): `~/claude-bridge/openai_adapter.py` parsed tool calls with strict JSON, so a call
+  whose `cmd` held raw newlines (a heredoc script) came back as prose and ended the run. Now `strict=False`; adapter restarted. Backup beside the other one.
+
+## 2026-11-20 — Cascade pad on /flags; order book at the box break 0 of 6 (founder: "go for all")
+
+- **Dashboard (bot repo, frontend only, no backend change):** `frontend/src/components/flags/GoBoard.tsx` gains `cascadeLive()` +
+  `cascadePad()` and `frontend/src/app/flags/page.tsx` shows a third pad, "Strong-open cascade": the so_cascade_2r rule read from the
+  page's own bars — 09:50 more than 0.25 × ATR14 from the 09:30 open, else 10:30 / 11:00 / 11:30 at 0.30 × ATR14; stop 0.25 × ATR14,
+  target 2 R, flat 15:55, one trade; ATR14 = the 10:00 pad's 14-session mean range; size from the account's risk (1 MNQ minimum, the
+  pad says when 1 MNQ risks more). States PRE-FLIGHT / NOT YET / LOOKING GOOD / GET READY / GO (3 minutes) / IN TRADE / WON-STOPPED-
+  CLOSED / NO TRADE TODAY; chart chip + timeline pin; the account guard applies. Checked: tsc + eslint clean; the pad's signal, entry
+  and exit equal an independent calculation on 119 of 120 recent sessions (the other differs by one tick of rounding); seen on the
+  live page for 2026-11-20 (short 10:30, target 11:36). Display only — nothing places an order. No weak-day pad: the founder removed
+  that leg from the /flags plan on 2026-11-19. The gap-retest account simulation was already run on 2026-11-19 (book_add_trades.py).
+- **Research:** `research/programs/small_box_book.py` (pre-registered `research/preregistered/2026-11-20_small_box_book.md`) — top-of-book
+  imbalance and aggressor share at the box break, 2023-03 → 2026-03: 0 of 6 reads pass.
+
+## 2026-11-20 — Volume as an exit on the working legs: 0 of 27 (founder: "more tests with volume")
+
+Research only. `research/programs/volume_exits.py` (pre-registered in `research/preregistered/2026-11-20_volume_exits.md`): take
+profit on a volume spike with the trade, get out on a spike against it, get out when volume dries up — on nine edge_lab legs, exact
+early exits, random-timing twins. None passes; taking profit on a spike is worse than a random early exit on every leg.
+
+## 2026-11-20 — Volume going with the setup's direction on the working legs: 0 of 18 (founder: "volume patterns if it alligns with the set up")
+
+Research only. `research/programs/volume_with_setup.py` (pre-registered in `research/preregistered/2026-11-20_volume_with_setup.md`):
+share of the last 20 minutes' volume in minutes that closed the trade's way, on nine edge_lab legs. Volume is already with the trade
+on 70-87 % of entries; neither "with" as a take rule nor "against" as a skip rule passes on any leg.
+
+## 2026-11-20 — Quiet-then-loud volume pattern on every working strategy: 0 of 11 (founder: "test this for all working strategies with the volume")
+
+Research only. `research/programs/volume_pattern_working.py` (pre-registered in `research/preregistered/2026-11-20_volume_pattern_working.md`)
+reads the box-break volume pattern, clock-adjusted, on the existing trade lists of arm F flags, the 10:00 momentum trade, the cascades,
+strong open, gap or retest, gap breakout, ORB best-of, the 5m flag and the two ES legs. The pattern lands on 1-4 entries a year per
+strategy and is not better where it does; quiet-only and loud-only flip sign between periods. It stays a box-break read.
+
+## 2026-11-20 — Small-box break: volume, validation, the box as a flag (founder: "or volume" → "validate those again … how its formed with the flag")
+
+Research only, no engine or config change. `research/programs/small_box_volume.py` and `small_box_validate.py` (pre-registered in
+`research/preregistered/2026-11-20_small_box_volume.md` and `2026-11-20_small_box_validate.md`; outputs in `research/programs/out/`).
+- Volume at the break taken with the day: 3 of 6 cells passed; validation (clock placebo, excess-vs-clock dry-up, time-matched twin,
+  ES at $5) keeps two — box volume dries up, then the break bar is ≥ 1.5 × the box mean: NQ 3-5-minute box +0.062 / +0.190 / +0.047 R,
+  1-minute box +0.022 / +0.176 / +0.073 R; ES confirms on 2020-26. Margin over a random entry on the same day +0.03 … +0.05 R; long side only.
+- The larger-box dry-up alone fails on ES. A loud break bar alone is not better.
+- Box as a flag: 0 of 6 pass. A pole with the break is positive but rare and not above the twin; a pole against the break loses on NQ and ES.
+
+## 2026-11-20 — Small boxes on 1-5 minute charts: three more tests, 0 of 8 pass (founder: "more tests")
+- Research only, no engine change. `research/preregistered/2026-11-20_small_boxes.md` (written before the run), `research/programs/small_boxes.py` →
+  `out/small_boxes.txt`; one row in `research/README.md`. Box break with the day's context is positive (M +0.05 / +0.11 / +0.10 R) but below a random minute
+  with the same context (+0.12); failed breaks lose; stacked boxes are no better than unstacked breaks.
+
+## 2026-11-20 — "Deep fair value play" (Daily Cammy video): tested, 0 of 8 pass
+- Research only, no engine change. `research/preregistered/2026-11-20_deep_fair_value.md` (written before the run),
+  `research/programs/deep_fair_value.py` → `out/deep_fair_value.txt`, transcript `research/programs/inputs_cammy/uTtyOlBMPfs.txt`; one row in `research/README.md`.
+  Acceptance beyond the value area then a return to the edge / POC, traded with the shift: net R ≤ 0 in 2010-19 in every cell, no cell reaches t 2 on 2020-26,
+  and the acceptance condition does not beat a plain level touch.
+- Round 2, with context (gap side / straight path / VWAP side / all three; RTH): 1 of 16 pass — prior-profile edge with all three reads, +0.16 / +0.35 / +0.09 R,
+  13-19 trades a year. The market-entry twin on the same reads is positive everywhere (+0.10 / +0.16 R, ~86 a year): the context carries it, not the level.
+- Round 3, overlap with the 10:00 momentum trade: not a new trade. Without a 10:00 signal the prior-profile twin loses (−0.08 / −0.09 / −0.28 R) and the
+  developing-profile twin fades to zero (+0.20 / +0.08 / +0.01 R, t 1.2).
+
+## 2026-11-19 — Flags with a fast EMA: tested, not adopted (founder: "test flags alongside a fast ema")
+- Research only, no engine change. `research/preregistered/2026-11-19_flag_fast_ema.md` (written before the run),
+  `research/programs/flag_fast_ema.py` → `out/flag_fast_ema.txt`; one row in `research/README.md`.
+- 5 filters (side of EMA 9, slope, EMA 9 vs 20, stretched, touch) and 3 exits (close across EMA 9 / EMA 20 / EMA 9 after +1 R)
+  on the 3,068 arm F trades 2010-26: 0 of 8 pass. EMA exits double the win rate and remove the edge.
+- Same day, 10:00 momentum entered on a pullback or scaled in (EMA 9 / 20, VWAP, VWAP ± 1 SD; `2026-11-19_m10_pullback_entry.md`,
+  `m10_pullback_entry.py`): 0 of 12 pass — the market entry at 10:00 stays.
+- Same day, the stop-placement follow-up at equal dollar risk (`2026-11-19_m10_stop_placement.md`, `m10_stop_placement.py`): 0 of 11 pass.
+- Same day, VWAP ± SD bands per session (`2026-11-19_vwap_sd_sessions.md`, `vwap_sd_sessions.py`): 0 of 16 session cells pass; one lead (NY-open band walk since 2020);
+  the bands do not filter flags or the 10:00 trade.
+- Same day, parameter grids for a faster trigger (`2026-11-19_param_grid_faster_trigger.md`, `m10_grid.py` 720 cells, `flag_param_grid.py` 432 cells): both FAIL the
+  walk-forward bar; today's flag rule stays; lead = 10:00 momentum with efficiency ratio ≥ 0.20 (~85 trades/yr, same or higher yearly R). No engine or page change.
+- Same day, volume patterns (`volume_patterns_hand.py`, 0 of 12 pass) and round 2 (`hand_round2.py`, 0 of 8 pass): the 0.20 straightness lead is closed (marginal days
+  earn ~0 since 2020); one minute of delay on the 10:00 entry costs ~0.1 R; no calendar or volume skip. No engine or page change.
+- Same day, session seasonality (`session_seasonality.py`): session range is seasonal by weekday (all three sessions) and Asia by month; type mix and direction are not.
+  Leads on the hand trades: Friday flags stronger, opex-week flags weak since 2020. No engine or page change.
+- Same day, macro conditions on the two hand trades (`macro_hand.py`): 1 of 44 passes (flags when VIX closed above 3-month VIX, about +1.1 R vs +0.3 R); the VIX-fall
+  day effect holds only since 2020; daily-trend filters do not help arm F. No engine or page change.
+- Same day, the 'wick off the EMA / VWAP band' idea on the 10:00 trade (`m10_wick_grade.py`, `m10_wick_reentry.py`, `m10_wick_reentry_twin.py`): the A+ combination fails;
+  later wick-off entries on signal days earn about +0.2 R but no more than a same-minute entry without the wick. No rule adopted.
+- Same day, prop-account simulation of the two hand trades (`hand_prop_sim.py`, Lucid Pro 50K rules as recorded 2026-10-23, one eval a week): positive in every size cell and
+  under a pessimistic open-loss bound; first payout median 80-110 sessions; 1 start in 4 unpaid after 12 months. Rules and account limits to re-verify before buying.
+- Same day, trailing stops on the 10:00 trade (`m10_runner_trail.py`): 0 of 8 beat the entry-stop runner; flags trails were already closed. No change to the pad.
+- Same day, dashboard only (bot repo, uncommitted): /flags gains "The plan" section (regime gauge, numbered confluences, buy + sell drawings, look-alikes, size hints),
+  a macro note on the flags pad (`_macro` in ui/routers/wickflags.py), and the 10:00 pad / card / chart now use the day-scaled scale-out (1 R = 0.15 × the 14-session
+  mean range, half off at +1 R, runner stop at entry, flat 15:54; micros for about $600 of risk) instead of the fixed 30 / 15.25 bracket. Server rule checked against
+  hand_round2.py on shared days (0.49 / 0.50 / 4.94 R). Backend restart after the close loads it.
+- Same day, prop plans without a best-day rule (`hand_prop_firms.py`): steadier than Lucid Pro only if a funded account may keep paying beyond 5 payouts —
+  true for no Lucid plan (verified); unverified for Tradeify Select Flex / Elite Trader Funding.
+- Same day, the 10:00 trade with a 20-40 pt stop and re-entries (`m10_tight_reentry.py`): 1 of 15 passes by a hair (40 pts, no re-entry); on prop accounts every tight-stop
+  version earns less and pays in fewer months. The pad keeps the 0.15 ATR stop.
+- Same day, day management grid on the flags (`day_martingale_grid.py`, 48 cells) and a search for the fastest first payout (168 settings on Lucid Pro): doubling is leverage,
+  not edge; exit-at-breakeven is the worst lever; no sizing brings the first payout under ~5 months median or above 30 % within 3 months.
+- Same day, faster-payout search: LucidDaily (no best-day rule, news restriction) and every sizing / management idea leave the first payout at 100-180 sessions;
+  adding cascade + weak-day long to the book shortens it to ~106 sessions and cuts unpaid-after-a-year from 26 % to 9 %.
+- Same day, validation pass before manual trading (README row 'VALIDATION OF THE HAND SETUP'): rules consistent across programs, server = research; found and fixed:
+  the 10:00 pad would have fired on holidays / early closes (server `_calendar` now returns `short`; 10:00 stands aside, flags warn). Unseen hole data: flags +0.23 R (n 109).
+- Same day, dashboard (bot repo, uncommitted) + `docs/hand_prop_plan_2026-11-19.md`: /flags gets **The account** panel (rules in `data/flags_forward/account.json`,
+  every saved version in `account_log.jsonl`, state computed from the journal rows under the account's name; API `GET/POST /api/flags/account`): balance, max-loss level,
+  daily limit, target, days left, the dollar risk the next flag / 10:00 trade may carry, one-click logging and closing of trades; both pads go red when the account says stop;
+  the 10:00 trade's size follows the account's risk; a late-entry state on the 10:00 pad (10:03 after a wick off EMA 9 / 20); the plan section gains the seven-step
+  mechanism and the account / prop plan. Lucid Pro rules re-read on support.lucidtrading.com the same day.
+- Dashboard (bot repo, uncommitted): /flags chart draws EMA 9 / 20 and VWAP ± 1 / 2 SD on every session as a read only.
+
+## 2026-11-18 — Forward reports follow the books that run; macro plan follow-up (founder: "ok lets continue")
+- `scripts/flags_daily.sh`: arms list gains `abk_flags`, `lucidflex_abk_flags`, `etfeod_abk_flags` (the old `lucid50flex_flags*`
+  arms stopped; the old band is not applied to the new books). `D0` (replay start date) is now set before the arm loop — with
+  every arm skipped it was empty and the 1 NQ plan recorded 0 trades from 2026-11-06 to 11-17; those days were re-run
+  (data/flags_forward/plan_1nq.csv).
+- `abk-forward-report.timer` installed (user unit, weekdays 16:35 ET). First run: both launch accounts RED (blown once on closed P&L).
+- `research/programs/forward_trade_tags.py`: two watch labels per day and trade (5-session rise > 3 %; above the 200-session
+  average with prior VIX ≥ 20); run each evening from `scripts/abk_forward_report.sh`.
+- Docs: `docs/macro_plan_2026-11-18.md` section 10 (status of each open item, cause of the bars_1m holes), research/README.md row.
+- Research: `research/programs/lock_then_blown.py` (pre-registered) — a fresh launch account is blown within 6 sessions 31-53 % (Lucid) /
+  11-36 % (ETF) of the time; "reduced book after the lock" FAILS on both; nothing changed in the launch configuration.
+- `scripts/abk_forward_report.sh`: new verdict rule — RED only when the bots diverge from the research (a leg not active, the flag
+  leg's entries / fills differ from the replay in today's flags_daily report, or the record is under the benchmark band); a blow-up
+  on closed P&L is AMBER. Timer moved to 16:45 ET so it runs after flags-daily (16:40).
+- `research/programs/flag_book_log.py` (pre-registered): the order book in the minute before every forward flag →
+  data/flags_forward/book_log.csv, printed nightly by `scripts/flags_daily.sh`; one judgement at 100 flags.
+- No executor, config or strategy code changed.
+
+## [Unreleased] — 2026-11-11 session stories
+- research: `session_stories.py` (a story for every NQ session 2010-26) and `ride40.py` (40-pt ride from 10:00), descriptions only.
+- research: session-story tests T1-T4 (extreme-in hold, analog days, level order, one-sided morning) — 0/4 pass; ledger 1,101.
+- research: `day_type_when_known.py` — how early each day type is known (description); ledger 1,102.
+- research: distance-from-the-open tests A/B/C — A (10:00 momentum hold, ATR stop) MIXED: break-even cells pass as candidates; B, C fail; ledger 1,105.
+- research: `session_categories.py` — day types per Asia / London / NY and night → NY transitions (description); ledger 1,106.
+- research: false-discovery audit (fd_audit.py), 10:00 hold checks (hold_checks.py + edge_lab spec inputs_hold/hold_m1_1000.json — PASS), online day-type models (web_daytype.py); ledger 1,114.
+- research: `book_clean.py` — book C (audit KEEP set) vs the 12-leg book (info); ledger 1,115.
+- research: manage the 10:00 hold — edge_lab thesis exits FAIL, trail = same money steadier (fails by 0.14 pts), partial FAIL, add-at-+1R PASS by the letter (candidate); ledger 1,119.
+- research: `hold_gates.py` — volatility, order-flow and weekday/event gates on the hold and book C: none pass; ledger 1,123.
+- research: all-features meta on the hold (FAIL), Silver Bullet 2/day (FAIL), one-50K sizing and aggressive-eval payout sims (info); ledger 1,127.
+- research: `more_tests_1112.py` + edge_lab hold_rty / hold_gc — vol-managed sizing small PASS, breadth / RTY / caps FAIL, gold not testable; ledger 1,132.
+- research: `oi_depth_tests.py` — futures open interest and opening top-of-book depth: all fail; ledger 1,136.
+- research: `bigger_picture.py` — year / quarter / month / week / day overview (description); ledger 1,137.
+- dry legs: `leg_gap_or_retest` (NQ), `leg_es_gap_or_retest`, `leg_es_cascade` (MES on ES ticks) — 1 contract, latest walk-forward picks, `gr_skip_rollwin` on; gap retest entries match research 132/132 days 2025-26; units started 2026-11-11 18:37 ET. Book C now fully in dry run (+ abk_cascade = so_cascade, leg_cascade_noon, leg_gap_breakout, m10so_t1/hold).
+- research CORRECTION: audit + book C re-run on hole-filled reports — cascades fall to WATCH; ledger 1,139.
+- research: `reach_tests.py` (reach odds: R1 FAIL, R2 adaptive target candidate, R3 FAIL) and `asia_estimates.py` (Asia description); ledger 1,143.
+- executor: `be_r` (break-even at be_r × the per-trade stop distance) is now live in OrderManager — no longer refused by --check-config; tests `be_r_moves_stop_at_r_multiple_of_trade_stop`, `be_r_zero_keeps_trail_be_trigger` (95/95). build/ rebuilt 2026-11-11 ~19:10 ET after the close; hermes-fast PASS.
+- config: m10so_t1 → `tp_r 1.0` (first target 1R = 0.15 ATR), m10so_hold → `be_r 1.0` (edge_lab scaleout_atr PASS); both restarted.
+- dashboard (bot/frontend): /flags/research gets a live "Reach odds" card (`components/flags/ReachOdds.tsx`: calibrated NY + Asia tables, prices at each distance, Asia range from the last 22 sessions) and FlagFindings carries the 2026-11-12 findings (scale-out, gap retest, reach odds, Asia, the new failures). tsc + eslint clean; checked in Chrome.
+- dashboard: the reach-odds targets are drawn on the big chart of /flags/research (green above, red below, labelled distance · odds, odds ≥ 10 % only; "reach targets" toggle, on by default; price lines, so the chart scale is unchanged). `useReach` shared by the card and the chart. tsc + eslint clean; checked in Chrome (Asia, 19:16 ET). Fix the same night: "Object is disposed" on switching timeframe / session — the line cleanup ran after chart.remove() and repainted a disposed canvas; it now skips a removed chart (checked in Chrome: 3m → 1m → New York → 5m → Asia, 0 console errors).
+- dashboard: /flags/research "Today's playbook — New York" (`components/flags/Playbook.tsx`): live cards for the gap retest, gap breakout, 10:00 momentum scale-out (with its three checks) and cascade (watch) + a pointer to arm F — window, what to look for, WAITING / WATCHING / SIGNAL / NOT TODAY / DONE, entry / stop / target from the research rules, walk-forward odds per setup (edge_lab, out_filled + scaleout_atr) and the reach odds of the target and stop from the signal minute; gap side, ATR, roll window, earnings / CPI banners (/api/wickflags), a next-event countdown; overnight sessions show "no tested entries". 2026-11-11 checked against the dry executors: gap retest and gap breakout LONG 10:45 @28,429.25 (executors 28,429.75), cascade LONG 11:00 @28,549.50 (same), 10:00 scale-out not today (efficiency 0.10). tsc + eslint clean, 0 console errors.
+- dashboard: /flags/research overnight planner for Asia / Globex / London (`components/flags/Overnight.tsx`) in place of the NY playbook: expected Asia range (research HAR-style model, fit 2010-19, coefficients 0.259 / 0.079 / 0.354 / 0.325, intercept −0.303, 80 % band ×0.57-1.91 from 2020-26 errors) vs the range so far; closing side vs the 18:00 open with its known odds and the high / low "already in" odds by the hour (asia_estimates tables); Asia high / low and whether London has taken them, London / NY odds, the coin-flip first break, and the gap NY would open with at the current price. `useAsiaAvg` now also returns the last 22 Asia ranges. Checked in Chrome on Asia, Globex and London, 0 console errors.
+- dashboard: /flags/research opens in a clean TRADE VIEW ("NQ trade desk", remembered per browser): session / date / live status, the NY playbook or the overnight planner, ONE chart with the playbook's entry / stop / target lines (`signalLines`, merged when two setups share a price) and the reach-odds lines, the reach-odds card, and "alert me on signals" (beep + desktop notification, Telegram if ticked, once per setup per day, not for signals already there on load). Flags, book, marks, features, findings and the small charts moved behind "Research tools →" (back with "← Trade view"). Playbook split into `usePlaybookPlan` + panel. tsc + eslint clean; Chrome: Asia, New York (2026-11-11 review: retest + breakout + cascade lines on the chart), both views, 0 console errors.
+- config: `m10so_t1` + `m10so_hold` (DRY RUN, 1 MNQ each) — the 10:00 momentum scale-out: trend `path_dir`, `pd_source mom`, `pd_min_eff 0` (= m10_validate.side()), stop 0.15 ATR; t1 takes `tp_points 15.25`, hold moves its stop to entry at +15.25 (`trail_be_trigger`, `trail_be_offset 0`) and holds to 15:55. Entries match the research rule on 80/82 days 2025-26 (the 2 misses are holiday sessions). Units `nq-executor-local@m10so_{t1,hold}` started 2026-11-11 17:19 ET.
+
+## 2026-11-11 — The 7 missing legs of the 12-leg mix, built as dry runs (founder: "build the 7 missing legs")
+- `src/execution/trend_strategy.hpp`: three new trend modes on tf_min 1 (own 5-minute bars on the 09:30 grid):
+  `gap_breakout` (gb_*; a 5-minute close beyond every earlier RTH high/low on the gap side, research/ideas/gap_breakout.json),
+  `bdh` (bdh_*; a 1-minute close beyond the 15-minute opening range on the gap side, stop at the range's far side, bdh_opt.json),
+  `mom_pullback` (mpb_*; 30-minute 1m efficiency + price beyond VWAP and the open, a 5-minute dip to VWAP that closes back beyond,
+  mom_scan_3_pb.json; VWAP = the research's typical price × volume of the RTH bars). 9 unit tests in tests/execution/test_trend_strategy.cpp.
+- Configs (all `dry_run: true`, 1 MNQ, own labels): config/leg_{strong_open,cascade_noon,gap_breakout,bdh,flag5,mom_pullback,fear300}_config.json
+  (+ .env.leg_* = the Postgres feed like the other dry legs). strong_open / cascade_noon use opening_drive, flag5 the existing flag5 mode,
+  fear300 the hold mode with a $300 target (15.25 pts) and 45.75-pt stop. Settings = each spec's latest walk-forward pick (refresh monthly).
+- Parity (research/programs/out/legs_parity_2026-11-11.txt, 2023-25 on the hole-filled cache): entries match the research on the same
+  day, side and minute ±1 for 99-100 % of trades on all six edge_lab legs; fear300 46/48 days (the 2 differences sit at holidays).
+- `research/programs/multi_replay.cpp`: each synthetic print now carries a quarter of the bar's volume (was size 1, which made every VWAP
+  in the replay an UNWEIGHTED average — the cause of the first 88 % mom_pullback parity; scripts/multi_parity.sh uses this tool).
+- build/ is rebuilt and the 7 units started by a job that waits for 16:10 ET (no RTH rebuilds); it aborts if any test or check fails.
+
+## 2026-11-11 — More tests: RTY third market, tiny 1:1 flag scalps, high-win-rate forms (founder: "more tests")
+- RTY check (preregistered/2026-11-11_rty_third_market.md): 0/9 book setups confirm on RTY 2018-26, 7 keep the sign.
+  Scratch cache only (data/edge_lab/cache untouched); edge_lab caches are ET wall-clock epochs — a UTC cache silently shifts every
+  session by 4-5 h (my first run; discarded).
+- 1m all-flags 1:1 scalp, 1-5 pt brackets (preregistered/2026-11-11_flag_scalp_tiny_1to1.md): NQ NY/Asia/London on MBO ticks and ES
+  on 1m-bar bounds — 0/30, the break carries ≈ 0 pts before cost. New research/programs/flag_scalp_score.py, flag_scalp_barsim.py.
+- High win rate (preregistered/2026-11-11_high_winrate.md): +5 target with stops 5-40 on flag breaks 0/18 (win % = coin geometry,
+  negative at ideal fills); small-target / wide-stop forms of 5 setups → one candidate, the 10:00 momentum scalp at 3× stop
+  (83 % WR, t 2.16). New research/programs/high_winrate_A_score.py, inputs_high_winrate_B/.
+- All flags on the 10:00 momentum-scalp side, 10:00-11:00, scalp exits + daily win/loss stops (preregistered/2026-11-11_allflags_momentum_scalp.md,
+  new research/programs/allflags_mscalp.py): 0/36, the flags add nothing over random same-side entries. 10:00 scalp holdout (2025-26) looked
+  at on the founder's request: 2025 strong, 2026 flat/negative (docs/m10_scalp_2025_26.md).
+- 10:00 momentum, 1 NQ, take $300-400 then stop (preregistered/2026-11-11_m10_daily_target.md, research/programs/m10_daily_target.py):
+  entry at 10:00 PASSES 8/8 in 2020-26 (77-87 % winning days at 30-60 pt stops), flag entry 0/8; 2026 flat — forward test first.
+- Validation battery of that plan (preregistered/2026-11-11_m10_validate.md, research/programs/m10_validate.py): $300 / 30-pt VALIDATED
+  (ticks 0.98 of bars, walk-forward t 3.6, 13/17 years +); fails neighbours (10:05 entry ≈ 0) and other markets; 45-pt stop not validated.
+- Human-randomness simulation of the plan (preregistered/2026-11-11_m10_human_noise.md, research/programs/m10_human_noise.py): all habits
+  together +$610/yr (26 % of versions lose), contained +$1,629/yr; stop by feel harmless, late / worse entry and early exits cost most.
+- Every-day book with daily $ stops (preregistered/2026-11-11_daily_book_win_days.md, research/programs/daily_book_win_days.py): 0/20 —
+  ~80 % of sessions traded but only 45-52 % green days; worst day −$21k at 1 NQ.
+- 11 macro day setups with a green-day bracket (preregistered/2026-11-11_macro_win_days.md, research/ideas/mac_*.json): 0/11.
+- Monthly direction → one trade a day ± stop-and-reverse (preregistered/2026-11-11_monthly_direction_daily.md,
+  research/programs/monthly_direction_daily.py): 0/24; down-month shorts lose.
+- 12 macro day holds on 1 MNQ (preregistered/2026-11-11_macro_day_holds.md, research/ideas/mhold_*.json): 0/12.
+- "$100-500 and done" book (preregistered/2026-11-11_daily_target_book.md, research/programs/daily_target_book.py): 10:00 good, weak-day ×
+  VIX candidate, gap ORB / retest nothing with $ targets, book $500/3× candidate.
+- Path to $300 a day (preregistered/2026-11-11_path_to_300.md, research/programs/path_to_300.py): 12 legs in parallel, ~3-4 NQ total =
+  $300/day 2020-24 (DD $23-25k), $68-222/day 2025-26.
+- Eval + first payout in a month (preregistered/2026-11-11_payout_in_a_month.md, research/programs/payout_in_a_month.py): best 1-9 %
+  within 20 sessions, 22-45 % within 40, across 6 firms' rules.
+- Leg improvements (preregistered/2026-11-11_leg_improvements.md, research/programs/leg_improvements.py): strategy on/off FAIL, no-gap
+  filter helps both cascades (candidate), opening print 0/8, no hour cut.
+- Web ideas round 4 (preregistered/2026-11-11_web_ideas_4.md, research/programs/web_ideas_4.py): 0 passes.
+- Open candidates (preregistered/2026-11-11_candidates_test.md): wider fear-day trigger FAIL (keep the rule), no-gap cascade filter FAIL.
+- Account size sim (preregistered/2026-11-11_account_size_sim.md, research/programs/account_size_sim.py): 150K ≈ 2× the cash of 50K per
+  account; $300/day ≈ 5.5 × 150K or 12 × 50K.
+- Logged: research/README.md rows, docs/all_tests_2026-11-11.md (20 rows, counts 1,095).
+- Dashboard (bot repo, not committed): /flags gains a **10:00 momentum card** (founder: "add the 10:00 card on the flags page") —
+  `ui/routers/wickflags.py` `_m10_day` / `_m10_history` (the validated rule, same code path as research/programs/m10_validate.py: 32/32
+  recent days identical side and $), `frontend/src/components/flags/M10Card.tsx` (live read 09:30-09:59, SIGNAL / NO TRADE at 10:00 with the
+  bracket, in-trade / target / stop, last 30 sessions as the forward record, guardrails) + a beep / Telegram alert on the signal and the
+  result; section nav "10:00". Fail-open (any error → the card is hidden). `dashboard-api-local` restarted 08:46 ET to load it.
+- Dashboard (bot repo, not committed), founder "make everything live and dynamic": /flags now uses the tick stream (WS /ws/market, as
+  /flags/research): the in-progress 1-minute candle is merged into the chart (UTC → New-York wall clock shift), a ● LIVE · price · tick-age
+  pill in the header, data refresh 30 → 15 s, a 1-second clock while live, and on the 10:00 card a countdown to 10:00, the live price at
+  the signal and live P&L in the trade. Fail-open: no stream → the polled bars as before. Checked in the browser 10:47 ET: price and last
+  tick moving, chart canvas updating, no console errors. Nothing on paper or live changed.
+
+## 2026-11-11 — NQ options open-interest test run: 0/5 (founder: "test all")
+- `research/programs/nq_options_extract.py` wrote 198 months of day-option rows to the second drive (`databento_20261110/opt_daily/`);
+  `research/programs/nq_options_oi.py` ran the pre-registered cells → `research/programs/out/nq_options_oi.txt`. Walls, dealer gamma
+  (volatility, first-hour, last-half-hour) and put positioning all FAIL; G3 passes in FIT alone (t 3.05) and fails out of sample.
+- Fix: P2 description used `s.skew` (pandas' method, not the column) and crashed — now `s["skew"]`. No rule changed.
+- Data limit found: from 2016 the NQ.OPT parent has only quarterly expiries, so 2017-26 has option data on 37 % of sessions.
+- Logged: research/README.md row, pre-registration result note, docs/all_tests_2026-11-11.md.
+
+## 2026-11-11 — Expected-range forecast on /flags (founder: "can we add this on the flags page. 9day vix")
+- `scripts/vix_fetch.sh` now also keeps `data/regime/VIX9D_History.csv` (Cboe 9-day VIX; seeded by hand today).
+- Dashboard (bot repo, not committed): `ui/routers/wickflags.py` `_range_forecast` adds `context.range_fc` to `/api/wickflags` —
+  log(RTH range / open) on the last 1 / 5 / 22 sessions' ranges + log VIX9D (prior close), refit on every session before the day
+  (reads `session_stats`, cached 30 min per day, fail-open: no file / no data → the panel is hidden); `frontend/src/components/flags/RangeForecast.tsx`
+  shows the forecast, its 50 % and 80 % bands, and today's range so far against them. `dashboard-api-local` restarted 00:40 EET.
+- /flags and /flags/research layout pass (founder: "optimize both ui … user friendly … magic touch to flow of the sequences"; bot repo, not
+  committed): `components/flags/FlowRail.tsx` (the day as a six-step rail: ticks, the current step pulsing and filling, a countdown to
+  the next event, stand-aside and review modes), `SectionNav.tsx` (sticky jump bar), a "today at a glance" row in the verdict card, colour
+  chip legends, long explanations folded into details; research page: grouped toolbar, legend chips, side column sticky with its own
+  scroll and jump chips (removes the empty area under the charts). Display only — no rule, alert or data path changed.
+- /flags second pass (founder: "update http://localhost:3000/flags", after the discretionary / Globex-Asia discussion): new
+  `components/flags/HandRules.tsx` ("Trading it by hand": side → enter on the break early → stop → bracket hands off → stop for the day,
+  filled with the day's gap and ORB 15 prices, the tested-and-lost list, and why); `SessionFlags.tsx` gains each window's dry-book forward
+  record (trades / 40, net, $/trade vs tested) from `/api/wickflags/sessions` `windows[].forward` (bot `_sess_forward`, live_trades
+  `flags_sess_*_dry`), three plain confirmation checks per window (2020-26 years, 2010-19, ES) and a fold-out of what the research says
+  about the overnight sessions (no tested side; fixed-target flags lose; only NY 08:30 confirmed on 2010-19 and ES; the 18:00 weakness
+  hold is the overnight trade with evidence). Display only. `dashboard-api-local` restarted 18:56 ET.
+- Research: `research/preregistered/2026-11-11_implied_vol_forecast.md` (+ addendum), `programs/implied_vol_forecast.py`,
+  `programs/range_forecast_check.py`. Judge 2019-26: mean absolute error 74.6 pts vs 83.5 for ATR14 (t 5.2); bands hold 51 % / 81 %.
+  A range forecast only — not direction, not a sizing rule.
+
+## 2026-11-10 — Executor safety fixes ahead of the multi-leg book (founder: "add a new one and fix all"; design docs/multileg_executor_design.md)
+Source only, built and tested in build-exp (all execution suites green: order_manager 93/93, lifecycle, incident_replay,
+trade_end_invariant, risk_manager, executor_guards, trend, orb, mtf, paper/bracket brokers, parity). `build/` is NOT rebuilt —
+the running executors keep the old binary until a rebuild outside RTH + restart.
+- **Instance lock keyed on the broker account** (`OrbDB::set_lock_account`, `lock_scope`): the "account-wide" lock was keyed on
+  the account LABEL, so two labels on one Rithmic account (tradeify + tradeify_handoff; every lucidflex/etfeod/abk config) were not
+  mutually excluded and their reconcilers could unwind each other. Live executors now lock `acct:<account_id>`; dry runs still
+  take no lock.
+- **Fresh start defers snapshot cancels** until the tid=451 position snapshot (was: only a reconnect with a carried position).
+  A crash with an open trade no longer restarts by cancelling its protective stop before the position is known.
+- **`net_qty_consistent` accepts a partially filled stop/exit** (held − filled-so-far … held) instead of reading it as a mismatch
+  that the reconciler unwinds after the grace period.
+- **Stray-fill unwinds send the filled quantity** (`unwind_qty_for`: the increment of the cumulative fill, capped at the book's
+  largest size; a repeated notification sends nothing) instead of `cfg_.qty`. Covers the EOD-cancel race, stale-stop and
+  cancelled-stop unwinds. Tests `net_consistent_with_partial_stop_fill`, `stale_stop_unwind_uses_filled_qty`.
+- Still open (documented, not changed): every lucidflex/etfeod/abk dry config points at the Tradeify account RTG25785042011 with
+  Tradeify's order prefix — per-firm credentials + account ids are required before any of them goes live.
+
+---
+
+## 2026-11-09 — Flag rule in every session window with a 0.5 R trail: engine keys, executor path, 7 dry books (founder: "build the dry run books after the close")
+- `TrendStrategy` wick_flag: `wf_sess_start` (HHMM ET, may be an evening time, the session may run past midnight) + `wf_sess_len`
+  (minutes) make the flag rule's own session — open, high-low, VWAP and `wf_from`/`wf_to` count from it. Defaults 930 / 390 = the NY
+  session; arm F's 2010-26 replay is byte-identical. `wf_trail_r` > 0: no target, the stop ratchets at every completed 1-minute bar to
+  the best high/low since the entry − k × the initial risk (never loosens); read through `wf_trail_stop()`.
+- `nq_executor`: a trend book with `wf_trail_r` routes its stop through `OrderManager::check_external_stop` (the mtf_scalper path); no
+  trail value (e.g. a restart with a position open) → the normal bracket. The MD-silence and pg-feed watchdogs' active window now wraps
+  midnight (an 18:00 → 00:24 book was never "active" before).
+- `research/programs/wick_flag_replay.cpp`: `SESS_START`/`SESS_LEN` (relabel a window to 09:30, the prior NY close kept), `TRAIL_R`/
+  `TRAIL_ARM`/`TRAIL_NOTGT`, and a config's `wf_trail_r` runs the same trail. The midday / last-hour book configs replay trade-for-trade
+  equal to the research runs.
+- 7 DRY-RUN books `config/flags_sess_{asia,china,london,pre,0830,midday,last}_config.json` (1 NQ, $5 a round turn, both sides, ≤ 2 a
+  window, labels `flags_sess_*_dry`), started after the close by the one-shot `flags-sess-deploy.timer` (16:10 ET) →
+  `scripts/flags_sess_deploy.sh` (refuses in RTH / with NO_DEPLOY; rebuilds build/, runs the test list, check-config, starts the units,
+  restarts the dashboard backend, grid-notify). Research: preregistered/2026-11-09_flag_sessions*.md (positive 2020-26 at $5; 2010-19
+  and ES confirm only 08:30). Tests: 9 new checks in test_trend_strategy (session start, the 09:30 default ignoring 03:00 bars, trail
+  arithmetic, never loosens, cleared on close).
+- Dashboard (bot repo): `/api/wickflags/sessions` + the /flags "Other sessions" panel (replay of each window + the dry book's own fills).
+
+## 2026-11-09 — CPI mornings skipped on the plan's dry arms; arm F target 2.0 × pole (founder: "fix and test and make more research")
+- `TrendStrategy::wf_skip_news` takes a comma-separated list of files (each read on its own; an unreadable one is logged and skipped, the
+  rest still apply; change detection per file). New `config/skip_days/cpi.txt` (203 BLS CPI release mornings 2010 → 2027-01-13, next
+  2026-11-10 08:30 ET). arm F (`lucid50flex_flags_wide`) and both ORB arms now read `…megacap_earnings_edgar.txt,config/skip_days/cpi.txt`
+  — the flag plan said "skip CPI" but the arm only skipped earnings. Replay: CPI-day flags 140 → 0, 2020-26 +$16.8k → +$17.6k/yr on 1 NQ,
+  DD $12.8k → $11.2k. Tests +3 (second file applies, first file missing, no release → trades).
+- wick_flag entries log the move since the open in ATR (STRONG ≥ 0.26 / mid / weak) — information for the forward record, no rule.
+- arm F `wf_tgt_k` 1.25 → 2.0 (research/preregistered/2026-11-09_flag_quality_round2.md: walk-forward picked 2.0 every year 2016-26,
+  more $ in all three periods, same drawdown). Changed before the arm's first trade. The dashboard /flags page (bot repo) still replays 1.25.
+- Restarted dry units: lucid50flex_flags_wide, lucid50flex_orb15, lucid50flex_orb5 (build/ rebuilt Sunday 18:36 ET, outside RTH).
+
+## 2026-11-09 — ORB 15 leg B built as tested + dry arm (founder: "orb we try daily" → the three tests → "yes sure" to the build)
+- `TrendStrategy` range_break: `rb_touch` (enter on the first tick 1 tick past the completed range — the research's stop order; armed the
+  moment the last range minute closes, so 09:45 entries happen in the 09:45 minute), `rb_stop_mid` (stop 1 tick past the range midpoint
+  as an absolute price via the wick_flag absolute bracket; ≤ 1-tick risk = no trade), `rb_gap_first` (a first break against the gap or
+  on a zero gap ends the day); `wf_skip_news` now also applies to range_break. Close-entry configs unchanged (lucid_orb15gap tests pass).
+- `config/lucid50flex_orb15_config.json` + `.env.lucid50flex_orb15`, dry unit `nq-executor-local@lucid50flex_orb15` (1 MNQ, one a day,
+  09:30-09:44 range = `rb_from 930, rb_to 945` — rb_to is EXCLUSIVE in range_break, entries to 11:30, flat 15:55, earnings skip), and the
+  5-minute sibling `config/lucid50flex_orb5_config.json` / `nq-executor-local@lucid50flex_orb5` (`rb_to 935`; founder "add both").
+  Started 2026-11-08 17:36 / 17:42 ET, restarted 17:50 ET after the arming fix (the first build armed on the bar AT rb_to, so the last
+  range minute was left out). The "first trade owns the day" lock with arm F is NOT built — the dry arms run independently.
+  NOTE: the older `config/lucid_orb15gap_config.json` (close entry, not running) has `rb_to 944` = a 09:30-09:43 range despite its comment.
+- Parity (after the fix): research/programs/multi_replay.cpp on the edge_lab cache with every 0.25 step of each bar's path. ORB 15:
+  same trade, minute, direction and stop on 1,671 of 1,672 shared days; R/trade +0.194 / +0.209 / +0.066 vs research +0.203 / +0.223 /
+  +0.067 (2010-19 / 2020-26 / 2025-26). ORB 5: same trades on all 1,609 shared days; R +0.166 / +0.183 / +0.027 vs research +0.117 /
+  +0.114 / −0.059 — the gap is the same-bar break-and-stop case (research counts it a loss, the o→h→l→c path does not); quote the research.
+- test_trend_strategy +8 checks (touch entry in the 09:45 minute, midpoint stop, first break against the gap, zero gap, short side, 11:30 cut).
+- Research: preregistered/2026-11-09_orb_daily_tests.md (T1 split-size ORB FAIL, T2 no tiny-gap skip, T3 so_cascade fills idle days),
+  2026-11-09_cammy_wide_stop.md (0 of 12), programs/orb_daily_tests.py, cammy_wide.py; research/README.md rows.
+
+## 2026-11-08 — research: volume-profile levels and the Cammy Capital method (no live change)
+- PD value-area failed auction, engulfing at key areas / VWAP bands, PD POC magnet, level-to-level pullbacks (plain, narrow HVN, wide HVN),
+  Cammy Capital's stacked-profile method and its 576-cell walk-forward grid: every cell fails after cost. Programs pd_va_failed_auction.py,
+  engulf_key_area.py, pd_poc.py, level_to_level.py, cammy_vp.py, cammy_grid.py; pre-registrations 2026-11-08_*; rows in research/README.md.
+
+## 2026-11-08 — the flag plan: docs/flags_plan_2026-11-08.md (founder: "full overview the full plan")
+- Supersedes the flag parts of plan_2026-11-05.md: leg A = arm F (wide 1m gap-side flags, ≤ 2 a day, skip earnings + CPI), leg B = ORB 15
+  on the gap side (stop at the range midpoint, hold to 15:55 — research orb_new.py, +0.20 / +0.22 R, 15 of 17 years), ONE account with the
+  first trade of the day owning it (orb_then_flags.py: +$23k/yr on 1 NQ 2020-26), the momentum-since-open read. Not built: an ORB-15
+  engine mode + dry arm, the cross-instance account lock, the end-of-day drawdown guard. The dashboard /flags page (bot repo) shows the
+  plan as a live rail + ticket (ORB leg, CPI skip from the Postgres `calendar` table — CPI dates end 2026-10-14, refresh it) and a
+  shared "what the research says" panel, also on /flags/research.
+
+## 2026-11-08 — arm F: the WIDE 1m gap-side flag (founder: "everything that is at least 0.25 R we keep")
+- `config/lucid50flex_flags_wide_config.json` + `.env.lucid50flex_flags_wide` + dry user unit `nq-executor-local@lucid50flex_flags_wide`:
+  arm E's rules (gap side, 1.25 × pole, earnings skip, $130 risk, green stop, ≤ 5) on the 1m chart only, 09:30-11:30 ET, with
+  `wf_straight 0`, `wf_pole_x 3`, `wf_wick 0.3`, `wf_pull_lo/hi 0.05/0.70`, `wf_flag_range 1.0` — the most flags (224/yr, half of all
+  days) that keep ≥ +0.25 R a flag in 2010-19 and 2020-26 (research/README.md, WIDE row). Dry only.
+- The dashboard /flags page (bot repo) now replays arm F as the strategy; arm E stays as the strict comparison.
+
+## 2026-11-08 — tick-bar flag ladder: MBO grid + forward paper test (founder: "test flags on the tick level" → "grid the tick" → "full ticks to 5m")
+- `src/paper/tick_flag_engine.hpp`: tick-bar / time-bar flag engine (pole / 2-bar pullback / session-trend filter / stop entry,
+  running flag-low stop, measured-move or R target, flat 15:55 / 09:25), shared by the MBO grid and the paper tool — the grid's
+  output is byte-identical before and after the extraction.
+- `build/tick_flag_paper` (CMake target, `src/paper/tick_flag_paper.cpp`): runs every ladder cell (300–8000 prints, ×1.25 for the
+  collector's finer prints, plus 1/2/3/5-min bars) on the collector's Postgres NQ ticks. `--replay FROM TO` or `--live` (warm-up
+  from the session's 18:00, then a 1 s poll with a 2 s settle); trades → `data/tick_flags/trades.csv` (deduped, so restarts never
+  double-write), `status.json` each poll. Paper only — no Rithmic session, no orders. User unit `deploy/tick-flag-paper-local.service`
+  installed and running. Report: `research/programs/tick_flag_forward.py [live|replay]`.
+- Research (no live change): `research/programs/flag1m_tick.cpp`, `flag_tick.cpp`, `flag_tick_grid.cpp` (+ score/control scripts),
+  pre-regs `research/preregistered/2026-11-08_flag_1m_tick.md`, `2026-11-08_flag_tick_grid.md`; `flag_1m_select.cpp` gains an
+  optional `FLAG1M_EXPORT` trade export (stdout unchanged). Results in research/README.md.
+
+## 2026-11-05 — mm_paper --live-replica: paper accounts with the live account's rules (founder: "as much as real life")
+- `hl::Params::live_exits` / `exit_min_rest_ms` (the live engine's quote(): a closing side ignores the gates and pulls, is
+  sized to the position, moves only when behind its target and rested); `hl::VolumeQuota::free_only` + `rearm_every_ms`
+  (live quota_free_gap_s + deadman_rearm_s); `Simulator::apply_funding`, `Result::funding`.
+- `mmpaper::Config` quota_free_only / quota_free_gap_ms / deadman_rearm_ms / funding / total_stop_usd; `Portfolio::funding`
+  (Lighter market_stats: each hourly settlement once, to the position held), total stop (sticky, survives the day roll).
+- `mm_paper --live-replica [--quota-free-gap-ms 16000] [--deadman-rearm-ms 100000]`, `--taker-fee-bps`, `--total-stop`;
+  subscribes `market_stats/`; status gains live_replica / market_stats_msgs / funding_total_usd / total_stopped /
+  volume_quota.deadman_rearms; `mm_paper_daily` gains `funding` and `fees` (ADD COLUMN IF NOT EXISTS, default 0).
+- `scripts/mm_replica.sh` + `deploy/mm-replica@.service` (installed: 4 variants × TIA ZRO SPX BCH GRAM = 20 accounts);
+  `scripts/mm_replica_report.sh` (nightly from mm_gates.sh → data/mm_gates/replica/). Rule and numbers:
+  docs/market_making_plan.md §8 2026-11-05. paper_p44_join0 / wide15 stopped and disabled.
+- Tests: test_hl_mm 63/63 (+4: live exits through the gates, exit moves only behind + rested, free-only quota with
+  re-arms, funding to cash), test_lighter 38/38 (+2: funding once per settlement, total stop survives the day);
+  test_mm_live 80/80, test_mm_lab 34/34, test_venues 14/14, test_funding_lab 7/7 unchanged.
+
+
+
+## 2026-11-08 — research: trail the previous candle, three new versions (founder: "check trail of previous candle on the flags")
+- research: order-flow early exit after the flag's fill (2026-11-08_flag_flow_exit.md; mbo_flag_flowexit.cpp + flag_flow_exit_score.py →
+  out/flag_flow_exit/; MBO 2023-03 → 2026-03, 301 trades): flow < 0.45, top-of-book imbalance < −0.2, losing-at-W, each at 30 / 60 s —
+  0 of 6 pass; every early exit loses (weak-looking starts still earn when held); the book rule never triggers.
+- 2026-11-08_flag_trail_variants.md, flag_trail_variants.py; wick_flag_replay.cpp TRAIL_FROM=entry / TRAIL_BAR=1m / TGT_TRAIL=1 (default and
+  old `trail` outputs byte-identical): trail from entry, previous 1-minute bar, measured move then trail — all FAIL; the split stays the best exit.
+
+## 2026-11-07 — Plan 1 NQ: gap-side flags at one NQ, six exits compared forward (founder: "1 NQ trail or be or scale grids")
+- research: flag battery 12, the details (2026-11-07_flag_battery12.md, flag_battery12.py; wick_flag_replay.cpp STOP_BUF / ADD_TIGHT /
+  TGT_THRU, old outputs byte-identical): stop buffer, break speed, constant-risk pyramid, 10-minute chart — all FAIL; target needs 1 tick
+  through → no change (fill realism holds). plan 1 NQ: ladder + add-on added to the nightly comparison.
+- research: today's gap-side wick flags on BTC / ETH (2026-11-07_crypto_wick_flags.md, crypto_wick_flags.py; bars_1m 2020-26 through the
+  strategy's own code, "gap" = the overnight move to 09:30 ET): FAIL — BTC negative even at zero fee, ETH +0.11 R not significant;
+  stops are 0.14-0.21 % of price so cost decides; weekends lose.
+- research (2026-11-07_flag_ladder_addon.md; wick_flag_replay.cpp LADDER= and ADD=/ADD_AT=, default + split outputs byte-identical,
+  LADDER=1,1.5 = split exactly): target ladders FAIL (quarters 1/1.25/1.5/2 +0.04 / +0.03 R vs split, p 0.020 > 0.017); add-on after
+  +0.5 R PASSES at trade level (+0.19 / +0.15 R per session) but FAILS on the accounts, also at equal starting risk ($65 + $65).
+- docs/plan_1nq_2026-11-07.md. config/lucid50flex_flags_1nq_config.json (+ .env, pg feed): arm D at 1 NQ, DRY, unit started 2026-11-07.
+- scripts/flags_daily.sh: arm added to ARMS (parity line); new "1 NQ plan" section replays the day at 1 NQ with measured move, break-even
+  1 R, trail, split 1 × / 1.5 ×, scale-out 0.5 R + BE trail, 3-level grid → data/flags_forward/plan_1nq.csv (backfilled 11-05 / 11-06).
+- Decision rule pre-registered in the plan: no change before 40 forward flags; backtest already favours only the split.
+
+## 2026-11-06 — research: the full MBO book at the gap-side wick-flag break — nothing separates winners from losers
+- research: shorts handled differently by size (2026-11-06_short_handling.md, short_handling.py): FAIL — flags' smaller shorts do not
+  help the lineup; the cascade's shorts were its better side in 2023-26 (+$42 vs −$1 per trade); longs-only cuts blow-outs only by
+  trading less and halves payouts.
+- research: grid entries on every strategy (2026-11-06_grid_everything.md, grid_everything.py; limits 0.25 / 0.5 R better, fill by
+  MAE): FAIL on cascade, the 10:00 pair and gap-or-retest; weak-day long not testable (no stop).
+- research: grid entry on the gap-side flags (2026-11-06_flag_grid.md, flag_grid.py — 1/3 break + 1/3 wick-candle-middle limit + 1/3
+  flag-middle limit, and two 2-leg versions): FAIL — better in 2019-22, worse in 2023-26; no account gain.
+- executor: `drawdown_floor_lock` (OrbConfig; 0 = off, unchanged): the prop firm's trailing floor stops at this balance —
+  notif::broker_floor / broker_drawdown_room / broker_drawdown_breached and RiskManager::drawdown_hit use min(peak − cap, lock).
+  Without it a funded account past its buffer (Lucid: floor locked at $50,100) was halted by the executor right after a payout
+  (balance drops, the high-water mark stays). Tests: test_risk_manager (3), test_incident_replay (1).
+- config/lucidpro50_funded_cascade_config.json + .env.lucidpro50_funded_cascade (pg feed): Lucid Pro 50K funded, cascade 1 MNQ,
+  starting balance 52,100, cap 2,000 locked at 50,100, daily loss limit −1,000 / flatten −1,100, broker room guard on — DRY RUN, started
+  2026-11-06 07:05 ET (label lucidpro50_funded_cascade_dry; unit started, not enabled). Chosen from research/programs/funded_after_buffer.py.
+- research: funded accounts past the buffer (research/programs/funded_after_buffer.py → out/funded_after_buffer.txt, descriptive; start
+  $52,100, floor locked $50,100; Select Daily + Lucid Pro rules, Lucid's from 10-23 notes, unverified). Lowest blow-out with steady
+  payouts: Select Daily — flags $65 (blown 0-6 %, ≥ 1 payout 69-94 %, median $118-282 / month) and cascade 1 MNQ (10-30 %, 90-97 %,
+  $220-357); Lucid Pro — cascade 1 MNQ (7-16 %, 59-90 %, $150-245). 2+ MNQ and Book M blow 40-100 %. An extra daily stop of our own
+  ($300 / $500) does not lower blow-outs (it locks in losses on days that recover).
+- research: funded-only daily payouts (research/programs/funded_daily_payout.py → out/funded_daily_payout.txt, descriptive; Tradeify
+  Select Daily 50K as in payout_sim.hpp, audited FA.day): no strategy reaches daily payouts — the $2,100 buffer takes a median 35-120
+  sessions and 40-100 % of 6-month windows breach at 2-4 MNQ / $130; at 1 MNQ / $65 accounts survive but rarely build the buffer.
+- research: scale-out (2026-11-06_flag_scaleout.md, flag_scaleout.py; wick_flag_replay.cpp SPLIT_FIRST=x and SPLIT_REST=betrail, old
+  outputs byte-identical): half off at 0.25 / 0.5 R, rest at break-even or trailed — win rate 50-69 % but R per trade ≈ 0; FAIL at every
+  size ($130 / $195 / $260).
+- research: size by the recent win rate (2026-11-06_flag_size_winrate.md, flag_size_winrate.py): FAIL both ways. After a hot spell
+  (last 20 flags' win rate ≥ its median) flags earn more per trade in both eras (+0.46 / +0.39 vs +0.30 / +0.17 R), but $260-when-hot
+  misses p (0.061) and does worse on the Lucid account than a flat size.
+- research: veto of clearly negative cells + earnings skip (2026-11-06_flag_combo_veto.md): FAIL — vetoed trades kept earning
+  (+0.34 to +1.20 R). High win rate (2026-11-06_flag_high_winrate.md, EXIT_TGT=r0.25 / r0.5 over every chart, both sides): 64-73 % wins but
+  −0.08 to −0.18 R per trade after cost; the edge is the rare +7 R winner.
+- research: 1-2 flags a day with size (2026-11-06_flag_daily2_size.md, flag_daily2_size.py — flat $260, top-cell tilts $260 / $390,
+  by-side sizing): FAIL; every gain on a lone account also appears at zero edge (more tries, not edge); in the lineup all are worse.
+- research: 1-2 flags a day (2026-11-06_flag_daily2.md, flag_daily2.py; pool = every chart own instance, both sides, 09:45-15:00 →
+  out/flag_daily2/): FAIL on the account rule. Only gap-side flags keep their edge since 2023; ≥ 1 a day needs the against-gap flags
+  (≈ 0 R). Gap side widened (D3: 0.67 a day, 38 % of days) has the best R per session in both eras (descriptive).
+- research: A+ flags only at 1 NQ (2026-11-06_flag_aplus_1nq.md, flag_aplus_1nq.py): FAIL on the account — too few trades alone (never
+  paid 100 %), in the lineup 10-13 % vs 6 % for every flag at $130 risk. The matrix's best cells are better per trade in both eras
+  (+0.63 / +0.84 vs +0.38 / +0.14 R, descriptive).
+- research: the 162-cell matrix filter on the Lucid Flex 50K account (2026-11-06_flag_matrix_account.md, flag_matrix_account.py,
+  NQ1=1 for 1 NQ): FAIL at $130 risk sizing (never-paid 75 → 94 % alone, 6 → 12 % in the lineup) and at 1 NQ (better in 2019-24 only);
+  1 NQ is worse than risk-sized for the flags.
+- research: bigger grading matrix (2026-11-06_flag_matrix.md, flag_matrix.py): 162-cell condition matrix, ridge on 20 features, ridge
+  on 20 + pairwise — all FAIL on R per session vs every flag.
+- research: per-chart A-E flag grades (2026-11-06_flag_chart_grades.md, flag_chart_grades.py — ridge on the 12 entry features per chart
+  group, expanding window, quintile grades, discard D-E): FAIL — no better than taking every flag; grades not ordered out of sample.
+- research: online case studies checked against what is already tested; battery 11 (2026-11-06_flag_battery11.md, flag_battery11.py)
+  ran the two published filters never applied to the gap-side flags — Arévalo et al. 2017 dual EMA (15m EMA50 + daily EMA10) and the
+  Zarattini-Aziz-Barbon noise area: both FAIL.
+- research: flag data audit (research/programs/out/data_audit/README.md, data_audit_*.py). Bars clean; cache = Postgres bars_1m exactly
+  since 2026-09-19. Problem: the session after each quarterly roll carries the contract spread in its gap (since 2023-12 +100-600 pts);
+  negligible on the backtest (≤ 0.02 R/trade). Live risks noted (bare "NQ" subscription at the 12-10 → 12-18 roll; holiday sessions).
+  Batteries 9 (6 context filters), 10 (equity-curve gates) and the ES options-expiry replication: all FAIL.
+- research: flag batteries 7 + 8 (research/preregistered/2026-11-06_flag_battery{7,8}.md; flag_battery{7,8}.py → out/). TrendStrategy
+  wick_flag knobs wf_trig_ticks (default 1) and wf_confirm (default false) + 3 tests; wick_flag_replay.cpp EXIT_AT=HHMM (default output
+  byte-identical). Battery 7: long/short and every chart kept, minimum stop / trigger 3 ticks / close confirmation / 12:00 exit all FAIL.
+  Battery 8 (target chosen by ATR regime, forecast session size, continuation so far, session time): all FAIL — each beats k = 1 but
+  none beats a single k = 2 target. MBO order book at the flag break (2026-11-06_mbo_flag_break.md): nothing passes.
+- `research/programs/mbo_flag_break.cpp` (own MBO book with fill-vs-cancel accounting over `src/history/dbn.hpp`; build with g++ to a
+  scratch dir, not in CMake) + `mbo_flag_break_score.py`; prereg `research/preregistered/2026-11-06_mbo_flag_break.md`; output
+  `research/programs/out/mbo_flag_break/`. Read-only.
+- 301 arm-D trades 2023-03 → 2026-03 (discovery 159 / confirmation 142). Ten book/flow features at the first print through the
+  trigger (resting size, pull in 30 s, aggressor share 10/60 s, depth imbalance 5/10 ticks, iceberg proxy, speed): **none FDR-
+  significant in discovery, nothing passes**; signs flip between periods on 7 of 10. ICEBERG nominal p 0.017 in discovery, 0.26 in
+  confirmation.
+- Every break looks alike: the trigger level is pulled (≈ 9 → 4 lots in 30 s), aggression is up, the far side is heavier — on
+  target and stop trades the same. CANCEL_SHARE is degenerate by construction (nothing trades at the trigger before the break).
+
+## 2026-11-06 — research: mega-cap earnings nights — the after-hours reaction neither continues nor reverses (FAIL)
+
+- research/programs/earnings_night.py (2026-11-06_earnings_night.md): 319 NQ earnings nights (EDGAR 16:00-16:59 filings); the
+  16:00-17:00 move is 4× a normal night's but neither the 18:00 → 09:29 overnight nor the next session follows or fades it reliably
+  (p 0.87 / 0.13 vs control nights; 15-company list and ES the same).
+
+## 2026-11-06 — research: flag battery 6 — size tilt, concurrent charts at half size, flags + hold in one account — none adopted
+
+- research/programs/flag_battery6.py (2026-11-06_flag_battery6.md): on the Lucid model none lowers P(never) in both periods (alone or in
+  M · M · C · F). DSR of the gap-side rule at the updated search count (~480): 0.853 — still not significant. Forward: one session.
+
+## 2026-11-06 — research: flag battery 5 — remaining-range target cap, 09:35 start, VWAP launch, VIX bands, 5-day trend — none
+
+- wick_flag_replay.cpp TGT_CAP=<atr csv> (default output unchanged). research/programs/flag_battery5.py (2026-11-06_flag_battery5.md):
+  capping the target at the day's remaining ATR loses R; starting at 09:35 +0.01 R/session (p 0.29); pole from VWAP and 5-day trend
+  agreement fail; no VIX band to drop.
+
+## 2026-11-06 — research: flag battery 4 — second chance FAIL; every chart as its own bot = more size, same risk-adjusted
+
+- wick_flag_replay.cpp SECOND=1 (default output unchanged). research/programs/flag_battery4.py (2026-11-06_flag_battery4.md): re-entering
+  after a stop adds nothing per session (p 0.47). Running each chart as its own instance (flags held concurrently) nearly doubles R per
+  session (+0.29 vs +0.15, p 0.002) but with 1.8× the daily sd, 2.4× the worst day and 1.6× the drawdown — mean/sd 0.082 vs 0.079.
+
+## 2026-11-06 — research: published flag guidance (Bulkowski / practitioner rules) — all six FAIL on the gap-side wick flags
+
+- research/programs/flag_web_ideas.py (2026-11-06_flag_web_ideas.md): flag volume below pole, falling-then-rising volume, shallow
+  pullback ≤ 34 %, short flag, shallow pre-pole rise, pole RVOL ≥ 1.5× — none passes. Falling-then-rising volume is positive in all
+  three eras but rare (~10 % of flags) and p 0.095 — kept as a forward-watch idea for a size tilt.
+
+## 2026-11-06 — research: flag battery 3 — attempt cap, window thirds, weekday, pole speed, nested flag, gap fill, yesterday — none
+
+- research/programs/flag_battery3.py (2026-11-06_flag_battery3.md): capping attempts loses R; every third of the 09:45-11:00 window and
+  every weekday is positive in all eras (nothing to drop); fast pole, nested 1-2 m confirmation, gap not half filled and small yesterday
+  all FAIL (dropped trades net positive). Not testable here: other markets (no data), a 10:00 release calendar (only 08:30 releases).
+
+## 2026-11-06 — research: flag battery 2 — eight filters and two exits, all FAIL; the split exit re-confirmed
+
+- research/programs/flag_battery2.py (2026-11-06_flag_battery2.md) + wick_flag_replay.cpp SPLIT_REST (be / trail; default unchanged):
+  ES confirms, NQ leads ES, two chart groups, pole volume, avoid 09:58-10:02, not extended, first 15 min agree, yesterday agrees — none
+  holds in both 2019-22 and 2023-26 at p ≤ 0.005, and every one drops net-positive trades. Trail / break-even on the split's second
+  half: worse / no gain. Plain split vs measured move +0.12 / +0.10 R (2019-22 / 2023-26).
+
+## 2026-11-06 — wick_flag `wf_entry` (break / wickmid / flagmid) + research: pullback entries do not beat the break
+
+- TrendStrategy `wf_entry` (default "break", unchanged): "wickmid" = a limit at the wick candle's middle, "flagmid" = a limit at the
+  middle between the pole extreme and the flag's extreme (stop past that extreme); limits cancelled if the break trades first; the target
+  stays at the break's price. 4 tests (test_trend_strategy ALL PASSED); the break replay equals the old base byte for byte.
+- research/programs/flag_pullback_score.py (2026-11-06_flag_pullback_entry.md): wickmid better per session in 2019-22 only (2023-26
+  −0.02 R, ES worse, real cost p 0.20) → FAIL; flagmid worse → FAIL. The break stays.
+
+## 2026-11-06 — research: session-size forecast as a gate / sizer — FAIL (the forecast itself works)
+
+- research/programs/range_forecast_gate.py (2026-11-06_range_forecast_gate.md): OLS forecast of the RTH range from pre-session data,
+  out-of-sample R² 0.18 (09:30) / 0.13 (16:00). Trading only forecast-big days helps none of FLAGS / PAIR / CASCADE / GOR / WEAK / HOLD in
+  2019-26 (flags are WORSE on them); risk-equalised sizing by the forecast helps 2019-24, hurts 2025-26, and zero edge gains as much.
+
+## 2026-11-06 — research: Globex weakness hold — stops, a 09:30 exit, deflated Sharpe
+
+- research/programs/hold_stop_exit.py (2026-11-06_hold_stop_exit_dsr.md): stops at 0.5 / 1.0 / 1.5 × ATR cut the edge (to 40-87 % of
+  the base $) and only trim the worst losses (p99 −1,214 → −444 … −1,073 $/MNQ); a 09:30 exit keeps 19-41 % of the $. The 1.5 × ATR stop
+  passes the pre-registered rule marginally (86-87 % of the $, Lucid P(never) 7 vs 8 %); no variant lets the hold carry more size.
+  DSR: survives up to ~4,200 searches (V_null) / ~520 (V_emp lower bound) — sturdier than the flags, not proven against the full fleet.
+  weakness_hold.py gained an import guard (output unchanged).
+
+## 2026-11-06 — research: volume-profile behaviour scan per session — 31 replicated patterns, all SIZE; the 80 % rule is ~42 %
+
+- research/programs/vp_behaviour_scan.py (2026-11-06_vp_behaviour_scan.md): VP1-VP10 (open vs prior VAH / VAL / POC, value-area width,
+  POC migration, VA overlap, close location in value, developing POC, time in value) × 5 sessions × direction / size / trend, FDR on
+  2010-18, replication 2019-22 + 2023-26: 31 size patterns replicate (wide value, far from POC, below value, POC moving down → bigger
+  sessions), 0 direction, 0 trend. Behaviour: outside opens get back into value 59-68 %, then reach the far edge only ~42 % of the time;
+  prior POC touched 41-46 % from outside, 75-81 % from inside. ES alike.
+
+## 2026-11-06 — research: session pattern scan — 42 replicated patterns, all about SIZE; none about direction or trend
+
+- research/programs/session_patterns.py (2026-11-06_session_patterns.md): 13 pre-session features × 5 sessions × direction / size /
+  trend, FDR on 2010-18, replication in 2019-22 and 2023-26. Session range is forecastable (previous range / volume, VIX rising, after
+  down moves, Monday Asia bigger, Mon/Fri close smaller); session direction and trend vs chop are not (0 replicated).
+
+## 2026-11-06 — research: the Globex weakness hold re-validated (PASS) and fitted to Lucid
+
+- research/programs/weakness_hold.py (2026-11-06_weakness_hold_globex.md): weak close + VIX fear gate → long at the 18:00 reopen → exit
+  15:55: NQ +$50 / MNQ, PF 1.55, 16/17 years, t 4.2, +$78 vs random 18:00 longs (p < 0.001); ES weakly confirms. Caveats: found on this
+  data in 2026-10, most edge 2019-26, forward paper since 10-12 mostly negative (small n, the 11-05 crash). On Lucid it is legal-looking
+  (flat by 4:45 PM; confirm with support); alone it cannot carry an account; as the 4th account (M · M · C · H) ≈ the plan, slightly
+  better in 2025-26.
+
+## 2026-11-06 — research: mean reversion round 2 + two published Globex ideas — all FAIL
+
+- research/programs/mr_round2.py (2026-11-06_mr_round2.md): weak-day long with VWAP entries (reclaim / dip / reclaim + stop) all worse
+  than the 09:30 open; the weak-day long alone cannot carry a Lucid Flex 50K at any size (1 MNQ too slow, 3+ MNQ breaches); the
+  02:00-03:00 European-open drift loses after cost in every era on NQ and ES; the overnight-midpoint "first side" rule = random entry.
+  research/programs/globex_mr.py gained an import guard (output unchanged).
+
+## 2026-11-06 — research: overnight (Globex) mean reversion — all six FAIL on 16 years at real cost
+
+- research/programs/globex_mr.py (2026-11-06_globex_mean_reversion.md): VWAP ±2 SD fade, opening-range fade, prior-session extreme fade in
+  Asia and London, NQ + ES 2010-26, 200 random other-day twins per trade. Fade direction beats random by +0.02-0.19 R but the overnight
+  move is too small for NQ's cost: every cell ≤ 0 after cost in 2019-26; ES negative everywhere. Night grid's Tokyo bounces = noise.
+- Tooling the same day: research/programs/inputs_20261106/nq_atr_edge_lab.csv (edge_lab ATR through 2026-11-05, identical on the 3,800
+  old days); flags_daily.sh "$ at live cost" per dry arm and the 09:30-09:44 range ratio per day (forward watch); prop_scorecard.sh no
+  longer calls a configured entry gate's skip an execution miss (arm C turned RED on 11-05 for working as designed).
+- Lucid checkout table (research/programs/lucid_checkout_table.py): the 50 % add-on with the DLL on is the best checkout; 1 account is
+  the most payout probability per dollar, 4 accounts cut P(never) ~30 % → ~10 %; at zero edge 54-78 % of that probability remains.
+- make hermes PASS 24/24.
+
+## 2026-11-06 — research: prior value area + VWAP as a filter on our books' trades — FAIL for all five
+
+- research/programs/vp_vwap_filter.py (2026-11-06_vp_vwap_filter.md): "entry beyond prior value on the trade's side AND on the trade's
+  side of VWAP" does not improve PAIR, CASCADE, WEAK, GOR or FLAGS. The books already trade on the VWAP side (FLAGS / GOR 100 %, CASCADE
+  ~99 %) and the gap-side rule already puts FLAGS / GOR beyond prior value ~85 % of the time — the filter is mostly already inside them.
+
+## 2026-11-06 — research: exact volume profiles from MBO trades confirm the approximate study
+
+- research/programs/vp_exact_check.py: 38 months of Databento MBO trades (2023-03 → 2026-03, `dbn_tool ticks` + gawk, 743 sessions)
+  vs the 1-minute-bar approximation: VAL / VAH within 4 ticks (median), POC within 11 ticks but wrong peak on ~1 day in 10; every
+  verdict of 2026-11-06_volume_profile_session.md is the same on exact profiles.
+
+## 2026-11-06 — research: how the volume profile moves the session (NQ + ES 2010-26)
+
+- research/programs/vp_session.py (2026-11-06_volume_profile_session.md): prior POC is a weak magnet since 2019 (touched +3-5 points more
+  than a mirror level); opens above value don't follow through, opens below drift up (sessions lean back to value, small); the morning
+  POC migration and profile shape do NOT predict the afternoon (both FAIL, |t| ≤ 1.3 on NQ and ES).
+
+## 2026-11-06 — research: advanced session tests — nothing stable; the "2023 reversals" are noise; NY open unchanged since 2011
+
+- research/programs/session_advanced.py (2026-11-06_session_study_advanced.md): no half-hour slot with a stable drift (FDR, 3 eras); no
+  session state predicts the next; overnight highs / lows are taken slightly LESS often than random levels; no stable VIX or weekday
+  effect on the NY open; change-points for the 2023+ reversals p 0.49-0.57 (not real); NY open efficiency / trend share / range ~flat
+  2011-26. Wide opening → flags is the only condition positive in every rolling year (still unproven, forward watch).
+
+## 2026-11-06 — research: per-session study — the session atlas; no strategy depends on the London session
+
+- research/programs/session_study.py (2026-11-06_session_study.md): NY open = 0.67 × ATR and ~30 % of volume; sessions trend 37-43 % of
+  the time; 15-min returns uncorrelated; one session does not predict the next (46-53 %), except a trending NY open → midday 53-56 %.
+  "London trended in the trade's direction" helps none of PAIR / CASCADE / WEAK / GOR / FLAGS (all FAIL); cascade and flags gained from
+  it 2010-22 and lose from it 2023-26. No change to any book.
+
+## 2026-11-05 — research: premium / discount on session ranges (30 ideas, nothing adopted)
+- Founder: "is there a way to find premium zones on the session?" → "test all". The dashboard already shows premium /
+  discount on /orb?tab=smc (last 5-minute swing range); that range was tested 2026-10-18 and failed. Pre-registered
+  research/preregistered/2026-11-05_session_premium_discount.md: six SESSION ranges (prior day, overnight, Asia 18–02,
+  London 02–08, opening range 15 min, RTH so far) × (gate on so_cascade, gate on gap_or_retest, each with complement) +
+  a standalone "pullback into the cheap half, gap direction" entry per range. 30 ideas, family bar 99.83 %, 1000 seeds.
+- Result: no gated idea or standalone entry passes; every PASS is a complement (= the base edge). The standalone entry
+  loses at real cost in 5 of 6 ranges. Near miss: `cascade_pz_asia` (cascade only below / above the Asia midpoint)
+  +10.10 pts/trade on 330 vs base +4.27, controls 99.6 % vs 99.83 %, 2010–18 flat — holdout 2025+ not opened.
+- Holdout (founder: "lets do it"; research/preregistered/2026-11-05_cascade_pz_asia_holdout.md, frozen variant, judged
+  once on 2025-01 → 2026-11): 43 trades, −3.68 pts/trade vs the unfiltered cascade +11.54 on 234 the same days → FAIL, closed.
+
+## 2026-11-05 — scripts/flags_daily.sh: 20+ min → 2 s, gated signals counted, take_profit counted as a target hit
+
+- The per-arm log loop forked sed + date for EVERY line of the day (~10^5 TRAIL-CHECK lines per arm on a live day) — the first real
+  evening run (2026-11-05) was still going after 20 minutes. awk now passes only the two line kinds the loop reads (wick_flag signals,
+  imbalance_inv skips); the "not running" test is a separate early-exit awk. Runtime 1.5-2.5 s.
+- A replay entry matched by an executor signal that the book gate then skipped counts as book-gated (the executor logs the signal
+  before the gate) — arm C's report read "book-gated 0" with an unexplained fill mismatch.
+- Target-hit KPI counts exit_reason take_profit (the dry books' name for the target) — every arm showed 0 % after a target day.
+- First forward day (2026-11-05): arms A, B, D, E identical to the replay (09:51 1 m short, target, +6.1 R; E +7.7 R at 1.25×); C gated
+  09:51 and 10:01 (imbalance), took 10:04 to target (+4.3 R); Book M +$1,366.
+
+## 2026-11-05 — research: three "what makes a flag day" drivers all fail (after the 11-05 sell-off)
+
+- research/programs/flag_day_drivers.py (2026-11-05_flag_day_drivers.md): T1 NQ gapping beyond ES (tech-led gap) — no effect, reverses in
+  2023-26; T2 results of 15 more NQ members (inputs_earnings/nq_large15_earnings_edgar.txt, new) — sign flips between periods; T3 wide
+  09:30-09:44 range → size up — strong 2010-22 (+0.5 R/trade) but +0.08 in 2023-26, p 0.28. Nothing adopted.
+
+## 2026-11-05 — /flags midday group; choosing the flag chart by the morning's volatility fails
+
+- Dashboard: the /flags scan runs to 13:00 ET; flags from 11:00 are listed as "midday · paper test" (purple, never TAKE) — the
+  forward test wf_gap_1300 (11:00-13:00 gap-side flags +0.23 R, borderline). E.g. 2026-11-04 12:24 3 m long.
+- research/programs/flag_tf_by_vol.py (2026-11-05_flag_tf_by_volatility.md): picking 1-2 m vs 3-5 m per day from the 09:30-09:44
+  range or volume vs 20 sessions — FAIL both (rule +0.115 vs all charts +0.141 R/session 2019-26, p 0.32 / 0.33). Keep all charts.
+  Descriptive: wide-opening days are the best flag days on every chart (+0.23 vs +0.10 / +0.01 R/session).
+
+## 2026-11-05 — bracket drill (full trade path, 1 MNQ), two drill safety fixes, lineup combinations, Lucid readiness audit
+
+- `nq_executor --drill bracket` + scripts/bracket_drill.sh [base] [--dry]: once the broker confirms FLAT and the warm-up is over,
+  ONE market BUY through the order manager like a wick_flag entry (stop / target as prices, 8 pts each side) → fill → resting exchange
+  stop → target watched per tick (market exit on the touch) or a timed flatten after 10 min → PASS when flat AND broker net 0. Refuses
+  09:25-10:35 ET, CME closed, NO_DEPLOY, or any live executor running; never restarts anything; drill config under data/drills/. Dry
+  rehearsals PASS (stop exit; one filled 0.75 pt through the stop). The LIVE run on the linked account needs the founder's go.
+- FIX scripts/order_probe.sh: restored (started) the live unit even when it had been STOPPED — on `tradeify` that would have started
+  live ORB trading. Now restarts only a unit that was running.
+- FIX executor drills price off the live market only (`!warming_up`): the pg warm-up replays days of old ticks; the probe's limit
+  100 pts under a replayed price could sit ABOVE the market and fill. Found by the bracket rehearsal (entered on a 4-day-old tick).
+- research/programs/lineup_combos.py (2026-11-05_lineup_combos.md): 11 lineups × earnings skip on the Lucid model — reference
+  M·M·C·F stays; without a flags slot M·M·C·W / M·M·C·C are as good; Book M ×4 worse; earnings skip on every leg worse (momentum legs
+  do better on earnings mornings, fade/retest legs worse — descriptive only).
+- Validation (2 agents): the Lucid simulator reproduces exactly and matches Lucid's published Flex rules; the 50 % consistency add-on
+  roughly doubles 3-month payout odds (buy it); the fee may be ~$90-105, not $45 (cuts net, not odds). Pipeline NOT live-ready for
+  Lucid: configs still carry the Tradeify prefix/account, no Lucid credentials, no funded / cascade configs, MNQZ6 roll, intraday vs
+  end-of-day drawdown guard, monitoring timers not installed — list in docs/plan_2026-11-05.md §7.
+
+## 2026-11-05 — research: a 3-account "sprint" on the gap-side flags does not reach a payout
+
+- research/programs/flag_sprint.py (2026-11-05_flag_sprint.md): Lucid Flex 50K (audited lucid50 model), $300 budget as 3 same-day /
+  3 staggered / 1×6 accounts, 7 exits (measured move, 1.25×, split, trail, 1.5 R, 2 R, break-even) × 1-2 MNQ / 1-2 NQ, flags in both
+  phases. Nothing passes; at 50 % edge no cell reaches 5 % paid ≤ 3 months (full edge ≤ 3 % except one noise cell). Small size never
+  hits the $3,000 target, NQ size breaches on normal streaks. out/flag_exit_series/ = the 7 exit replays (from the PBO set).
+
+## 2026-11-05 — the flag forward test is actually running: 6 dry executors started, evening check installed, arm E
+
+- Found: none of the Lucid dry books ran (lucid50flex_multi = Book M, flag arms A-D) and flags-daily.timer was not installed — the
+  plan's launch steps (docs/plan_2026-11-05.md §launch) had never been done, so no forward clock had started. Founder: "fix all".
+- `.env.<name>` (= .env.prop25k_multi: RITHMIC_MD_PROVIDER=pg only, no credentials) + `systemctl --user enable --now
+  nq-executor-local@{lucid50flex_multi,lucid50flex_flags,_flags_risk,_flags_book,_flags_gap,_flags_gapx}` — all dry_run, labels *_dry.
+- NEW config/lucid50flex_flags_gapx_config.json = arm E: arm D + wf_skip_news (earnings mornings) + wf_tgt_k 1.25 — the best
+  automatable version of the rule (the split exit needs partial targets, not built). Tag WICK_FLAG_GAPX_LUCID50F.
+- flags-daily.timer installed (weekdays 16:40 ET); scripts/flags_daily.sh covers arm E and paper wf_gap_noearn. Test run on 2026-11-04 OK.
+- Dashboard /flags: target columns 1× / 1.25× / 1.5× (split = half at 1× + half at 1.5×), the three lines on the chart, the exit rule
+  under the table, arm E in the dry panel; onboarding step 5 states the split exit and "stop or target, flat 15:55".
+
+## 2026-11-05 — research: gap-side flags lose on mega-cap earnings mornings
+
+- research/programs/inputs_earnings/megacap_earnings_edgar.csv: every 8-K item 2.02 (results) of AAPL, MSFT, AMZN, META, GOOGL, TSLA,
+  NVDA from SEC EDGAR, 2010-26, mapped to the NQ session it reaches (after 16:00 ET → next session).
+- research/programs/flag_earnings.py (2026-11-05_flag_earnings_gaps.md): gap-side flags on earnings sessions −0.27 R (150 trades)
+  vs +0.36 R on other sessions, diff −0.63 R in both halves, permutation p 0.018 → EARNINGS WORSE. A label-mapping bug (ATR-file day
+  gaps) was found while building the knob; corrected labels (the engine's own rule) give −0.60 R, p 0.023 — same verdict.
+- TrendStrategy `wf_skip_news` (wick_flag): no flag on a session reached by a release in a file of ET times (prior full session's 16:00
+  → this session's 09:30); re-read at each session start when the file changed; missing file = off. 8 tests. Arm D replay with it =
+  arm D minus the earnings sessions, trade for trade 2010-26; knob off = unchanged.
+- scripts/earnings_refresh.sh + deploy/earnings-refresh.{service,timer} (installed, weekdays 16:45 + 08:45 ET): SEC EDGAR → the
+  release file (merge, atomic, old file kept on any failure).
+- config/paper_fleet.json: `wf_gap_noearn` (wf_gap + wf_skip_news). Not in any dry arm. Paper engine restarted (6,710).
+- Dashboard: /api/wickflags context carries `earnings` (releases since the prior close); /flags shows an "Earnings morning" warning.
+
+## 2026-11-05 — research: the gap-side flag edge does not survive the search that found it (Deflated Sharpe)
+
+- research/programs/flag_dsr.py (2026-11-05_flag_deflated_sharpe.md): DSR of the gap-side rule, monthly net R 2010-26. Verdict FAIL:
+  the edge stays significant only if ≤ ~96 searches produced it (~250 did), and with any measured spread across the trials it fails
+  outright. The +0.3 R/flag is not a trustworthy backtest figure. Forward data decides (wf_gap, arm D, the journal), read against 0 R.
+  Nothing in the bot changes.
+
+## 2026-11-05 — wick_flag `wf_tgt_k` (target = k × pole) + six gap-rule paper variants
+
+- TrendStrategy `wf_tgt_k` (default 1.0 = the measured move): target = trigger ± k × pole, tp_r = k × pole ÷ R; the live absolute
+  bracket carries it. Test added. Strategy at k 1.25 = replay EXIT_TGT 1.25 byte-for-byte over 2010-26; default output unchanged.
+  research/programs/wick_flag_replay.cpp: EXIT_TGT only overrides the strategy's target when set.
+- config/paper_fleet.json: wf_gap_t125, wf_gap_book, wf_gap_2to5, wf_gap_firstpb, wf_gap_be1r, wf_gap_oneday (vs wf_gap; pre-registered in
+  2026-11-04_wick_flag_variants.md). Paper engine restarted (6,709); golden day re-frozen for the new ids.
+
+## 2026-11-05 — wick_flag live bracket = the research's prices; news-day filter rejected
+
+- OrderManager `set_entry_abs_bracket(stop, target)` + `Position::tp_abs`: for TrendStrategy mode wick_flag (`absolute_bracket()`)
+  executor_main hands over the stop 1 tick past the wick and the trigger ± pole target as PRICES; the fill no longer shifts them
+  (it did by the entry slippage). Falls back to the distance bracket when the fill is already beyond the stop; consumed once.
+  tests/execution/test_order_manager.cpp: 3 new (worse fill keeps both prices, fallback, consumed once) — 91/91; make hermes PASS.
+- research: skipping CPI / NFP / PPI / FOMC days does not help the gap-side flags (2026-11-05_flag_news_days.md) — news days stay in.
+
+## 2026-11-05 — launch validation fixes (6-agent validation, docs/plan_2026-11-05.md §6)
+
+- TrendStrategy::seed_day_pnl — wick_flag's stop-once-green survives a mid-session restart; executor_main seeds today's realised
+  P&L (DB) after the fresh-start reset and after the pg warm-up. Test added; make hermes PASS 24/24.
+- config/lucid50flex_multi_config.json `max_daily_trades` 3 → 1: the audited Book M takes only the first signal of the day.
+- scripts/flags_daily.sh: bars 6 days back (wf_gap needs the prior session — arm D replayed nothing before), running-but-not-enabled
+  arms counted, fills matched by side and minute. scripts/multi_parity.sh: Postgres-down → "fills unavailable", refusal lookup skips
+  the warm-up replay.
+- Dashboard: journal per account with the Lucid $2,000 end-of-day drawdown room, commission, date/time validation; `\d+m` regex;
+  replay build lock.
+
+## 2026-11-05 — flags signal = the gap-side wick flag; dashboard /flags rebuilt on the engine's own rule
+
+- config/paper_fleet.json: `sig_wick_flag_gap` (publish_signals — entry / exit Telegram alerts + the Signals page) = dry arm D's rule.
+  `sig_flag_take_4m/5m` keep running with publish_signals off (replaced as the flags signal). Paper engine restarted.
+- Dashboard (~/Desktop/bot): new `/api/wickflags?day=` (ui/routers/wickflags.py) replays the day's bars_1m through
+  research/programs/wick_flag_replay.cpp — the gap, context, every flag with entry / stop / target / result, arm D's trades and the
+  dry arms' fills; a clean `/flags` page reads only that (the old research desk moved unchanged to `/flags/research`). Signals page
+  groups: the flags row is now sig_wick_flag_gap.
+- research/programs/wick_flag_replay.cpp: EXIT_STOP / EXIT_TGT / EXIT_TIME options (R-lever study, default output unchanged).
+
+## 2026-11-04 — wick_flag `wf_gap` (flags on the morning gap's side) + arm D + flag measurements
+
+- TrendStrategy `wick_flag` gains `wf_gap` (take a flag only on the side of the 09:30 gap vs the prior full RTH close; no prior
+  session → no flag) — the one market confluence that passed (research/preregistered/2026-11-04_flag_confluence_context.md). Tests:
+  gap up takes the bull flag, gap down skips it, no prior session takes nothing. Default off; NQ 2010-26 replay unchanged.
+- `TrendStrategy::wf_last_feat()` — 13 measurements of the flag behind the latest entry (research only; nothing in the trading path
+  reads it). research/programs/wick_flag_replay.cpp prints them with FEAT=1, and gained `trail` and `fixed PTS ATR_CSV [flip]` exits.
+- config/lucid50flex_flags_gap_config.json (dry arm D = arm B + wf_gap); paper variant `wf_gap`; scripts/flags_daily.sh covers both.
+- Golden day re-frozen: +1 trade (wf_2to5, 10:10 ET) — the new wick-flag paper variants registered at the 16:16 restart.
+
+## 2026-11-04 — audit_daemon: P&L checks skip dry-run books
+
+- `pnl_sanity` and `slippage_sanity` summed every live_trades row of the day, including the `_dry` labels (nine dry books → −$2,530,
+  FAIL with no account trading). Both now exclude `account_label LIKE '%\_dry'`; the message says so. make hermes PASS 24/24.
+
+## 2026-11-04 — wick-flag: first-pullback option, paper variants, evening check
+
+- TrendStrategy `wick_flag` gains `wf_first_pb` (take only the first flag of the leg on its chart; a flag is keyed by its pole-top
+  bar, so a re-registered unfilled flag still counts as the first). Default off — NQ 2010-26 engine trades byte-identical
+  (wick_flag_parity). Tests: second flag of a leg trades without it, is skipped with it, the first still trades.
+- config/paper_fleet.json: wf_base, wf_book, wf_2to5, wf_first_pb, wf_one_day, wf_be1r (research/preregistered/
+  2026-11-04_wick_flag_variants.md). The paper engine picks them up at its next restart.
+- research/programs/wick_flag_replay.cpp (a wick_flag config over a bar cache, as the dry executor trades it) +
+  wick_flag_band.py (2019-24 bootstrap band → data/flags_forward/band.csv); scripts/flags_daily.sh + deploy/flags-daily.{service,timer}
+  (weekdays 16:40 ET: parity of every dry arm vs the replay, KPIs, band; Telegram only on a mismatch / below the band).
+
+## 2026-11-04 — wick-flag forward arm C (book fade) + VIX fetched after CBOE publishes
+
+- `config/lucid50flex_flags_book_config.json` (label lucid50flex_flags_book, tag WICK_FLAG_BOOK_LUCID50F, dry run): arm A + the
+  fleet's book-fade gate `imbalance_max 0.45`; needs the pg feed. Rules in research/preregistered/2026-11-04_wick_flag_forward.md
+  (amendment). `--check-config OK` (build-exp, RITHMIC_MD_PROVIDER=pg).
+- crontab: `scripts/vix_fetch.sh` also at 05:30 Tue-Sat + 15:30 Mon-Fri Cyprus (22:30 / 08:30 ET). The 00:30 / 02:30 Cyprus runs were
+  before CBOE's ~21:10 ET publish, so every session read the VIX close from two sessions back (found by the final audit,
+  docs/final_audit_2026-11-04.md; 2026-11-03 the dry book skipped a weak-day long the research takes).
+
+## 2026-11-04 — TrendStrategy mode `wick_flag` (the 1-5 min wick-break flags, dry run) + trend gets per-trade P&L live
+
+- **New trend mode `wick_flag`** (founder: "we will run the flags" → manual + bot; docs/flags_playbook.md): mirrors
+  research/programs/flag_wickentry.cpp (entry W2, exit measured move) on every chart in `wf_tfs` (default 1,2,3,4,5 min), both sides, in
+  the session direction on a straight path; stop order 1 tick past the wick candle for 2 chart bars (cancelled if the wick gives way
+  first), stop 1 tick past the wick, target = entry ± the pole — an absolute price for paper (`take_target_px`) and an R multiple for
+  live (`take_tp_r`, applied by the OrderManager from the fill). `wf_from`/`wf_to` (minutes after 09:30, default 15/90 = 09:45-11:00),
+  ≤ 5 flags per chart a day, one position at a time, `wf_green_stop` (no new flag once the day's closed trades are net positive).
+  Tests: 6 checks in tests/execution/test_trend_strategy.cpp. Parity: research/programs/wick_flag_parity.cpp reproduces 96-99 % of the
+  research trades at the same price; it showed the research generator dropped same-minute trigger+stop flags (losers) — the honest
+  figure is about +$35 per flag-day at 3 MNQ, t 3.0 (research/preregistered/2026-11-04_flags_green_stop.md).
+- **executor_main.cpp: the trend engine now receives each closed trade's P&L** (`notify_trade_filled(dir, reason, pnl_usd)`, as mtf
+  already did) — needed by `wf_green_stop`. Side effect: `mom_stop_after_loss` (mom_dir) now also works in the executor (it already did
+  on paper); no live/dry config sets it.
+- **`wf_risk_usd`** (wick_flag): size each flag to a $ risk at its own stop (contracts = round(risk ÷ (stop × point_value)), 1 … qty_max,
+  via `last_units()`); 0 = config qty. Test added.
+- **Two dry-run configs, side by side** (founder: "both, run them side by side"; research/preregistered/2026-11-04_wick_flag_forward.md):
+  `config/lucid50flex_flags_config.json` (label `lucid50flex_flags`, tag `WICK_FLAG_LUCID50F`, fixed 3 MNQ) and
+  `config/lucid50flex_flags_risk_config.json` (label `lucid50flex_flags_risk`, tag `WICK_FLAG_RISK_LUCID50F`, $130 risk, 1-10 MNQ);
+  both daily_loss_limit −300, 5 trades, `--check-config OK` (build-exp). Each needs its `.env.<label>` from the founder and `build/`
+  rebuilt after the close. The controls FAILED on 2025-26 (research/preregistered/2026-11-04_wick_flag_controls.md) — forward test only.
+
+## 2026-11-05 — live TIA stopped; quotes priced at the mid were the loss; join/penny/wide paper test
+
+Live TIA after the exit fix: 6 round trips, all maker on both sides, 0 won, −6.6 bps per fill (pilot total −$0.60,
+16 fills, −26 bps per fill incl. the two taker exits of 11-04). Stopped and disabled on Tokyo 09:40 UTC while flat.
+Cause found: half width 5 Hyperliquid ticks on a ~21-tick book (TIA) put our order ALONE 5 ticks off the mid, so a
+counterparty got the mid and we were filled before a move. Paper shows the same shape: across 20 copies over 7 days,
+spread captured 0.2–2 bps per fill against 10 s markouts of −1 to +1.4 bps; net per fill around 0 except where
+inventory moves dominate. Live was ~7 bps per fill worse than paper's best copies — larger than any edge paper shows.
+
+- `hl::Params::max_improve_ticks` (−1 = off; 0 = join the best, 1 = one tick better) caps how far a quote may beat
+  the best bid/ask. `mm_paper --max-improve-ticks N`, live config key `engine.strategy.max_improve_ticks` (unused).
+  Test `max_improve_caps_how_far_a_quote_beats_the_best_price`.
+- Paper copies of `paper_prem44inv3` (57 markets, the control): `paper_p44_join0`, `paper_p44_join1`,
+  `paper_p44_wide15` (half width 15), units `deploy/mm-paper-p44-*-local.service`, started 2026-11-05 09:54 UTC.
+  Judge after ≥ 3 days on capture_bps − markout vs the control (mm_paper_daily).
+- Live engine journals `{"ev":"markout","h_s":1|10|60,"bps"}` for each fill and shows `markout_bps` in status, so the
+  next live run compares with paper fill for fill.
+
+## 2026-11-04 (evening) — mm_live: an exit re-prices only when it falls behind and has rested 10 s
+
+Live TIA went short 31.4 at 0.44623 (20:16 UTC) while the price rose. The closing bid was cancelled for "requote" on
+every 3-tick move after 20 ms – 4 s, then sat out the 16 s quota slot, so it was off the book most of the time. The
+2-hour max hold closed the position with a taker buy at 0.45622 (22:16). Now a closing order is never pulled when it is
+ahead of its target, and is re-priced only when it is behind by more than the band AND has rested
+`max(kExitMinRestMs 10 s, quota_free_gap_ms)`. Test `exit_rests_until_it_falls_behind_and_has_rested` (fails without
+the rule). 80/80 locally, deployed to Tokyo and restarted 23:05 UTC while flat.
+
+## 2026-11-04 — mm_live: the engine cancelled its own orders; exits now rest; startup waits for its rate window (founder: "do all")
+
+**Why live TIA did not fill.** The slot test (entry below) showed TIA at 0 fills on every paper copy with the 1-tick pause, so the
+live pause went to 5 ticks (≈ 1.1 bps at 0.46) at 15:35 UTC; the first live fill came at 16:17 (bought 30.2 @ 0.46425). Then
+the closing sell never rested: the journal shows it placed and cancelled **1 ms after its ack** at every 16 s quota slot while
+TIA fell, and the founder closed the position by hand at about −$0.16 (the engine then halted `unowned`, correctly). Across the
+day, 141 of 332 live orders were cancelled within 500 ms (mean rest 1.2 s). Cause: Lighter's public book shows OUR order —
+with one create per 16 s, one side lands alone inside the spread and moves the mid by half the spread — and the quoter's jump
+pause / spread / imbalance gates read that as a market move and pulled it. The paper engine never sees its own orders, which
+is why paper filled and live did not.
+
+Changes (`src/dex/live/engine.hpp`, `src/dex/hl_mm.hpp`, `mm_live_config.hpp`, `mm_paper_main.cpp`):
+- `without_own_orders`: the quoter is fed the public book minus every live order of ours (pending ones too — the book shows
+  them before the ack). Never takes more than a level holds; falls back to the raw book if a side would empty.
+- A side that CLOSES the position ignores the protective gates (pause, spread, imbalance, Binance pull); it still follows
+  its target (requote band) and the risk checks. The opening side keeps every gate.
+- Status: `entry_px`, `mid`, `best_bid`/`best_ask`, `bid_block`/`ask_block` (why each side is not quoting) and `cancel_why`
+  counts; every quote cancel journals `cancel_why` with the reason and rest time.
+- Startup REST reads refused by our own persisted rate window wait up to 70 s for a slot instead of exiting.
+- `pause_move_bps` (engine.strategy, 0–100; `mm_paper --pause-move-bps`): the jump pause in bps of the mid, overriding ticks.
+  Live still runs `pause_move_ticks: 5`.
+Tests: `own_order_in_the_public_book_does_not_trigger_the_jump_pause` (fails without the strip), `closing_quote_rests_through_
+the_protective_gates`, `start_waits_for_a_full_rate_window_instead_of_refusing` (fails without the wait),
+`pause_in_bps_overrides_ticks` (test_hl_mm); test_mm_live 79/79, test_hl_mm 58/58. Paper twin of live TIA: unit
+`mm-paper-livetia-local` (label `paper_livetia`, pause 5 ticks) — compare with live day by day. Tokyo pre-deploy backup:
+`/home/ubuntu/deploy_bak/20261104/pre.tgz`.
+
+## 2026-11-04 — mm: slot test, why live TIA does not fill (founder: "test all")
+
+Live TIA (Tokyo, since 11-03 20:17 UTC) made 0 fills in 9 h: its counters show 22,600 quote waits for the free 16 s
+order slot, 1,756 throttled places and 2,404 Binance pulls, so an order almost never rests. The paper copy that ranks
+TIA first (`paper_prem44inv3`) places every 2 s, which live cannot. Replay cannot answer it (one day of TIA archived,
+mm_lab has no Binance pull), so four live-feed paper copies, identical to the live setting with ONE knob changed, on
+TIA, GRAM, SPX, ZRO, TRX, HBAR (`deploy/mm-paper-{slot16,slot16p8,slot16np,slot2}-local.service`, installed):
+`paper_slot16` live replica (16 s slot, pull 4 bps) · `paper_slot16p8` pull 8 bps · `paper_slot16np` no pull ·
+`paper_slot2` 2 s slot (= paid credits), pull 4 bps. Maker fee 0 on all four, so `slot2` does not price credits.
+Judge after ~3 days on fills and net per fill; slot16 should match live's ~0 fills, or the paper model is wrong.
+
+## 2026-11-04 — Three scorecard fixes: pg feed blind start, stale VIX, no-stop holds vs the account (founder: "do all")
+
+Code + configs only; nothing restarted, `build/` not rebuilt (built and tested in `build-exp/`). Takes effect after the founder
+rebuilds `build/` outside RTH and restarts the dry books (steps below).
+
+- **Fix 1 — a pg-feed executor never runs blind.** New `src/execution/pg_feed_health.hpp` (DB-free): `wait_for_connection`
+  retries the FIRST Postgres connection with backoff 5 → 10 → 20 → 40 → 60 s (was a fixed 5 s loop added 11-02), logs each try as
+  `[PG-FEED] STALE: waiting for PostgreSQL (attempt n, Ns): <error>`, sends ONE grid-notify after 2 min, and still exits 3 after
+  15 min so systemd (Restart=always, no start limit) starts a fresh process. `FeedHealth` replaces the stale watchdog's
+  fresh → silent rule: a feed that NEVER delivered a tick since start (the 10-26 → 10-30 case: "no DB connection" logged once, no
+  STALE line, no alert for five days) now goes STALE on the same `tick_timeout_s` inside the session window — `[PG-FEED] STALE:
+  no tick received since start` / `no Postgres connection` / `no tick`, halt + grid-notify once per outage, unhalt on "ticks
+  flowing". `deploy/nq-executor-local@.service`: `After=postgresql.service` is a no-op in a USER unit (the user manager cannot
+  see system units), so an `ExecStartPre` now waits up to 10 min for `pg_isready` (fail-open) with `TimeoutStartSec=660`.
+  `scripts/execution_watch.sh --dry-books`: every enabled-or-active dry book in weekday RTH — unit, log age, the pg feed's last
+  state since the start, the feed symbol's tick age — one grid-notify per book per transition (`data/.execution_watch_dry_<book>.state`);
+  `WATCH_TEST=1` prints without alerting. Wired as a `-` ExecStart in `deploy/execution-watch.service` (before the live check).
+- **Fix 2 — VIX is re-read when the file changes.** The executor re-reads `data/regime/VIX_History.csv` once a minute when its
+  mtime changed (was: only at the 18:00 ET roll), logs `VIX regime for <day>: level X (close of <date>)` and flags `STALE` when
+  that close is older than the last completed session (weekday, CME-calendar holidays skipped); 15 min before `session_open` a
+  still-stale file logs a WARN and sends ONE grid-notify for the whole box (marker `data/logs/.vix_stale_alert_<date>`). Stale is
+  flagged, not refused — research and replay always have the prior close, refusing would diverge the other way. `VixDay` now
+  carries `date`; the paper runner (which already reloaded every poll) logs the same date + STALE flag. **ROOT CAUSE found:** CBOE
+  publishes a close at ~21:10 ET (11-02's file: Last-Modified 02:10 GMT 11-03), and `vix_fetch.sh` runs only at 17:30 + 19:30 ET
+  (00:30 / 02:30 Cyprus), so EVERY session since the VIX gates went live read a close TWO sessions old (Monday: Thursday's) —
+  not only 11-03. The reload alone cannot fix that: the file must be fetched after 21:10 ET. **Proposed cron (not installed):**
+  `30 5 * * 2-6` (22:30 ET Mon–Fri) and `30 15 * * 1-5` (08:30 ET, pre-open backstop) with the same command as the existing
+  line (`cd $HOME/Desktop/rithmic_engine && scripts/vix_fetch.sh >> data/logs/vix_fetch.log 2>&1`; box clock Cyprus = ET+7).
+- **Fix 3 — the day cap counts the open leg in every engine, dry or live.** `daily_loss_flatten` / `daily_profit_cap` were checked
+  only on the broker's tid=451 day P&L — a dry run opens no PNL plant, so they never fired (tradeify_vwap's ±$600 cap included),
+  and the RiskManager open-leg path is fed only by the paper brokers. New `src/execution/day_guard.hpp`; every tick
+  `process_tick` checks realised today (RiskManager, seeded from the DB on restart) + the open position at the print, all engines
+  and modes (hold, multi, gap_or_retest, path_dir, vwap_level, presence — one OrderManager position), and the first of the two
+  numbers to trip halts + flattens (shared `trip_day_cap`, once a day, logged `own (realised + open)` or `broker`). The hold
+  strategies keep NO stop (research: stops lower their edge) — the flatten is the account guard. A restart after a trip re-trips on
+  the first tick (realised day already past the edge). Startup logs `risk: daily_loss_limit=… daily_loss_flatten=… daily_profit_cap=…`.
+  `daily_loss_flatten` set (plan = `scripts/prop_scorecard.sh`'s mapping, rules `src/paper/payout_sim.hpp`; edge = the plan's DLL
+  minus a margin so a gap through stays inside it; every plan's trailing drawdown is larger):
+
+  | book | plan | plan DLL / trailing | daily_loss_flatten |
+  |---|---|---|---|
+  | prop25k_flag5, prop25k_monday, prop25k_multi | growth_25k | $600 / $1,000 | −$500 |
+  | tradeify_combo, tradeify_combo_es, tradeify_pd25k, tradeify_pd25k_gor | select_daily_25k | $500 / $1,000 | −$400 |
+  | tradeify_gor | select_daily_50k | $1,000 / $2,000 | −$800 |
+  | tradeify_vwap | growth_50k | $1,250 / $2,000 | −$600 (unchanged — the book's own ±150-pt rule) |
+  | lucid50flex_multi | lucid_flex_50k | $1,200 (optional DLL, config) / $2,000 | −$1,000 |
+
+  All `dry_run: true`; `build-exp/nq_executor --config … --check-config` OK for all ten. Caveats: at 1 MNQ the −$400 edge is a
+  −200-pt open loss on the no-stop holds (11-02 would have flattened at −$400 instead of −$1,094 closed); the paper twins carry no
+  flatten, so a flatten day shows as a twin mismatch in the scorecard; the flatten is a fixed day edge, not the account's remaining
+  trailing room (the broker room guard still gates entries live).
+- **Tests:** new `tests/execution/test_executor_guards.cpp` (target `test_executor_guards`, added to `scripts/hermes.sh`): failed
+  first connects then success (backoff 5+10+20 s, three log lines, no alert), long outage (one alert, gives up at 900 s), shutdown,
+  never-started / no-DB / silent → resume → silent again, VIX prev-session (weekend, holiday), 11-03 stale file → reload on mtime
+  change → current, open-leg $ and the day-cap edges. 12/12; test_trend_strategy, test_risk_manager 49/49, test_order_manager
+  88/88, test_lifecycle 4/4, test_paper_broker 55/0/1 skipped, test_bracket_broker, test_parity_paper_vs_live, test_incident_replay,
+  test_trade_end_invariant all pass in `build-exp/`. `make hermes-fast` NOT run — it builds `build/`.
+- **Apply (founder, outside 09:25–16:05 ET):** `cmake --build build -j$(nproc) --target nq_executor paper_engine test_executor_guards`;
+  `cp deploy/nq-executor-local@.service deploy/execution-watch.service ~/.config/systemd/user/ && systemctl --user daemon-reload`;
+  `systemctl --user restart nq-executor-local@{prop25k_flag5,prop25k_monday,prop25k_multi,tradeify_combo,tradeify_combo_es,tradeify_gor,tradeify_pd25k,tradeify_pd25k_gor,tradeify_vwap}`
+  (and `lucid50flex_multi` when started); the paper engines pick up the VIX log line at their next restart (no behaviour change);
+  add the two `vix_fetch.sh` cron lines above.
+
+## 2026-11-04 — Daily dry-run scorecard per prop book (plan F3)
+
+- **What** (founder-approved plan item F3, `docs/plan_2026-11-03.md`): `scripts/prop_scorecard.sh [date] [--quiet] [--books a,b]`
+  / `--backfill FROM [TO]` scores every enabled-or-active `nq-executor-local@<name>` whose config is `dry_run: true` (rows
+  `<name>_dry`) on: ran (RTH log coverage, started dry, feed stale / halts / skipped signals, a start without a DB connection,
+  tick gaps > 30 s), signals vs the paper twin (`paper_source`, or `<paper_source>_pres` for presence configs; `multi` books via
+  `scripts/multi_parity.sh`) with each missed twin trade classed from the book's own log (execution / rule / not running), fills
+  SIGNED in ticks (never the unsigned `entry_slippage_ticks`; dry entry vs the paper engine's entry = the realism number), P&L,
+  the target account's rules read from `src/paper/payout_sim.hpp` (account simulated AS EXECUTED from the book's start: EOD
+  trailing floor at each trade's MAE, plan DLL, eval consistency; the plan is inferred from trailing cap + DLL, lucid* = Lucid Flex
+  50K, `PROP_PLAN_<book>` overrides), and forward sessions vs 20 → GREEN / AMBER / RED. Output `data/prop_scorecard/<date>.json`
+  + `report.md` (newest first); one grid-notify line only when a book turns RED (fail-open; quiet in backfill).
+  Timer `deploy/prop-scorecard.{service,timer}` (weekdays 16:25 ET) — written, NOT installed.
+- **`scripts/multi_parity.sh`**: signals logged during a restart's warm-up replay are no longer counted as executor entries (11-02
+  showed five 03:16-05:15 SHORTs as mismatches); `MULTI_PARITY_QUIET=1` suppresses its Telegram line.
+- **Backfill 2026-10-13 → 11-03 found:** (1) after the 10-26 and 10-28 reboots `tradeify_combo`, `tradeify_combo_es` and
+  `tradeify_gor` started before Postgres ("[PG-FEED] WARN no DB connection — cannot read ticks"), never read a tick and wrote
+  nothing in RTH 10-26 → 10-30 — no STALE line, no alert; (2) 10-15 combo + combo_es 09:30 holds and 10-19 gor's 10:20 entry were
+  skipped for feed lag (5.5 s / 11.7 s) and never taken; (3) 11-02 Monday long (prop25k_monday, tradeify_combo) had no stop: worst
+  −$1,240.82 per MNQ, past a 25K account's whole $1,000 trailing drawdown — the executors' −$600 limit only halts new entries;
+  (4) 11-03 prop25k_multi skipped the weak-day long the replay took: the executor read VIX 19.42 (10-30 close) because it reloads
+  VIX at 18:00 ET and the 11-02 close (21.15) reached `data/regime` only on 11-03; (5) dry fills are 2-7 ticks better than the
+  paper twin's entries, and pd25k's presence trades enter and exit in the same second; (6) combo3 / es_combo3 / flag5 have no
+  paper twin.
+
+## 2026-11-04 — Gap-side ORB30 through the readiness standard (research only)
+
+- **Question** (founder: "30-minute range +6.9 points is fine as a daily one", then "on that we can scale up a little bit"): is the
+  gap-side ORB30 (09:30-10:00 range, gap's side only, first 1-min close beyond by 12:00, stop other side, 1R) ready to trade daily?
+  Pre-registered `research/preregistered/2026-11-04_gap_side_orb30.md`; ideas `research/ideas/gso30{,_hold,_against}.json`;
+  `research/programs/gap_side_orb30_readiness.sh` (readiness.sh restricted to these ids → `data/readiness/gso30/`) and
+  `research/programs/gap_side_orb30.py` → `research/programs/out/gap_side_orb30.txt`; report `research/gap_side_orb30_2026-11-04.md`.
+- **Verdict: NOT READY.** Fails R2 / R4 / R9 (t 2.0), sealed 2025-26 holdout flat (PF 0.97-1.03); hold-to-close variant fails R9
+  only. It is the gap retest's bet (80 % same days, 100 % same side) and lowers book M's payouts when added. Prop: only 1 MNQ keeps
+  Flex 50K blow-ups at the funded leg's level (31 vs 32 %); stop = range, $261 median / $1,101 max per MNQ. No config written; the
+  engine lacks a live range stop (`rb_stop_range` is paper-only). Nothing live, no executor, no build/ touched.
+
+## 2026-11-04 — Lighter MM: request capacity curve (plan G1, research only)
+
+- **Question** (founder-approved plan item G1): how much is request capacity worth to the Lighter market maker? Pre-registered
+  `research/preregistered/2026-11-04_mm_request_capacity.md`; mm_lab (pinned registry, 4 looks, k 40–43), in-sample 26–29 Oct,
+  10 coins, $14, `rate_limit.accounts` 1 / 2 / 5 / 10 at 60 req/min; width 8 = ideas, frozen = the cards' same-size baselines.
+- **Curve (w8 net bps / P&L):** 1 acct +0.40 / +$1.24 · 2 +0.46 / +$1.45 · **5 +5.18 / +$15.15** · 10 +4.69 / +$13.28.
+  Frozen: −1.94 · +0.99 · +1.93 · +1.27. Gain comes from markout (−0.88 → −0.56 bps at 10 s), not from more fills.
+  1 and 10 accounts reproduce cb1103 and the 11-03 per-market screen exactly.
+- **Verdict (own rule):** 5 accounts PASS (paired 4-h block t 2.86 ≥ 2.64); 2 FAIL (t 0.03); 10 FAIL narrowly (t 2.56). Flattens at 5.
+  All four mm_lab cards FAIL the registry bar (t needed ~4.2) — in-sample candidate only, no holdout opened.
+- **Practical:** Standard tier, main + 4 sub-accounts — once Lighter confirms the 60/min limit is per account (not per L1/IP).
+  Premium cannot be judged by mm_lab (no fee/quota fields); arithmetic: the strategy needs 16–20× the credits one L1 earns,
+  and the quota is shared across sub-accounts, so Premium adds no capacity. Report: `research/mm_request_capacity_2026-11-04.md`.
+
+## 2026-11-04 — Funded account on trend days only: FAIL — trend days trade less, they do not earn more (research only)
+
+- **Question** (founder: "if we have a funded account, only trade it on days where we are trending, and trade it with strategies that
+  would generate us the most"). Pre-registered in `research/preregistered/2026-11-04_funded_trend_days.md`.
+- **Programs** `research/programs/funded_trend_days.cpp` (built in `build-ftd/`, not `build/`: day state, the walk-forward trend-day
+  model ported from vol_trend_model, trend-day entries → `research/programs/out/ftd/`) and `research/programs/funded_trend_days.py` →
+  `research/programs/out/funded_trend_days.txt`: 9 trend filters known at decision time × 11 strategies / books × 1-3 MNQ through a fresh
+  Lucid Flex 50K funded account (DLL flatten fixed), walk-forward 2017-24, random-filter controls, quarter-block CIs, holdout 2025.
+- **Result: FAIL** (walk-forward track blows up 42 % of accounts before a first payout vs 34 % for the current gap retest 2 MNQ). For the
+  gap retest, cascade, 10:00 pair, weak-day long and book M every trend filter is at or below a random filter that skips the same share
+  of days. The walk-forward picked the flag-mid bull flag at 3 MNQ (+$382 [+140, +635] a year at half edge, but +$258 of that at zero
+  edge, full-history-designed limit-entry rule, weak 2022-25) — a readiness candidate, not an account change. Report:
+  `research/funded_trend_days_2026-11-04.md`; ledger row in `research/README.md`.
+- Nothing live, no config, unit, executor or `build/` touched.
+
+## 2026-11-04 — ORB with a model that predicts the break: FAIL, 0 of 30 (research only)
+
+- **Question** (founder: "test orb with a model that predicts the break"): NQ ORB 5/15/30 where a model predicts (a) which side
+  breaks first and (b) whether the break follows through (+1R before −1R) before the trade is taken. Pre-registered in
+  `research/preregistered/2026-11-04_orb_break_model.md` (one disclosed amendment: ATR14 aligned to edge_lab's 14-RTH-range
+  definition after the first run; that run, also 0 of 30, is kept as `out/orb_break_model_trueatr.txt`).
+- **Program** `research/programs/orb_break_model.py` → `research/programs/out/orb_break_model.txt` (Python, numpy/sklearn,
+  depth-2 boosted trees with `edge_lab meta`'s settings + logistic baseline, walk-forward by year 2013-24, readiness-v2 cost at
+  today's size, controls: plain ORB, random direction, 20 shuffled-label refits, random skip at the same rate).
+- **Result: 0 of 30 cells pass; the sealed 2025-26 holdout was not opened.** The break side is predictable (AUC 0.78-0.84) only
+  through where price sits in the range at the decision time, and taking that side loses like plain ORB. Follow-through is not
+  predictable (AUC 0.51-0.54). The best cells (+3 … +5 pts/trade, t ≤ 1.3) earn less than the model-free gap-side ORB — the
+  known opening-move family. Report: `research/orb_break_model_2026-11-04.md`; ledger row in `research/README.md`.
+- Nothing built, no config, unit, executor or `build/` touched.
+
+## 2026-11-04 — 10:00 latency cost recheck: live fills cannot test it (research only)
+
+- **Question** (founder-approved audit item): is the readiness model's 10:00 cost (0.91 + 0.45 + 0.010 × ATR ≈ **4.43 pts per MNQ**
+  at ATR 307, `research/programs/readiness.cpp:56-60`) too high against the ≈ 1.3 pts measured all-in?
+- **Answer: the live sample is empty.** The only real label (`tradeify`) has 40 usable fills, **0 of them at 09:55-10:05 ET**. Signed
+  costs at other times: entries −0.25 pt vs trigger (95 % CI −0.81 … +0.24, n 40), stop exits +0.82 (CI +0.38 … +1.41, n 38) →
+  all-in ≈ 0.7-1.5 pts, slightly below the model's non-10:00 cost (1.97 / 2.47). Those entries do not carry the 10:00 opening
+  rush, so they say nothing about the 10:00 term; its source (37 months MBO, 197 signals: +2.0-2.8 pts at 250 ms, +3.6-3.9 at
+  1 s) and our live arrival time (0.34-0.60 s after the minute) are consistent with it. Own-tick check on the 4 real pair signal
+  days in our feed: +0.9 pt at 250 ms, +1.9 at 500 ms (n 4, inconclusive).
+- No re-score, no pre-registration, no readiness verdict changed. Report: `research/cost_1000_recheck_2026-11-04.md`.
+
+---
+
+## 2026-11-03 — Market-making market screen (venue × class × market): no screening rule holds (research only)
+
+- **Question** (founder: "multiple exchanges, multiple finance instruments"): which venue, instrument class and
+  market makes our market maker money, and which market features predict it. Pre-registered in
+  `research/preregistered/2026-11-03_mm_market_screen.md`; report `research/mm_market_screen_2026-11-03.md`.
+- **Runs**: `build-exp/mm_lab` (read-only), in-sample only, scratch registries, frozen and width-8 at $14 on every
+  market with in-sample data. Lighter 24 markets (one account each); Extended 32, Aster 37, Paradex 23 (23 h each);
+  hyperliquid_hist 27 (12 month-firsts). Outputs `data/mm_lab/runs/screen1103_*`. Feature reader and analysis are in
+  `research/programs/mm_screen_*`, data in `research/programs/out/mm_screen_2026-11-03/`.
+- **Results**: 0 of 56 market cards pass (best t 2.17 vs 3.6 needed). No class cell passes. Memes are + on Lighter
+  and − on Aster and Hyperliquid; majors ≈ 0 everywhere. No feature (spread in ticks or bps, trades/min, $ volume,
+  volatility, tick size, depth) keeps its sign across venues. Four Lighter-chosen "quote only if spread/volume …"
+  rules all flip on Extended or Aster. Hyperliquid frozen is positive on 4 of 12 days. Paradex −946 bps is a
+  shell-archive artefact, not a result.
+- **Gap in the data**: every Lighter stock, FX, commodity and index perp (and BTC/ETH/SOL) started recording on or
+  after 30 Oct, inside Lighter's sealed holdout. The instrument-class question cannot be answered in-sample. A
+  per-market split for those markets is the founder's call.
+- **The one lever that moved P&L**: request budget. On the same 10 Lighter coins, window and size, one account per
+  market gives frozen +$7.05 / +1.27 bps (w8 +$13.28 / +4.69). One shared account gives −$10.66 / −1.94
+  (w8 +$1.24 / +0.40). This is in-sample, not a PASS. Next step: a pre-registered mm_lab idea with
+  `rate_limit.accounts` 2/5/10.
+
+## 2026-11-03 — Lighter fill-toxicity model: FAIL (research only, `build-exp/mm_toxicity`)
+
+- **Question** (founder "start all three", idea 1): can the state known while a quote rests predict which maker fills will have a
+  negative 10 s markout, well enough that pulling them beats the frozen baseline after losing the good fills too?
+  Pre-registered in `research/preregistered/2026-11-03_mm_fill_toxicity.md` before any row was produced.
+- **New tool** `src/dex/mm_toxicity_main.cpp` (built by hand, no CMake target:
+  `c++ -O3 -std=gnu++20 -Isrc -DMM_LAB_REPO=\"$PWD\" src/dex/mm_toxicity_main.cpp -o build-exp/mm_toxicity -lzstd -lz -lpthread`).
+  `dump` = mm_lab's frozen baseline with standard execution (NoCross, 145/445 ms, shared rate limit). It writes one row per
+  resting fill: the causal frame at fill time − 445 ms (side-signed), our own inventory and seconds since our previous fill, and
+  the 1 / 10 / 60 s markouts. It refuses to read past the frozen boundary.
+  `model` = meta.hpp GBM + ridge. Splits are walk-forward by day and unseen coins; the pull rule is "prediction < 0".
+  Controls are random pull at the same rate (200 seeds) and shuffled labels (20 seeds).
+- **Data**: Lighter in-sample 26–29 Oct, $14, 4,263 fills over 10 coins (ZRO TIA ENA HBAR SUI DOGE have no in-sample days).
+  Mean mk10 −0.77 bps. Files: `data/mm_tox/` (CSV + `report_1103.json`).
+- **Result**:
+  - Walk-forward: AUC 0.59, gain +$3.45 vs random p95 +$3.01, but shuffled-label max +$3.57 → FAIL.
+  - Unseen coins: AUC 0.56, gain +$3.29 < random p95 +$3.53 → FAIL.
+  - **Every prediction decile has a negative markout**, including the best one. The model only says "trade less" (it pulls 70–76 %),
+    and a model trained on noise says the same thing.
+  - Gain is spread over many features, so there is no 1–3-feature rule. No `mm_lab run` was made (none was due on an offline FAIL),
+    so no alpha was spent.
+  - This agrees with mm_rl (10-28) and mm_fairlab: the adverse selection is everywhere, not in a predictable state.
+
+---
+
 ## 2026-11-03 — mm_live audit fixes: guardian alerts a flat-dead main, Lighter liquidations parsed once, live code into git
 
 - **Guardian (`scripts/mm_guardian.sh`)**: a main engine that died FLAT was silent everywhere (`mm_live_watch.sh` only checks
@@ -25,7 +1325,85 @@ Dates are in ISO-8601 order (newest first).
   `config/mm_live_tia_tokyo_guardian.json`, `deploy/mm-guardian-tia.{service,timer}` (were only installed, not in
   `deploy/`). Tokyo itself still runs an uncommitted tree on 498ebe4 — pull this commit there at the next restart.
 
+## 2026-11-03 — mm_flowlab: Lighter counterparty toxicity + liquidations (research, all FAIL as features)
+
+* New research tool `src/dex/mm_flowlab_main.cpp` (CMake `mm_flowlab`; in-sample 26–29 Oct only — refuses days at/after the
+  frozen lighter boundary). Pre-registered in `research/preregistered/2026-11-03_mm_counterparty_liquidations.md`; report
+  `research/mm_flowlab_2026-11-03.md`, output `data/mm_flowlab/run_2026-11-03.md`.
+* **Toxicity is concentrated and persistent, but not actionable:** per coin the top 10 takers carry 69–98 % of makers' losses;
+  yesterday's top-10 list stays toxic (listed fills m10 −1.11 bps vs +3.96 for the rest, beats random-list and shuffled-label
+  controls on 3/3 walk-forward days — secondary N=10 PASS; the primary N=50 list FAILs). The causal proxy "a listed taker traded in
+  [t−2 s, t−445 ms]" marks the market's BEST fills (+5…+10 bps) — pulling on it loses (A4 FAIL). No cross-coin bot overlap beyond chance.
+* **Liquidations:** rare (26 bursts ≥ $500 in 4 days on 10 coins); no continuation (60 s −27 bps, t −1.7, leans revert);
+  run-over-side maker fills after a burst earned +42.7 bps → widening would have lost (B2/B3 FAIL). No mm_lab feature proposed.
+* Side finding (not changed): `lighter_feed.hpp` `parse_trades()` counts every liquidation twice (it is in both `trades[]` and
+  `liquidation_trades[]`, 166/166) — mm_lab/mm_sim/mm_paper replay those prints double.
+* Coins ZRO TIA ENA HBAR SUI DOGE BTC ETH SOL have no in-sample Lighter day (archives start 30 Oct = holdout).
+
+---
+
+## 2026-11-03 — mm research: fair-price refit on 4 in-sample days (walk-forward) — FAILS the pre-registered rule, no mm_lab idea
+
+* **`mm_fairlab walk`** (new mode, `src/dex/mm_fairlab_main.cpp`): multi-day walk-forward on mm_lab's OWN causal frame
+  (`compute_frame` + mm_lab's loaders, Binance history + 135 ms else the live archive), 250 ms grid, unavailable features = 0, ridge
+  from per coin-day sufficient statistics (folds and subsets free). Refuses any day at or after lighter's frozen holdout boundary
+  and excluded days. `--fit D,… --fit-out F` writes pooled coefficients. Pre-registered:
+  `research/preregistered/2026-11-03_mm_fair_refit.md`; output `data/mm_fairlab/2026-11-03_walk.{md,json,log}`,
+  `data/mm_fairlab/2026-11-03_fit_26_27.json`.
+* **Result** (Lighter, 10 coins, 26–29 Oct only): 10 s out-of-sample R² pool_all 0.38 / 0.25 / 0.37 % (folds 26→27, 26–27→28,
+  26–28→29), but only 5/10 coins positive on 28 Oct for every candidate (rule ≥ 55 %) → **no model carried, mm_lab not run, no
+  alpha spent**. R² is ~5× below the one-day run's 1.5 %; more data helped one fold (0.25 vs 0.03 previous-day-only) and not the
+  other (0.373 vs 0.377). Only the Binance moves (`bn_lead_bps@500/1000`) are positive on every fold and every coin.
+* **mm_lab fair type `linear`** (`src/dex/mm_lab.hpp`, documented in the idea-JSON section): fair = mid × (1 + (intercept +
+  Σ βᵢ xᵢ)/1e4) over causal FEATURES (windowed as `name@W`; state features and funding refused; unavailable term = 0; 1–20 terms,
+  |β| ≤ 100, |intercept| ≤ 50 bps; neighbours = each non-zero β × 0.75 / × 1.25). Test
+  `linear_fair_parses_refuses_varies_and_reproduces_the_anchor` (β = −1 on `bn_basis_bps` reproduces `bn_anchor` k 1 exactly);
+  `test_mm_lab` 34/34. Built before the walk result; currently unused.
+
+## 2026-11-03 — mm: live moved to TIA, daily what-to-trade list, AI/chip paper test, fair-price ideas judged (all FAIL)
+
+* **Live = TIA** (Tokyo `mm-live@tia_tokyo`, `config/mm_live_tia_tokyo.json`: $14 quotes, 1 quote, 10x, stops −0.5/−2.5/−5;
+  account $29.89 after a $20 deposit from Base). BNB first refused twice: the probe's smallest valid order ($13.93) exceeded the
+  $12 cap (cap → $15) and BNB's leverage was not set in the app; BNB is then a busy market that lost on both paper copies.
+  New generic `~/switch_to.sh <name>` on Tokyo (stops every mm-live@*, checks flat, 75 s, probe, starts live only on probe
+  PASS). Config `min_quote` must equal Lighter's (TIA/OP are "10", not "10.50") or the engine refuses ("market metadata
+  differs"). A fresh market has no leverage entry until it is set in the app — the engine halts until then.
+  Guardian `mm-guardian-tia.timer` (home box). **Arming:** home `ARM_MAINNET` dated 10-26 has expired → every guardian's
+  config is refused (they cannot flatten); Tokyo's (10-30) expires after 11-06 — re-arm is the founder's.
+* **Daily list** `scripts/mm_trade_list.sh` (rule in its header: 7 complete days on paper_tokstd100 / prem44inv3 / bn / ai8,
+  net > 0 + ≥ 60 % positive days + ≥ 3 days + ≥ 20 fills on every copy, not one of the 8 busiest) → `data/mm_gates/trade_list/`,
+  run from `mm_gates.sh` (00:10 UTC) with one Telegram line. First list: TIA, ARB, TRX, FIL, GRAM (≈ 3 days of data).
+* **Paper `paper_ai8`** (`deploy/mm-paper-ai8-local.service`): the live setting without the Binance pull on NVDA, AMD,
+  SKHYNIXUSD, SNDK, MU, SOXL, ANTHROPIC, PLTR (all already in the recorder). Judge after ~1 week.
+* **Fair-price ideas** (`research/mm_ideas/2026-11-03_fair_price.json`, mm_lab in-sample, Lighter, $14, 10 coins / 40
+  coin-days, Standard latency judge): Binance anchor k 0.5 −1.36 bps (Δ +0.58 vs base −1.94), equal mid/Binance blend
+  identical (it IS anchor k 0.5 — redundant), trade-flow 1-tick shift −0.38 (Δ +1.57, best), 2-tick widen on 1-min vol
+  > 20 bps −1.57 (Δ +0.37). All FAIL (net ≤ 0, t far below needed, every neighbour fails). Depth-weighted price untestable
+  (no feature). Registry +4.
+
+## 2026-11-03 — TrendStrategy: an early-close session is no longer "yesterday" (E1); payout_sim Lucid/Growth rule fixes
+
+- **E1 (found 2026-11-02 in the take/skip feature parity):** at the 18:00 ET rollover the engine rolled ANY regular session in as
+  the prior day, including CME early closes (13:00/13:15 ET around holidays). edge_lab's prior day is the last FULL session
+  (`Day::ok`, ≥ 350 RTH bars), so on ~9 sessions a year the gap, prior-day high/low/close/IBS/range, the gap side of `path_dir`
+  and `gap_or_retest`, the hold filters and the take/skip features all used the early-close session. Now (`session` = `rth`) a
+  session that never traded at or after 15:30 ET is skipped — the previous full session stays "yesterday" and a
+  `[TREND] early-close RTH session` line is logged. `globex` / `window` anchors unchanged.
+- Tests: `test_trend_strategy` gains two (gap measured from the full session after a 13:00 close; control with a full middle day);
+  nine synthetic fixtures that ended "yesterday" in the morning now close it at 15:59 (`close_rth()`), same prices.
+- Proof over 2011-07 → 2026-03 (`lucid50flex_multi` config, research/programs/multi_replay.cpp with every session fed and entries
+  halted on early closes, as the executor does): trades differing from the research day list fell from 33 → 12 lines (eval) and
+  55 → 12 (funded). The remaining 12 are the 2015-09/10 NQ data hole (stale ATR) and one 2011 session with missing bars that still
+  reached the close — no early closes.
+- `src/paper/payout_sim.hpp`: Tradeify Growth trails END-of-day (was intraday); Lucid's $500 minimum applies to the payout itself, the
+  90/10 split to the cash paid (`cash_split`), not to the balance; Topstep profit share 50 % + 90 % split. `test_payout_sim` +4 checks.
+- Funded take/skip model NOT added to `mode multi` (research/preregistered/2026-11-03_funded_takeskip.md: it does not help the 0.75 R leg).
+
 ## 2026-11-02 — mm_live: Premium quota lives on the free slot; guardian alerts on "up but not quoting"
+
+**2026-11-03 verified live** (run 23, 11:39 UTC, quota 0): every paid tx (startup cancel-all, dead-man arm, creates) answered `didn't use volume quota`, ≥16 s apart, no 429, sticky halt cleared. Restart gotcha: the shutdown cancel-all 429s and persists a 60 s backoff (`state/rate_window.json`), so the first start refuses with "orderBookDetails unavailable (rate budget)" and systemd's 30 s retry gets through; `~ubuntu/premium_restart.sh` now waits for a fresh status file instead of printing the previous run's.
+
+**2026-11-03 BNB switch refused, fixed:** `switch_to_bnb.sh` (run at 14:46 UTC, collateral still $4.14) 429'd — AVAX's shutdown cancel-all used the free slot 6 s before the probe's startup cancel-all — and the probe would have failed anyway: it sent dead-man arm, create and re-arm back to back. Probe mode now waits for the free slot before its create (yielding to a due re-arm) and before the re-arm (polling REST only after the wait); test `probe_honours_the_quota_free_gap` (fails on the old probe). `~ubuntu/switch_to_bnb.sh` waits 75 s before the probe and 20 s before the live start (backup `.bak-20261103`). Tokyo rebuilt, 76/76 (soak skipped).
 
 - **What happened (run 20, Tokyo AVAX):** the Premium volume quota ran from ~1,000 to 0 by 01:32 UTC 2026-11-01 (each
   create and each dead-man re-arm costs a credit; 1 fill/day earned ~5 back). Lighter then answered 429, the
@@ -40,6 +1418,20 @@ Dates are in ISO-8601 order (newest first).
 - `scripts/mm_guardian.sh`: while the main is up, reads its status; `quoting=false` for `GUARD_IDLE_MAX` s (1800)
   → one Telegram alert naming `quoting_block`, one "quoting again" when it clears. Never acts on it.
 - deploy/mm-guardian-avax.service: header comment said bnb/BNB (copy slip) — fixed and reinstalled.
+
+## 2026-11-02 (night, 7) — mass web search: six lanes, 46 ideas, nothing ready
+
+Founder: "launch many agents to do an internet mass search to find ideas for us to test". Six agents, one lane each
+(academic, practitioner, flows, microstructure, cross-market, quant blogs + exits), each pre-registered its rules in
+`research/preregistered/2026-11-02_mass_<lane>.md` before running and wrote specs `research/ideas/m1_…m6_*.json` (cut at
+2024-12); `build-exp/edge_lab` at 2 threads + readiness v2 only, nothing tuned after a verdict. 46 ideas, ~180 variants:
+**no new idea is RESEARCH-READY** (one ledger row per lane in `research/README.md`). Closest: `m3_volctl_close` (short late
+in the session after a ≥ 1 ATR day — the vol-control rebalance flow) passes R1-R8 incl. the sealed holdout and fails R9 only
+(t 1.6); a forward-record candidate, not a trade. Exits on the funded gap retest: those that raise R slow the first payout
+(1.6 → 2.8-5.4 months) under the 5-day / 35 % rule — the 0.75R target stays. Pipeline notes found on the way: (1) the first
+session after each quarterly expiry carries a roll gap (+0.34 ATR on average, 16.9 ATR on 2026-09-22) that `!rollwin` does not
+exclude; (2) the edge_lab cache ends 2026-10-16, a week short of R8's holdout end; (3) cache epochs are ET wall clock — do not
+convert time zones when computing features outside edge_lab; (4) per-trade block prints exist only in the raw MBO files.
 
 ## 2026-11-02 (night, 6) — web ideas round 2: eight new intraday ideas, none ready
 
@@ -188,6 +1580,18 @@ research/README.md 2026-11-02 rows, research/programs/payout_levers_25k.cpp (+ o
   1.5R, ≤ 2 a day) — the last two run as `nq-executor-local@` units on the existing Tradeify login (a dry run opens no Rithmic session).
   Going live with more than the pair needs ONE combined executor (account lock).
 - Golden replay re-frozen for the 2026-11-01 paper-fleet additions (+1 trade, `pd_both_1000__tp1_pres`).
+
+## 2026-11-02 — take/skip feature log + two parity findings (research, no behaviour change)
+
+- `trend_strategy.hpp` `take_skip_ok`: one extra LOG line per model evaluation with the 17 feature values in the model's order
+  (`[TREND gap_or_retest] take/skip features dir=… px=… move=… gap=… …`) so live / paper / replay inputs can be diffed against
+  edge_lab's `features.csv`. Built and tested in build-exp (`test_trend_strategy` ALL PASSED); `build/` untouched.
+- FOUND (research/preregistered/2026-11-02_chain_gaps.md E1): after a market holiday the engine's prior-day features (`gap`,
+  `room_pd`, `pibs`, `prng`, and `pret` the day after) are computed from the holiday's early-close session; the research skips sessions
+  with < 350 RTH bars. 2 of 17 take/skip decisions flipped in the 2026-01 → 03 replay. Not fixed yet — the prev-day bookkeeping should
+  skip early-close sessions.
+- FOUND (E2): `config/prop25k_multi_config.json`'s gap retest (0.25-ATR stop, no `ts_model` — `multi` refuses it) earns +5.9 pts/trade
+  against the researched leg's +15.2 on the same 614 days; the DP sizing table solved on the research book does not transfer to it.
 
 ## 2026-11-01 — gap retest: last-entry 11:30 + the take/skip model live; `sess_cont` (eu_close_cont); flag VWAP-slope gate
 
