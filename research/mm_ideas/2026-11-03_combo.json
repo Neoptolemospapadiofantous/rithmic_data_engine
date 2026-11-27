@@ -1,0 +1,20 @@
+{"ideas":[
+ {"id":"cb1103_w8","venue":"lighter","size_usd":14,
+  "markets":["AVAX","OP","CRV","BNB","ZRO","ETHFI","AAVE","TIA","ENA","DOT","HBAR","XLM","UNI","SUI","DOGE","ONDO"],
+  "params":{"half_width_ticks":8},
+  "why":"founder 2026-11-03 'start all three' idea 3, control leg: width 8 alone (the RL judge's best single action, 10-28: width 8 > 5 on every split)"},
+ {"id":"cb1103_w8_flow","venue":"lighter","size_usd":14,
+  "markets":["AVAX","OP","CRV","BNB","ZRO","ETHFI","AAVE","TIA","ENA","DOT","HBAR","XLM","UNI","SUI","DOGE","ONDO"],
+  "params":{"half_width_ticks":8},
+  "rules":[{"when":[["trade_flow_imbalance@5000",">",0.6]],"action":"skew_ticks","value":1,"hold_ms":2000},
+           {"when":[["trade_flow_imbalance@5000","<",-0.6]],"action":"skew_ticks","value":-1,"hold_ms":2000}],
+  "why":"idea 3: width 8 + the trade-flow shift (fp1103_flow_shift, best of today's four at +1.57 bps over base)"},
+ {"id":"cb1103_w8_flow_bnpull","venue":"lighter","size_usd":14,
+  "markets":["AVAX","OP","CRV","BNB","ZRO","ETHFI","AAVE","TIA","ENA","DOT","HBAR","XLM","UNI","SUI","DOGE","ONDO"],
+  "params":{"half_width_ticks":8},
+  "rules":[{"when":[["trade_flow_imbalance@5000",">",0.6]],"action":"skew_ticks","value":1,"hold_ms":2000},
+           {"when":[["trade_flow_imbalance@5000","<",-0.6]],"action":"skew_ticks","value":-1,"hold_ms":2000},
+           {"when":[["bn_lead_bps@500","<",-4]],"action":"pull_bid","hold_ms":1000},
+           {"when":[["bn_lead_bps@500",">",4]],"action":"pull_ask","hold_ms":1000}],
+  "why":"idea 3: width 8 + flow shift + the live Binance pull (500 ms / 4 bps / hold 1 s, as TIA runs it)"}
+]}

@@ -1,0 +1,104 @@
+{
+ "ideas": [
+  {
+   "id": "cap1104_w8_a1",
+   "venue": "lighter",
+   "markets": [
+    "AVAX",
+    "OP",
+    "CRV",
+    "BNB",
+    "ETHFI",
+    "AAVE",
+    "DOT",
+    "XLM",
+    "UNI",
+    "ONDO"
+   ],
+   "params": {
+    "half_width_ticks": 8
+   },
+   "size_usd": 14,
+   "rate_limit": {
+    "per_min": 60,
+    "accounts": 1
+   },
+   "why": "plan G1 2026-11-04 (research/preregistered/2026-11-04_mm_request_capacity.md): request capacity curve, width 8, 1 Standard account(s) at 60 req/min shared round-robin over the 10 coins; the same-size baseline gives frozen at 1"
+  },
+  {
+   "id": "cap1104_w8_a2",
+   "venue": "lighter",
+   "markets": [
+    "AVAX",
+    "OP",
+    "CRV",
+    "BNB",
+    "ETHFI",
+    "AAVE",
+    "DOT",
+    "XLM",
+    "UNI",
+    "ONDO"
+   ],
+   "params": {
+    "half_width_ticks": 8
+   },
+   "size_usd": 14,
+   "rate_limit": {
+    "per_min": 60,
+    "accounts": 2
+   },
+   "why": "plan G1 2026-11-04 (research/preregistered/2026-11-04_mm_request_capacity.md): request capacity curve, width 8, 2 Standard account(s) at 60 req/min shared round-robin over the 10 coins; the same-size baseline gives frozen at 2"
+  },
+  {
+   "id": "cap1104_w8_a5",
+   "venue": "lighter",
+   "markets": [
+    "AVAX",
+    "OP",
+    "CRV",
+    "BNB",
+    "ETHFI",
+    "AAVE",
+    "DOT",
+    "XLM",
+    "UNI",
+    "ONDO"
+   ],
+   "params": {
+    "half_width_ticks": 8
+   },
+   "size_usd": 14,
+   "rate_limit": {
+    "per_min": 60,
+    "accounts": 5
+   },
+   "why": "plan G1 2026-11-04 (research/preregistered/2026-11-04_mm_request_capacity.md): request capacity curve, width 8, 5 Standard account(s) at 60 req/min shared round-robin over the 10 coins; the same-size baseline gives frozen at 5"
+  },
+  {
+   "id": "cap1104_w8_a10",
+   "venue": "lighter",
+   "markets": [
+    "AVAX",
+    "OP",
+    "CRV",
+    "BNB",
+    "ETHFI",
+    "AAVE",
+    "DOT",
+    "XLM",
+    "UNI",
+    "ONDO"
+   ],
+   "params": {
+    "half_width_ticks": 8
+   },
+   "size_usd": 14,
+   "rate_limit": {
+    "per_min": 60,
+    "accounts": 10
+   },
+   "why": "plan G1 2026-11-04 (research/preregistered/2026-11-04_mm_request_capacity.md): request capacity curve, width 8, 10 Standard account(s) at 60 req/min shared round-robin over the 10 coins; the same-size baseline gives frozen at 10"
+  }
+ ]
+}

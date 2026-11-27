@@ -1,0 +1,10 @@
+# Pre-registered tests the desk cycle runs once each (scripts/starnet/desk_backlog.sh). One per line:
+#   <pre-registration name> [program args]
+2026-11-22_day_type_markov research/programs/inputs_20261122
+2026-11-22_backlog_batch1 research/programs/inputs_20261122
+2026-11-22_backlog_batch2 research/programs/inputs_20261122
+2026-11-22_box_break_mbo analyse research/programs/inputs_20261122/box_break_mbo
+2026-11-22_flags_outside_info research/programs/inputs_20261122
+2026-11-22_flags_agree_1030_confirm research/programs/inputs_20261122
+2026-11-22_flags_megacap_5m research/programs/inputs_20261122
+2026-11-23_weakness_vix_overnight

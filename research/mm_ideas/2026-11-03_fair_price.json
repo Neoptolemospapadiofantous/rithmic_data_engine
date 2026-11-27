@@ -1,0 +1,19 @@
+{"ideas":[
+ {"id":"fp1103_bn_anchor_k05","venue":"lighter","size_usd":14,
+  "markets":["AVAX","OP","CRV","BNB","ZRO","ETHFI","AAVE","TIA","ENA","DOT","HBAR","XLM","UNI","SUI","DOGE","ONDO"],
+  "fair":{"type":"bn_anchor","k":0.5},
+  "why":"founder 2026-11-03 'improve the way we calculate price' idea 1: quote around Binance's price + rolling basis (k 0.5 = halfway), not only use it to pull"},
+ {"id":"fp1103_blend_mid_bn","venue":"lighter","size_usd":14,
+  "markets":["AVAX","OP","CRV","BNB","ZRO","ETHFI","AAVE","TIA","ENA","DOT","HBAR","XLM","UNI","SUI","DOGE","ONDO"],
+  "fair":{"type":"blend","weights":{"mid":1,"bn":1}},
+  "why":"idea 1 variant: equal blend of our mid and the Binance-implied price"},
+ {"id":"fp1103_flow_shift","venue":"lighter","size_usd":14,
+  "markets":["AVAX","OP","CRV","BNB","ZRO","ETHFI","AAVE","TIA","ENA","DOT","HBAR","XLM","UNI","SUI","DOGE","ONDO"],
+  "rules":[{"when":[["trade_flow_imbalance@5000",">",0.6]],"action":"skew_ticks","value":1,"hold_ms":2000},
+           {"when":[["trade_flow_imbalance@5000","<",-0.6]],"action":"skew_ticks","value":-1,"hold_ms":2000}],
+  "why":"idea 2: shift the quotes 1 tick toward the side the last 5 s of trades leaned (shift, not pull — the pull versions failed 10-28)"},
+ {"id":"fp1103_vol_widen","venue":"lighter","size_usd":14,
+  "markets":["AVAX","OP","CRV","BNB","ZRO","ETHFI","AAVE","TIA","ENA","DOT","HBAR","XLM","UNI","SUI","DOGE","ONDO"],
+  "rules":[{"when":[["realized_vol_bps@60000",">",20]],"action":"widen_ticks","value":2,"hold_ms":30000}],
+  "why":"idea 4: widen 2 ticks when the last minute moved > 20 bps realised"}
+]}
