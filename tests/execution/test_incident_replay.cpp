@@ -349,12 +349,26 @@ TEST(unowned_fill_in_trade_halts_and_defers_to_reconciler) {
     ASSERT(!p4.adopt_flat); ASSERT_EQ(p4.qty, 0);
 }
 
+// 4c. drawdown_floor_lock (2026-11-06): a funded account past its buffer — the floor locks at 50,100; a payout lowers the
+//     balance below hwm − cap and must NOT read as a breach.
+TEST(broker_floor_lock_after_payout) {
+    const double hwm = 54600.0, cap = 2000.0, lock = 50100.0;
+    ASSERT_NEAR(notif::broker_floor(hwm, cap), 52600.0, 0.001);             // no lock: trails
+    ASSERT_NEAR(notif::broker_floor(hwm, cap, lock), 50100.0, 0.001);       // locked
+    ASSERT_NEAR(notif::broker_floor(51000.0, cap, lock), 49000.0, 0.001);   // below the lock the trail still applies
+    ASSERT(notif::broker_drawdown_breached(52600.0, hwm, cap));             // without the lock: halts after a $2,000 payout
+    ASSERT(!notif::broker_drawdown_breached(52600.0, hwm, cap, lock));      // with it: $2,500 of room left
+    ASSERT_NEAR(notif::broker_drawdown_room(52600.0, hwm, cap, lock), 2500.0, 0.001);
+    ASSERT(notif::broker_drawdown_breached(50100.0, hwm, cap, lock));       // at the locked floor
+}
+
 int main() {
     RUN(replay_cancellation_failed_is_honoured_no_double_cover);
     RUN(replay_as_it_happened_orphan_fill_is_unwound_not_ignored);
     RUN(replay_reconciler_closes_a_hidden_long_after_grace);
     RUN(broker_day_pnl_guard_on_reported_values);
     RUN(broker_trailing_drawdown_on_reported_balances);
+    RUN(broker_floor_lock_after_payout);
     RUN(open_equity_peak_is_at_least_as_strict_as_the_broker);
     RUN(other_account_ignored_and_duplicate_not_unwound_twice);
     RUN(unowned_fill_in_trade_halts_and_defers_to_reconciler);

@@ -77,6 +77,8 @@ struct Day {
     double vix = NAN, vixc1 = NAN, vixc5 = NAN, vixpct = NAN, vts = NAN;   // vts = VIX / VIX3M (prior close)
     int dow = 0, tdom = 0, tdleft = 0;
     bool fomc = false, opex = false, nfp = false, rollwin = false;
+    bool postroll = false;        // first session after a quarterly expiry Friday: the continuous series has just switched contract,
+                                  // so gap / pc / prior-day levels mix two contracts (2026-11-03; rollwin ends before expiry)
     double mtd = NAN;             // month-to-date return through the prior RTH close (fraction of the last close of the previous month)
     // liquidity levels known before the day (2026-10-16): yesterday's RTH volume profile (busiest price, 70 % value area),
     // last calendar week's / month's RTH high and low, the nearest "naked" busiest price of the last 20 sessions (not
@@ -299,6 +301,7 @@ inline void build_days(Series& s, const std::set<int>& fomc, const paper::VixReg
         d.nfp = wd == 5 && d.date % 100 <= 7;
         d.fomc = fomc.count(d.date) > 0;
         for (int r : rolls) if (d.date >= add_days(r, -3) && d.date <= add_days(r, 6)) { d.rollwin = true; break; }
+        for (int r : rolls) if (d.date >= add_days(r, 9) && d.date <= add_days(r, 12) && (prev < 0 || s.days[prev].date <= add_days(r, 8))) { d.postroll = true; break; }
         if (vix.size()) {
             paper::VixDay x = vix.before(ymd_str(d.date));
             if (x.known) { d.vix = x.level; d.vixc1 = x.chg1; d.vixc5 = x.chg5; d.vixpct = x.pct; if (x.vix3m > 0) d.vts = x.level / x.vix3m; }

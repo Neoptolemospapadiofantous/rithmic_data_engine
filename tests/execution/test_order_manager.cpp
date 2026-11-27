@@ -78,6 +78,8 @@ struct Fixture {
     std::vector<std::string> sent_baskets;
     // Captured cancel calls
     std::vector<std::string> cancelled_baskets;
+    // Captured order sizes (parallel to sent_baskets)
+    std::vector<int> sent_qty;
     // Return value for the send callback (simulate send success/failure)
     bool send_ok = true;
 
@@ -94,12 +96,13 @@ struct Fixture {
                 const std::string& basket_id,
                 const std::string& /*symbol*/,
                 const std::string& /*exchange*/,
-                int  /*qty*/,
+                int  qty,
                 int  /*order_type*/,
                 bool /*is_buy*/,
                 double /*price*/,
                 const std::string& /*user_tag*/) -> bool {
             sent_baskets.push_back(basket_id);
+            sent_qty.push_back(qty);
             return send_ok;
         });
 
@@ -2294,6 +2297,29 @@ TEST(per_trade_stop_dist_scales_tp_r_target) {
     ASSERT(f.om.position_snapshot().state != PosState::LONG);
 }
 
+// 2026-11-12: be_r moves the stop to entry at be_r × the per-trade stop distance (live, like PaperBroker) — the 10:00
+// scale-out runner breaks even at +1R; trail_be_trigger (huge here) is not used when be_r and a stop distance exist.
+TEST(be_r_moves_stop_at_r_multiple_of_trade_stop) {
+    OrbConfig c = make_cfg(true); c.sl_points = 10.0; c.be_r = 1.0; c.trail_be_trigger = 1e6; c.trail_be_offset = 0.0; c.trail_step = 1e6;
+    Fixture f(c);
+    f.om.on_signal(OrbSignal::BUY, 19000.0, "path_dir_long", 0.0, /*desired_sl_dist=*/40.0);
+    sim_entry_fill(f, 19000.0);
+    ASSERT_NEAR(f.om.position_snapshot().sl_price, 18960.0, 0.001);
+    f.om.check_trail_and_stop(19039.0);                                     // +39 < 1R (40): no move
+    ASSERT_NEAR(f.om.position_snapshot().sl_price, 18960.0, 0.001);
+    f.om.check_trail_and_stop(19040.25);                                    // +1R: stop to entry
+    ASSERT_NEAR(f.om.position_snapshot().sl_price, 19000.0, 0.001);
+    ASSERT(f.om.position_snapshot().state == PosState::LONG);
+}
+TEST(be_r_zero_keeps_trail_be_trigger) {
+    OrbConfig c = make_cfg(true); c.sl_points = 10.0; c.be_r = 0.0; c.trail_be_trigger = 15.25; c.trail_be_offset = 0.0; c.trail_step = 1e6;
+    Fixture f(c);
+    f.om.on_signal(OrbSignal::BUY, 19000.0, "path_dir_long", 0.0, /*desired_sl_dist=*/40.0);
+    sim_entry_fill(f, 19000.0);
+    f.om.check_trail_and_stop(19016.0);                                     // +16 ≥ 15.25 pts → entry
+    ASSERT_NEAR(f.om.position_snapshot().sl_price, 19000.0, 0.001);
+}
+
 // 2026-11-02 trend multi: set_entry_tp_r gives THIS position its own R target (3R here, config 1R); 0 = no target at all.
 TEST(per_trade_tp_r_overrides_config) {
     OrbConfig c = make_cfg(true); c.sl_points = 10.0; c.tp_r = 1.0; c.trail_be_trigger = 1e6; c.trail_step = 1e6;
@@ -2316,8 +2342,88 @@ TEST(per_trade_tp_r_zero_means_no_target) {
     ASSERT(f.om.position_snapshot().state == PosState::LONG);
 }
 
+// 2026-11-05 wick_flag (validation V5): the strategy's stop and target as PRICES — a worse fill keeps the stop past the wick and the
+// measured-move target where the research put them (not fill ∓ R / fill ± R·tp_r); a fill already beyond the stop falls back.
+TEST(abs_bracket_kept_on_a_worse_fill) {
+    OrbConfig c = make_cfg(false); c.sl_points = 10.0; c.tp_r = 0.0; c.trail_be_trigger = 1e6; c.trail_step = 1e6;
+    Fixture f(c);
+    f.om.set_entry_tp_r(26.0 / 5.5);                                         // what the strategy also hands over (ignored now)
+    f.om.set_entry_abs_bracket(119.75, 151.25);                              // trigger 125.25, stop 119.75, target 125.25 + 26
+    f.om.on_signal(OrbSignal::BUY, 125.25, "wick_flag_1m", 0.0, /*desired_sl_dist=*/5.5);
+    sim_entry_fill(f, 126.25);                                               // 4 ticks of slippage
+    ASSERT_NEAR(f.om.position_snapshot().sl_price, 119.75, 0.001);           // not 126.25 − 5.5 = 120.75
+    f.om.check_trail_and_stop(151.0);                                        // short of 151.25 (fill + 26 = 152.25 would be wrong too)
+    ASSERT(f.om.position_snapshot().state == PosState::LONG);
+    f.om.check_trail_and_stop(151.25);                                       // the absolute target → take-profit exit
+    ASSERT(f.om.position_snapshot().state != PosState::LONG);
+}
+TEST(abs_bracket_falls_back_when_fill_is_past_the_stop) {
+    OrbConfig c = make_cfg(false); c.sl_points = 10.0; c.tp_r = 0.0; c.trail_be_trigger = 1e6; c.trail_step = 1e6;
+    Fixture f(c);
+    f.om.set_entry_abs_bracket(130.0, 160.0);                                // nonsense for a long filled at 126.25 (stop above the fill)
+    f.om.on_signal(OrbSignal::BUY, 125.25, "wick_flag_1m", 0.0, /*desired_sl_dist=*/5.5);
+    sim_entry_fill(f, 126.25);
+    ASSERT_NEAR(f.om.position_snapshot().sl_price, 120.75, 0.001);           // distance-based: fill 126.25 − 5.5
+}
+TEST(abs_bracket_is_consumed_once) {
+    OrbConfig c = make_cfg(false); c.sl_points = 10.0; c.tp_r = 0.0; c.trail_be_trigger = 1e6; c.trail_step = 1e6;
+    Fixture f(c);
+    f.om.set_entry_abs_bracket(119.75, 151.25);
+    f.om.on_signal(OrbSignal::BUY, 125.25, "wick_flag_1m", 0.0, 5.5); sim_entry_fill(f, 125.25); sim_exit_fill(f, 130.0);
+    f.om.on_signal(OrbSignal::BUY, 200.0, "other", 0.0, 5.0); sim_entry_fill(f, 200.0);
+    ASSERT_NEAR(f.om.position_snapshot().sl_price, 195.0, 0.001);            // the next entry uses its own distance
+}
+
+
+// 2026-11-10 (multi-leg review, problem 4): a PARTIALLY filled protective stop leaves the exchange net between
+// held − filled and held while the position is still LONG — that must read as consistent, not as a mismatch.
+TEST(net_consistent_with_partial_stop_fill) {
+    OrbConfig c = make_cfg(false); c.qty = 3;
+    Fixture f(c);
+    f.om.on_signal(OrbSignal::BUY, 19000.0, "orb_breakout");
+    sim_entry_fill(f, 19000.0);
+    ASSERT_EQ(f.om.state(), PosState::LONG);
+    ASSERT(f.om.net_qty_consistent(3));
+    ASSERT(!f.om.net_qty_consistent(2));                 // no partial yet → 2 is a mismatch
+    auto snap = f.om.position_snapshot();
+    f.om.on_fill_notification(snap.basket_id_stop, 18990.0, 1, /*is_entry_fill=*/false);   // stop: 1 of 3 filled
+    if (f.om.state() == PosState::LONG) {
+        ASSERT(f.om.net_qty_consistent(2));               // 3 − 1 filled
+        ASSERT(f.om.net_qty_consistent(3));               // report not caught up yet
+        ASSERT(!f.om.net_qty_consistent(1));              // more than filled → mismatch
+        ASSERT(!f.om.net_qty_consistent(4));
+    }
+}
+
+// 2026-11-10 (multi-leg review, problem 5): a stale stop that fires after the trade closed is unwound by the quantity that
+// FILLED (cumulative notifications → only the increment), not by cfg_.qty; a repeated notification sends nothing.
+TEST(stale_stop_unwind_uses_filled_qty) {
+    OrbConfig c = make_cfg(false); c.qty = 3;
+    Fixture f(c);
+    f.om.on_signal(OrbSignal::BUY, 19000.0, "orb_breakout");
+    sim_entry_fill(f, 19000.0);
+    const std::string stop = f.om.position_snapshot().basket_id_stop;
+    f.om.set_stop_server_basket("SERVER-STALE-Q");
+    f.om.flatten_now("eod", 19005.0);
+    sim_exit_fill(f, 19005.0);
+    ASSERT(f.om.is_flat());
+    std::size_t n0 = f.sent_qty.size();
+    f.om.on_fill_notification(stop, 18995.0, 2, false);   // stale stop: 2 filled
+    ASSERT(f.sent_qty.size() == n0 + 1);
+    ASSERT_EQ(f.sent_qty.back(), 2);
+    // Later notifications for the same basket: the stale-stop guard was consumed by the first unwind, so they take the
+    // existing ghost path (entries halted, the net reconciler squares the exchange) — never a second full-size unwind.
+    f.om.on_fill_notification(stop, 18995.0, 2, false);   // same cumulative again
+    f.om.on_fill_notification(stop, 18994.0, 3, false);   // the last contract
+    for (std::size_t i = n0 + 1; i < f.sent_qty.size(); ++i) ASSERT(f.sent_qty[i] <= 1);
+    ASSERT(f.om.is_entry_halted() || f.sent_qty.size() == n0 + 1);
+}
+
 int main() {
     RUN(initial_state_is_flat);
+    RUN(abs_bracket_kept_on_a_worse_fill);
+    RUN(abs_bracket_falls_back_when_fill_is_past_the_stop);
+    RUN(abs_bracket_is_consumed_once);
     RUN(buy_signal_when_flat_triggers_send);
     RUN(entry_fill_transitions_to_long);
     RUN(entry_fill_records_price);
@@ -2405,7 +2511,11 @@ int main() {
     RUN(entry_units_from_strategy_capped_by_qty_max);
     RUN(per_trade_stop_dist_scales_tp_r_target);
     RUN(per_trade_tp_r_overrides_config);
+    RUN(be_r_moves_stop_at_r_multiple_of_trade_stop);
+    RUN(be_r_zero_keeps_trail_be_trigger);
     RUN(per_trade_tp_r_zero_means_no_target);
+    RUN(net_consistent_with_partial_stop_fill);
+    RUN(stale_stop_unwind_uses_filled_qty);
 
     std::cout << "\n" << (tests_run - tests_failed) << "/" << tests_run << " passed\n";
     return tests_failed > 0 ? 1 : 0;

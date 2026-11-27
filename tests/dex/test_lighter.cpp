@@ -962,6 +962,45 @@ TEST(status_publishes_the_engine_params) {
     for (const char* k : {"quote_queue", "quote_dropped", "quote_written", "quote_conflicts", "quote_errors"}) ASSERT(c["db"].contains(k));
 }
 
+// 2026-11-05 --live-replica: funding settlements and the total stop
+TEST(portfolio_funding_is_applied_once_per_settlement_to_the_position) {
+    mmpaper::Config c = cfg(); c.funding = true;
+    mmpaper::Portfolio pf(c);
+    pf.book("AAVE", bk(D1 + 1000, 100, 101));
+    pf.funding("AAVE", D1, 0.01, 100);                          // baseline: the settlement in force before we traded
+    ASSERT_NEAR(pf.funding_total(), 0.0, 1e-12);
+    pf.trade("AAVE", {"", D1 + 1001, 99, 1, false});           // long ~0.995
+    const double inv = pf.inventory("AAVE");
+    ASSERT(inv > 0);
+    pf.funding("AAVE", D1 + 3'600'000, 0.01, 100);             // +0.01 %/h: longs pay
+    ASSERT_NEAR(pf.funding_total(), -inv * 100 * 0.0001, 1e-12);
+    pf.funding("AAVE", D1 + 3'600'000, 0.01, 100);             // the same settlement again: ignored
+    ASSERT_NEAR(pf.funding_total(), -inv * 100 * 0.0001, 1e-12);
+    pf.funding("AAVE", D1 + 7'200'000, -0.02, 100);            // shorts pay: received
+    ASSERT_NEAR(pf.funding_total(), -inv * 100 * 0.0001 + inv * 100 * 0.0002, 1e-12);
+    mmpaper::Config off = cfg();
+    mmpaper::Portfolio pf2(off);
+    pf2.book("AAVE", bk(D1 + 1000, 100, 101));
+    pf2.trade("AAVE", {"", D1 + 1001, 99, 1, false});
+    pf2.funding("AAVE", D1, 0.01, 100); pf2.funding("AAVE", D1 + 3'600'000, 0.01, 100);
+    ASSERT_NEAR(pf2.funding_total(), 0.0, 1e-12);              // off unless Config::funding
+}
+
+TEST(portfolio_total_stop_halts_for_good) {
+    mmpaper::Config c = cfg(); c.total_stop_usd = 1; c.daily_loss_usd = 1000;
+    mmpaper::Portfolio pf(c);
+    pf.book("AAVE", bk(D1 + 1000, 100, 101));
+    pf.trade("AAVE", {"", D1 + 1001, 99, 1, false});           // long ~0.995 at 100
+    pf.book("AAVE", bk(D1 + 2000, 97, 98));                    // −$2.5 marked
+    pf.tick(D1 + 2000, false);
+    ASSERT(pf.total_stopped());
+    ASSERT(pf.halted());
+    ASSERT_NEAR(pf.inventory("AAVE"), 0.0, 1e-12);
+    pf.book("AAVE", bk(D1 + 86'400'000 + 5, 100, 101));        // a new UTC day does not lift it
+    pf.tick(D1 + 86'400'000 + 5, false);
+    ASSERT(pf.halted());
+}
+
 int main() {
     RUN(snapshot_then_deltas_rebuild_the_book);
     RUN(a_nonce_gap_invalidates_until_the_next_snapshot);
@@ -999,6 +1038,8 @@ int main() {
     RUN(run_batch_reports_on_conflict_no_rows);
     RUN(status_publishes_the_engine_params);
     RUN(portfolio_link_down_pulls_one_market_only);
+    RUN(portfolio_funding_is_applied_once_per_settlement_to_the_position);
+    RUN(portfolio_total_stop_halts_for_good);
     std::cout << "\n" << (tests_run - tests_failed) << "/" << tests_run << " passed\n";
     return tests_failed ? 1 : 0;
 }

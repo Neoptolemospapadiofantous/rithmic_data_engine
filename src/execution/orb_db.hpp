@@ -77,7 +77,7 @@ public:
         if (!is_connected()) reconnect();
         if (!is_connected()) return false;
 
-        int64_t key = instance_lock_key(account_label, strategy);
+        int64_t key = instance_lock_key(lock_scope(account_label), strategy);
         std::string ks = std::to_string(key);
         const char* params[1] = { ks.c_str() };
         PGresult* res = exec_params_query(
@@ -87,11 +87,11 @@ public:
         PQclear(res);
         if (acquired) {
             instance_lock_held_ = true;
-            LOG("[ORBDB] Instance lock acquired: account=%s strategy=%s key=%lld",
-                account_label.c_str(), strategy.c_str(), (long long)key);
+            LOG("[ORBDB] Instance lock acquired: broker account=%s label=%s strategy=%s key=%lld",
+                lock_scope(account_label).c_str(), account_label.c_str(), strategy.c_str(), (long long)key);
         } else {
-            LOG("[ORBDB] Instance lock REFUSED: another executor holds account=%s strategy=%s",
-                account_label.c_str(), strategy.c_str());
+            LOG("[ORBDB] Instance lock REFUSED: another executor holds broker account=%s (label=%s strategy=%s)",
+                lock_scope(account_label).c_str(), account_label.c_str(), strategy.c_str());
         }
         return acquired;
     }
@@ -101,7 +101,7 @@ public:
             instance_lock_held_ = false;
             return;
         }
-        int64_t key = instance_lock_key(account_label_, strategy_);
+        int64_t key = instance_lock_key(lock_scope(account_label_), strategy_);
         std::string ks = std::to_string(key);
         const char* params[1] = { ks.c_str() };
         PGresult* res = exec_params_query(
@@ -113,6 +113,15 @@ public:
     }
 
     bool instance_lock_held() const { return instance_lock_held_; }
+
+    // 2026-11-10 (multi-leg design review, problem 1): the lock used to be keyed on the account LABEL, so two labels on the same
+    // Rithmic account (tradeify + tradeify_handoff, every lucidflex/etfeod/abk config) were not mutually excluded and their
+    // reconcilers could unwind each other's positions. Set the BROKER account id before acquire_instance_lock and the lock is
+    // keyed on it (one live executor per broker account); empty → the label, as before.
+    void set_lock_account(const std::string& broker_account_id) { lock_account_ = broker_account_id; }
+    std::string lock_scope(const std::string& account_label) const {
+        return lock_account_.empty() ? account_label : "acct:" + lock_account_;
+    }
 
     // ── Checked exec for fire-and-forget writes (e.g. pending_stop_cancels) ────
     // Unlike raw PQexec: verifies the connection (reconnecting once if dropped),
@@ -1081,6 +1090,7 @@ private:
     std::string connstr_;
     std::string instrument_;
     std::string account_label_;
+    std::string lock_account_;   // broker account id the instance lock is keyed on (set_lock_account); empty = account_label_
     std::string strategy_;
     PGconn*     conn_ = nullptr;
     double      last_written_equity_ = -1.0; // suppress duplicate equity log lines

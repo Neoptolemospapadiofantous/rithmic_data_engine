@@ -192,6 +192,10 @@ struct Params {
     // half_width 0.5 tick on a one-tick market = join the best bid and ask; wider = further back (fewer,
     // safer fills); on a wide market a small width quotes INSIDE the spread and is first in its queue.
     double half_width_ticks = 0.5;
+    // Cap on how far a quote may IMPROVE the best price, in venue ticks (2026-11-05). -1 = off (every existing caller).
+    // 0 = join the best bid / ask, 1 = one tick better. On a wide book (TIA ~21 ticks) the half-width alone put our
+    // order alone 5 ticks off the mid: whoever traded with us got the mid and we were filled only before a move.
+    double max_improve_ticks = -1;
     double skew_ticks       = 0;     // fair price moves this many ticks per order-size of inventory held
     Fair   fair             = Fair::Mid;
     bool   track_markouts   = true;  // off in the optimizer's grid: saves the mid timeline's memory
@@ -200,6 +204,8 @@ struct Params {
     double imb_pull         = 0;     // > 0: when the top-of-book size imbalance (bid−ask)/(bid+ask) reaches this,
                                      // pull the side about to be run over (heavy bids → no ask; heavy asks → no bid)
     double pause_move_ticks = 0;     // > 0: a mid jump of at least this many ticks between two books …
+    double pause_move_bps   = 0;     // > 0: the same jump measured in bps of the mid, so one setting means the same move
+                                     // on every market (2026-11-04; overrides pause_move_ticks when set)
     int64_t pause_ms        = 0;     // … pulls both quotes for this long (moves come in bursts)
     double requote_ticks    = 0;     // keep a resting order (and its queue place) until the target moves MORE
                                      // than this many ticks; 0 = follow the target exactly
@@ -219,6 +225,13 @@ struct Params {
     double  pos_stop_bps = 0;
     int64_t pos_max_hold_ms = 0;
     int64_t pos_cooldown_ms = 0;
+    // Live exits (2026-11-05, the live engine's quote() since 11-04; mm_paper --live-replica). true: a side that CLOSES
+    // the position ignores the protective gates (spread, jump pause, imbalance, busy tape, the Binance / HL pulls — only
+    // a halt stops it), is sized to the position when that is at most one quote, and moves only when it has fallen
+    // BEHIND its target by more than requote_ticks and has rested at least exit_min_rest_ms (live: max(10 s, the quota
+    // gap)). false = every existing caller.
+    bool    live_exits = false;
+    int64_t exit_min_rest_ms = 10'000;
     // Tick definitions. venue_tick: the exchange's real price increment (0 = infer it from the book's level
     // spacing). strat_tick_rule / hl_sz_decimals: what one "tick" means in the parameters above.
     double   venue_tick      = 0;
@@ -293,6 +306,7 @@ struct Result {
     int64_t quotes_modified = 0;                                                // Params::modify requotes (one tx each)
     int64_t race_fills = 0;          // fills of an order whose cancel or modify was already sent (the live journal's cancel_race)
     double volume_usd = 0, fees = 0, cash = 0, inv = 0;
+    double funding = 0;                          // funding received (+) / paid (−), $ (apply_funding; already in cash)
     double capture_bps_sum = 0;                  // Σ side·(mid−px)/px, $-weighted
     double mk1_bps_sum = 0, mk10_bps_sum = 0, mk60_bps_sum = 0;   // Σ side·(mid_later−px)/px, $-weighted
     double mk_weight = 0;                        // $ of fills that have a 60 s markout
@@ -321,9 +335,10 @@ public:
         if (p_.fills == FillModel::Full)
             for (int s = 0; s < 2; ++s) cross_fill(s == 0 ? bid_ : ask_, s == 0, b);
         for (int s = 0; s < 2; ++s) update_queue(s == 0 ? bid_ : ask_, s == 0, b);
-        if (have_book_ && p_.pause_move_ticks > 0 &&
-            std::abs(b.mid() - book_.mid()) >= p_.pause_move_ticks * strat_tick(b) - 1e-12)
-            paused_until_ = b.t_ms + p_.pause_ms;
+        if (have_book_ && (p_.pause_move_bps > 0 || p_.pause_move_ticks > 0)) {
+            const double thr = p_.pause_move_bps > 0 ? p_.pause_move_bps * 1e-4 * b.mid() : p_.pause_move_ticks * strat_tick(b);
+            if (std::abs(b.mid() - book_.mid()) >= thr - 1e-12) paused_until_ = b.t_ms + p_.pause_ms;
+        }
         book_ = b;
         have_book_ = true;
         position_stop(b.t_ms);
@@ -434,6 +449,8 @@ public:
         return qty * std::abs(mid - px) + fee;
     }
     double equity() const { return have_book_ ? r_.cash + r_.inv * book_.mid() : r_.cash; }
+    // A funding payment on the open position (mm_paper --live-replica): usd > 0 received, < 0 paid; goes to cash.
+    void apply_funding(double usd) { r_.cash += usd; r_.funding += usd; }
     double inventory_usd() const { return have_book_ ? r_.inv * book_.mid() : 0; }
     int64_t last_book_ms() const { return have_book_ ? book_.t_ms : 0; }
     // Price of the live order on one side (0 = none), e.g. to inspect where the strategy is quoting.
@@ -448,6 +465,13 @@ public:
     // exchange position), on the last book given to on_book — exactly the code requote() runs (gates_for /
     // target_price_for), so live quoting and the backtest share one decision path. Valid only once has_book().
     double quote_target(bool bid_side, double inv) const { return target_price_for(bid_side, inv); }
+    // Why quote_allowed is false for a side ("" = allowed), for the live engine's status and journal (2026-11-04).
+    const char* block_reason(bool bid_side, double inv, int64_t now, bool halted) const {
+        const Gates g = gates_for(bid_side, inv, now);
+        const bool pulled = bid_side ? ov_.pull_bid : ov_.pull_ask;
+        return halted ? "halted" : pulled ? "bn_pull" : !g.spread_ok ? "spread_narrow" : g.paused ? "jump_pause"
+             : g.busy ? "busy" : g.toxic ? "imbalance_pull" : !g.inv_ok ? "inv_cap" : "";
+    }
     bool quote_allowed(bool bid_side, double inv, int64_t now, bool halted) const {
         const Gates g = gates_for(bid_side, inv, now);
         const bool pulled = bid_side ? ov_.pull_bid : ov_.pull_ask;   // the overlay's pulls, as requote() applies them
@@ -485,6 +509,7 @@ private:
         double level_seen = 0;       // level size at our price in the last book we saw
         double traded_at_px = 0;     // trade size at our price since that book
         int64_t active_at = 0;       // order reaches the book (decision + latency)
+        int64_t sent_at = 0;         // decision time of the create (Params::live_exits rest rule)
         int64_t cancel_at = 0;       // 0 = no cancel pending; else leaves the book at this time
         bool    placed_in_book = false;
         int64_t mod_at = 0;          // Params::modify: 0 = none pending; else the new price applies at this time
@@ -560,10 +585,12 @@ private:
         const double centre = fair - p_.skew_ticks * inv_units * st + ov_.shift_ticks * st;   // distances in strategy ticks …
         const double hw = std::max(0.0, p_.half_width_ticks + ov_.widen_ticks);
         if (bid_side) {
-            const double k = std::floor((centre - hw * st - bb) / tick + 1e-6);   // … rounded to the venue grid
+            double k = std::floor((centre - hw * st - bb) / tick + 1e-6);   // … rounded to the venue grid
+            if (p_.max_improve_ticks >= 0) k = std::min(k, std::floor(p_.max_improve_ticks + 1e-9));
             return std::min(bb + k * tick, ba - tick);
         }
-        const double k = std::ceil((centre + hw * st - ba) / tick - 1e-6);
+        double k = std::ceil((centre + hw * st - ba) / tick - 1e-6);
+        if (p_.max_improve_ticks >= 0) k = std::max(k, -std::floor(p_.max_improve_ticks + 1e-9));
         return std::max(ba + k * tick, bb + tick);
     }
 
@@ -604,14 +631,19 @@ private:
             const double target = target_price(bid_side);
             if (target <= 0) { note_reason(s, NoBook); continue; }
             const Gates g = gates_for(bid_side, r_.inv, now);
-            const bool spread_ok = g.spread_ok, paused = g.paused, toxic = g.toxic, inv_ok = g.inv_ok, busy = g.busy;
-            const bool pulled = bid_side ? ov_.pull_bid : ov_.pull_ask;      // research overlay, after the strategy's gates
+            // Params::live_exits: a side that closes the position ignores every protective gate and pull (live engine)
+            const bool closing = p_.live_exits && (bid_side ? r_.inv < -1e-12 : r_.inv > 1e-12);
+            const bool spread_ok = closing || g.spread_ok, paused = !closing && g.paused, toxic = !closing && g.toxic,
+                       inv_ok = closing || g.inv_ok, busy = !closing && g.busy;
+            const bool pulled = !closing && (bid_side ? ov_.pull_bid : ov_.pull_ask);   // research overlay, after the strategy's gates
             const bool allowed = !halted_ && !pulled && spread_ok && !paused && !busy && !toxic && inv_ok;
             note_reason(s, halted_ || pulled ? Halted : !spread_ok ? SpreadNarrow : paused ? JumpPause : busy ? Busy : toxic ? ImbalancePull
                          : !inv_ok ? InvCap
                          : (o.live && !o.cancel_at && std::abs(o.px - target) > eps(target) &&
                             std::abs(o.px - target) <= p_.requote_ticks * st + eps(target)) ? Kept : Quoting);
-            const bool moved = std::abs(o.px - target) > p_.requote_ticks * st + eps(target);
+            bool moved = std::abs(o.px - target) > p_.requote_ticks * st + eps(target);
+            if (closing && moved)   // an exit follows its target only once BEHIND it and rested (live engine kExitMinRestMs)
+                moved = (bid_side ? o.px < target : o.px > target) && now - o.sent_at >= p_.exit_min_rest_ms;
             const int64_t cancel_ms = p_.cancel_latency_ms >= 0 ? p_.cancel_latency_ms : p_.latency_ms;
             if (o.live && !o.cancel_at && (!allowed || (moved && !p_.modify)))
                 o.cancel_at = send_at(now) + cancel_ms;   // still fillable until the cancel lands
@@ -635,7 +667,9 @@ private:
                 o = Order{};
                 o.live = true;
                 o.px = target;
-                o.qty = o.remaining = unit;
+                // live: a closing quote is sized to the position when that is at most one quote (no dust left behind)
+                o.qty = o.remaining = (closing && std::abs(r_.inv) <= unit * (1 + 1e-9)) ? std::abs(r_.inv) : unit;
+                o.sent_at = now;
                 o.active_at = send_at(now) + (p_.place_latency_ms >= 0 ? p_.place_latency_ms : p_.latency_ms);
                 last_place_[s] = now;
                 ++r_.quotes_placed;
@@ -742,13 +776,24 @@ struct VolumeQuota {
     int64_t free_every_ms = 15'000;
     int64_t next_free = 0;
     int64_t paid = 0, free_used = 0, refused = 0;   // observability
+    // Live replica (2026-11-05, mm_paper --live-replica = the live engine's quota_free_gap_s + deadman_rearm_s):
+    // free_only = never spend credits, every create waits for the free slot (live spaces every paid tx ≥ the gap);
+    // rearm_every_ms > 0 = the dead-man re-arm takes a slot every this often, and a create is held while a re-arm is
+    // due within one gap (engine.hpp deadman_due_within) so the re-arm is never starved.
+    bool    free_only = false;
+    int64_t rearm_every_ms = 0, next_rearm = 0, rearms = 0;
     bool take(int64_t now) {
-        if (now >= next_free) { next_free = now + free_every_ms; ++free_used; return true; }
-        if (credit >= 1) { credit -= 1; ++paid; return true; }
+        if (rearm_every_ms > 0) {
+            if (next_rearm == 0) next_rearm = now + rearm_every_ms;
+            if (now >= next_rearm && now >= next_free) { next_free = now + free_every_ms; next_rearm = now + rearm_every_ms; ++rearms; }
+        }
+        const bool rearm_soon = rearm_every_ms > 0 && next_rearm - now < free_every_ms;
+        if (now >= next_free && !rearm_soon) { next_free = now + free_every_ms; ++free_used; return true; }
+        if (!free_only && credit >= 1) { credit -= 1; ++paid; return true; }
         ++refused;
         return false;
     }
-    void earn(double usd) { credit = std::min(cap, credit + usd / usd_per_credit); }
+    void earn(double usd) { if (!free_only) credit = std::min(cap, credit + usd / usd_per_credit); }
 };
 inline bool Simulator::take_quota(int64_t now) { return !quota_ || quota_->take(now); }
 inline void Simulator::earn_quota(double usd) { if (quota_) quota_->earn(usd); }

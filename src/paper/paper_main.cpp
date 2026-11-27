@@ -331,7 +331,12 @@ int main(int argc, char** argv) {
         // apply_vix runs once per poll of the main loop (~10/s); log only when the day or the values change
         // (2026-10-23: the unconditional line wrote ~1 GB/day across the fleet logs and filled the root disk).
         char msg[256];
-        if (x.known) std::snprintf(msg, sizeof msg, "[PAPER] VIX regime for %s: level %.2f chg1 %+.3f chg5 %+.2f pct %.2f", d.c_str(), x.level, x.chg1, x.chg5, x.pct);
+        // The close DATE is logged and a close older than the last weekday session is flagged, same rule as the executor
+        // (2026-11-04; weekdays only here — a CME holiday can flag falsely, the executor checks the calendar).
+        const std::string want = paper::VixRegime::prev_session(d);
+        if (x.known) std::snprintf(msg, sizeof msg, "[PAPER] VIX regime for %s: level %.2f (close of %s) chg1 %+.3f chg5 %+.2f pct %.2f%s",
+                                   d.c_str(), x.level, x.date.c_str(), x.chg1, x.chg5, x.pct,
+                                   paper::VixRegime::stale(x, want) ? (" — STALE (last weekday session " + want + ")").c_str() : "");
         else std::snprintf(msg, sizeof msg, "[PAPER] VIX regime for %s: UNKNOWN (no close within 5 days before it — run scripts/vix_fetch.sh) — VIX-gated variants stay out", d.c_str());
         static std::string last_vix_msg;
         if (last_vix_msg != msg) { last_vix_msg = msg; LOG("%s", msg); }

@@ -114,6 +114,19 @@ inline bool feed_too_stale(int64_t now_us, int64_t tick_us, double max_lag_s) {
     return max_lag_s > 0.0 && tick_us > 0 && feed_lag_s(now_us, tick_us) > max_lag_s;
 }
 
+// Feed delay per minute (2026-11-26, after the 2026-11-25 09:49 skip — 17.7 s behind, cause not found in the logs): the worst and the
+// latest delay of the ticks processed since the last take(), so the executor can print one line a minute and a delay can be matched
+// to what the box was doing. Ticks without a timestamp are ignored.
+struct FeedLagMinute {
+    double max_s = 0.0, last_s = 0.0; int n = 0;
+    void add(int64_t now_us, int64_t tick_us) {
+        if (tick_us <= 0) return;
+        last_s = feed_lag_s(now_us, tick_us); if (n == 0 || last_s > max_s) max_s = last_s; ++n;
+    }
+    struct Out { double max_s, last_s; int n; };
+    Out take() { Out o{max_s, last_s, n}; max_s = last_s = 0.0; n = 0; return o; }
+};
+
 // Rithmic sends balances / P&L as decimal strings; empty means absent.
 inline double parse_decimal(const std::string& s) {
     return s.empty() ? std::nan("") : std::strtod(s.c_str(), nullptr);
@@ -133,13 +146,19 @@ inline double broker_hwm(double prev_hwm, double starting_balance, double balanc
     if (!std::isnan(balance) && balance > h) h = balance;
     return h;
 }
-inline bool broker_drawdown_breached(double balance, double hwm, double trailing_cap) {
+// The prop firm's floor: hwm − trailing_cap, stopped at `floor_lock` when one is set (> 0; funded accounts past their
+// buffer — OrbConfig::drawdown_floor_lock). floor_lock 0 = the floor trails forever (unchanged behaviour).
+inline double broker_floor(double hwm, double trailing_cap, double floor_lock = 0.0) {
+    const double f = hwm - trailing_cap;
+    return floor_lock > 0.0 ? std::min(f, floor_lock) : f;
+}
+inline bool broker_drawdown_breached(double balance, double hwm, double trailing_cap, double floor_lock = 0.0) {
     return !std::isnan(balance) && !std::isnan(hwm) && trailing_cap > 0.0 &&
-           balance <= hwm - trailing_cap;
+           balance <= broker_floor(hwm, trailing_cap, floor_lock);
 }
 // Dollars left before the trailing cap trips (negative = already through it).
-inline double broker_drawdown_room(double balance, double hwm, double trailing_cap) {
-    return balance - (hwm - trailing_cap);
+inline double broker_drawdown_room(double balance, double hwm, double trailing_cap, double floor_lock = 0.0) {
+    return balance - broker_floor(hwm, trailing_cap, floor_lock);
 }
 // Peak account equity while a position is open, tick by tick (2026-10-05). Tradeify trails the
 // INTRADAY peak including open profit; the tid=451 balance is only sampled, so on 2026-10-02 our

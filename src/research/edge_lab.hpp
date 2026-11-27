@@ -198,7 +198,7 @@ enum VarId {
     V_vix, V_vixc1, V_vixc5, V_vixpct, V_dow, V_tdom, V_tdleft, V_fomc, V_opex, V_nfp, V_rollwin,
     V_year, V_month, V_flow, V_mtd, V_prehol,
     V_ppoc, V_pvah, V_pval, V_pwh, V_pwl, V_pmh, V_pml, V_npoca, V_npocb,
-    V_sma100, V_sma200, V_xma, V_xs, V_xr, V_vts, V_vvix, V_skew, V_y10, V_y2, V_y10c, V_usdc, V_earn, V_rvol, V_cpi, V_ppi, V_e20, V_r20, V_r60, V_uv20, V_p20, V_e5, V_r5, V_e10, V_r10, V__count
+    V_sma100, V_sma200, V_xma, V_xs, V_xr, V_vts, V_vvix, V_skew, V_y10, V_y2, V_y10c, V_usdc, V_earn, V_rvol, V_cpi, V_ppi, V_e20, V_r20, V_r60, V_uv20, V_p20, V_e5, V_r5, V_e10, V_r10, V_postroll, V__count
 };
 inline const std::map<std::string, int>& var_names() {
     static const std::map<std::string, int> m = {
@@ -207,7 +207,7 @@ inline const std::map<std::string, int>& var_names() {
         {"atr", V_atr}, {"pc", V_pc}, {"ph", V_ph}, {"pl", V_pl}, {"pc2", V_pc2}, {"pibs", V_pibs}, {"sma50", V_sma50},
         {"rsi2", V_rsi2}, {"gap", V_gap}, {"prng", V_prng}, {"pret", V_pret}, {"vix", V_vix}, {"vixc1", V_vixc1},
         {"vixc5", V_vixc5}, {"vixpct", V_vixpct}, {"dow", V_dow}, {"tdom", V_tdom}, {"tdleft", V_tdleft},
-        {"fomc", V_fomc}, {"opex", V_opex}, {"nfp", V_nfp}, {"rollwin", V_rollwin}, {"year", V_year},
+        {"fomc", V_fomc}, {"opex", V_opex}, {"nfp", V_nfp}, {"rollwin", V_rollwin}, {"postroll", V_postroll}, {"year", V_year},
         {"month", V_month}, {"flow", V_flow}, {"mtd", V_mtd}, {"prehol", V_prehol},
         {"ppoc", V_ppoc}, {"pvah", V_pvah}, {"pval", V_pval}, {"pwh", V_pwh}, {"pwl", V_pwl}, {"pmh", V_pmh}, {"pml", V_pml},
         {"npoca", V_npoca}, {"npocb", V_npocb}, {"sma100", V_sma100}, {"sma200", V_sma200}, {"xma", V_xma},
@@ -657,6 +657,7 @@ private:
             case V_opex: return D.opex;
             case V_nfp: return D.nfp;
             case V_rollwin: return D.rollwin;
+            case V_postroll: return D.postroll;
             case V_year: return D.date / 10000;
             case V_month: return D.date / 100 % 100;
             case V_flow: return D.flow;

@@ -17,6 +17,7 @@
     check_limits() is called before each new signal is accepted.
     ═══════════════════════════════════════════════════════════════════════════ */
 #include "orb_config.hpp"
+#include <algorithm>
 #include "log.hpp"
 #include <atomic>
 #include <cmath>
@@ -114,7 +115,7 @@ public:
 
         // Check trailing drawdown from peak
         double drawdown = peak_equity_ - equity_;
-        if (drawdown >= cfg_.trailing_drawdown_cap) {
+        if (drawdown_hit(equity_)) {
             halt("trailing_drawdown_cap: drawdown $" +
                  std::to_string(drawdown) + " >= cap $" +
                  std::to_string(cfg_.trailing_drawdown_cap));
@@ -143,6 +144,14 @@ public:
             pnl_usd, daily_pnl_, equity_, peak_equity_, peak_equity_ - equity_);
     }
 
+    // Trailing drawdown reached at this equity? peak − cap, stopped at drawdown_floor_lock when one is set (funded
+    // accounts past their buffer). Lock 0 = the original test (peak − equity >= cap), kept bit-for-bit.
+    bool drawdown_hit(double eq) const {
+        if (cfg_.drawdown_floor_lock > 0.0)
+            return eq <= std::min(peak_equity_ - cfg_.trailing_drawdown_cap, cfg_.drawdown_floor_lock);
+        return peak_equity_ - eq >= cfg_.trailing_drawdown_cap;
+    }
+
     // ── Check before accepting a new signal ───────────────────────────────────
     // Returns true if trading is permitted.
     bool can_trade(std::string& reason) const {
@@ -159,8 +168,7 @@ public:
         // Re-check drawdown in real time — includes unrealized P&L on any open
         // position fed via update_unrealized(), so a deep open loss trips the
         // trailing-drawdown gate before a new signal is accepted.
-        double drawdown = peak_equity_ - (equity_ + unrealized_pnl_);
-        if (drawdown >= cfg_.trailing_drawdown_cap) {
+        if (drawdown_hit(equity_ + unrealized_pnl_)) {
             reason = "trailing_drawdown_cap active";
             return false;
         }

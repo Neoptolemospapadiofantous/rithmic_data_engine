@@ -596,6 +596,19 @@ TEST(feed_too_stale_gate) {
     ASSERT_NEAR(notif::feed_lag_s(now, now - 2'500'000), 2.5, 1e-9);
 }
 
+TEST(feed_lag_minute_tracks_worst_and_latest) {
+    notif::FeedLagMinute m; const int64_t now = 1'795'618'157'000'000LL;
+    ASSERT(m.take().n == 0);                                              // nothing yet
+    m.add(now, 0);                                                        // a tick without a timestamp is ignored
+    ASSERT(m.take().n == 0);
+    m.add(now, now - 200'000); m.add(now, now - 17'700'000); m.add(now, now - 500'000);   // 2026-11-25 09:49: 17.7 s behind
+    auto o = m.take();
+    ASSERT(o.n == 3); ASSERT(std::fabs(o.max_s - 17.7) < 1e-6); ASSERT(std::fabs(o.last_s - 0.5) < 1e-6);
+    ASSERT(m.take().n == 0);                                              // take() resets the minute
+    m.add(now, now + 300'000);                                            // a tick stamped ahead of the clock: negative, kept as measured
+    o = m.take(); ASSERT(o.n == 1); ASSERT(o.max_s < 0.0);
+}
+
 int main() {
     RUN(orb_range_accumulates_during_window);
     RUN(no_signal_before_orb_set);
@@ -621,6 +634,7 @@ int main() {
     RUN(entry_timeout_releases_strategy_for_next_cross);
     RUN(release_inside_callback_is_overwritten_release_after_works);
     RUN(feed_too_stale_gate);
+    RUN(feed_lag_minute_tracks_worst_and_latest);
 
     std::cout << "\n" << (tests_run - tests_failed) << "/" << tests_run << " passed\n";
     return tests_failed > 0 ? 1 : 0;

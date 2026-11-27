@@ -128,6 +128,26 @@ TEST(no_halt_below_trailing_drawdown_cap) {
     ASSERT(!rm.halted());
 }
 
+// 8b. drawdown_floor_lock (2026-11-06, funded accounts past the buffer): the floor stops at the lock
+TEST(drawdown_floor_lock_stops_the_trail) {
+    OrbConfig cfg = make_cfg(-999999.0, 2000.0, 0.0); cfg.drawdown_floor_lock = 50100.0;
+    RiskManager rm(cfg, 52100.0);           // funded, at the buffer: floor = min(50100, 50100)
+    rm.on_trade_pnl(2500.0);                // equity 54600: without the lock the floor would be 52600
+    rm.on_trade_pnl(-2000.0);               // equity 52600 (a payout-sized drop) — the locked floor is 50100
+    ASSERT(!rm.halted());
+    std::string why; ASSERT(rm.can_trade(why));
+    rm.on_trade_pnl(-2400.0);               // equity 50200 > 50100
+    ASSERT(!rm.halted());
+    rm.on_trade_pnl(-100.0);                // equity 50100 = the floor
+    ASSERT(rm.halted());
+}
+TEST(drawdown_floor_lock_off_trails_as_before) {
+    OrbConfig cfg = make_cfg(-999999.0, 2000.0, 0.0);   // lock 0 = off
+    RiskManager rm(cfg, 52100.0);
+    rm.on_trade_pnl(2500.0); rm.on_trade_pnl(-2000.0);  // 54600 → 52600 = peak − cap
+    ASSERT(rm.halted());
+}
+
 // 9. Peak equity tracking — profitable trade raises the peak, subsequent loss
 //    is measured from that higher peak
 TEST(peak_equity_rises_after_profit) {
@@ -441,6 +461,16 @@ TEST(config_nested_object_keys_do_not_bleed) {
     ASSERT_NEAR(c.starting_balance, 25000.0, 0.001);
 }
 
+// 27b. drawdown_floor_lock parsed; absent = 0 (off)
+TEST(drawdown_floor_lock_parsed) {
+    std::string path = write_temp_config("lock", R"({"trailing_drawdown_cap": 2000.0, "drawdown_floor_lock": 50100.0})");
+    OrbConfig c = OrbConfig::from_file(path); std::remove(path.c_str());
+    ASSERT_NEAR(c.drawdown_floor_lock, 50100.0, 0.001);
+    std::string p2 = write_temp_config("nolock", R"({"trailing_drawdown_cap": 2000.0})");
+    OrbConfig d = OrbConfig::from_file(p2); std::remove(p2.c_str());
+    ASSERT_NEAR(d.drawdown_floor_lock, 0.0, 0.001);
+}
+
 // 28. A "_comment" string quoting a key name must not shadow the real key.
 TEST(config_comment_string_does_not_shadow_key) {
     std::string path = write_temp_config("comment", R"({
@@ -683,6 +713,9 @@ TEST(config_entry_offset_and_feed_lag) {
 
 int main() {
     RUN(no_halt_within_limits);
+    RUN(drawdown_floor_lock_stops_the_trail);
+    RUN(drawdown_floor_lock_off_trails_as_before);
+    RUN(drawdown_floor_lock_parsed);
     RUN(halt_on_daily_loss_limit);
     RUN(halt_at_daily_loss_limit_boundary);
     RUN(halt_on_nan_pnl);

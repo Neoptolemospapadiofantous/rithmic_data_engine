@@ -54,6 +54,7 @@ struct Position {
     int    qty            = 1;
     double r_dist         = 0.0;     // per-trade stop distance given at signal time (0 = cfg sl_points); TP = tp_r × it
     double tp_r           = std::nan("");   // per-trade R target (trend multi, set_entry_tp_r); NaN = cfg tp_r, 0 = no target
+    double tp_abs         = std::nan("");   // absolute take-profit price (trend wick_flag, set_entry_abs_bracket); NaN = none
 
     // Trailing state
     bool   be_triggered    = false;  // SL already moved to entry+offset (no delay)
@@ -357,10 +358,19 @@ public:
         int held = (pos_.qty > 0 ? pos_.qty : cfg_.qty);
         int dir  = (pos_.direction == OrbSignal::BUY) ? +held
                  : (pos_.direction == OrbSignal::SELL) ? -held : 0;
+        // 2026-11-10 (multi-leg design review, problem 4): a protective stop / exit that is PARTIALLY filled leaves the position
+        // smaller than `held` while the state is still LONG/SHORT — that used to read as a mismatch and the reconciler unwound it
+        // after the grace period. Accept held − (filled so far on our own stop/exit basket) … held.
+        int closing = 0;
+        for (const auto* b : { &pos_.basket_id_stop, &pos_.basket_id_exit }) {
+            auto it = b->empty() ? fill_acc_.end() : fill_acc_.find(*b);
+            if (it != fill_acc_.end()) closing += it->second.first;
+        }
+        closing = std::min(closing, held);
         switch (pos_.state) {
             case PosState::FLAT:          return exchange_net == 0;
-            case PosState::LONG:          return exchange_net == +held;
-            case PosState::SHORT:         return exchange_net == -held;
+            case PosState::LONG:          return exchange_net <= +held && exchange_net >= +held - closing;
+            case PosState::SHORT:         return exchange_net >= -held && exchange_net <= -held + closing;
             // An order in flight may be PARTIALLY filled: any net between 0 and the full
             // position, on the position's side, is a legitimate intermediate state (a partial
             // entry must not be unwound while the rest of the entry is still working).
@@ -474,8 +484,10 @@ public:
                         double unwind_px = unwind_is_buy
                             ? fill_price + OFFSET_TICKS * TICK
                             : fill_price - OFFSET_TICKS * TICK;
-                        bool ok = order_cb_(basket, cfg_.symbol, cfg_.exchange,
-                                            cfg_.qty, /*LIMIT=1*/1, unwind_is_buy,
+                        const int uq = unwind_qty_for(basket_id, fill_qty);   // 0 = this fill was already unwound
+                        if (uq == 0) LOG("[OM] unwind skipped: basket=%s fill %d already unwound", basket_id.c_str(), fill_qty);
+                        bool ok = uq > 0 && order_cb_(basket, cfg_.symbol, cfg_.exchange,
+                                            uq, /*LIMIT=1*/1, unwind_is_buy,
                                             unwind_px, "eod_cancel_race_unwind");
                         if (ok) lat_.on_submit(basket, fill_price);
                     }
@@ -520,6 +532,19 @@ public:
             pos_.r_dist = pending_entry_sl_dist_;
             pending_entry_sl_dist_ = 0.0;
             pos_.tp_r = entry_tp_r_; entry_tp_r_ = std::nan("");
+            pos_.tp_abs = std::nan("");
+            {   // absolute bracket (wick_flag): the strategy's own stop / target prices, kept only while they are on the right side of
+                // the fill (a fill already beyond the stop or the target falls back to the distance-based bracket above)
+                const bool lng = pos_.direction == OrbSignal::BUY;
+                const double asl = entry_abs_sl_, atp = entry_abs_tp_;
+                entry_abs_sl_ = std::nan(""); entry_abs_tp_ = std::nan("");
+                if (std::isfinite(asl) && asl > 0.0 && (lng ? asl < fill_price : asl > fill_price)) {
+                    sl = asl; pos_.r_dist = std::fabs(fill_price - asl);
+                    if (std::isfinite(atp) && atp > 0.0 && (lng ? atp > fill_price : atp < fill_price)) { pos_.tp_abs = atp; pos_.tp_r = 0.0; }
+                    LOG("[OM] absolute bracket: stop %.2f, target %s (R %.2f from the fill %.2f)", sl,
+                        std::isfinite(pos_.tp_abs) ? std::to_string(pos_.tp_abs).c_str() : "R-based", pos_.r_dist, fill_price);
+                }
+            }
             pos_.sl_price = sl;
 
             auto lat_rec = lat_.on_fill(basket_id, fill_price);
@@ -565,8 +590,10 @@ public:
                         LOG("[OM] STALE-STOP-UNWIND: sending %s limit=%.2f basket=%s "
                             "(ghost position from late stop fire)",
                             unwind_is_buy ? "BUY" : "SELL", unwind_px, basket.c_str());
-                        bool ok = order_cb_(basket, cfg_.symbol, cfg_.exchange,
-                                            cfg_.qty, /*LIMIT=1*/1, unwind_is_buy,
+                        const int uq = unwind_qty_for(basket_id, fill_qty);   // 0 = this fill was already unwound
+                        if (uq == 0) LOG("[OM] unwind skipped: basket=%s fill %d already unwound", basket_id.c_str(), fill_qty);
+                        bool ok = uq > 0 && order_cb_(basket, cfg_.symbol, cfg_.exchange,
+                                            uq, /*LIMIT=1*/1, unwind_is_buy,
                                             unwind_px, "stale_stop_unwind");
                         if (ok) {
                             lat_.on_submit(basket, fill_price);
@@ -606,8 +633,10 @@ public:
                                 : fill_price - OFFSET_TICKS * TICK;
                             LOG("[OM] CANCELLED-STOP-UNWIND: sending %s limit=%.2f basket=%s",
                                 unwind_is_buy ? "BUY" : "SELL", unwind_px, basket.c_str());
-                            bool ok = order_cb_(basket, cfg_.symbol, cfg_.exchange,
-                                                cfg_.qty, /*LIMIT=1*/1, unwind_is_buy,
+                            const int uq = unwind_qty_for(basket_id, fill_qty);   // 0 = this fill was already unwound
+                            if (uq == 0) LOG("[OM] unwind skipped: basket=%s fill %d already unwound", basket_id.c_str(), fill_qty);
+                            bool ok = uq > 0 && order_cb_(basket, cfg_.symbol, cfg_.exchange,
+                                                uq, /*LIMIT=1*/1, unwind_is_buy,
                                                 unwind_px, "stale_cancel_unwind");
                             if (ok) {
                                 lat_.on_submit(basket, fill_price);
@@ -829,6 +858,8 @@ public:
     void set_regime(const paper::RegimeState* r) { regime_ = r; }
     void set_entry_units(int u) { entry_units_ = u; }   // conviction stack for the NEXT entry (0 = config / vol-targeted qty)
     void set_entry_tp_r(double r) { entry_tp_r_ = r; }  // R target for the NEXT entry (trend multi; NaN = cfg tp_r, 0 = none)
+    // absolute stop / target prices for the NEXT entry (trend wick_flag; NaN = none) — see the entry fill
+    void set_entry_abs_bracket(double sl, double tp) { entry_abs_sl_ = sl; entry_abs_tp_ = tp; }
     const paper::RegimeState* regime_ = nullptr;
 
     bool check_trail_and_stop(double current_price) {
@@ -921,8 +952,8 @@ public:
         const double tp = std::isfinite(pos_.tp_r) ? (pos_.r_dist > 0.0 && pos_.tp_r > 0.0 ? pos_.tp_r * pos_.r_dist : 0.0)
             : (pos_.r_dist > 0.0 && cfg_.tp_r > 0.0 && cfg_.tp_points <= 0.0)
             ? cfg_.tp_r * pos_.r_dist : paper::RegimeState::take_profit_for(cfg_, regime_);
-        if (tp > 0.0) {
-            const double target = is_long ? pos_.entry_price + tp : pos_.entry_price - tp;
+        if (tp > 0.0 || std::isfinite(pos_.tp_abs)) {
+            const double target = std::isfinite(pos_.tp_abs) ? pos_.tp_abs : is_long ? pos_.entry_price + tp : pos_.entry_price - tp;
             if ((is_long && current_price >= target) || (!is_long && current_price <= target)) {
                 LOG("[OM] Take-profit hit (%s): price=%.2f target=%.2f entry=%.2f",
                     is_long ? "LONG" : "SHORT", current_price, target, pos_.entry_price);
@@ -932,15 +963,18 @@ public:
             }
         }
 
-        // BE: immediate — no delay. Fires as soon as MFE passes trail_be_trigger.
-        if (!pos_.be_triggered && pos_.mfe >= cfg_.trail_be_trigger) {
+        // BE: immediate — no delay. Fires as soon as MFE passes trail_be_trigger, or — when be_r > 0 and the
+        // position has a per-trade stop distance — be_r × that distance (2026-11-12, the 10:00 scale-out runner moves
+        // to entry at +1R, the same price at which its twin takes its 1R target; PaperBroker's be_r semantics).
+        const double be_trigger = (cfg_.be_r > 0.0 && pos_.r_dist > 0.0) ? cfg_.be_r * pos_.r_dist : cfg_.trail_be_trigger;
+        if (!pos_.be_triggered && pos_.mfe >= be_trigger) {
             pos_.be_triggered = true;
             double be_sl = is_long
                 ? pos_.entry_price + cfg_.trail_be_offset
                 : pos_.entry_price - cfg_.trail_be_offset;
             LOG("[OM] BE eval: price=%.2f entry=%.2f trigger=%.2f mfe=%.2f "
                 "be_triggered=%d be_sl=%.2f current_sl=%.2f",
-                current_price, pos_.entry_price, cfg_.trail_be_trigger, pos_.mfe,
+                current_price, pos_.entry_price, be_trigger, pos_.mfe,
                 (int)pos_.be_triggered, be_sl, pos_.sl_price);
             if ((is_long && be_sl > pos_.sl_price) ||
                 (!is_long && be_sl < pos_.sl_price)) {
@@ -1376,6 +1410,7 @@ private:
     OrbConfig      cfg_;
     int            entry_units_ = 0;
     double         entry_tp_r_ = std::nan("");
+    double         entry_abs_sl_ = std::nan(""), entry_abs_tp_ = std::nan("");
     RiskManager&   risk_;
     LatencyLogger& lat_;
     OrderSendCallback   order_cb_;
@@ -1402,6 +1437,20 @@ private:
     std::unordered_map<std::string, int> processed_fill_qty_;
     // basket -> {cumulative qty seen, notional} for VWAP across partial fills
     std::unordered_map<std::string, std::pair<int, double>> fill_acc_;
+    // 2026-11-10 (multi-leg design review, problem 5): unwinds of a stray fill (EOD-cancel race, stale stop, cancelled stop)
+    // used to send cfg_.qty whatever filled — wrong with conviction sizing or partial fills. Unwind exactly the newly filled
+    // quantity of that basket (fills arrive cumulative): the increment since the last unwind for it, capped at the largest
+    // size this book can hold. Anything left over is the net reconciler's job, as before.
+    std::unordered_map<std::string, int> unwound_qty_;
+    int unwind_qty_for(const std::string& basket_id, int cum_fill_qty) {
+        const int cap = std::max({cfg_.qty, cfg_.qty_max, pos_.qty, 1});
+        if (cum_fill_qty <= 0) return std::min(cfg_.qty > 0 ? cfg_.qty : 1, cap);
+        int& done = unwound_qty_[basket_id];
+        int inc = std::min(cum_fill_qty, cap) - done;
+        if (inc <= 0) return 0;   // a repeated notification for a fill already unwound
+        done += inc;
+        return inc;
+    }
     // trade each cancelled stop/exit belonged to (on_cancel_failed must not re-adopt a
     // stop from an earlier trade), and entry/exit cancels still waiting for a server id
     uint64_t trade_seq_ = 0;

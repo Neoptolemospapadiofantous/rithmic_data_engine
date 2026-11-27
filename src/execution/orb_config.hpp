@@ -102,6 +102,11 @@ struct OrbConfig {
 
     // ── Risk rules (Legends 50K Master) ───────────────────────────
     double trailing_drawdown_cap = 2500.0; // max $ drawdown from equity peak
+    // drawdown_floor_lock (2026-11-06, funded accounts): the balance at which the prop firm's trailing floor STOPS trailing
+    // (Lucid Pro / Flex funded: $50,100 once the account is past its $52,100 buffer). 0 = off: the floor trails forever
+    // (peak − trailing_drawdown_cap), as before. With a lock the floor is min(peak − cap, lock) — without it the executor's
+    // own guards halt a funded account right after a payout (balance drops, the peak stays).
+    double drawdown_floor_lock = 0.0;
     double consistency_cap_pct   = 0.30;   // no single day > 30% of total profit
     double daily_loss_limit      = -1000.0; // halt if daily_pnl <= this value
     // Broker room guard (risk_manager can_trade): refuse an entry whose full stop the room to the prop firm's trailing
@@ -407,6 +412,7 @@ struct OrbConfig {
         c.qty                  = json_int(text,  "qty",                  c.qty);
 
         c.trailing_drawdown_cap = json_dbl(text, "trailing_drawdown_cap", c.trailing_drawdown_cap);
+        c.drawdown_floor_lock   = json_dbl(text, "drawdown_floor_lock",   c.drawdown_floor_lock);
         c.consistency_cap_pct   = json_dbl(text, "consistency_cap_pct",   c.consistency_cap_pct);
         c.daily_loss_limit      = json_dbl(text, "daily_loss_limit",      c.daily_loss_limit);
         c.daily_profit_cap      = json_dbl(text, "daily_profit_cap",      c.daily_profit_cap);

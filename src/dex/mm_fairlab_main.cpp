@@ -26,9 +26,19 @@
 //
 //   mm_fairlab --root DIR --coins AAVE,BNB,… [--from 2026-10-26T00:00] [--to 2026-10-26T23:00] [--split 2026-10-26T12:00]
 //              [--binance DIR] [--binance-delay-ms 100] [--out report.json]
+//
+// WALK mode (2026-11-03, research/preregistered/2026-11-03_mm_fair_refit.md): multi-day walk-forward on mm_lab's OWN causal
+// frame (compute_frame, mm_lab's loaders, Binance history + 135 ms else the live archive), so a fitted coefficient is exactly
+// what mm_lab's "linear" fair type computes. Unavailable feature values count as 0 (the linear fair's rule). Samples on the
+// 250 ms grid (last Lighter event ≤ g; dropped when the last book is > 5 s old). Every model is a ridge fitted from per
+// coin-day sufficient statistics (Σ z zᵀ, Σ z y, Σ y²), so folds and subsets cost nothing. Refuses any day at or after the
+// venue's frozen holdout boundary (data/mm_lab/holdout_boundaries.json, read from the current directory) and excluded days.
+//   mm_fairlab walk --coins A,B,… --days 2026-10-26,2026-10-27,… [--threads 3] [--out report.json] [--fit FIT_DAYS --fit-out f.json]
+//     --fit d1,d2 writes the pooled coefficients (raw units, bps of mid per unit of feature) fitted on those days.
 
 #include "dex/hl_events.hpp"
 #include "dex/hl_mm.hpp"
+#include "dex/mm_lab.hpp"       // walk mode: mm_lab's own loaders + causal frame (so a coefficient means what mm_lab computes)
 
 #include <nlohmann/json.hpp>
 
@@ -254,7 +264,208 @@ static json finish(Score& s) {
             {"top10_realised_bps", ry / top}, {"top10_hit", hit / top}};
 }
 
+// ── walk mode ───────────────────────────────────────────────────────────────────────────────────────────────────
+namespace walk {
+static const std::vector<std::string> kWF = {"bn_basis_bps", "hl_basis_bps", "ext_basis_bps", "bn_lead_bps@500", "bn_lead_bps@1000",
+                                             "cross_venue_lead_bps@500", "cross_venue_lead_bps@1000", "ext_lead_bps@500",
+                                             "ext_lead_bps@1000", "book_imbalance", "book_imbalance5", "trade_flow_imbalance@1000",
+                                             "trade_flow_imbalance@5000", "mid_move_bps@1000"};
+constexpr size_t K = 15;    // intercept + 14 features
+struct Block {               // sufficient statistics of one coin-day
+    std::string coin, day;
+    double n = 0;
+    std::array<std::array<double, K>, K> S{};      // Σ z zᵀ
+    std::array<std::array<double, K>, 2> b{};      // Σ z y_h
+    std::array<double, 2> yy{};                     // Σ y_h²
+    std::array<double, K> avail{};                  // samples where feature j was available (info)
+};
+static Block build_block(const mmlab::Env& env, const mmlab::Venue& V, const hl::DayFile& f) {
+    Block B; B.coin = f.coin; B.day = f.day;
+    const int64_t ds = mmlab::day_start_ms(f.day), de = ds + 86'400'000;
+    mmlab::DayData d;
+    { auto ev = hl::load_day(f); d = mmlab::compact(ev, 20, ds, de); }
+    d.coin = f.coin; d.day = f.day;
+    if (d.ev.empty()) return B;
+    auto ref = [&](const fs::path& p) { std::vector<mmlab::HlMid> m; std::error_code ec; if (fs::exists(p, ec)) m = mmlab::hl_mids_from(hl::load_archive(p)); return m; };
+    const auto hm = ref(env.root / "hyperliquid" / f.coin / (f.day + ".jsonl.zst"));
+    const auto xm = ref(env.root / "extended" / f.coin / (f.day + ".jsonl.zst"));
+    const auto bm = mmlab::binance_mids(env, f.coin, f.day, V.bn);
+    const std::set<std::string> want(kWF.begin(), kWF.end());
+    const hl::Params p;      // only the *_ticks features read it; none is used here
+    const mmlab::Frame F = mmlab::compute_frame(d, hm.empty() ? nullptr : &hm, want, p, xm.empty() ? nullptr : &xm, bm.empty() ? nullptr : &bm);
+    std::array<int, K - 1> col{};
+    for (size_t j = 0; j < kWF.size(); ++j) col[j] = F.col(kWF[j]);
+    std::vector<std::pair<int64_t, double>> mids;          // book timeline (t, mid), sorted by t
+    for (const auto& e : d.ev) if (e.is_book) { hl::Book b; mmlab::book_of(d, e, b); mids.push_back({e.t, b.mid()}); }
+    std::stable_sort(mids.begin(), mids.end(), [](auto& a, auto& b) { return a.first < b.first; });
+    auto last_book = [&](int64_t t) -> const std::pair<int64_t, double>* {
+        auto it = std::upper_bound(mids.begin(), mids.end(), t, [](int64_t v, const auto& m) { return v < m.first; });
+        return it == mids.begin() ? nullptr : &*std::prev(it);
+    };
+    const int64_t end_t = d.ev.back().t;
+    size_t i = 0;
+    for (int64_t g = (d.t0 / kGridMs + 1) * kGridMs; g + kH[1] <= end_t; g += kGridMs) {
+        while (i + 1 < d.ev.size() && d.ev[i + 1].t <= g) ++i;
+        if (d.ev[i].t > g) continue;
+        const auto* b0 = last_book(g);
+        if (!b0 || g - b0->first > kStaleMs) continue;
+        std::array<double, 2> y{};
+        bool ok = true;
+        for (int h = 0; h < 2; ++h) { const auto* b1 = last_book(g + kH[h]); if (!b1) { ok = false; break; } y[h] = (b1->second - b0->second) / b0->second * 1e4; }
+        if (!ok) continue;
+        std::array<double, K> z{}; z[0] = 1;
+        for (size_t j = 0; j + 1 < K; ++j) { const double x = col[j] >= 0 ? F.cols[col[j]][i] : NaN; if (std::isfinite(x)) { z[j + 1] = x; B.avail[j + 1] += 1; } }
+        B.n += 1;
+        for (size_t a = 0; a < K; ++a) { for (size_t c = 0; c < K; ++c) B.S[a][c] += z[a] * z[c]; for (int h = 0; h < 2; ++h) B.b[h][a] += z[a] * y[h]; }
+        for (int h = 0; h < 2; ++h) B.yy[h] += y[h] * y[h];
+    }
+    return B;
+}
+// ridge on a feature subset (indices into z, 0 = intercept always included); λ on standardised slopes, intercept free
+static std::vector<double> fit(const std::vector<const Block*>& bl, const std::vector<size_t>& sub, int h, double lam = 0.01) {
+    const size_t k = sub.size();
+    std::vector<std::vector<double>> A(k, std::vector<double>(k + 1, 0));
+    double n = 0;
+    for (const auto* B : bl) {
+        n += B->n;
+        for (size_t a = 0; a < k; ++a) { for (size_t c = 0; c < k; ++c) A[a][c] += B->S[sub[a]][sub[c]]; A[a][k] += B->b[h][sub[a]]; }
+    }
+    if (n < 100) return std::vector<double>(k, 0);
+    for (size_t a = 1; a < k; ++a) {                     // + λ n var_j   (var from the same statistics)
+        const double mu = A[0][a] / n, var = std::max(0.0, A[a][a] / n - mu * mu);
+        A[a][a] += lam * n * (var > 0 ? var : 1);
+    }
+    for (size_t c = 0; c < k; ++c) {
+        size_t p = c; for (size_t r = c + 1; r < k; ++r) if (std::abs(A[r][c]) > std::abs(A[p][c])) p = r;
+        std::swap(A[c], A[p]);
+        if (std::abs(A[c][c]) < 1e-12) continue;
+        for (size_t r = 0; r < k; ++r) if (r != c) { const double fct = A[r][c] / A[c][c]; for (size_t j = c; j <= k; ++j) A[r][j] -= fct * A[c][j]; }
+    }
+    std::vector<double> w(k, 0); for (size_t c = 0; c < k; ++c) w[c] = std::abs(A[c][c]) > 1e-12 ? A[c][k] / A[c][c] : 0;
+    return w;
+}
+struct Sc { double sse = 0, yy = 0, pyy = 0, pp = 0, n = 0; };
+static Sc score(const Block& B, const std::vector<size_t>& sub, const std::vector<double>& w, int h) {
+    Sc s; s.n = B.n; s.yy = B.yy[h];
+    double wb = 0, wSw = 0;
+    for (size_t a = 0; a < sub.size(); ++a) { wb += w[a] * B.b[h][sub[a]]; for (size_t c = 0; c < sub.size(); ++c) wSw += w[a] * w[c] * B.S[sub[a]][sub[c]]; }
+    s.sse = B.yy[h] - 2 * wb + wSw; s.pyy = wb; s.pp = wSw;
+    return s;
+}
+static double r2(const Sc& s) { return s.yy > 0 ? 100 * (1 - s.sse / s.yy) : NaN; }
+
+static int main_walk(int argc, char** argv) {
+    std::vector<std::string> coins, days, fit_days;
+    int threads = 3; fs::path out, fit_out;
+    for (int i = 2; i < argc; ++i) {
+        const std::string a = argv[i];
+        auto val = [&]() -> std::string { if (i + 1 >= argc) { std::fprintf(stderr, "missing value for %s\n", a.c_str()); std::exit(2); } return argv[++i]; };
+        auto list = [&](std::vector<std::string>& v) { std::stringstream ss(val()); for (std::string c; std::getline(ss, c, ',');) if (!c.empty()) v.push_back(c); };
+        if (a == "--coins") list(coins);
+        else if (a == "--days") list(days);
+        else if (a == "--fit") list(fit_days);
+        else if (a == "--fit-out") fit_out = val();
+        else if (a == "--threads") threads = std::max(1, std::atoi(val().c_str()));
+        else if (a == "--out") out = val();
+        else { std::fprintf(stderr, "unknown argument %s\n", a.c_str()); return 2; }
+    }
+    if (coins.empty() || days.size() < 2) { std::fprintf(stderr, "usage: mm_fairlab walk --coins A,B,… --days D1,D2,… [--threads N] [--out F] [--fit D,… --fit-out F]\n"); return 2; }
+    std::sort(days.begin(), days.end());
+    mmlab::Env env;
+    try { env.excluded_days = mmlab::load_excluded_days("data/mm_lab/excluded_days.json"); } catch (const std::exception& e) { std::fprintf(stderr, "%s\n", e.what()); return 2; }
+    const auto V = mmlab::venue_of("lighter", env);
+    const json bnd = mmlab::read_boundaries("data/mm_lab/holdout_boundaries.json");
+    if (!bnd.contains("lighter") || !bnd["lighter"].contains("boundary_ms")) { std::fprintf(stderr, "walk: no frozen lighter boundary in data/mm_lab/holdout_boundaries.json (run from the repo root) — refused\n"); return 2; }
+    const int64_t boundary = bnd["lighter"]["boundary_ms"].get<int64_t>();
+    for (const auto& d : days)
+        if (mmlab::day_start_ms(d) + 86'400'000 > boundary || env.excluded("lighter", d)) { std::fprintf(stderr, "walk: day %s is in lighter's holdout (boundary %s) or excluded — refused\n", d.c_str(), mmlab::iso_ms(boundary).c_str()); return 2; }
+    for (const auto& d : fit_days) if (std::find(days.begin(), days.end(), d) == days.end()) { std::fprintf(stderr, "walk: --fit day %s not in --days\n", d.c_str()); return 2; }
+    std::set<std::string> cs(coins.begin(), coins.end()), ds(days.begin(), days.end());
+    std::vector<hl::DayFile> items;
+    for (const auto& f : mmlab::venue_days(*V)) if (cs.count(f.coin) && ds.count(f.day)) items.push_back(f);
+    std::vector<Block> blocks(items.size());
+    std::atomic<size_t> next{0}; std::mutex mu;
+    auto worker = [&]() {
+        for (size_t k; (k = next++) < items.size();) {
+            blocks[k] = build_block(env, *V, items[k]);
+            std::lock_guard lk(mu);
+            std::fprintf(stderr, "%s %s: %.0f samples; avail bn %.0f%% hl %.0f%% ext %.0f%%\n", items[k].coin.c_str(), items[k].day.c_str(), blocks[k].n,
+                         blocks[k].n ? 100 * blocks[k].avail[1] / blocks[k].n : 0, blocks[k].n ? 100 * blocks[k].avail[2] / blocks[k].n : 0, blocks[k].n ? 100 * blocks[k].avail[3] / blocks[k].n : 0);
+        }
+    };
+    { std::vector<std::thread> th; for (int t = 0; t < threads; ++t) th.emplace_back(worker); for (auto& t : th) t.join(); }
+    auto sel = [&](const std::set<std::string>& dd, const std::string& coin = "") {
+        std::vector<const Block*> v; for (const auto& B : blocks) if (B.n > 0 && dd.count(B.day) && (coin.empty() || B.coin == coin)) v.push_back(&B); return v;
+    };
+    std::vector<size_t> all(K); std::iota(all.begin(), all.end(), 0);
+    std::map<std::string, std::vector<size_t>> models = {{"pool_all", all}, {"pool_basis", {0, 1, 2, 3}}, {"pool_bn", {0, 1}}};
+    for (size_t j = 0; j < kWF.size(); ++j) models["one:" + kWF[j]] = {0, j + 1};
+    std::set<std::string> coin_set; for (const auto& B : blocks) if (B.n > 0) coin_set.insert(B.coin);
+    struct Fold { std::string name; std::set<std::string> fit, test; };
+    std::vector<Fold> folds;
+    for (size_t t = 1; t < days.size(); ++t) folds.push_back({"F" + std::to_string(t) + " " + days.front().substr(5) + (t > 1 ? "…" + days[t - 1].substr(5) : "") + " → " + days[t].substr(5), std::set<std::string>(days.begin(), days.begin() + t), {days[t]}});
+    for (size_t t = 2; t < days.size(); ++t) folds.push_back({"F" + std::to_string(t) + "' " + days[t - 1].substr(5) + " → " + days[t].substr(5), {days[t - 1]}, {days[t]}});
+    json rep = json::object();
+    std::printf("# mm_fairlab walk — fair-price models on mm_lab's causal frame, Lighter, walk-forward by day\n\n");
+    std::printf("days %s → %s, %zu coins with data, 250 ms grid, unavailable features = 0, ridge λ 0.01 (pre-registered: research/preregistered/2026-11-03_mm_fair_refit.md)\n\n",
+                days.front().c_str(), days.back().c_str(), coin_set.size());
+    for (int h : {1, 0}) {
+        const char* hn = h ? "10s" : "1s";
+        std::printf("## out-of-sample R² %%, %s target, pooled over coins (coins with R² > 0 in brackets)\n\n| model |", hn);
+        for (const auto& F : folds) std::printf(" %s |", F.name.c_str());
+        std::printf("\n|---|"); for (size_t q = 0; q < folds.size(); ++q) std::printf("---|"); std::printf("\n");
+        std::vector<std::string> order = {"pool_all", "pool_basis", "pool_bn", "coin_all"};
+        for (size_t j = 0; j < kWF.size(); ++j) order.push_back("one:" + kWF[j]);
+        for (const auto& m : order) {
+            std::printf("| %s |", m.c_str());
+            for (const auto& F : folds) {
+                Sc tot; int pos = 0, nc = 0; json pc = json::object();
+                for (const auto& c : coin_set) {
+                    const auto te = sel(F.test, c);
+                    if (te.empty()) continue;
+                    const auto& sub = m == "coin_all" ? all : models[m];
+                    const auto w = fit(m == "coin_all" ? sel(F.fit, c) : sel(F.fit), sub, h);
+                    Sc cc; for (const auto* B : te) { const Sc s = score(*B, sub, w, h); cc.sse += s.sse; cc.yy += s.yy; cc.n += s.n; }
+                    tot.sse += cc.sse; tot.yy += cc.yy; tot.n += cc.n; ++nc; pos += r2(cc) > 0; pc[c] = r2(cc);
+                }
+                rep[hn][m][F.name] = {{"r2_pct", r2(tot)}, {"coins_pos", pos}, {"coins", nc}, {"n", tot.n}, {"per_coin", pc}};
+                std::printf(" %.3f (%d/%d) |", r2(tot), pos, nc);
+            }
+            std::printf("\n");
+        }
+        std::printf("\n");
+    }
+    // coefficients of the pooled models per expanding fit (stability), 10 s target
+    std::printf("## pool_all coefficients (10 s target, bps of mid per unit), by fit window\n\n| fit days | intercept |");
+    for (const auto& f : kWF) std::printf(" %s |", f.c_str());
+    std::printf("\n|---|---|"); for (size_t j = 0; j < kWF.size(); ++j) std::printf("---|"); std::printf("\n");
+    for (size_t t = 1; t <= days.size(); ++t) {
+        const auto w = fit(sel(std::set<std::string>(days.begin(), days.begin() + t)), all, 1);
+        std::printf("| %s…%s | %.4f |", days.front().substr(5).c_str(), days[t - 1].substr(5).c_str(), w[0]);
+        for (size_t j = 1; j < K; ++j) std::printf(" %.4f |", w[j]);
+        std::printf("\n");
+    }
+    std::printf("\n");
+    if (!fit_days.empty()) {
+        json fj = json::object();
+        const std::set<std::string> fd(fit_days.begin(), fit_days.end());
+        for (const auto& [m, sub] : models) {
+            if (m.rfind("one:", 0) == 0) continue;
+            const auto w = fit(sel(fd), sub, 1);
+            json bps = json::object(); for (size_t a = 1; a < sub.size(); ++a) bps[kWF[sub[a] - 1]] = w[a];
+            fj[m] = {{"intercept", w[0]}, {"bps", bps}};
+        }
+        fj["fit_days"] = fit_days; fj["target"] = "lighter mid 10 s ahead − mid now, bps";
+        if (!fit_out.empty()) std::ofstream(fit_out) << fj.dump(1) << "\n";
+        std::printf("## fit on %s (10 s target)\n\n```json\n%s\n```\n", [&] { std::string s; for (auto& d : fit_days) s += d + " "; return s; }().c_str(), fj.dump(1).c_str());
+    }
+    if (!out.empty()) std::ofstream(out) << rep.dump(1) << "\n";
+    return 0;
+}
+}  // namespace walk
+
 int main(int argc, char** argv) {
+    if (argc > 1 && std::string(argv[1]) == "walk") return walk::main_walk(argc, argv);
     fs::path root = "/media/theone/381C48C51C48803C/rithmic_dex", bn_dir = "data/history/binance", out;
     std::vector<std::string> coins;
     std::string from = "2026-10-26T00:00", to = "2026-10-26T23:00", split = "2026-10-26T12:00";

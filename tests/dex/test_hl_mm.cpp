@@ -214,6 +214,25 @@ TEST(small_width_quotes_inside_a_wide_spread_first_in_queue) {
     ASSERT_EQ(s.running().fills, int64_t{1});
 }
 
+TEST(max_improve_caps_how_far_a_quote_beats_the_best_price) {
+    Params p = params();                                    // half width 0.5: inside a wide book the quote sits by the mid
+    p.max_improve_ticks = 0;                                // join: never better than the best bid / ask
+    Simulator j(p);
+    j.on_book(wide(1000, 100, 5, 104, 5));
+    ASSERT_NEAR(j.quote_px(true), 100.0, 1e-9);
+    ASSERT_NEAR(j.quote_px(false), 104.0, 1e-9);
+    p.max_improve_ticks = 1;                                // one tick better than the best
+    Simulator k(p);
+    k.on_book(wide(1000, 100, 5, 104, 5));
+    ASSERT_NEAR(k.quote_px(true), 101.0, 1e-9);
+    ASSERT_NEAR(k.quote_px(false), 103.0, 1e-9);
+    p.max_improve_ticks = 0; p.half_width_ticks = 2.5;      // a quote already behind the best is not moved up
+    Simulator w(p);
+    w.on_book(book(1000, 100, 5, 101, 5));
+    ASSERT_NEAR(w.quote_px(true), 98.0, 1e-9);
+    ASSERT_NEAR(w.quote_px(false), 103.0, 1e-9);
+}
+
 TEST(wider_width_quotes_behind_the_best_price) {
     Params p = params(); p.half_width_ticks = 2.5;
     Simulator s(p);
@@ -320,6 +339,20 @@ TEST(pause_after_a_jump_pulls_both_quotes) {
     ASSERT_NEAR(s.quote_px(false), 0.0, 1e-12);
     s.on_book(book(2200, 103, 5, 104, 5));                 // pause over
     ASSERT_NEAR(s.quote_px(true), 103.0, 1e-9);
+}
+
+// 2026-11-04: the pause in bps of the mid (one setting means the same move on every market), overriding the ticks.
+TEST(pause_in_bps_overrides_ticks) {
+    Params p = params(); p.pause_move_ticks = 1; p.pause_move_bps = 150; p.pause_ms = 1000;   // mid ~100: 1 tick ≈ 100 bps
+    Simulator s(p);
+    s.on_book(book(1000, 100, 5, 101, 5));
+    s.on_book(book(1100, 101, 5, 102, 5));                 // +1 tick ≈ 99 bps: under 150, no pause (ticks alone would pause)
+    ASSERT_EQ(s.reason(true), Quoting);
+    s.on_book(book(1200, 103, 5, 104, 5));                 // +2 ticks ≈ 196 bps: paused
+    ASSERT_EQ(s.reason(true), JumpPause);
+    ASSERT_EQ(std::string(s.block_reason(true, 0, 1200, false)), std::string("jump_pause"));
+    s.on_book(book(2300, 103, 5, 104, 5));
+    ASSERT_EQ(std::string(s.block_reason(true, 0, 2300, false)), std::string(""));
 }
 
 TEST(requote_hysteresis_keeps_queue_place) {
@@ -848,8 +881,76 @@ TEST(quota_modify_without_credit_becomes_a_free_cancel) {
     ASSERT_EQ(s.running().quotes_placed, int64_t{2});
 }
 
+// ── 2026-11-05: live replica (mm_paper --live-replica) ──────────────────────────────────────────────────────────
+TEST(live_exits_close_through_the_gates_and_size_to_the_position) {
+    Params p = params(); p.min_spread_ticks = 5; p.order_usd = 100;
+    for (const bool live : {false, true}) {
+        p.live_exits = live;
+        Simulator s(p);
+        s.on_book(book(1000, 100, 5, 106, 5));            // spread 6 ticks: both sides quote, inside the spread
+        const double ask0 = s.quote_px(false);
+        ASSERT(ask0 > 100 && ask0 < 106);
+        s.on_trade(sell(1001, 99.9, 50));                 // bid swept: long
+        ASSERT(s.running().inv > 0);
+        s.on_book(book(2000, 100, 5, 101, 5));            // spread 1 tick < 5: the gate shuts …
+        s.on_book(book(2001, 100, 5, 101, 5));            // … (a cancel lands on the next event)
+        ASSERT(s.quote_px(true) == 0);                    // no new inventory either way
+        if (!live) { ASSERT(s.quote_px(false) == 0); ASSERT_EQ(s.reason(false), SpreadNarrow); continue; }
+        ASSERT_NEAR(s.quote_px(false), ask0, 1e-9);       // the exit stays on the book through the spread gate
+        s.on_trade(buy(2100, 120, 50));                   // swept: flat again, exactly (sized to the position)
+        ASSERT_NEAR(s.running().inv, 0.0, 1e-12);
+    }
+}
+
+TEST(live_exit_moves_only_when_behind_and_rested) {
+    Params p = params(); p.live_exits = true; p.exit_min_rest_ms = 10'000; p.requote_ticks = 0;
+    Simulator s(p);
+    s.on_book(book(1000, 100, 5, 106, 5));                // ask placed inside the spread (t=1000)
+    const double ask0 = s.quote_px(false);
+    s.on_trade(sell(1001, 99.9, 50));                     // long: that ask is now the exit
+    ASSERT(s.running().inv > 0);
+    s.on_book(book(1100, 104, 5, 110, 5));                // target above the exit: AHEAD of it — never pulled
+    s.on_book(book(1101, 104, 5, 110, 5));
+    ASSERT_NEAR(s.quote_px(false), ask0, 1e-9);
+    s.on_book(book(2000, 95, 5, 101, 5));                 // target below: behind, but rested only 1 s
+    s.on_book(book(2001, 95, 5, 101, 5));
+    ASSERT_NEAR(s.quote_px(false), ask0, 1e-9);
+    s.on_book(book(11'500, 95, 5, 101, 5));               // rested 10.5 s: cancelled …
+    s.on_book(book(11'501, 95, 5, 101, 5));               // … and re-placed at the target
+    ASSERT(s.quote_px(false) > 0 && s.quote_px(false) < ask0);
+}
+
+TEST(quota_free_only_spaces_creates_and_reserves_deadman_rearms) {
+    VolumeQuota q; q.free_only = true; q.credit = 5; q.free_every_ms = 16'000; q.rearm_every_ms = 100'000;
+    ASSERT(q.take(1000));                                 // free slot (re-arm due at 101 000)
+    ASSERT(!q.take(2000));                                // inside the gap: credits are never spent
+    ASSERT_EQ(q.paid, int64_t{0});
+    ASSERT(q.take(17'000));
+    ASSERT(!q.take(90'000));                              // slot free, but a re-arm is due within one gap
+    ASSERT(!q.take(101'000));                             // the re-arm takes this slot
+    ASSERT_EQ(q.rearms, int64_t{1});
+    ASSERT(q.take(117'000));
+    q.earn(1000);
+    ASSERT_NEAR(q.credit, 5.0, 1e-12);                    // free_only never earns
+}
+
+TEST(funding_goes_to_cash_and_the_result) {
+    Simulator s(params());
+    s.on_book(book(1000, 100, 5, 101, 5));
+    const double eq = s.equity();
+    s.apply_funding(-0.25);
+    ASSERT_NEAR(s.equity(), eq - 0.25, 1e-12);
+    ASSERT_NEAR(s.running().funding, -0.25, 1e-12);
+    ASSERT_NEAR(s.new_day().funding, -0.25, 1e-12);       // reported with the day …
+    ASSERT_NEAR(s.running().funding, 0.0, 1e-12);         // … and reset for the next
+}
+
 int main() {
     RUN(parse_book_and_trades);
+    RUN(live_exits_close_through_the_gates_and_size_to_the_position);
+    RUN(live_exit_moves_only_when_behind_and_rested);
+    RUN(quota_free_only_spaces_creates_and_reserves_deadman_rearms);
+    RUN(funding_goes_to_cash_and_the_result);
     RUN(back_of_queue_fills_only_after_queue_ahead);
     RUN(trade_through_fills_regardless_of_queue);
     RUN(latency_order_not_live_until_it_arrives);
@@ -862,6 +963,7 @@ int main() {
     RUN(tick_and_microprice);
     RUN(default_width_joins_a_one_tick_market);
     RUN(small_width_quotes_inside_a_wide_spread_first_in_queue);
+    RUN(max_improve_caps_how_far_a_quote_beats_the_best_price);
     RUN(wider_width_quotes_behind_the_best_price);
     RUN(skew_leans_quotes_against_inventory);
     RUN(microprice_fair_value_shifts_both_quotes);
@@ -871,6 +973,7 @@ int main() {
     RUN(spread_filter_quotes_only_wide_markets);
     RUN(imbalance_pulls_the_side_about_to_be_run_over);
     RUN(pause_after_a_jump_pulls_both_quotes);
+    RUN(pause_in_bps_overrides_ticks);
     RUN(requote_hysteresis_keeps_queue_place);
     RUN(hyperliquid_tick_rule_keeps_distances_in_hl_ticks_on_a_finer_grid);
     RUN(hl_tick_rule_matches_hyperliquid_including_the_decimals_cap);

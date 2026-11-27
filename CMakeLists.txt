@@ -73,6 +73,11 @@ add_executable(test_risk_manager tests/execution/test_risk_manager.cpp)
 target_include_directories(test_risk_manager PRIVATE src/execution src/)
 target_compile_features(test_risk_manager PRIVATE cxx_std_20)
 
+# pg feed first-connect retry + never-fresh stale, VIX staleness, own day guard (2026-11-04) — header-only, DB-free.
+add_executable(test_executor_guards tests/execution/test_executor_guards.cpp)
+target_include_directories(test_executor_guards PRIVATE src/execution src/)
+target_compile_features(test_executor_guards PRIVATE cxx_std_20)
+
 add_executable(test_orb_strategy tests/execution/test_orb_strategy.cpp)
 target_include_directories(test_orb_strategy PRIVATE src/execution src/)
 target_compile_features(test_orb_strategy PRIVATE cxx_std_20)
@@ -124,6 +129,7 @@ enable_testing()
 add_test(NAME db_tests              COMMAND test_db)
 add_test(NAME validator_tests       COMMAND test_validator)
 add_test(NAME risk_manager_tests    COMMAND test_risk_manager)
+add_test(NAME executor_guards_tests COMMAND test_executor_guards)
 add_test(NAME orb_strategy_tests    COMMAND test_orb_strategy)
 add_test(NAME order_manager_tests   COMMAND test_order_manager)
 add_test(NAME lifecycle_tests       COMMAND test_lifecycle)
@@ -261,6 +267,14 @@ target_link_libraries(paper_engine PRIVATE
 )
 target_compile_features(paper_engine PRIVATE cxx_std_20)
 
+# ── Tick-bar flag forward paper test (2026-11-08) ──────────────────
+# research/preregistered/2026-11-08_flag_tick_grid.md: the tick/time-bar flag ladder on the collector's Postgres ticks.
+# Paper only (no Rithmic, no orders); engine shared with research/programs/flag_tick_grid.cpp. Unit: deploy/tick-flag-paper-local.service
+add_executable(tick_flag_paper src/paper/tick_flag_paper.cpp)
+target_include_directories(tick_flag_paper PRIVATE src/ ${PostgreSQL_INCLUDE_DIRS})
+target_link_libraries(tick_flag_paper PRIVATE ${PostgreSQL_LIBRARIES})
+target_compile_features(tick_flag_paper PRIVATE cxx_std_20)
+
 add_executable(test_paper_broker
     tests/paper/test_paper_broker.cpp
     src/paper/paper_db.cpp
@@ -376,6 +390,12 @@ add_executable(mm_fairlab src/dex/mm_fairlab_main.cpp)
 target_include_directories(mm_fairlab PRIVATE src/)
 target_link_libraries(mm_fairlab PRIVATE ${ZSTD_LIBRARY} ZLIB::ZLIB pthread)
 target_compile_features(mm_fairlab PRIVATE cxx_std_20)
+# mm_flowlab: Lighter counterparty toxicity (taker accounts) + liquidation-burst flow study (research only, in-sample)
+add_executable(mm_flowlab src/dex/mm_flowlab_main.cpp)
+target_include_directories(mm_flowlab PRIVATE src/)
+target_link_libraries(mm_flowlab PRIVATE ${ZSTD_LIBRARY} ZLIB::ZLIB pthread)
+target_compile_features(mm_flowlab PRIVATE cxx_std_20)
+target_compile_definitions(mm_flowlab PRIVATE MM_LAB_REPO="${CMAKE_SOURCE_DIR}")
 
 add_executable(test_mm_lab tests/dex/test_mm_lab.cpp)
 target_include_directories(test_mm_lab PRIVATE src/)

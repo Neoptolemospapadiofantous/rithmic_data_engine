@@ -20,7 +20,14 @@
 //                  (refused: fees, fill model, queue model, latency, ticks — the evaluation owns those)
 //      "size_usd": 25,                           $ per quote; rounded UP to the venue's minimum order; default = frozen $100
 //      "fair": {"type":"own_mid"} | {"type":"hl_anchor","k":0.5} | {"type":"ext_anchor","k":0.5} | {"type":"bn_anchor","k":0.5} |
-//              {"type":"blend","weights":{"mid":1,"micro":0,"hl":1,"ext":1,"bn":1}}
+//              {"type":"blend","weights":{"mid":1,"micro":0,"hl":1,"ext":1,"bn":1}} |
+//              {"type":"linear","bps":{"bn_basis_bps":-0.05,"bn_lead_bps@500":0.1,...},"intercept":0}   (2026-11-03)
+//                  linear = a fitted predictor of the mid: fair = mid × (1 + (intercept + Σ βᵢ·xᵢ) / 1e4), xᵢ from the
+//                  causal FEATURES below (windowed ones as "name@W"; simulator-state features and funding refused), read
+//                  at the decision exactly like a rule's condition; an UNAVAILABLE xᵢ contributes 0 (warm-up, stale
+//                  reference). 1..20 terms, |β| ≤ 100, |intercept| ≤ 50 bps. Sets the fair price itself: drop params.fair.
+//                  Neighbours: every non-zero β (and a non-zero intercept) × 0.75 and × 1.25. Fitted coefficients come
+//                  from mm_fairlab walk (research/preregistered/2026-11-03_mm_fair_refit.md).
 //      "rules": [{"when":[[feature, op, value], ...], "action": "pull_bid"|"pull_ask"|"pull_both"|"skew_ticks"|"widen_ticks",
 //                 "value": <ticks, for skew_ticks / widen_ticks>, "hold_ms": <keep the action this long after the
 //                 condition was last true, default 0>}]
@@ -359,8 +366,10 @@ struct Cond {
 };
 enum class Act { PullBid, PullAsk, PullBoth, Skew, Widen };
 struct Rule { std::vector<Cond> when; Act act = Act::PullBoth; double value = 0; int64_t hold_ms = 0; };
-enum class FairType { OwnMid, HlAnchor, ExtAnchor, BnAnchor, Blend };
-struct FairSpec { FairType type = FairType::OwnMid; double k = 1; double w_mid = 1, w_micro = 0, w_hl = 0, w_ext = 0, w_bn = 0; };
+enum class FairType { OwnMid, HlAnchor, ExtAnchor, BnAnchor, Blend, Linear };
+struct LinTerm { std::string name, feat, key; double beta = 0; };   // name as written in the spec, feature, frame key
+struct FairSpec { FairType type = FairType::OwnMid; double k = 1; double w_mid = 1, w_micro = 0, w_hl = 0, w_ext = 0, w_bn = 0;
+                  std::vector<LinTerm> lin; double lin_c = 0; };
 struct Idea {
     std::string id, venue;
     std::vector<std::string> markets;      // empty = all
@@ -377,16 +386,19 @@ struct Idea {
     std::string hash;                      // of the spec without id / why / notes
     bool needs_hl() const {
         if (fair.type == FairType::HlAnchor || (fair.type == FairType::Blend && fair.w_hl > 0)) return true;
+        for (const auto& t : fair.lin) if (feature(t.feat)->ref == kRefHl) return true;
         for (const auto& r : rules) for (const auto& c : r.when) if (feature(c.feat)->ref == kRefHl) return true;
         return false;
     }
     bool needs_ext() const {
         if (fair.type == FairType::ExtAnchor || (fair.type == FairType::Blend && fair.w_ext > 0)) return true;
+        for (const auto& t : fair.lin) if (feature(t.feat)->ref == kRefExt) return true;
         for (const auto& r : rules) for (const auto& c : r.when) if (feature(c.feat)->ref == kRefExt) return true;
         return false;
     }
     bool needs_bn() const {
         if (fair.type == FairType::BnAnchor || (fair.type == FairType::Blend && fair.w_bn > 0)) return true;
+        for (const auto& t : fair.lin) if (feature(t.feat)->ref == kRefBn) return true;
         for (const auto& r : rules) for (const auto& c : r.when) if (feature(c.feat)->ref == kRefBn) return true;
         return false;
     }
@@ -397,6 +409,7 @@ struct Idea {
         if (fair.type == FairType::HlAnchor || (fair.type == FairType::Blend && fair.w_hl > 0)) k.insert("hl_basis_bps");
         if (fair.type == FairType::ExtAnchor || (fair.type == FairType::Blend && fair.w_ext > 0)) k.insert("ext_basis_bps");
         if (fair.type == FairType::BnAnchor || (fair.type == FairType::Blend && fair.w_bn > 0)) k.insert("bn_basis_bps");
+        for (const auto& t : fair.lin) k.insert(t.key);
         return k;
     }
 };
@@ -496,8 +509,9 @@ inline std::optional<Idea> parse_idea(const json& j, const Env& env, std::string
     if (j.contains("fair")) {
         const auto& f = j["fair"];
         if (!f.is_object()) return fail("fair must be an object");
-        for (auto& [k, _] : f.items()) if (k != "type" && k != "k" && k != "weights") return fail("unknown fair field '" + k + "'");
         const std::string t = f.value("type", "own_mid");
+        for (auto& [k, _] : f.items())
+            if (t == "linear" ? (k != "type" && k != "bps" && k != "intercept") : (k != "type" && k != "k" && k != "weights")) return fail("unknown fair field '" + k + "'");
         if (t == "own_mid") I.fair.type = FairType::OwnMid;
         else if (t == "hl_anchor" || t == "ext_anchor" || t == "bn_anchor") {
             I.fair.type = t == "hl_anchor" ? FairType::HlAnchor : t == "ext_anchor" ? FairType::ExtAnchor : FairType::BnAnchor;
@@ -516,7 +530,43 @@ inline std::optional<Idea> parse_idea(const json& j, const Env& env, std::string
             }
             if (I.fair.w_mid + I.fair.w_micro + I.fair.w_hl + I.fair.w_ext + I.fair.w_bn <= 0) return fail("fair.weights must not all be 0");
             if (I.params.contains("fair")) return fail("fair.type blend sets the fair price itself: drop params.fair");
-        } else return fail("unknown fair.type '" + t + "' (own_mid|hl_anchor|ext_anchor|bn_anchor|blend)");
+        } else if (t == "linear") {
+            I.fair.type = FairType::Linear;
+            if (!f.contains("bps") || !f["bps"].is_object() || f["bps"].empty()) return fail("fair.bps must be a non-empty object {feature: coefficient}");
+            if (f["bps"].size() > 20) return fail("fair.bps: at most 20 terms");
+            std::set<std::string> keys;
+            for (auto& [name, v] : f["bps"].items()) {
+                LinTerm L; L.name = name;
+                const auto at_pos = name.find('@');
+                L.feat = name.substr(0, at_pos);
+                const FeatureDef* fd = feature(L.feat);
+                if (!fd) return fail("fair.bps: unknown feature '" + L.feat + "'");
+                if (L.feat == "funding") return fail("fair.bps: feature 'funding' is unavailable (not recorded in any archive)");
+                if (fd->state) return fail("fair.bps: '" + L.feat + "' is simulator state — not allowed in a fair price");
+                if (fd->ref == kRefHl && !V->cross) return fail("fair.bps: feature '" + L.feat + "' needs Hyperliquid's live archive — unavailable on " + I.venue);
+                if (fd->ref == kRefExt && !V->ext) return fail("fair.bps: feature '" + L.feat + "' needs Extended's live archive as a second venue — unavailable on " + I.venue);
+                if (fd->ref == kRefBn && !V->bn) return fail("fair.bps: feature '" + L.feat + "' needs the Binance reference — unavailable on " + I.venue);
+                int64_t w = fd->default_window;
+                if (at_pos != std::string::npos) {
+                    if (!fd->default_window) return fail("fair.bps: feature '" + L.feat + "' takes no @window");
+                    const std::string ws = name.substr(at_pos + 1);
+                    if (ws.empty() || !std::all_of(ws.begin(), ws.end(), ::isdigit)) return fail("fair.bps: window must be integer ms in '" + name + "'");
+                    w = std::atoll(ws.c_str());
+                    if (w < 100 || w > 3'600'000) return fail("fair.bps: window must be 100 .. 3600000 ms");
+                }
+                L.key = fd->default_window ? L.feat + "@" + std::to_string(w) : L.feat;
+                if (!keys.insert(L.key).second) return fail("fair.bps: '" + L.key + "' given twice");
+                if (!v.is_number() || !std::isfinite(v.get<double>()) || std::abs(v.get<double>()) > 100) return fail("fair.bps." + name + " must be a number in [−100, 100]");
+                L.beta = v.get<double>();
+                I.fair.lin.push_back(L);
+            }
+            if (f.contains("intercept")) {
+                if (!f["intercept"].is_number() || !std::isfinite(f["intercept"].get<double>()) || std::abs(f["intercept"].get<double>()) > 50)
+                    return fail("fair.intercept must be a number in [−50, 50] bps");
+                I.fair.lin_c = f["intercept"].get<double>();
+            }
+            if (I.params.contains("fair")) return fail("fair.type linear sets the fair price itself: drop params.fair");
+        } else return fail("unknown fair.type '" + t + "' (own_mid|hl_anchor|ext_anchor|bn_anchor|blend|linear)");
     }
     if (j.contains("rules")) {
         if (!j["rules"].is_array()) return fail("rules must be a list");
@@ -671,6 +721,11 @@ inline std::vector<std::pair<std::string, json>> neighbours(const Idea& I, const
                 double sum = 0; for (auto& [_, v] : s["fair"]["weights"].items()) sum += v.get<double>();
                 if (sum > 0) add(std::string("fair.weights.") + w + "=" + num(y), s);
             }
+    if (I.fair.type == FairType::Linear) {
+        for (const auto& L : I.fair.lin)
+            if (L.beta != 0) for (double m : {0.75, 1.25}) { json s = I.spec; s["fair"]["bps"][L.name] = L.beta * m; add("fair.bps." + L.name + "=" + num(L.beta * m), s); }
+        if (I.fair.lin_c != 0) for (double m : {0.75, 1.25}) { json s = I.spec; s["fair"]["intercept"] = I.fair.lin_c * m; add("fair.intercept=" + num(I.fair.lin_c * m), s); }
+    }
     for (size_t ri = 0; ri < I.rules.size(); ++ri) {
         const Rule& R = I.rules[ri];
         const std::string at = "rules[" + std::to_string(ri) + "]";
@@ -933,7 +988,7 @@ inline std::optional<hl::Params> idea_params(const Idea& I, const Venue& V, cons
     if (I.size_usd > 0) p->order_usd = std::max(I.size_usd, V.min_order_usd);
     if (I.place_ms >= 0) { p->place_latency_ms = I.place_ms; p->latency_ms = I.place_ms; }
     if (I.cancel_ms >= 0) p->cancel_latency_ms = I.cancel_ms;
-    if (I.fair.type == FairType::Blend) p->fair = hl::Fair::Mid;
+    if (I.fair.type == FairType::Blend || I.fair.type == FairType::Linear) p->fair = hl::Fair::Mid;
     p->modify = I.modify;
     return p;
 }
@@ -953,6 +1008,7 @@ public:
         basis_col_ = F.col("hl_basis_bps");
         ext_col_ = F.col("ext_basis_bps");
         bn_col_ = F.col("bn_basis_bps");
+        for (const auto& L : I.fair.lin) lin_cols_.push_back(F.col(L.key));
         seg_t0_ = d.t0;
     }
     hl::Simulator& sim() { return sim_; }
@@ -1046,6 +1102,13 @@ private:
             if (I_.fair.w_ext > 0) { const double px = implied(ext_col_); if (std::isfinite(px)) { w += I_.fair.w_ext; num += I_.fair.w_ext * px; } }
             if (I_.fair.w_bn > 0) { const double px = implied(bn_col_); if (std::isfinite(px)) { w += I_.fair.w_bn; num += I_.fair.w_bn * px; } }
             if (w > 0) ov.fair_off = num / w - mid_;
+        } else if (I_.fair.type == FairType::Linear) {      // fair = mid × (1 + (c + Σ β x)/1e4); unavailable x → 0
+            double bps = I_.fair.lin_c;
+            for (size_t k = 0; k < lin_cols_.size(); ++k) {
+                const double x = lin_cols_[k] >= 0 ? F_.cols[lin_cols_[k]][i] : NaN;
+                if (std::isfinite(x)) bps += I_.fair.lin[k].beta * x;
+            }
+            ov.fair_off = mid_ * bps / 1e4;
         }
         return ov;
     }
@@ -1062,6 +1125,7 @@ private:
     std::vector<std::vector<std::pair<int, double>>> conds_;
     std::vector<int64_t> last_true_;
     int basis_col_ = -1, ext_col_ = -1, bn_col_ = -1;
+    std::vector<int> lin_cols_;
     int64_t seg_t0_ = 0;
     int64_t pulled_ = 0, decisions_ = 0;
 };

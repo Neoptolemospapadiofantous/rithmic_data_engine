@@ -164,9 +164,19 @@ struct Rig {
         step(0);
         return true;
     }
+    bool own_in_book = false;   // the public book also shows our own resting orders, as Lighter's does (2026-11-04)
     void push_book() {
         ++book_nonce;
         json m = book_msg(clock.now_ms(), bid, ask, book_nonce, bsz, asz);
+        if (own_in_book)
+            for (const auto& o : ex.resting(kMkt)) {
+                if (o.client_index <= 0) continue;
+                json& side = m["order_book"][o.is_ask ? "asks" : "bids"];
+                bool merged = false;
+                for (auto& l : side)
+                    if (l["price"] == px3(o.price)) { l["size"] = px3(int64_t(std::llround(std::stod(l["size"].get<std::string>()) * 1000)) + o.base - o.filled); merged = true; }
+                if (!merged) side.push_back({{"price", px3(o.price)}, {"size", px3(o.base - o.filled)}});
+            }
         venue.on_public(m);
         pws.push(m.dump());
     }
@@ -1106,6 +1116,86 @@ TEST(mm_live_config_is_strict) {
     ASSERT_THROWS(parse_config(gw_json("live"), Mode::Live, 1'793'000'000), ConfigError);      // no key file, not armed
 }
 
+// 2026-11-04 live TIA: 141 of 332 orders cancelled within 500 ms of placement, mean rest 1.2 s — our own order moved the
+// public book's top (here: a quote inside a wide spread moves the mid), the 1-tick jump pause fired and pulled it again.
+// The quoter now sees the book without our own orders, as the paper engine always has.
+TEST(own_order_in_the_public_book_does_not_trigger_the_jump_pause) {
+    Rig r("ownbook");
+    r.own_in_book = true;
+    r.bid = 134'800; r.ask = 135'300;                                   // wide: our quotes sit inside the spread
+    r.cfg.strategy.pause_move_ticks = 1; r.cfg.strategy.pause_ms = 4'000;
+    r.cfg.quota_free_gap_ms = 16'000;                                   // live: one create per 16 s, so one side lands
+    r.cfg.deadman_rearm_ms = 100'000;                                   // alone and moves the mid by half the spread
+    ASSERT(r.start());
+    r.run(60'000);
+    const int64_t b = r.resting(false), a = r.resting(true);
+    ASSERT(b && a);                                                     // both sides got into the book
+    r.run(20'000);                                                      // same market, our orders in the book throughout
+    ASSERT_EQ(r.resting(false), b);                                     // the same orders still rest
+    ASSERT_EQ(r.resting(true), a);
+    auto st = r.eng->status(r.clock.now_ms());
+    ASSERT(!st["cancel_why"].contains("jump_pause"));
+    ASSERT_EQ(r.journal_count("cancel_why"), 0);
+}
+
+// 2026-11-04 live TIA: long 30.2, the closing sell was placed and cancelled 1 ms after its ack at every quota slot while
+// the price fell. A side that closes the position ignores the protective gates; the opening side keeps them.
+TEST(closing_quote_rests_through_the_protective_gates) {
+    Rig r("closing");
+    r.cfg.strategy.min_spread_ticks = 5;
+    ASSERT(r.start());
+    r.run(2'000);
+    const int64_t bid_coi = r.resting(false);
+    ASSERT(r.ex.hit(bid_coi, 82));                                      // long 0.082
+    r.step(50);
+    r.run(3'000);
+    const int64_t ask_coi = r.resting(true);
+    ASSERT(ask_coi);
+    r.bid = 135'000; r.ask = 135'002;                                   // spread 2 ticks < 5: an opening quote would go
+    r.run(5'000);
+    ASSERT(r.resting(true) != 0);                                       // the exit stays in the book
+    auto st = r.eng->status(r.clock.now_ms());
+    ASSERT_EQ(st["ask_block"].get<std::string>(), std::string(""));
+    ASSERT(!st["cancel_why"].contains("spread_narrow"));
+    ASSERT(st["entry_px"].is_string() || st["entry_px"].is_null());     // status carries the position's numbers
+    ASSERT(st["mid"].is_number());
+    // flat again: the same narrow spread blocks both sides, with the reason in the status
+    ASSERT(r.ex.hit(r.resting(true), 82));
+    r.step(50);
+    r.run(2'000);
+    ASSERT_EQ(r.resting(true), int64_t{0});
+    ASSERT_EQ(r.resting(false), int64_t{0});
+    st = r.eng->status(r.clock.now_ms());
+    ASSERT_EQ(st["bid_block"].get<std::string>(), std::string("spread_narrow"));
+}
+
+TEST(exit_rests_until_it_falls_behind_and_has_rested) {
+    // 11-04 live: the closing bid was re-priced on every 3-tick move after 20 ms - 4 s, so the exit was off the book
+    // most of the time. An exit now moves only when it is BEHIND its target and has rested kExitMinRestMs.
+    Rig r("exit_rest");
+    ASSERT(r.start());
+    r.run(2'000);
+    ASSERT(r.ex.hit(r.resting(false), 82));                             // long 0.082 -> the ask closes it
+    r.step(50);
+    r.run(3'000);
+    const int64_t ask0 = r.resting(true);
+    ASSERT(ask0);
+    r.bid -= 40; r.ask -= 40;                                           // price down: the exit is BEHIND its target
+    r.run(3'000);
+    ASSERT_EQ(r.resting(true), ask0);                                   // kept: it has not rested 10 s yet
+    r.run(Engine::kExitMinRestMs + 20'000);
+    const int64_t ask1 = r.resting(true);
+    ASSERT(ask1 != 0 && ask1 != ask0);                                  // re-priced once it has rested
+    r.bid += 80; r.ask += 80;                                           // price up: the exit is now AHEAD (cheaper)
+    r.run(60'000);
+    ASSERT_EQ(r.resting(true), ask1);                                   // never pulled for that
+    auto mk = r.eng->status(r.clock.now_ms())["markout_bps"];          // the entry fill's 1/10/60 s markouts were taken
+    ASSERT_EQ(mk["n"].get<int64_t>(), int64_t{1});
+    ASSERT(mk["60s"].is_number());
+    auto st = r.eng->status(r.clock.now_ms());
+    ASSERT(st["cancel_why"].contains("requote"));
+}
+
 TEST(mm_live_strategy_overrides_are_bounded_and_reach_the_quoter) {
     // no "strategy" block = exactly the frozen setting
     auto mc = build_mm_live_config(parse_config(gw_json("offline"), Mode::Offline, 1'793'000'000));
@@ -1120,6 +1210,12 @@ TEST(mm_live_strategy_overrides_are_bounded_and_reach_the_quoter) {
     ASSERT_EQ(p.pause_move_ticks, 1.0); ASSERT_EQ(p.pause_ms, int64_t{4000}); ASSERT_EQ(p.min_spread_ticks, 5.0);
     ASSERT_EQ(p.half_width_ticks, f.half_width_ticks);              // untouched knobs stay frozen
     ASSERT_EQ(p.order_usd, f.order_usd);                            // size is not a strategy knob
+    j["engine"]["strategy"] = {{"pause_move_bps", 1.5}};                // 2026-11-04: the pause in bps
+    mc = build_mm_live_config(parse_config(j, Mode::Offline, 1'793'000'000));
+    p = f; mc.engine.strategy.apply(p);
+    ASSERT_EQ(p.pause_move_bps, 1.5);
+    j["engine"]["strategy"] = {{"pause_move_bps", 500}};
+    ASSERT_THROWS(build_mm_live_config(parse_config(j, Mode::Offline, 1'793'000'000)), ConfigError);
     // unknown keys, wrong types and out-of-range values are refused — never silently ignored
     for (const auto& bad : {nlohmann::json{{"order_usd", 100}}, nlohmann::json{{"max_inv_units", 5}}, nlohmann::json{{"pause_ms", 120000}},
                             nlohmann::json{{"half_width_ticks", 0.1}}, nlohmann::json{{"imb_pull", 2}}, nlohmann::json{{"pause_ms", "4s"}},
@@ -1817,6 +1913,21 @@ TEST(rate_window_is_persisted_for_a_restart) {
     ASSERT(r.eng->sends() <= 30);                            // the sendTx budget (default 30/min)
 }
 
+// 2026-11-04: a restart inside the minute found the previous run's requests in rate_window.json, refused orderBookDetails
+// on "rate budget" and exited; systemd retried every 30 s. Start now waits for a free slot.
+TEST(start_waits_for_a_full_rate_window_instead_of_refusing) {
+    Rig r("rate_full");
+    fs::create_directories(r.cfg.state_dir);
+    std::vector<int64_t> ts(54, r.clock.now_ms() - 1'000);
+    { std::ofstream f(r.cfg.state_dir + "/rate_window.json"); f << json{{"all", ts}, {"send", std::vector<int64_t>{}}, {"blocked_until", 0}}.dump(); }
+    const int64_t t0 = r.clock.now_ms();
+    ASSERT(r.start());
+    ASSERT(r.clock.now_ms() - t0 >= 55'000);                 // it waited for the window instead of refusing
+    bool waited = false;
+    for (const auto& l : r.logs) if (l.find("rate window full") != std::string::npos) waited = true;
+    ASSERT(waited);
+}
+
 TEST(gross_cap_is_worst_case_exposure_so_a_closing_order_is_allowed) {
     Rig r("close_at_12");
     r.cfg.risk.max_gross_micro = 12 * kMicro;               // the pilot default
@@ -1914,6 +2025,7 @@ int main(int, char** argv) {
     RUN(deadman_is_rearmed_every_20s_with_the_5_minute_window);
     RUN(deadman_cancels_everything_when_the_process_stops);
     RUN(REVIEW_deadman_schedule_rejected_but_abort_ok);
+    RUN(start_waits_for_a_full_rate_window_instead_of_refusing);
     RUN(gross_cap_is_worst_case_exposure_so_a_closing_order_is_allowed);
     RUN(cancel_all_rule_error_that_does_not_consume_the_nonce_resyncs_without_a_sticky_halt);
     RUN(startup_leaves_a_scheduled_cancel_all_when_orders_will_not_go);
@@ -1949,6 +2061,9 @@ int main(int, char** argv) {
     RUN(bn_pull_config_is_bounded_and_both_knobs_go_together);
     RUN(binance_drop_pulls_the_live_bid_keeps_the_ask_and_requotes_after_the_hold);
     RUN(min_place_gap_holds_the_recreate_but_not_the_pull);
+    RUN(own_order_in_the_public_book_does_not_trigger_the_jump_pause);
+    RUN(closing_quote_rests_through_the_protective_gates);
+    RUN(exit_rests_until_it_falls_behind_and_has_rested);
     RUN(min_place_gap_config_is_bounded);
     RUN(deadman_rearm_config_is_bounded);
     RUN(quota_free_gap_spaces_every_paid_tx_and_keeps_the_deadman);

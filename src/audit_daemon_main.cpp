@@ -293,11 +293,13 @@ static CheckResult check_session_health(PGconn* conn) {
     return {"session_health", cnt > 0 ? "PASS" : "INFO", msg};
 }
 
-// 5. PnL sanity — uses live_trades (production table written by nq_executor)
+// 5. PnL sanity — uses live_trades (production table written by nq_executor). Dry runs write under labels ending in "_dry"
+// (executor, since 2026-09-30) — simulated fills, no money; they are excluded (2026-11-04: nine dry books summed to −$2,530 and
+// failed this check with no account trading).
 static CheckResult check_pnl_sanity(PGconn* conn) {
     bool missing = false;
     const char* sql =
-        "SELECT COALESCE(SUM(pnl_usd),0) FROM live_trades WHERE trade_date=CURRENT_DATE";
+        "SELECT COALESCE(SUM(pnl_usd),0) FROM live_trades WHERE trade_date=CURRENT_DATE AND account_label NOT LIKE '%\\_dry'";
 
     {
         bool miss2 = false;
@@ -314,7 +316,7 @@ static CheckResult check_pnl_sanity(PGconn* conn) {
         return {"pnl_sanity", "INFO", "live_trades table not present"};
 
     char msg[128];
-    std::snprintf(msg, sizeof(msg), "daily PnL = %.2f", pnl);
+    std::snprintf(msg, sizeof(msg), "daily PnL = %.2f (real accounts; dry runs excluded)", pnl);
     if (pnl < -2000.0)
         return {"pnl_sanity", "FAIL",
                 std::string(msg) + " (threshold -2000)"};
@@ -328,7 +330,7 @@ static CheckResult check_pnl_sanity(PGconn* conn) {
 static CheckResult check_slippage_sanity(PGconn* conn) {
     const char* sql =
         "SELECT AVG(ABS(entry_price - sl_price)) FROM live_trades "
-        "WHERE trade_date=CURRENT_DATE AND sl_price IS NOT NULL AND sl_price > 0";
+        "WHERE trade_date=CURRENT_DATE AND sl_price IS NOT NULL AND sl_price > 0 AND account_label NOT LIKE '%\\_dry'";
 
     {
         bool miss2 = false;

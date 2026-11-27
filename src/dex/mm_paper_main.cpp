@@ -43,6 +43,21 @@
 //   status.json gains venue, streams_up/streams_total and markets[].link_down. --hl-anchor and --bn-pull are refused
 //   (Lighter-only). lighter_skew_ms_p50 / skew_ms_p50 then measure Extended's exchange − receive time.
 //
+// --live-replica (2026-11-05, founder: "make the tests look as much as real life"): the rules of ONE live Lighter Premium
+//   account (src/dex/live/engine.hpp, config/mm_live_tia_tokyo.json) that the paper engine otherwise lacks —
+//   * the volume quota with NO credits: every create waits for the free slot, --quota-free-gap-ms (default 16000, live
+//     quota_free_gap_s 16) apart, and the dead-man re-arm takes a slot every --deadman-rearm-ms (default 100000, live
+//     deadman_rearm_s 100); a create is held while a re-arm is due within one gap (hl::VolumeQuota free_only/rearm);
+//   * live exits (hl::Params::live_exits): a closing side ignores the gates and pulls, is sized to the position, and
+//     moves only once behind its target and rested max(10 s, the quota gap) (engine.hpp kExitMinRestMs);
+//   * Lighter's hourly funding on the open position, from market_stats (subscribed too): each settlement once, to the
+//     position held when it is seen; mm_paper_daily.funding (and .fees, the maker + taker fees) report it apart;
+//   * Premium taker fee 2.8 bps on every taker exit (position stop, loss stop, kill) — --taker-fee-bps overrides.
+//   With it set the run is meant to carry the live numbers explicitly on the command line: --maker-fee-bps 0.4,
+//   --place-/--cancel-latency-ms (measured live from Tokyo, exchange time: feed ~8 ms + create/cancel ack p50 37 ms),
+//   --order-usd, --max-inv, the strategy, --daily-loss, --total-stop (live risk.total_stop_usd, halts for good) and
+//   --pos-stop-bps / --pos-max-hold-ms / --pos-cooldown-ms. One market per process = one live account.
+//
 // --label names this instance in every table (column `label`, default 'paper'): the official engine runs as 'paper'
 // at 300 ms; a shadow at the delay a server in Lighter's region would have runs as 'paper_220' beside it, so the
 // value of the server is measured on the same live days instead of estimated from history (2026-10-25).
@@ -238,6 +253,8 @@ CREATE TABLE IF NOT EXISTS mm_paper_events (id BIGSERIAL PRIMARY KEY, label TEXT
 ALTER TABLE mm_paper_fills  ADD COLUMN IF NOT EXISTS label TEXT NOT NULL DEFAULT 'paper';
 ALTER TABLE mm_paper_equity ADD COLUMN IF NOT EXISTS label TEXT NOT NULL DEFAULT 'paper';
 ALTER TABLE mm_paper_daily  ADD COLUMN IF NOT EXISTS label TEXT NOT NULL DEFAULT 'paper';
+ALTER TABLE mm_paper_daily  ADD COLUMN IF NOT EXISTS funding DOUBLE PRECISION NOT NULL DEFAULT 0;
+ALTER TABLE mm_paper_daily  ADD COLUMN IF NOT EXISTS fees DOUBLE PRECISION NOT NULL DEFAULT 0;
 ALTER TABLE mm_paper_events ADD COLUMN IF NOT EXISTS label TEXT NOT NULL DEFAULT 'paper';
 ALTER TABLE mm_paper_fills  ADD COLUMN IF NOT EXISTS uid TEXT;
 ALTER TABLE mm_paper_events ADD COLUMN IF NOT EXISTS uid TEXT;
@@ -529,7 +546,7 @@ int main(int argc, char** argv) {
     double volume_quota = 0;                  // --volume-quota N: Lighter Plus/Premium volume quota starting at N credits (0 = unlimited)
     double skew_ticks = -1; std::string fair; int64_t hl_guard = 0;   // --skew-ticks / --fair mid|micro / --hl-guard-hold MS: the stack (2026-10-30)
     // strategy overrides of the frozen setting (2026-10-27: the paper twin of the live pilot's engine.strategy); −1 = frozen
-    double st_pause_ticks = -1, st_min_spread = -1, st_half_width = -1;
+    double st_pause_ticks = -1, st_pause_bps = -1, st_min_spread = -1, st_half_width = -1, st_max_improve = -1;
     int64_t st_pause_ms = -1;
     double st_requote = -1; int64_t place_gap_ms = 0;
     double max_tpm = 0, min_spread_bps = 0;
@@ -538,6 +555,10 @@ int main(int argc, char** argv) {
     int64_t linger_ms = 0;                    // --batch-linger-ms: a new request waits this long for more tx (research)
     bnpull::Params bn_pull;                   // --bn-pull W,X,H (label paper_bn)
     double maker_fee_bps = -1;                // --maker-fee-bps: Lighter Premium shadow (Standard = 0, the frozen value)
+    double taker_fee_bps = -1;                // --taker-fee-bps (live replica default 2.8, Lighter Premium)
+    bool live_replica = false;                // --live-replica (header)
+    int64_t quota_gap_ms = 16'000, rearm_ms = 100'000;
+    double total_stop = 0;
     bool day_flatten = false;
     std::string venue_name = "lighter";       // --venue lighter|extended (2026-10-29: the Extended paper engine, label paper_ext)
     for (int i = 1; i < argc; ++i) {
@@ -564,9 +585,11 @@ int main(int argc, char** argv) {
         else if (a == "--fair") { fair = val(); if (fair != "mid" && fair != "micro") { std::fprintf(stderr, "--fair mid|micro\n"); return 2; } }
         else if (a == "--hl-guard-hold") hl_guard = std::atoll(val().c_str());
         else if (a == "--pause-move-ticks") st_pause_ticks = std::atof(val().c_str());
+        else if (a == "--pause-move-bps") st_pause_bps = std::atof(val().c_str());
         else if (a == "--pause-ms") st_pause_ms = std::atoll(val().c_str());
         else if (a == "--min-spread-ticks") st_min_spread = std::atof(val().c_str());
         else if (a == "--half-width-ticks") st_half_width = std::atof(val().c_str());
+        else if (a == "--max-improve-ticks") st_max_improve = std::atof(val().c_str());
         else if (a == "--max-inv") st_max_inv = std::atoi(val().c_str());
         else if (a == "--requote-ticks") st_requote = std::atof(val().c_str());
         else if (a == "--min-place-gap-ms") place_gap_ms = std::atoll(val().c_str());
@@ -579,6 +602,11 @@ int main(int argc, char** argv) {
         else if (a == "--place-latency-ms") place_ms = std::atoll(val().c_str());
         else if (a == "--cancel-latency-ms") cancel_ms = std::atoll(val().c_str());
         else if (a == "--maker-fee-bps") maker_fee_bps = std::atof(val().c_str());
+        else if (a == "--taker-fee-bps") taker_fee_bps = std::atof(val().c_str());
+        else if (a == "--live-replica") live_replica = true;
+        else if (a == "--quota-free-gap-ms") quota_gap_ms = std::atoll(val().c_str());
+        else if (a == "--deadman-rearm-ms") rearm_ms = std::atoll(val().c_str());
+        else if (a == "--total-stop") total_stop = std::atof(val().c_str());
         else if (a == "--venue") { venue_name = val(); if (venue_name != "lighter" && venue_name != "extended") { std::fprintf(stderr, "--venue lighter|extended\n"); return 2; } }
         else if (a == "--bn-pull") {
             long long w = 0, h = 0; double x = 0;
@@ -588,7 +616,7 @@ int main(int argc, char** argv) {
             bn_pull.w_ms = w; bn_pull.x_bps = x; bn_pull.hold_ms = h;
         }
         else {
-            std::fprintf(stderr, "usage: mm_paper --symbols A,B,C [--kill-file F] [--status F] [--daily-loss USD] [--latency-ms N] [--tick-rule hl|book] [--label NAME] [--reorder-ms N] [--no-db] [--duration S] [--env FILE] [--order-usd USD] [--day-flatten] [--hl-anchor K] [--bn-pull W,X,H] [--venue lighter|extended] [--half-width-ticks N] [--volume-quota N] [--requote-ticks T] [--min-place-gap-ms MS] [--max-trades-per-min N] [--min-spread-bps B] [--pos-stop-bps B] [--pos-max-hold-ms MS] [--pos-cooldown-ms MS]\n");
+            std::fprintf(stderr, "usage: mm_paper --symbols A,B,C [--kill-file F] [--status F] [--daily-loss USD] [--latency-ms N] [--tick-rule hl|book] [--label NAME] [--reorder-ms N] [--no-db] [--duration S] [--env FILE] [--order-usd USD] [--day-flatten] [--hl-anchor K] [--bn-pull W,X,H] [--venue lighter|extended] [--half-width-ticks N] [--max-improve-ticks N] [--volume-quota N] [--requote-ticks T] [--min-place-gap-ms MS] [--max-trades-per-min N] [--min-spread-bps B] [--pos-stop-bps B] [--pos-max-hold-ms MS] [--pos-cooldown-ms MS]\n");
             return 2;
         }
     }
@@ -600,11 +628,18 @@ int main(int argc, char** argv) {
     if (is_ext && bn_pull.on()) { std::fprintf(stderr, "--bn-pull is Lighter-only (not available with --venue extended)\n"); return 2; }
     if (!(order_usd > 0) || !(hl_anchor >= 0)) { std::fprintf(stderr, "--order-usd must be > 0 and --hl-anchor >= 0\n"); return 2; }
     if (st_half_width != -1 && !(st_half_width >= 0 && st_half_width <= 50)) { std::fprintf(stderr, "--half-width-ticks 0..50\n"); return 2; }
+    if (st_max_improve != -1 && !(st_max_improve >= 0 && st_max_improve <= 20)) { std::fprintf(stderr, "--max-improve-ticks 0..20\n"); return 2; }
     if (st_requote != -1 && !(st_requote >= 0 && st_requote <= 100)) { std::fprintf(stderr, "--requote-ticks 0..100\n"); return 2; }
     if (!(max_tpm >= 0 && max_tpm <= 10'000) || !(min_spread_bps >= 0 && min_spread_bps <= 100)) { std::fprintf(stderr, "--max-trades-per-min 0..10000, --min-spread-bps 0..100\n"); return 2; }
     if (!(pos_stop_bps >= 0 && pos_stop_bps <= 1000) || pos_hold_ms < 0 || pos_cool_ms < 0) { std::fprintf(stderr, "--pos-stop-bps 0..1000, --pos-max-hold-ms / --pos-cooldown-ms >= 0\n"); return 2; }
     if (place_gap_ms < 0 || place_gap_ms > 3'600'000) { std::fprintf(stderr, "--min-place-gap-ms 0..3600000\n"); return 2; }
     if (maker_fee_bps != -1 && !(maker_fee_bps >= 0 && maker_fee_bps <= 10)) { std::fprintf(stderr, "--maker-fee-bps 0..10\n"); return 2; }
+    if (taker_fee_bps != -1 && !(taker_fee_bps >= 0 && taker_fee_bps <= 20)) { std::fprintf(stderr, "--taker-fee-bps 0..20\n"); return 2; }
+    if (!(total_stop >= 0 && total_stop <= 100'000)) { std::fprintf(stderr, "--total-stop 0..100000 USD\n"); return 2; }
+    if (live_replica && (is_ext || quota_gap_ms < 15'000 || quota_gap_ms > 60'000 || rearm_ms < 2 * quota_gap_ms || rearm_ms > 600'000 || volume_quota > 0)) {
+        std::fprintf(stderr, "--live-replica: Lighter only, --quota-free-gap-ms 15000..60000, --deadman-rearm-ms 2×gap..600000, no --volume-quota (live never spends credits)\n");
+        return 2;
+    }
     if (!(volume_quota >= 0) || volume_quota > 15e6) { std::fprintf(stderr, "--volume-quota 0..15000000 credits\n"); return 2; }
     if (rate_per_min < 0 || rate_per_min > 6000 || place_ms < -1 || cancel_ms < -1 || linger_ms < 0 || linger_ms > 2000) { std::fprintf(stderr, "--rate-limit 0..6000, latencies ≥ 0\n"); return 2; }
     std::error_code ec;
@@ -640,9 +675,11 @@ int main(int argc, char** argv) {
     pc.volume_quota = volume_quota;
     pc.p.modify = modify;
     if (st_pause_ticks >= 0) pc.p.pause_move_ticks = st_pause_ticks;
+    if (st_pause_bps >= 0) pc.p.pause_move_bps = st_pause_bps;
     if (st_pause_ms >= 0) pc.p.pause_ms = st_pause_ms;
     if (st_min_spread >= 0) pc.p.min_spread_ticks = st_min_spread;
     if (st_half_width >= 0) pc.p.half_width_ticks = st_half_width;
+    if (st_max_improve >= 0) pc.p.max_improve_ticks = st_max_improve;
     if (st_max_inv >= 1) pc.p.max_inv_units = st_max_inv;
     if (st_requote >= 0) pc.p.requote_ticks = st_requote;
     pc.p.min_place_gap_ms = place_gap_ms;
@@ -653,6 +690,14 @@ int main(int argc, char** argv) {
     // Extended: maker 0 bps (the frozen value), taker 2.5 bps — paid only by a flatten (loss stop, kill, day flatten);
     // the costs scripts/mm_venues.sh replays Extended with.
     if (is_ext) pc.p.taker_fee_bps = 2.5;
+    if (live_replica) {
+        pc.quota_free_only = true; pc.quota_free_gap_ms = quota_gap_ms; pc.deadman_rearm_ms = rearm_ms;
+        pc.funding = true;
+        pc.p.live_exits = true; pc.p.exit_min_rest_ms = std::max<int64_t>(10'000, quota_gap_ms);
+        pc.p.taker_fee_bps = 2.8;
+    }
+    if (taker_fee_bps >= 0) pc.p.taker_fee_bps = taker_fee_bps;
+    pc.total_stop_usd = total_stop;
     // "300 ms" or "145/445 ms" (place/cancel): part of the start line, so a change of either reads as a setting change
     const std::string delay_txt = (place_ms >= 0 || cancel_ms >= 0)
         ? std::to_string(place_ms >= 0 ? place_ms : latency_ms) + "/" + std::to_string(cancel_ms >= 0 ? cancel_ms : latency_ms) + " ms place/cancel"
@@ -677,10 +722,12 @@ int main(int argc, char** argv) {
     auto day_fn = [&](const mmpaper::DayRow& r) {
         logf("day %s %s: P&L %.2f (%s), %lld fills, $%.0f traded, carried %.8g ($%.2f)", r.day.c_str(), r.market.c_str(), r.pnl,
              day_flatten ? "flat to flat" : "marked to market", (long long)r.fills, r.volume, r.inv_end, r.inv_usd_end);
-        if (db) db->push({"INSERT INTO mm_paper_daily (day, market, pnl, volume, fills, flattens, capture_bps, mk10_bps, max_dd, label) "
-                          "VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10) ON CONFLICT (label, day, market) DO UPDATE SET pnl = EXCLUDED.pnl, volume = EXCLUDED.volume, "
-                          "fills = EXCLUDED.fills, flattens = EXCLUDED.flattens, capture_bps = EXCLUDED.capture_bps, mk10_bps = EXCLUDED.mk10_bps, max_dd = EXCLUDED.max_dd",
-                          {r.day, r.market, num(r.pnl), num(r.volume), std::to_string(r.fills), std::to_string(r.flattens), num(r.capture_bps), num(r.mk10_bps), num(r.max_dd), label}, r.day});
+        if (db) db->push({"INSERT INTO mm_paper_daily (day, market, pnl, volume, fills, flattens, capture_bps, mk10_bps, max_dd, label, funding, fees) "
+                          "VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12) ON CONFLICT (label, day, market) DO UPDATE SET pnl = EXCLUDED.pnl, volume = EXCLUDED.volume, "
+                          "fills = EXCLUDED.fills, flattens = EXCLUDED.flattens, capture_bps = EXCLUDED.capture_bps, mk10_bps = EXCLUDED.mk10_bps, max_dd = EXCLUDED.max_dd, "
+                          "funding = EXCLUDED.funding, fees = EXCLUDED.fees",
+                          {r.day, r.market, num(r.pnl), num(r.volume), std::to_string(r.fills), std::to_string(r.flattens), num(r.capture_bps), num(r.mk10_bps), num(r.max_dd), label,
+                           num(r.funding), num(r.fees)}, r.day});
     };
     // Quote rows (mm_paper_quotes): on a change of (bid_px, ask_px, bid_reason, ask_reason), ≤ 1 row/s per market, plus a
     // keepalive every 60 s (mmpaper::QuoteTracker). Time = the exchange time of the event that produced the decision;
@@ -712,9 +759,11 @@ int main(int argc, char** argv) {
     BnFeed bn_feed;
     std::map<std::string, mmpaper::SkewWindow> skew;   // Lighter book exchange time − receive time, per market
     mmpaper::SkewWindow skew_all;
-    int64_t books = 0, trades = 0, gaps = 0, reconnects = 0;
+    int64_t books = 0, trades = 0, gaps = 0, reconnects = 0, stats_msgs = 0;
     bool connected = false, ever_connected = false;   // the feed cannot be "down" before its first connection
     int64_t last_msg_us = 0;
+    std::vector<std::string> extra_channels;                    // --live-replica: market_stats for funding
+    if (live_replica) extra_channels.push_back("market_stats/");
     auto handle = [&](const json& m, const std::string&, int64_t recv) {
         last_msg_us = recv;
         if (int id = lighter::market_of(m, "order_book"); id >= 0) {
@@ -732,6 +781,12 @@ int main(int argc, char** argv) {
             auto it = mk.find(tid);
             if (it == mk.end()) return;
             for (const auto& t : lighter::parse_trades(m)) { ++trades; pf.push_trade(it->second.first, t, recv / 1000); }
+        } else if (lighter::is_market_stats(m)) {   // --live-replica: funding settlements
+            ++stats_msgs;
+            for (const auto& st : lighter::parse_market_stats(m)) {
+                auto it = mk.find(st.market_id);
+                if (it != mk.end()) pf.funding(it->second.first, st.funding_timestamp_ms, st.funding_rate, st.mark_price);
+            }
         }
         pf.pump(recv / 1000);
     };
@@ -887,9 +942,10 @@ int main(int argc, char** argv) {
                            (pos_stop_bps > 0 || pos_hold_ms > 0 ? ", position stop " + num(pos_stop_bps) + " bps / hold " + std::to_string(pos_hold_ms / 1000) + " s / cooldown " + std::to_string(pos_cool_ms / 1000) + " s" : std::string()) +
                            (maker_fee_bps >= 0 ? ", maker fee " + num(maker_fee_bps) + " bps" : std::string()) +
                            (st_half_width >= 0 ? ", half width " + num(pc.p.half_width_ticks) + " ticks" : std::string()) +
+                           (st_max_improve >= 0 ? ", improves the best by at most " + num(pc.p.max_improve_ticks) + " ticks" : std::string()) +
                            (is_ext ? ", taker fee " + num(pc.p.taker_fee_bps) + " bps (flattens only)" : std::string()) +
-                           (st_pause_ticks >= 0 || st_pause_ms >= 0 || st_min_spread >= 0 || st_max_inv >= 1
-                                ? ", strategy pause " + num(pc.p.pause_move_ticks) + " ticks/" + std::to_string(pc.p.pause_ms) + " ms, min spread " +
+                           (st_pause_ticks >= 0 || st_pause_bps >= 0 || st_pause_ms >= 0 || st_min_spread >= 0 || st_max_inv >= 1
+                                ? ", strategy pause " + (pc.p.pause_move_bps > 0 ? num(pc.p.pause_move_bps) + " bps/" : num(pc.p.pause_move_ticks) + " ticks/") + std::to_string(pc.p.pause_ms) + " ms, min spread " +
                                   num(pc.p.min_spread_ticks) + ", cap " + std::to_string(pc.p.max_inv_units) : std::string()) + (linger_ms > 0 ? ", batch linger " + std::to_string(linger_ms) + " ms" : std::string()) +
                            ", $" + num(order_usd) + " quotes, " + (day_flatten ? "day flatten" : "inventory carried") +
                            (hl_anchor > 0 ? ", HL anchor k=" + num(hl_anchor) + " on " + std::to_string(hl_coins.size()) + " markets" : std::string()) +
@@ -940,7 +996,7 @@ int main(int argc, char** argv) {
             for (auto& [id, x] : mk) x.second = lighter::Book{};
             connected = ever_connected = true;
             last_msg_us = lighter::now_us();        // the 15 s feed clock starts at connect, not at the first message
-            try { co_await lighter::session(ctx, id_list, handle); why = "closed"; }
+            try { co_await lighter::session(ctx, id_list, handle, extra_channels); why = "closed"; }
             catch (const std::exception& e) { why = e.what(); }
             connected = false;
             if (std::chrono::steady_clock::now() - t0 > std::chrono::seconds(60)) backoff = 1;
@@ -994,6 +1050,7 @@ int main(int argc, char** argv) {
                            {"reorder_ms", reorder_ms}, {"reorder_pending", pf.sequencer().pending()}, {"late_trades", pf.sequencer().late_trades()},
                            {"quote_rows", quotes.rows()}, {"quote_keepalives", quotes.keepalives()}, {"markets", pf.market_status()},
                            {"order_usd", order_usd}, {"day_flatten", day_flatten}, {"equity_total_usd", pf.equity_total()},
+                           {"live_replica", live_replica}, {"market_stats_msgs", stats_msgs}, {"funding_total_usd", pf.funding_total()}, {"total_stopped", pf.total_stopped()},
                            {"hl_anchor_k", hl_anchor},
                            {"lighter_skew_ms_p50", nan_null(skew_all.p50(now))},
                            {"hl_feed", {{"enabled", hl_anchor > 0 || hl_guard > 0}, {"connected", hl_feed.connected}, {"books", hl_feed.books},
@@ -1016,7 +1073,7 @@ int main(int argc, char** argv) {
                     st["request_gate"] = {{"per_min", g->limit}, {"batch", g->batch}, {"txs", g->txs}, {"requests", g->requests},
                                           {"delayed_txs", g->delayed}, {"max_wait_ms", g->max_wait_ms}};
                 if (const hl::VolumeQuota* q = pf.volume_quota())     // Premium/Plus: credit left, and creates refused for lack of it
-                    st["volume_quota"] = {{"credit", q->credit}, {"paid_txs", q->paid}, {"free_txs", q->free_used}, {"refused_txs", q->refused}};
+                    st["volume_quota"] = {{"credit", q->credit}, {"paid_txs", q->paid}, {"free_txs", q->free_used}, {"refused_txs", q->refused}, {"deadman_rearms", q->rearms}};
                 mmpaper::Health h;
                 h.now_ms = now; h.started_ms = started_ms;
                 h.connected = connected; h.last_msg_ms = last_msg_us / 1000; h.books = books; h.trades = trades; h.gaps = gaps; h.reconnects = reconnects;

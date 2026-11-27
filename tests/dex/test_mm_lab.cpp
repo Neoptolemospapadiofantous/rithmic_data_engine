@@ -548,6 +548,54 @@ TEST(bn_anchor_fair_moves_quotes_toward_binance) {
         ASSERT(same(g.cols[g.col("cross_venue_lead_bps@1000")][i], g.cols[g.col("bn_lead_bps@1000")][i]));
     }
 }
+TEST(linear_fair_parses_refuses_varies_and_reproduces_the_anchor) {
+    std::string e;
+    auto I = parse(R"({"id":"abc","venue":"lighter","fair":{"type":"linear","bps":{"bn_basis_bps":-0.05,"bn_lead_bps@500":0.1,"book_imbalance":0.3,"cross_venue_lead_bps":0.2},"intercept":0}})");
+    ASSERT(I && I->fair.type == FairType::Linear && I->fair.lin.size() == 4);
+    ASSERT(I->needs_bn() && I->needs_hl() && !I->needs_ext() && !I->plain());
+    const auto k = I->frame_keys();
+    ASSERT(k.count("bn_basis_bps") && k.count("bn_lead_bps@500") && k.count("book_imbalance") && k.count("cross_venue_lead_bps@1000"));
+    ASSERT(!parse(R"({"id":"abc","venue":"lighter","fair":{"type":"linear","bps":{"nope":1}}})", &e)); ASSERT(e.find("unknown feature") != std::string::npos);
+    ASSERT(!parse(R"({"id":"abc","venue":"lighter","fair":{"type":"linear","bps":{"inventory_usd":1}}})", &e)); ASSERT(e.find("state") != std::string::npos);
+    ASSERT(!parse(R"({"id":"abc","venue":"lighter","fair":{"type":"linear","bps":{"funding":1}}})", &e));
+    ASSERT(!parse(R"({"id":"abc","venue":"lighter","fair":{"type":"linear","bps":{}}})", &e));
+    ASSERT(!parse(R"({"id":"abc","venue":"lighter","fair":{"type":"linear","bps":{"spread_bps@500":1}}})", &e)); ASSERT(e.find("no @window") != std::string::npos);
+    ASSERT(!parse(R"({"id":"abc","venue":"lighter","fair":{"type":"linear","bps":{"bn_lead_bps":1,"bn_lead_bps@1000":2}}})", &e)); ASSERT(e.find("twice") != std::string::npos);
+    ASSERT(!parse(R"({"id":"abc","venue":"lighter","fair":{"type":"linear","bps":{"bn_basis_bps":1},"k":1}})", &e)); ASSERT(e.find("unknown fair field") != std::string::npos);
+    ASSERT(!parse(R"({"id":"abc","venue":"lighter","fair":{"type":"linear","bps":{"bn_basis_bps":1},"intercept":80}})", &e));
+    ASSERT(!parse(R"({"id":"abc","venue":"lighter","params":{"fair":"micro"},"fair":{"type":"linear","bps":{"bn_basis_bps":1}}})", &e));
+    ASSERT(!parse(R"({"id":"abc","venue":"extended","fair":{"type":"linear","bps":{"ext_basis_bps":1}}})", &e)); ASSERT(e.find("Extended") != std::string::npos);
+    ASSERT(!parse(R"({"id":"abc","venue":"hyperliquid_hist","fair":{"type":"linear","bps":{"bn_basis_bps":1}}})", &e)); ASSERT(e.find("Binance") != std::string::npos);
+    // neighbours: each non-zero coefficient × 0.75 and × 1.25 (the zero intercept is not varied)
+    Env env; const auto V = venue_of("lighter", env);
+    const auto nb = neighbours(*I, *V);
+    ASSERT_EQ(nb.size(), size_t{8});
+    bool saw = false;
+    for (const auto& [label, sp] : nb) if (label == "fair.bps.bn_basis_bps=-0.0375") { saw = true; ASSERT_NEAR(sp["fair"]["bps"]["bn_basis_bps"].get<double>(), -0.0375, 1e-12); ASSERT_NEAR(sp["fair"]["bps"]["book_imbalance"].get<double>(), 0.3, 1e-12); }
+    ASSERT(saw);
+    // β = −1 on bn_basis_bps is exactly the Binance anchor at k = 1: identical quotes, fills and P&L
+    std::vector<hl::Event> ev;
+    std::vector<HlMid> bm;
+    for (int s = 0; s < 90; ++s) { ev.push_back(ebook(mkbook(DAY0 + s * 1000, 95, 105), DAY0 + s * 1000 + 50)); bm.push_back({DAY0 + s * 1000 + 10, s < 80 ? 100.0 : 102.0}); }
+    Idea L = *parse(R"({"id":"abc","venue":"lighter","fair":{"type":"linear","bps":{"bn_basis_bps":-1}}})");
+    Idea A = *parse(R"({"id":"abc","venue":"lighter","fair":{"type":"bn_anchor","k":1}})");
+    DayData d = compact(ev, 20, 0, INT64_MAX);
+    Frame F = compute_frame(d, nullptr, L.frame_keys(), rule_params(), nullptr, &bm);
+    CoinRun a(L, rule_params(), d, F), b(A, rule_params(), d, F);
+    for (size_t i = 0; i < d.ev.size(); ++i) { a.step(i); b.step(i); }
+    ASSERT(a.sim().quote_px(true) >= 100.0);
+    ASSERT_EQ(a.sim().quote_px(true), b.sim().quote_px(true));
+    ASSERT_EQ(a.sim().quote_px(false), b.sim().quote_px(false));
+    // an intercept alone shifts the fair by mid × c / 1e4 (100 bps of 100 = +1); an unavailable term contributes 0
+    Idea P = *parse(R"({"id":"abc","venue":"lighter"})");
+    Idea C = *parse(R"({"id":"abc","venue":"lighter","fair":{"type":"linear","bps":{"bn_basis_bps":-1},"intercept":0.0}})");
+    Idea S = *parse(R"({"id":"abc","venue":"lighter","fair":{"type":"linear","bps":{"bn_basis_bps":5},"intercept":50}})");
+    Frame F0 = compute_frame(d, nullptr, S.frame_keys(), rule_params());       // no Binance series: bn_basis unavailable
+    CoinRun p0(P, rule_params(), d, F0), c0(C, rule_params(), d, F0), s0(S, rule_params(), d, F0);
+    for (size_t i = 0; i < d.ev.size(); ++i) { p0.step(i); c0.step(i); s0.step(i); }
+    ASSERT_EQ(c0.sim().quote_px(true), p0.sim().quote_px(true));               // all terms unavailable → the plain quotes
+    ASSERT(s0.sim().quote_px(true) > p0.sim().quote_px(true));                 // +50 bps of 100 = +0.5 moves the bid up
+}
 TEST(plain_idea_and_a_never_firing_rule_reproduce_mm_sim_bit_for_bit) {
     auto ev = synth_events(DAY0, DAY0 + 6 * 3'600'000, 11);
     hl::Params p = tick1(); p.half_width_ticks = 2; p.min_spread_ticks = 4; p.imb_pull = 0.6; p.pause_move_ticks = 2; p.pause_ms = 2000;
@@ -862,6 +910,7 @@ int main() {
     RUN(ext_anchor_fair_moves_quotes_toward_extended);
     RUN(binance_reference_parses_reads_history_with_the_measured_delay_and_falls_back_to_live);
     RUN(bn_anchor_fair_moves_quotes_toward_binance);
+    RUN(linear_fair_parses_refuses_varies_and_reproduces_the_anchor);
     RUN(plain_idea_and_a_never_firing_rule_reproduce_mm_sim_bit_for_bit);
     RUN(baseline_equals_mm_sim_frozen_on_a_real_lighter_day);
     RUN(registry_appends_counts_and_refuses_a_retest);

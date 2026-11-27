@@ -133,6 +133,39 @@ int main() {
         auto deeper = payout::run_eval(gr, ptrs(plain({{-500}, {-750}})), 0, 2);
         CHECK(deeper.failed);                                             // −500 then −600 (DLL) = −1100 ≤ floor: still fails
     }
+    {   // 2026-11-03 audit fixes: Growth trails end-of-day; Lucid's $500 minimum is on the payout; 90/10 split on cash only
+        const Plan* gw = nullptr; const Plan* lf = nullptr;
+        for (const auto& p : payout::plans()) { if (p.name == "growth_25k") gw = &p; if (p.name == "lucid_flex_50k") lf = &p; }
+        CHECK(gw && !gw->intraday_trail);
+        CHECK(lf && lf->min_payout == 500 && lf->cash_split == 0.9 && lf->profit_share == 0.5);
+        if (lf) {
+            // five $160 days = $800 profit → 50 % = $400 < $500 minimum → no payout yet
+            auto small = payout::run_account(*lf, ptrs(plain({{160}, {160}, {160}, {160}, {160}})), 0, 5);
+            CHECK(!small.paid);
+            // five $250 days = $1,250 → payout $625 leaves the balance, $562.50 cash reaches the trader
+            auto big = payout::run_account(*lf, ptrs(plain({{250}, {250}, {250}, {250}, {250}})), 0, 5);
+            CHECK(big.paid && std::fabs(big.paid_sum - 562.5) < 1e-9);
+        }
+    }
+
+    {   // 2026-11-24 Lucid Pro 50K: buffer $2,100, best day ≤ 40 % of the cycle, caps $2,000 then $2,500, 90/10, one-day eval
+        const Plan* lp = nullptr;
+        for (const auto& p : payout::plans()) if (p.name == "lucid_pro_50k") lp = &p;
+        CHECK(lp && lp->buffer == 2100 && lp->consistency == 0.40 && lp->eval_consistency == 0 && lp->eval_min_days == 1);
+        if (lp) {
+            CHECK(payout::run_eval(*lp, ptrs(plain({{3000}})), 0, 1).passed);                 // one day is enough
+            // four $600 days = $2,400: $300 above the buffer < $500 minimum → nothing; the fifth day → $900 out, $810 cash
+            auto four = payout::run_account(*lp, ptrs(plain({{600}, {600}, {600}, {600}})), 0, 4);
+            CHECK(!four.paid);
+            auto five = payout::run_account(*lp, ptrs(plain({{600}, {600}, {600}, {600}, {600}})), 0, 5);
+            CHECK(five.paid && five.first_pay == 5 && std::fabs(five.paid_sum - 810.0) < 1e-9);
+            // one $2,700 day: above the buffer but 100 % of the cycle → blocked by the 40 % rule
+            CHECK(!payout::run_account(*lp, ptrs(plain({{2700}})), 0, 1).paid);
+            // capped at $2,000 on the first payout
+            auto capd = payout::run_account(*lp, ptrs(plain({{1500}, {1500}, {1500}})), 0, 3);
+            CHECK(capd.paid && std::fabs(capd.paid_sum - 1800.0) < 1e-9);
+        }
+    }
 
     std::printf("test_payout_sim: %d/%d checks passed\n", checks - fails, checks);
     return fails ? 1 : 0;

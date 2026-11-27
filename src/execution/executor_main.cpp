@@ -35,6 +35,8 @@
 #include "trend_strategy.hpp"
 #include "mtf_scalper_strategy.hpp"
 #include "../paper/paper_quote.hpp"   // top-of-book state + entry gates shared with the paper fleet
+#include "pg_feed_health.hpp"            // pg feed: first-connect retry + never-fresh stale (2026-11-04)
+#include "day_guard.hpp"                 // own day P&L incl. the open leg for daily_loss_flatten / daily_profit_cap
 #include "../paper/vix_regime.hpp"   // VIX regime for hold-mode VIX gates (data/regime/)
 
 // "YYYY-MM-DD" + 1 calendar day (for hold_pre_event: is tomorrow a calendar event day?)
@@ -128,6 +130,19 @@ static std::string        g_probe_basket;          // exchange basket id once ac
 static std::atomic<bool>  g_probe_cancel_sent{false};
 static std::atomic<bool>  g_probe_flat{false};      // exchange confirmed FLAT at startup
 static constexpr double   kProbeOffsetPts = 100.0; // below the last price — cannot fill in seconds
+// --drill bracket (2026-11-05, founder: "test the mechanics … then I buy an account"): the FULL trade path on the real account
+// with 1 contract — once the exchange confirms FLAT, a BUY goes through the order manager exactly like a wick_flag entry
+// (set_entry_abs_bracket: stop and target as PRICES, kBracketPts each side of the last price): market entry → fill → resting
+// exchange stop at the exact price → target watched on every tick (market exit on the touch) or, after kBracketHoldMs, a timed
+// flatten (cancels the exchange stop first). PASS = the position closed AND the broker (tid=451) reports net 0. Costs one
+// round trip (≈ $2-5 on 1 MNQ) or the stop (kBracketPts × $2 + fees). The strategy is halted for the whole run.
+static std::atomic<int>     g_bracket_phase{0};    // 0 wait FLAT · 1 FLAT confirmed · 2 entry sent · 3 in position · 4 done
+static std::atomic<int64_t> g_bracket_sent_ms{0};
+static std::atomic<bool>    g_bracket_timeout_sent{false};
+static double               g_bracket_sig_px = 0.0, g_bracket_sl = 0.0, g_bracket_tp = 0.0;
+static constexpr double     kBracketPts     = 8.0;        // stop and target distance (pts) from the last price
+static constexpr int64_t    kBracketHoldMs  = 600'000;    // timed flatten 10 min after the entry if neither leg traded
+static constexpr int64_t    kBracketFailMs  = 900'000;    // no verdict 15 min after the entry → FAIL + alert
 // Delay before the outer cycle loop reconnects. Normally 10s; a session that
 // ends on an ORDER_PLANT login refusal raises it so we do not hammer Rithmic
 // with a fresh login every 13s (rp_code=13 = "too many rapid logins /
@@ -764,6 +779,10 @@ asio::awaitable<void> run_executor(const OrbConfig& orb_cfg,
                 if constexpr (kTrend) { if (sig == OrbSignal::BUY || sig == OrbSignal::SELL) sd = strategy.take_stop_dist(); }
                 if (sd > 0.0) LOG("[ENTRY-FLOW] per-trade stop distance %.2f pts", sd);
                 if constexpr (kTrend) { if (sig == OrbSignal::BUY || sig == OrbSignal::SELL) order_mgr.set_entry_tp_r(strategy.take_tp_r()); }
+                if constexpr (kTrend) {   // wick_flag: the stop past the wick and the measured-move target as PRICES (not fill-anchored)
+                    if ((sig == OrbSignal::BUY || sig == OrbSignal::SELL) && strategy.absolute_bracket())
+                        order_mgr.set_entry_abs_bracket(strategy.take_stop_hint(), strategy.take_target_px());
+                }
                 order_mgr.on_signal(sig, price, reason, boundary, sd);
             }
             // Every engine books its own position right AFTER this callback returns. If the
@@ -794,23 +813,40 @@ asio::awaitable<void> run_executor(const OrbConfig& orb_cfg,
     // recovery (2026-10-26/28) four executors ran blind for days with "no DB connection — cannot read
     // ticks" logged once. So in pg mode wait for Postgres (it is usually still starting or recovering),
     // and exit non-zero if it never comes so systemd restarts us instead of leaving a blind process.
+    // 2026-11-04: the wait retries with backoff (5 → 60 s, pg_feed_health.hpp — the same policy is unit-tested), alerts
+    // once through grid-notify after 2 min, and still exits non-zero after 15 min so systemd (Restart=always) starts a
+    // fresh process — a failed first connect is treated like a lost connection, never as "run blind".
     if (orb_cfg.md_from_pg()) {
-        constexpr int kWaitS = 900, kStepS = 5;
-        for (int waited = 0; g_running; waited += kStepS) {
-            PGconn* probe = PQconnectdb(orb_cfg.pg_connstr().c_str());
-            const bool ok = probe && PQstatus(probe) == CONNECTION_OK;
-            if (!ok && waited % 60 == 0)
-                LOG("[EXECUTOR] waiting for PostgreSQL (%ds): %s", waited,
-                    probe ? PQerrorMessage(probe) : "null conn");
-            if (probe) PQfinish(probe);
-            if (ok) { if (waited > 0) LOG("[EXECUTOR] PostgreSQL up after %ds", waited); break; }
-            if (waited >= kWaitS) {
-                LOG("[EXECUTOR] FATAL: PostgreSQL unreachable for %ds — pg feed would be blind; exiting for a restart", kWaitS);
-                g_exit_code = 3; g_running = false;
-                co_return;
-            }
-            std::this_thread::sleep_for(std::chrono::seconds(kStepS));
+        constexpr int kWaitS = 900, kAlertS = 120;
+        int waited = 0;
+        const auto res = pgfeed::wait_for_connection(
+            [&]() -> std::string {
+                PGconn* probe = PQconnectdb(orb_cfg.pg_connstr().c_str());
+                const bool ok = probe && PQstatus(probe) == CONNECTION_OK;
+                std::string err = ok ? std::string() : std::string(probe ? PQerrorMessage(probe) : "null conn");
+                if (probe) PQfinish(probe);
+                while (!err.empty() && (err.back() == '\n' || err.back() == ' ')) err.pop_back();
+                if (!ok && err.empty()) err = "connect failed";
+                return err;
+            },
+            [](int s) { std::this_thread::sleep_for(std::chrono::seconds(s)); },
+            [](int w, int attempt, const std::string& err) {
+                LOG("[PG-FEED] STALE: waiting for PostgreSQL (attempt %d, %ds): %s", attempt, w, err.c_str());
+            },
+            [&](int w) {
+                int rc = std::system(("grid-notify \"nq_executor " + orb_cfg.account_label +
+                                      ": PostgreSQL unreachable for " + std::to_string(w) +
+                                      "s at start — pg feed blind, still retrying\" >/dev/null 2>&1 &").c_str());
+                (void)rc;   // fail-open
+            },
+            kWaitS, kAlertS, g_running, &waited);
+        if (res == pgfeed::WaitResult::Stopped) co_return;
+        if (res == pgfeed::WaitResult::GaveUp) {
+            LOG("[EXECUTOR] FATAL: PostgreSQL unreachable for %ds — pg feed would be blind; exiting for a restart", waited);
+            g_exit_code = 3; g_running = false;
+            co_return;
         }
+        if (waited > 0) LOG("[EXECUTOR] PostgreSQL up after %ds", waited);
     }
     try {
         db = std::make_unique<OrbDB>(orb_cfg.pg_connstr(), orb_cfg.symbol,
@@ -819,6 +855,7 @@ asio::awaitable<void> run_executor(const OrbConfig& orb_cfg,
         // Single-instance guard: a second executor for the same account+strategy
         // must refuse to trade (dry-run instances don't take the lock).
         if (!orb_cfg.dry_run) {
+            db->set_lock_account(orb_cfg.account_id);   // one live executor per BROKER account (2026-11-10), not per label
             if (!db->acquire_instance_lock(orb_cfg.account_label, orb_cfg.strategy)) {
                 LOG("[EXECUTOR] FATAL: another executor already holds the instance lock "
                     "for account=%s strategy=%s — refusing to trade, exiting",
@@ -1514,13 +1551,34 @@ asio::awaitable<void> run_executor(const OrbConfig& orb_cfg,
     // cancels until the tid=451 snapshot confirms net_qty==0 (stale → cancel) or
     // net_qty!=0 (position live — the stop must stay).
     std::vector<std::string> deferred_snapshot_cancels;
-    bool defer_snapshot_cancels = carried_nonflat;
+    // 2026-11-10 (multi-leg design review, problem 2): a FRESH start used to cancel every snapshot working order at once, before
+    // tid=451 had said whether a position is open — a crash with an open trade then restarted with its protective stop cancelled
+    // (and, if the ghost unwind could not be sent, no stop at all). Defer on every start; the tid=451 snapshot decides: net 0 →
+    // drain (stale orders), net ≠ 0 we hold → keep, net ≠ 0 we do not hold → cancel together with the unwind (paths below).
+    bool defer_snapshot_cancels = true;
+    if (!carried_nonflat) LOG("[EXECUTOR] [STARTUP-RECON] fresh start: snapshot working orders are deferred until the tid=451 position snapshot");
 
     // Exchange-vs-memory position reconciliation state (fed by every tid=451 update).
     NetReconciler net_recon;
     bool   net_halt_active    = false;
     bool   broker_loss_halted = false;
-    bool   broker_cap_halted  = false;   // daily_profit_cap / daily_loss_flatten reached on the broker's day P&L (once a day)
+    bool   broker_cap_halted  = false;   // daily_profit_cap / daily_loss_flatten reached (broker OR own day P&L — once a day)
+    // The day cap's action, shared by the broker number (tid=451) and the executor's own number (realised today + the open
+    // leg, day_guard.hpp — the only one a dry run has). Halt reason starts with the config key so reset_daily() clears it.
+    auto trip_day_cap = [&](bool cap, double dpnl, const char* basis) {
+        broker_cap_halted = true;
+        const std::string key = cap ? "daily_profit_cap" : "daily_loss_flatten";
+        const double edge = cap ? orb_cfg.daily_profit_cap : orb_cfg.daily_loss_flatten;
+        LOG("[EXECUTOR] %s: %s day_pnl %.2f %s %.2f — day done, halting and flattening", key.c_str(), basis, dpnl,
+            cap ? ">=" : "<=", edge);
+        risk.halt_external(key + ": " + basis + " day_pnl " + std::to_string(dpnl) + (cap ? " >= cap " : " <= ") + std::to_string(edge));
+        strategy.halt_trading(key);
+        if (!order_mgr.is_flat()) order_mgr.flatten_now(key, strategy.last_price());
+        audit_log.info("risk." + key, std::string(basis) + " day_pnl " + std::to_string(dpnl));
+        int rc = std::system(("grid-notify \"nq_executor " + orb_cfg.account_label + ": day " + (cap ? "CAP" : "STOP") + " at " +
+                              std::to_string((int)dpnl) + " (" + basis + ") — flat for the day\" >/dev/null 2>&1 &").c_str());
+        (void)rc;   // fail-open
+    };
     double last_broker_bal    = std::nan("");
     double last_broker_dpnl   = std::nan("");
     // Prop-firm trailing drawdown on the broker's balance (notif::broker_hwm): the mark
@@ -1536,7 +1594,7 @@ asio::awaitable<void> run_executor(const OrbConfig& orb_cfg,
     double broker_hwm_persisted = broker_hwm;   // last value written to live_account_hwm
     LOG("[EXECUTOR] [BROKER-HWM] seed=%.2f (label=%s, cap=%.0f) — halt when balance <= %.2f",
         broker_hwm, OrbConfig::base_label(orb_cfg.account_label).c_str(),
-        orb_cfg.trailing_drawdown_cap, broker_hwm - orb_cfg.trailing_drawdown_cap);
+        orb_cfg.trailing_drawdown_cap, notif::broker_floor(broker_hwm, orb_cfg.trailing_drawdown_cap, orb_cfg.drawdown_floor_lock));
     int         last_exch_net = INT_MIN;   // last tid=451 net (reconciler re-check each second)
     std::string last_unwind_basket;        // last unwind sent — cancelled before a retry
 
@@ -1743,19 +1801,7 @@ asio::awaitable<void> run_executor(const OrbConfig& orb_cfg,
         if (!broker_cap_halted && !std::isnan(broker_dpnl)) {
             const bool cap  = orb_cfg.daily_profit_cap   > 0.0 && broker_dpnl >= orb_cfg.daily_profit_cap;
             const bool stop = orb_cfg.daily_loss_flatten < 0.0 && broker_dpnl <= orb_cfg.daily_loss_flatten;
-            if (cap || stop) {
-                broker_cap_halted = true;
-                const std::string key = cap ? "daily_profit_cap" : "daily_loss_flatten";
-                const double edge = cap ? orb_cfg.daily_profit_cap : orb_cfg.daily_loss_flatten;
-                LOG("[EXECUTOR] %s: broker day_pnl %.2f %s %.2f — day done, halting and flattening", key.c_str(), broker_dpnl, cap ? ">=" : "<=", edge);
-                risk.halt_external(key + ": broker day_pnl " + std::to_string(broker_dpnl) + (cap ? " >= cap " : " <= ") + std::to_string(edge));
-                strategy.halt_trading(key);
-                if (!order_mgr.is_flat()) order_mgr.flatten_now(key, strategy.last_price());
-                audit_log.info("risk." + key, "broker day_pnl " + std::to_string(broker_dpnl));
-                int rc = std::system(("grid-notify \"nq_executor " + orb_cfg.account_label + ": day " + (cap ? "CAP" : "STOP") + " at " +
-                                      std::to_string((int)broker_dpnl) + " — flat for the day\" >/dev/null 2>&1 &").c_str());
-                (void)rc;
-            }
+            if (cap || stop) trip_day_cap(cap, broker_dpnl, "broker");
         }
 
         // ── Broker trailing drawdown (the prop firm's own account-killing rule) ──
@@ -1779,13 +1825,13 @@ asio::awaitable<void> run_executor(const OrbConfig& orb_cfg,
             if (hwm_now > broker_hwm) {
                 broker_hwm = hwm_now;
                 LOG("[EXECUTOR] [BROKER-HWM] new high-water mark %.2f — halt level now %.2f",
-                    broker_hwm, broker_hwm - orb_cfg.trailing_drawdown_cap);
+                    broker_hwm, notif::broker_floor(broker_hwm, orb_cfg.trailing_drawdown_cap, orb_cfg.drawdown_floor_lock));
                 if (db && db->is_connected() && !orb_cfg.dry_run) {
                     try { db->set_account_hwm(broker_hwm); broker_hwm_persisted = broker_hwm; }
                     catch (std::exception& e) { LOG("[EXECUTOR] set_account_hwm failed: %s", e.what()); }
                 }
             }
-            const double room = notif::broker_drawdown_room(broker_bal, broker_hwm, orb_cfg.trailing_drawdown_cap);
+            const double room = notif::broker_drawdown_room(broker_bal, broker_hwm, orb_cfg.trailing_drawdown_cap, orb_cfg.drawdown_floor_lock);
             risk.set_broker_room(room);   // gates the next entry: room must cover one full stop
             if (broker_bal != last_broker_hwm_logged_bal) {
                 last_broker_hwm_logged_bal = broker_bal;
@@ -1796,7 +1842,7 @@ asio::awaitable<void> run_executor(const OrbConfig& orb_cfg,
                         room, risk.entry_risk_usd());
             }
             if (!broker_dd_halted &&
-                notif::broker_drawdown_breached(broker_bal, broker_hwm, orb_cfg.trailing_drawdown_cap)) {
+                notif::broker_drawdown_breached(broker_bal, broker_hwm, orb_cfg.trailing_drawdown_cap, orb_cfg.drawdown_floor_lock)) {
                 broker_dd_halted = true;
                 LOG("[EXECUTOR] CRITICAL: broker balance %.2f <= hwm %.2f - cap %.0f — "
                     "halting new entries (prop-firm trailing drawdown)",
@@ -1868,6 +1914,10 @@ asio::awaitable<void> run_executor(const OrbConfig& orb_cfg,
                 LOG("[EXECUTOR] [STARTUP-RECON] net_qty=0 — exchange confirmed FLAT");
             if (g_drill == "probe" && !g_probe_flat.exchange(true))
                 LOG("[DRILL] probe: exchange confirmed FLAT — the probe order goes out on the first market price");
+            if (g_drill == "bracket" && g_bracket_phase.load() == 0) {
+                g_bracket_phase = 1;
+                LOG("[DRILL] bracket: exchange confirmed FLAT — the entry goes out on the first market price");
+            }
             if (g_drill == "orphan" && !g_drill_sent.exchange(true)) {
                 // The untracked order: 1 contract, aggressive LIMIT off the last price,
                 // a user_tag the order manager has never seen. Exactly the shape of
@@ -2493,6 +2543,7 @@ asio::awaitable<void> run_executor(const OrbConfig& orb_cfg,
         if (db && db->is_connected()) {
             int done = db->count_today_trades(today, orb_cfg.cycle_start_epoch);
             if (done > 0) strategy.seed_trades_today(done);
+            if constexpr (kTrend) strategy.seed_day_pnl(db->seed_daily_pnl(orb_cfg.account_label, today));   // wick_flag green stop
         }
     }
 
@@ -2523,11 +2574,33 @@ asio::awaitable<void> run_executor(const OrbConfig& orb_cfg,
     seed_regime_atr(today);
     // VIX regime for hold-mode VIX gates (data/regime/, scripts/vix_fetch.sh); unknown = gated holds stay out.
     paper::VixRegime vix; const bool vix_ok = vix.load("data/regime");
+    // 2026-11-04: the file is re-read whenever its mtime changes (eod loop, once a minute), not only at the 18:00 roll —
+    // CBOE publishes a close ~21:00 ET, after the roll, so 11-03 gated on the 10-30 close and skipped a weak-day long the
+    // replay took. Every application logs the close DATE used and flags a close older than the last completed session.
+    std::string vix_stale_alerted_for;
+    int64_t     last_vix_check_s = 0;   // trading date the pre-open stale alert was sent for (once a day)
+    auto vix_prev_session = [&](const std::string& d) {
+        return paper::VixRegime::prev_session(d, [&](const std::string& x) {
+            return db && db->is_connected() && db->calendar_close_et_min(x) == 0;   // CME holiday → no close that day
+        });
+    };
     auto apply_vix = [&](const std::string& d) {
         if constexpr (kTrend) {
             if (vix.reload_if_changed("data/regime")) LOG("[EXECUTOR] VIX regime reloaded (%zu closes)", vix.size());
             const paper::VixDay x = vix.before(d); strategy.set_vix(x.level, x.chg5, x.pct, x.known, x.chg1);
-            LOG("[EXECUTOR] VIX regime for %s: %s", d.c_str(), x.known ? ("level " + std::to_string(x.level)).c_str() : "unknown (no data/regime file, or no close within 5 days)");
+            const std::string want = vix_prev_session(d);
+            const bool stale = paper::VixRegime::stale(x, want);
+            LOG("[EXECUTOR] VIX regime for %s: %s%s", d.c_str(),
+                x.known ? ("level " + std::to_string(x.level) + " (close of " + x.date + ")").c_str()
+                        : "unknown (no data/regime file, or no close within 5 days)",
+                stale && x.known ? (" — STALE: the last completed session is " + want + ", its close is not in the file yet").c_str() : "");
+        }
+    };
+    // Cheap mtime check (one stat) — re-applies only when scripts/vix_fetch.sh replaced the file.
+    auto refresh_vix = [&](const std::string& d) {
+        if constexpr (kTrend) {
+            struct stat st{};
+            if (::stat("data/regime/VIX_History.csv", &st) == 0 && st.st_mtime != vix.loaded_mtime()) apply_vix(d);
         }
     };
     if (!vix_ok) LOG("[EXECUTOR] no VIX regime files in data/regime — hold_vix_* gates stay closed");
@@ -2567,6 +2640,9 @@ asio::awaitable<void> run_executor(const OrbConfig& orb_cfg,
         std::chrono::duration_cast<std::chrono::seconds>(
             std::chrono::system_clock::now().time_since_epoch()).count()
     };
+    // pg mode: one STALE alert per outage, including a feed that never delivered a tick since start (2026-11-04 —
+    // the old rule needed a fresh → silent transition, so a blind start stayed silent for five days).
+    pgfeed::FeedHealth pg_health(last_tick_epoch_s.load());
 
     // ── Heartbeat timer ───────────────────────────────────────────────────────
     asio::steady_timer hb_timer(ex);
@@ -2626,7 +2702,9 @@ asio::awaitable<void> run_executor(const OrbConfig& orb_cfg,
                 co_await reconcile_net(last_exch_net, false, rnow_ms);
             }
 
-            if (g_drill == "probe" && g_probe_flat && !g_drill_sent && last_tick_px > 0.0 &&
+            // !warming_up (2026-11-05): the pg warm-up replays days of OLD ticks — a drill must price off the live market, not a
+            // replayed print (the probe's limit sits 100 pts under the "last" price: an old price could put it ABOVE the market)
+            if (g_drill == "probe" && g_probe_flat && !g_drill_sent && last_tick_px > 0.0 && !warming_up &&
                 order_plant->connected && !g_drill_sent.exchange(true)) {
                 const int64_t now_ms = std::chrono::duration_cast<std::chrono::milliseconds>(
                     std::chrono::steady_clock::now().time_since_epoch()).count();
@@ -2664,6 +2742,59 @@ asio::awaitable<void> run_executor(const OrbConfig& orb_cfg,
                     }
                 }
             }
+            if (g_drill == "bracket") {
+                const int64_t bnow_ms = std::chrono::duration_cast<std::chrono::milliseconds>(
+                    std::chrono::steady_clock::now().time_since_epoch()).count();
+                int ph = g_bracket_phase.load();
+                if (ph == 0 && orb_cfg.dry_run && last_tick_px > 0.0 && !warming_up) {   // dry rehearsal: no broker to confirm FLAT — start on the first price
+                    g_bracket_phase = ph = 1;
+                    LOG("[DRILL] bracket: DRY REHEARSAL (simulated fills, no orders, no broker) — starting on the first market price");
+                }
+                if (ph == 1 && last_tick_px > 0.0 && !warming_up && (orb_cfg.dry_run || order_plant->connected)) {
+                    const double px = last_tick_px;   // drill mode halts the strategy, which then ignores ticks
+                    g_bracket_sig_px = px;
+                    g_bracket_sl = std::floor((px - kBracketPts) / 0.25) * 0.25;
+                    g_bracket_tp = std::ceil((px + kBracketPts) / 0.25) * 0.25;
+                    g_bracket_phase = 2; g_bracket_sent_ms = bnow_ms;
+                    LOG("[DRILL] bracket entry: BUY %d %s at market (last %.2f) — stop %.2f and target %.2f as PRICES "
+                        "(the wick_flag path) account=%s route=%s", orb_cfg.qty_max > 0 ? std::min(orb_cfg.qty, orb_cfg.qty_max) : orb_cfg.qty,
+                        trade_symbol.c_str(), px, g_bracket_sl, g_bracket_tp, orb_cfg.account_id.c_str(), order_plant->trade_route.c_str());
+                    order_mgr.set_entry_abs_bracket(g_bracket_sl, g_bracket_tp);
+                    order_mgr.on_signal(OrbSignal::BUY, px, "drill_bracket", 0.0, kBracketPts);
+                    if (order_mgr.position_snapshot().state == PosState::FLAT) {
+                        LOG("[DRILL] bracket FAIL: the order manager did not send the entry (risk / halt — see the [OM] line above)");
+                        g_bracket_phase = 4; g_exit_code = 2; g_running = false; ioc_ref.stop();
+                    }
+                } else if (ph == 2 || ph == 3) {
+                    const Position bp = order_mgr.position_snapshot();
+                    if (ph == 2 && (bp.state == PosState::LONG || bp.state == PosState::SHORT)) {
+                        g_bracket_phase = 3;
+                        LOG("[DRILL] bracket: IN POSITION — entry fill %.2f (signal %.2f, slippage %+.2f pts) qty %d, exchange stop %.2f "
+                            "(wanted %.2f), target %.2f (wanted %.2f)", bp.entry_price, g_bracket_sig_px, bp.entry_price - g_bracket_sig_px,
+                            bp.qty, bp.sl_price, g_bracket_sl, std::isfinite(bp.tp_abs) ? bp.tp_abs : 0.0, g_bracket_tp);
+                    } else if (ph == 3 && bp.state == PosState::FLAT && (orb_cfg.dry_run || (pnl_connected && last_exch_net == 0))) {
+                        g_bracket_phase = 4;
+                        LOG("[DRILL] PASS: bracket round trip complete — position closed%s "
+                            "(%.1f s after the entry). Exit reason / price: see the [OM] lines above.",
+                            orb_cfg.dry_run ? " (DRY rehearsal — no broker)" : " and the broker reports net 0",
+                            (bnow_ms - g_bracket_sent_ms.load()) / 1000.0);
+                        g_exit_code = 0; g_running = false; ioc_ref.stop();
+                    } else if (ph == 3 && bnow_ms - g_bracket_sent_ms.load() > kBracketHoldMs && !g_bracket_timeout_sent.exchange(true)) {
+                        LOG("[DRILL] bracket: neither leg traded in %lld s — timed flatten (tests the cancel-stop + market exit path)",
+                            (long long)(kBracketHoldMs / 1000));
+                        order_mgr.flatten_now("drill_timeout", last_tick_px);
+                    }
+                    if (g_bracket_phase.load() != 4 && bnow_ms - g_bracket_sent_ms.load() > kBracketFailMs) {
+                        LOG("[DRILL] bracket FAIL: no clean close %lld s after the entry (state=%d net=%d) — CHECK RTRADER AND CLOSE BY HAND",
+                            (long long)(kBracketFailMs / 1000), (int)bp.state, last_exch_net);
+                        int notify_rc = std::system(("grid-notify \"nq_executor " + orb_cfg.account_label +
+                            ": BRACKET DRILL FAIL — check the account, close any position by hand\" >/dev/null 2>&1 &").c_str());
+                        (void)notify_rc;
+                        order_mgr.flatten_now("drill_fail", last_tick_px);
+                        g_bracket_phase = 4; g_exit_code = 2; g_running = false; ioc_ref.stop();
+                    }
+                }
+            }
             if (g_drill == "probe" && g_drill_sent && !g_drill_passed) {
                 int64_t now_ms = std::chrono::duration_cast<std::chrono::milliseconds>(
                     std::chrono::steady_clock::now().time_since_epoch()).count();
@@ -2675,7 +2806,7 @@ asio::awaitable<void> run_executor(const OrbConfig& orb_cfg,
                     g_exit_code = 2; g_running = false;
                     ioc_ref.stop();
                 }
-            } else if (g_drill_sent && !g_drill_passed) {
+            } else if (g_drill == "orphan" && g_drill_sent && !g_drill_passed) {
                 int64_t now_ms = std::chrono::duration_cast<std::chrono::milliseconds>(
                     std::chrono::steady_clock::now().time_since_epoch()).count();
                 if (now_ms - g_drill_sent_ms > 90'000) {
@@ -2728,7 +2859,9 @@ asio::awaitable<void> run_executor(const OrbConfig& orb_cfg,
                 int active_start  = orb_cfg.session_open_hour * 60 + orb_cfg.session_open_min - 5;
                 int active_end    = orb_cfg.eod_flatten_hour  * 60 + orb_cfg.eod_flatten_min;
                 bool in_position  = !order_mgr.is_flat();
-                if ((et_min_total >= active_start && et_min_total <= active_end) || in_position) {
+                const bool in_win = active_start <= active_end ? (et_min_total >= active_start && et_min_total <= active_end)
+                                                               : (et_min_total >= active_start || et_min_total <= active_end);   // wraps midnight
+                if (in_win || in_position) {
                     if (silence_s >= orb_cfg.tick_timeout_s) {
                         LOG("[EXECUTOR] MD tick silence %lds (timeout=%ds) — force-reconnecting MD",
                             (long)silence_s, orb_cfg.tick_timeout_s);
@@ -2749,21 +2882,57 @@ asio::awaitable<void> run_executor(const OrbConfig& orb_cfg,
                 int active_start  = orb_cfg.session_open_hour * 60 + orb_cfg.session_open_min - 5;
                 int active_end    = orb_cfg.eod_flatten_hour  * 60 + orb_cfg.eod_flatten_min;
                 bool in_position  = !order_mgr.is_flat();
-                if ((et_min_total >= active_start && et_min_total <= active_end) || in_position) {
-                    if (silence_s >= orb_cfg.tick_timeout_s && pg_feed_fresh.exchange(false)) {
-                        LOG("[PG-FEED] STALE: no tick for %lds (timeout=%ds) — collector/Postgres "
-                            "down? halting new entries until ticks resume%s",
-                            (long)silence_s, orb_cfg.tick_timeout_s,
-                            in_position ? " (open position keeps its exchange stop)" : "");
-                        audit_log.error("feed.stale",
-                            "pg feed silent " + std::to_string(silence_s) + "s");
-                        strategy.halt_trading("pg_feed_stale");
-                        // grid-notify is the grid's Telegram channel; fail-open.
-                        int notify_rc = std::system(("grid-notify \"nq_executor " + orb_cfg.account_label +
-                                     ": tick feed stale " + std::to_string(silence_s) +
-                                     "s — collector down? new entries halted\" "
-                                     ">/dev/null 2>&1 &").c_str());
-                        (void)notify_rc;  // fail-open
+                const bool active = (active_start <= active_end ? (et_min_total >= active_start && et_min_total <= active_end)
+                                                                : (et_min_total >= active_start || et_min_total <= active_end))   // wraps midnight
+                                    || in_position;
+                const auto st = pg_health.check(now_s, orb_cfg.tick_timeout_s, active, db && db->is_connected());
+                if (st != pgfeed::FeedHealth::Stale::None) {
+                    silence_s = pg_health.silence_s(now_s);
+                    pg_feed_fresh.store(false);
+                    LOG("[PG-FEED] STALE: %s for %lds (timeout=%ds) — collector/Postgres "
+                        "down? halting new entries until ticks resume%s",
+                        pgfeed::FeedHealth::describe(st), (long)silence_s, orb_cfg.tick_timeout_s,
+                        in_position ? " (open position keeps its exchange stop)" : "");
+                    audit_log.error("feed.stale",
+                        std::string("pg feed: ") + pgfeed::FeedHealth::describe(st) + " " + std::to_string(silence_s) + "s");
+                    strategy.halt_trading("pg_feed_stale");
+                    // grid-notify is the grid's Telegram channel; fail-open.
+                    int notify_rc = std::system(("grid-notify \"nq_executor " + orb_cfg.account_label +
+                                 ": tick feed stale (" + pgfeed::FeedHealth::describe(st) + ") " + std::to_string(silence_s) +
+                                 "s — collector/Postgres down? new entries halted\" "
+                                 ">/dev/null 2>&1 &").c_str());
+                    (void)notify_rc;  // fail-open
+                }
+            }
+
+            // VIX regime refresh (2026-11-04): once a minute, re-read data/regime when the file changed; 15 min before the
+            // session opens, alert once if the close in use is still older than the last completed session.
+            if constexpr (kTrend) {
+                const int64_t vnow = std::chrono::duration_cast<std::chrono::seconds>(
+                    std::chrono::system_clock::now().time_since_epoch()).count();
+                if (vnow - last_vix_check_s >= 60) {
+                    last_vix_check_s = vnow;
+                    refresh_vix(today);
+                    const int et_now = et_h * 60 + et_m, open_min = orb_cfg.session_open_hour * 60 + orb_cfg.session_open_min;
+                    if (vix_stale_alerted_for != today && et_now >= open_min - 15 && et_now < open_min) {
+                        const paper::VixDay x = vix.before(today);
+                        const std::string want = vix_prev_session(today);
+                        if (paper::VixRegime::stale(x, want)) {
+                            vix_stale_alerted_for = today;
+                            LOG("[EXECUTOR] WARN VIX regime STALE before the open: using %s, last completed session %s — "
+                                "VIX-gated entries decide on an old close (run scripts/vix_fetch.sh)",
+                                x.known ? x.date.c_str() : "none", want.c_str());
+                            // One Telegram line per day for the whole box, not one per executor: the first to create the
+                            // marker sends it ("wx" = exclusive create). Fail-open either way.
+                            const std::string mark = "data/logs/.vix_stale_alert_" + today;
+                            if (std::FILE* mf = std::fopen(mark.c_str(), "wx")) {
+                                std::fclose(mf);
+                                int rc = std::system(("grid-notify \"nq_executor: VIX file stale before the open (" +
+                                                      (x.known ? x.date : std::string("none")) + " < " + want +
+                                                      ") — VIX-gated books decide on an old close; run scripts/vix_fetch.sh\" >/dev/null 2>&1 &").c_str());
+                                (void)rc;
+                            }
+                        }
                     }
                 }
             }
@@ -2812,8 +2981,9 @@ asio::awaitable<void> run_executor(const OrbConfig& orb_cfg,
             if (order_mgr.pop_trade_completed(completed)) {
                 // mtf_scalper's cooldown/daily-loss guardrails need the real pnl; ORB/Trend
                 // don't take a 3rd argument (their exit logic doesn't depend on it).
-                if constexpr (kMtf) strategy.notify_trade_filled(completed.direction, completed.exit_reason, completed.pnl_usd);
-                else                strategy.notify_trade_filled(completed.direction, completed.exit_reason);
+                // trend gets it too since 2026-11-04 (wick_flag's day-green stop; mom_dir's stop-after-loss already read it on paper).
+                if constexpr (kMtf || kTrend) strategy.notify_trade_filled(completed.direction, completed.exit_reason, completed.pnl_usd);
+                else                          strategy.notify_trade_filled(completed.direction, completed.exit_reason);
                 // Belt-and-suspenders: re-send cancel for any stop the exchange might
                 // still hold, then flush tid=308 to prompt Rithmic to deliver the ACK.
                 if (!orb_cfg.dry_run) {
@@ -3234,8 +3404,12 @@ asio::awaitable<void> run_executor(const OrbConfig& orb_cfg,
     // check, strategy, and the per-minute visibility log.
     bool first_tick_received = false;
     int  last_log_minute     = -1;
+    notif::FeedLagMinute feed_lag_min;   // pg feed: worst / latest tick delay per minute → one [FEED-LAG] line a minute
     auto process_tick = [&](const OrbTick& tick) {
                 last_tick_us = tick.ts_micros;   // book freshness is judged against the print, not wall time
+                if (orb_cfg.md_from_pg())
+                    feed_lag_min.add(std::chrono::duration_cast<std::chrono::microseconds>(
+                        std::chrono::system_clock::now().time_since_epoch()).count(), tick.ts_micros);
                 last_tick_px = tick.price;
                 { int rh, rm; tick_et_hm(tick.ts_micros, rh, rm); regime.on_tick(today, rh, rm, tick.ts_micros, tick.price, (double)tick.size); }
                 // Book exits (book_exit_flip / book_tp_imbalance — the paper fleet's __bx/__btp
@@ -3279,11 +3453,48 @@ asio::awaitable<void> run_executor(const OrbConfig& orb_cfg,
                         }
                     }
                 } else {
-                    if (order_mgr.check_trail_and_stop(tick.price)) {
+                    // wick_flag with wf_trail_r (2026-11-09): the strategy owns a trailing stop and there is no target — the host
+                    // checks price against it and ratchets the resting stop through check_external_stop (the mtf_scalper path).
+                    // No trail value (e.g. a restart with a position already open) → the normal bracket check.
+                    bool sl_moved = false;
+                    if constexpr (kTrend) {
+                        // gap_or_retest with gr_trail_r (2026-11-24): the same path once the trail is armed, and the bracket's
+                        // target is kept — check_external_stop has no target leg, so it is checked here.
+                        const bool gr_tr = strategy.gr_trail_on();
+                        const double ts = strategy.wf_trail_on() ? strategy.wf_trail_stop() : gr_tr ? strategy.gr_trail_stop() : std::nan("");
+                        sl_moved = !std::isnan(ts) ? order_mgr.check_external_stop(tick.price, ts) : order_mgr.check_trail_and_stop(tick.price);
+                        if (gr_tr && !std::isnan(ts)) {
+                            const Position tp_pos = order_mgr.position_snapshot();
+                            const bool lng = tp_pos.state == PosState::LONG;
+                            const double r = std::isfinite(tp_pos.tp_r) ? tp_pos.tp_r : orb_cfg.tp_r;
+                            if ((lng || tp_pos.state == PosState::SHORT) && tp_pos.r_dist > 0.0 && r > 0.0) {
+                                const double target = lng ? tp_pos.entry_price + r * tp_pos.r_dist : tp_pos.entry_price - r * tp_pos.r_dist;
+                                if (lng ? tick.price >= target : tick.price <= target) {
+                                    LOG("[EXECUTOR] gap_or_retest target hit with the trail armed: price=%.2f target=%.2f", tick.price, target);
+                                    order_mgr.flatten_now("take_profit", tick.price); sl_moved = true;
+                                }
+                            }
+                        }
+                    } else {
+                        sl_moved = order_mgr.check_trail_and_stop(tick.price);
+                    }
+                    if (sl_moved) {
                         flush_position(db.get(), today, order_mgr, strategy,
                                        orb_cfg.dry_run || order_plant->connected, orb_cfg.point_value,
                                        md_up());
                     }
+                }
+                // Own day guard (daily_profit_cap / daily_loss_flatten incl. the OPEN leg), every tick, every engine, dry or
+                // live: realised today (RiskManager, seeded from the DB on restart) + the open position at this print. The
+                // broker check above stays; whichever number trips first flattens. 2026-11-04 (day_guard.hpp).
+                if (!broker_cap_halted && (orb_cfg.daily_loss_flatten < 0.0 || orb_cfg.daily_profit_cap > 0.0)) {
+                    const Position gp = order_mgr.position_snapshot();
+                    const int gdir = gp.state == PosState::LONG ? 1 : gp.state == PosState::SHORT ? -1 : 0;
+                    const double gentry = gp.fill_price_actual > 0.0 ? gp.fill_price_actual : gp.entry_price;
+                    const double open_usd = day_guard::open_leg_usd(gdir, gentry, gp.qty, tick.price, orb_cfg.point_value);
+                    const double own_day  = risk.daily_pnl() + open_usd;
+                    const auto hit = day_guard::check(own_day, orb_cfg.daily_profit_cap, orb_cfg.daily_loss_flatten);
+                    if (hit != day_guard::Hit::None) trip_day_cap(hit == day_guard::Hit::ProfitCap, own_day, "own (realised + open)");
                 }
                 // Broker trailing drawdown, tick by tick while a position is open: the prop firm
                 // marks the intraday peak INCLUDING open profit; the sampled tid=451 balance can miss
@@ -3298,10 +3509,10 @@ asio::awaitable<void> run_executor(const OrbConfig& orb_cfg,
                             broker_hwm = peak;
                             if (!std::isnan(last_broker_bal))
                                 risk.set_broker_room(notif::broker_drawdown_room(last_broker_bal, broker_hwm,
-                                                                                 orb_cfg.trailing_drawdown_cap));
+                                                                                 orb_cfg.trailing_drawdown_cap, orb_cfg.drawdown_floor_lock));
                             LOG("[EXECUTOR] [BROKER-HWM] open-position peak %.2f (flat %.2f + (mfe %.2f + %.2f) x %.0f x %d) — halt level now %.2f",
                                 peak, broker_flat_bal, ps.mfe, orb_cfg.hwm_margin_pts, orb_cfg.point_value, ps.qty,
-                                broker_hwm - orb_cfg.trailing_drawdown_cap);
+                                notif::broker_floor(broker_hwm, orb_cfg.trailing_drawdown_cap, orb_cfg.drawdown_floor_lock));
                         }
                     }
                 }
@@ -3323,6 +3534,13 @@ asio::awaitable<void> run_executor(const OrbConfig& orb_cfg,
                 int cur_min = et_h * 60 + et_m;
                 if (cur_min != last_log_minute) {
                     last_log_minute = cur_min;
+                    if (orb_cfg.md_from_pg()) {   // the minute just ended: how far behind the wall clock its ticks were processed
+                        const auto fl = feed_lag_min.take();
+                        if (fl.n > 0)
+                            LOG("[FEED-LAG] ET=%02d:%02d previous minute: worst %.1fs, latest %.1fs over %d ticks (entries skipped above %.1fs)%s",
+                                et_h, et_m, fl.max_s, fl.last_s, fl.n, orb_cfg.feed_max_lag_s,
+                                orb_cfg.feed_max_lag_s > 0.0 && fl.max_s > orb_cfg.feed_max_lag_s ? " — OVER THE LIMIT" : "");
+                    }
                     if constexpr (kTrend) {
                         Position psnap = order_mgr.position_snapshot();
                         LOG("[EXECUTOR] TREND ET=%02d:%02d px=%.2f pos_state=%d engine_in_pos=%d sl=%.2f trades=%d/%d book=%s%s",
@@ -3408,6 +3626,8 @@ asio::awaitable<void> run_executor(const OrbConfig& orb_cfg,
                     strategy.notify_trade_filled(OrbSignal::FLATTEN_EOD, "warmup_replay");
                 int done = (db && db->is_connected()) ? db->count_today_trades(today, orb_cfg.cycle_start_epoch) : 0;
                 strategy.seed_trades_today(done);
+                if constexpr (kTrend) if (db && db->is_connected())   // the warm-up's session reset cleared wick_flag's green stop
+                    strategy.seed_day_pnl(db->seed_daily_pnl(orb_cfg.account_label, today));
                 if (!warmup_td.empty()) apply_market_hours(today);   // a replayed rollover's reset_session() cleared it
                 LOG("[PG-FEED] warm-up complete — %d replayed signal(s) ignored; live from now, "
                     "trades_today=%d", warmup_signals_dropped, done);
@@ -3482,7 +3702,8 @@ asio::awaitable<void> run_executor(const OrbConfig& orb_cfg,
                         last_tick_epoch_s.store(
                             std::chrono::duration_cast<std::chrono::seconds>(
                                 std::chrono::system_clock::now().time_since_epoch()).count());
-                        if (!pg_feed_fresh.exchange(true)) {
+                        pg_feed_fresh.store(true);
+                        if (pg_health.on_rows(last_tick_epoch_s.load())) {
                             LOG("[PG-FEED] ticks flowing (%d rows)", n);
                             if (strategy.session().risk_halted &&
                                 strategy.session().halt_reason == "pg_feed_stale")
@@ -4000,7 +4221,7 @@ int main(int argc, char* argv[]) {
     // the dashboard's spawn) passes --config explicitly.
     auto usage = [](FILE* f) {
         std::fprintf(f,
-            "usage: nq_executor --config <config.json> [--dry-run] [--check-config] [--drill orphan]\n"
+            "usage: nq_executor --config <config.json> [--dry-run] [--check-config] [--drill orphan|probe|bracket]\n"
             "  --config        REQUIRED: the account config to trade (config/<account>_config.json)\n"
             "  --dry-run       force dry_run (no orders reach the broker)\n"
             "  --check-config  load + validate the config and exit; connects nowhere\n"
@@ -4029,8 +4250,8 @@ int main(int argc, char* argv[]) {
         std::fprintf(stderr, "FATAL: --config is required — refusing to start on an implicit default\n");
         usage(stderr); return 2;
     }
-    if (!g_drill.empty() && g_drill != "orphan" && g_drill != "probe") {
-        std::fprintf(stderr, "FATAL: unknown --drill '%s' (known: orphan, probe)\n", g_drill.c_str());
+    if (!g_drill.empty() && g_drill != "orphan" && g_drill != "probe" && g_drill != "bracket") {
+        std::fprintf(stderr, "FATAL: unknown --drill '%s' (known: orphan, probe, bracket)\n", g_drill.c_str());
         return 1;
     }
 
@@ -4050,9 +4271,9 @@ int main(int argc, char* argv[]) {
     {
         std::ifstream cf(config_path);
         const std::string text((std::istreambuf_iterator<char>(cf)), std::istreambuf_iterator<char>());
-        for (const char* k : {"\"lv_room_atr\"", "\"lv_near_atr\"", "\"lv_target\"", "\"lv_stop\"", "\"rb_stop_range\"", "\"entry_limit_ticks\"", "\"be_r\"", "\"ft_tf\"", "\"ft_min_pole_atr\"", "\"ft_flow_max\""})
+        for (const char* k : {"\"lv_room_atr\"", "\"lv_near_atr\"", "\"lv_target\"", "\"lv_stop\"", "\"rb_stop_range\"", "\"entry_limit_ticks\"", "\"ft_tf\"", "\"ft_min_pole_atr\"", "\"ft_flow_max\""})
             if (text.find(k) != std::string::npos) {
-                std::fprintf(stderr, "FATAL: config carries %s — level overlays / the range-side stop / limit entries / R-based break-even (be_r) / flag_take (ft_tf) are paper-only (not implemented live)\n", k);
+                std::fprintf(stderr, "FATAL: config carries %s — level overlays / the range-side stop / limit entries / flag_take (ft_tf) are paper-only (be_r is live since 2026-11-12) (not implemented live)\n", k);
                 return 2;
             }
     }
@@ -4077,6 +4298,11 @@ int main(int argc, char* argv[]) {
         orb_cfg.dry_run ? "true" : "false");
     LOG("[EXECUTOR] risk: trailing_dd_cap=$%.0f consistency_cap=%.0f%% broker_room_guard=%s",
         orb_cfg.trailing_drawdown_cap, orb_cfg.consistency_cap_pct * 100.0, orb_cfg.broker_room_guard ? "on" : "OFF");
+    LOG("[EXECUTOR] risk: daily_loss_limit=$%.0f (realised, halts entries)  daily_loss_flatten=%s  daily_profit_cap=%s "
+        "(own realised+open every tick, and the broker day P&L when live)",
+        orb_cfg.daily_loss_limit,
+        orb_cfg.daily_loss_flatten < 0.0 ? ("$" + std::to_string((int)orb_cfg.daily_loss_flatten)).c_str() : "off",
+        orb_cfg.daily_profit_cap   > 0.0 ? ("$" + std::to_string((int)orb_cfg.daily_profit_cap)).c_str()   : "off");
 
     // ── Validate order-plant credentials ─────────────────────────────────────
     if (orb_cfg.rithmic_user.empty()) {

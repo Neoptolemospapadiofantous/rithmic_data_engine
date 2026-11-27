@@ -69,6 +69,12 @@ struct Config {
     double  volume_quota = 0;       // > 0: Lighter Plus/Premium volume quota (hl::VolumeQuota), starting with this many
                                     // credits (a new account: 1,000), shared by every market. 0 = unlimited
     bnpull::Params bn;              // on(): the Binance-lead pull (src/dex/bn_pull.hpp, label paper_bn) — the live rule
+    // Live replica (2026-11-05, mm_paper --live-replica; founder: "make the tests look as much as real life"):
+    bool    quota_free_only = false;   // the volume quota with no credits: every create waits for the free slot …
+    int64_t quota_free_gap_ms = 15'000; // … this far apart (live engine quota_free_gap_s 16)
+    int64_t deadman_rearm_ms = 0;      // > 0: the dead-man re-arm takes a slot this often (live deadman_rearm_s 100)
+    bool    funding = false;           // charge / pay Lighter's hourly funding on the open position (market_stats)
+    double  total_stop_usd = 0;        // > 0: equity since start ≤ −this → flatten and halt for good (live risk.total_stop_usd)
 };
 
 // The frozen setting (mm_robust.cpp candidate, Lighter Standard): width 5, spread ≥ 4 ticks, imbalance
@@ -92,6 +98,7 @@ inline hl::Params frozen_params() {
 struct DayRow {
     std::string day, market;
     double pnl = 0, volume = 0, capture_bps = 0, mk10_bps = 0, max_dd = 0;
+    double funding = 0, fees = 0;          // already inside pnl; reported apart (mm_paper_daily.funding / .fees)
     int64_t fills = 0, flattens = 0;
     double inv_end = 0, inv_usd_end = 0;   // position carried into the next day (0 with day_flatten); log only, not in Postgres
 };
@@ -406,8 +413,35 @@ public:
 
     explicit Portfolio(Config c) : c_(std::move(c)), seq_(c_.reorder_ms) {
         if (c_.rate_per_min > 0) { gate_ = std::make_shared<hl::RequestGate>(); gate_->limit = c_.rate_per_min; gate_->linger_ms = c_.batch_linger_ms; }
-        if (c_.volume_quota > 0) { quota_ = std::make_shared<hl::VolumeQuota>(); quota_->credit = c_.volume_quota; }
+        if (c_.volume_quota > 0 || c_.quota_free_only) {
+            quota_ = std::make_shared<hl::VolumeQuota>();
+            quota_->credit = c_.volume_quota;
+            quota_->free_only = c_.quota_free_only;
+            if (c_.quota_free_only) quota_->free_every_ms = c_.quota_free_gap_ms;
+            quota_->rearm_every_ms = c_.deadman_rearm_ms;
+        }
     }
+    // Lighter market_stats for market m (Config::funding): `funding_ts` = the last settlement (on the hour), `rate_pct` its
+    // rate in % per hour (positive = longs pay), `mark` the mark price. Each settlement is applied once, to the position
+    // held when it is first seen; the settlement already in force when a market is first seen is not ours (baseline).
+    void funding(const std::string& m, int64_t funding_ts, double rate_pct, double mark) {
+        if (!c_.funding || funding_ts <= 0) return;
+        int64_t& last = funding_seen_[m];
+        if (last == 0 || funding_ts <= last) { last = std::max(last, funding_ts); return; }
+        last = funding_ts;
+        auto it = mkts_.find(m);
+        if (it == mkts_.end() || !(mark > 0)) return;
+        const double inv = it->second.sim->running().inv;
+        if (std::abs(inv) < 1e-12) return;
+        const double usd = -inv * mark * rate_pct / 100.0;
+        it->second.sim->apply_funding(usd);
+        funding_total_ += usd;
+        char d[160];
+        std::snprintf(d, sizeof d, "position %.8g × mark %.8g × %.6f %%/h = %+.6f $", inv, mark, rate_pct, usd);
+        emit(funding_ts, "funding", m, d);
+    }
+    double funding_total() const { return funding_total_; }
+    bool total_stopped() const { return total_stop_; }
     // The shared volume quota (nullptr = unlimited): credit left, paid / free / refused transactions.
     const hl::VolumeQuota* volume_quota() const { return quota_.get(); }
     // The shared request limiter (nullptr = none): its counters say how often a quote change waited for a slot.
@@ -553,6 +587,11 @@ public:
                 if (!halted()) for (auto& [m, k] : mkts_) k.recheck_ms = 0;
             }
         }
+        if (c_.total_stop_usd > 0 && !total_stop_ && equity_total() <= -c_.total_stop_usd) {
+            total_stop_ = true;
+            flatten_all();
+            emit(now_ms, "total_stop", "", "equity since start " + fmt(equity_total()) + " ≤ −" + fmt(c_.total_stop_usd) + ": halted for good (live total stop)");
+        }
         if (!loss_stop_ && equity() <= -c_.daily_loss_usd) {
             loss_stop_ = true;
             flatten_all();
@@ -575,7 +614,7 @@ public:
     double equity() const { double e = 0; for (const auto& [m, k] : mkts_) e += k.sim->equity() - k.day_base; return e; }
     double equity_total() const { double e = 0; for (const auto& [m, k] : mkts_) e += k.sim->equity(); return e; }   // since the engine started
     double gross_usd() const { double g = 0; for (const auto& [m, k] : mkts_) g += std::abs(k.sim->inventory_usd()); return g; }
-    bool halted() const { return killed_ || loss_stop_; }
+    bool halted() const { return killed_ || loss_stop_ || total_stop_; }
     const std::string& day() const { return day_; }
     // Per-market (equity, inventory in coin, fills today) for the minute equity rows and the status file.
     struct Snap { std::string market; double equity, inv; int64_t fills; bool halted; };
@@ -663,7 +702,7 @@ private:
                 const auto r = k.sim->new_day();
                 DayRow row;
                 row.day = day_; row.market = m; row.pnl = eq - k.day_base; row.volume = r.volume_usd; row.fills = r.fills;
-                row.flattens = r.flattens; row.max_dd = r.max_dd;
+                row.flattens = r.flattens; row.max_dd = r.max_dd; row.funding = r.funding; row.fees = r.fees;
                 row.capture_bps = r.volume_usd > 0 ? r.capture_bps_sum / r.volume_usd : 0;
                 row.mk10_bps = r.mk_weight > 0 ? r.mk10_bps_sum / r.mk_weight : 0;
                 row.inv_end = k.sim->running().inv; row.inv_usd_end = k.sim->inventory_usd();
@@ -678,7 +717,7 @@ private:
             loss_stop_ = false;
             // The loss stop ends with the day; the kill switch, a dead feed and a stale market keep their halt.
             for (auto& [m, k] : mkts_) {
-                const bool h = killed_ || feed_down_ || k.stale || link_down_.count(m);
+                const bool h = killed_ || total_stop_ || feed_down_ || k.stale || link_down_.count(m);
                 if (k.sim->halted() != h) k.sim->set_halted(h, k.sim->last_book_ms());
             }
             return;
@@ -690,7 +729,7 @@ private:
             const auto r = k.sim->finish();
             DayRow row;
             row.day = day_; row.market = m; row.pnl = r.flat_pnl; row.volume = r.volume_usd; row.fills = r.fills;
-            row.flattens = r.flattens; row.max_dd = r.max_dd;
+            row.flattens = r.flattens; row.max_dd = r.max_dd; row.funding = r.funding; row.fees = r.fees;
             row.capture_bps = r.volume_usd > 0 ? r.capture_bps_sum / r.volume_usd : 0;
             row.mk10_bps = r.mk_weight > 0 ? r.mk10_bps_sum / r.mk_weight : 0;
             if (day_fn_) day_fn_(row);
@@ -703,7 +742,7 @@ private:
         emit(t_ms, "day_roll", "", day_ + " closed; " + d + " opened");
         day_ = d;
         loss_stop_ = false;
-        if (killed_) for (auto& [m, k] : mkts_) k.sim->set_halted(true, t_ms);
+        if (killed_ || total_stop_) for (auto& [m, k] : mkts_) k.sim->set_halted(true, t_ms);
     }
 
     void emit(int64_t t, const std::string& kind, const std::string& m, const std::string& d) { if (event_fn_) event_fn_(t, kind, m, d); }
@@ -737,7 +776,9 @@ private:
     }
     std::map<std::string, HlAnchor> anchors_;   // paper_hl (Config::hl_k > 0): per market, market data only — survives every day roll
     std::string day_;
-    bool killed_ = false, loss_stop_ = false, feed_down_ = false;
+    bool killed_ = false, loss_stop_ = false, feed_down_ = false, total_stop_ = false;
+    std::map<std::string, int64_t> funding_seen_;   // Config::funding: last settlement applied per market
+    double funding_total_ = 0;
     std::set<std::string> link_down_;           // set_link: markets whose own stream is reconnecting (Extended); empty on Lighter
     FillFn fill_fn_;
     EventFn event_fn_;

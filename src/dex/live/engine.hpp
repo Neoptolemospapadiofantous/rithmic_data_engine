@@ -124,6 +124,8 @@ private:
 // build_mm_live_config; only these knobs exist — size, inventory cap and fees stay with the risk config / the venue.
 struct StrategyOverride {
     double half_width_ticks = -1, min_spread_ticks = -1, imb_pull = -1, pause_move_ticks = -1, requote_ticks = -1;
+    double pause_move_bps = -1;   // 2026-11-04: the jump pause in bps of the mid (overrides pause_move_ticks when > 0)
+    double max_improve_ticks = -1;   // 2026-11-05: improve the best bid/ask by at most N venue ticks (0 = join); -1 = off
     int64_t pause_ms = -1;
     // Binance-lead pull (src/dex/bn_pull.hpp, 2026-10-28): 0 = off. Not a hl::Params knob — the engine drives the
     // quoter's overlay from a Binance bookTicker stream (Driver's reference WebSocket).
@@ -141,6 +143,8 @@ struct StrategyOverride {
         if (min_spread_ticks >= 0) p.min_spread_ticks = min_spread_ticks;
         if (imb_pull >= 0) p.imb_pull = imb_pull;
         if (pause_move_ticks >= 0) p.pause_move_ticks = pause_move_ticks;
+        if (pause_move_bps >= 0) p.pause_move_bps = pause_move_bps;
+        if (max_improve_ticks >= 0) p.max_improve_ticks = max_improve_ticks;
         if (pause_ms >= 0) p.pause_ms = pause_ms;
         if (requote_ticks >= 0) p.requote_ticks = requote_ticks;
         if (max_trades_per_min >= 0) p.max_trades_per_min = max_trades_per_min;
@@ -205,6 +209,8 @@ inline int64_t next_run_id(const std::string& state_dir) {
 // ── engine ────────────────────────────────────────────────────────────────────────────────────────────────────
 class Engine : public AccountFeed::Sink {
 public:
+    // An exit that has fallen behind its target is re-priced only after resting this long (see quote()).
+    static constexpr int64_t kExitMinRestMs = 10'000;
     struct Deps {
         Signer& signer;
         HttpClient& http;
@@ -244,19 +250,19 @@ public:
             jrec({{"ev", "start"}, {"run_id", run_id_}, {"mode", mode_name(cfg_.mode)}, {"label", cfg_.label},
                   {"market", cfg_.spec.symbol}, {"market_index", cfg_.spec.market_index}}, true);
         } catch (const JournalError& e) { return refuse("journal unusable at start: " + std::string(e.what())); }
-        auto spec = rest_.order_book_details(cfg_.spec.market_index);
+        auto spec = rest_wait([&] { return rest_.order_book_details(cfg_.spec.market_index); });
         if (!spec) return refuse("orderBookDetails unavailable (" + rest_.last_error() + ")");
         if (spec->size_decimals != cfg_.spec.size_decimals || spec->price_decimals != cfg_.spec.price_decimals ||
             spec->min_base_amount != cfg_.spec.min_base_amount || spec->min_quote_micro != cfg_.spec.min_quote_micro ||
             (!spec->symbol.empty() && spec->symbol != cfg_.spec.symbol))
             return refuse("market metadata differs from the config (" + spec->symbol + ")");
-        auto acct = rest_.account();
+        auto acct = rest_wait([&] { return rest_.account(); });
         if (!acct) return refuse("account unavailable (" + rest_.last_error() + ")");
         if (acct->collateral_micro > cfg_.max_collateral_micro)
             return refuse("capital guard: collateral $" + usd(acct->collateral_micro) + " above max $" + usd(cfg_.max_collateral_micro));
         for (const auto& p : acct->positions)
             if (p.market != cfg_.spec.market_index && p.nonzero()) return refuse("position in an unconfigured market " + std::to_string(p.market));
-        auto nn = rest_.next_nonce(cfg_.api_key_index);
+        auto nn = rest_wait([&] { return rest_.next_nonce(cfg_.api_key_index); });
         if (!nn) return refuse("nextNonce unavailable (" + rest_.last_error() + ")");
         nm_.resync(*nn);
         jrec({{"ev", "nonce_sync"}, {"next", *nn}}, true);
@@ -409,13 +415,37 @@ public:
         }
         if (r == lighter::Book::Apply::Snapshot) { book_snapshot_ = true; set_condition("book_gap", false, false, Pull::None, "", now); }
         if ((r == lighter::Book::Apply::Snapshot || r == lighter::Book::Apply::Delta) && book_.valid() && book_snapshot_) {
-            hl::Book hb = book_.top(20);
+            hl::Book hb = without_own_orders(book_.top(20));
             quoter_.on_book(hb);
+            markouts_on_book(hb.mid(), now);
             offset_.push(hb.t_ms, now);
             last_book_change_ms_ = now;
             ++books_;
             book_dirty_ = true;
         }
+    }
+    // The book the quoter sees, minus our own resting orders (2026-11-04). Live TIA: 141 of 332 orders on 11-04 were
+    // cancelled within 500 ms, mean rest 1.2 s — our own order changed the top of the public book (new best price, mid
+    // jump, spread, size imbalance) and the quoter's jump pause / spread / imbalance gates then pulled it. The paper
+    // engine never sees its own (phantom) orders, so paper filled and live did not. Every live order is stripped, sent
+    // but not yet acknowledged included: the cancels went out 1 ms AFTER the ack, i.e. the public book showed our order
+    // before the account stream confirmed it. A strip never takes more than the level holds; a level emptied by it is
+    // removed; if it would leave a side empty or crossed, the raw book is used.
+    hl::Book without_own_orders(const hl::Book& raw) const {
+        hl::Book b = raw;
+        const double ps = double(pow10i(cfg_.spec.price_decimals)), ss = double(pow10i(cfg_.spec.size_decimals));
+        for (const auto& [coi, o] : tracker_.all()) {
+            if (o.market != mkt() || !is_fillable(o.state) || o.state == OrderState::Unknown) continue;
+            auto& side = o.is_ask ? b.asks : b.bids;
+            const double px = double(o.price) / ps, sz = double(o.remaining()) / ss;
+            for (auto it = side.begin(); it != side.end(); ++it)
+                if (std::abs(it->px - px) < 0.5 / ps) {
+                    it->sz -= sz;
+                    if (it->sz <= 0.5 / ss) side.erase(it);
+                    break;
+                }
+        }
+        return b.valid() ? b : raw;
     }
     void on_public_closed(int64_t now) {
         public_open_ = false;
@@ -835,6 +865,22 @@ private:
         if (!dispatch({ca}, now, Origin::Direct, false)) pending_safety_.push_back(ca);
     }
 
+    // A startup REST read refused by OUR OWN rate window (persisted in rate_window.json, so a restart inside the minute
+    // finds the previous run's requests still counted) waits for a free slot — up to 70 s, which also covers a 429
+    // back-off — instead of exiting (2026-11-04: every systemd restart risked minutes of "start refused" on a 30 s
+    // retry loop). Any other failure returns at once.
+    template <class F>
+    auto rest_wait(F&& f) -> decltype(f()) {
+        const int64_t until = d_.clock.now_ms() + 70'000;
+        auto r = f();
+        bool logged = false;
+        while (!r && rest_.last_error() == "rate budget" && d_.clock.now_ms() < until) {
+            if (!logged) { log("[START] rate window full from the previous run: waiting for a free request slot"); logged = true; }
+            d_.clock.sleep_ms(2'000);
+            r = f();
+        }
+        return r;
+    }
     bool wait_no_open_orders(int64_t budget_ms) {
         int64_t until = d_.clock.now_ms() + budget_ms;
         // a cancel-all lands after Lighter's 300 ms speed bump: "no open orders" read before that proves nothing (and
@@ -1205,13 +1251,38 @@ private:
             int64_t coi = 0;
             try { coi = tracker_.live_on_side(m, is_ask); }
             catch (const OrderStateError& e) { sticky_halt("two_orders", e.what(), now); return; }
-            bool want = quoter_.quote_allowed(!is_ask, inv, book_t, false);
+            // A side that CLOSES the position ignores the quoter's protective gates (jump pause, spread, imbalance,
+            // Binance pull): they guard against being filled into new inventory, and an exit that is cancelled on
+            // every flicker never rests (11-04: long 30.2 TIA, the sell was placed and cancelled 1 ms after its ack,
+            // every 16 s quota slot, while the price fell). It still follows its target and the risk checks.
+            const int64_t pos_m = tracker_.position(m);
+            const bool closing = is_ask ? pos_m > 0 : pos_m < 0;
+            const char* why_not = closing ? "" : quoter_.block_reason(!is_ask, inv, book_t, false);
+            bool want = why_not[0] == 0;
             int64_t target = std::llround(quoter_.quote_target(!is_ask, inv) * double(pscale));
-            if (target <= 0) want = false;
+            if (target <= 0) { want = false; why_not = "no_target"; }
+            side_block_[s] = why_not;
             if (coi) {
                 const Order& o = tracker_.get(coi);
-                if ((o.state == OrderState::Open || o.state == OrderState::PartiallyFilled) && (!want || std::llabs(o.price - target) > band))
+                // An exit follows its target only when it has fallen BEHIND it (a bid below / an ask above the
+                // target by more than the band) and has rested for kExitMinRestMs. 11-04 live, short 31.4 TIA: the
+                // closing bid was cancelled for "requote" after 20 ms – 4 s on every 3-tick move, then sat out a
+                // 16 s quota slot, so the exit was off the book most of the time while the price ran away. An exit
+                // that is AHEAD of its target (a better price for the market) is never pulled; a runaway price is
+                // the position stop's and the max hold's job, not the requote's.
+                bool move = std::llabs(o.price - target) > band;
+                if (closing && move) {
+                    const bool behind = is_ask ? o.price > target : o.price < target;
+                    const int64_t min_rest = std::max<int64_t>(kExitMinRestMs, cfg_.quota_free_gap_ms);
+                    move = behind && now - o.since_ms >= min_rest;
+                }
+                if ((o.state == OrderState::Open || o.state == OrderState::PartiallyFilled) && (!want || move)) {
+                    const std::string reason = !want ? std::string(why_not) : "requote";
+                    jrec_soft({{"ev", "cancel_why"}, {"coi", coi}, {"side", is_ask ? "ask" : "bid"}, {"why", reason},
+                               {"rest_ms", now - o.since_ms}, {"price", o.price}, {"target", target}, {"closing", closing}});
+                    ++cancel_why_[reason];
                     submit_cancel(coi, now);
+                }
                 continue;
             }
             if (!want) continue;
@@ -1737,6 +1808,12 @@ private:
                 {"quoting_block", quoting_block(now)}, {"halts", h},
                 {"position_stops", position_stops_}, {"unrealised_usd", double(last_unreal_micro_) / kMicro},
                 {"position_held_s", pos_since_ms_ ? (now - pos_since_ms_) / 1000 : 0},
+                {"entry_px", entry_px_ > 0 ? nlohmann::json(format_decimal(entry_px_, cfg_.spec.price_decimals)) : nlohmann::json(nullptr)},
+                {"mid", book_.valid() ? nlohmann::json(book_.top(1).mid()) : nlohmann::json(nullptr)},
+                {"best_bid", book_.valid() ? nlohmann::json(book_.top(1).bids[0].px) : nlohmann::json(nullptr)},
+                {"best_ask", book_.valid() ? nlohmann::json(book_.top(1).asks[0].px) : nlohmann::json(nullptr)},
+                {"bid_block", side_block_[0]}, {"ask_block", side_block_[1]}, {"cancel_why", cancel_why_}, {"markout_bps", {{"n", mk_n_[2]}, {"1s", mk_n_[0] ? mk_sum_[0] / double(mk_n_[0]) : 0.0},
+                                  {"10s", mk_n_[1] ? mk_sum_[1] / double(mk_n_[1]) : 0.0}, {"60s", mk_n_[2] ? mk_sum_[2] / double(mk_n_[2]) : 0.0}}},
                 {"position", format_decimal(tracker_.position(mkt()), cfg_.spec.size_decimals)},
                 {"exchange_position", format_decimal(exch_pos_, cfg_.spec.size_decimals)},
                 {"equity_usd", double(equity_) / kMicro}, {"collateral_usd", double(collateral_) / kMicro},
@@ -1817,6 +1894,28 @@ private:
     int64_t exch_pos_ = 0, ws_pos_ = 0;
     int64_t entry_px_ = 0, entry_pos_ = 0, pos_since_ms_ = 0, pos_stop_until_ms_ = 0, last_unreal_micro_ = 0;
     int64_t position_stops_ = 0;
+    const char* side_block_[2] = {"", ""};       // last quote() pass: why each side is not quoting ("" = it may)
+    std::map<std::string, int64_t> cancel_why_;  // quote cancels by reason (2026-11-04)
+    // Markouts of our own fills (2026-11-05): the mid 1 s / 10 s / 60 s after each fill, in bps of the fill price,
+    // positive = the price moved our way. The paper engine has always recorded them; live had only round-trip P&L.
+    static constexpr int64_t kMarkoutS[3] = {1, 10, 60};
+    struct PendingMarkout { int64_t t_ms, coi; bool sell; double px; int next; };
+    std::vector<PendingMarkout> markouts_;
+    double mk_sum_[3] = {0, 0, 0};
+    int64_t mk_n_[3] = {0, 0, 0};
+    void markouts_on_book(double mid, int64_t now) {
+        if (markouts_.empty() || !(mid > 0)) return;
+        for (auto& m : markouts_) {
+            while (m.next < 3 && now - m.t_ms >= kMarkoutS[m.next] * 1000) {
+                const double bps = (m.sell ? m.px - mid : mid - m.px) / m.px * 1e4;
+                mk_sum_[m.next] += bps; ++mk_n_[m.next];
+                jrec_soft({{"ev", "markout"}, {"coi", m.coi}, {"h_s", kMarkoutS[m.next]}, {"side", m.sell ? "sell" : "buy"},
+                           {"price", m.px}, {"mid", mid}, {"bps", bps}});
+                ++m.next;
+            }
+        }
+        markouts_.erase(std::remove_if(markouts_.begin(), markouts_.end(), [](const PendingMarkout& m) { return m.next >= 3; }), markouts_.end());
+    }
     bool have_exch_pos_ = false, have_ws_pos_ = false;
     std::string imf_;
     bool have_imf_ = false, leverage_ok_ = false;
@@ -1915,6 +2014,8 @@ inline void Engine::on_fills(const std::vector<AcctFill>& fills, bool snapshot, 
                   {"qty", f.qty}, {"price", f.price}, {"maker", f.maker}, {"type", f.type}, {"position", tracker_.position(mkt())},
                   {"source", snapshot ? "snapshot" : "stream"}}, true);
         } catch (const JournalError& e) { journal_failure(e.what(), now); }
+        if (!snapshot && markouts_.size() < 1000)
+            markouts_.push_back({now, f.client_index, f.is_ask, double(f.price) / double(pow10i(cfg_.spec.price_decimals)), 0});
         if (!first_fill_alerted_) { first_fill_alerted_ = true; alert("first_fill", "first fill of the day: " + std::string(f.is_ask ? "sold " : "bought ") + fmt_base(f.qty) + " @ " + format_decimal(f.price, cfg_.spec.price_decimals), now); }
         if (f.type == "liquidation" || f.type == "deleverage") sticky_halt("liquidation", f.type + " fill " + std::to_string(f.trade_id), now);
         bool ours = f.client_index > 0 && (f.client_index >> 20) >= 1 && (f.client_index >> 20) <= run_id_;
