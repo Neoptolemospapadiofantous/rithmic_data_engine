@@ -11,6 +11,7 @@
   "fcm_id": "Tradeify",
   "ib_id": "Tradeify",
   "daily_loss_limit": -500.0,
+  "daily_loss_flatten": -400.0,
   "trailing_drawdown_cap": 1000.0,
   "consistency_cap_pct": 0.3,
   "commission_rt": 1.82,

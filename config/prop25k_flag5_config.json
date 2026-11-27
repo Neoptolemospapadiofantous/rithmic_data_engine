@@ -20,6 +20,7 @@
   "warmup_minutes": 6000,
   "starting_balance": 25000.0,
   "daily_loss_limit": -600.0,
+  "daily_loss_flatten": -500.0,
   "trailing_drawdown_cap": 1000.0,
   "consistency_cap_pct": 0,
   "dry_run": true,
