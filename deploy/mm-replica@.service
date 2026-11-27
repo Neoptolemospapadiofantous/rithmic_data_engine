@@ -1,0 +1,27 @@
+# mm-replica@<variant>_<MARKET>.service — one LIVE-REPLICA paper account (scripts/mm_replica.sh), 24/7. Paper only — no keys,
+# no orders. 2026-11-05 (founder: "make the tests look as much as real life"): replaces the 57-market p44 A/B copies, which
+# ran with no quota, no funding, free exits and 15 ms delays — things one live account never has.
+# Install: cp deploy/mm-replica@.service ~/.config/systemd/user/ && systemctl --user daemon-reload &&
+#          for v in ctl j0 j1 w15; do for m in TIA ZRO SPX BCH GRAM; do systemctl --user enable --now mm-replica@${v}_${m}; done; done
+[Unit]
+Description=Lighter live-replica paper account %i (scripts/mm_replica.sh)
+After=network-online.target postgresql.service
+Wants=network-online.target
+StartLimitIntervalSec=0
+
+[Service]
+Type=simple
+WorkingDirectory=/home/theone/Desktop/rithmic_engine
+ExecStart=/home/theone/Desktop/rithmic_engine/scripts/mm_replica.sh %i
+StandardOutput=append:/home/theone/Desktop/rithmic_engine/data/logs/mm_replica_%i.log
+StandardError=append:/home/theone/Desktop/rithmic_engine/data/logs/mm_replica_%i.log
+Restart=always
+RestartSec=30
+KillSignal=SIGTERM
+TimeoutStopSec=20
+Nice=10
+OOMScoreAdjust=100
+MemoryMax=192M
+
+[Install]
+WantedBy=default.target

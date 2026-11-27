@@ -272,6 +272,11 @@ fi
 [ -x scripts/mm_market_rank.sh ] && { mkdir -p "$OUT/premium"; MM_RANK_LABEL=paper_prem44 MM_RANK_OUT="$OUT/premium" scripts/mm_market_rank.sh > /dev/null 2>&1 || true; }
 # forward check of "skip the 8 busiest Lighter markets" (2026-10-31, pre-registered in the script): $OUT/busy{,_inv1}/report.md
 [ -x scripts/mm_busy_rule.sh ] && { MM_BUSY_LABEL=paper_prem44inv3 MM_BUSY_OUT="$OUT/busy" scripts/mm_busy_rule.sh > /dev/null 2>&1 || true; MM_BUSY_LABEL=paper_prem44 MM_BUSY_OUT="$OUT/busy_inv1" scripts/mm_busy_rule.sh > /dev/null 2>&1 || true; }
+# the daily what-to-trade list (2026-11-03, founder; rule in the script, after the busy rule refreshed its cache):
+# $OUT/trade_list/{latest.md,latest.json,<day>.md} + one Telegram line
+# live-replica accounts (scripts/mm_replica.sh, 2026-11-05): the A/B judge → $OUT/replica/report.{md,json}
+[ -x scripts/mm_replica_report.sh ] && { scripts/mm_replica_report.sh "$OUT/replica" > /dev/null 2>&1 || log "mm_replica_report.sh failed"; }
+[ -x scripts/mm_trade_list.sh ] && { MM_TL_OUT="$OUT/trade_list" MM_TL_NOTIFY="$NOTIFY" scripts/mm_trade_list.sh > /dev/null 2>&1 || true; }
 
 # all-data view for the /mm page (history + every live recording + regime filters; fail-open)
 [ -x scripts/mm_alldata.sh ] && scripts/mm_alldata.sh || true

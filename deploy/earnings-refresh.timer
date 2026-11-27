@@ -1,0 +1,10 @@
+[Unit]
+Description=Weekday earnings-release refresh at 16:45 and 08:45 New York time
+
+[Timer]
+OnCalendar=Mon..Fri 16:45 America/New_York
+OnCalendar=Mon..Fri 08:45 America/New_York
+Persistent=true
+
+[Install]
+WantedBy=timers.target

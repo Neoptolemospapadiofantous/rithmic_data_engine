@@ -1,0 +1,11 @@
+# ndx-snapshot.service — one Nasdaq-100 members snapshot (scripts/ndx_snapshot.sh → data/ndx_snapshots/<date>.jsonl).
+# Fired by ndx-snapshot.timer. Research data only (intraday breadth tests); no Postgres, no orders.
+# Install: cp deploy/ndx-snapshot.{service,timer} ~/.config/systemd/user/ &&
+#          systemctl --user daemon-reload && systemctl --user enable --now ndx-snapshot.timer
+[Unit]
+Description=Nasdaq-100 members snapshot (research)
+
+[Service]
+Type=oneshot
+WorkingDirectory=/home/theone/Desktop/rithmic_engine
+ExecStart=/bin/bash /home/theone/Desktop/rithmic_engine/scripts/ndx_snapshot.sh

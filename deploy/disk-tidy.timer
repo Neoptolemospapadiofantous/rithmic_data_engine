@@ -1,0 +1,9 @@
+[Unit]
+Description=Run disk-tidy.service nightly at 04:10 local (after the 03:30 local backup)
+
+[Timer]
+OnCalendar=*-*-* 04:10:00
+Persistent=true
+
+[Install]
+WantedBy=timers.target

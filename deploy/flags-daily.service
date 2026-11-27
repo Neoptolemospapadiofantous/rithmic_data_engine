@@ -1,0 +1,16 @@
+# flags-daily.service — the evening check of the wick-flag forward test (2026-11-04; docs/flags_playbook.md), weekdays 16:40 New
+# York via flags-daily.timer. LOCAL box, systemd USER unit. Runs scripts/flags_daily.sh: replays the session through each dry arm's
+# config, compares the entries with the arm's log, writes the KPIs + expectation band to data/flags_forward/<date>.txt + report.md,
+# one Telegram line (grid-notify) only on a parity mismatch or a path below the band. Read-only.
+# Install: cp deploy/flags-daily.{service,timer} ~/.config/systemd/user/ && systemctl --user daemon-reload &&
+#          systemctl --user enable --now flags-daily.timer
+[Unit]
+Description=Weekday 16:40 New York: wick-flag forward test parity + KPIs
+
+[Service]
+Type=oneshot
+WorkingDirectory=/home/theone/Desktop/rithmic_engine
+ExecStart=/bin/bash /home/theone/Desktop/rithmic_engine/scripts/flags_daily.sh
+Nice=15
+StandardOutput=append:/home/theone/Desktop/rithmic_engine/data/logs/flags_daily.log
+StandardError=append:/home/theone/Desktop/rithmic_engine/data/logs/flags_daily.log

@@ -1,0 +1,23 @@
+# mm-paper-slot2-local.service — 2026-11-04 slot test (founder: "test all"): live TIA had 0 fills in 9 h because a new order
+# waits for the free 16 s slot and the Binance pull cancels it. Four copies, identical to live ($14, 1 quote of inventory,
+# 4 s pause, 5-tick min spread, 3-tick requote, maker fee 0), ONE knob changed each: 2 s slot (paid credits) + Binance pull 4 bps. Paper only — no orders.
+[Unit]
+Description=Lighter paper MM slot test: 2 s slot (paid credits) + Binance pull 4 bps (label paper_slot2)
+After=network-online.target postgresql.service
+Wants=network-online.target
+StartLimitIntervalSec=0
+
+[Service]
+Type=simple
+WorkingDirectory=/home/theone/Desktop/rithmic_engine
+ExecStart=/home/theone/Desktop/rithmic_engine/build/mm_paper --label paper_slot2 --order-usd 14 --max-inv 1 --daily-loss 15 --latency-ms 300 --place-latency-ms 15 --cancel-latency-ms 15 --maker-fee-bps 0 --pause-move-ticks 1 --pause-ms 4000 --min-spread-ticks 5 --requote-ticks 3 --tick-rule hl --min-place-gap-ms 2000 --bn-pull 500,4,1000 --status data/mm_paper/status_paper_slot2.json --symbols TIA,GRAM,SPX,ZRO,TRX,HBAR
+StandardOutput=append:/home/theone/Desktop/rithmic_engine/data/logs/mm_paper_slot2.log
+StandardError=append:/home/theone/Desktop/rithmic_engine/data/logs/mm_paper_slot2.log
+Restart=always
+RestartSec=30
+Nice=10
+OOMScoreAdjust=100
+MemoryMax=512M
+
+[Install]
+WantedBy=default.target

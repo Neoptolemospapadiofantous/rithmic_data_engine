@@ -1,0 +1,14 @@
+# ndx-snapshot.timer — every minute of the NY cash session (09:30–16:00 ET, weekdays), 30 s after the minute.
+# ~391 requests a day to Nasdaq.com's public list endpoint; ~1.5 MB of JSON lines a day under data/ndx_snapshots/.
+[Unit]
+Description=Nasdaq-100 members snapshot every minute in RTH (research)
+
+[Timer]
+OnCalendar=Mon..Fri 09:30..59:30 America/New_York
+OnCalendar=Mon..Fri 10..15:*:30 America/New_York
+OnCalendar=Mon..Fri 16:00:30 America/New_York
+AccuracySec=1s
+Persistent=false
+
+[Install]
+WantedBy=timers.target

@@ -1,0 +1,15 @@
+# prop-scorecard.service — the daily DRY-RUN SCORECARD per prop book (plan F3, docs/plan_2026-11-03.md), weekdays 16:25 New
+# York via prop-scorecard.timer (after execution-audit 16:10). LOCAL box, systemd USER unit. Runs scripts/prop_scorecard.sh:
+# data/prop_scorecard/<date>.json + report.md, one Telegram line (grid-notify) only when a book turns RED. Read-only.
+# Install: cp deploy/prop-scorecard.{service,timer} ~/.config/systemd/user/ && systemctl --user daemon-reload &&
+#          systemctl --user enable --now prop-scorecard.timer
+[Unit]
+Description=Weekday 16:25 New York: dry-run scorecard per prop book
+
+[Service]
+Type=oneshot
+WorkingDirectory=/home/theone/Desktop/rithmic_engine
+ExecStart=/bin/bash /home/theone/Desktop/rithmic_engine/scripts/prop_scorecard.sh
+Nice=15
+StandardOutput=append:/home/theone/Desktop/rithmic_engine/data/logs/prop_scorecard.log
+StandardError=append:/home/theone/Desktop/rithmic_engine/data/logs/prop_scorecard.log

@@ -1,0 +1,14 @@
+# stage-switch-watch.timer — every minute of the New York session on weekdays, and once after the 15:55 flatten.
+# A passed evaluation must not take the day's second flag at 2 NQ, so the check runs through the session, not only at the close.
+[Unit]
+Description=Stage switch watch — every minute 09:30-16:10 ET on weekdays
+
+[Timer]
+OnCalendar=Mon..Fri *-*-* 09:30..59:20 America/New_York
+OnCalendar=Mon..Fri *-*-* 10..15:*:20 America/New_York
+OnCalendar=Mon..Fri *-*-* 16:00..10:20 America/New_York
+AccuracySec=5s
+Persistent=false
+
+[Install]
+WantedBy=timers.target

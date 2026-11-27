@@ -8,7 +8,7 @@ set -uo pipefail
 REPO="$(cd "$(dirname "$0")/.." && pwd)"; OUT="$REPO/data/regime"; mkdir -p "$OUT"
 UA='Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 Chrome/129.0 Safari/537.36'
 rc=0
-for idx in VIX VIX3M; do
+for idx in VIX VIX3M VIX9D; do   # VIX9D (2026-11-11): the /flags expected-range forecast (bot ui/routers/wickflags.py _range_forecast)
   tmp="$OUT/${idx}_History.csv.tmp"
   if curl -sfL -A "$UA" --max-time 60 -o "$tmp" "https://cdn.cboe.com/api/global/us_indices/daily_prices/${idx}_History.csv" \
      && [[ $(wc -l < "$tmp") -gt 1000 ]] && head -1 "$tmp" | grep -q CLOSE; then

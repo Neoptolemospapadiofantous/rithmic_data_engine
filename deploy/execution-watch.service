@@ -6,4 +6,7 @@ Description=Intraday execution watch for the live executor (unit, mode, broker s
 [Service]
 Type=oneshot
 WorkingDirectory=/home/theone/Desktop/rithmic_engine
+# Every dry prop book's feed health (2026-11-04, prop scorecard: three books ran blind for five days). '-' = its exit code
+# never fails the unit, and it runs first so the live check below is unchanged.
+ExecStart=-/home/theone/Desktop/rithmic_engine/scripts/execution_watch.sh --dry-books
 ExecStart=/home/theone/Desktop/rithmic_engine/scripts/execution_watch.sh tradeify

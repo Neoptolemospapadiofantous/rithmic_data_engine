@@ -1,0 +1,9 @@
+[Unit]
+Description=ABK forward test report, weekdays 16:45 ET (after flags-daily 16:40)
+
+[Timer]
+OnCalendar=Mon..Fri 16:45 America/New_York
+Persistent=true
+
+[Install]
+WantedBy=timers.target

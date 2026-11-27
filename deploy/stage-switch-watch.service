@@ -1,0 +1,10 @@
+# stage-switch-watch.service — one pass of scripts/stage_switch.sh watch (evaluation target / max loss / funded breach / payout ready).
+# Install (user units): cp deploy/stage-switch-watch.{service,timer} ~/.config/systemd/user/ && systemctl --user daemon-reload &&
+#                       systemctl --user enable --now stage-switch-watch.timer
+[Unit]
+Description=Stage switch watch — Lucid Pro evaluation / funded stage of the flag book
+
+[Service]
+Type=oneshot
+WorkingDirectory=/home/theone/Desktop/rithmic_engine
+ExecStart=/home/theone/Desktop/rithmic_engine/scripts/stage_switch.sh watch

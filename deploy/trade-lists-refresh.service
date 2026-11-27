@@ -1,0 +1,13 @@
+# trade-lists-refresh.service — scripts/trade_lists_refresh.sh: research trade lists to the last completed session, on the second drive.
+# Install: cp deploy/trade-lists-refresh.{service,timer} ~/.config/systemd/user/ && systemctl --user daemon-reload &&
+#          systemctl --user enable --now trade-lists-refresh.timer
+[Unit]
+Description=Refresh the research trade lists to the last completed session
+
+[Service]
+Type=oneshot
+WorkingDirectory=/home/theone/Desktop/rithmic_engine
+ExecStart=/bin/bash /home/theone/Desktop/rithmic_engine/scripts/trade_lists_refresh.sh --quiet
+Nice=19
+StandardOutput=append:/home/theone/Desktop/rithmic_engine/data/logs/trade_lists_refresh.log
+StandardError=append:/home/theone/Desktop/rithmic_engine/data/logs/trade_lists_refresh.log

@@ -5,7 +5,7 @@
 # `nq_executor --drill probe` as a transient unit: once the exchange confirms the account FLAT it
 # sends ONE BUY LIMIT 100 pts below the last price (cannot fill in the seconds it rests), waits for
 # the exchange to accept it (status "open"), cancels it and waits for the cancel to complete. Then it
-# restarts the live executor — always, pass or fail — and checks it came back.
+# restarts the live executor — pass or fail — IF it was running before, and checks it came back.
 #
 #   scripts/order_probe.sh [account]            (default tradeify)
 #   scripts/order_probe.sh tradeify --force     allow inside 09:25-10:35 ET (the ORB entry window)
@@ -30,9 +30,13 @@ last_pos=$(grep -a 'pos=' "$LOG" 2>/dev/null | tail -1)
 last_net=$(grep -a '\[BROKER\] balance' "$LOG" | tail -1 | grep -oE 'exchange_net=-?[0-9]+' | cut -d= -f2)
 [[ "${last_net:-0}" == 0 ]] || { echo "refusing: broker reports exchange_net=$last_net"; exit 2; }
 
+# restart the live executor only if it was running before the probe (2026-11-05: it restarted a STOPPED live unit — that would
+# have started live trading on an account the founder had switched off)
+WAS_ACTIVE=0; systemctl --user is-active --quiet "$UNIT" && WAS_ACTIVE=1
 restore() {
   systemctl --user stop "$PROBE" >/dev/null 2>&1 || true
   rm -f NO_DEPLOY
+  if (( ! WAS_ACTIVE )); then echo "live executor $UNIT was not running before the probe — left stopped"; return; fi
   systemctl --user start "$UNIT"
   sleep 20
   if systemctl --user is-active --quiet "$UNIT" && tail -n 200 "$LOG" | grep -aq 'BROKER-HWM\] balance='; then

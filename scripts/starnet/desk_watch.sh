@@ -127,4 +127,17 @@ if [[ "$ah" == *'"ok": true'* ]]; then
   read -r used cap < <(python3 -c 'import json,sys; d=json.loads(sys.argv[1]); print(d.get("calls_last_hour",0), d.get("hourly_cap",0))' "$ah" 2>/dev/null || echo "0 0")
   flag pace "$(( cap > 0 && used >= cap ? 1 : 0 ))" "hourly pace cap spent ($used/$cap calls in the last hour) — runs are being refused until it rolls"
 fi
+# the daily review → the founder's phone (2026-11-24): the newest desk/*-REVIEW.md's "Today in short" block, once per file;
+# and one alert when a review exists but none has been written for 26 h
+rv=$(ls -t "$WORK"/desk/*-REVIEW.md 2>/dev/null | head -1 || true)
+if [[ -n "$rv" ]]; then
+  if [[ "$(cat "$STATE/review.sent" 2>/dev/null)" != "$(basename "$rv")" ]]; then
+    short=$(awk '/^## Today in short/{f=1;next} f&&/^## /{exit} f&&NF' "$rv" | head -6 | cut -c1-300)
+    notify "StarNet daily review $(basename "$rv" | cut -c1-10)
+${short:-(no summary block — open $rv)}"
+    basename "$rv" > "$STATE/review.sent"
+  fi
+  age=$(( $(date +%s) - $(stat -c %Y "$rv") ))
+  flag review "$(( age > 93600 ? 1 : 0 ))" "no StarNet daily review for $(( age / 3600 )) h (job REVIEW 23:10 Cyprus) — check StarNet → routines"
+fi
 exit 0

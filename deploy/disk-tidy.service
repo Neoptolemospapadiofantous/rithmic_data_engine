@@ -1,0 +1,11 @@
+[Unit]
+Description=Keep the main disk clear: closed Bitstamp MBO days and old log lines move (verified) to the second drive
+
+[Service]
+Type=oneshot
+WorkingDirectory=/home/theone/Desktop/rithmic_engine
+ExecStart=/bin/bash -c 'scripts/mbo_offload.sh; scripts/log_rotate.sh'
+StandardOutput=append:/home/theone/Desktop/rithmic_engine/data/logs/disk_tidy.log
+StandardError=append:/home/theone/Desktop/rithmic_engine/data/logs/disk_tidy.log
+Nice=15
+IOSchedulingClass=idle

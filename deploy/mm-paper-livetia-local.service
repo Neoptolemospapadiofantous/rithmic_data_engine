@@ -1,0 +1,24 @@
+# mm-paper-livetia-local.service — paper twin of live TIA on Tokyo since 2026-11-04 15:35 UTC (label paper_livetia): the live
+# setting exactly — $14, 1 quote, 16 s order slot, Binance pull 500 ms / 4 bps / 1 s, pause 5 ticks / 4 s, spread >= 5,
+# requote 3. Compare its fills and net per fill with live TIA day by day: paper never sees its own orders, live now strips
+# them (engine without_own_orders), so the two should agree. Paper only — no orders.
+[Unit]
+Description=Lighter paper MM, twin of live TIA (pause 5 ticks, 16 s slot, Binance pull 4 bps), label paper_livetia
+After=network-online.target postgresql.service
+Wants=network-online.target
+StartLimitIntervalSec=0
+
+[Service]
+Type=simple
+WorkingDirectory=/home/theone/Desktop/rithmic_engine
+ExecStart=/home/theone/Desktop/rithmic_engine/build/mm_paper --label paper_livetia --order-usd 14 --max-inv 1 --daily-loss 15 --latency-ms 300 --place-latency-ms 15 --cancel-latency-ms 15 --maker-fee-bps 0 --pause-move-ticks 5 --pause-ms 4000 --min-spread-ticks 5 --requote-ticks 3 --tick-rule hl --min-place-gap-ms 16000 --bn-pull 500,4,1000 --status data/mm_paper/status_paper_livetia.json --symbols TIA
+StandardOutput=append:/home/theone/Desktop/rithmic_engine/data/logs/mm_paper_livetia.log
+StandardError=append:/home/theone/Desktop/rithmic_engine/data/logs/mm_paper_livetia.log
+Restart=always
+RestartSec=30
+Nice=10
+OOMScoreAdjust=100
+MemoryMax=512M
+
+[Install]
+WantedBy=default.target

@@ -19,6 +19,12 @@ EnvironmentFile=/home/theone/Desktop/rithmic_engine/.env
 EnvironmentFile=-/home/theone/Desktop/rithmic_engine/.env.%I
 UnsetEnvironment=NQ_FIRE_TEST_ORDER
 ExecStartPre=/bin/bash -c '[ ! -f /home/theone/Desktop/rithmic_engine/NO_DEPLOY ] || { echo "NO_DEPLOY lockfile present — refusing to start %I"; exit 1; }'
+# Wait for PostgreSQL before starting (2026-11-04). After=postgresql.service above is a NO-OP in a user unit (the user
+# manager cannot see system units), so after the 10-26/10-28 reboots three pg-feed executors started while Postgres was
+# "starting up" and ran blind for five days. pg_isready exits 0 only once the server accepts connections. Fail-open: after
+# 10 min it starts anyway; the executor itself retries with backoff (pg_feed_health.hpp) and exits 3 for a restart.
+ExecStartPre=/bin/bash -c 'for i in $$(seq 1 120); do pg_isready -q -h "$${PG_HOST:-localhost}" -p "$${PG_PORT:-5432}" && exit 0; [ "$$i" = 1 ] && echo "waiting for PostgreSQL before starting %I"; sleep 5; done; echo "PostgreSQL not ready after 600 s, starting %I anyway (the executor retries)"; exit 0'
+TimeoutStartSec=660
 ExecStart=/home/theone/Desktop/rithmic_engine/build/nq_executor --config config/%I_config.json
 StandardOutput=append:/home/theone/Desktop/rithmic_engine/data/logs/nq_executor_%I.log
 StandardError=append:/home/theone/Desktop/rithmic_engine/data/logs/nq_executor_%I.log

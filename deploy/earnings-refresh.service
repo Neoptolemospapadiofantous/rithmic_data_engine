@@ -1,0 +1,15 @@
+# earnings-refresh.service (2026-11-05) — refreshes research/programs/inputs_earnings/megacap_earnings_edgar.txt from SEC EDGAR
+# (scripts/earnings_refresh.sh), the release times the paper variant wf_gap_noearn stands aside on (TrendStrategy wf_skip_news;
+# research/preregistered/2026-11-05_flag_earnings_gaps.md). LOCAL box, systemd USER unit, weekdays 16:45 + 08:45 New York.
+# Install: cp deploy/earnings-refresh.{service,timer} ~/.config/systemd/user/ && systemctl --user daemon-reload &&
+#          systemctl --user enable --now earnings-refresh.timer
+[Unit]
+Description=Mega-cap earnings release times from SEC EDGAR (wf_skip_news)
+
+[Service]
+Type=oneshot
+WorkingDirectory=/home/theone/Desktop/rithmic_engine
+ExecStart=/bin/bash /home/theone/Desktop/rithmic_engine/scripts/earnings_refresh.sh
+Nice=15
+StandardOutput=append:/home/theone/Desktop/rithmic_engine/data/logs/earnings_refresh.log
+StandardError=append:/home/theone/Desktop/rithmic_engine/data/logs/earnings_refresh.log

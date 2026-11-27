@@ -1,0 +1,9 @@
+[Unit]
+Description=Weekday wick-flag forward check at 16:40 New York time
+
+[Timer]
+OnCalendar=Mon..Fri 16:40 America/New_York
+Persistent=false
+
+[Install]
+WantedBy=timers.target

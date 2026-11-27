@@ -1,0 +1,25 @@
+# tick-flag-paper-local.service — forward PAPER test of the tick-bar / time-bar flag ladder (systemd USER unit, 2026-11-08).
+# research/preregistered/2026-11-08_flag_tick_grid.md · src/paper/tick_flag_paper.cpp · report: research/programs/tick_flag_forward.py live
+# Paper only: reads the collector's Postgres ticks, never connects to Rithmic, never sends an order.
+# Install: cp deploy/tick-flag-paper-local.service ~/.config/systemd/user/ && systemctl --user daemon-reload
+#          systemctl --user enable --now tick-flag-paper-local
+[Unit]
+Description=Tick-bar flag ladder forward paper test (collector ticks → data/tick_flags)
+After=network-online.target postgresql.service rithmic-collector-local.service
+StartLimitIntervalSec=0
+
+[Service]
+Type=simple
+WorkingDirectory=/home/theone/Desktop/rithmic_engine
+EnvironmentFile=/home/theone/Desktop/rithmic_engine/.env
+ExecStart=/home/theone/Desktop/rithmic_engine/build/tick_flag_paper --live
+StandardOutput=append:/home/theone/Desktop/rithmic_engine/data/logs/tick_flag_paper.log
+StandardError=append:/home/theone/Desktop/rithmic_engine/data/logs/tick_flag_paper.log
+Restart=always
+RestartSec=15
+Nice=10
+MemoryMax=512M
+OOMScoreAdjust=200
+
+[Install]
+WantedBy=default.target
