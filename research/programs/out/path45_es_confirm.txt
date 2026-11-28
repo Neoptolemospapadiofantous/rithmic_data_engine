@@ -1,0 +1,27 @@
+path45_es_confirm.py — research/preregistered/2026-11-27_path45_es_confirm.md. Read-only. → out/path45_es_confirm.txt
+
+=== ES (the confirmation)
+-- ES gap retest: 1344 trades · cuts choppy ≤ +0.14, straight ≥ +0.26
+   2010-19: straight  40% -0.05R (178) · choppy  44% +0.08R (152) · Δwin  -3.6 | all  40% -0.05R total -27R (536) → skip choppy:  38% -0.10R total -39R (384)
+   2020-26: straight  53% +0.27R (235) · choppy  43% +0.03R (270) · Δwin  +9.9 | all  49% +0.16R total +128R (808) → skip choppy:  51% +0.22R total +119R (538)
+   z (all years) +1.19 · check 1 NO · check 2 (skip rule) NO → NOT CONFIRMED
+-- ES cascade: 2241 trades · cuts choppy ≤ +0.20, straight ≥ +0.32
+   2010-19: straight  45% +0.19R (287) · choppy  40% +0.05R (460) · Δwin  +5.4 | all  39% +0.07R total +85R (1213) → skip choppy:  39% +0.08R total +61R (753)
+   2020-26: straight  45% +0.11R (303) · choppy  39% +0.00R (354) · Δwin  +5.6 | all  43% +0.08R total +78R (1028) → skip choppy:  44% +0.11R total +77R (674)
+   z (all years) +2.06 · check 1 ok · check 2 (skip rule) NO → NOT CONFIRMED
+
+=== NQ (seen on 2026-11-24, for reference)
+-- NQ gap retest: 1436 trades · cuts choppy ≤ +0.14, straight ≥ +0.26
+   2010-19: straight  47% +0.09R (229) · choppy  41% -0.03R (216) · Δwin  +6.0 | all  44% +0.04R total +28R (672) → skip choppy:  46% +0.07R total +34R (456)
+   2020-26: straight  56% +0.34R (272) · choppy  40% -0.04R (249) · Δwin +16.1 | all  49% +0.18R total +135R (764) → skip choppy:  54% +0.28R total +144R (515)
+   z (all years) +3.57 · check 1 ok · check 2 (skip rule) ok → CONFIRMED
+-- NQ cascade: 2428 trades · cuts choppy ≤ +0.20, straight ≥ +0.32
+   2010-19: straight  45% +0.23R (418) · choppy  38% -0.03R (406) · Δwin  +7.3 | all  40% +0.06R total +71R (1252) → skip choppy:  41% +0.10R total +86R (846)
+   2020-26: straight  46% +0.23R (389) · choppy  38% +0.08R (362) · Δwin  +8.2 | all  41% +0.12R total +144R (1176) → skip choppy:  43% +0.14R total +114R (814)
+   z (all years) +3.11 · check 1 ok · check 2 (skip rule) NO → NOT CONFIRMED
+
+=== NQ trades after 2026-11-05 (live lists; path needs bars the frozen cache does not hold → counted only)
+   gap retest: 8 trades, net +310.2 pts
+   cascade: 12 trades, net -527.4 pts
+
+VERDICT: gap retest NOT CONFIRMED · cascade NOT CONFIRMED — the last-45-minute path filter on ES, NQ cuts unchanged

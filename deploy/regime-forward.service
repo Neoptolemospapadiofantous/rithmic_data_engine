@@ -1,0 +1,13 @@
+# regime-forward.service — research/programs/regime_forward.py: record the morning regime (VIX family, dealer gamma) of each completed session
+# and rewrite data/regime_forward/report.md (research only; reads the refreshed trade lists, writes data/regime_forward/ only).
+# Install: cp deploy/regime-forward.{service,timer} ~/.config/systemd/user/ && systemctl --user daemon-reload && systemctl --user enable --now regime-forward.timer
+[Unit]
+Description=Forward record of the morning regime (VIX family, dealer gamma) for the plan trades
+
+[Service]
+Type=oneshot
+WorkingDirectory=/home/theone/Desktop/rithmic_engine
+ExecStart=/bin/bash -c 'python3 research/programs/regime_forward.py record && python3 research/programs/regime_forward.py report > /dev/null'
+Nice=19
+StandardOutput=append:/home/theone/Desktop/rithmic_engine/data/logs/regime_forward.log
+StandardError=append:/home/theone/Desktop/rithmic_engine/data/logs/regime_forward.log

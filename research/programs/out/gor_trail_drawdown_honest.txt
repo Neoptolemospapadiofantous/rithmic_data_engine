@@ -1,0 +1,24 @@
+Gap retest with a 0.5 R trail — drawdown first — HONEST FILL re-run (research/preregistered/2026-11-28_trail_fill_audit.md)
+NQ: 1436 trades 20110707 → 20261105; entry bar found for 1436; path value for 1436; gate would skip 465
+ES: 1344 trades 20110705 → 20261105; entry bar found for 1344; path value for 1344; gate would skip 422
+3 micros, $2.50 a micro a trade, moved-stop exits 2 ticks worse.
+
+== NQ
+  BASE                         | 2011-19: n 672 $   +491/yr dd $ -4,072 win 44% hold 170m run 11 | 2020 → Nov-24: n 533 $+12,044/yr dd $ -4,300 win 52% hold 209m run  5 | last 2 yrs: n 231 $ +2,995/yr dd $ -8,567 win 44% hold 130m run  8
+  T1 trail 0.5 R               | 2011-19: n 672 $   +221/yr dd $ -2,477 win 55% hold  55m run  8 | 2020 → Nov-24: n 533 $ +4,981/yr dd $ -4,130 win 68% hold  64m run  4 | last 2 yrs: n 231 $ +7,430/yr dd $ -6,987 win 65% hold  38m run  4
+  T2 trail 0.5 R + path gate   | 2011-19: n 456 $   +376/yr dd $ -1,761 win 58% hold  55m run  6 | 2020 → Nov-24: n 365 $ +5,629/yr dd $ -2,448 win 70% hold  72m run  3 | last 2 yrs: n 150 $ +5,862/yr dd $ -5,421 win 66% hold  40m run  5
+
+== ES
+  BASE                         | 2011-19: n 536 $   -392/yr dd $ -5,337 win 39% hold 130m run 12 | 2020 → Nov-24: n 581 $ +4,893/yr dd $ -3,691 win 49% hold 218m run  9 | last 2 yrs: n 227 $ +4,585/yr dd $ -2,495 win 45% hold 101m run  7
+  T1 trail 0.5 R               | 2011-19: n 536 $   -579/yr dd $ -5,596 win 47% hold  43m run  7 | 2020 → Nov-24: n 581 $   +593/yr dd $ -5,581 win 61% hold  67m run  8 | last 2 yrs: n 227 $ +3,100/yr dd $ -1,535 win 64% hold  26m run  5
+  T2 trail 0.5 R + path gate   | 2011-19: n 384 $   -450/yr dd $ -4,765 win 47% hold  44m run  7 | 2020 → Nov-24: n 391 $ +1,411/yr dd $ -3,172 win 63% hold  76m run  5 | last 2 yrs: n 147 $ +2,438/yr dd $ -1,587 win 64% hold  26m run  5
+
+== NQ sensitivity (no verdict): trail width
+  trail 0.4 R | 2011-19: $    -63/yr dd $ -3,038 | 2020 → Nov-24: $ +2,282/yr dd $ -6,635 | last 2 yrs: $ +2,192/yr dd $ -7,933
+  trail 0.6 R | 2011-19: $   +274/yr dd $ -2,770 | 2020 → Nov-24: $ +6,206/yr dd $ -4,271 | last 2 yrs: $ +5,410/yr dd $ -7,738
+  trail 0.75 R | 2011-19: $   +546/yr dd $ -3,102 | 2020 → Nov-24: $ +8,534/yr dd $ -4,495 | last 2 yrs: $ +4,530/yr dd $ -9,496
+
+T1 trail 0.5 R: D drawdown smaller in all 3 periods yes · B bootstrap smaller in 80 % (need 80) · P net 2020-24 $+24,140, last 2 yrs $+14,830, 61 % of base (need > 0, > 0, 50) yes · M ES smaller in 1/3, ES net 2020 → $+9,063 NO → FAIL
+T2 trail 0.5 R + path gate: D drawdown smaller in all 3 periods yes · B bootstrap smaller in 93 % (need 80) · P net 2020-24 $+27,278, last 2 yrs $+11,700, 61 % of base (need > 0, > 0, 50) yes · M ES smaller in 3/3, ES net 2020 → $+11,701 yes → PASS (candidate)
+
+VERDICT: T1 FAIL · T2 PASS (candidate)

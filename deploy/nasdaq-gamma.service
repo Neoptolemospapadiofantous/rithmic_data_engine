@@ -1,0 +1,13 @@
+# nasdaq-gamma.service — research/programs/nasdaq_gamma.py fetch: QQQ + NDX option chains from Nasdaq.com before the open → dealer gamma
+# (research only; writes data/regime_forward/nasdaq_gamma.csv and the raw snapshots on the second drive).
+# Install: cp deploy/nasdaq-gamma.{service,timer} ~/.config/systemd/user/ && systemctl --user daemon-reload && systemctl --user enable --now nasdaq-gamma.timer
+[Unit]
+Description=Morning QQQ + NDX option chains → dealer gamma (forward record)
+
+[Service]
+Type=oneshot
+WorkingDirectory=/home/theone/Desktop/rithmic_engine
+ExecStart=/usr/bin/python3 research/programs/nasdaq_gamma.py fetch
+Nice=19
+StandardOutput=append:/home/theone/Desktop/rithmic_engine/data/logs/nasdaq_gamma.log
+StandardError=append:/home/theone/Desktop/rithmic_engine/data/logs/nasdaq_gamma.log

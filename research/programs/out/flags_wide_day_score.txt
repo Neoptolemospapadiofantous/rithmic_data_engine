@@ -1,0 +1,28 @@
+flags_wide_day_score.py — research/preregistered/2026-11-28_flags_wide_day_score.md. Read-only research. → out/flags_wide_day_score.txt
+inputs known per year (share of sessions): 2010:0% 2011:100% 2012:100% 2013:100% 2014:100% 2015:100% 2016:100% 2017:100% 2018:100% 2019:100% 2020:100% 2021:100% 2022:100% 2023:100% 2024:100% 2025:100% 2026:100%
+
+flags: 3076 trades · all 2010-19 +0.369 R (n 1735) · 2020-26 +0.480 R (n 1341) · last 2 yrs +0.566 R (n 373)
+
+== PRIMARY: score in its top third vs the rest
+  combined score             2010-19 kept  486 +0.660 / rest 1067 +0.263 p 0.073 | 2020-26 kept  496 +0.689 / rest  845 +0.358 p 0.160 | last 2 yrs kept  163 +0.474 / rest  210 +0.637
+
+== each input alone, top third vs rest (no verdict)
+  a yesterday RV             2010-19 kept  487 +0.650 / rest 1070 +0.285 p 0.104 | 2020-26 kept  492 +0.754 / rest  849 +0.322 p 0.079 | last 2 yrs kept  143 +0.599 / rest  230 +0.546
+  b 5-day RV                 2010-19 kept  460 +0.601 / rest 1093 +0.297 p 0.175 | 2020-26 kept  489 +0.530 / rest  852 +0.452 p 0.750 | last 2 yrs kept  154 +0.468 / rest  219 +0.635
+  c VIX9D                    2010-19 kept  417 +0.921 / rest 1032 +0.223 p 0.002 | 2020-26 kept  464 +0.548 / rest  877 +0.445 p 0.676 | last 2 yrs kept  144 +0.382 / rest  229 +0.682
+  d short gamma (-NET)       2010-19 kept  460 +0.523 / rest 1092 +0.342 p 0.417 | 2020-26 kept  477 +0.808 / rest  864 +0.299 p 0.035 | last 2 yrs kept  161 +0.678 / rest  212 +0.481
+
+== terciles of the score (no verdict): trades, R, win %
+  2010-19: low n 552 +0.251 R win 15% | middle n 515 +0.276 R win 13% | high n 486 +0.660 R win 17%
+  2020-26: low n 472 +0.371 R win 13% | middle n 373 +0.340 R win 12% | high n 496 +0.689 R win 17%
+  last 2 yrs: low n 107 +0.779 R win 17% | middle n 103 +0.490 R win 15% | high n 163 +0.474 R win 16%
+
+== skip the bottom third (no verdict): R a year and worst drawdown in R, all flags vs skip-low
+  2010-19    all flags        1735 trades ·  +70.6 R a year · worst drawdown  75.7 R
+  2010-19    skip low third   1183 trades ·  +55.3 R a year · worst drawdown  54.5 R
+  2020-26    all flags        1341 trades · +105.6 R a year · worst drawdown  46.8 R
+  2020-26    skip low third    869 trades ·  +76.9 R a year · worst drawdown  44.4 R
+  last 2 yrs all flags         373 trades · +105.6 R a year · worst drawdown  21.6 R
+  last 2 yrs skip low third    266 trades ·  +63.9 R a year · worst drawdown  26.0 R
+
+VERDICT: FAIL — combined wide-day score, top third vs rest: kept − rest +0.397 / +0.332 / -0.163 R (2010-19 / 2020-26 / last 2 yrs), p 0.073 / 0.160

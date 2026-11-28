@@ -1,0 +1,27 @@
+0.5 R trail (wf_trail_r / TRAIL_R) — replay fill at the stop price vs GAP_FILL=1 (fill at the bar's first print when the stop is already passed)
+run 2026-11-28, build-exp/wick_flag_replay_gapfill, config/abk_flags_config.json, 10 MNQ, $ incl. costs
+
+3 months 2026-08-26 → 11-25
+base          trades 48  pts   1872.50  usd   36576.40  win 18.8%  PF 2.65
+base_gap      trades 48  pts   1872.50  usd   36576.40  win 18.8%  PF 2.65
+trailr        trades 60  pts    323.11  usd    5370.50  win 50.0%  PF 1.95
+trailr_gap    trades 60  pts    184.01  usd    2588.00  win 46.7%  PF 1.42
+trailbar      trades 60  pts    214.50  usd    3198.00  win 51.7%  PF 1.25
+trailbar_gap  trades 60  pts    214.50  usd    3198.00  win 51.7%  PF 1.25
+
+5 years 2021-11-26 → 2026-11-25
+base          trades 1034  pts   8436.50  usd  149911.20  win 13.8%  PF 1.57
+base_gap      trades 1034  pts   8436.50  usd  149911.20  win 13.8%  PF 1.57
+trailr        trades 1202  pts   1469.47  usd    7516.10  win 45.2%  PF 1.31
+trailr_gap    trades 1202  pts     27.76  usd  -21318.90  win 39.9%  PF 1.00
+trailbar      trades 1175  pts    620.25  usd   -8980.00  win 40.4%  PF 1.05
+
+points by year: base / trail as replayed / trail honest fill
+2021      247.0      35.1       0.2 
+2022      985.0      53.1    -247.2 
+2023      375.5     -56.0    -256.8 
+2024     1975.8     448.8     262.5 
+2025     1483.8     479.6     117.8 
+2026     3369.5     509.0     151.2 
+
+dry session-flag books 2026-11-10 → 11-27 (live_trades, 1 NQ): 128 trades, all stop exits, 51 exits > 1 pt past the recorded stop, 225.75 pts past in total; book total -133.00 pts

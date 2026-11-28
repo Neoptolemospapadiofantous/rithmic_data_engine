@@ -36,6 +36,7 @@ REPO="$(cd "$(dirname "$0")/.." && pwd)"; cd "$REPO"
 OUTD=data/prop_scorecard; mkdir -p "$OUTD"
 STATE="$OUTD/.verdicts"; NEED_SESSIONS=20
 TMP=$(mktemp -d); trap 'rm -rf "$TMP"' EXIT
+LOG_ARCH="${LOG_ARCHIVE:-/media/theone/381C48C51C48803C/rithmic_archive/logs}"
 
 env_get() { grep -E "^$1=" .env 2>/dev/null | head -1 | cut -d= -f2- | tr -d "'\"" || true; }   # never source .env
 export PGPASSWORD="$(env_get PG_PASSWORD)"
@@ -87,10 +88,20 @@ win_lines() {   # log a b
 hm() { TZ=America/New_York date -d "@$1" +%H:%M; }
 mins() { local h=${1%%:*} m=${1##*:}; echo $(( 10#$h * 60 + 10#${m:0:2} )); }
 
+# The session's END for a day (ET "HH:MM") from the CME calendar (2026-11-27: on Thanksgiving and the day after, the hours after the 13:00 /
+# 13:15 ET close were scored as feed gaps, stale lines and missing log minutes — every book AMBER for a closed market). early_close →
+# close_ct + 1 h; holiday → 09:30 (no session: the day scores n/a); no row / no database → 16:00.
+declare -A SESS_END
+sess_end() {
+  if [[ -z "${SESS_END[$1]:-}" ]]; then
+    local r; r=$(Q "select kind||'|'||coalesce(to_char(close_ct + interval '1 hour','HH24:MI'),'') from calendar where day='$1' and kind in ('holiday','early_close') order by kind desc limit 1" 2>/dev/null)
+    case "$r" in holiday\|*) SESS_END[$1]="09:30" ;; early_close\|[0-9][0-9]:[0-9][0-9]) SESS_END[$1]="${r#*|}" ;; *) SESS_END[$1]="16:00" ;; esac
+  fi; echo "${SESS_END[$1]}"
+}
 declare -A FEED_CACHE
 feed_gaps() {   # symbol day → "count|max_s"
   local k="$1|$2"; if [[ -z "${FEED_CACHE[$k]:-}" ]]; then
-    FEED_CACHE[$k]=$(Q "with t as (select ts_event, lag(ts_event) over (order by ts_event) prev from ticks where symbol='$1' and ts_event >= ('$2 09:30'::timestamp at time zone 'America/New_York') and ts_event < ('$2 16:00'::timestamp at time zone 'America/New_York')) select count(*) filter (where ts_event-prev > interval '30 seconds')||'|'||coalesce(max(round(extract(epoch from ts_event-prev)::numeric)) filter (where ts_event-prev > interval '30 seconds'),0)||'|'||count(*) from t")
+    FEED_CACHE[$k]=$(Q "with t as (select ts_event, lag(ts_event) over (order by ts_event) prev from ticks where symbol='$1' and ts_event >= ('$2 09:30'::timestamp at time zone 'America/New_York') and ts_event < ('$2 $(sess_end "$2")'::timestamp at time zone 'America/New_York')) select count(*) filter (where ts_event-prev > interval '30 seconds')||'|'||coalesce(max(round(extract(epoch from ts_event-prev)::numeric)) filter (where ts_event-prev > interval '30 seconds'),0)||'|'||count(*) from t")
   fi; echo "${FEED_CACHE[$k]}"
 }
 
@@ -104,9 +115,21 @@ score_book() {
   local tick=0.25; case "$sym" in MCL|CL) tick=0.01 ;; MGC|GC) tick=0.1 ;; esac
   local pinfo plan psrcn; pinfo=$(plan_for "$b" "$dd" "$dll"); plan=${pinfo%%|*}; psrcn=${pinfo#*|}
   local P; P=$(plan_row "$plan")
+  # 2026-11-27: a book whose limits match no prop plan (the own-account-style dry books: trailing_drawdown_cap 15,000) used to die here on
+  # an empty plan row ("scorecard error: awk … exit !( <= 0)") — 13 of 33 books were never scored. They are scored on their OWN limits.
+  if [[ -z "$P" ]]; then
+    plan="own_limits"; psrcn="no prop plan matches: scored on the config's own trailing_drawdown_cap / daily_loss_limit"
+    P="own_limits,$(jq -r '.starting_balance // 50000' "$cfg"),${dd:-0},0,${dll#-},0,0,0,0,0,caps,false,0,0,0,9999,0,0,1,0"   # max_minis 9999: no size limit of its own
+  fi
   local p_start p_dd p_lock p_dl p_maxmin p_evt p_evc p_evdl
   IFS=, read -r _ p_start p_dd p_lock p_dl _ _ _ _ _ _ _ _ _ _ p_maxmin p_evt p_evc _ p_evdl _ <<<"$P"
   local plan_dll=$p_evdl; awk "BEGIN{exit !($plan_dll <= 0)}" && plan_dll=$p_dl
+
+  # days older than the live log: scripts/log_rotate.sh moved the front of the log to the second drive — read both together
+  local live_ep; live_ep=$(LC_ALL=C head -c 2000000 "$L" 2>/dev/null | grep -aoE '^\[[0-9]{10}' | head -1 | tr -d '[')
+  if [[ -n "$live_ep" ]] && (( $(et_epoch "$D -1 day 18:00") < live_ep )) && compgen -G "$LOG_ARCH/nq_executor_${b}.*.log.zst" >/dev/null; then
+    { for a in $(ls "$LOG_ARCH"/nq_executor_${b}.*.log.zst | sort); do zstd -dc < "$a"; done; cat "$L"; } > "$TMP/full.log" 2>/dev/null && L="$TMP/full.log"
+  fi
 
   # book start = first timestamped line of its log (or its first row)
   local first_ep start_day
@@ -120,11 +143,12 @@ score_book() {
   if [[ -z "$start_day" || "$D" < "$start_day" ]]; then
     jq -n --arg b "$b" --arg d "$D" --arg s "${start_day:-}" '{book:$b, date:$d, status:"not_started", start:$s, verdict:"n/a", reasons:["book not started yet"]}'; return; fi
 
-  local rth0 rth1 w0 w1; rth0=$(et_epoch "$D 09:30"); rth1=$(et_epoch "$D 16:00")
+  local rth0 rth1 w0 w1; rth0=$(et_epoch "$D 09:30"); rth1=$(et_epoch "$D $(sess_end "$D")")
+  local rthmin=$(( (rth1 - rth0) / 60 )); (( rthmin < 1 )) && rthmin=1          # 390 on a full day, 225 on a 13:15 close
   w0=$(et_epoch "$D -1 day 18:00"); w1=$(et_epoch "$D 16:05")
   win_lines "$L" "$w0" "$w1" > "$TMP/log"
   local cov; cov=$(LC_ALL=C awk -F'[][]' -v a="$rth0" -v b="$rth1" '$2 + 0 >= a && $2 + 0 < b { m[int(($2 - a) / 60)] = 1 } END { print length(m) }' "$TMP/log")
-  local covp; covp=$(awk -v c="$cov" 'BEGIN{printf "%.3f", c / 390}')
+  local covp; covp=$(awk -v c="$cov" -v n="$rthmin" 'BEGIN{printf "%.3f", c / n}')
   local startline; startline=$(LC_ALL=C grep -a 'Session date:' "$L" 2>/dev/null | LC_ALL=C awk -F'[][]' -v b="$w1" '$2 + 0 <= b' | tail -1)
   local mode_log=unknown; [[ "$startline" == *"dry_run=TRUE"* ]] && mode_log=dry; [[ "$startline" == *"dry_run=FALSE"* ]] && mode_log=LIVE
   local rthlog="$TMP/rth"; LC_ALL=C awk -F'[][]' -v a="$rth0" -v b="$rth1" '$2 + 0 >= a && $2 + 0 < b' "$TMP/log" > "$rthlog"
@@ -222,7 +246,7 @@ score_book() {
     why=$(LC_ALL=C awk -F'[][]' -v a=$((mep - 180)) -v b=$((mep + 360)) '$2 + 0 >= a && $2 + 0 <= b' "$TMP/log" \
           | grep -aE 'SKIPPED|not_executed|halted: |STALE|→ SKIP|no trade|no entry|VIX|cutoff|disagree' | grep -av 'halted: shutdown' \
           | sed -E 's/^\[[0-9.]+\] //' | cut -c1-140 | awk '!s[$0]++' | head -2 | paste -sd ';' -)
-    if (( cov < 195 )); then cls=not_running; why="${why:-executor log covered $cov of 390 RTH minutes}"
+    if (( cov < rthmin / 2 )); then cls=not_running; why="${why:-executor log covered $cov of $rthmin RTH minutes}"
     elif grep -qE 'SKIPPED|not_executed|halted: |STALE' <<<"$why"; then cls=execution
     elif [[ -n "$why" ]]; then cls=rule
     else cls=unexplained; fi
@@ -254,13 +278,13 @@ score_book() {
 
   jq -n --arg b "$b" --arg d "$D" --arg plan "$plan" --arg psrc "$psrcn" --argjson pstart "$p_start" --argjson pdd "$p_dd" --argjson plock "$p_lock" \
      --argjson pdll "$plan_dll" --argjson pmaxmin "$p_maxmin" --argjson pevt "$p_evt" --argjson pevc "$p_evc" \
-     --argjson cov "$cov" --argjson covp "$covp" --arg mlog "$mode_log" --argjson unit "$unit" --argjson stale "$stale" --arg halts "$halts" --argjson skips "$skips" --arg nodb "$nodb" \
+     --argjson cov "$cov" --argjson covp "$covp" --argjson rthmin "$rthmin" --arg mlog "$mode_log" --argjson unit "$unit" --argjson stale "$stale" --arg halts "$halts" --argjson skips "$skips" --arg nodb "$nodb" \
      --argjson crit "$crit" --arg fsym "$fsym" --argjson fgn "${fgn:-0}" --argjson fgm "${fgm:-0}" --argjson nticks "${nticks:-0}" --argjson nsig "$nsig" \
      --argjson trades "$trades" --arg twin "$twin" --arg tk "$twin_kind" --arg tnote "$twin_note" --argjson tt "$twin_trades" --argjson miss "$missing" \
      --argjson extra "$extra" --argjson matched "$matched" --argjson sim "$sim" --argjson prev "${prev_sess:-0}" --argjson prevred "${prev_red:-0}" \
      --argjson cfgdll "$dll" --argjson qmax "$qmax" --arg start "$start_day" --argjson need "$NEED_SESSIONS" --arg mode "$mode" --arg sym "$sym" '
-    ($nticks > 20000) as $tday |
-    ($tday and $cov >= 195) as $ran |
+    ($nticks > 20000 * $rthmin / 390) as $tday |
+    ($tday and $cov >= $rthmin / 2) as $ran |
     { book:$b, date:$d, status:"scored", start:$start, mode:$mode, symbol:$sym,
       ran:{ trading_day:$tday, ran:$ran, rth_log_coverage:$covp, rth_minutes_logged:$cov, started_as:$mlog, unit_now:$unit,
             feed_stale_lines:$stale, halts:$halts, skipped_signals:$skips, no_db_at_start:$nodb, critical_lines:$crit,
@@ -273,7 +297,7 @@ score_book() {
              max_micros:($pmaxmin * 10), eval_target:$pevt, eval_consistency:$pevc, config_daily_loss_limit:$cfgdll, config_qty_max:$qmax } + $sim),
       forward:{ sessions:($prev + (if $ran then 1 else 0 end)), trades:$sim.trades_total, need_sessions:$need, red_days_last_20:$prevred } }
     | . as $r
-    | ([ (if $tday and ($cov < 195) then "did not run in RTH (log covered \($cov)/390 minutes)\(if $nodb != "" then " — " + $nodb else "" end)" else empty end),
+    | ([ (if $tday and ($cov < $rthmin / 2) then "did not run in RTH (log covered \($cov)/\($rthmin) minutes)\(if $nodb != "" then " — " + $nodb else "" end)" else empty end),
          ($skips[] | select(.refilled | not) | select(.why | startswith("gate") | not) | "signal skipped at \(.at) ET (\(.why)) and never taken — an execution miss"),
          # a configured entry gate (book / regime: "gate 'imbalance_inv'") skipping a signal is the book working as designed, not a miss (2026-11-06)
          (if $mlog == "LIVE" then "instance started LIVE (dry_run=FALSE) — not a dry run" else empty end),
@@ -282,7 +306,7 @@ score_book() {
          (if $sim.breach_today then "ACCOUNT BLOWN as executed: worst intraday $\($sim.day_worst_usd) took equity to the \($plan) trailing floor" else empty end),
          (if (-$sim.day_worst_usd) >= $pdd then "one day lost $\(-$sim.day_worst_usd) at its worst — more than the whole \($plan) trailing drawdown ($\($pdd))" else empty end),
          ($trades[] | select(.qty > ($pmaxmin * 10)) | "\(.qty) contracts > the plan limit \($pmaxmin * 10) micros") ] | unique) as $red
-    | ([ (if $tday and $cov >= 195 and $cov < 351 then "log covered only \($cov)/390 RTH minutes" else empty end),
+    | ([ (if $tday and $cov >= $rthmin / 2 and $cov < 0.9 * $rthmin then "log covered only \($cov)/\($rthmin) RTH minutes" else empty end),
          (if $stale > 0 then "\($stale) feed-stale line(s) in RTH" else empty end),
          (if $halts != "" then "halts: \($halts)" else empty end),
          ($skips[] | select(.refilled) | "signal skipped at \(.at) (\(.why)), re-entered within 10 min"),

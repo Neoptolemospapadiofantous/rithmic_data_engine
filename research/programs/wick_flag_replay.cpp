@@ -119,6 +119,9 @@ int main(int argc, char** argv) {
     // a config with wf_trail_r (the engine's own trail) runs the same trail here: no target, k = wf_trail_r
     const double TRK = std::getenv("TRAIL_R") ? std::atof(envs("TRAIL_R", "0").c_str()) : tc.wf_trail_r, TRA = std::atof(envs("TRAIL_ARM", "0").c_str());
     const bool TRNOTGT = envs("TRAIL_NOTGT", "0") == "1" || tc.wf_trail_r > 0.0;
+    // GAP_FILL=1 (research option, 2026-11-28; unset = unchanged): the executor exits at the market when the 1-minute-close trail lands
+    // on a stop the price has already passed (dry trade 381, 2026-11-20: stop 25254.75, exit 25270.00) — this replay booked the stop price
+    const bool GAPFILL = envs("GAP_FILL", "0") == "1";
     const bool TRAILENTRY = envs("TRAIL_FROM", "1r") == "entry", TRAIL1M = envs("TRAIL_BAR", "chart") == "1m", TGTTRAIL = envs("TGT_TRAIL", "0") == "1";
     std::map<int, double> CATR; const std::string TCAP = envs("TGT_CAP", "");
     if (!TCAP.empty()) { std::ifstream af(TCAP); std::string ln; int dd; double aa;
@@ -160,7 +163,7 @@ int main(int argc, char** argv) {
                         P = re.p; P.open = true; P.hhmm = hh; P.t_ent = cur_t0; re.on = false; }
                 }
                 if (P.open) {   // stop first, then target, on every print
-                    if (P.dir > 0 ? px <= P.stop : px >= P.stop) { close_pos(P.stop, "stop"); }
+                    if (P.dir > 0 ? px <= P.stop : px >= P.stop) { close_pos(GAPFILL && j == 0 ? px : P.stop, "stop"); }   // GAP_FILL: a stop already passed at the bar's first print fills at that print
                     else if (!TRAIL && SPLIT && P.half && (P.dir > 0 ? px >= P.tgt2 : px <= P.tgt2)) { close_pos(P.tgt2, "target"); }
                     else if (!TRAIL && SPLIT && !P.half && (P.dir > 0 ? px >= P.tgt : px <= P.tgt)) { P.half = true; P.banked = 0.5 * P.dir * (P.tgt - P.ent);
                         if (SREST == "be") P.stop = P.ent;

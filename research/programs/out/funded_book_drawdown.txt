@@ -1,0 +1,32 @@
+funded_book_drawdown.py — research/preregistered/2026-11-28_funded_book_drawdown.md. Read-only research. → out/funded_book_drawdown.txt
+self-check: the copied pipeline reproduces prop_pipeline.run_pipeline (first / net / evaluations) on BASE — ok
+  S1 weak stop 0.5 ATR: 374 of 839 weak-day trades stopped
+  S2 weak stop 1.0 ATR: 148 of 839 weak-day trades stopped
+
+== UNSEEN starts 20200102 → 20211125 (428)
+  BASE (the plan)          funded lost 0.31/start · first cash ≤3 mo  46% · ≤6 mo  89% · never   6% · median  3.1 mo · evaluations 3.2 · 12-month net $+5,235 · below zero   6%
+  S1 weak stop 0.5 ATR     funded lost 0.26/start · first cash ≤3 mo  38% · ≤6 mo  87% · never   2% · median  3.5 mo · evaluations 2.7 · 12-month net $+4,969 · below zero   2%
+  S2 weak stop 1.0 ATR     funded lost 0.54/start · first cash ≤3 mo  42% · ≤6 mo  81% · never   6% · median  3.2 mo · evaluations 3.2 · 12-month net $+4,302 · below zero  10%
+  X1 no weak-day long      funded lost 0.04/start · first cash ≤3 mo  28% · ≤6 mo  75% · never   0% · median  4.1 mo · evaluations 2.4 · 12-month net $+3,954 · below zero   0%
+  X2 no weak, no cascade   funded lost 0.00/start · first cash ≤3 mo  15% · ≤6 mo  59% · never   7% · median  4.5 mo · evaluations 2.4 · 12-month net $+2,186 · below zero   7%
+
+== SEEN starts 20211126 → 20251105 (895)
+  BASE (the plan)          funded lost 0.39/start · first cash ≤3 mo  24% · ≤6 mo  66% · never   0% · median  4.6 mo · evaluations 2.7 · 12-month net $+4,120 · below zero   0%
+  S1 weak stop 0.5 ATR     funded lost 0.33/start · first cash ≤3 mo  18% · ≤6 mo  60% · never   0% · median  4.6 mo · evaluations 2.5 · 12-month net $+3,735 · below zero   0%
+  S2 weak stop 1.0 ATR     funded lost 0.40/start · first cash ≤3 mo  23% · ≤6 mo  64% · never   4% · median  4.4 mo · evaluations 2.7 · 12-month net $+4,121 · below zero   4%
+  X1 no weak-day long      funded lost 0.20/start · first cash ≤3 mo  23% · ≤6 mo  70% · never   0% · median  4.9 mo · evaluations 2.4 · 12-month net $+3,457 · below zero   0%
+  X2 no weak, no cascade   funded lost 0.00/start · first cash ≤3 mo   6% · ≤6 mo  47% · never   0% · median  6.2 mo · evaluations 2.0 · 12-month net $+2,036 · below zero   0%
+
+funded book alone, 2020-01 → 2026-11, daily closed $ (no verdict)
+  BASE (the plan)          $ +13,027 a year · worst day $ -1,622 · worst drawdown $  -5,131
+  S1 weak stop 0.5 ATR     $ +12,112 a year · worst day $   -998 · worst drawdown $  -5,426
+  S2 weak stop 1.0 ATR     $ +12,468 a year · worst day $ -1,206 · worst drawdown $  -4,553
+  X1 no weak-day long      $ +10,034 a year · worst day $   -998 · worst drawdown $  -4,272
+  X2 no weak, no cascade   $  +7,468 a year · worst day $   -665 · worst drawdown $  -2,432
+
+  S1 weak stop 0.5 ATR     UNSEEN: lost -0.05 ≤6 mo -1 pts net $-266 NO · SEEN: lost -0.06 ≤6 mo -5 pts net $-385 NO → FAIL
+  S2 weak stop 1.0 ATR     UNSEEN: lost +0.23 ≤6 mo -8 pts net $-932 NO · SEEN: lost +0.01 ≤6 mo -2 pts net $+1 NO → FAIL
+  X1 no weak-day long      UNSEEN: lost -0.27 ≤6 mo -14 pts net $-1,281 NO · SEEN: lost -0.19 ≤6 mo +4 pts net $-664 NO → FAIL
+  X2 no weak, no cascade   UNSEEN: lost -0.31 ≤6 mo -30 pts net $-3,049 NO · SEEN: lost -0.39 ≤6 mo -19 pts net $-2,085 NO → FAIL
+
+VERDICT: FAIL — no arm lowers the funded losses without costing first cash or net, on both start sets

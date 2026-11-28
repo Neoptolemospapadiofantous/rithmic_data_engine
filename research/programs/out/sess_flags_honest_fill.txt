@@ -1,0 +1,49 @@
+Session flag books, 0.5 R trail, both sides — replay fill as before vs honest fill (GAP_FILL=1). 2010-07-01 → 2026-11-05, hole-filled cache.
+R = (pts − cost) / initial risk; cost NQ 0.25 pt, ES 0.10 pt. $ at 1 contract incl. $5.
+
+Asia open 18:00
+  as before    NQ 2010-19 +0.038 R (t +1.0, n 798) | 2020-26 +0.169 R (t +5.8, n 2039), $+23 a trade, $+6,830 a year, win 50%, years > 0 7/7 | ES -0.161 / -0.020 R
+  honest fill  NQ 2010-19 -0.084 R (t -2.6, n 798) | 2020-26 +0.026 R (t +0.9, n 2039), $+11 a trade, $+3,290 a year, win 43%, years > 0 5/7 | ES -0.226 / -0.094 R
+  → FAIL · 38% of NQ exits filled worse than the replay booked, 1,344 pts over the history
+
+China/HK 21:30
+  as before    NQ 2010-19 -0.028 R (t -1.0, n 968) | 2020-26 +0.118 R (t +5.8, n 2318), $+10 a trade, $+3,455 a year, win 49%, years > 0 7/7 | ES -0.215 / -0.081 R
+  honest fill  NQ 2010-19 -0.136 R (t -5.2, n 968) | 2020-26 -0.010 R (t -0.5, n 2318), $+0 a trade, $+115 a year, win 42%, years > 0 3/7 | ES -0.278 / -0.153 R
+  → FAIL · 36% of NQ exits filled worse than the replay booked, 1,308 pts over the history
+
+London 03:00
+  as before    NQ 2010-19 -0.062 R (t -3.5, n 2204) | 2020-26 +0.136 R (t +5.9, n 2463), $+14 a trade, $+4,992 a year, win 49%, years > 0 7/7 | ES -0.204 / -0.041 R
+  honest fill  NQ 2010-19 -0.155 R (t -8.8, n 2204) | 2020-26 +0.005 R (t +0.2, n 2463), $-1 a trade, $-296 a year, win 42%, years > 0 2/7 | ES -0.246 / -0.111 R
+  → FAIL · 34% of NQ exits filled worse than the replay booked, 2,143 pts over the history
+
+NY pre-market 07:00
+  as before    NQ 2010-19 -0.071 R (t -4.1, n 3460) | 2020-26 +0.104 R (t +6.8, n 3368), $+12 a trade, $+5,739 a year, win 50%, years > 0 7/7 | ES -0.215 / -0.038 R
+  honest fill  NQ 2010-19 -0.191 R (t -7.1, n 3460) | 2020-26 -0.029 R (t -1.2, n 3368), $-1 a trade, $-504 a year, win 44%, years > 0 2/7 | ES -0.292 / -0.101 R
+  → FAIL · 31% of NQ exits filled worse than the replay booked, 2,720 pts over the history
+
+NY 08:30
+  as before    NQ 2010-19 +0.075 R (t +1.5, n 2222) | 2020-26 +0.374 R (t +5.1, n 2243), $+47 a trade, $+15,373 a year, win 50%, years > 0 7/7 | ES -0.159 / +0.103 R
+  honest fill  NQ 2010-19 -0.166 R (t -2.4, n 2222) | 2020-26 +0.124 R (t +1.4, n 2243), $+21 a trade, $+7,001 a year, win 44%, years > 0 5/7 | ES -0.266 / -0.039 R
+  → FAIL · 31% of NQ exits filled worse than the replay booked, 3,696 pts over the history
+
+NY midday
+  as before    NQ 2010-19 -0.084 R (t -6.8, n 3747) | 2020-26 +0.032 R (t +2.3, n 3059), $+9 a trade, $+4,039 a year, win 46%, years > 0 5/7 | ES -0.186 / -0.063 R
+  honest fill  NQ 2010-19 -0.168 R (t -13.9, n 3747) | 2020-26 -0.061 R (t -4.5, n 3059), $-7 a trade, $-3,314 a year, win 40%, years > 0 2/7 | ES -0.229 / -0.122 R
+  → FAIL · 31% of NQ exits filled worse than the replay booked, 3,215 pts over the history
+
+NY last hour
+  as before    NQ 2010-19 -0.045 R (t -2.5, n 1746) | 2020-26 +0.055 R (t +2.8, n 1521), $+11 a trade, $+2,505 a year, win 47%, years > 0 4/7 | ES -0.133 / -0.006 R
+  honest fill  NQ 2010-19 -0.123 R (t -6.8, n 1746) | 2020-26 -0.027 R (t -1.4, n 1521), $-5 a trade, $-1,059 a year, win 42%, years > 0 4/7 | ES -0.177 / -0.062 R
+  → FAIL · 30% of NQ exits filled worse than the replay booked, 1,542 pts over the history
+
+Dry books, own fills (book | trades | wins | points | $ at 1 NQ | first | last):
+  0830 | 21 | 8 | -48.50 | -1075 | 2026-11-10 | 2026-11-27
+  asia | 15 | 6 | -27.25 | -620 | 2026-11-11 | 2026-11-27
+  china | 24 | 11 | 52.75 | 935 | 2026-11-11 | 2026-11-27
+  last | 8 | 0 | -122.25 | -2485 | 2026-11-10 | 2026-11-24
+  london | 19 | 10 | 121.50 | 2335 | 2026-11-11 | 2026-11-27
+  midday | 15 | 7 | -5.50 | -185 | 2026-11-10 | 2026-11-25
+  pre | 26 | 6 | -103.75 | -2205 | 2026-11-10 | 2026-11-27
+
+per window: asia FAIL, china FAIL, london FAIL, pre FAIL, 0830 FAIL, midday FAIL, last FAIL
+VERDICT: honest fill — PASS 0 of 7, CANDIDATE 0 of 7, FAIL 7 of 7

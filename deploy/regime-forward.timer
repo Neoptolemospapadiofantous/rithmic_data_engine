@@ -1,0 +1,9 @@
+[Unit]
+Description=Tuesday-Saturday 01:00 New York: record the regime of the session that just ended (after trade-lists-refresh 00:20)
+
+[Timer]
+OnCalendar=Tue..Sat 01:00 America/New_York
+Persistent=true
+
+[Install]
+WantedBy=timers.target

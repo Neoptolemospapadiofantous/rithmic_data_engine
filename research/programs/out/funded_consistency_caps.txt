@@ -1,0 +1,22 @@
+funded_consistency_caps.py — research/preregistered/2026-11-27_funded_consistency_caps.md. Read-only. → out/funded_consistency_caps.txt
+
+baseline book, one account never closed, 20211126 → 20261105: 13 payouts; 693 days were payout-ready except for the consistency rule
+baseline book day $: mean +45 · median -48 · 95th +828 · 99th +1483 · max +3950 · days above $600: 7.4% carrying 181% of the total
+
+895 starts · evaluation flags own exits at 2 NQ · $300 budget
+funded book                      | first payout, fee $50: ≤3mo ≤6mo ≤12mo  med | full 12 months: payouts   net | fee $103.20: ≤6mo  net(full)
+A own exits (baseline)           |                    21%   61%   94%   4.6 |                    2.51  +3884 |                42%  +2614
+A0 rule off (ceiling, not real)  |                    34%   78%  100%   3.8 |                    6.98  +4900 |                51%  +3283
+B day cap $200                   |                     0%    0%    0%   nan |                    0.00   -284 |                 0%   -206
+B day cap $300                   |                     4%    8%   17%   6.4 |                    0.18   -135 |                 6%   -137
+B day cap $400                   |                     7%   24%   45%   5.7 |                    1.29   +799 |                16%   +559
+B day cap $600 *                 |                    15%   42%   78%   5.6 |                    2.32  +2194 |                27%  +1506
+B day cap $1,000                 |                    24%   67%   98%   4.3 |                    2.79  +3667 |                46%  +2542
+C static stop, no target         |                    22%   63%   96%   4.7 |                    1.91  +3470 |                38%  +2018
+D static stop + 4 R target       |                    30%   72%   96%   3.9 |                    2.39  +3721 |                47%  +2248
+D static stop + 6 R target       |                    27%   72%   97%   4.4 |                    2.08  +3549 |                46%  +2139
+E = C + $600 day cap             |                    11%   50%   80%   5.1 |                    1.55  +1260 |                26%   +487
+
+ceiling: rule off 78% vs 61% paid ≤ 6 months, full-year net $+4,900 vs $+3,884 · primary 42%, $+2,194 · other rows beating the baseline: none
+
+VERDICT: FAIL — funded-stage profit caps / static exits for the Lucid Pro 50K consistency rule (primary: $600 day cap on the 4-leg book at 1 MNQ)

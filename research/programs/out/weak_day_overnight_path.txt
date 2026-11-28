@@ -1,0 +1,19 @@
+weak_day_overnight_path.py — research/preregistered/2026-11-27_weak_day_overnight_path.md. Read-only. → out/weak_day_overnight_path.txt
+win % and mean result (% of ATR), counts in brackets; first group vs second group
+
+NQ weak-day long: 839 trades · win 2010-19 52%, 2020-24 58%, 2025-26 60% · ES twin 708 trades
+
+O1 overnight path 18:00 → 09:29: with the long (≥ +0.03) vs against (≤ -0.01)
+   NQ  2010-19  52%  +6.1 (134) vs  50%  -2.8 (133) | 2020-24  59%  +2.9 (114) vs  62% +10.8 (124) | 2025-26  56%  +1.6 (27) vs  63%  +7.9 (27) | z(2020-26) -0.71, Holm p 1.00
+   ES  2010-19  49% (98) vs  52% (132) | 2020-26  66% (102) vs  61% (132)
+   → FAIL (no group ahead in all three periods)
+O2 pre-open path 08:45 → 09:29: with the long (≥ +0.08) vs against (≤ -0.08)
+   NQ  2010-19  43%  -7.3 (133) vs  56%  +2.7 (133) | 2020-24  57%  +9.9 (113) vs  58%  +5.0 (116) | 2025-26  62% +31.9 (26) vs  72% +29.5 (29) | z(2020-26) -0.54, Holm p 1.00
+   ES  2010-19  43% (123) vs  50% (113) | 2020-26  61% (115) vs  61% (113)
+   → FAIL (no group ahead in all three periods)
+O3 gap side: gap up vs gap down
+   NQ  2010-19  54%  +6.9 (236) vs  49%  -5.3 (161) | 2020-24  57%  +7.0 (215) vs  59%  +7.5 (145) | 2025-26  54%  +4.7 (48) vs  70% +33.2 (30) | z(2020-26) -0.93, Holm p 1.00
+   ES  2010-19  53% (197) vs  49% (158) | 2020-26  57% (203) vs  61% (145)
+   → FAIL (no group ahead in all three periods)
+
+VERDICT: FAIL — 0 of 3; no read of the path before the open raises the weak-day long's win rate in all three periods

@@ -1,0 +1,18 @@
+# pg-stall-watch.service — scripts/pg_stall_watch.sh: one cheap look at pg_stat_activity every 5 s; records what the collector's tick /
+# quote inserts are WAITING ON whenever one runs ≥ 3 s (data/logs/pg_stall_watch.jsonl). Read-only, never cancels anything.
+# Install: cp deploy/pg-stall-watch.service ~/.config/systemd/user/ && systemctl --user daemon-reload && systemctl --user enable --now pg-stall-watch
+[Unit]
+Description=Record what a stalled tick / quote insert is waiting on (Postgres)
+
+[Service]
+Type=simple
+WorkingDirectory=/home/theone/Desktop/rithmic_engine
+ExecStart=/bin/bash /home/theone/Desktop/rithmic_engine/scripts/pg_stall_watch.sh
+Restart=always
+RestartSec=10
+Nice=10
+StandardOutput=append:/home/theone/Desktop/rithmic_engine/data/logs/pg_stall_watch.log
+StandardError=append:/home/theone/Desktop/rithmic_engine/data/logs/pg_stall_watch.log
+
+[Install]
+WantedBy=default.target

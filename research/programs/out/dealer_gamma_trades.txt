@@ -1,0 +1,58 @@
+dealer_gamma_trades.py — research/preregistered/2026-11-28_dealer_gamma_trades.md. Read-only research. → out/dealer_gamma_trades.txt
+option table: 3861 sessions with NET, 2010-07-02 → 2026-11-05
+coverage per year: sessions | with NET | median options in the set | median NET | with the 35-day set
+  2010: 125 |  99% |   213 | +0.29 |  98%
+  2011: 246 | 100% |   212 | +0.03 |  96%
+  2012: 241 | 100% |   219 | +0.11 |  97%
+  2013: 244 | 100% |   220 | +0.23 |  97%
+  2014: 239 | 100% |   345 | +0.18 |  97%
+  2015: 226 | 100% |   366 | -0.00 |  98%
+  2016: 247 | 100% |   292 | +0.25 |  70%
+  2017: 245 | 100% |   258 | +0.18 |  36%
+  2018: 244 |  99% |   381 | -0.08 |  35%
+  2019: 245 | 100% |   361 | +0.15 |  36%
+  2020: 245 | 100% |   477 | +0.02 |  36%
+  2021: 247 | 100% |   618 | +0.05 |  36%
+  2022: 246 | 100% |   310 | -0.13 |  36%
+  2023: 244 | 100% |   209 | +0.03 |  36%
+  2024: 245 | 100% |   207 | +0.21 |  35%
+  2025: 243 | 100% |   165 | +0.16 |  36%
+  2026: 209 | 100% |   208 | +0.03 |  32%
+
+=== HOLD: 468 trades · all +0.186 R (P1 229) · +0.736 R (P2 239) · +0.616 R (L2 82)
+read                                 | P1 kept n  R   rest n  R    p (Holm)   | P2 kept n  R   rest n  R    p     | L2 kept n  R  rest R | verdict
+G1 short gamma (NET in low third)    |   79 +0.171   150 +0.194  0.931 (1.00) |   90 +0.877   149 +0.650  0.459 |  33 +0.555 +0.657 | FAIL
+G2 gamma falling, 5 sessions         |  126 +0.160   102 +0.195  0.877 (1.00) |  109 +0.573   130 +0.872  0.309 |  40 +0.385 +0.836 | FAIL
+G3 small gamma (below median)        |  123 +0.202   106 +0.167  0.879 (1.00) |  111 +0.494   128 +0.945  0.135 |  35 +0.442 +0.745 | FAIL
+
+=== CASC: 2429 trades · all +0.122 R (P1 1252) · +0.134 R (P2 1177) · +0.114 R (L2 341)
+read                                 | P1 kept n  R   rest n  R    p (Holm)   | P2 kept n  R   rest n  R    p     | L2 kept n  R  rest R | verdict
+G1 short gamma (NET in low third)    |  427 +0.095   823 +0.137  0.639 (1.00) |  425 +0.126   752 +0.139  0.876 | 142 +0.022 +0.179 | FAIL
+G2 gamma falling, 5 sessions         |  686 +0.159   562 +0.074  0.295 (0.89) |  612 +0.111   565 +0.159  0.555 | 190 +0.088 +0.145 | FAIL
+G3 small gamma (below median)        |  477 +0.119   773 +0.124  0.956 (1.00) |  510 +0.102   667 +0.159  0.490 | 157 +0.028 +0.187 | FAIL
+
+=== FLAGS: 3076 trades · all +0.369 R (P1 1735) · +0.480 R (P2 1341) · +0.566 R (L2 373)
+read                                 | P1 kept n  R   rest n  R    p (Holm)   | P2 kept n  R   rest n  R    p     | L2 kept n  R  rest R | verdict
+G1 short gamma (NET in low third)    |  531 +0.510  1104 +0.325  0.403 (0.81) |  489 +0.830   852 +0.280  0.022 | 159 +0.705 +0.462 | FAIL
+G2 gamma falling, 5 sessions         |  809 +0.515   915 +0.229  0.126 (0.38) |  655 +0.618   686 +0.349  0.241 | 205 +0.342 +0.840 | FAIL
+G3 small gamma (below median)        |  708 +0.362   927 +0.403  0.838 (0.84) |  578 +0.639   763 +0.360  0.224 | 172 +0.629 +0.512 | FAIL
+
+=== WEAK: 839 trades · all +0.034 R (P1 400) · +0.088 R (P2 439) · +0.142 R (L2 79)
+read                                 | P1 kept n  R   rest n  R    p (Holm)   | P2 kept n  R   rest n  R    p     | L2 kept n  R  rest R | verdict
+G1 short gamma (NET in low third)    |  212 +0.092   188 -0.032  0.106 (0.32) |  196 +0.154   243 +0.034  0.085 |  47 +0.285 -0.069 | FAIL
+G2 gamma falling, 5 sessions         |  279 +0.049   121 -0.001  0.557 (0.57) |  280 +0.086   159 +0.091  0.940 |  59 +0.223 -0.096 | FAIL
+G3 small gamma (below median)        |  184 +0.077   216 -0.003  0.285 (0.57) |  178 +0.106   261 +0.075  0.682 |  35 +0.246 +0.059 | FAIL
+
+G1 on the 35-day set only (near-dated options; sessions where that set exists) — no verdict
+  HOLD  P1 kept   58 -0.103 / rest   93 +0.106 | P2 kept   24 +1.056 / rest   42 +0.732
+  CASC  P1 kept  279 +0.125 / rest  596 +0.111 | P2 kept  163 +0.172 / rest  253 +0.102
+  FLAGS P1 kept  395 +0.533 / rest  834 +0.269 | P2 kept  184 +0.172 / rest  322 +0.357
+  WEAK  P1 kept  153 +0.030 / rest  123 +0.065 | P2 kept   79 +0.174 / rest   75 +0.024
+
+NQ's own day by regime (description; mean ÷ ATR, n; on vs off; P1 2010-19 · P2 2020-26)
+  G1 short gamma (NET in low third)    RTH range: P1 on 1.109 (n 763) · off 0.987 (n 1415) | P2 on 1.091 (n 593) · off 1.002 (n 1086)
+  G1 short gamma (NET in low third)    |09:30 → 15:55|: P1 on 0.577 (n 763) · off 0.487 (n 1415) | P2 on 0.590 (n 593) · off 0.519 (n 1086)
+  G3 small gamma (below median)        RTH range: P1 on 1.012 (n 908) · off 1.042 (n 1270) | P2 on 1.024 (n 718) · off 1.041 (n 961)
+  G3 small gamma (below median)        |09:30 → 15:55|: P1 on 0.511 (n 908) · off 0.525 (n 1270) | P2 on 0.537 (n 718) · off 0.549 (n 961)
+
+VERDICT: FAIL — 0 of 12 reads are candidates; dealer gamma from the quarterly NQ options does not separate the trades of the hold, the cascade, the flags or the weak-day long in both periods

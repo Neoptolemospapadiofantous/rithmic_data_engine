@@ -1,0 +1,9 @@
+[Unit]
+Description=Monday-Friday 08:40 New York: QQQ + NDX option chains before the open
+
+[Timer]
+OnCalendar=Mon..Fri 08:40 America/New_York
+Persistent=true
+
+[Install]
+WantedBy=timers.target

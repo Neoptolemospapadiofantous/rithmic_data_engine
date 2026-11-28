@@ -1,0 +1,38 @@
+dd2k_sizing.py — DESCRIPTION, no verdict (2026-11-27; founder: "biggest drawdown should be 2k and how long it takes"). → out/dd2k_sizing.txt
+
+worst drawdown of the daily closed balance, fixed size, $ (no intraday open loss; 2010s prices were 5-10× lower, so 2020-26 is the size that matters)
+book (MNQ)                         | 2011-19: $/yr  maxDD | 2020-26: $/yr  maxDD  worst day  longest under water | fits $2,000?
+flags 1                            |           360    658 |         2,654  1,427       -186          211 sessions | yes
+hold 1                             |           163    296 |         2,402    958       -333          171 sessions | yes
+cascade 1                          |           441    713 |         2,563  3,417       -371          313 sessions | NO
+weak 1                             |           138  1,344 |         2,990  3,910     -2,146          467 sessions | NO
+gapretest 1                        |           238  1,190 |         3,243  2,809       -554          117 sessions | NO
+all four 1/1/1/1 (funded plan)     |         1,102  1,302 |        10,610  4,577     -1,622           85 sessions | NO
+four, 10:00 at 2                   |         1,264  1,302 |        13,012  5,131     -1,622           85 sessions | NO
+flags 1 + 10:00 1                  |           522    761 |         5,057  1,796       -383          118 sessions | yes
+10:00 1 + weak 1                   |           301  1,346 |         5,392  3,529     -2,146          243 sessions | NO
+10:00 1 + cascade 1                |           604    835 |         4,966  3,715       -665          164 sessions | NO
+flags + 10:00 + weak               |           661  1,174 |         8,046  3,060     -2,146           92 sessions | NO
+10:00 at 2                         |           325    593 |         4,805  1,915       -665          171 sessions | yes
+10:00 at 3                         |           488    889 |         7,207  2,873       -998          171 sessions | NO
+flags at 2 NQ (evaluation plan)    |         7,193 13,150 |        53,085 28,540     -3,730          211 sessions | NO
+
+ONE account, bought once, never rebought; the same book in the evaluation (to +$3,000) and funded (first payout: balance > $2,100 + $500 profit, 40 % rule)
+starts every session 2020-01-02 → 2024-11-05, followed for 24 months; "breached" = the $2,000 end-of-day trailing room was lost at any point before the first payout
+book (MNQ)                         | breached | passed eval: share  median mo  90% by | first payout: ≤3mo ≤6mo ≤12mo ≤24mo  median  90% by
+flags 1                            |       0% |                88%      14.7    99.0 |                  0%   0%    0%   29%    99.0    99.0
+hold 1                             |       0% |               100%      14.9    19.5 |                  0%   0%    0%    9%    99.0    99.0
+cascade 1                          |       4% |                94%       8.3    22.6 |                  0%   1%   20%   72%    15.8    99.0
+weak 1                             |      74% |                39%       6.1    99.0 |                  0%   3%   13%   23%    99.0    99.0
+gapretest 1                        |       7% |               100%       8.1    13.8 |                  0%   0%   12%   91%    15.7    23.7
+all four 1/1/1/1 (funded plan)     |      29% |                87%       3.0    99.0 |                  1%  29%   52%   71%    11.5    99.0
+four, 10:00 at 2                   |      31% |                87%       2.5    99.0 |                  4%  31%   55%   69%    10.1    99.0
+flags 1 + 10:00 1                  |       0% |               100%       7.5    12.9 |                  0%   0%   19%  100%    16.0    20.7
+10:00 1 + weak 1                   |      59% |                65%       5.7    99.0 |                  0%   5%   19%   40%    99.0    99.0
+10:00 1 + cascade 1                |       4% |                96%       6.2    12.6 |                  0%   6%   53%   96%    11.4    21.3
+flags + 10:00 + weak               |      35% |                75%       5.2    99.0 |                  2%   8%   45%   65%    12.7    99.0
+10:00 at 2                         |       0% |               100%       7.9    14.0 |                  0%   0%    8%  100%    16.0    20.2
+10:00 at 3                         |       0% |               100%       5.1     9.9 |                  0%   1%   39%  100%    13.0    17.7
+flags at 2 NQ (evaluation plan)    |      89% |                43%       0.1    99.0 |                  8%  10%   11%   11%    99.0    99.0
+
+(99.0 in a median / 90 % column = not reached within 24 months for that share of starts)

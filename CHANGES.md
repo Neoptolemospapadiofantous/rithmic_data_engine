@@ -7,6 +7,79 @@ Dates are in ISO-8601 order (newest first).
 
 ---
 
+## 2026-11-28 — Scorecard reads rotated logs; the 61-tick stop is the trail rule; the replay filled the 0.5 R trail too well (founder: "go through the reds", "go")
+- **Scorecard.** `scripts/prop_scorecard.sh` reads the log parts `scripts/log_rotate.sh` moved to the second drive together with the live
+  log (`LOG_ARCHIVE`, default `rithmic_archive/logs`) when the day is older than the live log. Without it every day older than 3 days
+  scored "did not run in RTH". Re-scored 2026-11-06 → 11-27: 12 red book-days (135 false ones gone).
+- **Trade 381 (flags_sess_last, 2026-11-20), "stop exit 61 ticks past the stop".** Not the market and not the feed (1,009,240 RTH ticks,
+  no gap). The stop was 25283.25 for the whole trade; at the 15:16 bar close the 0.5 R trail moved it to 25254.75 while the price was
+  25270, and the executor exited at the market, 25270.00. That is what a live account would get. The scorecard measures the exit
+  against the stop AFTER the move, so a trail exit at the bar close reads as slippage: on a `wf_trail_r` book that line is not a fill problem.
+- **Replay.** `research/programs/wick_flag_replay.cpp` booked that exit at the stop price. New research option `GAP_FILL=1` (unset =
+  byte-identical output, checked on the 3-month lists): a stop already passed at a bar's first print fills at that print. Arm F NY flags,
+  0.5 R trail, 5 years: +1,469 pts → +28 pts; deployed 2 × pole rule and previous-bar trail unchanged. Numbers
+  `research/programs/out/trail_gap_fill_check.txt`, ledger row in `research/README.md`. Binary `build-exp/wick_flag_replay_gapfill`;
+  `wick_flag_replay_gate` (the list refresh) is not rebuilt. Every earlier `TRAIL_R` / `wf_trail_r` replay result is overstated; none re-run.
+- **Session flag books re-run (founder: "re-run the session flags with the honest fill").** `research/programs/sess_flags_honest_fill.py`
+  (pre-registered, one run): FAIL 7 of 7 — NQ 2020-26 goes from +0.03…+0.37 R a flag to −0.06…+0.12 R (best t 1.4, NY 08:30), 2010-19 and ES
+  negative everywhere.
+- **Founder: "do both".** The seven dry units `nq-executor-local@flags_sess_{asia,china,london,pre,0830,midday,last}` are stopped and
+  disabled (all flat; configs and their `live_trades` rows kept; restart = `systemctl --user enable --now nq-executor-local@flags_sess_<w>`).
+  The /flags "Other sessions" panel (bot `ui/routers/wickflags.py` SESSION_WINDOWS, `frontend/src/components/flags/SessionFlags.tsx`,
+  uncommitted there) shows the honest figures, every window as FAILED with a notice, and sends no alerts; `dashboard-api-local` restarted.
+- **Dealer gamma on the four plan trades (founder: "test the dealer gamma").** `research/programs/dealer_gamma_trades.py` (pre-registered,
+  one run): FAIL 0 of 12. Short-gamma days are wider (about 1.1 vs 1.0 of the average range) but the trades are not separated; flags in short
+  gamma are better in all three periods without reaching the bar (forward watch). Quarterly options only — weeklies are not in the download.
+- **Combined wide-day score on the flags (founder: "test the combined wide-day score on flags").** `research/programs/flags_wide_day_score.py`
+  (pre-registered, one run): FAIL — top third +0.40 / +0.33 R better in 2010-19 / 2020-26 (p 0.073 / 0.160) but 0.16 R worse in the last
+  2 years; skipping the bottom third cuts R a year 22-40 % with no drawdown gain. Flags stay unfiltered.
+- **Trail-fill audit (founder: "do 1 and 2").** edge_lab and the executor fill an over-run moved stop at the bar's open already; the other
+  Python trail re-sims were all FAIL (an honest fill only lowers them). The one PASS, gap retest 0.5 R trail + path gate, re-run with the
+  honest fill (`research/programs/gor_trail_drawdown_honest.py`): still a candidate, ≈ 1 % lower.
+- **Funded book drawdown** (`research/programs/funded_book_drawdown.py`, pre-registered, one run): FAIL 0 of 4 — a stop on the weak-day long
+  or dropping legs loses fewer funded accounts but pays later and less; the plan's funded book stays. Flags + hold only = zero funded losses
+  at about half the cash (the option if keeping a funded account becomes the goal).
+- **Forward record of gamma and the VIX family (founder: "do the forward recording for gamma and vix").** New
+  `research/programs/regime_forward.py` (`record` / `report`) + user timer `regime-forward` (Tue-Sat 01:00 ET, after the list refresh;
+  `deploy/regime-forward.{service,timer}`, installed and enabled). Writes `data/regime_forward/regime.csv` (one row per session from 2026-11-06:
+  VIX / VIX9D / VIX3M at the prior close, the four VIX flags, dealer gamma NET and the short-gamma flag), `net_history.csv` (NET per session
+  since 2010, the rolling cut-off's history; matches dealer_gamma_trades' yearly medians) and `report.md` (forward trades of the four lists,
+  regime on vs off — a count until the judgement). Frozen definitions and the judgement date (first report after 2027-05-28 with ≥ 60 flags
+  per gamma group) in `research/preregistered/2026-11-28_regime_forward.md`. **Gamma needs a daily options file:** the download ends
+  2026-11-09, so gamma is known for 3 of the 15 forward sessions; a daily NQ.OPT statistics pull is not set up (paid, founder's call).
+  Also found: the refreshed cache has no bars for 2026-11-12 (that session is absent from every refreshed list).
+- **Live gamma from QQQ + NDX options (founder: "do the cboe one" → "try the nasdaq one").** Cboe's option-chain files now sit behind a
+  Cloudflare bot check (HTTP 403 "Attention Required") — not used, not worked around; the VIX files on the same site still download. New
+  `research/programs/nasdaq_gamma.py` + user timer `nasdaq-gamma` (Mon-Fri 08:40 ET, `deploy/nasdaq-gamma.{service,timer}`, installed):
+  QQQ and NDX chains from Nasdaq.com's public option-chain API (no key; every expiry to +60 days incl. weeklies and same-day; ≈ 4 MB a day,
+  kept zstd-compressed ≈ 220 KB in `/media/theone/381C48C51C48803C/regime_forward/nasdaq_chains/`) → dollar gamma per 1 % move and NET by
+  ≤ 7 / ≤ 35 days / all → `data/regime_forward/nasdaq_gamma.csv`; `regime_forward.py report` shows it as reading N (short = 35-day dollar
+  gamma < 0). Rule and judgement: amendment 1 of `research/preregistered/2026-11-28_regime_forward.md`. First snapshot (as of 2026-11-27):
+  −$1.65 bn per 1 %, short gamma.
+- **Morning regime card on /flags** (founder: "show it on the flags page"): `regime_forward.py report` also writes
+  `data/regime_forward/report.json`; bot `ui/routers/wickflags.py` `GET /api/wickflags/regime` (read-only files; a weekend shows the next
+  session) → `frontend/src/components/flags/RegimeCard.tsx`, section "Regime" after Expected range: QQQ + NDX dealer gamma, the VIX
+  readings, and the forward flags split on / off each reading with progress toward 60 a side. Labelled "recorded, not a filter"; it changes
+  no flag. dashboard-api-local restarted (Saturday).
+- Nothing in `src/`, no config, no running unit changed.
+
+## 2026-11-27 — Feed gaps traced to stalled tick inserts; stall watcher; scorecard follows the calendar and scores every book (founder: "check the feed gaps", "do 2 and 3")
+- **Finding.** The scorecard's "tick gaps / feed-stale / log coverage" warnings of 11-26 and 11-27 are the hours AFTER the 13:00 / 13:15 ET
+  early close — no fault. Real stalls: 2026-11-13 12:22 ET (36 s) and 2026-11-18 15:42 / 15:46 ET (41 / 61 s), plus the known 11-25 09:49
+  (17.7 s). At the same second the Postgres log has the collector's own `INSERT INTO ticks` cancelled by its statement timeout; the executors
+  read ticks from that table, saw nothing, then got the backlog in one batch (1,135 rows). No tick was lost (no hole in `ticks`). About 80
+  such cancelled tick / quote inserts since 11-06, most right after the close. Box: swap 100 % used, main disk 94 %, I/O pressure visible
+  with the market closed. Lock wait vs disk wait was NOT established from the log.
+- **`scripts/pg_stall_watch.sh`** + `deploy/pg-stall-watch.service` (INSTALLED, running): one look at `pg_stat_activity` every 5 s; when a tick
+  / quote insert has run ≥ 3 s it records its wait event, the sessions blocking it and their statements, other slow statements, ungranted
+  locks and the box (I/O pressure, memory, swap, load) to `data/logs/pg_stall_watch.jsonl`; `--report` groups them. Read-only, cancels
+  nothing. Checked with a 9-second stand-in statement.
+- **`scripts/prop_scorecard.sh`**: (1) the session END comes from the CME calendar (`sess_end`: early close → close + 0, holiday → no session),
+  so coverage, feed gaps and stale lines are counted inside the real session; (2) a book whose limits match no prop plan is scored on its
+  OWN limits instead of dying on an empty plan row — 13 of 33 books ("scorecard error: awk … exit !( <= 0)") had never been scored.
+  Re-scored 11-25 → 11-27: 0 errors, no feed warning on the two early closes; full backfill 11-06 → 11-27 re-run.
+- Not committed (the day's commits were made before this).
+
 ## 2026-11-27 — Stack: shared account simulator, calendar-aware research runner, trade-list refresh, stop-slippage report, scorecard timer, commits (founder: "do all of them")
 - **`research/programs/prop_pipeline.py`** — ONE implementation of the Lucid Pro 50K account for research programs (lists, flag days,
   funded book, `run_pipeline`, `summarize`, `events`). It reproduces today's published figures exactly (61 % / 4.7 months / +$3,775 and
