@@ -1,0 +1,31 @@
+LUCID PRO 50K EVALUATION — EXIT AT THE PASS, AND A TRAIL (2 NQ flags, skip stop > 30 pts, each flag replayed on 1-minute bars)
+parity of the plain rule vs the list, flags since 2021-11: 1034 flags · path found 1034 (100.0 %) · same exit reason 100.0 % · mean points replay +7.56 vs list +7.56 (difference 0.00)
+flags taken (stop ≤ 30 pts) by list exit · how many were at least +75 points ahead before that exit:
+  eod       54 flags · reached +75 pts open:  53 (98.1 %) · reached +37.5: 54
+  stop     814 flags · reached +75 pts open:  47 (5.8 %) · reached +37.5: 129
+  target    74 flags · reached +75 pts open:  71 (95.9 %) · reached +37.5: 74
+
+EVALUATION — FLAGS WITH THE PASS EXIT, PLUS THE 10:00 MOMENTUM TRADE (2 NQ flags, stop ≤ 30 pts; the day followed point by point)
+10:00 trade replay vs its list (187 trades since 2021-11, exit at the bar close): mean |difference| 4.64 pts · mean difference -0.99 pts
+the 10:00 trade alone since 2021-11: 183 trades (37 a year) · net +35.9 pts a trade · winners 38 % · mean stop 62 pts
+
+starts: MAIN 1001 · RECENT 443
+arm                               | MAIN pass  median sessions  days ended by the limit | RECENT pass  median
+B flags only                      |   53%        3              9.5 %            |   53%          3
+H600 + 10:00 at $600 risk         |   56%        3             10.5 %            |   56%          3
+H300 + 10:00 at $300 risk         |   56%        3              9.9 %            |   58%          3
+HX + 10:00 $600, not on a red day |   56%        3             10.2 %            |   56%          3
+
+pass rate by start year: B · H600 · H300 · HX
+  2021 ( 24 starts):  67% ·  71% ·  71% ·  71%
+  2022 (254 starts):  52% ·  54% ·  54% ·  54%
+  2023 (253 starts):  48% ·  54% ·  52% ·  51%
+  2024 (255 starts):  57% ·  57% ·  56% ·  57%
+  2025 (253 starts):  54% ·  60% ·  62% ·  60%
+  2026 (190 starts):  51% ·  51% ·  53% ·  51%
+
+  H600 + 10:00 at $600 risk         pass rate vs B: MAIN +3 pts · RECENT +3 pts NO · speed ok → FAIL
+  H300 + 10:00 at $300 risk         pass rate vs B: MAIN +3 pts · RECENT +5 pts NO · speed ok → FAIL
+  HX + 10:00 $600, not on a red day pass rate vs B: MAIN +2 pts · RECENT +3 pts NO · speed ok → FAIL
+
+VERDICT: FAIL — 0 of 3 ways of adding the 10:00 trade pass the evaluation more often than flags alone
