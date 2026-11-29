@@ -107,6 +107,11 @@ struct OrbConfig {
     // (peak − trailing_drawdown_cap), as before. With a lock the floor is min(peak − cap, lock) — without it the executor's
     // own guards halt a funded account right after a payout (balance drops, the peak stays).
     double drawdown_floor_lock = 0.0;
+    // trailing_eod (2026-11-29): the prop firm's maximum-loss level trails the END-OF-DAY balance (Tradeify Growth, Lucid Pro), not the
+    // intraday peak. true → the executor's broker high-water mark is raised only by a balance seen while FLAT outside 09:30–16:00 ET
+    // (the day's final balance), and open profit never raises it. false (default) = the intraday mark incl. open profit, as before
+    // (right for an intraday-trailing account; on an end-of-day account it halts a bot that gave back an open winner).
+    bool   trailing_eod        = false;
     double consistency_cap_pct   = 0.30;   // no single day > 30% of total profit
     double daily_loss_limit      = -1000.0; // halt if daily_pnl <= this value
     // Broker room guard (risk_manager can_trade): refuse an entry whose full stop the room to the prop firm's trailing
@@ -412,6 +417,7 @@ struct OrbConfig {
         c.qty                  = json_int(text,  "qty",                  c.qty);
 
         c.trailing_drawdown_cap = json_dbl(text, "trailing_drawdown_cap", c.trailing_drawdown_cap);
+        c.trailing_eod = json_bool(text, "trailing_eod", c.trailing_eod);
         c.drawdown_floor_lock   = json_dbl(text, "drawdown_floor_lock",   c.drawdown_floor_lock);
         c.consistency_cap_pct   = json_dbl(text, "consistency_cap_pct",   c.consistency_cap_pct);
         c.daily_loss_limit      = json_dbl(text, "daily_loss_limit",      c.daily_loss_limit);

@@ -1821,7 +1821,11 @@ asio::awaitable<void> run_executor(const OrbConfig& orb_cfg,
                     } catch (std::exception& e) { LOG("[EXECUTOR] set_account_hwm failed: %s", e.what()); }
                 }
             }
-            const double hwm_now = notif::broker_hwm(broker_hwm, orb_cfg.starting_balance, broker_bal);
+            int hwm_h = 0, hwm_m = 0; current_et(hwm_h, hwm_m);
+            const bool hwm_flat = net == 0 && order_mgr.position_snapshot().state == PosState::FLAT;
+            // trailing_eod: only the day's final balance (flat, outside 09:30–16:00 ET) may raise the mark
+            const double hwm_now = notif::hwm_mark_allowed(orb_cfg.trailing_eod, hwm_flat, hwm_h * 60 + hwm_m)
+                                       ? notif::broker_hwm(broker_hwm, orb_cfg.starting_balance, broker_bal) : broker_hwm;
             if (hwm_now > broker_hwm) {
                 broker_hwm = hwm_now;
                 LOG("[EXECUTOR] [BROKER-HWM] new high-water mark %.2f — halt level now %.2f",
@@ -3503,7 +3507,7 @@ asio::awaitable<void> run_executor(const OrbConfig& orb_cfg,
                 // ever tightens the guard.
                 {
                     const Position ps = order_mgr.position_snapshot();
-                    if (ps.state == PosState::LONG || ps.state == PosState::SHORT) {
+                    if (!orb_cfg.trailing_eod && (ps.state == PosState::LONG || ps.state == PosState::SHORT)) {   // end-of-day trailing: open profit never moves the level
                         const double peak = notif::open_equity_peak(broker_flat_bal, ps.mfe, orb_cfg.hwm_margin_pts,
                                                                     orb_cfg.point_value, ps.qty);
                         if (!std::isnan(peak) && peak > broker_hwm + 0.005) {

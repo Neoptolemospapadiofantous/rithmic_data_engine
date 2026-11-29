@@ -146,6 +146,12 @@ inline double broker_hwm(double prev_hwm, double starting_balance, double balanc
     if (!std::isnan(balance) && balance > h) h = balance;
     return h;
 }
+// May this balance raise the high-water mark? Intraday-trailing account: always. End-of-day trailing (OrbConfig::trailing_eod):
+// only a balance seen while flat outside the New York session (before 09:30 or from 16:00 ET) — the day's final balance.
+inline bool hwm_mark_allowed(bool trailing_eod, bool flat, int et_minute_of_day) {
+    if (!trailing_eod) return true;
+    return flat && (et_minute_of_day < 9 * 60 + 30 || et_minute_of_day >= 16 * 60);
+}
 // The prop firm's floor: hwm − trailing_cap, stopped at `floor_lock` when one is set (> 0; funded accounts past their
 // buffer — OrbConfig::drawdown_floor_lock). floor_lock 0 = the floor trails forever (unchanged behaviour).
 inline double broker_floor(double hwm, double trailing_cap, double floor_lock = 0.0) {

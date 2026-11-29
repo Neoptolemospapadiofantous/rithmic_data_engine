@@ -266,6 +266,24 @@ TEST(broker_trailing_drawdown_on_reported_balances) {
 // 2026-10-02 / 10-05: the sampled broker balance missed the intraday peak Tradeify trails on.
 // Flat 24,331.00, trade 2 long from 31156.50, best recorded print 31198.25 (mfe 41.75 pt), NQ $20.
 // Tradeify's floor that night: 24,189.86 (mark 25,189.86); ours from samples: 24,143.12 (looser).
+TEST(end_of_day_trailing_marks_only_the_final_flat_balance) {
+    // intraday-trailing account: every balance may raise the mark
+    ASSERT(notif::hwm_mark_allowed(false, false, 10 * 60));
+    // end-of-day trailing: never while in a position, never during the session even when flat
+    ASSERT(!notif::hwm_mark_allowed(true, false, 10 * 60));
+    ASSERT(!notif::hwm_mark_allowed(true, true, 9 * 60 + 30));
+    ASSERT(!notif::hwm_mark_allowed(true, true, 15 * 60 + 59));
+    ASSERT(!notif::hwm_mark_allowed(true, false, 16 * 60 + 5));
+    // flat after the close or before the open: the day's final balance counts
+    ASSERT(notif::hwm_mark_allowed(true, true, 16 * 60));
+    ASSERT(notif::hwm_mark_allowed(true, true, 9 * 60 + 29));
+    ASSERT(notif::hwm_mark_allowed(true, true, 2 * 60));
+    // the case this exists for: +$2,400 open then a −$1,000 close on an end-of-day account must NOT halt.
+    // mark stays 50,000 → level 48,000 → balance 49,000 is inside; with the intraday mark (52,400) the level would be 50,100 with a lock
+    ASSERT(!notif::broker_drawdown_breached(49000.0, 50000.0, 2000.0, 50100.0));
+    ASSERT(notif::broker_drawdown_breached(49000.0, 52400.0, 2000.0, 50100.0));
+}
+
 TEST(open_equity_peak_is_at_least_as_strict_as_the_broker) {
     const double peak = notif::open_equity_peak(24331.00, 41.75, 2.0, 20.0, 1);
     ASSERT_NEAR(peak, 25206.00, 0.001);
@@ -369,6 +387,7 @@ int main() {
     RUN(broker_day_pnl_guard_on_reported_values);
     RUN(broker_trailing_drawdown_on_reported_balances);
     RUN(broker_floor_lock_after_payout);
+    RUN(end_of_day_trailing_marks_only_the_final_flat_balance);
     RUN(open_equity_peak_is_at_least_as_strict_as_the_broker);
     RUN(other_account_ignored_and_duplicate_not_unwound_twice);
     RUN(unowned_fill_in_trade_halts_and_defers_to_reconciler);

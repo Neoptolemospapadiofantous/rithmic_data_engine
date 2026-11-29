@@ -74,5 +74,7 @@
   "wf_pass_usd": 3000.0,
   "_skip_pass_note": "2026-11-29: wf_max_stop_pts 30 = skip a flag whose stop is over 30 pts (31 pts x $40 > the $1,200 daily limit); wf_pass_usd 3000 = each flag's target is the nearer of its own and the price where the evaluation passes. A NEW evaluation on this label needs cycle_start_epoch set to its start (unix seconds) so earlier results are not counted.",
   "_firm_note": "2026-11-29: founder chose TRADEIFY GROWTH 50K (same Rithmic login as the existing Tradeify account, prefix RITHMIC_TRADEIFY). account_id is still the OLD 25K account until the founder gives the new 50K id (scripts/stage_switch.sh set-login --prefix RITHMIC_TRADEIFY --account <id>). The instance keeps its lucidpro_* name; the rules are the same in the evaluation (target 3000, 2000 EOD trail, daily limit 1250 on Growth vs 1200).",
-  "_live_note": "2026-11-29 14:35 ET: dry_run set to false on the founder's word ('yes to the test order and the switch to live') for the Tradeify Growth 50K evaluation, account RTG50140288217. Set back to true to stop real orders."
+  "_live_note": "2026-11-29 14:35 ET: dry_run set to false on the founder's word ('yes to the test order and the switch to live') for the Tradeify Growth 50K evaluation, account RTG50140288217. Set back to true to stop real orders.",
+  "trailing_eod": true,
+  "_trailing_eod_note": "2026-11-29: Tradeify Growth trails the END-OF-DAY balance (support, 2026-11-29). true = the bot's drawdown level moves only on the day's final flat balance; open profit never moves it."
 }
