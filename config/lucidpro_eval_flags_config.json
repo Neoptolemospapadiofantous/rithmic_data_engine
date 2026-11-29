@@ -7,7 +7,7 @@
   "trade_contract": "MNQZ6",
   "exchange": "CME",
   "point_value": 2,
-  "account_id": "RTG25785042011",
+  "account_id": "RTG50140288217",
   "trade_route": "simulator",
   "fcm_id": "Tradeify",
   "ib_id": "Tradeify",
@@ -16,7 +16,7 @@
   "stop_cooldown_secs": 5,
   "trail_be_offset": 1.0,
   "cycle_mode": false,
-  "cycle_start_epoch": 0,
+  "cycle_start_epoch": 1795980765,
   "orb_minutes": 5,
   "warmup_minutes": 6000,
   "starting_balance": 50000.0,
@@ -25,7 +25,7 @@
   "broker_room_guard": false,
   "daily_loss_limit": -1100.0,
   "daily_loss_flatten": -1100.0,
-  "dry_run": true,
+  "dry_run": false,
   "engine": "trend",
   "qty": 20,
   "qty_max": 20,
@@ -73,5 +73,6 @@
   "wf_max_stop_pts": 30.0,
   "wf_pass_usd": 3000.0,
   "_skip_pass_note": "2026-11-29: wf_max_stop_pts 30 = skip a flag whose stop is over 30 pts (31 pts x $40 > the $1,200 daily limit); wf_pass_usd 3000 = each flag's target is the nearer of its own and the price where the evaluation passes. A NEW evaluation on this label needs cycle_start_epoch set to its start (unix seconds) so earlier results are not counted.",
-  "_firm_note": "2026-11-29: founder chose TRADEIFY GROWTH 50K (same Rithmic login as the existing Tradeify account, prefix RITHMIC_TRADEIFY). account_id is still the OLD 25K account until the founder gives the new 50K id (scripts/stage_switch.sh set-login --prefix RITHMIC_TRADEIFY --account <id>). The instance keeps its lucidpro_* name; the rules are the same in the evaluation (target 3000, 2000 EOD trail, daily limit 1250 on Growth vs 1200)."
+  "_firm_note": "2026-11-29: founder chose TRADEIFY GROWTH 50K (same Rithmic login as the existing Tradeify account, prefix RITHMIC_TRADEIFY). account_id is still the OLD 25K account until the founder gives the new 50K id (scripts/stage_switch.sh set-login --prefix RITHMIC_TRADEIFY --account <id>). The instance keeps its lucidpro_* name; the rules are the same in the evaluation (target 3000, 2000 EOD trail, daily limit 1250 on Growth vs 1200).",
+  "_live_note": "2026-11-29 14:35 ET: dry_run set to false on the founder's word ('yes to the test order and the switch to live') for the Tradeify Growth 50K evaluation, account RTG50140288217. Set back to true to stop real orders."
 }
