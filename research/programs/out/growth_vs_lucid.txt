@@ -1,0 +1,30 @@
+TRADEIFY GROWTH 50K vs LUCID PRO 50K — the plan (evaluation NY flags at 2 NQ, funded plan book), $300 budget, first payout, S1
+starts: main 931 (20211126 → 20251105; era1 503, era2 428) · no wide-stop skip, no pass exit on either side
+
+fee $50 (6 attempt(s) on $300)
+  Lucid Pro 50K                            paid ≤6 mo  83% · ≤12 mo  99% · median months  3.7 · evaluations 2.62 · mean payout $1,620 · mean net cash $ +1316
+  Growth 50K (first payout cap $1,500)     paid ≤6 mo  70% · ≤12 mo  98% · median months  4.2 · evaluations 2.70 · mean payout $1,500 · mean net cash $ +1195
+  Growth 50K (cap $2,000)                  paid ≤6 mo  70% · ≤12 mo  98% · median months  4.2 · evaluations 2.70 · mean payout $2,000 · mean net cash $ +1638
+
+fee $100 (3 attempt(s) on $300)
+  Lucid Pro 50K                            paid ≤6 mo  60% · ≤12 mo  72% · median months  3.3 · evaluations 2.17 · mean payout $1,593 · mean net cash $  +818
+  Growth 50K (first payout cap $1,500)     paid ≤6 mo  51% · ≤12 mo  71% · median months  4.0 · evaluations 2.18 · mean payout $1,500 · mean net cash $  +737
+  Growth 50K (cap $2,000)                  paid ≤6 mo  51% · ≤12 mo  71% · median months  4.0 · evaluations 2.18 · mean payout $2,000 · mean net cash $ +1056
+
+fee $126 (2 attempt(s) on $300)
+  Lucid Pro 50K                            paid ≤6 mo  48% · ≤12 mo  55% · median months  3.0 · evaluations 1.72 · mean payout $1,621 · mean net cash $  +590
+  Growth 50K (first payout cap $1,500)     paid ≤6 mo  42% · ≤12 mo  55% · median months  3.8 · evaluations 1.73 · mean payout $1,500 · mean net cash $  +522
+  Growth 50K (cap $2,000)                  paid ≤6 mo  42% · ≤12 mo  55% · median months  3.8 · evaluations 1.73 · mean payout $2,000 · mean net cash $  +768
+
+fee $145 (2 attempt(s) on $300)
+  Lucid Pro 50K                            paid ≤6 mo  48% · ≤12 mo  55% · median months  3.0 · evaluations 1.72 · mean payout $1,621 · mean net cash $  +557
+  Growth 50K (first payout cap $1,500)     paid ≤6 mo  42% · ≤12 mo  55% · median months  3.8 · evaluations 1.73 · mean payout $1,500 · mean net cash $  +489
+  Growth 50K (cap $2,000)                  paid ≤6 mo  42% · ≤12 mo  55% · median months  3.8 · evaluations 1.73 · mean payout $2,000 · mean net cash $  +735
+
+by era at $100:
+  Lucid · starts → 2023                    paid ≤6 mo  51% · ≤12 mo  73% · median months  4.4 · evaluations 2.22 · mean payout $1,742 · mean net cash $  +928
+  Growth · starts → 2023                   paid ≤6 mo  41% · ≤12 mo  72% · median months  5.0 · evaluations 2.22 · mean payout $1,500 · mean net cash $  +752
+  Lucid · starts 2024-25                   paid ≤6 mo  69% · ≤12 mo  71% · median months  2.4 · evaluations 2.11 · mean payout $1,411 · mean net cash $  +689
+  Growth · starts 2024-25                  paid ≤6 mo  64% · ≤12 mo  69% · median months  3.0 · evaluations 2.13 · mean payout $1,500 · mean net cash $  +720
+
+VERDICT at $100: Growth paid ≤12 mo 71% vs Lucid 72% · mean net $+737 vs $+818 → PASS — Growth is as good as Lucid for this plan

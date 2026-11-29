@@ -1,0 +1,40 @@
+TRADEIFY GROWTH 25K AT 1 NQ vs 50K AT 2 NQ — $300 budget, first payout, S1 (no wide-stop skip, no pass exit on any arm)
+starts: main 931 (20211126 → 20251105)
+
+fee $35 (8 attempt(s) on $300)
+  G50  50K · 2 NQ · plan book    paid ≤6 mo  71% · ≤12 mo 100% · median months  4.2 · evaluations 2.72 · funded accounts lost 0.47 · mean net cash $ +1255
+  G25a 25K · 1 NQ · plan book    paid ≤6 mo  67% · ≤12 mo  90% · median months  3.9 · evaluations 4.26 · funded accounts lost 1.10 · mean net cash $  +662
+  G25b 25K · 1 NQ · small book   paid ≤6 mo  63% · ≤12 mo  86% · median months  3.6 · evaluations 3.98 · funded accounts lost 1.14 · mean net cash $  +634
+
+fee $50 (6 attempt(s) on $300)
+  G50  50K · 2 NQ · plan book    paid ≤6 mo  70% · ≤12 mo  98% · median months  4.2 · evaluations 2.70 · funded accounts lost 0.46 · mean net cash $ +1195
+  G25a 25K · 1 NQ · plan book    paid ≤6 mo  55% · ≤12 mo  75% · median months  3.6 · evaluations 3.85 · funded accounts lost 1.04 · mean net cash $  +484
+  G25b 25K · 1 NQ · small book   paid ≤6 mo  56% · ≤12 mo  78% · median months  3.5 · evaluations 3.61 · funded accounts lost 1.03 · mean net cash $  +525
+
+fee $65 (4 attempt(s) on $300)
+  G50  50K · 2 NQ · plan book    paid ≤6 mo  60% · ≤12 mo  83% · median months  4.2 · evaluations 2.47 · funded accounts lost 0.44 · mean net cash $  +966
+  G25a 25K · 1 NQ · plan book    paid ≤6 mo  40% · ≤12 mo  54% · median months  3.4 · evaluations 3.04 · funded accounts lost 0.86 · mean net cash $  +293
+  G25b 25K · 1 NQ · small book   paid ≤6 mo  44% · ≤12 mo  63% · median months  3.2 · evaluations 2.96 · funded accounts lost 0.84 · mean net cash $  +377
+
+fee $100 (3 attempt(s) on $300)
+  G50  50K · 2 NQ · plan book    paid ≤6 mo  51% · ≤12 mo  71% · median months  4.0 · evaluations 2.18 · funded accounts lost 0.38 · mean net cash $  +737
+  G25a 25K · 1 NQ · plan book    paid ≤6 mo  36% · ≤12 mo  46% · median months  3.1 · evaluations 2.50 · funded accounts lost 0.69 · mean net cash $  +162
+  G25b 25K · 1 NQ · small book   paid ≤6 mo  39% · ≤12 mo  53% · median months  2.8 · evaluations 2.49 · funded accounts lost 0.68 · mean net cash $  +230
+
+fee $126 (2 attempt(s) on $300)
+  G50  50K · 2 NQ · plan book    paid ≤6 mo  42% · ≤12 mo  55% · median months  3.8 · evaluations 1.73 · funded accounts lost 0.30 · mean net cash $  +522
+  G25a 25K · 1 NQ · plan book    paid ≤6 mo  27% · ≤12 mo  33% · median months  3.0 · evaluations 1.83 · funded accounts lost 0.50 · mean net cash $   +69
+  G25b 25K · 1 NQ · small book   paid ≤6 mo  27% · ≤12 mo  34% · median months  2.1 · evaluations 1.83 · funded accounts lost 0.51 · mean net cash $   +74
+
+by era — 25K arms at $50, 50K at $100:
+  G50  · starts → 2023           paid ≤6 mo  41% · ≤12 mo  72% · median months  5.0 · evaluations 2.22 · funded accounts lost 0.38 · mean net cash $  +752
+  G25a · starts → 2023           paid ≤6 mo  44% · ≤12 mo  69% · median months  4.4 · evaluations 4.17 · funded accounts lost 1.19 · mean net cash $  +413
+  G25b · starts → 2023           paid ≤6 mo  49% · ≤12 mo  88% · median months  5.6 · evaluations 3.63 · funded accounts lost 1.00 · mean net cash $  +611
+  G50  · starts 2024-25          paid ≤6 mo  64% · ≤12 mo  69% · median months  3.0 · evaluations 2.13 · funded accounts lost 0.37 · mean net cash $  +720
+  G25a · starts 2024-25          paid ≤6 mo  69% · ≤12 mo  82% · median months  2.7 · evaluations 3.49 · funded accounts lost 0.86 · mean net cash $  +568
+  G25b · starts 2024-25          paid ≤6 mo  65% · ≤12 mo  67% · median months  2.1 · evaluations 3.59 · funded accounts lost 1.06 · mean net cash $  +424
+
+  G25a 25K · 1 NQ · plan book: at $50 net $+484 vs 50K at $100 $+737 · paid ≤12 mo 75% vs 71% → not better
+  G25b 25K · 1 NQ · small book: at $50 net $+525 vs 50K at $100 $+737 · paid ≤12 mo 78% vs 71% → not better
+
+VERDICT: FAIL — the 50K stays the plan
