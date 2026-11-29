@@ -9,8 +9,8 @@
   "point_value": 2,
   "account_id": "RTG25785042011",
   "trade_route": "simulator",
-  "fcm_id": "SET_AT_PURCHASE",
-  "ib_id": "SET_AT_PURCHASE",
+  "fcm_id": "Tradeify",
+  "ib_id": "Tradeify",
   "commission_rt": 1.82,
   "tick_timeout_s": 30,
   "stop_cooldown_secs": 5,
@@ -72,5 +72,6 @@
   "_note_login": "DRY RUN on the Tradeify login like every other dry book (a dry executor places no order; this login only satisfies the config check). Before going live: the founder creates the Lucid Rithmic login in the env file, then scripts/stage_switch.sh set-login --prefix RITHMIC_LUCID --account <id> rewrites order_env_prefix / account_id here and re-validates. Never flip dry_run with the Tradeify login in place.",
   "wf_max_stop_pts": 30.0,
   "wf_pass_usd": 3000.0,
-  "_skip_pass_note": "2026-11-29: wf_max_stop_pts 30 = skip a flag whose stop is over 30 pts (31 pts x $40 > the $1,200 daily limit); wf_pass_usd 3000 = each flag's target is the nearer of its own and the price where the evaluation passes. A NEW evaluation on this label needs cycle_start_epoch set to its start (unix seconds) so earlier results are not counted."
+  "_skip_pass_note": "2026-11-29: wf_max_stop_pts 30 = skip a flag whose stop is over 30 pts (31 pts x $40 > the $1,200 daily limit); wf_pass_usd 3000 = each flag's target is the nearer of its own and the price where the evaluation passes. A NEW evaluation on this label needs cycle_start_epoch set to its start (unix seconds) so earlier results are not counted.",
+  "_firm_note": "2026-11-29: founder chose TRADEIFY GROWTH 50K (same Rithmic login as the existing Tradeify account, prefix RITHMIC_TRADEIFY). account_id is still the OLD 25K account until the founder gives the new 50K id (scripts/stage_switch.sh set-login --prefix RITHMIC_TRADEIFY --account <id>). The instance keeps its lucidpro_* name; the rules are the same in the evaluation (target 3000, 2000 EOD trail, daily limit 1250 on Growth vs 1200)."
 }
