@@ -1,0 +1,63 @@
+LUCID PRO 50K — ADD THE GAP RETEST / S4 SHORT TO THE FUNDED BOOK (evaluation unchanged: NY flags at 2 NQ, $300 budget, first payout)
+starts: main 945 (20211126 → 20251105; era1 504, era2 441) · unseen 2020-21 449
+  hold       468 trades 20110805 → 20261105 ·  35.3 a year in the main window
+  cascade   2429 trades 20110701 → 20261105 · 175.8 a year in the main window
+  weak       839 trades 20110715 → 20261103 ·  55.5 a year in the main window
+  gap       1436 trades 20110707 → 20261105 · 108.1 a year in the main window
+  s4         593 trades 20110720 → 20261030 ·  41.3 a year in the main window
+  flags     3178 trades 20100702 → 20261105 · 207.5 a year in the main window
+  S4 note: its 2025-26 walk-forward trades fall in its discovery sample (era2 not clean for S4)
+
+B0 flags1 hold1 casc1 weak1 (baseline)
+  S0 fee $50                         paid ≤6 mo  67% · paid ≤12 mo  98% · not paid   2% · median months  4.5 · evaluations 2.33 · mean net $ +1076
+  S0 fee $103.2                      paid ≤6 mo  47% · paid ≤12 mo  65% · not paid  35% · median months  4.4 · evaluations 1.64 · mean net $  +596
+  S1 fee $50                         paid ≤6 mo  62% · paid ≤12 mo  95% · not paid   5% · median months  4.5 · evaluations 2.46 · mean net $  +995
+  S1 fee $103.2                      paid ≤6 mo  42% · paid ≤12 mo  60% · not paid  40% · median months  4.4 · evaluations 1.66 · mean net $  +504
+  S2 fee $50                         paid ≤6 mo  61% · paid ≤12 mo  94% · not paid   6% · median months  4.5 · evaluations 2.50 · mean net $  +982
+  S2 fee $103.2                      paid ≤6 mo  39% · paid ≤12 mo  57% · not paid  43% · median months  4.3 · evaluations 1.66 · mean net $  +476
+  S1 $50 starts → 2023               paid ≤6 mo  36% · paid ≤12 mo  90% · not paid  10% · median months  6.7 · evaluations 2.69 · mean net $ +1085
+  S1 $50 starts 2024-25              paid ≤6 mo  92% · paid ≤12 mo 100% · not paid   0% · median months  3.4 · evaluations 2.19 · mean net $  +892
+  S1 $50 CONTROL eval at funded size paid ≤6 mo  26% · paid ≤12 mo  60% · not paid  40% · median months  6.7 · evaluations 1.76 · mean net $  +590
+  no verdict: unseen starts 2020-21  paid ≤6 mo  86% · paid ≤12 mo  86% · not paid  14% · median months  3.5 · evaluations 2.74 · mean net $  +538
+  baseline checks (2026-11-27 five): ok ok ok ok ok
+
+B1 B0 + gap 1
+  S0 fee $50                         paid ≤6 mo  79% · paid ≤12 mo  99% · not paid   1% · median months  3.5 · evaluations 2.50 · mean net $ +1042
+  S0 fee $103.2                      paid ≤6 mo  52% · paid ≤12 mo  62% · not paid  38% · median months  3.2 · evaluations 1.68 · mean net $  +584
+  S1 fee $50                         paid ≤6 mo  78% · paid ≤12 mo  97% · not paid   3% · median months  3.7 · evaluations 2.69 · mean net $ +1001
+  S1 fee $103.2                      paid ≤6 mo  48% · paid ≤12 mo  55% · not paid  45% · median months  3.2 · evaluations 1.72 · mean net $  +503
+  S2 fee $50                         paid ≤6 mo  77% · paid ≤12 mo  97% · not paid   3% · median months  3.7 · evaluations 2.78 · mean net $  +994
+  S2 fee $103.2                      paid ≤6 mo  41% · paid ≤12 mo  50% · not paid  50% · median months  3.0 · evaluations 1.73 · mean net $  +416
+  S1 $50 starts → 2023               paid ≤6 mo  71% · paid ≤12 mo 100% · not paid   0% · median months  4.4 · evaluations 2.61 · mean net $ +1160
+  S1 $50 starts 2024-25              paid ≤6 mo  87% · paid ≤12 mo  94% · not paid   6% · median months  3.0 · evaluations 2.77 · mean net $  +819
+  S1 $50 CONTROL eval at funded size paid ≤6 mo  38% · paid ≤12 mo  89% · not paid  11% · median months  6.6 · evaluations 2.10 · mean net $ +1072
+  no verdict: unseen starts 2020-21  paid ≤6 mo  89% · paid ≤12 mo  96% · not paid   4% · median months  2.6 · evaluations 2.49 · mean net $  +828
+  checks: five ok ok ok ok ok · beats B0 by ≥ 5 pts paid ≤6 mo (main +16 / era1 +35 / era2 -6) NO · evaluations ≤ B0 + 0.3 (2.69 vs 2.46) ok → FAIL
+
+B2 B0 + gap 1 + S4 1
+  S0 fee $50                         paid ≤6 mo  83% · paid ≤12 mo  99% · not paid   1% · median months  3.2 · evaluations 2.38 · mean net $ +1122
+  S0 fee $103.2                      paid ≤6 mo  55% · paid ≤12 mo  62% · not paid  38% · median months  2.7 · evaluations 1.68 · mean net $  +580
+  S1 fee $50                         paid ≤6 mo  82% · paid ≤12 mo  99% · not paid   1% · median months  3.5 · evaluations 2.63 · mean net $ +1090
+  S1 fee $103.2                      paid ≤6 mo  50% · paid ≤12 mo  55% · not paid  45% · median months  2.7 · evaluations 1.73 · mean net $  +469
+  S2 fee $50                         paid ≤6 mo  81% · paid ≤12 mo  99% · not paid   1% · median months  3.6 · evaluations 2.69 · mean net $ +1064
+  S2 fee $103.2                      paid ≤6 mo  47% · paid ≤12 mo  53% · not paid  47% · median months  2.7 · evaluations 1.74 · mean net $  +447
+  S1 $50 starts → 2023               paid ≤6 mo  70% · paid ≤12 mo 100% · not paid   0% · median months  4.4 · evaluations 2.76 · mean net $ +1018
+  S1 $50 starts 2024-25              paid ≤6 mo  95% · paid ≤12 mo  98% · not paid   2% · median months  2.5 · evaluations 2.47 · mean net $ +1173
+  S1 $50 CONTROL eval at funded size paid ≤6 mo  54% · paid ≤12 mo  92% · not paid   8% · median months  5.4 · evaluations 1.90 · mean net $ +1117
+  no verdict: unseen starts 2020-21  paid ≤6 mo  86% · paid ≤12 mo  95% · not paid   5% · median months  2.6 · evaluations 2.71 · mean net $  +896
+  checks: five ok ok ok ok ok · beats B0 by ≥ 5 pts paid ≤6 mo (main +20 / era1 +35 / era2 +3) NO · evaluations ≤ B0 + 0.3 (2.63 vs 2.46) ok → FAIL
+
+B3 plan sizes (hold 2) + gap 1
+  S0 fee $50                         paid ≤6 mo  84% · paid ≤12 mo  99% · not paid   1% · median months  3.4 · evaluations 2.54 · mean net $ +1298
+  S0 fee $103.2                      paid ≤6 mo  50% · paid ≤12 mo  58% · not paid  42% · median months  2.8 · evaluations 1.70 · mean net $  +665
+  S1 fee $50                         paid ≤6 mo  83% · paid ≤12 mo  99% · not paid   1% · median months  3.6 · evaluations 2.62 · mean net $ +1314
+  S1 fee $103.2                      paid ≤6 mo  48% · paid ≤12 mo  55% · not paid  45% · median months  3.0 · evaluations 1.72 · mean net $  +627
+  S2 fee $50                         paid ≤6 mo  82% · paid ≤12 mo  99% · not paid   1% · median months  3.6 · evaluations 2.76 · mean net $ +1276
+  S2 fee $103.2                      paid ≤6 mo  40% · paid ≤12 mo  48% · not paid  52% · median months  2.8 · evaluations 1.75 · mean net $  +506
+  S1 $50 starts → 2023               paid ≤6 mo  72% · paid ≤12 mo 100% · not paid   0% · median months  4.2 · evaluations 2.62 · mean net $ +1448
+  S1 $50 starts 2024-25              paid ≤6 mo  96% · paid ≤12 mo  98% · not paid   2% · median months  3.0 · evaluations 2.63 · mean net $ +1162
+  S1 $50 CONTROL eval at funded size paid ≤6 mo  43% · paid ≤12 mo  95% · not paid   5% · median months  6.3 · evaluations 2.03 · mean net $ +1296
+  no verdict: unseen starts 2020-21  paid ≤6 mo  95% · paid ≤12 mo  96% · not paid   4% · median months  2.7 · evaluations 2.58 · mean net $ +1159
+  checks: five ok ok ok ok ok · beats B0 by ≥ 5 pts paid ≤6 mo (main +21 / era1 +36 / era2 +4) NO · evaluations ≤ B0 + 0.3 (2.62 vs 2.46) ok → FAIL
+
+VERDICT: FAIL — 0 of 3 added books beat the 2026-11-27 funded book on Lucid Pro 50K

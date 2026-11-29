@@ -82,6 +82,7 @@ Founder 2026-11-27, after the day's tests (the record is the research/README.md 
 | Evaluation — Lucid Pro 50K, one account at a time | NY flags only, the deployed rule (config/abk_flags_config.json), ≤ 2 a day | **2 NQ a flag** (20 MNQ) |
 | Funded | flags · cascade · weak-day long | **1 MNQ each** |
 | Funded | 10:00 momentum hold | **2 MNQ** — founder's decision 2026-11-27 ("add double size to the plan") |
+| Funded | gap retest | **1 MNQ** — founder's decision 2026-11-29 ("add the gap retest to the plan") |
 | After the first payout | a second account on the same plan | same |
 
 - **Tested:** evaluation at 2 NQ + funded all four at 1 MNQ each PASSED `2026-11-27_pass_big_fund_small` (1 of 4 books): first cash within 6
@@ -90,10 +91,17 @@ Founder 2026-11-27, after the day's tests (the record is the research/README.md 
   `hold_double_size`: 89 % vs 89 % within 6 months on unseen starts, 85 % vs 89 % at 2 ticks) while bringing the first payout forward by about
   half a month (median 3.1 vs 3.7 and 4.6 vs 4.7 months), saving about half an evaluation and adding about $300 a year. Adopted as a judgement
   call. Triple size is not better.
+- **The gap retest at 1 MNQ in the funded book is NOT a tested pass either** (`2026-11-29_lucid_add_legs`, FAIL by the letter). Added to the
+  plan's sizes (10:00 at 2 MNQ) it was paid within 6 months in 83 % of starts (S1, $50) vs 62 % for the four-leg book, 72 % vs 36 % for
+  starts 2021-23, median 3.6 vs 4.5 months, +0.2 evaluations — but the registered bar (beat the four-leg book by ≥ 5 points in BOTH eras)
+  failed on 2024-25 starts (96 % vs 92 %: little room left; the plain 1 MNQ book with it was 87 % vs 92 %). Adopted as a judgement call on
+  2026-11-29. Swapping cascade + weak-day for it (2026-11-27) stays rejected — it is an addition, not a swap. The S4 short with a stop was
+  also tested as a sixth leg (82 % / 70 % / 95 %) and is NOT in the plan (its 2025-26 trades were in its discovery sample). At the $103.20
+  list price the $300 budget buys 2 evaluations and about half of all starts are never paid in every book: buy evaluations on discount.
 - **Decided against (all tested 2026-11-27):** a trail on the NY flags; 4 NQ in the evaluation; passing overnight (untested — replay and dry
   record disagree); two accounts from the start; LucidDaily; swapping cascade + weak-day for the gap retest; any regime / trend / higher-
   timeframe filter (about 250 reads, none passed).
 - **Stage switch — BUILT 2026-11-27** (`scripts/stage_switch.sh`, `config/lucidpro_{eval,funded}_flags_config.json`, both dry; the watch timer
-  `deploy/stage-switch-watch.timer` is written, not installed; nothing started). **Still not possible by bot on one account:** the four
-  funded legs (the blocker in the status audit above) — the funded stage runs the flag leg only. The dry books are NOT changed by this section: `m10so_t1` + `m10so_hold` already trade
+  `deploy/stage-switch-watch.timer` is written, not installed; nothing started). **Still not possible by bot on one account:** the five
+  funded legs (four + the gap retest since 2026-11-29) (the blocker in the status audit above) — the funded stage runs the flag leg only. The dry books are NOT changed by this section: `m10so_t1` + `m10so_hold` already trade
   1 + 1 MNQ of the 10:00 signal as the scale-out; the tested double is 2 MNQ of the HOLD version.

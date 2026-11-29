@@ -1,0 +1,3 @@
+s4_short_stop: PASS  (oos 415 trades, 10.78 pts/trade net, PF 1.41)  → /home/theone/Desktop/rithmic_engine/research/programs/out/s4_short_stop/reports/s4_short_stop.md
+[edge_lab] NQ: 5438167 bars, 4208 days, 1058329 order-book minutes
+[edge_lab] ES: 5682928 bars, 4229 days, 0 order-book minutes

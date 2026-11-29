@@ -1,0 +1,54 @@
+LUCID PRO 50K — EVALUATION ON 5-MINUTE FLAGS? (funded = the 2026-11-29 plan: 1m flags 1 · cascade 1 · weak 1 · gap retest 1 · 10:00 hold 2 MNQ)
+1-minute list rebuilt = the stored list: yes (exact)
+  1m      3178 flags (194.4 a year; 818 in the main window) · win 14.3% · net  +3.35 pts a flag · mean stop   8.4 pts (2 NQ ≈ $334; recent 2024-26  18.7 pts ≈ $750)
+  5m      1111 flags ( 68.0 a year; 272 in the main window) · win 22.3% · net  +1.58 pts a flag · mean stop  14.7 pts (2 NQ ≈ $588; recent 2024-26  33.7 pts ≈ $1,350)
+  1m+5m   3363 flags (205.7 a year; 846 in the main window) · win 14.7% · net  +3.05 pts a flag · mean stop   8.8 pts (2 NQ ≈ $353; recent 2024-26  20.0 pts ≈ $798)
+
+E1 1m flags at 2 NQ (plan)
+  S0 fee $50                 paid ≤6 mo  84% · ≤12 mo  99% · median months  3.4 · evaluations 2.53 · mean net $ +1300
+  S0 fee $103.2              paid ≤6 mo  50% · ≤12 mo  58% · median months  2.8 · evaluations 1.70 · mean net $  +668
+  S1 fee $50                 paid ≤6 mo  83% · ≤12 mo  99% · median months  3.7 · evaluations 2.62 · mean net $ +1316
+  S1 fee $103.2              paid ≤6 mo  48% · ≤12 mo  55% · median months  3.0 · evaluations 1.72 · mean net $  +629
+  S2 fee $50                 paid ≤6 mo  82% · ≤12 mo  99% · median months  3.6 · evaluations 2.76 · mean net $ +1277
+  S2 fee $103.2              paid ≤6 mo  40% · ≤12 mo  48% · median months  2.8 · evaluations 1.75 · mean net $  +506
+  S1 $50 starts 2021-23      paid ≤6 mo  72% · ≤12 mo 100% · median months  4.2 · evaluations 2.62 · mean net $ +1447
+  S1 $50 starts 2024-25      paid ≤6 mo  96% · ≤12 mo  99% · median months  3.0 · evaluations 2.62 · mean net $ +1162
+  no verdict: unseen 2020-21 paid ≤6 mo  95% · ≤12 mo  95% · median months  2.7 · evaluations 2.59 · mean net $ +1163
+
+E5 5m flags at 2 NQ
+  S0 fee $50                 paid ≤6 mo  63% · ≤12 mo  85% · median months  4.1 · evaluations 3.24 · mean net $ +1102
+  S0 fee $103.2              paid ≤6 mo  42% · ≤12 mo  45% · median months  3.0 · evaluations 1.71 · mean net $  +492
+  S1 fee $50                 paid ≤6 mo  62% · ≤12 mo  84% · median months  4.2 · evaluations 3.32 · mean net $ +1070
+  S1 fee $103.2              paid ≤6 mo  39% · ≤12 mo  42% · median months  3.0 · evaluations 1.74 · mean net $  +442
+  S2 fee $50                 paid ≤6 mo  61% · ≤12 mo  83% · median months  4.1 · evaluations 3.37 · mean net $ +1025
+  S2 fee $103.2              paid ≤6 mo  38% · ≤12 mo  40% · median months  3.0 · evaluations 1.74 · mean net $  +396
+  S1 $50 starts 2021-23      paid ≤6 mo  46% · ≤12 mo  82% · median months  5.5 · evaluations 3.65 · mean net $ +1102
+  S1 $50 starts 2024-25      paid ≤6 mo  79% · ≤12 mo  86% · median months  3.1 · evaluations 2.93 · mean net $ +1033
+  no verdict: unseen 2020-21 paid ≤6 mo  74% · ≤12 mo  87% · median months  3.8 · evaluations 2.98 · mean net $ +1063
+  checks vs E1: 1 paid ≤6 mo +≥5 pts (-22) NO · 2 no era worse by >5 pts (-26 / -17) NO · 3 evaluations ≤ +0.3 (3.32 vs 2.62) NO · 4 net > 0 at both fees ok → FAIL
+
+E5s 5m flags at 1 NQ
+  S0 fee $50                 paid ≤6 mo  40% · ≤12 mo  84% · median months  6.2 · evaluations 3.29 · mean net $  +938
+  S0 fee $103.2              paid ≤6 mo  36% · ≤12 mo  43% · median months  3.9 · evaluations 1.73 · mean net $  +384
+  S1 fee $50                 paid ≤6 mo  38% · ≤12 mo  78% · median months  6.1 · evaluations 3.38 · mean net $  +900
+  S1 fee $103.2              paid ≤6 mo  35% · ≤12 mo  41% · median months  3.8 · evaluations 1.74 · mean net $  +381
+  S2 fee $50                 paid ≤6 mo  38% · ≤12 mo  78% · median months  6.1 · evaluations 3.46 · mean net $  +868
+  S2 fee $103.2              paid ≤6 mo  34% · ≤12 mo  41% · median months  4.0 · evaluations 1.74 · mean net $  +364
+  S1 $50 starts 2021-23      paid ≤6 mo  23% · ≤12 mo  84% · median months  7.7 · evaluations 3.58 · mean net $  +940
+  S1 $50 starts 2024-25      paid ≤6 mo  56% · ≤12 mo  72% · median months  4.1 · evaluations 3.14 · mean net $  +853
+  no verdict: unseen 2020-21 paid ≤6 mo  58% · ≤12 mo  87% · median months  4.5 · evaluations 2.84 · mean net $ +1075
+  checks vs E1: 1 paid ≤6 mo +≥5 pts (-45) NO · 2 no era worse by >5 pts (-49 / -40) NO · 3 evaluations ≤ +0.3 (3.38 vs 2.62) NO · 4 net > 0 at both fees ok → FAIL
+
+E15 1m+5m flags at 2 NQ
+  S0 fee $50                 paid ≤6 mo  84% · ≤12 mo 100% · median months  3.4 · evaluations 2.48 · mean net $ +1296
+  S0 fee $103.2              paid ≤6 mo  49% · ≤12 mo  58% · median months  2.8 · evaluations 1.70 · mean net $  +657
+  S1 fee $50                 paid ≤6 mo  83% · ≤12 mo 100% · median months  3.6 · evaluations 2.59 · mean net $ +1317
+  S1 fee $103.2              paid ≤6 mo  46% · ≤12 mo  54% · median months  2.9 · evaluations 1.73 · mean net $  +612
+  S2 fee $50                 paid ≤6 mo  82% · ≤12 mo 100% · median months  3.6 · evaluations 2.70 · mean net $ +1293
+  S2 fee $103.2              paid ≤6 mo  41% · ≤12 mo  49% · median months  2.9 · evaluations 1.75 · mean net $  +523
+  S1 $50 starts 2021-23      paid ≤6 mo  72% · ≤12 mo 100% · median months  4.2 · evaluations 2.63 · mean net $ +1436
+  S1 $50 starts 2024-25      paid ≤6 mo  97% · ≤12 mo 100% · median months  3.0 · evaluations 2.53 · mean net $ +1178
+  no verdict: unseen 2020-21 paid ≤6 mo  94% · ≤12 mo  95% · median months  2.7 · evaluations 2.60 · mean net $ +1154
+  checks vs E1: 1 paid ≤6 mo +≥5 pts (+0) NO · 2 no era worse by >5 pts (+0 / +0) ok · 3 evaluations ≤ +0.3 (2.59 vs 2.62) ok · 4 net > 0 at both fees ok → FAIL
+
+VERDICT: FAIL — 0 of 3 5-minute evaluation alternatives beat 1-minute flags at 2 NQ on Lucid Pro 50K

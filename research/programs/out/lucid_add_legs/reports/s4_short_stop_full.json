@@ -1,0 +1,299 @@
+{
+  "controls": {
+    "claimed": "dir + (time or day)",
+    "day_mean": -7117.826666294846,
+    "day_pct": 1.0,
+    "dir_mean": 2651.3894301223754,
+    "dir_pct": 0.97,
+    "need_pct": 0.95,
+    "real_net": 8173.249107142859,
+    "seeds": 200,
+    "time_mean": 5322.399019875527,
+    "time_pct": 0.99
+  },
+  "corr": {},
+  "cost": 0.25,
+  "data": {
+    "from": "2010-07-01",
+    "symbol": "NQ",
+    "to": "2026-11-05"
+  },
+  "gates": [
+    {
+      "gate": "screen",
+      "pass": true,
+      "rule": "best variant with >= min_trades nets > 0 after cost"
+    },
+    {
+      "gate": "walk_forward",
+      "pass": true,
+      "rule": ">= 30 out-of-sample trades, net > 0, PF >= 1.05"
+    },
+    {
+      "gate": "controls",
+      "pass": true,
+      "rule": "beats random direction AND (random time or random day) in >= need_pct of seeds"
+    },
+    {
+      "gate": "robustness",
+      "pass": true,
+      "rule": ">= need of the checks, and the latest era positive"
+    },
+    {
+      "gate": "prop_fit",
+      "pass": true,
+      "rule": "break-even eval fee > prop_fee with payouts > 0"
+    }
+  ],
+  "id": "s4_short_stop_full",
+  "name": "S4 day short with an ATR stop",
+  "oos": {
+    "avg_pts": 13.782882136834502,
+    "gross_pts": 14.032882136834498,
+    "months_positive_pct": 0.33879781420765026,
+    "months_positive_pct_2019": 0.44680851063829785,
+    "n": 593,
+    "pf": 1.3454787035402656,
+    "t": 2.2565193385314264,
+    "trades_per_year": 35.93939393939394,
+    "years": 16,
+    "years_positive": 8
+  },
+  "prop": [
+    {
+      "be_fee": 1147.5988095238097,
+      "evals": 15,
+      "mnq": 2,
+      "paid": 17213.982142857145,
+      "passes": 4,
+      "payouts": 23,
+      "years": 14.75
+    },
+    {
+      "be_fee": 253.23133116883153,
+      "evals": 44,
+      "mnq": 4,
+      "paid": 11142.178571428587,
+      "passes": 9,
+      "payouts": 15,
+      "years": 14.75
+    },
+    {
+      "be_fee": 269.4530423280423,
+      "evals": 54,
+      "mnq": 6,
+      "paid": 14550.464285714283,
+      "passes": 9,
+      "payouts": 15,
+      "years": 14.75
+    }
+  ],
+  "quick": false,
+  "robust": {
+    "checks": [
+      {
+        "detail": "+1.92 pts/trade, n 181",
+        "name": "era 2010-18",
+        "ok": true,
+        "ran": true
+      },
+      {
+        "detail": "+12.75 pts/trade, n 171",
+        "name": "era 2019-22",
+        "ok": true,
+        "ran": true
+      },
+      {
+        "detail": "+23.43 pts/trade, n 241",
+        "name": "era 2023-26",
+        "ok": true,
+        "ran": true
+      },
+      {
+        "detail": "+8193 pts total",
+        "name": "cost × 1.5",
+        "ok": true,
+        "ran": true
+      },
+      {
+        "detail": "+8497 pts total, n 577",
+        "name": "entry 1 bar late",
+        "ok": true,
+        "ran": true
+      },
+      {
+        "detail": "+869 pts total, n 482",
+        "name": "confirm on ES",
+        "ok": true,
+        "ran": true
+      },
+      {
+        "detail": "100% of 16",
+        "name": "plateau (variants net > 0)",
+        "ok": true,
+        "ran": true
+      }
+    ],
+    "eras": [
+      {
+        "avg_pts": 1.9163871349644832,
+        "era": "2010-18",
+        "n": 181
+      },
+      {
+        "avg_pts": 12.745258980785291,
+        "era": "2019-22",
+        "n": 171
+      },
+      {
+        "avg_pts": 23.431301867219926,
+        "era": "2023-26",
+        "n": 241
+      }
+    ],
+    "need": 5,
+    "ok": 7,
+    "ran": 7,
+    "recent_ok": true
+  },
+  "screen": {
+    "best": "c=0 stopk=0.75",
+    "best_avg": 13.117485366239519,
+    "best_t": 2.959834216897959,
+    "plateau": 1.0,
+    "t_needed": 2.9551668474978383,
+    "variants": 16
+  },
+  "seconds": 1.310444455,
+  "spec": {
+    "checks": [
+      {
+        "at": "09:30",
+        "dir": "-1",
+        "when": "!rollwin && !postroll && pibs > 0.3 && ((c == 0 && (opex || (vix >= 15 && vix <= 18) || earn)) || (c == 1 && opex) || (c == 2 && vix >= 15 && vix <= 18) || (c == 3 && earn))"
+      }
+    ],
+    "confirm": "ES",
+    "cost": {
+      "ES": 0.1,
+      "NQ": 0.25
+    },
+    "flat": "15:55",
+    "id": "s4_short_stop_full",
+    "min_trades": 40,
+    "name": "S4 day short with an ATR stop",
+    "params": {
+      "c": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "stopk": [
+        0.35,
+        0.5,
+        0.75,
+        1.0
+      ]
+    },
+    "stop": "stopk*atr",
+    "symbol": "NQ",
+    "target": "0",
+    "why": "From the 2026-10-11 intraday search (docs/intraday_search_2026-10-11.md S4): opex pinning unwinds and mid-VIX complacent days drift down intraday once the overnight premium is paid; measured ~$22/MNQ, PF ~1.3, 15/17 years in a one-off program. Pre-registered 2026-11-03 (research/preregistered/2026-11-03_s4_day_short.md). 2026-11-29: same rule with stop = stopk x ATR so a prop account can hold it (preregistered/2026-11-29_s4_short_stop.md)."
+  },
+  "spec_path": "/home/theone/Desktop/rithmic_engine/research/programs/out/lucid_add_legs/s4_short_stop_full.json",
+  "stage_reached": 5,
+  "verdict": "PASS",
+  "walk": {
+    "blind_net": 6123.072321428571,
+    "by_year": [
+      {
+        "n": 10,
+        "net_pts": 44.75,
+        "year": 2011
+      },
+      {
+        "n": 39,
+        "net_pts": -30.118749999999984,
+        "year": 2012
+      },
+      {
+        "n": 24,
+        "net_pts": -117.84374999999999,
+        "year": 2013
+      },
+      {
+        "n": 8,
+        "net_pts": -81.7125,
+        "year": 2014
+      },
+      {
+        "n": 37,
+        "net_pts": -36.71874999999997,
+        "year": 2015
+      },
+      {
+        "n": 22,
+        "net_pts": -256.66875000000005,
+        "year": 2016
+      },
+      {
+        "n": 9,
+        "net_pts": -25.224999999999994,
+        "year": 2017
+      },
+      {
+        "n": 32,
+        "net_pts": 850.4035714285715,
+        "year": 2018
+      },
+      {
+        "n": 58,
+        "net_pts": 681.8125,
+        "year": 2019
+      },
+      {
+        "n": 24,
+        "net_pts": 1048.5223214285716,
+        "year": 2020
+      },
+      {
+        "n": 76,
+        "net_pts": -355.50267857142853,
+        "year": 2021
+      },
+      {
+        "n": 13,
+        "net_pts": 804.6071428571429,
+        "year": 2022
+      },
+      {
+        "n": 19,
+        "net_pts": -390.9017857142858,
+        "year": 2023
+      },
+      {
+        "n": 44,
+        "net_pts": 2338.1473214285716,
+        "year": 2024
+      },
+      {
+        "n": 96,
+        "net_pts": 3395.472321428572,
+        "year": 2025
+      },
+      {
+        "n": 82,
+        "net_pts": 304.2258928571431,
+        "year": 2026
+      }
+    ],
+    "hindsight_net": 27180.073214285716,
+    "months_positive": 62,
+    "months_tested": 184,
+    "months_traded": 167,
+    "oos_net": 8173.249107142854,
+    "train_months": 12,
+    "win": 0.4418212478920742
+  }
+}
