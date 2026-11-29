@@ -1,0 +1,16 @@
+Real fills of the deployed 1-minute flags at 2 contracts, from the NQ MBO trade stream (2023-03 → 2026-03)
+flags in the window 616 · status: ok 602, no_file 11, stop_not_found 2, entry_not_found 1
+
+entry (buy / sell stop 1 tick past the wick), slip in ticks against us: n 604 · mean +0.23 · median +0.00 · p90 +1.00 · p99 +2.99 · > 2 ticks 1.8 % · max +9.00
+stop exit (stop 1 tick past the wick), slip in ticks against us:          n 519 · mean +0.19 · median +0.00 · p90 +0.60 · p99 +2.00 · > 2 ticks 1.0 % · max +6.50
+
+per year: mean entry slip · mean stop slip (n)
+  2023: entry +0.07 (175) · stop +0.05 (155)
+  2024: entry +0.13 (212) · stop +0.15 (178)
+  2025: entry +0.48 (191) · stop +0.38 (165)
+  2026: entry +0.29 (26) · stop +0.12 (21)
+
+mean stop distance 14.7 pts; share of flags that exit at the stop 86 %
+slip beyond the model (1 + 1 tick) per flag, averaged over all flags: +0.00 ticks = +0.00 pts (the flags net +3.35 pts a flag after the model cost; +0.000 R per flag)
+
+VERDICT: HONEST — measured mean slip entry +0.23 / stop +0.19 ticks vs the model's 1 + 1 at 2 contracts

@@ -1,0 +1,18 @@
+LUCID PRO 50K EVALUATION — PASS RATE AND SPEED (2 NQ flags alone vs flags + steadier trades; 1 tick slip; daily limit $1,200)
+starts: main 924 (20211126 → 20251105; 2021-23 498, 2024-25 426) · unseen 2020-21 430
+
+book                              | pass  fail  open | median / p75 sessions to pass | evals per pass | cost per pass $50 / $103.20 | fails on a daily-limit day | 2021-23 | 2024-25 | unseen 2020-21
+E0 flags 2 NQ only (plan)         |  43%   57%    0% |     3 /    5                   |  2.33          | $ 117 / $ 241                |  33 %                      |  42%    |  44%    |  43%
+E1 + hold $600                    |  46%   54%    0% |     3 /    5                   |  2.17          | $ 108 / $ 224                |  36 %                      |  45%    |  48%    |  50%
+E2 + gap $600                     |  46%   54%    0% |     3 /    5                   |  2.17          | $ 108 / $ 224                |  49 %                      |  46%    |  46%    |  50%
+E3 + hold $600 + gap $600         |  48%   52%    0% |     3 /    5                   |  2.08          | $ 104 / $ 215                |  47 %                      |  48%    |  48%    |  53%
+E4 + hold + gap + cascade $600    |  47%   53%    0% |     3 /    4                   |  2.11          | $ 105 / $ 218                |  58 %                      |  44%    |  51%    |  50%
+E5 + hold $300 + gap $300         |  47%   53%    0% |     3 /    5                   |  2.11          | $ 105 / $ 218                |  42 %                      |  47%    |  48%    |  47%
+
+  E1 + hold $600                    1 pass rate +≥5 pts NO · 2 no era −>3 pts ok · 3 not >5 sessions slower ok → FAIL
+  E2 + gap $600                     1 pass rate +≥5 pts NO · 2 no era −>3 pts ok · 3 not >5 sessions slower ok → FAIL
+  E3 + hold $600 + gap $600         1 pass rate +≥5 pts ok · 2 no era −>3 pts ok · 3 not >5 sessions slower ok → PASS
+  E4 + hold + gap + cascade $600    1 pass rate +≥5 pts NO · 2 no era −>3 pts ok · 3 not >5 sessions slower ok → FAIL
+  E5 + hold $300 + gap $300         1 pass rate +≥5 pts NO · 2 no era −>3 pts ok · 3 not >5 sessions slower ok → FAIL
+
+VERDICT: PASS (E3 + hold $600 + gap $600) — 1 of 5 evaluation books pass Lucid Pro 50K more often than 2 NQ flags alone
