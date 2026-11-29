@@ -105,3 +105,63 @@ Founder 2026-11-27, after the day's tests (the record is the research/README.md 
   `deploy/stage-switch-watch.timer` is written, not installed; nothing started). **Still not possible by bot on one account:** the five
   funded legs (four + the gap retest since 2026-11-29) (the blocker in the status audit above) — the funded stage runs the flag leg only. The dry books are NOT changed by this section: `m10so_t1` + `m10so_hold` already trade
   1 + 1 MNQ of the 10:00 signal as the scale-out; the tested double is 2 MNQ of the HOLD version.
+
+## Final plan and validation — 2026-11-29 (evening; the 2026-11-27 section above stays the record of how it was reached)
+
+| Stage | Trades | Size | Status |
+|---|---|---|---|
+| Evaluation, Lucid Pro 50K, one at a time, bought on discount (~$50) | 1-minute NY flags, gap side, 09:30-11:30, ≤ 2 a day, skip megacap-earnings and CPI days, **skip a flag whose stop is > 30 pts** | 2 NQ a flag | tested pass (27 Nov); the wide-stop skip adopted by the founder 2026-11-29 (`2026-11-29_lucid_eval_size`, PASS) |
+| Funded | flags · cascade · weak-day long (VIX ≥ 20) · gap retest (09:50-14:00) | 1 MNQ each | flags / cascade / weak tested pass; gap retest = founder decision 29 Nov |
+| Funded | 10:00 momentum hold | 2 MNQ | founder decision 27 Nov |
+
+**Numbers (replay, 2021-11 → 2025-11 starts, 1 tick slip, $50 evaluations, $300 budget):** an evaluation passes 43 % of the time, median
+3 sessions (2.3 evaluations per pass, ≈ $117); first payout within 6 months 83 % (2021-23 starts 72 %, 2024-25 96 %), median 3.7 months,
+99 % within 12. At the $103.20 list price about half of all starts are never paid.
+
+**Validated 2026-11-29:** Lean proofs + 4 implementations agree (9,770 events); the four key tests re-run byte-identical; the plan book
+reproduced with the proof-checked `prop_pipeline.run_pipeline` (83 / 72 / 96 %); flag fills measured on the MBO trades (entry +0.23 /
+stop +0.19 ticks at 2 contracts vs the model's 1 + 1); the 1-minute flag list rebuilt = the stored list exactly.
+
+**Filters — none missing.** In the plan: gap side, 09:30-11:30, earnings + CPI skip (flags); VIX ≥ 20 (weak-day long); gap ≥ 0.10 ATR
+(gap retest). Tested 2026-11-28/29 and NOT added: VIX and dealer gamma (0 of 26 reads), six gap-retest refinements (0 of 6 — earlier
+last entry HURTS the account), 5-minute flags, deep-book take/skip, trails / break-even / closer targets. More trades beat better
+trades on this account (the 40 % best-day rule).
+
+**Known gaps and risks (not blockers for the evaluation):**
+1. **The weak-day long has no stop.** At 1 MNQ its worst day since 2021-11 was −$2,146; the replay caps a day at the $1,200 daily limit,
+   so that limit is its stop. By hand: enter it with a hard stop that keeps the day inside $1,200. There is no weak-day pad on /flags.
+2. The funded replay adds all five legs' results; by hand that is up to 3-4 open orders on one MNQ position in the first hour.
+3. Not tested passes: the 10:00 hold at 2 MNQ, the gap retest leg (both founder decisions). 2021-23 starts are much weaker than 2024-25.
+4. The bot cannot run five legs on one account (funded stage config = flags only); the dry `lucid_config.json` gap retest uses a
+   different rule (last entry 11:25 + take/skip model) from the tested list.
+5. Roll MNQ / NQ Z6 → H7 before 2026-12-10. Events: NFP 12-04, FOMC 12-09, CPI 12-10 (no flags that morning). The megacap-earnings
+   skip list ends 2026-11-17: add the January 2027 dates before that season.
+6. Forward record is short (15 flags since 11-06, +1.93 R a trade). Forward watches: gap retest after VIX rose ≥ 3 %, flags × overnight
+   delta (≥ 60 flags), combined book × VIX top third.
+
+### Independent audit of this section — 2026-11-29 (read-only reviewer; its two main claims re-checked by a second script)
+No bug in the account simulation; the plan-book headline reproduces (83 / 72 / 96 %). The corrections are to how the numbers read:
+1. **"An evaluation passes 43 %" is a 2021-25 average.** By start year at 2 NQ: 2021 52 %, 2022 49 %, 2023 33 %, 2024 49 %, 2025 38 %,
+   2026 32 % (1 NQ: 59 / 45 / 30 / 57 / 32 / 36 %). Flag stops have grown: mean 13.1 pts in 2024, 18.6 in 2025, 26.0 in 2026 (≈ $1,040 at
+   2 NQ); 30 % of 2026 flags have a stop larger than the $1,200 daily limit at 2 NQ (2024: 2 %). The replay credits such a winner in full
+   although the account could be stopped by the daily limit first — pessimistic bound for 2025-26 starts ≈ 21-22 %. At today's stop sizes
+   2 NQ is no longer clearly better than 1 NQ. `lucidpro_eval_flags_config.json` (`daily_loss_flatten` −1100) would cut those trades early.
+2. **83 % is the best of ≥ 40 variants scored on the same 2021-25 starts**, and a figure for up to six evaluations with all five legs
+   taken. The only registered pass is "all four at 1 MNQ": 61 % (its era check cleared 35.8 % vs a 35 % bar).
+3. **The 931 starts are ≈ 8-12 independent windows.** By start half-year the plan book paid 33 % (2023 H2) to 100 %; a fair range for
+   "83 %" is roughly 50-97 %.
+4. **The weak-day long's worst open loss was −1,509 pts (2026-06-09) = −$3,018 at 1 MNQ** — more than the whole drawdown (it closed
+   −$1,411). It needs a hard stop from the first funded day.
+5. The flag list is a fixed-config replay chosen in 2026-11 with all history visible (not walk-forward); flag profit is all in the tail
+   (117 trades ≥ 75 pts carry the whole net since 2021-11); the MBO fill check covers entry and stop fills, not that listed winners were
+   not stopped first. The Lean proof covers the day-level chain, not the trade-level evaluation or the daily limit.
+6. Not confirmed with Lucid: the $50 price, that the daily limit pauses rather than breaches, the +$100 lock during the evaluation.
+Runbook: `docs/validation_process_2026-11-29.md`.
+
+**Adopted 2026-11-29 (founder: "yes adopt it and add it to the pad"):** in the evaluation a flag whose stop is more than 30 points from the
+entry is NOT taken — at 2 NQ it would lose more than the $1,200 daily limit on one trade. `2026-11-29_lucid_eval_size`: pass rate on
+2025-01 → 2026-09 starts 39 % / 34 % (modelled / pessimistic) vs 36 % / 24 % for every flag at 2 NQ; 1 NQ on every flag is not better
+(34 / 31 %, slower). The skipped flag still counts as one of the day's two. On /flags: the account setting "fixed MNQ a flag" (20 in the
+"pass big" preset) sizes every flag at 2 NQ — before this the preset sized by dollar risk ($1,150, up to 40 MNQ), which was not the tested
+rule — and the flag pad shows **SKIP · STOP TOO WIDE** when stop × size exceeds the daily limit. NOT changed: the bot's dry
+`lucidpro_eval_flags_config.json` (it has no such skip; its `daily_loss_flatten` −1100 would cut those trades instead).

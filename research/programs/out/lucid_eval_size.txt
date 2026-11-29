@@ -1,0 +1,25 @@
+LUCID PRO 50K EVALUATION — SIZE OF THE FLAGS (1 tick slip; target $3,000, floor −$2,000 trailing, daily limit $1,200)
+starts: MAIN 874 (20211126 → 20251105) · RECENT 371 (20250103 → 20260930; roughly 4-6 independent windows)
+flags since 2025-01: 361 · mean stop 22.1 pts · stop > 30 pts 20 % (2026 only: 30 %)
+
+size                              | RECENT modelled  pessimistic | median / p75 sessions | evals per pass (mod / pess) | MAIN modelled  pessimistic | median | flags at reduced size or skipped (since 2025)
+A 2 NQ every flag (plan)          |    36%         24%       |    2 /    4           | 2.77 / 4.22                |    43%         37%      |    3   |   0 %
+B 1 NQ every flag                 |    34%         31%       |    3 /    6           | 2.92 / 3.23                |    42%         41%      |    8   | 100 %
+C 2 NQ if stop ≤ 30 pts else 1 NQ |    36%         29%       |    2 /    4           | 2.75 / 3.47                |    43%         37%      |    3   |  20 %
+D fixed $750 risk (5-20 MNQ)      |    39%         30%       |    3 /    4           | 2.56 / 3.31                |    42%         37%      |    3   |  53 %
+E 2 NQ, skip stop > 30 pts        |    39%         34%       |    3 /    5           | 2.54 / 2.92                |    44%         39%      |    3   |  20 %
+
+pass rate by start year, modelled / pessimistic
+  2021 ( 18 starts): A  61/ 56% · B  78/ 78% · C  61/ 56% · D  67/ 61% · E  61/ 56%
+  2022 (232 starts): A  49/ 42% · B  44/ 44% · C  50/ 43% · D  52/ 44% · E  50/ 44%
+  2023 (228 starts): A  34/ 31% · B  30/ 30% · C  34/ 31% · D  32/ 29% · E  34/ 31%
+  2024 (223 starts): A  49/ 42% · B  57/ 52% · C  49/ 43% · D  44/ 39% · E  46/ 42%
+  2025 (207 starts): A  39/ 25% · B  32/ 30% · C  37/ 28% · D  38/ 29% · E  42/ 34%
+  2026 (164 starts): A  33/ 22% · B  37/ 32% · C  35/ 30% · D  40/ 31% · E  36/ 34%
+
+  B 1 NQ every flag                 1 RECENT +≥3 pts both fills (-2 / +7) NO · 2 MAIN not −>3 (-2) ok · 3 speed ok → FAIL
+  C 2 NQ if stop ≤ 30 pts else 1 NQ 1 RECENT +≥3 pts both fills (+0 / +5) NO · 2 MAIN not −>3 (-0) ok · 3 speed ok → FAIL
+  D fixed $750 risk (5-20 MNQ)      1 RECENT +≥3 pts both fills (+3 / +6) NO · 2 MAIN not −>3 (-1) ok · 3 speed ok → FAIL
+  E 2 NQ, skip stop > 30 pts        1 RECENT +≥3 pts both fills (+3 / +11) ok · 2 MAIN not −>3 (+1) ok · 3 speed ok → PASS
+
+VERDICT: PASS (E 2 NQ, skip stop > 30 pts) — 1 of 4 alternative sizes beat 2 NQ on every flag for the Lucid Pro 50K evaluation
