@@ -360,6 +360,14 @@ struct TrendConfig {
     // session (none → not applied). "" = off. Several files: comma-separated (2026-11-09: the earnings file + config/skip_days/cpi.txt —
     // flags lose on CPI mornings, research/programs/book_combo_t234.py T4); a missing / unreadable file is logged and skipped.
     std::string wf_skip_news;
+    // wf_max_stop_pts (> 0, 2026-11-29, research/preregistered/2026-11-29_lucid_eval_size.md arm E): a flag whose stop is further than this
+    // many points from the entry is NOT taken (at 2 NQ a 31-pt stop is more than the Lucid Pro $1,200 daily limit). The skipped flag still
+    // uses one of the day's max_daily_trades, as in the test (the list it was run on counted it). 0 = off.
+    // wf_pass_usd (> 0, 2026-11-29, 2026-11-29_lucid_eval_pass_exit.md arm B): the evaluation's profit target in $. Each flag's target is
+    // the NEARER of its own target and the price where closed profit + this trade reaches wf_pass_usd: entry ± (remaining $ ÷ ($ per point
+    // × contracts) + wf_pass_pad_pts), rounded away from the entry to a tick. Remaining ≤ 0 → no new flags (the evaluation is passed).
+    // Closed profit is seeded by the host (seed_pass_pnl) and updated on every close. 0 = off.
+    double wf_max_stop_pts = 0.0, wf_pass_usd = 0.0, wf_pass_pad_pts = 0.5;
     // wf_entry (2026-11-06, research/preregistered/2026-11-06_flag_pullback_entry.md): "break" (default — the stop order past the wick
     // candle), "wickmid" (a LIMIT at the middle of the wick candle; stop and target unchanged) or "flagmid" (a LIMIT at the middle between
     // the pole extreme and the flag's extreme against the trade; stop 1 tick past that flag extreme). Limits live for the break order's
@@ -712,6 +720,8 @@ struct TrendConfig {
         c.wf_sess_start = jint(t, "wf_sess_start", c.wf_sess_start); c.wf_sess_len = jint(t, "wf_sess_len", c.wf_sess_len);
         c.wf_trail_r = jdbl(t, "wf_trail_r", c.wf_trail_r);
         c.wf_skip_news = jstr(t, "wf_skip_news", c.wf_skip_news);
+        c.wf_max_stop_pts = jdbl(t, "wf_max_stop_pts", c.wf_max_stop_pts); c.wf_pass_usd = jdbl(t, "wf_pass_usd", c.wf_pass_usd);
+        c.wf_pass_pad_pts = jdbl(t, "wf_pass_pad_pts", c.wf_pass_pad_pts);
         c.wf_entry = jstr(t, "wf_entry", c.wf_entry);
         c.wf_trig_ticks = jint(t, "wf_trig_ticks", c.wf_trig_ticks); c.wf_confirm = jbool(t, "wf_confirm", c.wf_confirm);
         // shape grid (2026-11-07, research/preregistered/2026-11-07_flag_shape_grid.md): every default = the value wf_scan /
@@ -978,6 +988,14 @@ public:
         wf_day_pnl_ = pnl; wf_green_ = tc_.wf_green_stop && pnl > 0.0;
         if (wf_green_) LOG("[TREND wick_flag] restart: today's realised P&L $%+.2f is green — no new flags today (wf_green_stop)", pnl);
     }
+    // wf_pass_usd: closed profit of this evaluation so far (the host's DB sum for the label since cycle_start_epoch). Survives session
+    // resets — it is an account figure, not a day figure.
+    void seed_pass_pnl(double pnl) {
+        if (tc_.mode != "wick_flag" || tc_.wf_pass_usd <= 0.0 || std::isnan(pnl)) return;
+        wf_pass_pnl_ = pnl;
+        LOG("[TREND wick_flag] pass exit: closed profit $%+.2f of the $%.0f target — $%.2f to go", pnl, tc_.wf_pass_usd, tc_.wf_pass_usd - pnl);
+    }
+    double pass_pnl() const { return wf_pass_pnl_; }
     // Restart recovery: the host resumed an open paper position from the DB —
     // mirror it so the entry gate, flip-exit and time-stop see the leg.
     void seed_open_position(OrbSignal dir, int64_t entry_ts_us) {
@@ -990,7 +1008,7 @@ public:
         if (tc_.mode == "wick_flag") wf_tr_dir_ = 0;   // the wf_trail_r position is closed
         gr_tr_dir_ = 0;                                // the gr_trail_r position is closed
         if (tc_.mode == "wick_flag" && !std::isnan(pnl_usd) && reason.rfind("not_executed", 0) != 0) {
-            wf_day_pnl_ += pnl_usd;
+            wf_day_pnl_ += pnl_usd; wf_pass_pnl_ += pnl_usd;
             if (tc_.wf_green_stop && wf_day_pnl_ > 0.0 && !wf_green_)
                 LOG("[TREND wick_flag] day green ($%+.2f) — no new flags today (wf_green_stop)", wf_day_pnl_);
             if (tc_.wf_green_stop && wf_day_pnl_ > 0.0) wf_green_ = true;
@@ -1289,7 +1307,7 @@ private:
             const int tf = std::atoi(tc_.wf_tfs.substr(p, q - p).c_str()); if (tf >= 1 && tf <= 60) { WfChart c; c.tf = tf; wf_charts_.push_back(c); }
             p = q + 1;
         }
-        wf_so_ = 0; wf_hi_ = -1e18; wf_lo_ = 1e18; wf_pv_ = wf_vv_ = 0; wf_last_mm_ = -1; wf_day_pnl_ = 0; wf_green_ = false; wf_news_day_ = -1;
+        wf_so_ = 0; wf_hi_ = -1e18; wf_lo_ = 1e18; wf_pv_ = wf_vv_ = 0; wf_last_mm_ = -1; wf_day_pnl_ = 0; wf_green_ = false; wf_news_day_ = -1; wf_skips_ = 0;
     }
     // ET calendar day number (days since 1970-01-01 of the ET wall-clock date)
     static int64_t et_day(int64_t us) {
@@ -1340,7 +1358,7 @@ private:
         const int mm = (b.mod - s0 + 1440) % 1440;                        // session minute of the bar's START (research tday_min − 930)
         if (mm >= tc_.wf_sess_len) return;
         if (mm <= wf_last_mm_) wf_reset();                                // a new session without the 18:00 reset (replays / gaps)
-        if (wf_charts_.empty()) { const double dp = wf_day_pnl_; const bool g = wf_green_; wf_reset(); wf_day_pnl_ = dp; wf_green_ = g; }
+        if (wf_charts_.empty()) { const double dp = wf_day_pnl_; const bool g = wf_green_; const int sk = wf_skips_; wf_reset(); wf_day_pnl_ = dp; wf_green_ = g; wf_skips_ = sk; }
         const int64_t m0_us = b.ts / 60'000'000LL * 60'000'000LL;          // the bar's minute (Bar::ts = its first tick)
         if (wf_so_ <= 0) wf_so_ = b.o;
         wf_last_mm_ = mm;
@@ -1498,6 +1516,17 @@ private:
             const double R = c.dir * (fill - c.stop);
             for (WfChart& o : wf_charts_) o.pend = false;
             if (!(R > 0.25)) return true;
+            if (sess_.trades_today + wf_skips_ >= risk_.max_daily_trades) return true;                 // skipped flags used the day's count
+            if (tc_.wf_pass_usd > 0.0 && wf_pass_pnl_ >= tc_.wf_pass_usd) {
+                LOG("[TREND wick_flag] evaluation target reached (closed $%+.2f >= $%.0f) — no new flags (wf_pass_usd)", wf_pass_pnl_, tc_.wf_pass_usd);
+                return true;
+            }
+            if (tc_.wf_max_stop_pts > 0.0 && R > tc_.wf_max_stop_pts + 1e-9) {
+                ++wf_skips_;
+                LOG("[TREND wick_flag] SKIP: stop %.2f pts from the entry > wf_max_stop_pts %.2f — flag not taken (%d + %d skipped of %d today)",
+                    R, tc_.wf_max_stop_pts, sess_.trades_today, wf_skips_, risk_.max_daily_trades);
+                return true;
+            }
             wf_last_feat_ = c.feat;
             const double tk = tc_.wf_tgt_k > 0.0 ? tc_.wf_tgt_k : 1.0;
             ++c.nd; stop_dist_ = R; stop_hint_ = c.stop; target_px_ = c.trig + c.dir * tk * c.M; tp_r_next_ = c.dir * (target_px_ - fill) / R;
@@ -1510,6 +1539,17 @@ private:
                 const int cap = risk_.qty_max > 0 ? risk_.qty_max : 100;
                 last_units_ = std::max(1, std::min(cap, (int)std::lround(tc_.wf_risk_usd / (R * risk_.point_value))));
                 LOG("[TREND wick_flag] risk sizing: $%.0f at a %.2f-pt stop → %d contract(s)", tc_.wf_risk_usd, R, last_units_);
+            }
+            if (tc_.wf_pass_usd > 0.0 && tc_.wf_trail_r <= 0.0 && risk_.point_value > 0.0) {   // the evaluation's pass exit
+                const int q = last_units_ > 0 ? last_units_ : std::max(1, risk_.qty);
+                const double tick = 0.25;   // NQ / MNQ
+                const double raw = fill + c.dir * ((tc_.wf_pass_usd - wf_pass_pnl_) / (risk_.point_value * q) + tc_.wf_pass_pad_pts);
+                const double ppx = (c.dir > 0 ? std::ceil(raw / tick - 1e-9) : std::floor(raw / tick + 1e-9)) * tick;
+                if (c.dir * (ppx - fill) < c.dir * (target_px_ - fill)) {
+                    LOG("[TREND wick_flag] pass exit: target %.2f → %.2f ($%.2f to go at %d contract(s), flag target %.2f)", target_px_, ppx,
+                        tc_.wf_pass_usd - wf_pass_pnl_, q, target_px_);
+                    target_px_ = ppx; tp_r_next_ = c.dir * (target_px_ - fill) / R;
+                }
             }
             if (day_atr_ > 0.0 && wf_so_ > 0.0) {   // forward read (2026-11-09, flag_roc.py roc_open: ≥ 0.26 ATR in the trade's direction = the strong third)
                 const double mo = c.dir * (fill - wf_so_) / day_atr_;
@@ -3811,6 +3851,7 @@ private:
     int wf_last_mm_ = -1; bool wf_green_ = false; WfFeat wf_cur_, wf_last_feat_;
     int gr_tr_dir_ = 0; double gr_tr_ent_ = 0, gr_tr_R_ = 0, gr_tr_best_ = 0, gr_tr_stop_ = 0; bool gr_tr_armed_ = false;   // gr_trail_r state
     int wf_tr_dir_ = 0; double wf_tr_ent_ = 0, wf_tr_R_ = 0, wf_tr_best_ = 0, wf_tr_stop_ = 0;   // wf_trail_r state of the open position
+    double wf_pass_pnl_ = 0.0; int wf_skips_ = 0;   // closed profit of the evaluation (never reset by a session) · flags skipped today for a wide stop
     std::vector<int64_t> wf_news_; int wf_news_day_ = -1; std::vector<time_t> wf_news_sig_; bool wf_news_loaded_ = false; int64_t rth_last_day_ = 0, prev_day_ = 0;   // wf_skip_news
     bool ft_follow_ = false, ft_armed_ = false, ft_lh_ = false;  // following a registered flag (busy) / a TAKE flag waiting for its entry
     double ft_H_ = 0, ft_M_ = 0, ft_flo_ = 0, ft_hbl_ = 0, ft_p2h_ = 0, ft_b2h_ = 0; int ft_nb_ = 0, ft_nb2_ = 0; bool ft_p2_ok_ = false, ft_arm2_ = true;

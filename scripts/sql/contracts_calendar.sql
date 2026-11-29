@@ -114,8 +114,11 @@ LANGUAGE sql STABLE AS $$
   SELECT day, kind, label, time_et, close_ct, note FROM calendar
   WHERE day BETWEEN current_date AND current_date + p_days
   UNION ALL
-  SELECT roll_date, 'roll', symbol || ' roll → ' || contract, NULL, NULL,
-         'front month becomes ' || contract || ' (expiry ' || expiry_date || ')'
-  FROM contracts WHERE roll_date BETWEEN current_date AND current_date + p_days
+  -- a contract's roll_date is the day we roll OUT of it; the contract we roll INTO is the one whose first_trade is that day
+  -- (2026-11-29: the label named the expiring contract — "NQ roll → NQZ6" for the Z6 → H7 roll)
+  SELECT o.roll_date, 'roll', o.symbol || ' roll ' || o.contract || ' → ' || coalesce(n.contract, '?'), NULL, NULL,
+         'front month becomes ' || coalesce(n.contract, '?') || coalesce(' (expiry ' || n.expiry_date || ')', '') || '; ' || o.contract || ' expires ' || o.expiry_date
+  FROM contracts o LEFT JOIN contracts n ON n.symbol = o.symbol AND n.first_trade = o.roll_date
+  WHERE o.roll_date BETWEEN current_date AND current_date + p_days
   ORDER BY 1, 2
 $$;

@@ -144,6 +144,14 @@ cmd_start_eval() {
   local auto; auto=$(is_dry "$EVAL"); [[ "${AUTO_STOP:-}" == 1 ]] && auto=true
   rm -f "$STATE.new"; echo '{}' > "$STATE"
   jset stage=eval since="$(TZ=America/New_York date +%F)" status=RUNNING auto_stop="$auto" account="$(python3 -c 'import json; print(json.load(open("config/'"$EVAL"'_config.json")).get("account_id",""))')"
+  # a new evaluation = a new cycle: the engine's pass exit (wf_pass_usd) counts closed profit from this moment, not an earlier attempt's
+  python3 - "config/${EVAL}_config.json" <<'PY' || { echo "could not write cycle_start_epoch — nothing started"; jset status=STOPPED; return 2; }
+import json, sys, collections, time, os
+p = sys.argv[1]; c = json.load(open(p), object_pairs_hook=collections.OrderedDict)
+c["cycle_start_epoch"] = int(time.time())
+json.dump(c, open(p + ".new", "w"), indent=2, ensure_ascii=False); os.replace(p + ".new", p)
+PY
+  check_cfg "$EVAL" || { echo "config/${EVAL}_config.json failed --check-config after the cycle start was written"; jset status=STOPPED; return 2; }
   start_unit "$EVAL" || { jset status=STOPPED; return 2; }
   say "evaluation started: nq-executor-local@$EVAL (dry_run $(is_dry "$EVAL"), auto_stop $auto), target +\$$TARGET, max loss \$$ROOM"
   notify "▶️ $BOOK evaluation started (dry_run $(is_dry "$EVAL")): NY flags at 2 NQ, target +\$$TARGET."

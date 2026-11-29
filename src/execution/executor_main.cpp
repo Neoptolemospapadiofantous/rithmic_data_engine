@@ -2544,6 +2544,7 @@ asio::awaitable<void> run_executor(const OrbConfig& orb_cfg,
             int done = db->count_today_trades(today, orb_cfg.cycle_start_epoch);
             if (done > 0) strategy.seed_trades_today(done);
             if constexpr (kTrend) strategy.seed_day_pnl(db->seed_daily_pnl(orb_cfg.account_label, today));   // wick_flag green stop
+            if constexpr (kTrend) strategy.seed_pass_pnl(db->get_label_pnl_since(orb_cfg.cycle_start_epoch)); // wick_flag pass exit (no-op unless wf_pass_usd)
         }
     }
 
@@ -3628,6 +3629,8 @@ asio::awaitable<void> run_executor(const OrbConfig& orb_cfg,
                 strategy.seed_trades_today(done);
                 if constexpr (kTrend) if (db && db->is_connected())   // the warm-up's session reset cleared wick_flag's green stop
                     strategy.seed_day_pnl(db->seed_daily_pnl(orb_cfg.account_label, today));
+                if constexpr (kTrend) if (db && db->is_connected())   // the warm-up replay's simulated closes moved the pass-exit figure: restore it
+                    strategy.seed_pass_pnl(db->get_label_pnl_since(orb_cfg.cycle_start_epoch));
                 if (!warmup_td.empty()) apply_market_hours(today);   // a replayed rollover's reset_session() cleared it
                 LOG("[PG-FEED] warm-up complete — %d replayed signal(s) ignored; live from now, "
                     "trades_today=%d", warmup_signals_dropped, done);

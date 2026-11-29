@@ -602,6 +602,21 @@ public:
     // own +$367 of gross wins while the account had lost $325 on FIB and $598 on the
     // 2026-09-23 liquidation, and a fresh NQ instance seeded from nothing at all.
     // A "_dry" label seeds from the live label it rehearses for.
+    // wf_pass_usd (2026-11-29): closed profit of THIS label (a _dry label counts its own simulated rows) since cycle_start_epoch
+    // (0 = every row). One evaluation = one cycle; scripts/stage_switch.sh start-eval writes the epoch. NaN when the DB cannot answer.
+    double get_label_pnl_since(int64_t cycle_start_epoch) {
+        if (!is_connected()) reconnect();
+        const std::string ep = std::to_string(cycle_start_epoch);
+        const char* params[2] = { account_label_.c_str(), ep.c_str() };
+        PGresult* res = exec_params_query(
+            "SELECT COALESCE(SUM(pnl_usd), 0.0) FROM live_trades"
+            " WHERE account_label=$1 AND exit_time IS NOT NULL AND entry_time >= to_timestamp($2::bigint)",
+            2, params);
+        if (!res) return std::nan("");
+        double total = (PQntuples(res) > 0) ? std::atof(PQgetvalue(res, 0, 0)) : std::nan("");
+        PQclear(res);
+        return total;
+    }
     double get_total_pnl() {
         if (!is_connected()) reconnect();
         const std::string base = base_label(account_label_);

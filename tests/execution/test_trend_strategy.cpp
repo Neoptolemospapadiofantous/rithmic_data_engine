@@ -2569,10 +2569,13 @@ int main() {
     // ── wick_flag (2026-11-04, docs/flags_playbook.md): a 1m bull flag in a straight up-session → buy stop past the wick candle ──
     {
         struct Out { OrbSignal g; double px, stop, tgt, tpr; std::string why; };
+        double max_stop = 0.0, pass_usd = 0.0, pass_seed = 0.0; int qty = 1;     // 2026-11-29: the wide-stop skip and the pass exit
         auto run = [&](bool trigger, bool wick_breaks_first, double pnl_before, std::vector<Out>& out) {
             TrendConfig tc; tc.mode = "wick_flag"; tc.wf_tfs = "1"; tc.win_start = 930; tc.win_end = 1555; tc.session = "rth";
-            OrbConfig rc = risk_cfg(); rc.max_daily_trades = 5;
+            tc.wf_max_stop_pts = max_stop; tc.wf_pass_usd = pass_usd;
+            OrbConfig rc = risk_cfg(); rc.max_daily_trades = 5; rc.qty = qty;
             auto s = std::make_unique<TrendStrategy>(tc, rc);
+            s->seed_pass_pnl(pass_seed);
             s->set_signal_callback([&, sp = s.get()](OrbSignal g, double p, const std::string& w) {
                 if (g == OrbSignal::BUY || g == OrbSignal::SELL) out.push_back({g, p, sp->take_stop_hint(), sp->take_target_px(), sp->take_tp_r(), w}); });
             s->reset_session();
@@ -2598,6 +2601,25 @@ int main() {
         CHECK(d.empty(), "wick_flag: the day is already green (+$50 closed) → no new flag (wf_green_stop)");
         std::vector<Out> e; run(true, false, -50.0, e);
         CHECK(e.size() == 1, "wick_flag: a red day keeps trading flags");
+        // the stop is 5.5 pts from the entry (125.25 → 119.75)
+        std::vector<Out> k1; max_stop = 5.0; run(true, false, 0, k1); max_stop = 0.0;
+        CHECK(k1.empty(), "wick_flag: stop 5.5 pts > wf_max_stop_pts 5 → the flag is skipped");
+        std::vector<Out> k2; max_stop = 5.5; run(true, false, 0, k2); max_stop = 0.0;
+        CHECK(k2.size() == 1, "wick_flag: stop 5.5 pts = wf_max_stop_pts 5.5 → taken (only OVER the limit is skipped)");
+        // pass exit: $ per point × contracts from the risk config; the flag's own target is +26 pts (151.25)
+        { const double pv = risk_cfg().point_value;
+          std::vector<Out> p1; qty = 2; pass_usd = 10.0 * pv * 2; run(true, false, 0, p1);        // 10 pts at 2 contracts + 0.5 pad → 135.75
+          CHECK(p1.size() == 1 && std::fabs(p1[0].tgt - 135.75) < 1e-9 && std::fabs(p1[0].tpr - 10.5 / 5.5) < 1e-9,
+                "wick_flag pass exit: target moved to entry + remaining $ ÷ ($/pt × qty) + 0.5 pt (135.75), in R for the live bracket");
+          std::vector<Out> p2; pass_usd = 100.0 * pv * 2; run(true, false, 0, p2);
+          CHECK(p2.size() == 1 && std::fabs(p2[0].tgt - 151.25) < 1e-9, "wick_flag pass exit: the flag's own target is nearer → unchanged");
+          std::vector<Out> p3; pass_usd = 10.0 * pv * 2; pass_seed = 4.0 * pv * 2; run(true, false, 0, p3);   // 4 of the 10 pts already banked → 6.5 pts
+          CHECK(p3.size() == 1 && std::fabs(p3[0].tgt - 131.75) < 1e-9, "wick_flag pass exit: closed profit so far shortens the distance (131.75)");
+          std::vector<Out> p4; pass_seed = 10.0 * pv * 2; run(true, false, 0, p4);
+          CHECK(p4.empty(), "wick_flag pass exit: target already reached → no new flag");
+          std::vector<Out> p5; pass_seed = -3.3 * pv * 2; run(true, false, 0, p5);                // 13.3 + 0.5 = 13.8 → rounded UP to a tick: 139.25
+          CHECK(p5.size() == 1 && std::fabs(p5[0].tgt - 139.25) < 1e-9, "wick_flag pass exit: after a loss the distance grows and is rounded away from the entry to a tick (139.25)");
+          qty = 1; pass_usd = 0.0; pass_seed = 0.0; }
         // wf_sess_start / wf_sess_len (2026-11-09): the same flag in a session that starts at 03:00 — traded only when the flag session
         // starts there (the default 09:30 session ignores 03:00 bars)
         auto sess_run = [&](int sess_start, int h0) {
