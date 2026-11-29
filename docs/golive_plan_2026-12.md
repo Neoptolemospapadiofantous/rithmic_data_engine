@@ -165,3 +165,34 @@ entry is NOT taken — at 2 NQ it would lose more than the $1,200 daily limit on
 "pass big" preset) sizes every flag at 2 NQ — before this the preset sized by dollar risk ($1,150, up to 40 MNQ), which was not the tested
 rule — and the flag pad shows **SKIP · STOP TOO WIDE** when stop × size exceeds the daily limit. NOT changed: the bot's dry
 `lucidpro_eval_flags_config.json` (it has no such skip; its `daily_loss_flatten` −1100 would cut those trades instead).
+
+### Readiness audit — 2026-11-29 night (pads vs the research lists, bot execution path)
+Pad parity over 2024-01-02 → 2026-11-05 (697 sessions; the page's own functions transpiled and run on the research bars):
+- **1-minute flags pad = the tested trade.** The page's config and both Lucid stage configs carry the same flag keys as the tested
+  `abk_flags_config.json`; replayed trades identical (571 / 571 prices). Only size differs. The 30-point skip exists on the page only.
+- **10:00 pad ≠ the plan's 10:00 leg.** Same signal and entry (114 / 114), but the pad trades the SCALE-OUT (half off at +1 R, runner's
+  stop to entry) while the funded replay used the HOLD list (whole position, stop 0.15 or 0.25 ATR walk-forward, no partial, flat
+  15:55). On the common days the pad made 2,152 pts (67 % winning days) vs the list's 3,858 (38 %): about 56 % of the points.
+- **Gap retest pad: entries exact (319 / 319), stop not.** Pad = 0.25 ATR always; the list used 0.35 ATR in all of 2024 and most of 2025
+  (0.25 in 2026). Outcome the same on 94.7 % of days. The pad also (a) says "RETEST · CHOPPY · SKIP" on a path gate the list does not
+  have — it fired on 109 of the 319 list days — and (b) has no roll-window skip (52 extra days, ≈ flat).
+- **Cascade pad: one fixed variant the walk-forward list never used** (k1 0.25, k2 0.30, stop 0.25, 2 R; the list mostly k1 0.20,
+  k2 0.35 and a 3 R target on 63 % of rows). Same side 98 %, same entry minute 85 %, same win / loss 92.5 % on common days.
+- **Weak-day pad:** fixed rule vs a walk-forward list (documented on the pad).
+Bot path: both stage configs pass `--check-config`; stage-switch selftest 15 / 15; binary current. Fixed: `.env.lucidpro_eval_flags` and
+`.env.lucidpro_funded_flags` were missing (the units would have opened their own Rithmic data session against the collector). Open: no
+connect-only login check exists (only `order_probe.sh`, which places and cancels one far limit order); Lucid's order route untested; the
+engine cannot apply the 30-point skip; the funded bot config trades flags only; the stage-switch watch timer is not installed.
+
+**Closed the same night (`2026-11-29_lucid_pad_book`, PASS):** the funded book on the pads' own fixed rules pays within 6 months
+82 / 73 / 93 % (main / 2021-23 / 2024-25) against 83 / 72 / 96 % on the walk-forward lists, with 24 instead of 41 days below −$600 and
+2.30 instead of 2.64 evaluations. The 10:00 pad KEEPS the scale-out (the hold: 79 / 65 / 95 %). The gap-retest pad's path gate is now
+information only. So the funded figures describe what the pads tell a hand trader to do.
+
+**Adopted 2026-11-29 night (founder: "lets do it") — the evaluation's pass exit.** With every evaluation flag a second limit order sits at
+the price where balance + open result reaches +$3,000 (remaining $ ÷ $40 + 0.5 pt; +75.5 pts on a fresh account); when it fills the
+evaluation is passed and trading stops. `2026-11-29_lucid_eval_pass_exit` (PASS; minute replay = the flag list on 1,034 of 1,034 flags):
+pass rate 54 % vs 41 % on 2021-11 → 2025-11 starts, 53 % vs 39 % on 2025-01 → 2026-09, better in every start year, 1.87 vs 2.47
+evaluations per pass. A trail on top adds nothing (30-pt trail slower; 1 R trail unstable) — NOT adopted. On /flags the flag pad shows
+"PASS EXIT limit" when it is nearer than the flag's own target (evaluation stage with the fixed size only). The bot's dry evaluation
+config has no pass exit. Funded stage unchanged.

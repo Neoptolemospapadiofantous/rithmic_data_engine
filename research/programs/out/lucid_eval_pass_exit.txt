@@ -1,0 +1,29 @@
+LUCID PRO 50K EVALUATION — EXIT AT THE PASS, AND A TRAIL (2 NQ flags, skip stop > 30 pts, each flag replayed on 1-minute bars)
+parity of the plain rule vs the list, flags since 2021-11: 1034 flags · path found 1034 (100.0 %) · same exit reason 100.0 % · mean points replay +7.56 vs list +7.56 (difference 0.00)
+flags taken (stop ≤ 30 pts) by list exit · how many were at least +75 points ahead before that exit:
+  eod       54 flags · reached +75 pts open:  53 (98.1 %) · reached +37.5: 54
+  stop     814 flags · reached +75 pts open:  47 (5.8 %) · reached +37.5: 129
+  target    74 flags · reached +75 pts open:  71 (95.9 %) · reached +37.5: 74
+
+starts: MAIN 1001 (20211126 → 20251105) · RECENT 443 (20250102 → 20260930; ≈ 4-6 independent windows)
+exit                              | MAIN pass  median / p75 sessions  evals per pass | RECENT pass  median  evals per pass
+A the plan (target 2 × pole)      |   41%        4 /   6               2.47           |   39%          4     2.59
+B + exit at the pass              |   54%        3 /   5               1.87           |   53%          3     1.90
+T1 B + stop to entry at +30 pts   |   54%        4 /   6               1.86           |   48%          4     2.08
+T2 B + trail 30 pts after +30     |   50%        6 /  10               2.01           |   51%          6     1.97
+T3 B + trail 1 R after +1 R       |   41%       15 /  23               2.41           |   67%         13     1.50
+
+pass rate by start year: A · B · T1 · T2 · T3
+  2021 ( 24 starts):  46% ·  67% ·  71% ·  79% ·  54%
+  2022 (254 starts):  45% ·  52% ·  55% ·  43% ·  14%
+  2023 (253 starts):  33% ·  48% ·  51% ·  45% ·  15%
+  2024 (255 starts):  41% ·  57% ·  51% ·  48% ·  65%
+  2025 (253 starts):  40% ·  54% ·  57% ·  59% ·  72%
+  2026 (190 starts):  37% ·  51% ·  36% ·  40% ·  60%
+
+  B + exit at the pass              pass rate vs A: MAIN +13 pts · RECENT +14 pts ok · speed ok → PASS
+  T1 B + stop to entry at +30 pts   pass rate vs A: MAIN +13 pts · RECENT +9 pts ok · speed ok → PASS
+  T2 B + trail 30 pts after +30     pass rate vs A: MAIN +9 pts · RECENT +12 pts ok · speed ok → PASS
+  T3 B + trail 1 R after +1 R       pass rate vs A: MAIN +1 pts · RECENT +28 pts NO · speed NO → FAIL
+
+VERDICT: PASS (B + exit at the pass; T1 B + stop to entry at +30 pts; T2 B + trail 30 pts after +30) — 3 of 4 exits pass the Lucid Pro 50K evaluation more often than the plan's exit

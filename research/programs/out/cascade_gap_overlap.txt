@@ -1,0 +1,13 @@
+CASCADE × GAP RETEST IN THE LUCID PRO FUNDED BOOK (1 MNQ each; S1; flags 1 · hold 2 · weak 1 always)
+since 2021-11: cascade days 875 · gap-retest days 547 · BOTH 392 (72 % of gap-retest days) · same side 74 % · same entry minute 26 % · cascade first 32 %
+on both-trade days: both win 31 % · both lose 43 % · split 26 % · correlation of the two $ results +0.60 (all days, zeros for no trade: +0.33)
+mean $ a trade: cascade +16 (alone-days +31, both-days -2) · gap retest +26 (alone-days -46, both-days +54)
+
+book                              | paid ≤6 mo main / 2021-23 / 2024-25 | median mo | evals | funded day mean | worst day | days < −$600 | days < −$1,200 | verdict
+P0 plan: cascade + gap retest     |  83% /  72% /  96%                |  3.7      | 2.62  | $  +66          | $ -1864   |   41         |   4            | baseline
+P1 first signal owns the pair     |  68% /  49% /  90%                |  4.2      | 2.52  | $  +58          | $ -2432   |   33         |   3            | FAIL
+P2 one trade when same side       |  68% /  46% /  94%                |  4.2      | 2.55  | $  +58          | $ -1864   |   35         |   3            | FAIL
+P3 gap retest only                |  75% /  70% /  81%                |  4.3      | 2.48  | $  +54          | $ -2432   |   30         |   2            | FAIL
+P4 cascade only                   |  66% /  47% /  89%                |  4.5      | 2.34  | $  +54          | $ -1622   |   30         |   4            | FAIL
+
+VERDICT: FAIL — 0 of 4 ways of trading the cascade / gap-retest overlap beat the plan's funded book

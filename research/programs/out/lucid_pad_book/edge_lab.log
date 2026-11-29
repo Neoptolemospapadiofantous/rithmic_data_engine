@@ -1,0 +1,7 @@
+pad_m10_scaleout: PASS  (oos 451 trades, 10.33 pts/trade net, PF 2.02)  → /home/theone/Desktop/rithmic_engine/research/programs/out/lucid_pad_book/reports/pad_m10_scaleout.md
+pad_m10_hold: PASS  (oos 423 trades, 20.72 pts/trade net, PF 2.14)  → /home/theone/Desktop/rithmic_engine/research/programs/out/lucid_pad_book/reports/pad_m10_hold.md
+pad_gap_retest: PASS  (oos 1549 trades, 5.71 pts/trade net, PF 1.24)  → /home/theone/Desktop/rithmic_engine/research/programs/out/lucid_pad_book/reports/pad_gap_retest.md
+pad_cascade: PASS  (oos 2050 trades, 3.42 pts/trade net, PF 1.15)  → /home/theone/Desktop/rithmic_engine/research/programs/out/lucid_pad_book/reports/pad_cascade.md
+pad_weak: PASS  (oos 308 trades, 29.72 pts/trade net, PF 1.59)  → /home/theone/Desktop/rithmic_engine/research/programs/out/lucid_pad_book/reports/pad_weak.md
+[edge_lab] NQ: 5417140 bars, 4192 days, 1058329 order-book minutes
+[edge_lab] ES: 5661883 bars, 4213 days, 0 order-book minutes

@@ -1,0 +1,287 @@
+{
+  "controls": {
+    "claimed": "dir + (time or day)",
+    "day_mean": -23883.159192156912,
+    "day_pct": 1.0,
+    "dir_mean": 1899.9386700654027,
+    "dir_pct": 1.0,
+    "need_pct": 0.95,
+    "real_net": 8842.915178571426,
+    "seeds": 200,
+    "time_mean": 4367.151967928408,
+    "time_pct": 1.0
+  },
+  "corr": {},
+  "cost": 1.0,
+  "data": {
+    "from": "2010-07-01",
+    "symbol": "NQ",
+    "to": "2026-11-05"
+  },
+  "gates": [
+    {
+      "gate": "screen",
+      "pass": true,
+      "rule": "best variant with >= min_trades nets > 0 after cost"
+    },
+    {
+      "gate": "walk_forward",
+      "pass": true,
+      "rule": ">= 30 out-of-sample trades, net > 0, PF >= 1.05"
+    },
+    {
+      "gate": "controls",
+      "pass": true,
+      "rule": "beats random direction AND (random time or random day) in >= need_pct of seeds"
+    },
+    {
+      "gate": "robustness",
+      "pass": true,
+      "rule": ">= need of the checks, and the latest era positive"
+    },
+    {
+      "gate": "prop_fit",
+      "pass": true,
+      "rule": "break-even eval fee > prop_fee with payouts > 0"
+    }
+  ],
+  "id": "pad_gap_retest",
+  "name": "Gap direction set, then a retest of the opening range",
+  "oos": {
+    "avg_pts": 5.708789656921514,
+    "gross_pts": 6.708789656921516,
+    "months_positive_pct": 0.4861878453038674,
+    "months_positive_pct_2019": 0.6521739130434783,
+    "n": 1549,
+    "pf": 1.241940371519184,
+    "t": 3.1582133974438147,
+    "trades_per_year": 93.87878787878788,
+    "years": 16,
+    "years_positive": 9
+  },
+  "prop": [
+    {
+      "be_fee": 1538.427197802198,
+      "evals": 13,
+      "mnq": 2,
+      "paid": 19999.553571428572,
+      "passes": 6,
+      "payouts": 39,
+      "years": 14.623015873015873
+    },
+    {
+      "be_fee": 419.8505830903789,
+      "evals": 49,
+      "mnq": 4,
+      "paid": 20572.678571428565,
+      "passes": 17,
+      "payouts": 30,
+      "years": 14.623015873015873
+    },
+    {
+      "be_fee": 548.6297208538588,
+      "evals": 87,
+      "mnq": 6,
+      "paid": 47730.78571428572,
+      "passes": 22,
+      "payouts": 53,
+      "years": 14.623015873015873
+    }
+  ],
+  "quick": false,
+  "robust": {
+    "checks": [
+      {
+        "detail": "-0.57 pts/trade, n 573",
+        "name": "era 2010-18",
+        "ok": false,
+        "ran": true
+      },
+      {
+        "detail": "+11.16 pts/trade, n 516",
+        "name": "era 2019-22",
+        "ok": true,
+        "ran": true
+      },
+      {
+        "detail": "+7.41 pts/trade, n 460",
+        "name": "era 2023-26",
+        "ok": true,
+        "ran": true
+      },
+      {
+        "detail": "+8737 pts total",
+        "name": "cost × 1.5",
+        "ok": true,
+        "ran": true
+      },
+      {
+        "detail": "+8362 pts total, n 1327",
+        "name": "entry 1 bar late",
+        "ok": true,
+        "ran": true
+      },
+      {
+        "detail": "+1505 pts total, n 1352",
+        "name": "confirm on ES",
+        "ok": true,
+        "ran": true
+      },
+      {
+        "detail": "100% of 1",
+        "name": "plateau (variants net > 0)",
+        "ok": true,
+        "ran": true
+      }
+    ],
+    "eras": [
+      {
+        "avg_pts": -0.5684367988032909,
+        "era": "2010-18",
+        "n": 573
+      },
+      {
+        "avg_pts": 11.158741694352166,
+        "era": "2019-22",
+        "n": 516
+      },
+      {
+        "avg_pts": 7.414605978260872,
+        "era": "2023-26",
+        "n": 460
+      }
+    ],
+    "need": 5,
+    "ok": 6,
+    "ran": 7,
+    "recent_ok": true
+  },
+  "screen": {
+    "best": "stopk=0.25",
+    "best_avg": 4.517530487804877,
+    "best_t": 3.198375859429361,
+    "plateau": 1.0,
+    "t_needed": 1.959963984540054,
+    "variants": 1
+  },
+  "seconds": 0.817105353,
+  "spec": {
+    "confirm": "ES",
+    "flat": "15:55",
+    "id": "pad_gap_retest",
+    "max_trades": 1,
+    "min_trades": 30,
+    "name": "Gap direction set, then a retest of the opening range",
+    "params": {
+      "stopk": [
+        0.25
+      ]
+    },
+    "scan": {
+      "dir": "sign(gap)",
+      "from": "09:35",
+      "tf": 5,
+      "to": "14:00",
+      "when": "abs(gap) >= 0.1 && ((sign(gap) > 0 && lo(5,1) <= rhi(15) && cl(5,1) > rhi(15)) || (sign(gap) < 0 && hi(5,1) >= rlo(15) && cl(5,1) < rlo(15)))"
+    },
+    "stop": "stopk*atr",
+    "symbol": "NQ",
+    "target": "2",
+    "why": "The overnight gap is repositioning that tends to continue into the cash session (gap-agree cascade). The 15-minute opening range edge holds on the retest. Pre-registered 2026-10-17 (research/preregistered/2026-10-17_direction_sources.md)."
+  },
+  "spec_path": "/home/theone/Desktop/rithmic_engine/research/programs/out/lucid_pad_book/pad_gap_retest.json",
+  "stage_reached": 5,
+  "verdict": "PASS",
+  "walk": {
+    "blind_net": 9255.303571428567,
+    "by_year": [
+      {
+        "n": 67,
+        "net_pts": -4.1116071428571495,
+        "year": 2011
+      },
+      {
+        "n": 34,
+        "net_pts": -101.09375000000006,
+        "year": 2012
+      },
+      {
+        "n": 74,
+        "net_pts": -93.92857142857143,
+        "year": 2013
+      },
+      {
+        "n": 98,
+        "net_pts": 138.80357142857144,
+        "year": 2014
+      },
+      {
+        "n": 109,
+        "net_pts": 84.56250000000003,
+        "year": 2015
+      },
+      {
+        "n": 80,
+        "net_pts": -181.50446428571425,
+        "year": 2016
+      },
+      {
+        "n": 39,
+        "net_pts": -18.66517857142857,
+        "year": 2017
+      },
+      {
+        "n": 72,
+        "net_pts": -149.77678571428564,
+        "year": 2018
+      },
+      {
+        "n": 129,
+        "net_pts": 432.67857142857144,
+        "year": 2019
+      },
+      {
+        "n": 125,
+        "net_pts": 1578.4017857142853,
+        "year": 2020
+      },
+      {
+        "n": 128,
+        "net_pts": 1439.4508928571427,
+        "year": 2021
+      },
+      {
+        "n": 134,
+        "net_pts": 2307.3794642857133,
+        "year": 2022
+      },
+      {
+        "n": 116,
+        "net_pts": 928.2008928571429,
+        "year": 2023
+      },
+      {
+        "n": 121,
+        "net_pts": 1557.0491071428573,
+        "year": 2024
+      },
+      {
+        "n": 129,
+        "net_pts": 1129.4241071428564,
+        "year": 2025
+      },
+      {
+        "n": 94,
+        "net_pts": -203.95535714285705,
+        "year": 2026
+      }
+    ],
+    "hindsight_net": 9255.303571428567,
+    "months_positive": 88,
+    "months_tested": 185,
+    "months_traded": 147,
+    "oos_net": 8842.915178571426,
+    "train_months": 12,
+    "win": 0.42543576500968366
+  }
+}

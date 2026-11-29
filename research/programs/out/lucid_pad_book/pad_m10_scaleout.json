@@ -1,0 +1,27 @@
+{
+ "id": "pad_m10_scaleout",
+ "name": "Hold the 10:00 momentum to the close (ATR stop, break-even)",
+ "why": "Pre-registered 2026-11-12 (research/preregistered/2026-11-12_false_discovery_audit_and_hold.md H2): same side rule as scalp_m1_1000, hold to 15:55.",
+ "checks": [
+  {
+   "at": "10:00",
+   "when": "((er(1,45) >= 0.3) * sign(cl(1,1) - cl(1,46)) * ((cl(1,1) - cl(1,46)) * (px - vwap) > 0) * ((cl(1,1) - cl(1,46)) * (px - open) > 0)) != 0",
+   "dir": "((er(1,45) >= 0.3) * sign(cl(1,1) - cl(1,46)) * ((cl(1,1) - cl(1,46)) * (px - vwap) > 0) * ((cl(1,1) - cl(1,46)) * (px - open) > 0))"
+  }
+ ],
+ "symbol": "NQ",
+ "confirm": "ES",
+ "params": {
+  "s": [
+   0.15
+  ]
+ },
+ "stop": "s*atr",
+ "target": "50",
+ "flat": "15:55",
+ "max_trades": 1,
+ "min_trades": 30,
+ "control_pct": 0.99,
+ "control_seeds": 400,
+ "partial_r": "1"
+}

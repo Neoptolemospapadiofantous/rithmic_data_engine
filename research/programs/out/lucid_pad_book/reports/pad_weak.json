@@ -1,0 +1,272 @@
+{
+  "controls": {
+    "claimed": "dir + (time or day)",
+    "day_mean": -5839.178750000003,
+    "day_pct": 1.0,
+    "dir_mean": -266.8125,
+    "dir_pct": 1.0,
+    "need_pct": 0.95,
+    "real_net": 9152.25,
+    "seeds": 200,
+    "time_mean": 6786.7162499999995,
+    "time_pct": 1.0
+  },
+  "corr": {},
+  "cost": 1.0,
+  "data": {
+    "from": "2010-07-01",
+    "symbol": "NQ",
+    "to": "2026-11-05"
+  },
+  "gates": [
+    {
+      "gate": "screen",
+      "pass": true,
+      "rule": "best variant with >= min_trades nets > 0 after cost"
+    },
+    {
+      "gate": "walk_forward",
+      "pass": true,
+      "rule": ">= 30 out-of-sample trades, net > 0, PF >= 1.05"
+    },
+    {
+      "gate": "controls",
+      "pass": true,
+      "rule": "beats random direction AND (random time or random day) in >= need_pct of seeds"
+    },
+    {
+      "gate": "robustness",
+      "pass": true,
+      "rule": ">= need of the checks, and the latest era positive"
+    },
+    {
+      "gate": "prop_fit",
+      "pass": true,
+      "rule": "break-even eval fee > prop_fee with payouts > 0"
+    }
+  ],
+  "id": "pad_weak",
+  "name": "Weak close → buy the next open, hold to 15:55",
+  "oos": {
+    "avg_pts": 29.7150974025974,
+    "gross_pts": 30.7150974025974,
+    "months_positive_pct": 0.27717391304347827,
+    "months_positive_pct_2019": 0.3368421052631579,
+    "n": 308,
+    "pf": 1.5903439601373905,
+    "t": 2.5029264082617164,
+    "trades_per_year": 18.666666666666668,
+    "years": 13,
+    "years_positive": 9
+  },
+  "prop": [
+    {
+      "be_fee": 352.0833333333333,
+      "evals": 12,
+      "mnq": 2,
+      "paid": 4225.0,
+      "passes": 4,
+      "payouts": 8,
+      "years": 14.76984126984127
+    },
+    {
+      "be_fee": 396.85714285714283,
+      "evals": 28,
+      "mnq": 4,
+      "paid": 11112.0,
+      "passes": 8,
+      "payouts": 14,
+      "years": 14.76984126984127
+    },
+    {
+      "be_fee": 139.56410256410257,
+      "evals": 39,
+      "mnq": 6,
+      "paid": 5443.0,
+      "passes": 9,
+      "payouts": 7,
+      "years": 14.76984126984127
+    }
+  ],
+  "quick": false,
+  "robust": {
+    "checks": [
+      {
+        "detail": "+12.74 pts/trade, n 85",
+        "name": "era 2010-18",
+        "ok": true,
+        "ran": true
+      },
+      {
+        "detail": "+13.34 pts/trade, n 162",
+        "name": "era 2019-22",
+        "ok": true,
+        "ran": true
+      },
+      {
+        "detail": "+96.86 pts/trade, n 61",
+        "name": "era 2023-26",
+        "ok": true,
+        "ran": true
+      },
+      {
+        "detail": "+8866 pts total",
+        "name": "cost × 1.5",
+        "ok": true,
+        "ran": true
+      },
+      {
+        "detail": "+7788 pts total, n 279",
+        "name": "entry 1 bar late",
+        "ok": true,
+        "ran": true
+      },
+      {
+        "detail": "+2385 pts total, n 325",
+        "name": "confirm on ES",
+        "ok": true,
+        "ran": true
+      },
+      {
+        "detail": "100% of 1",
+        "name": "plateau (variants net > 0)",
+        "ok": true,
+        "ran": true
+      }
+    ],
+    "eras": [
+      {
+        "avg_pts": 12.738235294117647,
+        "era": "2010-18",
+        "n": 85
+      },
+      {
+        "avg_pts": 13.337962962962964,
+        "era": "2019-22",
+        "n": 162
+      },
+      {
+        "avg_pts": 96.86475409836065,
+        "era": "2023-26",
+        "n": 61
+      }
+    ],
+    "need": 5,
+    "ok": 7,
+    "ran": 7,
+    "recent_ok": true
+  },
+  "screen": {
+    "best": "v=20 x=0.3",
+    "best_avg": 32.51790281329923,
+    "best_t": 3.214055435005609,
+    "plateau": 1.0,
+    "t_needed": 1.959963984540054,
+    "variants": 1
+  },
+  "seconds": 0.05489657,
+  "spec": {
+    "checks": [
+      {
+        "at": "09:30",
+        "dir": "1",
+        "when": "pibs <= x && vix >= v"
+      }
+    ],
+    "flat": "15:55",
+    "id": "pad_weak",
+    "min_trades": 30,
+    "name": "Weak close → buy the next open, hold to 15:55",
+    "params": {
+      "v": [
+        20
+      ],
+      "x": [
+        0.3
+      ]
+    },
+    "stop": "0",
+    "target": "0",
+    "why": "A weak close forces de-risking (vol-targeting funds, margin, stops); dealers and dip buyers absorb it and the next session mean-reverts, most in fearful (high VIX) regimes where forced selling overshoots."
+  },
+  "spec_path": "/home/theone/Desktop/rithmic_engine/research/programs/out/lucid_pad_book/pad_weak.json",
+  "stage_reached": 5,
+  "verdict": "PASS",
+  "walk": {
+    "blind_net": 12699.5,
+    "by_year": [
+      {
+        "n": 29,
+        "net_pts": -38.75,
+        "year": 2011
+      },
+      {
+        "n": 16,
+        "net_pts": 130.25,
+        "year": 2012
+      },
+      {
+        "n": 7,
+        "net_pts": 391.75,
+        "year": 2015
+      },
+      {
+        "n": 18,
+        "net_pts": 319.25,
+        "year": 2016
+      },
+      {
+        "n": 15,
+        "net_pts": 280.25,
+        "year": 2018
+      },
+      {
+        "n": 4,
+        "net_pts": 237.5,
+        "year": 2019
+      },
+      {
+        "n": 51,
+        "net_pts": 2028.25,
+        "year": 2020
+      },
+      {
+        "n": 34,
+        "net_pts": 507.5,
+        "year": 2021
+      },
+      {
+        "n": 73,
+        "net_pts": -612.5,
+        "year": 2022
+      },
+      {
+        "n": 19,
+        "net_pts": -55.0,
+        "year": 2023
+      },
+      {
+        "n": 6,
+        "net_pts": -421.5,
+        "year": 2024
+      },
+      {
+        "n": 18,
+        "net_pts": 4199.5,
+        "year": 2025
+      },
+      {
+        "n": 18,
+        "net_pts": 2185.75,
+        "year": 2026
+      }
+    ],
+    "hindsight_net": 12699.5,
+    "months_positive": 51,
+    "months_tested": 185,
+    "months_traded": 135,
+    "oos_net": 9152.25,
+    "train_months": 12,
+    "win": 0.5909090909090909
+  }
+}

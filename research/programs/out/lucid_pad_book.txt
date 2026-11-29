@@ -1,0 +1,17 @@
+LUCID PRO FUNDED BOOK AS THE /flags PADS TRADE IT (evaluation flags 2 NQ; S1; $50; flags 1 MNQ in every book)
+edge_lab exit 0; pad trade files: pad_m10_scaleout ← pad_m10_scaleout.trades.csv, pad_m10_hold ← pad_m10_hold.trades.csv, pad_gap_retest ← pad_gap_retest.trades.csv, pad_cascade ← pad_cascade.trades.csv, pad_weak ← pad_weak.trades.csv
+legs since 2021-11 (at the book's size):
+  10:00   list hold ×2:  37.0/yr $  +143 a trade ($  +5313 a year) | pad scale-out ×2:  40.5/yr $   +71 a trade ($  +2893 a year) | pad-style hold ×2:  40.5/yr $  +139 a trade ($  +5640 a year)
+  gap     list: 110.7/yr $   +26 a trade ($  +2835 a year) | pad 0.25, no roll skip: 127.5/yr $   +19 a trade ($  +2420 a year)
+  cascade list: 177.1/yr $   +16 a trade ($  +2854 a year) | pad variant: 171.2/yr $   +13 a trade ($  +2290 a year)
+  weak    list:  52.4/yr $   +34 a trade ($  +1791 a year) | pad x 0.3 v 20:  32.6/yr $   +92 a trade ($  +2999 a year)
+
+book                                 | paid ≤6 mo main / 2021-23 / 2024-25 | median mo | evals | funded day mean | days < −$600
+L0 plan on the research lists        |  83% /  72% /  96%                |  3.7      | 2.64  | $  +66          | 41
+P1 pads as built (10:00 scale-out)   |  82% /  73% /  93%                |  3.7      | 2.30  | $  +57          | 24
+P2 pads with the 10:00 HOLD          |  79% /  65% /  95%                |  3.8      | 2.35  | $  +68          | 28
+
+Q1 pad book vs plan: main -1 pts · 2021-23 +1 · 2024-25 -3 → PAD BOOK HOLDS
+Q2 10:00 hold vs scale-out: main -4 pts · 2021-23 -8 · 2024-25 +2 → KEEP THE SCALE-OUT
+
+VERDICT: PASS — the pad book holds the plan's figures; 10:00 pad: keep the scale-out

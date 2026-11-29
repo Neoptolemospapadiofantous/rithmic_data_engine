@@ -1,0 +1,24 @@
+{
+ "id": "pad_weak",
+ "name": "Weak close \u2192 buy the next open, hold to 15:55",
+ "why": "A weak close forces de-risking (vol-targeting funds, margin, stops); dealers and dip buyers absorb it and the next session mean-reverts, most in fearful (high VIX) regimes where forced selling overshoots.",
+ "params": {
+  "x": [
+   0.3
+  ],
+  "v": [
+   20
+  ]
+ },
+ "checks": [
+  {
+   "at": "09:30",
+   "when": "pibs <= x && vix >= v",
+   "dir": "1"
+  }
+ ],
+ "stop": "0",
+ "target": "0",
+ "flat": "15:55",
+ "min_trades": 30
+}
