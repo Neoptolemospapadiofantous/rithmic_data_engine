@@ -1,0 +1,95 @@
+EVALUATION PASS RATE — GROUPS A, B, C (Tradeify Growth 50K rules; NY flags with the pass exit; each flag replayed on 1-minute bars)
+live list: 1049 flags · path found 100.0 % · same exit 100.0 % · mean difference 0.00 pt
+LIVE: MAIN 52.3 % (median 3 sessions, 998 starts) · RECENT 47.6 % (median 3, 231 starts) — last night 52 % / 48 %
+
+A — ACCOUNT LEVEL
+A1 attempts in sequence, MAIN: pass within 1 = 52 % · within 2 = 81 % · within 3 = 93 % · the attempt right after a failure passes 60 % (998 starts)
+A1 attempts in sequence, RECENT: pass within 1 = 48 % · within 2 = 78 % · within 3 = 91 % · the attempt right after a failure passes 58 % (231 starts)
+A2 flags + the 10:00 momentum trade: run 2026-11-29 — 53 → 56–58 %, near miss; not re-run
+A14 Lucid Pro 50K rules: same room, lock and target as modelled here — nothing to run
+
+variant                            | MAIN pass, median sessions | RECENT | vs LIVE (MAIN / RECENT) | years ≥ LIVE | rule
+A3 + gap retest at $300 risk       |   52%   3.0 |   43%   3.0 |   -0 /   -4 | 1/5 yrs | no
+A3 + gap retest at $600 risk       |   52%   3.0 |   43%   3.0 |   -1 /   -4 | 2/5 yrs | no
+A4 + cascade at $300 risk          |   51%   3.0 |   43%   3.0 |   -2 /   -4 | 0/5 yrs | no
+A4 + cascade at $600 risk          |   49%   3.0 |   42%   3.0 |   -3 /   -6 | 0/5 yrs | no
+  (6-a-day replay, first two taken: MAIN 52 % · RECENT 48 % — should match LIVE; 1311 flags · path found 100.0 % · same exit 100.0 % · mean difference 0.01 pt)
+A5 three flags a day               |   53%   3.0 |   46%   3.0 |   +1 /   -1 | 3/5 yrs | no
+A6 one flag a day                  |   48%   4.0 |   54%   4.0 |   -4 /   +6 | 2/5 yrs | no
+A7 day flatten −$800               |   46%   3.0 |   40%   3.0 |   -6 /   -7 | 0/5 yrs | no
+A7 day flatten −$1,400             |   52%   3.0 |   48%   3.0 |   +0 /   +1 | 3/5 yrs | no
+A8 stop after a winning flag       |   52%   3.0 |   48%   3.0 |   +0 /   +0 | 5/5 yrs | no
+A9 30 MNQ once +$1,000             |   52%   3.0 |   48%   3.0 |   +0 /   +0 | 5/5 yrs | no
+A10 10 MNQ while below the start   |   48%   4.0 |   43%   3.0 |   -4 /   -4 | 1/5 yrs | no
+A11 half off at +37.5 pts          |   50%   5.0 |   48%   4.0 |   -2 /   +0 | 2/5 yrs | no
+A15 20 MNQ strong momentum, else 10 |   52%   4.0 |   50%   4.0 |   -1 /   +2 | 2/5 yrs | no · strong = 39 % of flags
+
+A12 start on Mon, MAIN: 52 % of 201 starts (all starts 52 %; 48th pct of random start sets)
+A12 start on Mon, RECENT: 50 % of 48 starts (all starts 48 %; 70th pct of random start sets)
+A12 start on Tue, MAIN: 52 % of 205 starts (all starts 52 %; 52th pct of random start sets)
+A12 start on Tue, RECENT: 46 % of 48 starts (all starts 48 %; 45th pct of random start sets)
+A12 start on Wed, MAIN: 51 % of 203 starts (all starts 52 %; 31th pct of random start sets)
+A12 start on Wed, RECENT: 52 % of 48 starts (all starts 48 %; 80th pct of random start sets)
+A12 start on Thu, MAIN: 53 % of 204 starts (all starts 52 %; 60th pct of random start sets)
+A12 start on Thu, RECENT: 48 % of 44 starts (all starts 48 %; 59th pct of random start sets)
+A12 start on Fri, MAIN: 54 % of 185 starts (all starts 52 %; 74th pct of random start sets)
+A12 start on Fri, RECENT: 42 % of 43 starts (all starts 48 %; 27th pct of random start sets)
+A13 start after a losing flag day, MAIN: 53 % of 404 starts (all starts 52 %; 71th pct of random start sets)
+A13 start after a losing flag day, RECENT: 56 % of 77 starts (all starts 48 %; 98th pct of random start sets)
+  (A12, A13: neighbouring starts share most of their flags, so the random-set percentile is generous; reported, not judged)
+
+B — THE FLAG RULE
+variant                            | MAIN pass, median sessions | RECENT | vs LIVE (MAIN / RECENT) | years ≥ LIVE | rule
+B15 enter at the break bar close   |   50%   4.0 |   61%   5.0 |   -3 /  +13 | 3/5 yrs | no · 724 flags
+B16 pole ≥ 4 bars                  |   55%   4.0 |   35%   3.0 |   +3 /  -12 | 3/5 yrs | no · 821 flags
+B16 pole ≥ 5 bars                  |   54%   5.0 |   21%   5.5 |   +2 /  -27 | 2/5 yrs | no · 472 flags
+B17 pullback ≤ 0.38                |   46%   4.0 |   44%   4.0 |   -6 /   -4 | 0/5 yrs | no · 723 flags
+B17 pullback ≥ 0.38                |   52%   4.0 |   43%   4.0 |   +0 /   -5 | 3/5 yrs | no · 736 flags
+B19 first pullback only            |   49%   3.0 |   42%   4.0 |   -4 /   -6 | 1/5 yrs | no · 972 flags
+B23 stop past the flag             |   54%   3.0 |   50%   4.0 |   +2 /   +2 | 4/5 yrs | no · 1017 flags
+B24 target 75 pts every flag       |   45%   5.0 |   42%   4.0 |   -7 /   -6 | 1/5 yrs | no · 1136 flags
+B26 2-minute chart                 |   56%   4.0 |   66%   5.0 |   +4 /  +19 | 4/5 yrs | no · 752 flags
+B26 3-minute chart                 |   50%   5.0 |   55%  10.0 |   -2 /   +8 | 4/5 yrs | no · 564 flags
+B18 flag ≤ 3 bars                  |   50%   5.0 |   54%   6.0 |   -3 /   +6 | 3/5 yrs | no · keeps 45 % of flags
+B18 flag ≥ 5 bars                  |   47%   6.0 |   46%   8.0 |   -5 /   -1 | 1/5 yrs | no · keeps 41 % of flags
+B20 VWAP moving with the trade     |   53%   3.0 |   48%   3.0 |   +1 /   +0 | 4/5 yrs | no · keeps 92 % of flags
+B21 entry beyond the 15-min range  |   53%   5.0 |   50%   5.0 |   +1 /   +2 | 4/5 yrs | no · keeps 56 % of flags
+B22 entry within 0.5 ATR of open   |   52%   3.0 |   47%   4.0 |   -1 /   -0 | 2/5 yrs | no · keeps 87 % of flags
+B29 both momentum reads strong     |   64%   8.0 |   49%   9.0 |  +12 /   +1 | 3/5 yrs | no · keeps 29 % of flags
+B28 strong momentum only (≥ 0.26 ATR) |   63%   7.0 |   34%   6.0 |  +10 /  -13 | 3/5 yrs | no · keeps 41 % of flags
+B28 skip weak momentum (≤ 0)       |   52%   3.0 |   48%   3.0 |   +0 /   +0 | 5/5 yrs | no · keeps 100 % of flags
+B23 stop at the pole midpoint, B25 re-entry after a stop: not in the replay / the engine — not run
+B27 the same rule on ES (net R per flag, first two a day): MAIN -0.07 R on 814 flags · RECENT -0.52 R on 195 flags
+    NQ for comparison: MAIN +0.29 R · RECENT +0.37 R
+
+C — WHICH DAYS (flags not traded on the other days)
+variant                            | MAIN pass, median sessions | RECENT | vs LIVE (MAIN / RECENT) | years ≥ LIVE | rule
+C28 small gap (below median)       |   62%   7.0 |   61%   6.0 |  +10 /  +13 | 5/5 yrs · vs random 99th pct | RECOMMENDED · trades 51 % of flag days
+C28 large gap (above median)       |   46%   6.0 |   32%   5.0 |   -6 /  -15 | 1/5 yrs | no · trades 49 % of flag days
+C29 overnight range top third      |   34%   7.0 |   58%   8.0 |  -18 /  +10 | 1/5 yrs | no · trades 40 % of flag days
+C29 overnight range not top third  |   49%   4.0 |   56%   7.0 |   -4 /   +8 | 3/5 yrs | no · trades 60 % of flag days
+C30 VIX < 18                       |   38%   4.5 |   60%   7.0 |  -15 /  +12 | 3/5 yrs | no · trades 50 % of flag days
+C30 VIX 18–25                      |   59%  16.0 |   76%  19.0 |   +6 /  +28 | 3/5 yrs · vs random 89th pct | no · trades 35 % of flag days
+C30 VIX > 25                       |   31%  23.0 |   58%  96.5 |  -21 /  +10 | 1/5 yrs | no · trades 15 % of flag days
+C31 VIX9D above VIX                |   45%  10.0 |   29%  34.0 |   -7 /  -19 | 1/5 yrs | no · trades 23 % of flag days
+C31 VIX9D below VIX                |   51%   4.0 |   56%   4.0 |   -2 /   +9 | 2/5 yrs | no · trades 77 % of flag days
+C32 after a trend day              |   58%   7.0 |   71%  15.0 |   +5 /  +23 | 5/5 yrs · vs random 82th pct | no · trades 37 % of flag days
+C32 after a range day              |   49%  11.0 |   65%  10.0 |   -3 /  +18 | 2/5 yrs | no · trades 29 % of flag days
+C33 skip FOMC days                 |   53%   3.0 |   49%   3.0 |   +1 /   +1 | 5/5 yrs | no · trades 97 % of flag days
+C33 skip NFP days                  |   52%   3.0 |   53%   4.0 |   -1 /   +5 | 3/5 yrs | no · trades 96 % of flag days
+C34 skip expiry week               |   59%   4.0 |   55%   4.0 |   +7 /   +7 | 5/5 yrs · vs random 100th pct | RECOMMENDED · trades 78 % of flag days
+C34 only expiry week               |   34%  13.0 |   59%  19.0 |  -19 /  +12 | 2/5 yrs | no · trades 22 % of flag days
+C35 skip Monday                    |   54%   4.0 |   46%   4.0 |   +2 /   -2 | 3/5 yrs | no · trades 77 % of flag days
+C35 skip Tuesday                   |   51%   4.0 |   52%   4.0 |   -2 /   +4 | 3/5 yrs | no · trades 78 % of flag days
+C35 skip Wednesday                 |   54%   4.0 |   53%   4.0 |   +2 /   +5 | 4/5 yrs | no · trades 81 % of flag days
+C35 skip Thursday                  |   55%   4.0 |   39%   3.0 |   +2 /   -8 | 2/5 yrs | no · trades 83 % of flag days
+C35 skip Friday                    |   49%   4.0 |   54%   4.0 |   -4 /   +6 | 2/5 yrs | no · trades 81 % of flag days
+C36 skip month start / end         |   50%   4.0 |   50%   4.0 |   -2 /   +3 | 2/5 yrs | no · trades 75 % of flag days
+C36 only month start / end         |   54%  12.0 |   29%  16.0 |   +2 /  -19 | 3/5 yrs | no · trades 25 % of flag days
+C37 skip ES / NQ opposite gaps     |   52%   3.0 |   49%   4.0 |   -0 /   +2 | 3/5 yrs | no · trades 91 % of flag days
+C38 pre-market volume > 1.2×       |   36%  12.0 |   17%   7.0 |  -16 /  -31 | 1/5 yrs | no · trades 23 % of flag days
+C38 pre-market volume < 0.8×       |   40%   8.0 |   71%  11.0 |  -12 /  +23 | 2/5 yrs | no · trades 33 % of flag days
+C39 10-year yield flat the day before |   46%   5.0 |   56%   4.0 |   -6 /   +9 | 4/5 yrs | no · trades 61 % of flag days
+C39 10-year yield moved the day before |   62%   8.0 |   74%  18.0 |  +10 /  +26 | 3/5 yrs · vs random 95th pct | no · trades 39 % of flag days
+
+VERDICT: PASS (C28 small gap (below median); C34 skip expiry week) — 2 of 58 judged variants beat the live evaluation rule on every check (≥ +5 points MAIN and RECENT, median sessions, 4 of 5 years, random selection)

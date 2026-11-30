@@ -1,0 +1,26 @@
+LEVERS ON THE EVALUATION PASS RATE (Tradeify Growth 50K rules; NY flags with the pass exit; each flag replayed on 1-minute bars)
+parity of the plain rule vs the list, flags since 2021-11: 1049 flags · path found 1049 (100.0 %) · same exit reason 100.0 % · mean points replay +8.05 vs list +8.06 (difference 0.00)
+
+starts: MAIN 998 (20211126 → 20251031) · RECENT 231 (20251103 → 20260930; about 2-3 independent windows)
+  MAIN: flags 818 · stop ≤ 30: 96 % · ≤ 25: 91 % · ≤ 20: 84 % · ≤ 15: 64 % · before 11:00: 90 %
+  RECENT: flags 217 · stop ≤ 30: 69 % · ≤ 25: 52 % · ≤ 20: 36 % · ≤ 15: 21 % · before 11:00: 90 %
+
+variant   | MAIN pass  median sessions | RECENT pass  median sessions | vs LIVE (MAIN / RECENT) | rule
+LIVE      |   52%        3.0          |   48%          3.0          |   +0 /   +0 pts          | —
+CAP25     |   53%        3.0          |   46%          4.0          |   +0 /   -1 pts          | no
+CAP20     |   51%        4.0          |   36%          5.0          |   -1 /  -12 pts          | no
+CAP15     |   41%        5.0          |   29%          9.0          |  -11 /  -19 pts          | no
+W1100     |   52%        3.0          |   50%          4.0          |   -0 /   +2 pts          | no
+S10       |   54%        7.0          |   52%          5.0          |   +2 /   +4 pts          | no
+RISK800   |   52%        3.0          |   45%          2.0          |   -1 /   -3 pts          | no
+RISK600   |   50%        3.0          |   45%          3.0          |   -2 /   -3 pts          | no
+
+pass rate by start year: LIVE · CAP25 · CAP20 · CAP15 · W1100 · S10 · RISK800 · RISK600
+  2021 ( 24 starts):  67% ·  71% ·  67% ·  92% ·  67% ·  62% ·  71% ·  62%
+  2022 (254 starts):  51% ·  56% ·  57% ·  54% ·  48% ·  56% ·  50% ·  50%
+  2023 (253 starts):  46% ·  41% ·  42% ·  32% ·  45% ·  37% ·  46% ·  43%
+  2024 (255 starts):  57% ·  55% ·  50% ·  45% ·  58% ·  69% ·  56% ·  58%
+  2025 (253 starts):  53% ·  57% ·  54% ·  37% ·  55% ·  52% ·  52% ·  48%
+  2026 (190 starts):  48% ·  44% ·  34% ·  13% ·  50% ·  54% ·  45% ·  45%
+
+VERDICT: FAIL — 0 of 7 levers beat the live evaluation rule by 5 points on both MAIN and RECENT starts

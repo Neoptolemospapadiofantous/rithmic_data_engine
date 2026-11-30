@@ -7,6 +7,13 @@ Dates are in ISO-8601 order (newest first).
 
 ---
 
+## 2026-11-30 — Evaluation day 1 on Tradeify Growth 50K; pass pad 1.5 pts; order probe accepts the trend engine's flat line; five evaluation tests
+- **Live.** `nq-executor-local@lucidpro_eval_flags` traded its first session: two flags, −$723.40 and −$441.90 (second closed by the day limit after +56.8 pts open); balance $48,834.70, $834.70 of room. The unit was found stopped at 06:40 ET by the dashboard's stop button (`POST /api/cpp/kill`) and restarted 10:23 ET on the founder's word; the warm-up found no flag before the restart.
+- **Config.** `config/lucidpro_eval_flags_config.json` `wf_pass_pad_pts` 0.5 → 1.5: commission on 20 MNQ is $36.40 (0.91 pt), so a first-flag pass with 0.5 closed near +$2,983.60, under the $3,000 target.
+- **Order probe.** `scripts/order_probe.sh` treats the trend engine's `pos_state=0 engine_in_pos=0` as flat (it only knew ORB's `pos=FLAT` and refused). Probe on RTG50140288217 passed 06:22 ET (limit accepted in 295 ms, cancelled, nothing filled).
+- **Research (research/README.md, all pre-registered).** Levers on the pass rate: FAIL 0 of 7. Groups A, B, C of the 50-idea list: 2 of 58 clear the bar (small-gap days, skip expiry week) — within the 1-3 expected by luck, forward watch only. Stop distance / size / re-entry / second break: FAIL 0 of 7. Trailing stop: FAIL 0 of 5 (today's second flag would have made about +$1,500 with a 0.5 R trail; over 2021-26 the same trail passes 14 / 33 % against 52 / 48 %). Attempts in sequence: within 2 = 81 / 78 %, within 3 = 93 / 91 %.
+- **Known gap.** The target is held inside the executor (market exit when the price trades), not as a resting exchange order; the stop is at the exchange. The day limit (−$1,100) and the 30-pt stop limit are fixed numbers and do not shrink with the room left.
+
 ## 2026-11-28 — Scorecard reads rotated logs; the 61-tick stop is the trail rule; the replay filled the 0.5 R trail too well (founder: "go through the reds", "go")
 - **Scorecard.** `scripts/prop_scorecard.sh` reads the log parts `scripts/log_rotate.sh` moved to the second drive together with the live
   log (`LOG_ARCHIVE`, default `rithmic_archive/logs`) when the day is older than the live log. Without it every day older than 3 days

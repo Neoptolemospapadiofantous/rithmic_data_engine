@@ -26,7 +26,8 @@ if (( !FORCE && dow <= 5 && hm >= 925 && hm < 1035 )); then
 fi
 [[ -f NO_DEPLOY ]] && { echo "refusing: NO_DEPLOY already present — someone else holds the account"; exit 2; }
 last_pos=$(grep -a 'pos=' "$LOG" 2>/dev/null | tail -1)
-[[ "$last_pos" == *"pos=FLAT"* ]] || { echo "refusing: the live executor is not FLAT: ${last_pos:0:160}"; exit 2; }
+# the trend engine logs "pos_state=0 engine_in_pos=0" where ORB logs "pos=FLAT" (2026-11-30: the probe refused a flat trend bot)
+[[ "$last_pos" == *"pos=FLAT"* || "$last_pos" == *"pos_state=0 engine_in_pos=0"* ]] || { echo "refusing: the live executor is not FLAT: ${last_pos:0:160}"; exit 2; }
 last_net=$(grep -a '\[BROKER\] balance' "$LOG" | tail -1 | grep -oE 'exchange_net=-?[0-9]+' | cut -d= -f2)
 [[ "${last_net:-0}" == 0 ]] || { echo "refusing: broker reports exchange_net=$last_net"; exit 2; }
 
