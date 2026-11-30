@@ -1,0 +1,14 @@
+EVALUATION — TRAILING STOP ONLY ON WEAK-MOMENTUM (MO) OR CHOPPY-MORNING (CH) FLAGS (Tradeify Growth 50K rules; 1-minute bars)
+LIVE: MAIN 52.3 % (median 3 sessions) · RECENT 47.6 % (median 3) — 2026-11-30: 52 % / 48 %
+taken flags: weak / mid momentum (MO) 62 % · choppy morning (CH) 49 %
+per flag under the LIVE rule (net pts · share reaching the target): strong momentum +10.6 pts, 8 % · weak / mid momentum +4.4 pts, 8 % · directional morning +8.0 pts, 7 % · choppy morning +5.6 pts, 9 %
+
+variant                          | MAIN pass, median sessions | RECENT | vs LIVE (MAIN / RECENT) | years ≥ LIVE | rule
+MO-A trail 0.5 R                 |   49%   6.0 |   43%   6.0 |   -4 /   -5 | 2/5 yrs | no
+MO-B trail 1 R                   |   52%   5.0 |   35%   4.0 |   -0 /  -12 | 1/5 yrs | no
+MO-D at +2 R trail 1 R           |   47%   5.0 |   43%   3.0 |   -5 /   -5 | 0/5 yrs | no
+CH-A trail 0.5 R                 |   50%   5.0 |   42%   5.5 |   -2 /   -5 | 2/5 yrs | no
+CH-B trail 1 R                   |   53%   5.0 |   36%   4.0 |   +1 /  -11 | 2/5 yrs | no
+CH-D at +2 R trail 1 R           |   47%   4.0 |   43%   3.0 |   -5 /   -5 | 1/5 yrs | no
+
+VERDICT: FAIL — 0 of 6 conditional trailing rules beat the live evaluation rule (≥ +5 points MAIN and RECENT, median sessions, 4 of 5 years)
