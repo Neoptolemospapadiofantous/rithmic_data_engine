@@ -1,0 +1,11 @@
+EVALUATION — FLAGS + THE 10:00 MOMENTUM TRADE, ONE POSITION AT A TIME (Tradeify Growth 50K rules; 1-minute bars)
+LIVE: MAIN 52.3 % (median 3 sessions) · RECENT 47.6 % (median 3) — 2026-11-30: 52 % / 48 %
+the 10:00 trade: 189 trades since 2021-11 (38 a year) · replayed +35.0 pts vs list +35.1 (difference 0.10) · median stop 59 pts
+
+variant                          | MAIN pass, median sessions | RECENT | vs LIVE (MAIN / RECENT) | years ≥ LIVE | rule
+M300-2 $300 risk, 2 trades a day |   51%   3.0 |   52%   3.0 | -1.6 / +4.8 | 2/5 yrs | no
+M600-2 $600 risk, 2 trades a day |   52%   3.0 |   52%   3.0 | -0.3 / +3.9 | 3/5 yrs | no
+M300-3 $300 risk, 3 trades a day |   51%   3.0 |   52%   3.0 | -1.6 / +4.8 | 2/5 yrs | no
+M600-3 $600 risk, 3 trades a day |   53%   3.0 |   52%   3.0 | +0.4 / +3.9 | 3/5 yrs | no
+
+VERDICT: FAIL — 0 of 4 arrangements beat the live evaluation rule (≥ +5 points MAIN and RECENT, median sessions, 4 of 5 years)
