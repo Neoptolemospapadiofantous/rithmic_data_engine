@@ -1,0 +1,22 @@
+BUY THE DIP IN THE MORNING, WITH THE GAP OR AGAINST IT (NQ 1-minute, 2010-07 → 2026-11; stop 0.10 ATR, target the session extreme, cost 0.75 pt)
+cell            | P1 2010-19: trades, net R, t | control R | P2 2020-26: trades, net R, t | control R | RECENT: trades, net R | winners | pooled p (Holm) | rule
+WITH    k=0.10 |  2274 -0.237 R t -9.5 | -0.194 |  1684 -0.022 R t -0.8 | -0.033 |  261 -0.037 R |  43 % | 1.000 (1.00) | no
+WITH    k=0.15 |  2244 -0.241 R t -8.3 | -0.184 |  1653 -0.070 R t -2.1 | -0.030 |  259 -0.003 R |  35 % | 1.000 (1.00) | no
+WITH    k=0.20 |  2133 -0.244 R t -7.3 | -0.178 |  1582 -0.074 R t -2.0 | -0.021 |  252 -0.096 R |  30 % | 1.000 (1.00) | no
+WITH    k=0.25 |  1977 -0.224 R t -5.9 | -0.171 |  1468 -0.103 R t -2.4 | -0.014 |  239 -0.147 R |  26 % | 1.000 (1.00) | no
+AGAINST k=0.10 |  2278 -0.137 R t -5.4 | -0.232 |  1689 -0.001 R t -0.0 | -0.042 |  261 +0.110 R |  46 % | 1.000 (1.00) | no
+AGAINST k=0.15 |  2265 -0.154 R t -5.2 | -0.237 |  1682 +0.010 R t +0.3 | -0.053 |  260 +0.065 R |  38 % | 1.000 (1.00) | no
+AGAINST k=0.20 |  2214 -0.135 R t -4.0 | -0.244 |  1638 -0.007 R t -0.2 | -0.053 |  256 -0.041 R |  33 % | 0.999 (1.00) | no
+AGAINST k=0.25 |  2084 -0.193 R t -5.1 | -0.244 |  1543 +0.004 R t +0.1 | -0.057 |  245 -0.102 R |  28 % | 1.000 (1.00) | no
+
+the evaluation with this one trade a day at $600 risk (Tradeify Growth 50K rules; not judged) — live flags: 52 % / 48 %
+WITH    k=0.10 | MAIN pass  40 % (median 12 sessions) | RECENT pass  27 % (median 13)
+WITH    k=0.15 | MAIN pass  28 % (median 8 sessions) | RECENT pass  32 % (median 8)
+WITH    k=0.20 | MAIN pass  28 % (median 7 sessions) | RECENT pass  28 % (median 7)
+WITH    k=0.25 | MAIN pass  28 % (median 6 sessions) | RECENT pass  22 % (median 5)
+AGAINST k=0.10 | MAIN pass  26 % (median 10 sessions) | RECENT pass  53 % (median 9)
+AGAINST k=0.15 | MAIN pass  34 % (median 7 sessions) | RECENT pass  41 % (median 7)
+AGAINST k=0.20 | MAIN pass  35 % (median 7 sessions) | RECENT pass  26 % (median 6)
+AGAINST k=0.25 | MAIN pass  38 % (median 7 sessions) | RECENT pass  22 % (median 6)
+
+VERDICT: FAIL — 0 of 8 cells have a positive net result in both periods (t ≥ 2), beat entering the same side at any minute, and survive Holm

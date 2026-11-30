@@ -1,0 +1,12 @@
+EVALUATION WITHOUT THE FLAGS OF A CHOPPY / SIDEWAYS MORNING (Tradeify Growth 50K rules; 1-minute bars)
+LIVE: MAIN 52.3 % (median 3 sessions) · RECENT 47.6 % (median 3) — 2026-11-30: 52 % / 48 %
+per flag under the live rule: from 10:30 after a sideways morning — 30 flags, -8.1 pts a flag, 0 % end ≥ +50 pts · from 10:30 otherwise — 258 flags, +5.3 pts a flag, 11 % end ≥ +50 pts · before 10:30 — 659 flags, +8.1 pts a flag, 13 % end ≥ +50 pts
+
+variant                              | MAIN pass, median sessions | RECENT | vs LIVE (MAIN / RECENT) | years ≥ LIVE | rule
+skip choppy flags                    |   53%   5.0 |   43%   6.0 |   +0 /   -4 | 3/5 yrs | no · skips 49 % of flags
+skip choppy flags from 10:30         |   52%   4.0 |   45%   4.0 |   -0 /   -2 | 2/5 yrs | no · skips 20 % of flags
+skip sideways flags from 10:30       |   54%   3.0 |   49%   3.0 |   +1 /   +2 | 5/5 yrs | no · skips 3 % of flags
+skip every flag from 10:30           |   53%   4.0 |   47%   6.0 |   +1 /   -1 | 2/5 yrs | no · skips 30 % of flags
+skip choppy + sideways from 10:30    |   53%   3.0 |   48%   3.0 |   +1 /   +0 | 5/5 yrs | no · skips 2 % of flags
+
+VERDICT: FAIL — 0 of 5 skip rules beat the live evaluation rule on every check
