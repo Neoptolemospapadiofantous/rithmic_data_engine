@@ -1,0 +1,48 @@
+EVALUATION WITH DECISIONS TAKEN WHILE THE TRADE IS OPEN (Tradeify Growth 50K rules; NY flags with the pass exit; rules read at each 1-minute close)
+live list: 1049 flags · path found 100.0 % · same exit 100.0 % · mean difference 0.00 pt
+LIVE: MAIN 52.3 % (median 3 sessions) · RECENT 47.6 % (median 3) — 2026-11-30: 52 % / 48 %
+
+per flag (taken flags, stop ≤ 30 pts, no account, the flag's own target): net points · share positive · share ending ≥ +50 pts
+LIVE                                       | MAIN  +4.9 pts ·  13 % ·  12 % | RECENT +15.6 pts ·  16 % ·  15 %
+1 stalled 5 min after +1 R: exit           | MAIN  -0.9 pts ·  29 % ·   6 % | RECENT  +1.6 pts ·  34 % ·  11 %
+1 stalled 10 min after +1 R: exit          | MAIN  +0.4 pts ·  26 % ·   8 % | RECENT  +3.4 pts ·  28 % ·  13 %
+1 stalled 5 min after +1 R: trail 0.5 R    | MAIN  -0.8 pts ·  29 % ·   6 % | RECENT  +1.5 pts ·  34 % ·  10 %
+1 stalled 10 min after +1 R: trail 0.5 R   | MAIN  +0.4 pts ·  26 % ·   8 % | RECENT  +3.5 pts ·  28 % ·  13 %
+2 gave back half after +1 R: exit          | MAIN  -0.9 pts ·  40 % ·   3 % | RECENT  +0.9 pts ·  44 % ·   5 %
+2 gave back half after +2 R: exit          | MAIN  +0.1 pts ·  32 % ·   5 % | RECENT  +6.7 pts ·  39 % ·   9 %
+3 not +0.5 R within 5 min: exit            | MAIN  +4.8 pts ·  14 % ·  11 % | RECENT +15.7 pts ·  16 % ·  15 %
+3 not +0.5 R within 10 min: exit           | MAIN  +4.9 pts ·  13 % ·  12 % | RECENT +15.6 pts ·  16 % ·  15 %
+4 close at −0.5 R or worse: exit           | MAIN  +3.5 pts ·  11 % ·  10 % | RECENT  +7.1 pts ·  11 % ·  11 %
+4 entry bar closes below entry: exit       | MAIN  +3.0 pts ·  10 % ·   8 % | RECENT +14.2 pts ·  13 % ·  12 %
+5 close on the wrong side of VWAP: exit    | MAIN  +4.7 pts ·  17 % ·  10 % | RECENT +12.5 pts ·  19 % ·  12 %
+5 the same, only after +1 R                | MAIN  +4.5 pts ·  17 % ·  10 % | RECENT +12.5 pts ·  19 % ·  12 %
+6 open at 11:30: trail 0.5 R               | MAIN  +1.9 pts ·  20 % ·  12 % | RECENT  +9.7 pts ·  23 % ·  17 %
+6 open at 11:30: trail 1 R                 | MAIN  +2.0 pts ·  20 % ·  12 % | RECENT  +9.5 pts ·  23 % ·  17 %
+6 open at 12:00: trail 1 R                 | MAIN  +2.5 pts ·  17 % ·  11 % | RECENT +11.9 pts ·  21 % ·  17 %
+6 below entry at 11:30: exit               | MAIN  +4.9 pts ·  13 % ·  12 % | RECENT +15.8 pts ·  16 % ·  15 %
+7 at 50 % of the pass: lock half the peak  | MAIN  +0.7 pts ·  24 % ·   6 % | RECENT  +4.3 pts ·  31 % ·   8 %
+7 at 75 % of the pass: lock half the peak  | MAIN  +1.6 pts ·  19 % ·   9 % | RECENT  +3.8 pts ·  26 % ·  11 %
+7 at 50 % of the pass: stop to entry       | MAIN  +4.2 pts ·  11 % ·  10 % | RECENT +10.4 pts ·  11 % ·  11 %
+
+variant                                    | MAIN pass, median sessions | RECENT | vs LIVE (MAIN / RECENT) | years ≥ LIVE | rule
+1 stalled 5 min after +1 R: exit           |   35%   6.0 |   40%   5.0 |  -17 /   -8 | 1/5 yrs | no
+1 stalled 10 min after +1 R: exit          |   45%   5.0 |   39%   4.0 |   -7 /   -9 | 1/5 yrs | no
+1 stalled 5 min after +1 R: trail 0.5 R    |   35%   6.0 |   40%   5.0 |  -17 /   -8 | 1/5 yrs | no
+1 stalled 10 min after +1 R: trail 0.5 R   |   45%   5.0 |   39%   4.0 |   -7 /   -9 | 1/5 yrs | no
+2 gave back half after +1 R: exit          |   36%   7.0 |   37%   7.5 |  -16 /  -10 | 1/5 yrs | no
+2 gave back half after +2 R: exit          |   41%   5.0 |   56%   5.0 |  -11 /   +8 | 2/5 yrs | no
+3 not +0.5 R within 5 min: exit            |   51%   3.0 |   47%   3.0 |   -1 /   -0 | 2/5 yrs | no
+3 not +0.5 R within 10 min: exit           |   52%   3.0 |   48%   3.0 |   +0 /   +0 | 5/5 yrs | no
+4 close at −0.5 R or worse: exit           |   50%   3.0 |   42%   3.0 |   -2 /   -6 | 1/5 yrs | no
+4 entry bar closes below entry: exit       |   48%   4.0 |   48%   4.0 |   -5 /   +0 | 2/5 yrs | no
+5 close on the wrong side of VWAP: exit    |   54%   3.0 |   48%   3.0 |   +2 /   +0 | 3/5 yrs | no
+5 the same, only after +1 R                |   54%   3.0 |   48%   3.0 |   +2 /   +0 | 3/5 yrs | no
+6 open at 11:30: trail 0.5 R               |   50%   4.0 |   45%   3.0 |   -2 /   -2 | 2/5 yrs | no
+6 open at 11:30: trail 1 R                 |   49%   4.0 |   45%   3.0 |   -3 /   -2 | 2/5 yrs | no
+6 open at 12:00: trail 1 R                 |   50%   4.0 |   47%   3.0 |   -3 /   -1 | 1/5 yrs | no
+6 below entry at 11:30: exit               |   52%   3.0 |   48%   3.0 |   +0 /   +0 | 5/5 yrs | no
+7 at 50 % of the pass: lock half the peak  |   49%   5.0 |   39%   4.0 |   -4 /   -9 | 1/5 yrs | no
+7 at 75 % of the pass: lock half the peak  |   50%   3.0 |   43%   3.0 |   -3 /   -5 | 0/5 yrs | no
+7 at 50 % of the pass: stop to entry       |   52%   3.0 |   43%   3.0 |   -1 /   -4 | 2/5 yrs | no
+
+VERDICT: FAIL 0 of 19 (bar: +5 points on MAIN and RECENT, median sessions ≤ LIVE + 5, ≥ LIVE in 4 of 5 start years)

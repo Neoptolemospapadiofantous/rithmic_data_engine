@@ -1,0 +1,39 @@
+EVALUATION — GROUP D: THE RECENT MARKET AND ATR (Tradeify Growth 50K rules; NY flags with the pass exit; each flag replayed on 1-minute bars)
+live list: 1049 flags · path found 100.0 % · same exit 100.0 % · mean difference 0.00 pt
+LIVE: MAIN 52.3 % (median 3 sessions, 998 starts) · RECENT 47.6 % (median 3, 231 starts) — last night 52 % / 48 %
+
+D39 — by year: is the rise in +75-point hits only the larger ATR? (all flags of the live list; hits = reached before the stop)
+year | flags | mean ATR | mean stop pts | stop ÷ ATR | skipped by the 30-pt cap | +75 pts | +0.20 ATR | +0.30 ATR
+2021 |    34 |     232 |   14.0 | 0.062 |    3 % | 20.6 % | 29.4 % | 20.6 %
+2022 |   218 |     301 |   16.2 | 0.054 |    6 % | 17.0 % | 21.1 % | 15.1 %
+2023 |   209 |     199 |   11.1 | 0.056 |    0 % | 13.4 % | 20.1 % | 15.3 %
+2024 |   212 |     240 |   13.1 | 0.055 |    2 % | 19.3 % | 23.6 % | 20.3 %
+2025 |   191 |     326 |   18.6 | 0.058 |   12 % | 22.5 % | 26.7 % | 19.4 %
+2026 |   185 |     413 |   27.2 | 0.066 |   33 % | 29.7 % | 28.1 % | 23.2 %
+
+D40 — by ATR third (thirds of the prior 250 sessions, known before the open); flags with a stop ≤ 30 pts
+  MAIN: low third 286 flags, +75 hit 14 %, net +4.3 pts a flag · middle third 226 flags, +75 hit 21 %, net +2.2 pts a flag · high third 272 flags, +75 hit 18 %, net +7.8 pts a flag
+  RECENT: low third 23 flags, +75 hit 35 %, net +15.5 pts a flag · middle third 45 flags, +75 hit 20 %, net +15.6 pts a flag · high third 82 flags, +75 hit 28 %, net +15.7 pts a flag
+
+D42 — the live rule in consecutive blocks of 60 starts (pass rate of the attempts that finished)
+  20 blocks: lowest 23 % · median 54 % · highest 72 % · blocks under 40 %: 6 · over 60 %: 7
+  in order: 202111: 48 % · 202202: 58 % · 202205: 63 % · 202208: 38 % · 202211: 57 % · 202302: 63 % · 202305: 37 % · 202307: 52 % · 202310: 30 % · 202401: 47 % · 202404: 65 % · 202407: 37 % · 202409: 72 % · 202412: 65 % · 202503: 63 % · 202506: 58 % · 202509: 23 % · 202512: 72 % · 202603: 50 % · 202605: 35 %
+  correlation between one block and the next: -0.27 (19 pairs)
+
+variant                            | MAIN pass, median sessions | RECENT | vs LIVE (MAIN / RECENT) | years ≥ LIVE | rule
+D40 only low-ATR-third days        |   47%  15.0 |   26%  16.0 |   -6 /  -21 | 1/5 yrs | no
+D40 only middle-ATR-third days     |   59%  19.0 |   37%  12.0 |   +7 /  -11 | 3/5 yrs | no
+D40 only high-ATR-third days       |   61%  43.5 |   57%   8.5 |   +8 /  +10 | 3/5 yrs · vs random 93th pct | no
+D41 target 0.15 ATR                |   31%   9.0 |   44%   8.0 |  -21 /   -4 | 1/5 yrs | no
+D41 target 0.25 ATR                |   43%   6.0 |   38%   3.5 |   -9 /  -10 | 1/5 yrs | no
+D41 target 0.35 ATR                |   48%   5.0 |   43%   3.0 |   -4 /   -4 | 2/5 yrs | no
+D41 target 0.50 ATR                |   52%   3.0 |   48%   3.0 |   -0 /   +0 | 3/5 yrs | no
+
+D41 — pass rate of the starts that fall on low-ATR-third days, MAIN / RECENT (starts counted):
+  LIVE on starts in the low ATR third: 45 % (181) / 50 % (14)
+  target 0.15 ATR on starts in the low ATR third: 14 % (181) / 64 % (14)
+  target 0.25 ATR on starts in the low ATR third: 36 % (181) / 50 % (14)
+  target 0.35 ATR on starts in the low ATR third: 37 % (181) / 50 % (14)
+  target 0.50 ATR on starts in the low ATR third: 45 % (181) / 50 % (14)
+
+VERDICT: FAIL 0 of 7 (bar: +5 points on MAIN and RECENT, median sessions ≤ LIVE + 5, ≥ LIVE in 4 of 5 start years, filters ≥ 95th pct of random)

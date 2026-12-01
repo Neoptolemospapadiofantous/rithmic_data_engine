@@ -1,0 +1,31 @@
+EVALUATION PASS RATE — EVERY FLAG IN THE WINDOW INSTEAD OF AT MOST 2 A DAY (Tradeify Growth 50K rules; NY flags with the pass exit; each flag replayed on 1-minute bars)
+live list: 1049 flags · path found 100.0 % · same exit 100.0 % · mean difference 0.00 pt
+LIVE: MAIN 52.3 % (median 3 sessions, 998 starts) · RECENT 47.6 % (median 3, 231 starts) — last night 52 % / 48 %
+every flag of the rule (replay, no daily cap): 1311 flags · path found 100.0 % · same exit 100.0 % · mean difference 0.01 pt
+  first two a day taken: MAIN 52 % · RECENT 48 % — should match LIVE
+  first three a day taken (control, eval_abc A5 = 53 % / 46 %): MAIN 53 % · RECENT 46 %
+
+flags a day in the list: 1 flags: 307 days · 2 flags: 197 days · 3 flags: 113 days · 4 flags: 34 days · 5 flags: 27 days
+net points per flag by its order in the day (stop ≤ 30 pts, exits of the replay):
+  MAIN: 1st +4.9 pts (503 flags, 13 % positive) · 2nd +5.0 pts (281 flags, 15 % positive) · 3rd -2.0 pts (134 flags, 10 % positive) · 4th and later -4.1 pts (69 flags, 9 % positive)
+  RECENT: 1st +25.9 pts (96 flags, 20 % positive) · 2nd -2.7 pts (54 flags, 9 % positive) · 3rd -5.3 pts (29 flags, 14 % positive) · 4th and later -2.9 pts (15 flags, 7 % positive)
+
+GRID 1 — flags a day × size, day flatten −$1,100. Cell = pass rate MAIN / RECENT in %; * = meets the decision rule. Live cell: 2 a day, 20 MNQ
+                   5 MNQ        10 MNQ        15 MNQ        20 MNQ        30 MNQ
+1 a day        44 /  82      45 /  66      49 /  54      48 /  54      46 /  38 
+2 a day        44 /  62      54 /  52      51 /  49      52 /  48      45 /  39 
+3 a day        43 /  54      55 /  53      54 /  44      53 /  46      45 /  38 
+4 a day        41 /  47      53 /  53      54 /  44      53 /  46      45 /  38 
+no cap         42 /  55      53 /  57      54 /  44      53 /  46      45 /  38 
+
+GRID 2 — flags a day × day flatten, 20 MNQ. Live cell: 2 a day, −$1,100
+                   −$800       −$1,100       −$1,400       −$1,900
+1 a day        47 /  49      48 /  54      48 /  55      48 /  55 
+2 a day        46 /  40      52 /  48      52 /  48      53 /  49 
+3 a day        47 /  39      53 /  46      53 /  45      54 /  49 
+4 a day        47 /  39      53 /  46      53 /  45      54 /  47 
+no cap         47 /  39      53 /  46      53 /  45      54 /  50 
+
+no cap, 20 MNQ, −$1,100, no more flags that day after a winning flag:  53 /  46 
+
+VERDICT: FAIL 0 of 46 (bar: +5 points on MAIN and RECENT, median sessions ≤ LIVE + 5, ≥ LIVE in 4 of 5 start years)

@@ -1,0 +1,25 @@
+EVALUATION — THE STOP CAP IN ATR UNITS INSTEAD OF 30 POINTS (Tradeify Growth 50K rules; NY flags with the pass exit; each flag replayed on 1-minute bars)
+live list: 1049 flags · path found 100.0 % · same exit 100.0 % · mean difference 0.00 pt
+LIVE: MAIN 52.3 % (median 3 sessions, 998 starts) · RECENT 47.6 % (median 3, 231 starts) — last night 52 % / 48 %
+
+share of flags skipped by the cap, MAIN / RECENT:
+  30 pts (live): 4 % / 31 %
+  0.06 ATR: 38 % / 54 %
+  0.08 ATR: 13 % / 28 %
+  0.10 ATR: 5 % / 14 %
+  0.12 ATR: 2 % / 5 %
+  0.15 ATR: 0 % / 1 %
+
+no cap at all, 20 MNQ (reported): MAIN 52 % · RECENT 44 %
+
+variant                            | MAIN pass, median sessions | RECENT | vs LIVE (MAIN / RECENT) | years ≥ LIVE | rule
+cap 0.06 ATR, 20 MNQ               |   47%   5.0 |   42%   5.0 |   -5 /   -6 | 1/5 yrs | no
+cap 0.08 ATR, 20 MNQ               |   51%   3.0 |   47%   3.0 |   -1 /   -1 | 1/5 yrs | no
+cap 0.10 ATR, 20 MNQ               |   51%   3.0 |   48%   3.0 |   -1 /   +1 | 2/5 yrs | no
+cap 0.12 ATR, 20 MNQ               |   50%   3.0 |   48%   2.0 |   -2 /   +0 | 1/5 yrs | no
+cap 0.15 ATR, 20 MNQ               |   51%   3.0 |   47%   2.0 |   -1 /   -0 | 2/5 yrs | no
+cap 0.10 ATR, stop risk ≤ $1,000   |   51%   3.0 |   51%   3.0 |   -1 /   +3 | 3/5 yrs | no
+cap 0.12 ATR, stop risk ≤ $1,000   |   50%   3.0 |   49%   2.0 |   -2 /   +2 | 2/5 yrs | no
+cap 0.15 ATR, stop risk ≤ $1,000   |   51%   3.0 |   52%   2.0 |   -1 /   +4 | 3/5 yrs | no
+
+VERDICT: FAIL 0 of 8 (bar: +5 points on MAIN and RECENT, median sessions ≤ LIVE + 5, ≥ LIVE in 4 of 5 start years)

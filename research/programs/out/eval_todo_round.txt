@@ -1,0 +1,61 @@
+EVALUATION — THE TO-DO ROUND OF 2026-11-30 (Tradeify Growth 50K rules; NY flags with the pass exit; each flag replayed on 1-minute bars)
+live list: 1049 flags · path found 100.0 % · same exit 100.0 % · mean difference 0.00 pt
+LIVE: MAIN 52.3 % (median 3 sessions, 998 starts) · RECENT 47.6 % (median 3, 231 starts) — last night 52 % / 48 %
+
+PART 1 — both day filters together
+variant                            | MAIN pass, median sessions | RECENT | vs LIVE (MAIN / RECENT) | years ≥ LIVE | rule
+1 small gap (control 62 / 61)      |   62%   7.0 |   61%   6.0 | not judged again · trades 51 % of flag days
+1 skip expiry week (control 59 / 55) |   59%   4.0 |   55%   4.0 | not judged again · trades 78 % of flag days
+1 small gap AND not expiry week    |   68%   8.0 |   61%   7.0 |  +16 /  +13 | 5/5 yrs · vs random 100th pct | RECOMMENDED · trades 42 % of flag days
+
+PART 2 — account shape, a map (target $3,000; day flatten 55 % of the room; pass rate MAIN / RECENT in %, median sessions MAIN). Live: room $2,000, 20 MNQ
+room                    10 MNQ              20 MNQ              30 MNQ
+$1,500           45 /  43  (6)       40 /  32  (3)       38 /  28  (2)
+$1,750           50 /  45  (6)       48 /  38  (3)       40 /  28  (2)
+$2,000           54 /  52  (7)       52 /  48  (3)       45 /  39  (3)
+$2,500           59 /  64  (8)       58 /  51  (3)       51 /  47  (3)
+$3,000           64 /  71  (9)       64 /  55  (4)       61 /  54  (3)
+
+PART 4 — entry buffer (the order N ticks farther; stop and target prices unchanged; an unfilled order uses no slot)
+  list with no daily cap: 1311 flags · path found 100.0 % · same exit 100.0 % · mean difference 0.01 pt
+  buffer 0, first two a day: MAIN 52 % · RECENT 48 % — should match LIVE
+variant                            | MAIN pass, median sessions | RECENT | vs LIVE (MAIN / RECENT) | years ≥ LIVE | rule
+4 entry buffer +2 ticks            |   53%   3.0 |   48%   3.0 |   +1 /   +0 | 3/5 yrs | no · 4 % of orders not filled
+4 entry buffer +4 ticks            |   53%   3.0 |   47%   3.0 |   +1 /   -0 | 3/5 yrs | no · 8 % of orders not filled
+4 entry buffer +6 ticks            |   50%   3.0 |   45%   3.0 |   -2 /   -2 | 1/5 yrs | no · 12 % of orders not filled
+4 entry buffer +8 ticks            |   50%   3.0 |   44%   3.0 |   -2 /   -4 | 1/5 yrs | no · 15 % of orders not filled
+
+PART 5 — target = k × the pole (engine replay; live k = 2.0)
+variant                            | MAIN pass, median sessions | RECENT | vs LIVE (MAIN / RECENT) | years ≥ LIVE | rule
+5 target 0.75 × pole               |   42%   5.0 |   46%   4.0 |  -10 /   -1 | 2/5 yrs | no · 1134 flags
+5 target 1.00 × pole               |   46%   4.0 |   45%   3.0 |   -6 /   -2 | 2/5 yrs | no · 1108 flags
+5 target 1.25 × pole               |   52%   4.0 |   48%   3.0 |   +0 /   +0 | 3/5 yrs | no · 1089 flags
+5 target 1.50 × pole               |   53%   3.0 |   48%   3.0 |   +1 /   +0 | 5/5 yrs | no · 1067 flags
+5 target 3.00 × pole               |   54%   3.0 |   48%   3.0 |   +2 /   +0 | 5/5 yrs | no · 1039 flags
+
+PART 6 — side after 10:00
+variant                            | MAIN pass, median sessions | RECENT | vs LIVE (MAIN / RECENT) | years ≥ LIVE | rule
+6a after 10:00 only with the 10:00 side |   52%   4.0 |   46%   5.0 |   +0 /   -1 | 2/5 yrs | no · keeps 78 % of flags
+  (both-sides replay, gap side only, first two: MAIN 52 % · RECENT 48 % — should be near LIVE; 2594 flags · path found 100.0 % · same exit 100.0 % · mean difference 0.00 pt)
+6b gap side to 10:00, then the 10:00 side |   45%   2.0 |   43%   2.0 |   -7 /   -4 | 0/5 yrs | no · 1633 flags qualify
+
+PART 7 — jobs-report days: flags only later
+variant                            | MAIN pass, median sessions | RECENT | vs LIVE (MAIN / RECENT) | years ≥ LIVE | rule
+7 NFP days: flags from 10:00 only  |   53%   3.0 |   48%   3.0 |   +0 /   +0 | 5/5 yrs | no · removes 14 flags
+7 NFP days: flags from 10:30 only  |   52%   3.0 |   48%   3.0 |   +0 /   +0 | 4/5 yrs | no · removes 29 flags
+
+PART 8 — day-limit overshoot (a measurement; a day ended by the flatten closes this much past −$1,100)
+  overshoot $  0: MAIN 52.3 % · RECENT 47.6 %
+  overshoot $ 40: MAIN 52.0 % · RECENT 47.6 %
+  overshoot $ 65: MAIN 52.0 % · RECENT 45.9 %
+  overshoot $100: MAIN 51.6 % · RECENT 45.9 %
+
+PART 9 — start filters (pass rate of the starts in the subset; percentile of 1,000 random start sets; not judged)
+  start on a small-gap day, MAIN: 52 % of 501 starts (all starts 52 %; 36th pct of random start sets)
+  start on a small-gap day, RECENT: 51 % of 101 starts (all starts 48 %; 89th pct of random start sets)
+  start outside expiry week, MAIN: 51 % of 781 starts (all starts 52 %; 17th pct of random start sets)
+  start outside expiry week, RECENT: 47 % of 180 starts (all starts 48 %; 36th pct of random start sets)
+  start on a high-ATR-third day, MAIN: 50 % of 377 starts (all starts 52 %; 14th pct of random start sets)
+  start on a high-ATR-third day, RECENT: 42 % of 139 starts (all starts 48 %; 4th pct of random start sets)
+
+VERDICT: PASS 1 of 14 — 1 small gap AND not expiry week (bar: +5 points on MAIN and RECENT, median sessions ≤ LIVE + 5, ≥ LIVE in 4 of 5 start years, filters ≥ 95th pct of random)

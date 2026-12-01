@@ -1,0 +1,17 @@
+EVALUATION — ENDING FLAG ENTRIES EARLIER THAN 11:30 (Tradeify Growth 50K rules; NY flags with the pass exit; each flag replayed on 1-minute bars)
+live list: 1049 flags · path found 100.0 % · same exit 100.0 % · mean difference 0.00 pt
+LIVE: MAIN 52.3 % (median 3 sessions, 998 starts) · RECENT 47.6 % (median 3, 231 starts) — last night 52 % / 48 %
+
+share of flags each cut-off removes, MAIN / RECENT:
+  last entry before 11:15: 5 % / 7 %
+  last entry before 11:00: 10 % / 10 %
+  last entry before 10:45: 19 % / 18 %
+  last entry before 10:30: 29 % / 31 %
+
+variant                            | MAIN pass, median sessions | RECENT | vs LIVE (MAIN / RECENT) | years ≥ LIVE | rule
+last entry before 11:15            |   53%   3.0 |   49%   3.0 |   +0 /   +1 | 4/5 yrs | no
+last entry before 11:00            |   52%   3.0 |   50%   4.0 |   -0 /   +2 | 3/5 yrs | no
+last entry before 10:45            |   52%   3.0 |   48%   4.0 |   -0 /   +0 | 3/5 yrs | no
+last entry before 10:30            |   53%   4.0 |   47%   6.0 |   +1 /   -1 | 2/5 yrs | no
+
+VERDICT: FAIL 0 of 4 (bar: +5 points on MAIN and RECENT, median sessions ≤ LIVE + 5, ≥ LIVE in 4 of 5 start years, ≥ 95th pct of random)

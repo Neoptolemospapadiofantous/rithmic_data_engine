@@ -8,7 +8,7 @@
 # Conditions checked:
 #   starnet   — the sidecar answers /api/health            adapter  — the adapter answers /health
 #   cron      — StarNet's scheduler is armed and ticked in the last 5 min
-#   stale     — no new desk file for 5 h (a 2-hour loop; allows one missed cycle)
+#   stale     — no new desk file for 8 h (since 2026-11-30 the longest planned gap is 16:40 → 23:10 Cyprus)
 #   taint     — a scheduled run in the last 2 h lost its terminal (taintedBy set): the lockout bug class
 #   limit     — the adapter is backing off after a Claude subscription-limit refusal
 #   pace      — the adapter's rolling-hour pace cap is spent
@@ -87,7 +87,7 @@ flag goal "$([[ "$goal" == *Tradeify* ]] && echo 0 || echo 1)" "the station's ac
 
 newest=$(find "$WORK/desk" -maxdepth 1 -name '20*.md' -printf '%T@\n' 2>/dev/null | sort -n | tail -1)
 age=$(( $(date +%s) - ${newest%.*} ))
-flag stale "$(( age > 18000 ? 1 : 0 ))" "no new desk file for $(( age / 3600 )) h — the loop is not producing"
+flag stale "$(( age > 28800 ? 1 : 0 ))" "no new desk file for $(( age / 3600 )) h — the loop is not producing"
 
 # the market-making desk (since 2026-10-26): mm-desk-cycle.timer runs desk_mm.sh every 4 h and writes …-MMLAB.md.
 # Checked only while that timer is enabled; 9 h without a judge report allows one missed cycle.

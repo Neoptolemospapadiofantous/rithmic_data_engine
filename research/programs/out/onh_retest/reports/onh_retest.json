@@ -1,0 +1,286 @@
+{
+  "controls": {
+    "claimed": "dir + (time or day)",
+    "day_mean": 36.148467868534446,
+    "day_pct": 0.995,
+    "dir_mean": 181.32142316639417,
+    "dir_pct": 0.505,
+    "need_pct": 0.95,
+    "real_net": 204.39999999999984,
+    "seeds": 200,
+    "time_mean": 366.05112257719054,
+    "time_pct": 0.44
+  },
+  "corr": {},
+  "cost": 0.25,
+  "data": {
+    "from": "2010-07-01",
+    "symbol": "NQ",
+    "to": "2024-12-31"
+  },
+  "gates": [
+    {
+      "gate": "screen",
+      "pass": true,
+      "rule": "best variant with >= min_trades nets > 0 after cost"
+    },
+    {
+      "gate": "walk_forward",
+      "pass": false,
+      "rule": ">= 30 out-of-sample trades, net > 0, PF >= 1.05"
+    },
+    {
+      "gate": "controls",
+      "pass": false,
+      "rule": "beats random direction AND (random time or random day) in >= need_pct of seeds"
+    },
+    {
+      "gate": "robustness",
+      "pass": true,
+      "rule": ">= need of the checks, and the latest era positive"
+    },
+    {
+      "gate": "prop_fit",
+      "pass": false,
+      "rule": "break-even eval fee > prop_fee with payouts > 0"
+    }
+  ],
+  "id": "onh_retest",
+  "name": "First hour: break of the overnight high / low, then a retest that holds",
+  "oos": {
+    "avg_pts": 0.24218009478672967,
+    "gross_pts": 0.4921800947867301,
+    "months_positive_pct": 0.4246575342465753,
+    "months_positive_pct_2019": 0.4305555555555556,
+    "n": 844,
+    "pf": 1.0177404898504105,
+    "t": 0.16117444988890842,
+    "trades_per_year": 51.15151515151515,
+    "years": 13,
+    "years_positive": 5
+  },
+  "prop": [
+    {
+      "be_fee": 0.0,
+      "evals": 7,
+      "mnq": 2,
+      "paid": 0.0,
+      "passes": 0,
+      "payouts": 0,
+      "years": 11.801587301587302
+    },
+    {
+      "be_fee": 16.705882352941178,
+      "evals": 17,
+      "mnq": 4,
+      "paid": 284.0,
+      "passes": 2,
+      "payouts": 1,
+      "years": 11.801587301587302
+    },
+    {
+      "be_fee": 0.0,
+      "evals": 28,
+      "mnq": 6,
+      "paid": 0.0,
+      "passes": 3,
+      "payouts": 0,
+      "years": 11.801587301587302
+    }
+  ],
+  "quick": false,
+  "robust": {
+    "checks": [
+      {
+        "detail": "-0.06 pts/trade, n 377",
+        "name": "era 2010-18",
+        "ok": false,
+        "ran": true
+      },
+      {
+        "detail": "+0.43 pts/trade, n 299",
+        "name": "era 2019-22",
+        "ok": true,
+        "ran": true
+      },
+      {
+        "detail": "+0.57 pts/trade, n 168",
+        "name": "era 2023-26",
+        "ok": true,
+        "ran": true
+      },
+      {
+        "detail": "-224 pts total",
+        "name": "cost × 1.5",
+        "ok": false,
+        "ran": true
+      },
+      {
+        "detail": "+1437 pts total, n 859",
+        "name": "entry 1 bar late",
+        "ok": true,
+        "ran": true
+      },
+      {
+        "detail": "+141 pts total, n 581",
+        "name": "confirm on ES",
+        "ok": true,
+        "ran": true
+      },
+      {
+        "detail": "88% of 8",
+        "name": "plateau (variants net > 0)",
+        "ok": true,
+        "ran": true
+      }
+    ],
+    "eras": [
+      {
+        "avg_pts": -0.05740337248957945,
+        "era": "2010-18",
+        "n": 377
+      },
+      {
+        "avg_pts": 0.43409878165312915,
+        "era": "2019-22",
+        "n": 299
+      },
+      {
+        "avg_pts": 0.572890093537415,
+        "era": "2023-26",
+        "n": 168
+      }
+    ],
+    "need": 5,
+    "ok": 5,
+    "ran": 7,
+    "recent_ok": true
+  },
+  "screen": {
+    "best": "g=1 rr=3 rv=0",
+    "best_avg": 2.217749330095461,
+    "best_t": 1.5246202348968516,
+    "plateau": 0.875,
+    "t_needed": 2.7343687865331816,
+    "variants": 8
+  },
+  "seconds": 4.616323568,
+  "spec": {
+    "confirm": "ES",
+    "cost": {
+      "ES": 0.1,
+      "NQ": 0.25
+    },
+    "flat": "15:55",
+    "id": "onh_retest",
+    "max_trades": 1,
+    "min_trades": 100,
+    "name": "First hour: break of the overnight high / low, then a retest that holds",
+    "params": {
+      "g": [
+        0,
+        1
+      ],
+      "rr": [
+        2,
+        3
+      ],
+      "rv": [
+        0,
+        1.2
+      ]
+    },
+    "scan": {
+      "dir": "(lag(5, hod) > onh && lo(5,1) <= onh && cl(5,1) > onh && cl(5,1) > vwap && (g == 0 || (!rollwin && gap >= 0.1))) - (lag(5, lod) < onl && hi(5,1) >= onl && cl(5,1) < onl && cl(5,1) < vwap && (g == 0 || (!rollwin && gap <= -0.1)))",
+      "from": "09:40",
+      "tf": 5,
+      "to": "10:30",
+      "when": "rvol >= rv && ((lag(5, hod) > onh && lo(5,1) <= onh && cl(5,1) > onh && cl(5,1) > vwap && (g == 0 || (!rollwin && gap >= 0.1))) || (lag(5, lod) < onl && hi(5,1) >= onl && cl(5,1) < onl && cl(5,1) < vwap && (g == 0 || (!rollwin && gap <= -0.1))))"
+    },
+    "stop": "max(0.05 * atr, (lag(5, hod) > onh && lo(5,1) <= onh && cl(5,1) > onh && cl(5,1) > vwap && (g == 0 || (!rollwin && gap >= 0.1))) * (px - lo(5,1)) + (lag(5, lod) < onl && hi(5,1) >= onl && cl(5,1) < onl && cl(5,1) < vwap && (g == 0 || (!rollwin && gap <= -0.1))) * (hi(5,1) - px) + 0.25)",
+    "symbol": "NQ",
+    "target": "rr",
+    "to": "2024-12-31",
+    "why": "Course rule (Patrick Wieland, 'Funded Futures' ch. 10, read 2026-12-01): a first-hour break of the overnight / pre-market extreme on volume traps the other side; the pullback to the broken level is where breakout traders add and late faders give up. Nearest earlier test bb_on (2026-10-17): fail on both sides, pass on the gap side with 127 trades. Pre-registered research/preregistered/2026-12-01_onh_retest.md."
+  },
+  "spec_path": "/home/theone/Desktop/rithmic_engine/research/ideas/onh_retest.json",
+  "stage_reached": 1,
+  "verdict": "FAIL at WALK-FORWARD",
+  "walk": {
+    "blind_net": 741.1408482142857,
+    "by_year": [
+      {
+        "n": 9,
+        "net_pts": -28.0,
+        "year": 2012
+      },
+      {
+        "n": 87,
+        "net_pts": 104.37232142857144,
+        "year": 2013
+      },
+      {
+        "n": 94,
+        "net_pts": -75.14017857142858,
+        "year": 2014
+      },
+      {
+        "n": 21,
+        "net_pts": -1.75,
+        "year": 2015
+      },
+      {
+        "n": 68,
+        "net_pts": 137.86874999999998,
+        "year": 2016
+      },
+      {
+        "n": 85,
+        "net_pts": -48.74196428571429,
+        "year": 2017
+      },
+      {
+        "n": 13,
+        "net_pts": -110.25,
+        "year": 2018
+      },
+      {
+        "n": 82,
+        "net_pts": 41.59732142857142,
+        "year": 2019
+      },
+      {
+        "n": 75,
+        "net_pts": 305.1473214285714,
+        "year": 2020
+      },
+      {
+        "n": 66,
+        "net_pts": -84.9098214285714,
+        "year": 2021
+      },
+      {
+        "n": 76,
+        "net_pts": -132.0392857142857,
+        "year": 2022
+      },
+      {
+        "n": 94,
+        "net_pts": -98.58303571428571,
+        "year": 2023
+      },
+      {
+        "n": 74,
+        "net_pts": 194.8285714285714,
+        "year": 2024
+      }
+    ],
+    "hindsight_net": 9153.23482142857,
+    "months_positive": 62,
+    "months_tested": 161,
+    "months_traded": 140,
+    "oos_net": 204.3999999999999,
+    "train_months": 12,
+    "win": 0.2962085308056872
+  }
+}

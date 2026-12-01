@@ -1,0 +1,23 @@
+VALIDATION of eval_state_rules.py — each rule computed a second way, flag by flag (flags with a path and a stop ≤ 30 pts; the flag's own target)
+live list: 1049 flags · path found 100.0 % · same exit 100.0 % · mean difference 0.00 pt
+1 stalled 5 min after +1 R: exit           | 947/947 identical · summed difference 0.00 pts
+1 stalled 10 min after +1 R: exit          | 947/947 identical · summed difference 0.00 pts
+1 stalled 5 min after +1 R: trail 0.5 R    | 947/947 identical · summed difference 0.00 pts
+1 stalled 10 min after +1 R: trail 0.5 R   | 947/947 identical · summed difference 0.00 pts
+2 gave back half after +1 R: exit          | 947/947 identical · summed difference 0.00 pts
+2 gave back half after +2 R: exit          | 947/947 identical · summed difference 0.00 pts
+3 not +0.5 R within 5 min: exit            | 947/947 identical · summed difference 0.00 pts
+3 not +0.5 R within 10 min: exit           | 947/947 identical · summed difference 0.00 pts
+4 close at −0.5 R or worse: exit           | 947/947 identical · summed difference 0.00 pts
+4 entry bar closes below entry: exit       | 947/947 identical · summed difference 0.00 pts
+5 close on the wrong side of VWAP: exit    | 947/947 identical · summed difference 0.00 pts
+5 the same, only after +1 R                | 947/947 identical · summed difference 0.00 pts
+6 open at 11:30: trail 0.5 R               | 947/947 identical · summed difference 0.00 pts
+6 open at 11:30: trail 1 R                 | 947/947 identical · summed difference 0.00 pts
+6 open at 12:00: trail 1 R                 | 947/947 identical · summed difference 0.00 pts
+6 below entry at 11:30: exit               | 947/947 identical · summed difference 0.00 pts
+7 at 50 % of the pass: lock half the peak  | 947/947 identical · summed difference 0.00 pts
+7 at 75 % of the pass: lock half the peak  | 947/947 identical · summed difference 0.00 pts
+7 at 50 % of the pass: stop to entry       | 947/947 identical · summed difference 0.00 pts
+
+RESULT: the two implementations agree on every flag and every rule
