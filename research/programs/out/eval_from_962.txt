@@ -1,0 +1,18 @@
+THE EVALUATION FROM $962 OF ROOM — balance −$220.00, level −$1,182.20, $3,220.00 to make (NY flags, 20 MNQ, 1-minute paths)
+live list: 1055 flags · path found 100.0 % · same exit 100.0 % · mean difference 0.00 pt
+check, fresh start, 30-point rule, finished attempts: MAIN 52.3 % · RECENT 47.6 % — must be 52 % / 48 %
+
+variant                                                    | MAIN: passed ≤ 40 sessions, median sessions, dead ≤ 40, still open, dead on 1st losing day | RECENT the same | vs BASE | years ≥ BASE | rule
+BASE: 20 MNQ, limit 40, at most 2 flags (live tonight)     |   33%   2.0   67%    0%   36% |   29%   2.0   71%    0%   56% | 
+1a small gap AND not expiry week (42 % of flag days)       |   43%   6.0   57%    0%   32% |   34%   4.0   66%    0%   56% |  +10 /   +5 | 5/5 yrs | RECOMMENDED | random day sets: mean 31 %, 95th pct 38 %, this 39 %
+1b small-gap days only (51 %)                              |   37%   4.0   63%    0%   33% |   31%   3.0   69%    0%   55% |   +4 /   +2 | 5/5 yrs | no | random day sets: mean 30 %, 95th pct 37 %, this 34 %
+1c not expiry week only (79 %)                             |   37%   3.0   63%    0%   36% |   33%   2.5   67%    0%   56% |   +4 /   +4 | 5/5 yrs | no | random day sets: mean 31 %, 95th pct 34 %, this 35 %
+3a no second flag after a losing first flag                |   32%   3.0   68%    0%    9% |   31%   2.0   69%    0%   38% |   -1 /   +2 | 2/5 yrs | no
+3b second flag only when its stop fits the room            |   32%   2.0   68%    0%    9% |   29%   2.0   71%    0%   36% |   -1 /   +0 | 2/5 yrs | no
+4a skip a stop over 21 points                              |   34%   3.0   66%    0%   27% |   23%   3.5   77%    0%   19% |   +1 /   -6 | 2/5 yrs | no
+4b skip a stop over 23 points                              |   34%   2.0   66%    0%   28% |   30%   3.0   70%    0%   21% |   +1 /   +1 | 2/5 yrs | no
+4c every flag must fit the room left                       |   21%   2.0    0%   79%    0% |   19%   3.0    0%   81%    0% |  -12 /  -10 | 0/5 yrs | no
+
+by start year, passed within 40 sessions: 2022 31 % · 2023 27 % · 2024 40 % · 2025 30 % · 2026 32 %  (BASE)
+
+VERDICT: PASS 1 of 8 — 1a small gap AND not expiry week (42 % of flag days) (bar: +5 points on MAIN and RECENT against BASE from $962 of room, ≥ BASE in 4 of 5 start years, day filters above random)

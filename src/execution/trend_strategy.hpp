@@ -360,6 +360,13 @@ struct TrendConfig {
     // session (none → not applied). "" = off. Several files: comma-separated (2026-11-09: the earnings file + config/skip_days/cpi.txt —
     // flags lose on CPI mornings, research/programs/book_combo_t234.py T4); a missing / unreadable file is logged and skipped.
     std::string wf_skip_news;
+    // wf_gap_max_file (2026-12-06, research/preregistered/2026-12-06_eval_from_962.md 1a — small-gap days AND not expiry week raise the
+    // evaluation's pass rate; the expiry-week half is a wf_skip_news file, config/skip_days/opex_week.txt): path of a file with one
+    // "YYYY-MM-DD,max_gap_pts" line per session (# comments; research/programs/gap_limit.py writes it before the open: the 250-session
+    // median of |gap| ÷ ATR14 × the day's ATR14, both known at the prior close). Flags are taken only when |09:30 open − prior RTH
+    // close| is BELOW that session's number. No line for the session, no prior session, or an unreadable file → no flags that session
+    // (fail closed, logged). "" = off.
+    std::string wf_gap_max_file;
     // wf_max_stop_pts (> 0, 2026-11-29, research/preregistered/2026-11-29_lucid_eval_size.md arm E): a flag whose stop is further than this
     // many points from the entry is NOT taken (at 2 NQ a 31-pt stop is more than the Lucid Pro $1,200 daily limit). The skipped flag still
     // uses one of the day's max_daily_trades, as in the test (the list it was run on counted it). 0 = off.
@@ -715,7 +722,7 @@ struct TrendConfig {
         c.wf_tfs = jstr(t, "wf_tfs", c.wf_tfs); c.wf_from = jint(t, "wf_from", c.wf_from); c.wf_to = jint(t, "wf_to", c.wf_to);
         c.wf_green_stop = jbool(t, "wf_green_stop", c.wf_green_stop); c.wf_risk_usd = jdbl(t, "wf_risk_usd", c.wf_risk_usd);
         c.wf_first_pb = jbool(t, "wf_first_pb", c.wf_first_pb);
-        c.wf_gap = jbool(t, "wf_gap", c.wf_gap);
+        c.wf_gap = jbool(t, "wf_gap", c.wf_gap); c.wf_gap_max_file = jstr(t, "wf_gap_max_file", c.wf_gap_max_file);
         c.wf_tgt_k = jdbl(t, "wf_tgt_k", c.wf_tgt_k);
         c.wf_sess_start = jint(t, "wf_sess_start", c.wf_sess_start); c.wf_sess_len = jint(t, "wf_sess_len", c.wf_sess_len);
         c.wf_trail_r = jdbl(t, "wf_trail_r", c.wf_trail_r);
@@ -1307,7 +1314,7 @@ private:
             const int tf = std::atoi(tc_.wf_tfs.substr(p, q - p).c_str()); if (tf >= 1 && tf <= 60) { WfChart c; c.tf = tf; wf_charts_.push_back(c); }
             p = q + 1;
         }
-        wf_so_ = 0; wf_hi_ = -1e18; wf_lo_ = 1e18; wf_pv_ = wf_vv_ = 0; wf_last_mm_ = -1; wf_day_pnl_ = 0; wf_green_ = false; wf_news_day_ = -1; wf_skips_ = 0;
+        wf_so_ = 0; wf_hi_ = -1e18; wf_lo_ = 1e18; wf_pv_ = wf_vv_ = 0; wf_last_mm_ = -1; wf_day_pnl_ = 0; wf_green_ = false; wf_news_day_ = -1; wf_gapmax_day_ = -1; wf_skips_ = 0;
     }
     // ET calendar day number (days since 1970-01-01 of the ET wall-clock date)
     static int64_t et_day(int64_t us) {
@@ -1352,6 +1359,24 @@ private:
         return it != wf_news_.end() && *it < to_min;
     }
     public: size_t wf_news_count() const { return wf_news_.size(); } private:
+    // wf_gap_max_file → {ET day: max gap in points}. Re-read only when the file's mtime (or readability) changed.
+    void wf_load_gapmax() {
+        struct stat st{}; const time_t sig = ::stat(tc_.wf_gap_max_file.c_str(), &st) == 0 ? st.st_mtime : (time_t)-1;
+        if (wf_gapmax_loaded_ && sig == wf_gapmax_sig_) return;
+        wf_gapmax_loaded_ = true; wf_gapmax_sig_ = sig; wf_gapmax_.clear();
+        std::FILE* f = std::fopen(tc_.wf_gap_max_file.c_str(), "r");
+        if (!f) { LOG("[TREND %s] wf_gap_max_file %s NOT readable — no flags until it is", tc_.mode.c_str(), tc_.wf_gap_max_file.c_str()); return; }
+        char line[256]; size_t bad = 0;
+        while (std::fgets(line, sizeof line, f)) {
+            if (line[0] == '#' || line[0] == '\n' || line[0] == '\r') continue;
+            int y, mo, d; double pts;
+            if (std::sscanf(line, "%d-%d-%d,%lf", &y, &mo, &d, &pts) != 4 || mo < 1 || mo > 12 || d < 1 || d > 31 || !(pts > 0.0)) { ++bad; continue; }
+            struct tm t{}; t.tm_year = y - 1900; t.tm_mon = mo - 1; t.tm_mday = d;
+            wf_gapmax_[(int64_t)(timegm(&t) / 86400)] = pts;
+        }
+        std::fclose(f);
+        LOG("[TREND %s] wf_gap_max_file %s: %zu sessions (%zu unreadable lines skipped)", tc_.mode.c_str(), tc_.wf_gap_max_file.c_str(), wf_gapmax_.size(), bad);
+    }
     // a completed 1-minute bar of the NY session (09:30-15:59): build every chart, then look for a wick candle on each chart that closed
     void wf_on_m1(const Bar& b) {
         const int s0 = tc_.wf_sess_start / 100 * 60 + tc_.wf_sess_start % 100;   // the flag session's first minute (default 09:30)
@@ -1375,6 +1400,19 @@ private:
             if (wf_news_day_ == 1) LOG("[TREND wick_flag] release since the prior close (wf_skip_news) — no flags this session");
         }
         if (wf_news_day_ == 1) ctx = false;
+        if (wf_gapmax_day_ < 0 && !tc_.wf_gap_max_file.empty()) {         // once per session: is the opening gap under the session's limit?
+            wf_load_gapmax();
+            const auto it = wf_gapmax_.find(et_day(b.ts));
+            if (!have_prev_ || it == wf_gapmax_.end()) {
+                wf_gapmax_day_ = 1;
+                LOG("[TREND wick_flag] wf_gap_max_file: %s — no flags this session", have_prev_ ? "no limit for this session in the file" : "no prior session");
+            } else {
+                const double g = std::fabs(wf_so_ - prev_close_);
+                wf_gapmax_day_ = g < it->second ? 0 : 1;
+                LOG("[TREND wick_flag] opening gap %.2f pts vs the session's limit %.2f (wf_gap_max_file) — %s", g, it->second, wf_gapmax_day_ ? "no flags this session" : "flags allowed");
+            }
+        }
+        if (wf_gapmax_day_ == 1) ctx = false;
         wf_cur_.straight = wf_hi_ > wf_lo_ ? std::fabs(b.c - wf_so_) / (wf_hi_ - wf_lo_) : 0.0; wf_cur_.vwap_dist = D * (b.c - vw); wf_cur_.mm = mm;
         for (WfChart& c : wf_charts_) {
             if (mm % c.tf == 0 || c.b.empty()) c.b.push_back({b.o, b.h, b.l, b.c});
@@ -3852,6 +3890,7 @@ private:
     int gr_tr_dir_ = 0; double gr_tr_ent_ = 0, gr_tr_R_ = 0, gr_tr_best_ = 0, gr_tr_stop_ = 0; bool gr_tr_armed_ = false;   // gr_trail_r state
     int wf_tr_dir_ = 0; double wf_tr_ent_ = 0, wf_tr_R_ = 0, wf_tr_best_ = 0, wf_tr_stop_ = 0;   // wf_trail_r state of the open position
     double wf_pass_pnl_ = 0.0; int wf_skips_ = 0;   // closed profit of the evaluation (never reset by a session) · flags skipped today for a wide stop
+    std::map<int64_t, double> wf_gapmax_; int wf_gapmax_day_ = -1; time_t wf_gapmax_sig_ = 0; bool wf_gapmax_loaded_ = false;   // wf_gap_max_file
     std::vector<int64_t> wf_news_; int wf_news_day_ = -1; std::vector<time_t> wf_news_sig_; bool wf_news_loaded_ = false; int64_t rth_last_day_ = 0, prev_day_ = 0;   // wf_skip_news
     bool ft_follow_ = false, ft_armed_ = false, ft_lh_ = false;  // following a registered flag (busy) / a TAKE flag waiting for its entry
     double ft_H_ = 0, ft_M_ = 0, ft_flo_ = 0, ft_hbl_ = 0, ft_p2h_ = 0, ft_b2h_ = 0; int ft_nb_ = 0, ft_nb2_ = 0; bool ft_p2_ok_ = false, ft_arm2_ = true;

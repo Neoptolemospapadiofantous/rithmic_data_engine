@@ -2799,6 +2799,33 @@ int main() {
             std::remove(path.c_str()); std::remove(path2.c_str());
             return n;
         };
+        // wf_gap_max_file (2026-12-06_eval_from_962.md 1a): flags only when |09:30 open − prior RTH close| is under the session's
+        // limit. Same session as news_run: prior close 95, open 100 → gap 5 points, session 2025-04-30.
+        auto gapmax_run = [&](const char* line) {
+            const std::string path = "/tmp/test_wf_gap_max_" + std::to_string((long)getpid()) + ".txt";
+            if (line) { std::FILE* f = std::fopen(path.c_str(), "w"); std::fprintf(f, "# date,max gap pts\n%s\n", line); std::fclose(f); }
+            else std::remove(path.c_str());
+            TrendConfig tc; tc.mode = "wick_flag"; tc.wf_tfs = "1"; tc.win_start = 930; tc.win_end = 1555; tc.session = "rth"; tc.wf_gap = true;
+            tc.wf_gap_max_file = path;
+            OrbConfig rc = risk_cfg(); rc.max_daily_trades = 5;
+            TrendStrategy s(tc, rc); int n = 0;
+            s.set_signal_callback([&](OrbSignal g, double, const std::string&) { if (g == OrbSignal::BUY || g == OrbSignal::SELL) ++n; });
+            const int64_t day = 86400LL * 1'000'000LL;
+            s.on_tick(OrbTick{at(9, 30) - day, 95.0, 1, true}); close_rth(s, 95.0, -day);
+            s.reset_session();
+            for (int i = 0; i < 15; ++i) { const double o = 100 + i * 0.5; az_bar(s, 9, 30 + i, o, o + 0.75, o - 0.25, o + 0.5, 80, 0.5); }
+            for (int j = 0; j < 5; ++j) { const double o = 107.5 + 4 * j; az_bar(s, 9, 45 + j, o, o + 4.25, o - 0.25, o + 4, 80, 0.5); }
+            az_bar(s, 9, 50, 127.5, 127.5, 123, 124, 80, 0.5); az_bar(s, 9, 51, 124, 125, 120, 124.5, 80, 0.5);
+            s.on_tick(OrbTick{at(9, 52, 5), 125.5, 1, true});
+            std::remove(path.c_str());
+            return n;
+        };
+        CHECK(gapmax_run("2025-04-30,6.0") == 1, "wick_flag: wf_gap_max_file — a 5-point gap under a 6-point limit takes the flag");
+        CHECK(gapmax_run("2025-04-30,5.0") == 0, "wick_flag: wf_gap_max_file — a gap equal to the limit is not under it: no flags");
+        CHECK(gapmax_run("2025-04-30,4.0") == 0, "wick_flag: wf_gap_max_file — a gap over the limit stands the session aside");
+        CHECK(gapmax_run("2025-04-29,50.0") == 0, "wick_flag: wf_gap_max_file — no line for this session: no flags (fail closed)");
+        CHECK(gapmax_run(nullptr) == 0, "wick_flag: wf_gap_max_file — an unreadable file: no flags (fail closed)");
+        CHECK(gapmax_run("2025-04-29,1.0\n2025-04-30,6.0\ngarbage") == 1, "wick_flag: wf_gap_max_file — the session's own line is used, bad lines are skipped");
         CHECK(news_run("2025-04-29 16:05,AAPL,after_close") == 0, "wick_flag: wf_skip_news — a release after the prior close stands the session aside");
         CHECK(news_run("2025-04-30 07:00,X,before_open") == 0, "wick_flag: wf_skip_news — a release before this session's 09:30 stands it aside");
         CHECK(news_run("2025-04-29 16:00,X") == 0, "wick_flag: wf_skip_news — 16:00 sharp counts as after the close");

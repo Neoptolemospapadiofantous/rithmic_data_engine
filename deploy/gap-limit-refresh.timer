@@ -1,0 +1,10 @@
+[Unit]
+Description=Weekdays 17:15 and 08:15 ET: opening-gap limit for the next session
+
+[Timer]
+OnCalendar=Mon..Fri 17:15 America/New_York
+OnCalendar=Mon..Fri 08:15 America/New_York
+Persistent=true
+
+[Install]
+WantedBy=timers.target
