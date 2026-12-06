@@ -1,0 +1,15 @@
+# Marx (2026): opening-candle direction and opening volume — research/preregistered/2026-12-06_marx_open_volume.md
+
+## Part A — the opening-range rule on NQ (futures volume; net R = net points ÷ the 5-minute range)
+  2011-14: RV4 ≥ 1, candle side: n 418, -0.038 R, t -0.38, 27 % winners | RV4 < 1: n 479, -0.172 R, t -1.98 | RV4 ≥ 1 on the gap side: n 354, -0.027 R, t -0.23
+  2015-19: RV4 ≥ 1, candle side: n 519, +0.071 R, t +0.79, 30 % winners | RV4 < 1: n 579, +0.050 R, t +0.54 | RV4 ≥ 1 on the gap side: n 449, +0.095 R, t +0.97
+  2020-26: RV4 ≥ 1, candle side: n 861, +0.153 R, t +2.34, 33 % winners | RV4 < 1: n 726, +0.028 R, t +0.36 | RV4 ≥ 1 on the gap side: n 705, +0.079 R, t +1.13
+  → Part A FAIL
+
+## Part B — his day selection on our flags (0 of 3199 flags were entered before 09:35 and are left out of every row)
+  every day: 2011-16 35 % · 2017-21 48 % · 2021-26 41 %
+  B1 opening volume ≥ its 14-session mean — trades 47 % of flag days: 2011-16 52 % (+17; random 95th pct 56 %) · 2017-21 52 % (+4; random 95th pct 62 %) · 2021-26 38 % (-3; random 95th pct 49 %) | net R per flag +0.304 against +0.262 | no
+  B2 opening candle with the gap — trades 56 % of flag days: 2011-16 34 % (-2; random 95th pct 57 %) · 2017-21 54 % (+7; random 95th pct 60 %) · 2021-26 41 % (+0; random 95th pct 47 %) | net R per flag +0.299 against +0.259 | no
+  B3 both — trades 28 % of flag days: 2011-16 40 % (+5; random 95th pct 68 %) · 2017-21 46 % (-1; random 95th pct 66 %) · 2021-26 42 % (+0; random 95th pct 52 %) | net R per flag +0.288 against +0.280 | no
+
+VERDICT: FAIL 0 of 4 — Marx (2026) opening-candle direction and opening volume: his rule on NQ, and his day selection on our flags

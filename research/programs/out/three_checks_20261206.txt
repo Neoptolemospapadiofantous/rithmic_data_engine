@@ -1,0 +1,20 @@
+# Three checks on decisions already made — research/preregistered/2026-12-06_three_checks.md
+
+## Check 1 — the Fed-day skip through the pass-rate model
+  2011-16: every day 35.0 % | Fed days skipped 37.2 % (+2.1) | better than 76 % of random skips | Fed-day flags: 18, $-1,570, 6 % winners
+  2017-21: every day 47.6 % | Fed days skipped 48.0 % (+0.5) | better than 65 % of random skips | Fed-day flags: 22, $-2,610, 9 % winners
+  2021-26: every day 41.3 % | Fed days skipped 42.5 % (+1.3) | better than 95 % of random skips | Fed-day flags: 29, $-9,160, 3 % winners
+  → SUPPORTED
+
+## Check 2 — last entry at 11:00, from $962 of room (passed within 40 sessions / dead on the first losing day; older starts · recent starts)
+  flags entered at or after 11:00: 377 of 3199 · cut list: 945 flags · path found 100.0 % · same exit 100.0 % · mean difference 0.00 pt
+  with the day filter (live): to 11:30 43 % / 32 % · 34 % / 56 % | to 11:00 47 % / 29 % · 36 % / 54 %
+  every day: to 11:30 33 % / 36 % · 29 % / 56 % | to 11:00 34 % / 34 % · 28 % / 55 %
+  → WORTH DOING
+
+## Check 3 — the funded book inside the day (every trade of the day at its worst point at once)
+  flags 1 MNQ + hold 1 MNQ (the chosen book): 2372 accounts · touched the level inside a day 0.0 % · lost at a close 0.0 % · closest the balance came to the level $50 · worst single-day bound $408
+  hold 2 MNQ alone: 470 accounts · touched the level inside a day 0.9 % · lost at a close 0.0 % · closest the balance came to the level $-154 · worst single-day bound $665
+  flags 1 MNQ alone: 2122 accounts · touched the level inside a day 0.0 % · lost at a close 0.0 % · closest the balance came to the level $526 · worst single-day bound $222
+  hold 1 MNQ alone: 470 accounts · touched the level inside a day 0.0 % · lost at a close 0.0 % · closest the balance came to the level $923 · worst single-day bound $333
+  → SAFE under the bound
