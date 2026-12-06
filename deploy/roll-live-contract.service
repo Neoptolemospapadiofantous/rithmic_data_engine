@@ -4,4 +4,4 @@ Description=Move the live evaluation bot to the next quarterly contract once the
 [Service]
 Type=oneshot
 WorkingDirectory=%h/Desktop/rithmic_engine
-ExecStart=/usr/bin/bash %h/Desktop/rithmic_engine/scripts/roll_live_contract.sh lucidpro_eval_flags MNQH7
+ExecStart=/usr/bin/bash %h/Desktop/rithmic_engine/scripts/roll_live_contract.sh lucidpro_eval_flags NQH7

@@ -1,0 +1,20 @@
+# The 2-minute chart against the 1-minute chart on older years — research/preregistered/2026-12-06_two_minute_oos.md
+
+1-minute list 3199 flags (3156 with a stop ≤ 40 pts) · 2-minute list 2268 flags (2202) · one evaluation started on every session
+
+## 2011-08 → 2016-12
+  pass rate: 1-minute 35 % (median 35 sessions) | 2-minute 43 % (median 98) | difference +9 points | meets the bar
+  with the day filter: 1-minute 55 % | 2-minute 55 % (+0)
+  per flag: 1-minute -0.020 R, 14 % winners, n 978, $8,790 | 2-minute +0.036 R, 17 % winners, n 696, $9,890
+
+## 2017-01 → 2021-10
+  pass rate: 1-minute 48 % (median 10 sessions) | 2-minute 43 % (median 9) | difference -5 points | does NOT meet the bar
+  with the day filter: 1-minute 49 % | 2-minute 49 % (-0)
+  per flag: 1-minute +0.464 R, 15 % winners, n 962, $134,210 | 2-minute +0.397 R, 17 % winners, n 659, $101,920
+
+## 2021-11 → 2026-09 (the years it looked good on, for reference)
+  pass rate: 1-minute 41 % (median 3 sessions) | 2-minute 39 % (median 4) | difference -2 points | does NOT meet the bar
+  with the day filter: 1-minute 52 % | 2-minute 40 % (-12)
+  per flag: 1-minute +0.370 R, 13 % winners, n 973, $238,520 | 2-minute +0.245 R, 16 % winners, n 670, $146,500
+
+VERDICT: NOT CONFIRMED — the 2-minute chart against the 1-minute chart on 2011-08 → 2021-10

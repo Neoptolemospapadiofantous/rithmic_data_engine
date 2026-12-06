@@ -1,0 +1,14 @@
+# A regression score for the day — research/preregistered/2026-12-06_day_score_model.md
+
+1174 flag days scored out of sample 2016-26; the model trades 49 % of them (the two-rule filter trades 41 %).
+
+## 2016-18: every day 49 % | model days 98 % (+49) | two-rule filter 57 % (+8) | random day sets 95th pct 92 % | meets the bar
+   net R per flag: model days +1.545 (n 66) | skipped days +0.370 (n 524)
+## 2019-21: every day 39 % | model days 46 % (+7) | two-rule filter 40 % (+1) | random day sets 95th pct 54 % | does NOT meet the bar
+   net R per flag: model days +0.400 (n 266) | skipped days +0.288 (n 306)
+## 2021-26: every day 41 % | model days 43 % (+2) | two-rule filter 52 % (+11) | random day sets 95th pct 48 % | does NOT meet the bar
+   net R per flag: model days +0.595 (n 524) | skipped days +0.108 (n 449)
+
+Weights in the last fit (standardised, largest first): mon -0.506 · wed -0.505 · thu -0.473 · tue -0.395 · gap_up +0.346 · gapx +0.313 · opex -0.311 · trend_g -0.306 · on -0.295 · yeff +0.110 · yrng +0.092 · rel +0.087 · ypos_g -0.048 · vix +0.047
+
+VERDICT: FAIL — a walk-forward regression score for the flag day

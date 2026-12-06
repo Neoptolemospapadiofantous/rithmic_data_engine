@@ -1,0 +1,20 @@
+TWO MORE TESTS, 2026-12-06 (Tradeify Growth 50K rules; NY flags with the pass exit; each flag replayed on 1-minute bars)
+live list: 1055 flags · path found 100.0 % · same exit 100.0 % · mean difference 0.00 pt
+LIVE: MAIN 52.3 % (median 3 sessions, 998 starts) · RECENT 47.6 % (median 3, 231 starts) — last night 52 % / 48 %
+
+day filter (small gap AND not expiry week): 501 of 1293 sessions since 2021-11
+
+TEST A — the evaluation with the day filter: 1-minute against 2-minute flags
+2-minute list: 752 flags · path found 100.0 % · same exit 100.0 % · mean difference 0.01 pt
+1 + 2-minute list: 1138 flags · path found 100.0 % · same exit 100.0 % · mean difference 0.00 pt
+BASE 1-minute flags, filter days             | MAIN  68% median 8 | RECENT  61% median 7
+A1 2-minute flags, filter days               | MAIN  71% median 10 | RECENT  90% median 10 | vs BASE +3 / +29 | 3/5 yrs | no
+A2 1 + 2-minute flags, filter days           | MAIN  65% median 8 | RECENT  61% median 7 | vs BASE -3 / +0 | 3/5 yrs | no
+for reference, no filter: 1-minute 52% / 48% · 2-minute 56% / 66%
+
+TEST B — the funded book (flags 1 MNQ + 10:00 hold 1 MNQ): flags on every day against flags on filter days only
+2021-11 → 2024-04: every day $3,863/yr, worst drawdown $936, worst day $-252, 517 flags | filter days $3,312/yr, worst drawdown $778, worst day $-214, 220 flags
+2024-05 → 2026-12: every day $7,206/yr, worst drawdown $1,796, worst day $-383, 524 flags | filter days $4,532/yr, worst drawdown $1,069, worst day $-355, 209 flags
+B: no
+
+VERDICT: FAIL 0 of 3 — 2-minute chart with the day filter; day filter on the funded flags

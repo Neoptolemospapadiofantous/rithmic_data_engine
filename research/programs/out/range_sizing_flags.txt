@@ -1,0 +1,18 @@
+# Flags sized by a forecast of the day's range — research/preregistered/2026-12-06_range_sizing_flags.md
+
+Forecast, out of sample 2014-26 (3247 sessions): correlation of forecast and real range +0.88 (log), against yesterday's range alone +0.81.
+Real range ÷ ATR14 by forecast fifth (low → high REL): 0.99 · 1.02 · 1.02 · 1.02 · 1.13
+
+variant                                | 2014-17 pass, median days | 2018-21 pass, median days | 2021-26 pass, median days | vs BASE | rule
+BASE $40 a point, limit 40 pts         |    47%     14 |    42%      3 |    41%      2 |
+V1 smaller on big days ($40 ÷ REL)     |    45%     19 |    49%      9 |    40%      2 | -2 / +7 / -0 | no
+V2 skip the top third of forecasts     |    29%     23 |    17%      6 |    57%      3 | -18 / -26 / +16 | no
+V3 bigger on big days ($40 × REL)      |    44%     11 |    42%      2 |    38%      2 | -3 / -1 / -3 | no
+V4 stop limit 40 × REL points          |    47%     14 |    42%      3 |    41%      2 | +0 / +0 / +0 | no
+
+Printed, not judged — net R per flag (stop ≤ 40 pts) by forecast third of the day (low / middle / high REL):
+  2014-17: +0.199 R, 16 % win, avg stop 2.3 pts (n 243) / +0.339 R, 15 % win, avg stop 2.7 pts (n 242) / +0.283 R, 15 % win, avg stop 3.6 pts (n 242)
+  2018-21: +0.176 R, 13 % win, avg stop 5.5 pts (n 260) / +0.535 R, 17 % win, avg stop 7.4 pts (n 258) / +0.567 R, 14 % win, avg stop 10.4 pts (n 260)
+  2021-26: +0.302 R, 13 % win, avg stop 10.6 pts (n 325) / +0.449 R, 14 % win, avg stop 14.8 pts (n 325) / +0.360 R, 13 % win, avg stop 20.5 pts (n 323)
+
+VERDICT: FAIL 0 of 4 — flags sized or skipped by a walk-forward range forecast, Lucid Pro 50K evaluation

@@ -1,0 +1,28 @@
+# A big candle against the trade before a flag entry — research/preregistered/2026-12-06_flag_counter_candle.md
+
+3199 flags. All: 2010-19 +0.175 R (n 1775), 2020-26 +0.408 R (n 1424).
+Largest counter candle of the five bars: median 0.53 × the average bar, 0.67 × the stop distance.
+
+## counter candle ≥ 2 × the average bar — FAIL [nnYY]
+  2010-19: BIG -1.169 R (n 4)  rest +0.178 R  gap -1.347, p 0.000  | skip would drop -4.7 R  | control (big WITH-trade candle): -0.456 R (n 27) vs +0.185, gap -0.641
+  2020-26: BIG +nan R (n 0)  rest +nan R  gap +nan, p nan  | skip would drop +0.0 R  | control (big WITH-trade candle): +0.384 R (n 7) vs +0.408, gap -0.025
+  pooled gap -1.450 R (p 0.000); control pooled gap -0.568 R
+
+## counter candle ≥ 3 × the average bar — FAIL [nnYY]
+  2010-19: BIG +nan R (n 1)  rest +nan R  gap +nan, p nan  | skip would drop +0.0 R  | control (big WITH-trade candle): +0.158 R (n 8) vs +0.175, gap -0.017
+  2020-26: BIG +nan R (n 0)  rest +nan R  gap +nan, p nan  | skip would drop +0.0 R  | control (big WITH-trade candle): -1.024 R (n 3) vs +0.411, gap -1.435
+  pooled gap +nan R (p nan); control pooled gap -0.445 R
+
+## counter candle ≥ 0.75 × the stop — FAIL [Ynnn]
+  2010-19: BIG +0.386 R (n 713)  rest +0.034 R  gap +0.353, p 0.957  | skip would drop +275.4 R  | control (big WITH-trade candle): +0.231 R (n 820) vs +0.127, gap +0.104
+  2020-26: BIG +0.267 R (n 689)  rest +0.541 R  gap -0.274, p 0.110  | skip would drop +184.0 R  | control (big WITH-trade candle): +0.364 R (n 675) vs +0.448, gap -0.085
+  pooled gap +0.087 R (p 0.720); control pooled gap +0.023 R
+
+## counter candle ≥ 1.0 × the stop — FAIL [Ynnn]
+  2010-19: BIG +0.460 R (n 412)  rest +0.089 R  gap +0.371, p 0.918  | skip would drop +189.6 R  | control (big WITH-trade candle): +0.299 R (n 576) vs +0.116, gap +0.183
+  2020-26: BIG +0.346 R (n 415)  rest +0.434 R  gap -0.088, p 0.364  | skip would drop +143.6 R  | control (big WITH-trade candle): +0.339 R (n 451) vs +0.441, gap -0.102
+  pooled gap +0.167 R (p 0.820); control pooled gap +0.055 R
+
+The founder's chart (short flags entered between 27,100 and 27,199):
+
+VERDICT: FAIL 0 of 4 — a big candle against the trade in the five bars before a flag entry

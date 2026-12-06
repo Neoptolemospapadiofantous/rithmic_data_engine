@@ -12,7 +12,7 @@ dow=$(TZ=America/New_York date +%u)
 if [[ $rc -ne 0 ]] || { (( dow <= 5 )) && ! grep -q "^$today," data/regime/gap_limit.csv 2>/dev/null; }; then
   if (( dow <= 5 )); then
     echo "$(date -Is) NO gap limit for $today (rc=$rc)" >&2
-    command -v grid-notify >/dev/null && grid-notify "nq_executor lucidpro_eval_filt: no gap limit for $today in data/regime/gap_limit.csv — a bot with the day filter takes no flags today" >/dev/null 2>&1
+    command -v grid-notify >/dev/null && grid-notify "nq_executor lucidpro_eval_flags: no gap limit for $today in data/regime/gap_limit.csv — the LIVE bot and the dry copy take no flags today (run scripts/gap_limit_refresh.sh)" >/dev/null 2>&1
   fi
   exit 1
 fi

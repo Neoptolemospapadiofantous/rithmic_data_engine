@@ -54,7 +54,7 @@
   "wf_risk_usd": 0.0,
   "wf_gap": true,
   "_comment_gap": "2026-11-04 forward arm D (research/preregistered/2026-11-04_wick_flag_forward.md amendment 2): arm B (risk $130 per flag, 1-10 MNQ) + wf_gap — flags only on the side of the morning gap (2026-11-04_flag_confluence_context.md). Dry run.",
-  "wf_skip_news": "research/programs/inputs_earnings/megacap_earnings_edgar.txt,config/skip_days/cpi.txt,config/skip_days/opex_week.txt",
+  "wf_skip_news": "research/programs/inputs_earnings/megacap_earnings_edgar.txt,config/skip_days/cpi.txt,config/skip_days/opex_week.txt,config/skip_days/fomc.txt",
   "wf_tgt_k": 2.0,
   "wf_straight": 0.0,
   "wf_pole_x": 3.0,

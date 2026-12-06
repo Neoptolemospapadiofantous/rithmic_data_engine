@@ -1,0 +1,21 @@
+# The day filter on years it was not chosen on — research/preregistered/2026-12-06_day_filter_oos.md
+
+## 2011-08 → 2016-12 — 662 starts
+  every day 35 % (median 18 flag days) | filter 53 % (median 26) | gain +18 points | random day sets: mean 37 %, 95th pct 59 % | does NOT meet the bar
+  small gap only: 37 % (+2)
+  not expiry week only: 37 % (+2)
+  net R per flag: filter days +0.125 (n 409) | other days -0.124 (n 569)
+
+## 2017-01 → 2021-10 — 637 starts
+  every day 48 % (median 5 flag days) | filter 49 % (median 5) | gain +1 points | random day sets: mean 51 %, 95th pct 64 % | does NOT meet the bar
+  small gap only: 52 % (+5)
+  not expiry week only: 49 % (+1)
+  net R per flag: filter days +0.561 (n 396) | other days +0.396 (n 566)
+
+## 2021-11 → 2026-09 (the years it was chosen on, for reference) — 635 starts
+  every day 41 % (median 2 flag days) | filter 52 % (median 2) | gain +11 points | random day sets: mean 42 %, 95th pct 50 % | meets the bar
+  small gap only: 49 % (+8)
+  not expiry week only: 47 % (+6)
+  net R per flag: filter days +0.603 (n 405) | other days +0.204 (n 568)
+
+VERDICT: NOT CONFIRMED — the day filter on 2011-08 → 2021-10, the years it was not chosen on
