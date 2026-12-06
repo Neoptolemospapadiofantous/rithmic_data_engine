@@ -1,0 +1,169 @@
+# Titans Of Tomorrow — 'This Kid Printed $2M In Payouts Trading 30 Times/Day, Here's How.' (YouTube -lxNWJGWtbg, uploaded 2026-09-18, 9:14)
+# Transcript by local whisper small.en from the audio, 2026-11-27 (YouTube captions were rate-limited). Machine transcript: 'proffirms' = prop firms.
+
+[0:00] When you wake up and you're on the session open and you're about to place 20-30 trades
+[0:04] for the day, how do you set up your day?
+[0:06] How do you begin?
+[0:07] I'll start at 8.30am Eastern just because there's usually news there.
+[0:11] I'll just get my first trade in just a continuation of the news because I'm betting that news
+[0:15] most of the time is going to be priced in pretty fairly so that when news comes out
+[0:18] there's a huge candle.
+[0:19] I'll just trade a continuation of that candle for my first trade of the day and then after
+[0:23] that I'll take usually like three or four trades trying to revert that move.
+[0:28] So if news came out it was very very bullish then I would trade multiple times, probably
+[0:32] three or four evaluations, trying to short back to the pre-news price because I believe
+[0:38] on average the news was forecasted and priced incorrectly so the increased volatility solely
+[0:43] from the fact the news actually was released should not impact the fair price of the futures.
+[0:49] You mentioned to me off camera that quads or people in your field don't really believe
+[0:54] in chart patterns.
+[0:56] So I want to extend that out in terms of what is the correct lens from your perspective
+[1:01] to look at price?
+[1:02] What is the best way to visualize and understand what price is?
+[1:05] Honestly I think it's just use news because we're trading futures, I mean personally I'm
+[1:09] trading futures of NASDAQ so I look at the index and index made up of stocks and usually
+[1:14] the things that are going to change fair price of stocks is news basically like forecasting
+[1:19] what's going to happen in the future because of a news release so I try to use a lot of
+[1:22] macroeconomic factors like that into a very very small intraday in order to gain a small
+[1:28] bias and then a small bias is like extremely profitable on proffirms if you have good risk
+[1:33] management.
+[1:34] Is it only mean you trade, sorry does it mean you only trade news days?
+[1:38] I trade every day as well just because I have the same theory as news as I do with session
+[1:41] opens.
+[1:42] Whenever the session opens obviously increase in volatility, sometimes or most of the time
+[1:46] at least in my opinion it creates an unfair move so just because volume came into the
+[1:49] market and it moved a specific direction that shouldn't change the fair underlying
+[1:53] price of the stocks that I'm technically trading when I'm doing NASDAQ futures.
+[1:56] When you say fair value of price it's a relative term so fair relative to what and over what
+[2:03] duration so you're looking at fair price as an absolute criteria on a day by day basis
+[2:07] and then you're using that as a overextended or overbought oversold on a daily basis or
+[2:12] would you do this on hourly per session what is the reference point?
+[2:16] I do it every day first fair price that I will assume is just $9.29 Eastern before the
+[2:20] market opens and then from there if there's consolidation and then more breakouts I'll
+[2:24] just treat the most recent consolidation as a fair price.
+[2:28] So you establish the fair price as so and then as we break out you look for one buy
+[2:32] opportunity when you see that move is exhausted or depleted then you look for the sell back
+[2:37] to the fair price and vice versa if it goes the other way.
+[2:41] So I'm still trying to figure out how would you squeeze 20-30 trades into a single day
+[2:46] period.
+[2:47] Yeah so 8.30 a.m. gives me the continuation of news and then usually three reversions
+[2:51] or so on that New York a.m. one continuation three or four reversions and then from there
+[2:56] I'll take a longer trade usually going into lunch hour like 11 a.m. I'll enter one final
+[3:01] trade and it's a much longer trade just because I'm trying to play it out from 11 all the
+[3:04] way until two at 2 p.m. New York p.m. session opens I'll start again one continuation three
+[3:09] to four reversions six p.m. session same thing one continuation three to four reversions
+[3:14] and then again one more time Asian session at 8 p.m.
+[3:16] Oh you're trading all the whole day.
+[3:19] Yeah.
+[3:20] Okay so this means I'm guessing the most important thing for you is not high time frame is not
+[3:24] trend is not points of interest.
+[3:26] What is most important is reaction of M1 related to markers in time throughout the day.
+[3:31] Yeah.
+[3:32] So would you believe there is a road map or a daily cycle that is something repeating
+[3:36] and predictable.
+[3:37] Not from session to session.
+[3:38] Okay.
+[3:39] But within a session I do believe there are unfair moves and if you are able to revert
+[3:43] those unfair moves then you have a positive expectancy on a live account.
+[3:46] So one common thing that I see online regarding session mechanics would be you have a buildup
+[3:53] of sorts you have or accumulation you have a manipulation that you have expansion and
+[3:57] vice versa for Maris.
+[3:58] Is that kind of the foundations we're speaking about.
+[4:01] I'm personally not too well knowing of the online lingo but I'm just not too familiar
+[4:10] with it in general.
+[4:11] I don't know what those terms mean but I guess that's a better question for you actually.
+[4:16] Do you think my strategy is like very similar to those things that you've seen online.
+[4:19] I'm trying to understand exactly how one of the one of the mechanics of this session because
+[4:23] you're breaking into phases.
+[4:25] So I guess each phase has a purpose and an objective and you've got to be you've got
+[4:30] to be knowing of when is the phase started.
+[4:33] Here's a signal for it.
+[4:34] Right.
+[4:35] This is the phase happening.
+[4:36] Here's the signal and this is phase one completed.
+[4:38] Here's the signal.
+[4:39] Right.
+[4:40] One of these signals is it just markers in time or is it certain things you see in price.
+[4:44] Yeah.
+[4:45] Basically say how do you identify and coordinate phases throughout the session.
+[4:48] Yeah.
+[4:49] So I kind of split it up into two phases.
+[4:50] Obviously the first is the opening continuation right at nine thirty.
+[4:53] So like the minute any session opens I'm ready to take a continuation.
+[4:57] So the priority on the open of this phase one is time.
+[5:00] Time is the trigger.
+[5:01] Yep.
+[5:02] Okay.
+[5:03] Yeah.
+[5:04] So session opens the first one and then when volume starts dying out it will usually start
+[5:06] to consolidate.
+[5:07] From there there's obviously that pack of consolidation.
+[5:10] I will trade when it breaks structure back towards the opening price as the second phase.
+[5:15] Okay.
+[5:16] Consolidation being the typical we've got a range of a high and a low you see you see
+[5:19] almost a box or whatever and then you're waiting for the break indicating to you okay we're
+[5:22] starting to be in reverse.
+[5:23] Yep.
+[5:24] Does this need to happen at a window of time.
+[5:27] As long as it's before 11 a.m. I don't get it because you've got to see an extended move
+[5:31] and then before a certain time you've got to see a break in price.
+[5:35] Break and then I know what was your thoughts and patterns to see to see a signature of
+[5:39] price to say okay we're breaking down.
+[5:41] I don't believe in it too much.
+[5:42] I think most of it is artificial when market makers are balancing their inventory.
+[5:46] What does artificial mean is like institution institutionally like institutions placing
+[5:50] huge bulk orders like obviously create huge fake candles that should not be read as like
+[5:54] true price action.
+[5:57] Why would they exist.
+[6:00] Institutions usually looking to load up or exit positions in mass and that can create
+[6:04] unfair moves as well.
+[6:05] Okay and would they would they not be considered almost a digital footprint of an institutional
+[6:11] intent for example if I see a something that I can define as an institutional signature
+[6:15] and it shows me a bearish signal then this means okay I'm ready to be in reverse and
+[6:19] therefore because someone someone is offloaded or put on a large position here's the signature
+[6:25] and therefore if they if an institution has bought a large amount then price is likely
+[6:29] going to go up.
+[6:30] Can you use that as a signal to then act upon.
+[6:32] I personally have not investigated using institutional signals.
+[6:35] I think there's definitely some alpha behind it because institutions most of the time are
+[6:39] correct since they're making money but personally I have not explored it.
+[6:42] So what is your signal is just it's a break of structure.
+[6:45] Yeah.
+[6:46] I find it's very easy to simplify it into a very mechanical step by step either the
+[6:50] broke structure it didn't.
+[6:51] I try to take the discretion out of it just because I'm trying to take so many trades
+[6:55] it's easier if I follow a very step by step plan for every account.
+[6:58] Cool.
+[6:59] So well consolidation we're going to break a structure we're in the right time window
+[7:02] the broke break structures happen now I guess you would cover the high what's the execution
+[7:05] criteria.
+[7:07] As long as it closes below the structure that it broke I'm good with entering and then the
+[7:11] stop loss take profit or static so I don't I don't really believe too much in putting
+[7:15] stop loss above previous high take profit at a specific previous lower whatever if you
+[7:20] want a live account it's definitely something you should explore more but on proffirms it
+[7:23] is infinitely better to use static risk in terms of like exactly 1000 exactly 500.
+[7:29] Static risk makes total sense to me because you're playing into the maths of the proffal
+[7:32] model.
+[7:33] What does it make sense to me is a stop loss is there as an invalidation my idea it doesn't
+[7:37] make sense.
+[7:38] If I'm seeing consolidation and a break back to the mean okay now I have a thesis and that
+[7:42] thesis is probably no longer valid if price keeps shooting up so at some point I'm going
+[7:46] to say okay this idea is aborted but if you're putting a static stop loss based on the risk
+[7:50] reward you want that stop loss might be placed in an odd place where you could round it up
+[7:54] and say let's cover the high or yes way past the high I might as well cover the high.
+[7:59] Does that not leave you a little bit like okay why is the stop loss here?
+[8:02] I don't I don't read too much into that I think just because the proffer specific approach
+[8:07] with the static stop loss is like infinitely more powerful than adjusting it by a few hundred
+[8:11] dollars to be in a specific point and I guess be with the background you have you probably
+[8:16] modeled out putting stop losses at technical places where you would protect it and it didn't
+[8:20] work out favorable no no I found infinitely better to have a static stop loss how interesting
+[8:27] and with your teepee is the same thing you know having profit targets based on price
+[8:30] action it's just a static level exactly static I think it's it's better for proffirms just
+[8:35] because of how the rules have been structured so you have static risk per trade in a dollar
+[8:39] amount you have static stop loss you have stop static profit targets and only one of
+[8:44] them what about the breakeven protocol or trade management along the way I never go
+[8:49] break even which might be interesting to hear unless there is a new session opening like
+[8:54] if I'm in a trade at 6 p.m. and then Asian session opens I will go break even or if we
+[8:58] have news coming out then I will go break even but like 95% of my trades I'm not going
+[9:02] to go break even I find it better to just let it play out in the long run because I'd
+[9:07] rather be in the trade than not in the trade even if it's pretty much random from that
+[9:11] point if it's going back to my breakeven area

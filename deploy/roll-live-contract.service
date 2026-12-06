@@ -1,0 +1,7 @@
+[Unit]
+Description=Move the live evaluation bot to the next quarterly contract once the price feed has moved (scripts/roll_live_contract.sh)
+
+[Service]
+Type=oneshot
+WorkingDirectory=%h/Desktop/rithmic_engine
+ExecStart=/usr/bin/bash %h/Desktop/rithmic_engine/scripts/roll_live_contract.sh lucidpro_eval_flags MNQH7

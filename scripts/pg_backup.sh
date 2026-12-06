@@ -4,7 +4,7 @@
 # Until this existed the 03:00 bot/scripts/backup.sh covered the legacy SQLite bot.db, models,
 # configs and logs — NOT Postgres. Every live and paper trade and all recorded ticks lived on
 # the one root disk (93 % full). This writes a compressed custom-format dump
-# (pg_restore-able, table-selectable) to data/backups/pg/, keeps the newest KEEP, and — once a
+# (pg_restore-able, table-selectable) to the second drive (rithmic_backup/pg, see DEST below), keeps the newest KEEP, and — once a
 # week (Sunday) or with --offbox — copies the newest dump to the Oracle VM. The copy is
 # best-effort: an unreachable Oracle never fails the local dump.
 #
@@ -17,7 +17,22 @@
 set -uo pipefail
 REPO="$(cd "$(dirname "$0")/.." && pwd)"; cd "$REPO"
 set -a; . ./.env 2>/dev/null; set +a; export PGPASSWORD="${PG_PASSWORD:-}"
-DEST="${PG_BACKUP_DIR:-$REPO/data/backups/pg}"; KEEP="${PG_BACKUP_KEEP:-14}"
+# Since 2026-12-06 (founder: "point the backup at the second drive") the dump is written STRAIGHT to the second drive: the main
+# disk is ~99 % full, a ~13 GB dump filled it on 2026-12-04 and Postgres stopped for two days. Only when that drive is not mounted
+# does it fall back to the main disk, and then only with room for the dump (else it fails loudly rather than fill the disk).
+SECOND="${LOCAL_BACKUP_DIR:-/media/theone/381C48C51C48803C/rithmic_backup}"
+if [[ -n "${PG_BACKUP_DIR:-}" ]]; then DEST="$PG_BACKUP_DIR"; KEEP="${PG_BACKUP_KEEP:-14}"
+elif mountpoint -q "$(dirname "$SECOND")" && mkdir -p "$SECOND/pg" 2>/dev/null; then DEST="$SECOND/pg"; KEEP="${PG_BACKUP_KEEP:-7}"
+else
+  DEST="$REPO/data/backups/pg"; KEEP="${PG_BACKUP_KEEP:-1}"
+  free_gb=$(df -BG --output=avail "$REPO" | tail -1 | tr -dc 0-9)
+  echo "$(date -Is) second drive not mounted — falling back to $DEST (${free_gb} GB free)" >&2
+  if (( free_gb < ${PG_BACKUP_MIN_FREE_GB:-30} )); then
+    echo "$(date -Is) pg_backup SKIPPED: second drive not mounted and only ${free_gb} GB free on the main disk" >&2
+    command -v grid-notify >/dev/null && grid-notify "🔴 rithmic pg_backup SKIPPED on $(hostname): second drive not mounted, main disk has ${free_gb} GB free" >/dev/null 2>&1
+    exit 1
+  fi
+fi
 ORACLE="${PG_BACKUP_ORACLE:-opc@170.9.233.177}"; ORACLE_DIR="${PG_BACKUP_ORACLE_DIR:-~/backups/rithmic}"
 KEY="${PG_BACKUP_SSH_KEY:-$HOME/.ssh/id_ed25519}"
 OFFBOX=0; VERIFY=0

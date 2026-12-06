@@ -1,0 +1,25 @@
+THE EVALUATION FROM WHERE THE ACCOUNT STANDS — balance −$1,165.30, room $834.70, $4,165.30 to make (Tradeify Growth 50K rules; NY flags; 1-minute paths)
+live list: 1051 flags · path found 100.0 % · same exit 100.0 % · mean difference 0.00 pt
+check, fresh start, live rule: MAIN 52.3 % · RECENT 47.6 % — must be 52 % / 48 %
+
+variant                                              | MAIN pass, median sessions, dead on 1st losing day | RECENT | vs BASE | years ≥ BASE | rule
+BASE: 20 MNQ, limit 30 (this morning's rule)         |   28%   2.0   42% |   28%   2.0   51% | 
+A 20 MNQ, limit 40 (live since 09:57 ET)             |   26%   2.0   44% |   27%   2.0   60% |   -2 /   -1 | 2/5 yrs | no
+A 20 MNQ, limit 50                                   |   27%   2.0   44% |   27%   2.0   61% |   -1 /   -1 | 2/5 yrs | no
+A 20 MNQ, no limit                                   |   27%   2.0   44% |   24%   2.0   65% |   -1 /   -4 | 2/5 yrs | no
+B 10 MNQ, limit 30                                   |   29%   7.0    5% |   26%   4.0   14% |   +1 /   -3 | 3/5 yrs | no
+B 10 MNQ, limit 40                                   |   27%   6.0    7% |   27%   3.0   26% |   -2 /   -1 | 2/5 yrs | no
+B 10 MNQ, no limit                                   |   25%   6.0    9% |   21%   2.0   41% |   -3 /   -7 | 1/5 yrs | no
+C size to the room, limit 30                         |  100%   2.0    0% |  100%   2.0    0% |  +72 /  +72 | 5/5 yrs | RECOMMENDED
+C size to the room, limit 40                         |  100%   2.0    0% |  100%   2.0    0% |  +72 /  +72 | 5/5 yrs | RECOMMENDED
+C size to the room, no limit                         |  100%   2.0    0% |  100%   2.0    0% |  +72 /  +72 | 5/5 yrs | RECOMMENDED
+D limit 40, trail 1 R from the entry                 |   11%  24.0   13% |   12%   4.0   34% |  -17 /  -16 | 0/5 yrs | no
+D limit 40, trail 0.5 R from the entry               |    5%  30.5    7% |    6%  10.5   17% |  -23 /  -22 | 0/5 yrs | no
+D limit 40, stalled 5 min after +1 R: trail 0.5 R    |   16%   6.0   36% |   15%   4.0   52% |  -12 /  -13 | 1/5 yrs | no
+D limit 40, gave back half after +1 R: exit          |   15%   6.0   26% |   17%   5.0   46% |  -13 /  -11 | 0/5 yrs | no
+D limit 40, at 50 % of the pass: lock half the peak  |   24%   4.0   40% |   18%   3.0   56% |   -4 /  -10 | 0/5 yrs | no
+D limit 40, at 50 % of the pass: stop to entry       |   26%   2.0   41% |   24%   2.0   56% |   -2 /   -4 | 1/5 yrs | no
+E limit 40, room < $1,000: bank at +30 pts           |   23%   6.0   32% |   21%   4.5   48% |   -5 /   -7 | 1/5 yrs | no
+E limit 40, room < $1,000: bank at +50 pts           |   23%   6.0   36% |   21%   5.0   51% |   -5 /   -7 | 1/5 yrs | no
+
+VERDICT: PASS 3 of 17 — C size to the room, limit 30; C size to the room, limit 40; C size to the room, no limit (bar: +5 points on MAIN and RECENT against BASE from the low-room state, ≥ BASE in 4 of 5 start years)

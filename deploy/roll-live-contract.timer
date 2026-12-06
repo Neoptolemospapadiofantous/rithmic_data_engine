@@ -1,0 +1,9 @@
+[Unit]
+Description=Weekdays 08:00 ET: contract roll of the live evaluation bot (no-op before the roll date and after it is done)
+
+[Timer]
+OnCalendar=Mon..Fri 08:00 America/New_York
+Persistent=false
+
+[Install]
+WantedBy=timers.target

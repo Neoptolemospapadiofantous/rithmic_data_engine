@@ -1,0 +1,61 @@
+# gor_earn_settle — (a) HOLDOUT 2025-01-01 → 2026-11-27 (research/preregistered/2026-11-29_gor_earn_settle.md)
+# data: edge_lab_live cache (bars to 2026-11-27) + extended events (gor_earn_settle_events_ext.csv); spec unchanged except the 'to' key removed
+# edge_lab = ~/.local/share/rithmic-desk/edge/bin/edge_lab (== build-exp/edge_lab), cost 1.00 pt/contract
+
+## why the desk showed 0: both idea specs carry "to": "2024-12-31" — the desk's full-history run stopped at the seal
+
+## desk_regime_gor_earn
+{"verdict_full_history":"PASS","oos_all":{"n":131,"avg":13.644227099236641,"pf":1.6764923846152027}}
+| 2019 | 15 | +109 | +2188 |
+| 2020 | 6 | +501 | +10012 |
+| 2021 | 8 | -55 | -1092 |
+| 2022 | 11 | +1137 | +22747 |
+| 2023 | 14 | -47 | -941 |
+| 2024 | 13 | +565 | +11299 |
+| 2025 | 4 | -451 | -9019 |
+holdout wf_trades (walk-forward): n 4 net -451 pts, -112.73 pts/trade, PF 0.00, win 0%
+holdout trades (frozen best in-sample variant stopk=0.35): n 26 net -1090 pts, -41.92 pts/trade, PF 0.49, win 27%
+
+## desk_regime_gor_earn_not
+{"verdict_full_history":"PASS","oos_all":{"n":1280,"avg":7.8552866908482075,"pf":1.2968700254315662}}
+| 2019 | 96 | +560 | +11203 |
+| 2020 | 100 | +1287 | +25737 |
+| 2021 | 106 | +2330 | +46592 |
+| 2022 | 104 | +830 | +16595 |
+| 2023 | 91 | +904 | +18074 |
+| 2024 | 90 | +1825 | +36501 |
+| 2025 | 102 | +1427 | +28539 |
+| 2026 | 96 | +719 | +14385 |
+holdout wf_trades (walk-forward): n 198 net +2146 pts, +10.84 pts/trade, PF 1.20, win 45%
+holdout trades (frozen best in-sample variant stopk=0.35): n 198 net +2919 pts, +14.74 pts/trade, PF 1.25, win 48%
+
+## earn holdout trades (frozen stopk=0.35)
+date,dir,net_pts
+20250130,1,-95.9125
+20250131,1,-97.5062
+20250205,-1,-102.112
+20250307,-1,-155.4
+20250501,1,-54.75
+20250502,1,65
+20250606,1,-103.194
+20250724,1,-19
+20250801,-1,-72.9938
+20251120,1,-143.462
+20260130,-1,-111.906
+20260205,-1,-133.525
+20260206,1,-137.056
+20260226,-1,281
+20260305,-1,-143.319
+20260430,1,100.5
+20260501,1,-111.756
+20260521,-1,-138.5
+20260604,-1,-128.662
+20260723,-1,107
+20260730,1,158
+20260827,1,87.75
+20260903,1,-95.1812
+20261022,-1,267.575
+20261030,-1,-143.519
+20261103,1,-169.112
+
+## walk-forward stands aside after 2025-03: the trailing 12 months turned negative for both variants

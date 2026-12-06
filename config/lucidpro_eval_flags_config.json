@@ -70,6 +70,7 @@
   "_stage": "eval",
   "_note_limits": "Lucid Pro 50K (support.lucidtrading.com, read 2026-11-19): max loss $2,000 trailing the end-of-day balance, locking at $50,100; daily loss limit $1,200 -> the executor stops and flattens at -$1,100 (closed + open) so the firm's limit is never the one that acts. Max size 4 minis = 40 micros.",
   "_note_login": "DRY RUN on the Tradeify login like every other dry book (a dry executor places no order; this login only satisfies the config check). Before going live: the founder creates the Lucid Rithmic login in the env file, then scripts/stage_switch.sh set-login --prefix RITHMIC_LUCID --account <id> rewrites order_env_prefix / account_id here and re-validates. Never flip dry_run with the Tradeify login in place.",
+  "_room_note": "2026-12-06 evening (founder: go back to 40 points at 20 MNQ). The 21-point limit and the -900 day limit set earlier that day were reverted after the replay showed the 21 limit skips most 2026 flags (72 of 163 taken, net $2,000 against $125,360). Room at the time $962.20 (level $48,817.80): one flag with a stop over about 23 points ends the evaluation, and the -1,100 day flatten sits past the level.",
   "wf_max_stop_pts": 40.0,
   "wf_pass_usd": 3000.0,
   "wf_pass_pad_pts": 1.5,

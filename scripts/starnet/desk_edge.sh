@@ -145,15 +145,18 @@ fi
 : > "$work/holdout.md"
 while IFS=$'\t' read -r _ id verdict _; do
   [[ "$verdict" == "PASS" ]] || continue
-  if nice -n 10 "$BIN" run "$work/ideas/$id.json" --data "$STATE/full" --out "$STATE/out_ho" --threads "$THREADS" > "$work/$id.ho.log" 2>&1; then
+  # 2026-11-30: a spec's top-level "to" date (e.g. "2024-12-31") would stop this full-history run at the seal and read as a
+  # 0-trade holdout FAIL (gor_earn, gor_earn_not, gapped_mom1030_not did) — the holdout run drops it. Nested scan "to" times stay.
+  mkdir -p "$work/ideas_ho"; jq 'del(.to)' "$work/ideas/$id.json" > "$work/ideas_ho/$id.json"
+  if nice -n 10 "$BIN" run "$work/ideas_ho/$id.json" --data "$STATE/full" --out "$STATE/out_ho" --threads "$THREADS" > "$work/$id.ho.log" 2>&1; then
     cp -f "$STATE/out_ho/reports/$id.md" "$HOLD/$id.full.md"
     read -r hn hnet < <(awk -F'|' -v y="${HOLDOUT_FROM:0:4}" '/^\| year \|/{t=1;next} t&&/^\|[ ]*[0-9]{4} /{yr=$2+0; if(yr>=y){n+=$3; v=$4; gsub(/[+ ]/,"",v); s+=v}} t&&!/^\|/{t=0} END{printf "%d %s\n", n, s+0}' "$STATE/out_ho/reports/$id.md")
     hv=FAIL; (( hn >= 30 )) && awk -v s="$hnet" 'BEGIN{exit !(s > 0)}' && hv=PASS
     printf '| %s | %s | %s | %s |\n' "$id" "$hn" "$hnet" "$hv" >> "$work/holdout.md"
     if [[ "$hv" == PASS ]]; then
-      nice -n 10 "$BIN" meta  "$work/ideas/$id.json" --data "$STATE/full" --out "$STATE/out_ho" --threads "$THREADS" >> "$work/$id.ho.log" 2>&1 \
+      nice -n 10 "$BIN" meta  "$work/ideas_ho/$id.json" --data "$STATE/full" --out "$STATE/out_ho" --threads "$THREADS" >> "$work/$id.ho.log" 2>&1 \
         && cp -f "$STATE/out_ho/reports/${id}__meta.md" "$HOLD/" 2>/dev/null || true
-      nice -n 10 "$BIN" exits "$work/ideas/$id.json" --data "$STATE/full" --out "$STATE/out_ho" --threads "$THREADS" >> "$work/$id.ho.log" 2>&1 \
+      nice -n 10 "$BIN" exits "$work/ideas_ho/$id.json" --data "$STATE/full" --out "$STATE/out_ho" --threads "$THREADS" >> "$work/$id.ho.log" 2>&1 \
         && cp -f "$STATE/out_ho/reports/${id}__exits.md" "$HOLD/" 2>/dev/null || true
       cp -f "$work/ideas/$id.json" "$HOLD/$id.json"
     fi

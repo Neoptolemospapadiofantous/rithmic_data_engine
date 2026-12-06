@@ -1,0 +1,28 @@
+10:00 MOMENTUM AS THE EVALUATION TRADE — Lucid Pro 50K ($3,000 / $2,000 EOD trailing, lock +$100, DLL $1,200, fee $103.20)
+NQ 3461 NY days 20100722 → 20261125 · 521 signal days · starts 2014-01 → 20260818 (60-day windows) · points at ATR 200 · cost 1.5 pts / NQ · coin flip = mean of 20 seeds
+signal days per year: 2010:13 2011:19 2012:18 2013:29 2014:29 2015:31 2016:38 2017:32 2018:32 2019:39 2020:27 2021:32 2022:39 2023:27 2024:40 2025:37 2026:39
+parity vs /media/theone/381C48C51C48803C/databento_20261110/edge_lab_live/reports/hold_m1_1000.wf_trades.csv (20110805 → 20261113): both 470 (same side 470) · only here 30 · only in the list 0
+eras: E1 starts 2014-19 · E2 2020-24 · LATER 2025-11 →
+
+######## 1 NQ ($20 per point; +$3,000 = 150 pts at the scaled ATR)
+  10:00 momentum side day stop -$1200 PASS  51% (1st try  18%) · FAIL  48% · open   1% · median  10 days · 2.3 trades/pass · fee/pass $ 202 · E1  44% E2  61% LATER  30% (n 169)
+  10:00 momentum side day stop -$1000 PASS  56% (1st try  16%) · FAIL  43% · open   2% · median  12 days · 2.5 trades/pass · fee/pass $ 185 · E1  51% E2  64% LATER  28% (n 169)
+  10:00 momentum side day stop -$750  PASS  54% (1st try  15%) · FAIL  43% · open   3% · median  12 days · 2.8 trades/pass · fee/pass $ 191 · E1  40% E2  69% LATER  43% (n 169)
+  10:00 momentum side day stop -$500  PASS  54% (1st try  11%) · FAIL  42% · open   4% · median  15 days · 3.3 trades/pass · fee/pass $ 191 · E1  48% E2  63% LATER  33% (n 169)
+  coin flip (same days) day stop -$1200 PASS  37% (1st try  13%) · FAIL  63% · open   1% · median  10 days · 2.2 trades/pass · fee/pass $ 279 · E1  33% E2  40% LATER  45% (n 169)
+  coin flip (same days) day stop -$1000 PASS  37% (1st try  12%) · FAIL  62% · open   1% · median  11 days · 2.4 trades/pass · fee/pass $ 276 · E1  33% E2  41% LATER  42% (n 169)
+  coin flip (same days) day stop -$750  PASS  39% (1st try  10%) · FAIL  60% · open   1% · median  12 days · 2.7 trades/pass · fee/pass $ 265 · E1  33% E2  44% LATER  50% (n 169)
+  coin flip (same days) day stop -$500  PASS  38% (1st try   7%) · FAIL  57% · open   5% · median  16 days · 3.4 trades/pass · fee/pass $ 273 · E1  37% E2  38% LATER  38% (n 169)
+
+######## 2 NQ ($40 per point; +$3,000 = 75 pts at the scaled ATR)
+  10:00 momentum side day stop -$1200 PASS  53% (1st try  35%) · FAIL  47% · open   0% · median   6 days · 1.4 trades/pass · fee/pass $ 194 · E1  47% E2  62% LATER  34% (n 169)
+  10:00 momentum side day stop -$1000 PASS  50% (1st try  30%) · FAIL  50% · open   0% · median   7 days · 1.5 trades/pass · fee/pass $ 205 · E1  50% E2  54% LATER  28% (n 169)
+  10:00 momentum side day stop -$750  PASS  48% (1st try  24%) · FAIL  52% · open   0% · median   8 days · 1.7 trades/pass · fee/pass $ 215 · E1  41% E2  57% LATER  27% (n 169)
+  10:00 momentum side day stop -$500  PASS  46% (1st try  17%) · FAIL  54% · open   1% · median  10 days · 2.3 trades/pass · fee/pass $ 225 · E1  42% E2  53% LATER  20% (n 169)
+  coin flip (same days) day stop -$1200 PASS  38% (1st try  26%) · FAIL  62% · open   0% · median   6 days · 1.4 trades/pass · fee/pass $ 271 · E1  33% E2  44% LATER  34% (n 169)
+  coin flip (same days) day stop -$1000 PASS  38% (1st try  22%) · FAIL  62% · open   0% · median   6 days · 1.5 trades/pass · fee/pass $ 274 · E1  34% E2  42% LATER  29% (n 169)
+  coin flip (same days) day stop -$750  PASS  37% (1st try  17%) · FAIL  62% · open   0% · median   8 days · 1.8 trades/pass · fee/pass $ 276 · E1  32% E2  43% LATER  32% (n 169)
+  coin flip (same days) day stop -$500  PASS  37% (1st try  12%) · FAIL  63% · open   1% · median  11 days · 2.3 trades/pass · fee/pass $ 281 · E1  35% E2  39% LATER  34% (n 169)
+
+FROZEN RULE (10:00 side · 1 NQ · day stop -$750) at ATR 200: PASS 54.0% vs coin flip 38.9% · E1 40.2/32.7 · E2 69.4/43.7 · LATER 42.6/49.8 (n 169)
+checks: 1 PASS >= 50% ok · 2 beats coin flip by >= 10 pts ok · 3 LATER beats coin flip by >= 10 pts with n >= 100 NO

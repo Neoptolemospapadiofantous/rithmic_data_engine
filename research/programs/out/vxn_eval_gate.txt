@@ -1,0 +1,34 @@
+VXN evaluation gate — Lucid Pro 50K evaluation, NY flags at 2 NQ (prop_pipeline flag_days, 1 tick slip), 60-session window
+VXN: Cboe VXN_History.csv → data/regime/VXN_History.csv (last close 20261127); prior close only. Sessions 20211101 → 20261126, 1230 starts (20211101 → 20260903). Eval loop checked against run_pipeline on 176 starts: 0 differences.
+EM/75 since 2021-11: min 2.11, median 3.45  → k <= 2 gates nothing.
+G_T stands aside on 37% of sessions; by year: 2021 28%, 2022 12%, 2023 88%, 2024 47%, 2025 26%, 2026 14%
+
+cell                               |                      all |              early <2024 |               late 2024+ |                 2025-11+
+                                   |   pass%  fail%  med d    n |   pass%  fail%  med d    n |   pass%  fail%  med d    n |   pass%  fail%  med d    n
+----------------------------------------------------------------------------------------------------------------------------------------------
+no gate                            |   40.0   60.0     3  1230 |   41.5   58.5     3   550 |   38.8   61.2     3   680 |   28.6   71.4     2   213
+G_T  VXN pct >= 1/3 (FROZEN)       |   36.7   50.3     4  1230 |   34.9   36.0     5   550 |   38.1   61.9     4   680 |   29.1   70.9     2   213
+top tercile VXN pct >= 2/3         |   28.6   42.0     5  1230 |   17.1   27.5     4   550 |   37.9   53.7     7   680 |   21.6   78.4     3   213
+EM >= 0.5 x 75 pts                 |   40.0   60.0     3  1230 |   41.5   58.5     3   550 |   38.8   61.2     3   680 |   28.6   71.4     2   213
+EM >= 1 x 75 pts                   |   40.0   60.0     3  1230 |   41.5   58.5     3   550 |   38.8   61.2     3   680 |   28.6   71.4     2   213
+EM >= 1.5 x 75 pts                 |   40.0   60.0     3  1230 |   41.5   58.5     3   550 |   38.8   61.2     3   680 |   28.6   71.4     2   213
+EM >= 2 x 75 pts                   |   40.0   60.0     3  1230 |   41.5   58.5     3   550 |   38.8   61.2     3   680 |   28.6   71.4     2   213
+EM >= 2.5 x 75 pts                 |   39.4   60.6     3  1230 |   41.5   58.5     4   550 |   37.8   62.2     3   680 |   28.6   71.4     2   213
+EM >= 3 x 75 pts                   |   40.3   39.7     5  1230 |   32.9   23.6     5   550 |   46.3   52.6     4   680 |   28.6   71.4     2   213
+EM >= 4 x 75 pts                   |   11.5   40.9     3  1230 |    4.9   18.9     4   550 |   16.9   58.7     3   680 |   27.7   72.3     2   213
+CONTROL for G_T (200 seeds, mean)  |   40.9   53.2     5  1230 |   41.5   45.3     6   550 |   40.5   59.5     4   680 |   29.7   70.3     3   213
+CONTROL for top tercile (50 seeds) |   36.5   46.3     7  1230 |   30.0   31.7     7   550 |   41.8   58.1     7   680 |   31.2   68.8     4   213
+
+CONTROL for G_T — seed spread of pass % (5th / 95th pct): all 34.1/48.1, early <2024 28.7/54.7, late 2024+ 34.4/47.4, 2025-11+ 22.5/36.6
+G_T rank among control seeds (share of seeds with pass % >= G_T): all 82%, early <2024 78%, late 2024+ 70%, 2025-11+ 56%
+
+START gate (context): start the evaluation only on G_T days, trade every day
+  all         : starts on G_T days pass  41.7% (n 768) · starts on compressed days  37.2% (n 462) · all  40.0%
+  early <2024 : starts on G_T days pass  47.2% (n 286) · starts on compressed days  35.2% (n 264) · all  41.5%
+  late 2024+  : starts on G_T days pass  38.4% (n 482) · starts on compressed days  39.9% (n 198) · all  38.8%
+  2025-11+    : starts on G_T days pass  30.1% (n 193) · starts on compressed days  15.0% (n 20) · all  28.6%
+
+VERDICT (frozen G_T; both eras need +10 pts vs no gate AND vs control): FAIL
+  early <2024 : G_T 34.9%  vs no gate 41.5% (-6.5)  vs control 41.5% (-6.6)
+  late 2024+  : G_T 38.1%  vs no gate 38.8% (-0.7)  vs control 40.5% (-2.4)
+  2025-11+    : G_T 29.1%  vs no gate 28.6% (+0.5)  vs control 29.7% (-0.6)

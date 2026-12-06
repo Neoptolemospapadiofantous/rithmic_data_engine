@@ -1,0 +1,29 @@
+# Fat and thin volume-profile zones on the evaluation's flags — research/preregistered/2026-12-06_flag_node_density.md
+
+3187 flags with a profile, 20100722 → 20261202. All flags: 2010-19 +0.175 R (n 1763), 2020-26 +0.408 R (n 1424). Win rate 14 %.
+
+## ENTRY density, today — FAIL [Ynnn]
+  2010-19: THIN +0.011 R (n 389)  FAT +0.432 R (n 464)  difference -0.420, p 0.934
+  2020-26: THIN +0.288 R (n 277)  FAT +0.264 R (n 390)  difference +0.024, p 0.471
+  pooled difference -0.229 R (p 0.857); with the profile moved −1.0 / −0.5 / +0.5 / +1.0 ranges: +nan / +0.714 / -0.780 / -3.499
+  total R of the FAT flags a skip would drop: 2010-19 +200.3, 2020-26 +102.9
+
+## PATH density, today — FAIL [nnYn]
+  2010-19: THIN +0.114 R (n 779)  FAT -0.156 R (n 96)  difference +0.270, p 0.260
+  2020-26: THIN +0.348 R (n 631)  FAT +0.610 R (n 101)  difference -0.262, p 0.690
+  pooled difference -0.018 R (p 0.521); with the profile moved −1.0 / −0.5 / +0.5 / +1.0 ranges: -0.952 / -0.072 / -0.319 / -1.878
+  total R of the FAT flags a skip would drop: 2010-19 -15.0, 2020-26 +61.6
+
+## ENTRY density, yesterday — FAIL [nnnn]
+  2010-19: THIN +0.120 R (n 1375)  FAT +0.122 R (n 99)  difference -0.002, p 0.502
+  2020-26: THIN +0.390 R (n 1128)  FAT +0.481 R (n 80)  difference -0.091, p 0.577
+  pooled difference -0.041 R (p 0.550); with the profile moved −1.0 / −0.5 / +0.5 / +1.0 ranges: +0.039 / +0.236 / +0.140 / +0.018
+  total R of the FAT flags a skip would drop: 2010-19 +12.1, 2020-26 +38.5
+
+## PATH density, yesterday — FAIL [Ynnn]
+  2010-19: THIN +0.121 R (n 1294)  FAT +0.443 R (n 157)  difference -0.321, p 0.803
+  2020-26: THIN +0.360 R (n 1046)  FAT +0.353 R (n 134)  difference +0.007, p 0.493
+  pooled difference -0.173 R (p 0.742); with the profile moved −1.0 / −0.5 / +0.5 / +1.0 ranges: +0.040 / +0.172 / +0.088 / -0.238
+  total R of the FAT flags a skip would drop: 2010-19 +69.5, 2020-26 +47.3
+
+VERDICT: FAIL 0 of 4 — fat / thin volume-profile zones at the entry and in the path of the arm F flags

@@ -1,0 +1,10 @@
+# gor_earn_settle — (b) RANDOM-KEEP TWIN, in-sample 2010-07 → 2024-12 (desk sealed cut), research/programs/gor_earn_settle_randkeep.sh
+# pool = 1575 gap-retest signal sessions (earn 174 + not-earn 1401), each seed keeps K=174 at random, spec unchanged, edge_lab --quick
+# sanity: the real earn set under --quick = 127 WF trades, +17.62 pts/trade (identical to the desk report)
+seeds 200
+real filter WF net +2238 pts · beats 91.5% of random keeps (PASS needs >= 95%)
+real filter WF pts/trade +17.62 · beats 88.0% of random keeps
+random WF net: mean +990 median +858 95th pct +2504 max +3536
+random WF pts/trade: mean +8.59 95th pct +20.14; WF trades mean 110.4
+per-seed rows: gor_earn_settle_randkeep.csv (seed, wf_n, wf_pts_per_trade, wf_net_total)
+VERDICT (b): FAIL

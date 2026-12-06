@@ -1,0 +1,54 @@
+# TradeIQ trend system, 1,440 variations on NQ — research/preregistered/2026-12-06_tradeiq_matrix.md
+
+Chosen on 2010-07 → 2021-12, judged on 2022-01 → 2026-12. Net of 0.25 pt; R against each cell's own stop.
+
+Cells with ≥ 100 in-sample trades: 1148. In-sample mean R > 0: 697.
+Candidates (in-sample t ≥ 3): 13  (about 2 expected from luck alone)
+
+## Candidates judged on 2022-01 → 2026-12 (checks: ≥ 40 trades, mean R > 0 with t ≥ 2, beats twin p95, ES mean R > 0)
+
+ 2h all long gate  none vol off line x3 stop 2 | in n  408 R +0.355 t +3.75 | out n  204 R +0.051 t +0.42 | twin -0.150 p95 +0.028 | ES n 620 R +0.037 | FAIL [YnYY]
+ 1h all long gate  none vol on  line x4 stop 3 | in n  420 R +0.257 t +3.39 | out n  189 R +0.113 t +1.04 | twin -0.073 p95 +0.091 | ES n 572 R +0.056 | FAIL [YnYY]
+ 1h all long gate  none vol off line x4 stop 1 | in n  619 R +0.439 t +3.33 | out n  265 R +0.004 t +0.03 | twin -0.084 p95 +0.176 | ES n 847 R +0.068 | FAIL [YnnY]
+30m all long gate  none vol off line x3 stop 2 | in n 1770 R +0.158 t +3.32 | out n  783 R -0.007 t -0.11 | twin -0.030 p95 +0.077 | ES n 2459 R +0.069 | FAIL [YnnY]
+ 1h all long gate  none vol on  line x4 stop 2 | in n  425 R +0.346 t +3.29 | out n  189 R +0.211 t +1.38 | twin -0.086 p95 +0.126 | ES n 574 R +0.042 | FAIL [YnYY]
+ 1h all long gate  none vol off line x4 stop 2 | in n  613 R +0.278 t +3.29 | out n  261 R +0.095 t +0.77 | twin -0.116 p95 +0.062 | ES n 836 R +0.066 | FAIL [YnYY]
+ 1h all long gate  none vol off line x4 stop 3 | in n  606 R +0.205 t +3.25 | out n  261 R +0.030 t +0.33 | twin -0.121 p95 +0.008 | ES n 831 R +0.065 | FAIL [YnYY]
+ 1h all long gate  none vol off line x3 stop 2 | in n  881 R +0.201 t +3.22 | out n  376 R -0.005 t -0.06 | twin -0.052 p95 +0.098 | ES n 1223 R +0.074 | FAIL [YnnY]
+30m all long gate  none vol on  line x3 stop 2 | in n 1415 R +0.176 t +3.21 | out n  609 R +0.034 t +0.46 | twin -0.014 p95 +0.100 | ES n 1943 R +0.055 | FAIL [YnnY]
+ 2h all long gate  none vol off line x3 stop 3 | in n  406 R +0.215 t +3.16 | out n  202 R +0.003 t +0.03 | twin -0.122 p95 +0.011 | ES n 617 R +0.029 | FAIL [YnnY]
+30m all long gate  none vol off line x3 stop 3 | in n 1766 R +0.110 t +3.14 | out n  783 R +0.028 t +0.57 | twin -0.046 p95 +0.022 | ES n 2451 R +0.047 | FAIL [YnYY]
+ 2h all long gate  none vol off line x2 stop 1 | in n  719 R +0.312 t +3.09 | out n  325 R +0.055 t +0.47 | twin -0.129 p95 +0.052 | ES n 1054 R +0.093 | FAIL [YnYY]
+ 2h all long gate  none vol off line x3 stop 1 | in n  421 R +0.470 t +3.04 | out n  208 R -0.011 t -0.06 | twin -0.185 p95 +0.089 | ES n 631 R +0.087 | FAIL [YnnY]
+
+## Printed, not judged: average in-sample mean R per axis value (cells with ≥ 100 trades), and the same cells' 2022-26 mean
+
+chart   : 15m: in -0.005 out +0.093 (288) | 30m: in +0.007 out +0.077 (288) | 1h: in +0.083 out +0.032 (288) | 2h: in +0.099 out +0.040 (198) | 4h: in +0.000 out -0.082 (86)
+session : all: in +0.064 out +0.047 (641) | day: in +0.006 out +0.057 (507)
+side    : both: in +0.006 out +0.054 (599) | long: in +0.074 out +0.049 (549)
+gate    : full: in +0.020 out +0.094 (252) | ema: in +0.043 out +0.073 (276) | daily: in +0.037 out +0.030 (293) | none: in +0.050 out +0.020 (327)
+volume  : True: in +0.042 out +0.070 (552) | False: in +0.035 out +0.035 (596)
+line    : 2.0: in +0.022 out +0.036 (414) | 3.0: in +0.060 out +0.061 (384) | 4.0: in +0.034 out +0.060 (350)
+stop    : 1.0: in +0.061 out +0.057 (383) | 2.0: in +0.034 out +0.057 (383) | 3.0: in +0.021 out +0.041 (382)
+
+## The 15 best in-sample cells by t, with their 2022-26 result
+
+ 2h all long gate  none vol off line x3 stop 2 | in n  408 R +0.355 t +3.75 | out n  204 R +0.051 t +0.42
+ 1h all long gate  none vol on  line x4 stop 3 | in n  420 R +0.257 t +3.39 | out n  189 R +0.113 t +1.04
+ 1h all long gate  none vol off line x4 stop 1 | in n  619 R +0.439 t +3.33 | out n  265 R +0.004 t +0.03
+30m all long gate  none vol off line x3 stop 2 | in n 1770 R +0.158 t +3.32 | out n  783 R -0.007 t -0.11
+ 1h all long gate  none vol on  line x4 stop 2 | in n  425 R +0.346 t +3.29 | out n  189 R +0.211 t +1.38
+ 1h all long gate  none vol off line x4 stop 2 | in n  613 R +0.278 t +3.29 | out n  261 R +0.095 t +0.77
+ 1h all long gate  none vol off line x4 stop 3 | in n  606 R +0.205 t +3.25 | out n  261 R +0.030 t +0.33
+ 1h all long gate  none vol off line x3 stop 2 | in n  881 R +0.201 t +3.22 | out n  376 R -0.005 t -0.06
+30m all long gate  none vol on  line x3 stop 2 | in n 1415 R +0.176 t +3.21 | out n  609 R +0.034 t +0.46
+ 2h all long gate  none vol off line x3 stop 3 | in n  406 R +0.215 t +3.16 | out n  202 R +0.003 t +0.03
+30m all long gate  none vol off line x3 stop 3 | in n 1766 R +0.110 t +3.14 | out n  783 R +0.028 t +0.57
+ 2h all long gate  none vol off line x2 stop 1 | in n  719 R +0.312 t +3.09 | out n  325 R +0.055 t +0.47
+ 2h all long gate  none vol off line x3 stop 1 | in n  421 R +0.470 t +3.04 | out n  208 R -0.011 t -0.06
+ 1h all long gate  none vol off line x2 stop 2 | in n 1497 R +0.123 t +2.99 | out n  634 R +0.044 t +0.71
+ 1h all long gate  none vol on  line x4 stop 1 | in n  430 R +0.501 t +2.97 | out n  192 R +0.211 t +0.94
+
+Correlation between a cell's in-sample mean R and its 2022-26 mean R: +0.11 over 1148 cells. Cells positive in both periods: 515.
+
+VERDICT: FAIL 0 of 1440 — TradeIQ trend rule variations on NQ (chart, session, side, gate, volume, line, stop)

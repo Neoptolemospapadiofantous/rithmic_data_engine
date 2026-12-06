@@ -1,0 +1,45 @@
+eval_sizing_now.py — 2026-11-30, research/preregistered/2026-11-30_eval_sizing_now.md. Research only, read-only.
+flags 3193 (≤ 2 a day) 20100702 → 20261126 · starts 20100702 → 20260616 · cost 1.1600000000000001pt + stop slip 0.25
+stop > 30 pts share by period: all starts 3% · → 2023 1% · 2024 → 2025-10 5% · LATER 2025-11 → 31% · HIGH-VOL 2026-05 → 42%
+
+== LIVE
+  all starts           starts 2060 · PASS  34% · FAIL  65% · open   0% · median    4 sessions · coin flip PASS  30% · edge   +5
+  → 2023               starts 1735 · PASS  33% · FAIL  67% · open   0% · median    5 sessions · coin flip PASS  26% · edge   +7
+  2024 → 2025-10       starts  244 · PASS  45% · FAIL  55% · open   0% · median    2 sessions · coin flip PASS  53% · edge   -8
+  LATER 2025-11 →      starts   81 · PASS  42% · FAIL  58% · open   0% · median    2 sessions · coin flip PASS  50% · edge   -8
+  HIGH-VOL 2026-05 →   starts   20 · PASS  40% · FAIL  60% · open   0% · median    2 sessions · coin flip PASS  44% · edge   -4
+
+== NOSKIP20
+  all starts           starts 2060 · PASS  34% · FAIL  66% · open   0% · median    4 sessions · coin flip PASS  30% · edge   +4
+  → 2023               starts 1735 · PASS  32% · FAIL  68% · open   0% · median    5 sessions · coin flip PASS  26% · edge   +6
+  2024 → 2025-10       starts  244 · PASS  45% · FAIL  55% · open   0% · median    2 sessions · coin flip PASS  53% · edge   -8
+  LATER 2025-11 →      starts   81 · PASS  41% · FAIL  59% · open   0% · median    2 sessions · coin flip PASS  54% · edge  -13
+  HIGH-VOL 2026-05 →   starts   20 · PASS  40% · FAIL  60% · open   0% · median    2 sessions · coin flip PASS  50% · edge  -10
+
+== N10
+  all starts           starts 2060 · PASS  30% · FAIL  55% · open  15% · median   10 sessions · coin flip PASS  25% · edge   +5
+  → 2023               starts 1735 · PASS  27% · FAIL  55% · open  18% · median   14 sessions · coin flip PASS  19% · edge   +8
+  2024 → 2025-10       starts  244 · PASS  45% · FAIL  55% · open   0% · median    4 sessions · coin flip PASS  53% · edge   -8
+  LATER 2025-11 →      starts   81 · PASS  42% · FAIL  58% · open   0% · median    2 sessions · coin flip PASS  55% · edge  -14
+  HIGH-VOL 2026-05 →   starts   20 · PASS  40% · FAIL  60% · open   0% · median    2 sessions · coin flip PASS  56% · edge  -16
+
+== RISK1000
+  all starts           starts 2060 · PASS  35% · FAIL  65% · open   0% · median    3 sessions · coin flip PASS  30% · edge   +4
+  → 2023               starts 1735 · PASS  32% · FAIL  68% · open   0% · median    5 sessions · coin flip PASS  25% · edge   +7
+  2024 → 2025-10       starts  244 · PASS  44% · FAIL  56% · open   0% · median    2 sessions · coin flip PASS  56% · edge  -11
+  LATER 2025-11 →      starts   81 · PASS  52% · FAIL  48% · open   0% · median    2 sessions · coin flip PASS  57% · edge   -5
+  HIGH-VOL 2026-05 →   starts   20 · PASS  50% · FAIL  50% · open   0% · median    2 sessions · coin flip PASS  56% · edge   -6
+
+== RISK800
+  all starts           starts 2060 · PASS  34% · FAIL  66% · open   0% · median    4 sessions · coin flip PASS  30% · edge   +4
+  → 2023               starts 1735 · PASS  32% · FAIL  68% · open   0% · median    5 sessions · coin flip PASS  25% · edge   +7
+  2024 → 2025-10       starts  244 · PASS  43% · FAIL  57% · open   0% · median    2 sessions · coin flip PASS  54% · edge  -12
+  LATER 2025-11 →      starts   81 · PASS  49% · FAIL  51% · open   0% · median    2 sessions · coin flip PASS  58% · edge   -9
+  HIGH-VOL 2026-05 →   starts   20 · PASS  45% · FAIL  55% · open   0% · median    2 sessions · coin flip PASS  58% · edge  -13
+
+== RISK600
+  all starts           starts 2060 · PASS  33% · FAIL  67% · open   0% · median    4 sessions · coin flip PASS  30% · edge   +3
+  → 2023               starts 1735 · PASS  32% · FAIL  68% · open   0% · median    6 sessions · coin flip PASS  26% · edge   +6
+  2024 → 2025-10       starts  244 · PASS  39% · FAIL  61% · open   0% · median    2 sessions · coin flip PASS  52% · edge  -13
+  LATER 2025-11 →      starts   81 · PASS  44% · FAIL  56% · open   0% · median    2 sessions · coin flip PASS  55% · edge  -11
+  HIGH-VOL 2026-05 →   starts   20 · PASS  45% · FAIL  55% · open   0% · median    2 sessions · coin flip PASS  56% · edge  -11
