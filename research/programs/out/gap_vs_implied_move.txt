@@ -1,0 +1,14 @@
+THE EVALUATION FROM $962 OF ROOM — balance −$220.00, level −$1,182.20, $3,220.00 to make (NY flags, 20 MNQ, 1-minute paths)
+live list: 1055 flags · path found 100.0 % · same exit 100.0 % · mean difference 0.00 pt
+check, fresh start, 30-point rule, finished attempts: MAIN 52.3 % · RECENT 47.6 % — must be 52 % / 48 %
+implied move EM = prior close × prior VXN ÷ 100 ÷ √252: median 260 pts against ATR14 265 pts; median |gap| ÷ EM 0.30
+flag days 681 · live filter 285 · V1 275 (shared with live 264) · V2 340 · V3 397
+
+variant                                                    | MAIN: passed ≤ 40 sessions, median sessions, dead ≤ 40, still open, dead on 1st losing day | RECENT the same | vs LIVE | years ≥ BASE | verdict
+BASE: no day filter                                        |   33%   2.0   67%    0%   36% |   29%   2.0   71%    0%   56% | 
+LIVE: small gap by ATR14 AND not expiry week               |   43%   6.0   57%    0%   32% |   34%   4.0   66%    0%   56% | 
+V1 small gap by implied move AND not expiry week           |   42%   6.0   58%    0%   33% |   36%   4.0   64%    0%   53% |   -1 /   +2 | 5/5 yrs | no | random day sets: mean 31 %, 95th pct 39 %, this 39 %
+V2 small gap by implied move, expiry week allowed          |   37%   5.0   63%    0%   33% |   32%   3.0   68%    0%   50% |   -6 /   -2 | 4/5 yrs | no | random day sets: mean 31 %, 95th pct 38 %, this 35 %
+V3 gap under half the implied move AND not expiry week     |   37%   4.0   63%    0%   36% |   36%   3.0   64%    0%   56% |   -6 /   +2 | 5/5 yrs | no | random day sets: mean 31 %, 95th pct 36 %, this 36 %
+
+VERDICT: FAIL 0 of 3 — keep the live filter (gap against ATR14) (bar: +3 points above the LIVE filter on MAIN and RECENT, ≥ BASE in 4 of 5 start years, above random day sets)

@@ -1,0 +1,34 @@
+THE LIVE FLAG RULE WITH ONE STEP REMOVED AT A TIME — pass rate from the live state (balance −$220.00, room $962.20; 20 MNQ; 1-minute paths)
+live list: 1055 flags · path found 100.0 % · same exit 100.0 % · mean difference 0.00 pt
+check 1, fresh start, 30-point rule, finished attempts: MAIN 52.3 % · RECENT 47.6 % — must be 52 % / 48 %
+check 2, the 2026-12-06 filter on the live list: MAIN 42.9 % · RECENT 34.2 % — must be 43 % / 34 %
+check 3, this program's loop against eval_from_962.py's loop on the same list: identical
+BASE list: 718 flags · path found 100.0 % · same exit 100.0 % · mean difference 0.00 pt
+5-a-day list: its first two flags of the day equal BASE's on 100.0 % of BASE's flag days
+
+variant                                        | MAIN: passed ≤ 40 sessions, median sessions, dead ≤ 40 | RECENT the same | vs BASE | years ≥ BASE | flags taken, net R MAIN / RECENT | reading
+BASE: the live rule tonight                    |   48%   7.0   52% |   40%   5.0   60% |             |           |   70 a yr, +0.79 R / +0.32 R |
+D1 no mega-cap earnings skip                   |   42%   5.0   58% |   43%   5.0   57% |   -6 /   +3 | 1/5 yrs |   77 a yr, +0.68 R / +0.65 R | no clear effect
+D2 no CPI skip                                 |   48%   7.0   52% |   40%   5.0   60% |   -0 /   +0 | 4/5 yrs |   71 a yr, +0.79 R / +0.28 R | no clear effect
+D3 no Fed-day skip                             |   47%   6.0   53% |   39%   5.0   61% |   -1 /   -1 | 3/5 yrs |   72 a yr, +0.75 R / +0.20 R | no clear effect
+D4 no expiry-week skip                         |   41%   5.0   59% |   29%   3.0   71% |   -7 /  -11 | 0/5 yrs |   84 a yr, +0.61 R / +0.61 R | CARRIES WEIGHT
+D5 no gap-size filter                          |   39%   3.0   61% |   38%   3.5   62% |   -9 /   -2 | 0/5 yrs |  135 a yr, +0.63 R / +0.39 R | no clear effect
+D6 no gap-side rule                            |   27%   3.0   73% |   26%   3.0   74% |  -21 /  -13 | 0/5 yrs |  129 a yr, +0.14 R / +0.01 R | CARRIES WEIGHT
+W1 entries to 11:30                            |   44%   6.0   56% |   38%   5.0   62% |   -4 /   -2 | 1/5 yrs |   80 a yr, +0.64 R / +0.53 R | no clear effect
+W2 entries all day                             |   41%   5.0   59% |   42%   5.0   58% |   -7 /   +2 | 1/5 yrs |  106 a yr, +0.32 R / +0.41 R | no clear effect
+F1 pole of any size                            |   48%   7.0   51% |   33%   4.0   67% |   +0 /   -7 | 1/5 yrs |   76 a yr, +0.68 R / +0.24 R | no clear effect
+F2 no share-of-bars rule in the pole           |   44%   6.0   56% |   33%   5.0   67% |   -4 /   -6 | 1/5 yrs |   80 a yr, +0.76 R / +0.37 R | no clear effect
+F3 any pullback depth                          |   48%   6.0   52% |   40%   5.0   60% |   -0 /   +0 | 3/5 yrs |   72 a yr, +0.86 R / +0.28 R | no clear effect
+F4 no flag-range rule                          |   48%   7.0   52% |   40%   5.0   60% |   +0 /   +0 | 5/5 yrs |   70 a yr, +0.79 R / +0.32 R | no clear effect
+F5 no wick-size rule                           |   43%   6.0   57% |   22%   4.0   78% |   -5 /  -18 | 1/5 yrs |   81 a yr, +0.61 R / +0.15 R | no clear effect
+F6 no close-position rule                      |   49%   7.0   51% |   35%   5.5   65% |   +1 /   -4 | 2/5 yrs |   74 a yr, +0.80 R / +0.24 R | no clear effect
+T1 no stop limit                               |   48%   7.0   52% |   36%   5.0   64% |   +0 /   -4 | 4/5 yrs |   73 a yr, +0.78 R / +0.27 R | no clear effect
+T2 a skipped flag uses no slot (lower bound)   |   48%   7.0   52% |   40%   5.0   60% |   +0 /   +0 | 5/5 yrs |   70 a yr, +0.79 R / +0.30 R | no clear effect
+T3 no target                                   |   48%   7.0   52% |   40%   5.0   60% |   +0 /   +0 | 5/5 yrs |   69 a yr, +0.62 R / +0.26 R | no clear effect
+T4 up to 5 flags a day                         |   48%   7.0   52% |   40%   5.0   60% |   -0 /   +0 | 4/5 yrs |   80 a yr, +0.71 R / +0.17 R | no clear effect
+
+by start year, passed within 40 sessions: 2022 44 % · 2023 49 % · 2024 58 % · 2025 36 % · 2026 47 %  (BASE)
+carries weight (removal costs ≥ 5 points on MAIN and on RECENT): D4 no expiry-week skip; D6 no gap-side rule
+18 variants judged at once: a single REMOVE can be luck — a candidate for a forward watch, never a config change from this file.
+
+VERDICT: FAIL 0 of 18 — no step should be removed (bar: the rule without the step ≥ BASE + 5 points on MAIN and on RECENT and ≥ BASE in 4 of 5 start years; 2 step(s) carry weight)

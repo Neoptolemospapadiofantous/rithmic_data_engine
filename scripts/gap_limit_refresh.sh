@@ -5,6 +5,8 @@
 # (the text starts "nq_executor lucidpro_" = on the Telegram allowlist). Read-only on the database.
 set -uo pipefail
 REPO="$(cd "$(dirname "$0")/.." && pwd)"; cd "$REPO"
+# the flag straightness minimum (wf_straight_file; 2026-12-08) — never fatal here: its file covers the next 10 days
+echo "$(date -Is) $(python3 research/programs/straight_limit.py 2>&1 | tail -1)"
 out=$(python3 research/programs/gap_limit.py --source pg 2>&1 | grep -v Warning); rc=${PIPESTATUS[0]}
 echo "$(date -Is) $out"
 today=$(TZ=America/New_York date +%F)

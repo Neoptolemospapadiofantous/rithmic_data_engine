@@ -1,0 +1,13 @@
+# leads-forward.service — research/programs/leads_forward.py: forward record of the 2026-12-08 leads (straight-path tag on new flags,
+# ALT funded book against the plan, gap retest watch). Research only; reads the refreshed trade lists, writes data/leads_forward/ only.
+# Install: cp deploy/leads-forward.{service,timer} ~/.config/systemd/user/ && systemctl --user daemon-reload && systemctl --user enable --now leads-forward.timer
+[Unit]
+Description=Forward record of the 2026-12-08 research leads
+
+[Service]
+Type=oneshot
+WorkingDirectory=/home/theone/Desktop/rithmic_engine/research/programs
+ExecStart=/usr/bin/python3 leads_forward.py
+Nice=19
+StandardOutput=append:/home/theone/Desktop/rithmic_engine/data/logs/leads_forward.log
+StandardError=append:/home/theone/Desktop/rithmic_engine/data/logs/leads_forward.log

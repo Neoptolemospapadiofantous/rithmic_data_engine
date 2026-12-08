@@ -1,4 +1,4 @@
-Forward trades by day category — dry books matching lucidflex_abk, RTH entries since 2026-11-10 (generated 2026-12-03 23:45)
+Forward trades by day category — dry books matching lucidflex_abk, RTH entries since 2026-11-10 (generated 2026-12-07 23:45)
 
 day         gap           first hour  vs gap   5-sess %  prior VIX  hot week  a200+fear
 2026-11-10  medium down   middle      against     -0.5       19.9  no        no
@@ -15,28 +15,29 @@ day         gap           first hour  vs gap   5-sess %  prior VIX  hot week  a2
 2026-11-26  medium up     middle      with        -4.0       28.3  no        no
 2026-12-01  medium up     choppy      with        +1.9       22.0  no        no
 2026-12-03  medium down   straight    against     +2.2       18.4  no        no
+2026-12-04  large down    middle      with        +5.2       18.5  yes       no
 
-23 trades. Too few to judge anything below ~100 per row; this is a record, not a result.
+26 trades. Too few to judge anything below ~100 per row; this is a record, not a result.
 
 category                                   trades     net $  winners
 first hour against the gap                      2     -1037       0%
-first hour with the gap                        19      1867      21%
-gap large                                      13     -4339       8%
+first hour with the gap                        22       410      18%
+gap large                                      16     -5795       6%
 gap medium                                      8      5168      38%
 gap small                                       2     -1636       0%
 no gap (small)                                  2     -1636       0%
 path choppy                                     9      -612      22%
 path choppy · against 1st hour                  1     -1036       0%
 path choppy · with 1st hour                     8       424      25%
-path middle                                     4      1251      25%
+path middle                                     7      -205      14%
 path middle · against 1st hour                  1     -1501       0%
-path middle · with 1st hour                     3      2753      33%
+path middle · with 1st hour                     6      1296      17%
 path straight                                  10     -1445      10%
 path straight · against 1st hour                1      -768       0%
 path straight · with 1st hour                   9      -678      11%
-watch: above 200-session avg + VIX >= 20 no     23      -806      17%
+watch: above 200-session avg + VIX >= 20 no     26     -2263      15%
 watch: hot week (5 sessions > +3 %) no         20       583      20%
-watch: hot week (5 sessions > +3 %) yes         3     -1389       0%
+watch: hot week (5 sessions > +3 %) yes         6     -2845       0%
 
 trades:
   2026-11-11 10:35:01 lucidflex_abk_flags_dry      LONG  with 1st hour       1470.54
@@ -62,3 +63,6 @@ trades:
   2026-12-01 09:54:20 lucidflex_abk_flags_dry      LONG  with 1st hour       -195.96
   2026-12-01 10:36:11 lucidflex_abk_flags_dry      LONG  with 1st hour       1367.04
   2026-12-03 11:00:00 lucidflex_abk_cascade_dry    LONG  with 1st hour       -159.96
+  2026-12-04 09:50:00 lucidflex_abk_cascade_dry    SHORT with 1st hour       -998.46
+  2026-12-04 09:53:02 lucidflex_abk_flags_dry      SHORT with 1st hour       -251.46
+  2026-12-04 10:14:05 lucidflex_abk_flags_dry      SHORT with 1st hour       -206.46

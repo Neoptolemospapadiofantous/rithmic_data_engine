@@ -1,0 +1,15 @@
+FLAGS ON THE FIRST SESSION OF THE MONTH — the live flag rule on NQ, net R per flag
+list: 2142 flags on 1486 flag days, 20100702 → 20261202 · all days net +0.420 R
+
+FIRST session of the month: 95 flag days, 139 flags · net +0.520 R · other days +0.413 R · random sets: 5th -0.118, 95th +1.022; this = 62th percentile
+  2010-18: +0.586 R on 52 days vs +0.268 · 2019-24: +0.175 R on 34 days vs +0.561 · 2025-26: +1.323 R on 9 days vs +0.528
+
+last session of the month (not judged): 86 flag days, 124 flags · net +0.516 R · other days +0.414 R · random sets: 5th -0.136, 95th +1.051; this = 64th percentile
+  2010-18: +0.529 R on 44 days vs +0.275 · 2019-24: +0.717 R on 32 days vs +0.526 · 2025-26: -0.114 R on 10 days vs +0.622
+
+first three sessions (not judged): 280 flag days, 409 flags · net +0.382 R · other days +0.429 R · random sets: 5th +0.129, 95th +0.724; this = 43th percentile
+  2010-18: +0.153 R on 150 days vs +0.325 · 2019-24: +0.728 R on 97 days vs +0.497 · 2025-26: +0.383 R on 33 days vs +0.626
+
+rule: BETTER (above the 95th percentile and above the other days in all three periods) no · WORSE (below the 5th percentile and below in all three) no
+
+VERDICT: FAIL 0 of 2 — the first session of the month is an ordinary flag day

@@ -1,0 +1,26 @@
+# The funded plan with the gap retest at 2 micros — research/preregistered/2026-12-08_gapretest_2_micros.md
+starts: 2021-22 267 · 2023 241 · 2024-25 451; lists end 20261203
+
+## Starts 2021-22 (not judged)
+  A plan                       mean $ +3,614 · median $ +3,534 · 10th pct $ +1,594 · cash ≤6 mo  78%
+  B gap retest 2               mean $ +4,825 · median $ +5,312 · 10th pct $ +3,431 · cash ≤6 mo  80%
+    gap retest 3 (not judged)  mean $ +5,261 · median $ +5,681 · 10th pct $ +3,431 · cash ≤6 mo  92%
+  2 ticks: A mean $+3,182 · B mean $+4,547
+
+## Starts 2023
+  A plan                       mean $ +3,738 · median $ +3,740 · 10th pct $ +1,594 · cash ≤6 mo  66%
+  B gap retest 2               mean $ +5,581 · median $ +5,954 · 10th pct $ +3,740 · cash ≤6 mo  77%
+    gap retest 3 (not judged)  mean $ +6,451 · median $ +6,094 · 10th pct $ +5,158 · cash ≤6 mo  98%
+  2 ticks: A mean $+3,402 · B mean $+5,020
+
+## Starts 2024-25
+  A plan                       mean $ +6,655 · median $ +6,197 · 10th pct $ +2,955 · cash ≤6 mo  97%
+  B gap retest 2               mean $ +5,714 · median $ +6,197 · 10th pct $ +1,181 · cash ≤6 mo  79%
+    gap retest 3 (not judged)  mean $ +5,434 · median $ +6,094 · 10th pct $   +149 · cash ≤6 mo  72%
+  2 ticks: A mean $+6,768 · B mean $+5,655
+
+## Paired difference B − A, all 692 starts 2023 → end: mean $+29 · B better in 51% · worse in 40% · bootstrap 5 / 50 / 95 %: $-744 / $+7 / $+782
+gap retest alone, net points by year: 2020 +1973 (108) · 2021 +2240 (115) · 2022 +2470 (117) · 2023 +1149 (105) · 2024 +2416 (103) · 2025 +676 (112) · 2026 +528 (115)
+
+checks [mean +$300 & median, both | 10th pct | cash ≤6 mo | 2 ticks | bootstrap 5th pct > 0]: nnnnn
+VERDICT: FAIL — gap retest at 2 micros in the funded plan

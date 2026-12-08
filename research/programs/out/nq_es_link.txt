@@ -1,0 +1,31 @@
+# The NQ–ES link weakening, on the evaluation's flags — research/preregistered/2026-12-07_nq_es_link.md
+
+3199 flags with both markets, 20100702 → 20261202. All flags: 2010-19 +0.175 R (n 1775), 2020-26 +0.408 R (n 1424). Win rate 14 %.
+Median link: since the open 0.85, first 15 min 0.83, last 15 min 0.87; with the previous day's ES +0.01. Median divergence 0.23 of NQ's range.
+
+## Link since the open (C_OPEN) — FAIL [YnYn]
+  2010-19: REST +0.401 R (n 935)  WEAK -0.159 R (n 340)  difference +0.561, p 0.008
+  2020-26: REST +0.425 R (n 915)  WEAK +0.276 R (n 351)  difference +0.149, p 0.285
+  pooled difference +0.351 R (p 0.023); twin with the previous day's ES +0.320 R (p 0.040)
+  total R of the WEAK flags a skip would drop: 2010-19 -54.2, 2020-26 +97.0
+
+## Link in the first 15 minutes (C_FIRST15) — FAIL [Ynnn]
+  2010-19: REST +0.289 R (n 963)  WEAK +0.093 R (n 356)  difference +0.196, p 0.212
+  2020-26: REST +0.359 R (n 948)  WEAK +0.498 R (n 350)  difference -0.140, p 0.695
+  pooled difference +0.030 R (p 0.436); twin with the previous day's ES +0.297 R (p 0.043)
+  total R of the WEAK flags a skip would drop: 2010-19 +32.9, 2020-26 +174.5
+
+## Link in the last 15 minutes (C_LAST15) — FAIL [YnYn]
+  2010-19: REST +0.441 R (n 1034)  WEAK -0.364 R (n 365)  difference +0.805, p 0.000
+  2020-26: REST +0.398 R (n 980)  WEAK +0.553 R (n 367)  difference -0.155, p 0.713
+  pooled difference +0.324 R (p 0.031); twin with the previous day's ES -0.060 R (p 0.625)
+  total R of the WEAK flags a skip would drop: 2010-19 -132.9, 2020-26 +202.8
+
+## Divergence since the open (DIVERGE) — FAIL [Ynnn]
+  2010-19: REST +0.207 R (n 981)  WEAK +0.319 R (n 338)  difference -0.112, p 0.668
+  2020-26: REST +0.332 R (n 966)  WEAK +0.571 R (n 335)  difference -0.239, p 0.803
+  pooled difference -0.175 R (p 0.821); twin with the previous day's ES -0.116 R (p 0.723)
+  total R of the WEAK flags a skip would drop: 2010-19 +107.8, 2020-26 +191.2
+
+Checks: [enough flags | worse in both periods + Holm | beats the previous-day-ES twin | the skip does not lower total R]
+VERDICT: FAIL 0 of 4 — the NQ–ES link weakening before an arm F flag

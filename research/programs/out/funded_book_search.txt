@@ -1,0 +1,57 @@
+# The funded book chosen for account cash — research/preregistered/2026-12-08_funded_book_search.md
+lists end 20261203; choosing starts 267 (20211126 → 20221230); judging starts 451 (20240102 → 20251202); fee $103.2; evaluation flags 2 NQ; 1 tick
+validity: fast copy against run_pipeline on the current plan — 0 mismatches
+
+## Top 10 on the CHOOSING starts (their figures there → on the judging starts)
+  hold:2 weak:1 gapretest:2 es_hold:1 es_gapretest:2                     median $ +7,005 mean $ +6,300 10th pct $ +3,534 cash ≤6 mo  85% below zero   0%
+      later:   median $ +5,411 mean $ +5,357 10th pct $ +2,386 cash ≤6 mo  78% below zero   0% · rank 1272
+  flags:1 hold:1 weak:1 gapretest:2 es_hold:2 es_gapretest:1             median $ +6,111 mean $ +5,776 10th pct $ +2,483 cash ≤6 mo  99% below zero   0%
+      later:   median $ +4,876 mean $ +5,105 10th pct $ +2,134 cash ≤6 mo  79% below zero   0% · rank 1445
+  flags:1 hold:2 weak:1 gapretest:2 es_gapretest:2                       median $ +5,990 mean $ +6,050 10th pct $ +3,637 cash ≤6 mo  88% below zero   0%
+      later:   median $ +5,634 mean $ +5,628 10th pct $ +2,285 cash ≤6 mo  78% below zero   0% · rank 1212
+  flags:1 hold:2 weak:1 gapretest:2 es_hold:2 es_gapretest:2             median $ +5,990 mean $ +5,946 10th pct $ +3,637 cash ≤6 mo  95% below zero   0%
+      later:   median $ +5,373 mean $ +6,116 10th pct $ +3,637 cash ≤6 mo  82% below zero   0% · rank 1286
+  hold:1 weak:1 gapretest:2 es_hold:1 es_gapretest:2                     median $ +5,910 mean $ +6,301 10th pct $ +3,637 cash ≤6 mo  99% below zero   0%
+      later:   median $ +4,591 mean $ +5,384 10th pct $ +1,890 cash ≤6 mo  87% below zero   0% · rank 1505
+  hold:1 weak:1 gapretest:2 es_hold:2 es_gapretest:2                     median $ +5,887 mean $ +6,165 10th pct $ +3,637 cash ≤6 mo  98% below zero   0%
+      later:   median $ +3,947 mean $ +4,779 10th pct $ +1,506 cash ≤6 mo  79% below zero   0% · rank 1772
+  flags:1 hold:1 weak:1 gapretest:2 es_hold:2 es_gapretest:2             median $ +5,887 mean $ +6,034 10th pct $ +3,637 cash ≤6 mo  98% below zero   0%
+      later:   median $ +3,947 mean $ +5,025 10th pct $ +2,307 cash ≤6 mo  78% below zero   0% · rank 1734
+  flags:1 hold:1 weak:1 gapretest:2 es_hold:1 es_gapretest:2             median $ +5,887 mean $ +5,960 10th pct $ +3,637 cash ≤6 mo  98% below zero   0%
+      later:   median $ +3,947 mean $ +5,217 10th pct $ +2,067 cash ≤6 mo  78% below zero   0% · rank 1706
+  hold:2 cascade:1 weak:2 gapretest:2 es_hold:1 es_gapretest:2           median $ +5,887 mean $ +5,138 10th pct $ +3,328 cash ≤6 mo  86% below zero   0%
+      later:   median $ +7,077 mean $ +6,392 10th pct $   +974 cash ≤6 mo  89% below zero   0% · rank 474
+  flags:1 hold:1 weak:1 gapretest:2 es_gapretest:2                       median $ +5,784 mean $ +6,037 10th pct $ +3,637 cash ≤6 mo  99% below zero   0%
+      later:   median $ +6,495 mean $ +5,627 10th pct $ +1,828 cash ≤6 mo  78% below zero   2% · rank 605
+
+## Top 10 on the JUDGING starts (hindsight, not judged)
+  hold:2 cascade:2 weak:2 gapretest:1 es_hold:1 es_gapretest:2           median $ +9,534 mean $ +8,280 10th pct $ +4,414 cash ≤6 mo  95% below zero   0% · choosing rank 772
+  flags:2 hold:1 cascade:2 weak:2 es_gapretest:2                         median $ +9,493 mean $ +8,623 10th pct $ +3,637 cash ≤6 mo  86% below zero   0% · choosing rank 1123
+  flags:1 hold:2 cascade:2 weak:2 es_hold:2 es_gapretest:2               median $ +9,381 mean $ +8,107 10th pct $ +3,637 cash ≤6 mo  88% below zero   0% · choosing rank 1036
+  flags:1 hold:2 cascade:2 weak:2 gapretest:1 es_gapretest:1             median $ +9,323 mean $ +8,207 10th pct $ +3,637 cash ≤6 mo  97% below zero   0% · choosing rank 949
+  hold:1 cascade:2 weak:2 es_gapretest:2                                 median $ +9,192 mean $ +8,025 10th pct $    -30 cash ≤6 mo  92% below zero  12% · choosing rank 1292
+  hold:2 cascade:2 weak:2 es_gapretest:2                                 median $ +9,086 mean $ +6,332 10th pct $ -1,536 cash ≤6 mo  88% below zero  18% · choosing rank 1170
+  hold:2 cascade:2 weak:2 es_hold:1 es_gapretest:2                       median $ +9,060 mean $ +6,459 10th pct $ -1,044 cash ≤6 mo  89% below zero  12% · choosing rank 1159
+  hold:1 cascade:2 weak:2 gapretest:1 es_hold:2 es_gapretest:2           median $ +9,035 mean $ +8,007 10th pct $ +3,844 cash ≤6 mo  93% below zero   0% · choosing rank 847
+  hold:1 cascade:2 weak:1 gapretest:1 es_gapretest:1                     median $ +8,985 mean $ +8,199 10th pct $ +2,399 cash ≤6 mo  96% below zero   0% · choosing rank 1188
+  hold:1 cascade:2 weak:2 gapretest:1 es_hold:1 es_gapretest:2           median $ +8,969 mean $ +8,300 10th pct $ +3,844 cash ≤6 mo  95% below zero   0% · choosing rank 853
+
+## How often each trade and size is in the choosing period's top 50
+  flags         0: 20   1: 19   2: 11
+  hold          0:  3   1: 16   2: 31
+  cascade       0: 29   1: 18   2:  3
+  weak          0:  3   1: 31   2: 16
+  gapretest     0:  0   1:  0   2: 50
+  es_hold       0: 16   1: 20   2: 14
+  es_gapretest  0:  2   1: 11   2: 37
+
+## Current plan: choosing rank 918 of 2186, judging rank 778
+  flags:1 hold:2 cascade:1 weak:1 gapretest:1                            median $ +3,534 mean $ +3,614 10th pct $ +1,594 cash ≤6 mo  78% below zero   0%
+  flags:1 hold:2 cascade:1 weak:1 gapretest:1                            median $ +6,197 mean $ +6,655 10th pct $ +2,955 cash ≤6 mo  97% below zero   0%
+
+## CHOSEN: hold:2 weak:1 gapretest:2 es_hold:1 es_gapretest:2 — judging rank 1272 of 2186
+  hold:2 weak:1 gapretest:2 es_hold:1 es_gapretest:2                     median $ +5,411 mean $ +5,357 10th pct $ +2,386 cash ≤6 mo  78% below zero   0%
+  2 ticks: chosen mean $+5,012 · plan mean $+6,768
+  checks [median +$1,000 and mean | cash ≤6 mo | 10th pct | 2 ticks | top quarter later]: nnnnn
+
+VERDICT: FAIL — the book chosen on early starts against the current plan on later starts

@@ -1,0 +1,33 @@
+HOW SURE IS THE PASS RATE, AND WHEN IS THE LIVE RECORD BROKEN (Lucid Pro 50K evaluation; NY flags, 20 MNQ = $40 a point; 1-minute paths)
+list (the live rule): 718 flags · path found 100.0 % · same exit 100.0 % · mean difference 0.00 pt
+check, this program's loop against eval_from_962.py's loop: identical
+
+1. THE RANGE — circular block bootstrap of the calendar (blocks of 20 sessions), pass = within 40 sessions
+200 synthetic calendars of 1229 starts each (0.1 s a calendar)
+  LIVE (small-gap days)            FRESH real calendar   66 % · bootstrap 5th   55 % · median   63 % · 95th   72 %
+  LIVE (small-gap days)            NOW   real calendar   47 % · bootstrap 5th   36 % · median   44 % · 95th   51 %
+  EVERY DAY (no gap-size filter)   FRESH real calendar   60 % · bootstrap 5th   52 % · median   59 % · 95th   64 %
+  EVERY DAY (no gap-size filter)   NOW   real calendar   39 % · bootstrap 5th   32 % · median   38 % · 95th   43 %
+
+2. JUDGED — is the day filter's gain (LIVE − EVERY DAY, same calendar) larger than the noise?
+  FRESH real calendar  +6.3 points · bootstrap 5th  -2.0 · median  +4.4 · 95th +11.9 · share of calendars with a gain 84 % → not distinguishable from noise
+  NOW   real calendar  +7.3 points · bootstrap 5th  -0.5 · median  +6.2 · 95th +12.3 · share of calendars with a gain 93 % → not distinguishable from noise
+
+3. THE STOP RULE — failed evaluations in a row before the first pass (LIVE rule, real calendar, one evaluation after another)
+  every evaluation FRESH: 1229 chains (0 unfinished, counted as one more failure) · failures before the first pass: 0 → 66 % · 1 → 17 % · 2 → 13 % · 3 → 4 % · 4 → 0 % · 5 → 0 % · 6 or more → 0 % · mean 0.6
+    K = 3: 3 or more failed evaluations in a row happened in under 5 % of the rule's own history — at that point stop buying and re-examine
+  the first from NOW, then FRESH: 1229 chains (0 unfinished, counted as one more failure) · failures before the first pass: 0 → 47 % · 1 → 30 % · 2 → 11 % · 3 → 10 % · 4 → 2 % · 5 → 0 % · 6 or more → 0 % · mean 0.9
+    K = 4: 4 or more failed evaluations in a row happened in under 5 % of the rule's own history — at that point stop buying and re-examine
+  taken flags since 20211126: 350, losing 83 % · longest run of losers 16 · losers in any 10 consecutive flags: median 8, 95th percentile 10, most 10
+
+4. FEE DOLLARS PER PASSED EVALUATION, Lucid Pro 50K (fee ÷ pass rate; LIVE rule, FRESH start; fees as read on 2026-10-23)
+  fee $50.00: $70 at the 95th percentile (72 %) · $80 at the median (63 %) · $91 at the 5th (55 %)
+  fee $103.20: $144 at the 95th percentile (72 %) · $165 at the median (63 %) · $189 at the 5th (55 %)
+
+5. IF 2 NQ COSTS $5 A CONTRACT — the same real-calendar pass rates with 0.50 point a trade instead of 1.16 (unmeasured: needs a live NQ fill)
+  LIVE (small-gap days)            FRESH   66 % →   67 %
+  LIVE (small-gap days)            NOW     47 % →   47 %
+  EVERY DAY (no gap-size filter)   FRESH   60 % →   60 %
+  EVERY DAY (no gap-size filter)   NOW     39 % →   40 %
+
+VERDICT: FAIL 0 of 2 — the day filter gain is not distinguishable from calendar noise (bar: the 5th percentile of the paired difference LIVE − EVERY DAY over 200 block-bootstrap calendars is above 0)

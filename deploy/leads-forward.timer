@@ -1,0 +1,9 @@
+[Unit]
+Description=Tuesday-Saturday 01:20 New York: forward record of the 2026-12-08 leads (after trade-lists-refresh 00:20)
+
+[Timer]
+OnCalendar=Tue..Sat 01:20 America/New_York
+Persistent=true
+
+[Install]
+WantedBy=timers.target

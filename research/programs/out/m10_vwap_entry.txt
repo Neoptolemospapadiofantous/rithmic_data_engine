@@ -1,0 +1,12 @@
+THE 10:00 MOMENTUM SIDE: MARKET AT 10:00 vs A RESTING LIMIT AT VWAP — same days, side and stop distance; flat 15:55; R per signal day
+days replayed: 470 of 470 (20110805 → 20261113) · A plain 10:00 entry: +0.416 R a day, +18.54 pts, 39 % positive, stopped 58 % (the list's own net, with its break-even rule: +18.62 pts)
+
+B  limit at VWAP until 15:00: filled on 81 % of days · +0.167 R per signal day vs A +0.416 (paired t -2.26) · per filled trade +0.206 R, +13.05 pts, 35 % positive, stopped 58 %
+   2011-18: +0.064 vs A +0.112 R on 190 days · 2019-24: +0.092 vs A +0.617 R on 204 days · 2025-26: +0.628 vs A +0.639 R on 76 days → not better
+   the plain 10:00 trade on the days the limit FILLED: -0.238 R (-4.70 pts) · on the days it did NOT fill: +3.217 R (+118.01 pts) on 89 days
+
+B2 limit at VWAP until 11:30: filled on 64 % of days · +0.174 R per signal day vs A +0.416 (paired t -2.14) · per filled trade +0.274 R, +15.61 pts, 37 % positive, stopped 60 %
+   2011-18: +0.092 vs A +0.112 R on 190 days · 2019-24: +0.100 vs A +0.617 R on 204 days · 2025-26: +0.577 vs A +0.639 R on 76 days → not better
+   the plain 10:00 trade on the days the limit FILLED: -0.460 R (-12.77 pts) · on the days it did NOT fill: +1.948 R (+73.27 pts) on 171 days
+
+VERDICT: FAIL 0 of 2 — the plain 10:00 entry stays (bar: above the plain entry in R per signal day in all three periods and paired t ≥ 2)

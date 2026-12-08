@@ -2801,7 +2801,7 @@ int main() {
         };
         // wf_gap_max_file (2026-12-06_eval_from_962.md 1a): flags only when |09:30 open − prior RTH close| is under the session's
         // limit. Same session as news_run: prior close 95, open 100 → gap 5 points, session 2025-04-30.
-        auto gapmax_run = [&](const char* line) {
+        auto gapmax_run = [&](const char* line, bool stray = false) {
             const std::string path = "/tmp/test_wf_gap_max_" + std::to_string((long)getpid()) + ".txt";
             if (line) { std::FILE* f = std::fopen(path.c_str(), "w"); std::fprintf(f, "# date,max gap pts\n%s\n", line); std::fclose(f); }
             else std::remove(path.c_str());
@@ -2811,8 +2811,14 @@ int main() {
             TrendStrategy s(tc, rc); int n = 0;
             s.set_signal_callback([&](OrbSignal g, double, const std::string&) { if (g == OrbSignal::BUY || g == OrbSignal::SELL) ++n; });
             const int64_t day = 86400LL * 1'000'000LL;
-            s.on_tick(OrbTick{at(9, 30) - day, 95.0, 1, true}); close_rth(s, 95.0, -day);
-            s.reset_session();
+            if (!stray) { s.on_tick(OrbTick{at(9, 30) - day, 95.0, 1, true}); close_rth(s, 95.0, -day); s.reset_session(); }
+            else {   // 2026-12-06: the collector wrote one print on a closed day at 10:35 ET; the 18:00 rollover came first, then that
+                     // minute completed — the filter was judged on a day with no line. The 09:30 bar must judge the real session again.
+                s.on_tick(OrbTick{at(9, 30) - 2 * day, 95.0, 1, true}); close_rth(s, 95.0, -2 * day); s.reset_session();
+                s.on_tick(OrbTick{at(10, 35, 55) - day, 95.0, 1, true});
+                s.reset_session();
+                s.on_tick(OrbTick{at(18, 0) - day, 95.0, 1, true});
+            }
             for (int i = 0; i < 15; ++i) { const double o = 100 + i * 0.5; az_bar(s, 9, 30 + i, o, o + 0.75, o - 0.25, o + 0.5, 80, 0.5); }
             for (int j = 0; j < 5; ++j) { const double o = 107.5 + 4 * j; az_bar(s, 9, 45 + j, o, o + 4.25, o - 0.25, o + 4, 80, 0.5); }
             az_bar(s, 9, 50, 127.5, 127.5, 123, 124, 80, 0.5); az_bar(s, 9, 51, 124, 125, 120, 124.5, 80, 0.5);
@@ -2820,6 +2826,35 @@ int main() {
             std::remove(path.c_str());
             return n;
         };
+        // wf_straight_file (2026-12-08_straight_size_eval.md B90): a flag is taken only when the last wf_straight_bars 1-minute closes
+        // before it ran straight in its direction. Same bars as gapmax_run: the 20 closes 09:32 … 09:51 go 101.5 → 124.5 over a path
+        // of 30 points = 0.767 for the long flag at 09:52.
+        auto straight_run = [&](const char* line, int bars = 20) {
+            const std::string path = "/tmp/test_wf_straight_" + std::to_string((long)getpid()) + ".txt";
+            if (line) { std::FILE* f = std::fopen(path.c_str(), "w"); std::fprintf(f, "# date,min straightness\n%s\n", line); std::fclose(f); }
+            else std::remove(path.c_str());
+            TrendConfig tc; tc.mode = "wick_flag"; tc.wf_tfs = "1"; tc.win_start = 930; tc.win_end = 1555; tc.session = "rth"; tc.wf_gap = true;
+            tc.wf_straight_file = path; tc.wf_straight_bars = bars;
+            OrbConfig rc = risk_cfg(); rc.max_daily_trades = 5;
+            TrendStrategy s(tc, rc); int n = 0;
+            s.set_signal_callback([&](OrbSignal g, double, const std::string&) { if (g == OrbSignal::BUY || g == OrbSignal::SELL) ++n; });
+            const int64_t day = 86400LL * 1'000'000LL;
+            s.on_tick(OrbTick{at(9, 30) - day, 95.0, 1, true}); close_rth(s, 95.0, -day); s.reset_session();
+            for (int i = 0; i < 15; ++i) { const double o = 100 + i * 0.5; az_bar(s, 9, 30 + i, o, o + 0.75, o - 0.25, o + 0.5, 80, 0.5); }
+            for (int j = 0; j < 5; ++j) { const double o = 107.5 + 4 * j; az_bar(s, 9, 45 + j, o, o + 4.25, o - 0.25, o + 4, 80, 0.5); }
+            az_bar(s, 9, 50, 127.5, 127.5, 123, 124, 80, 0.5); az_bar(s, 9, 51, 124, 125, 120, 124.5, 80, 0.5);
+            s.on_tick(OrbTick{at(9, 52, 5), 125.5, 1, true});
+            std::remove(path.c_str());
+            return n;
+        };
+        CHECK(straight_run("2025-04-30,0.5") == 1, "wick_flag: wf_straight_file — a 0.77 path over a 0.5 minimum takes the flag");
+        CHECK(straight_run("2025-04-30,0.8") == 0, "wick_flag: wf_straight_file — a 0.77 path under a 0.8 minimum skips the flag");
+        CHECK(straight_run("2025-04-29,0.1") == 0, "wick_flag: wf_straight_file — no line for this session: flag skipped (fail closed)");
+        CHECK(straight_run(nullptr) == 0, "wick_flag: wf_straight_file — an unreadable file: flag skipped (fail closed)");
+        CHECK(straight_run("2025-04-30,0.5", 90) == 0, "wick_flag: wf_straight_file — fewer bars than the window: flag skipped (fail closed)");
+        CHECK(straight_run("2025-04-29,0.9\n2025-04-30,0.5\ngarbage") == 1, "wick_flag: wf_straight_file — the session's own line is used, bad lines are skipped");
+        CHECK(gapmax_run("2025-04-30,6.0", true) == 1, "wick_flag: wf_gap_max_file — a stray print on a closed day does not stand the next session aside");
+        CHECK(gapmax_run("2025-04-30,4.0", true) == 0, "wick_flag: wf_gap_max_file — after a stray print the real session's gap is still judged (over the limit: no flags)");
         CHECK(gapmax_run("2025-04-30,6.0") == 1, "wick_flag: wf_gap_max_file — a 5-point gap under a 6-point limit takes the flag");
         CHECK(gapmax_run("2025-04-30,5.0") == 0, "wick_flag: wf_gap_max_file — a gap equal to the limit is not under it: no flags");
         CHECK(gapmax_run("2025-04-30,4.0") == 0, "wick_flag: wf_gap_max_file — a gap over the limit stands the session aside");

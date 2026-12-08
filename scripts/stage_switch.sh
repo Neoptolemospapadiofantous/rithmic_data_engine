@@ -30,7 +30,9 @@
 set -uo pipefail
 REPO="$(cd "$(dirname "$0")/.." && pwd)"; cd "$REPO"
 BOOK="lucidpro_flags"; EVAL="lucidpro_eval_flags"; FUND="lucidpro_funded_flags"
-TARGET=3000; ROOM=2000; LOCK=100; BUFFER=2100; MIN_PAY=500
+# TARGET is $3,200, not Lucid's $3,000 (2026-12-08): the broker balance sat $120.50 below our own closed-trade sum (fees our rows do
+# not carry), so a pass judged at $3,000 of our sum could leave the broker short. Same number as wf_pass_usd in the eval config.
+TARGET=3200; ROOM=2000; LOCK=100; BUFFER=2100; MIN_PAY=500
 SDIR="${STAGE_DIR:-data/stage}"; STATE="$SDIR/$BOOK.json"; HIST="$SDIR/history.jsonl"; LOG="data/logs/stage_switch.log"
 SIM="${STAGE_SIM:-0}"            # selftest: no psql, no systemctl, no notify
 mkdir -p "$SDIR" data/logs
@@ -212,15 +214,15 @@ cmd_selftest() {
   }
   echo "stage_switch selftest"
   t "eval, below the target"                 eval   true  "d1|1200 d2|-400 d3|900"            RUNNING ""
-  t "eval, target reached"                   eval   true  "d1|1200 d2|1900"                   PASSED  "stop nq-executor-local@$EVAL"
-  t "eval, target reached exactly"           eval   true  "d1|3000"                           PASSED  "stop nq-executor-local@$EVAL"
-  t "eval, target reached, position open"    eval   true  "d1|3200"                           RUNNING "waiting for it to close" 1
+  t "eval, target reached"                   eval   true  "d1|1200 d2|2100"                   PASSED  "stop nq-executor-local@$EVAL"
+  t "eval, target reached exactly"           eval   true  "d1|3200"                           PASSED  "stop nq-executor-local@$EVAL"
+  t "eval, target reached, position open"    eval   true  "d1|3400"                           RUNNING "waiting for it to close" 1
   t "eval, max loss from zero"               eval   true  "d1|-1100 d2|-900"                  FAILED  "stop nq-executor-local@$EVAL"
   t "eval, trailing max loss after a gain"   eval   true  "d1|1500 d2|-1100 d3|-900"          FAILED  "stop nq-executor-local@$EVAL"
   t "eval, lock at +100 holds the line"      eval   true  "d1|2500 d2|-1100 d3|-1100 d4|-150" RUNNING ""
   t "eval, falls to the locked line"         eval   true  "d1|2500 d2|-1100 d3|-1100 d4|-200" FAILED  "stop nq-executor-local@$EVAL"
   t "eval, a later gain does not undo a fail" eval  true  "d1|-2000 d2|5000"                  FAILED  "stop nq-executor-local@$EVAL"
-  t "eval passed, auto_stop off"             eval   false "d1|3100"                           PASSED  "auto_stop is off"
+  t "eval passed, auto_stop off"             eval   false "d1|3300"                           PASSED  "auto_stop is off"
   t "funded, building"                       funded true  "d1|400 d2|300 d3|-200"             RUNNING ""
   t "funded, breach"                         funded true  "d1|-1100 d2|-1000"                 BREACHED "stop nq-executor-local@$FUND"
   t "funded, above the buffer but one big day" funded true "d1|2400 d2|300"                   RUNNING ""

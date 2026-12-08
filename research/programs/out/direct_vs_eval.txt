@@ -1,0 +1,109 @@
+# Direct (no evaluation) 50K accounts against the evaluation route — research/preregistered/2026-12-07_direct_vs_eval.md
+lists end 20261203; starts 949 (20211126 → 20251202; ≤2023 503, 2024+ 446); 12 months each; 1 tick slippage unless said
+
+## Per-day profile of each book (1 tick): what the 20 % best-day rule sees
+  flags 1            days  2122 · mean $ +10.7 · win days  21% · median win $   80 · 95th pct win $   465 · best $  1482 · worst $   -222
+  flags 2            days  2122 · mean $ +21.5 · win days  21% · median win $  160 · 95th pct win $   931 · best $  2965 · worst $   -443
+  flags 3            days  2122 · mean $ +32.2 · win days  21% · median win $  240 · 95th pct win $  1396 · best $  4448 · worst $   -664
+  flags 5            days  2122 · mean $ +53.7 · win days  21% · median win $  400 · 95th pct win $  2327 · best $  7412 · worst $  -1108
+  all four 1/1/1/1   days  3488 · mean $ +23.2 · win days  36% · median win $   99 · 95th pct win $   832 · best $  3950 · worst $  -1622
+  the plan           days  3627 · mean $ +34.1 · win days  38% · median win $  110 · 95th pct win $  1101 · best $  4988 · worst $  -1864
+  all four 2/2/2/2   days  3488 · mean $ +46.4 · win days  36% · median win $  198 · 95th pct win $  1665 · best $  7901 · worst $  -3245
+  3/1/3/1            days  3488 · mean $ +48.2 · win days  35% · median win $  246 · 95th pct win $  1853 · best $  7156 · worst $  -2042
+
+## Reference: Lucid Pro 50K, evaluation on the flags at 2 NQ
+  all four 1/1/1/1 · fee $103.2  cash ≤3 mo  22% ≤6 mo  62% never   2% · median  4.6 mo · accounts  3.3 · payouts 2.5 · net mean $ +3,758 median $ +3,534 · below zero   2% · out of pocket $310 / $619
+      starts ≤2023 net $+1,790 · 2024+ $+5,978 · 2 ticks $+3,532
+  the plan · fee $103.2          cash ≤3 mo  37% ≤6 mo  84% never   0% · median  3.6 mo · accounts  3.5 · payouts 2.9 · net mean $ +5,070 median $ +3,947 · below zero   0% · out of pocket $310 / $722
+      starts ≤2023 net $+3,676 · 2024+ $+6,642 · 2 ticks $+4,917
+  all four 1/1/1/1 · fee $50     cash ≤3 mo  22% ≤6 mo  62% never   2% · median  4.6 mo · accounts  3.3 · payouts 2.5 · net mean $ +3,933 median $ +3,800 · below zero   2% · out of pocket $150 / $300
+      starts ≤2023 net $+1,938 · 2024+ $+6,183 · 2 ticks $+3,744
+  the plan · fee $50             cash ≤3 mo  37% ≤6 mo  84% never   0% · median  3.6 mo · accounts  3.5 · payouts 2.9 · net mean $ +5,256 median $ +4,000 · below zero   0% · out of pocket $150 / $350
+      starts ≤2023 net $+3,823 · 2024+ $+6,872 · 2 ticks $+5,111
+
+## LucidDirect 50K — fees $515 list / $360.5 discount
+  flags 1 · $515                 cash ≤3 mo   0% ≤6 mo   0% never  68% · median  9.7 mo · accounts  1.0 · payouts 0.3 · net mean $    +60 median $   -515 · below zero  68% · out of pocket $515 / $515
+      starts ≤2023 net $-296 · 2024+ $+460 · 2 ticks $-87 · checks [nnnnn]
+  flags 1 · $360.5               cash ≤3 mo   0% ≤6 mo   0% never  68% · median  9.7 mo · accounts  1.0 · payouts 0.3 · net mean $   +214 median $   -360 · below zero  68% · out of pocket $360 / $360
+      starts ≤2023 net $-141 · 2024+ $+615 · 2 ticks $+68 · checks [nnnnY]
+    → flags 1: FAIL
+  flags 2 · $515                 cash ≤3 mo   0% ≤6 mo   9% never  48% · median  8.4 mo · accounts  1.1 · payouts 0.5 · net mean $   +375 median $ +1,285 · below zero  48% · out of pocket $515 / $515
+      starts ≤2023 net $-111 · 2024+ $+922 · 2 ticks $+194 · checks [nnnnY]
+  flags 2 · $360.5               cash ≤3 mo   0% ≤6 mo   9% never  48% · median  8.4 mo · accounts  1.1 · payouts 0.5 · net mean $   +540 median $ +1,440 · below zero  48% · out of pocket $360 / $360
+      starts ≤2023 net $+65 · 2024+ $+1,076 · 2 ticks $+362 · checks [nnnnY]
+    → flags 2: FAIL
+  flags 3 · $515                 cash ≤3 mo   0% ≤6 mo   9% never  46% · median  8.6 mo · accounts  1.2 · payouts 0.5 · net mean $   +340 median $   +770 · below zero  46% · out of pocket $515 / $1,030
+      starts ≤2023 net $-182 · 2024+ $+929 · 2 ticks $+154 · checks [nnnnY]
+  flags 3 · $360.5               cash ≤3 mo   0% ≤6 mo   9% never  46% · median  8.6 mo · accounts  1.2 · payouts 0.5 · net mean $   +528 median $ +1,079 · below zero  46% · out of pocket $360 / $721
+      starts ≤2023 net $+15 · 2024+ $+1,107 · 2 ticks $+350 · checks [nnnnY]
+    → flags 3: FAIL
+  flags 5 · $515                 cash ≤3 mo   0% ≤6 mo  10% never  44% · median  8.6 mo · accounts  1.7 · payouts 0.6 · net mean $   +142 median $   +255 · below zero  45% · out of pocket $1,030 / $1,545
+      starts ≤2023 net $-394 · 2024+ $+747 · 2 ticks $-86 · checks [nnnnn]
+  flags 5 · $360.5               cash ≤3 mo   0% ≤6 mo  10% never  44% · median  8.6 mo · accounts  1.7 · payouts 0.6 · net mean $   +401 median $   +718 · below zero  44% · out of pocket $721 / $1,082
+      starts ≤2023 net $-132 · 2024+ $+1,001 · 2 ticks $+203 · checks [nnnnY]
+    → flags 5: FAIL
+  all four 1/1/1/1 · $515        cash ≤3 mo   4% ≤6 mo  26% never  36% · median  6.8 mo · accounts  1.2 · payouts 0.8 · net mean $   +745 median $ +1,285 · below zero  36% · out of pocket $515 / $1,030
+      starts ≤2023 net $+62 · 2024+ $+1,516 · 2 ticks $+541 · checks [nnnnY]
+  all four 1/1/1/1 · $360.5      cash ≤3 mo   4% ≤6 mo  26% never  36% · median  6.8 mo · accounts  1.2 · payouts 0.8 · net mean $   +933 median $ +1,440 · below zero  36% · out of pocket $360 / $721
+      starts ≤2023 net $+259 · 2024+ $+1,693 · 2 ticks $+730 · checks [nnnnY]
+    → all four 1/1/1/1: FAIL
+  the plan · $515                cash ≤3 mo   2% ≤6 mo  24% never  15% · median  7.6 mo · accounts  1.4 · payouts 0.9 · net mean $   +922 median $ +1,285 · below zero  15% · out of pocket $515 / $1,030
+      starts ≤2023 net $+751 · 2024+ $+1,116 · 2 ticks $+815 · checks [nnnnY]
+  the plan · $360.5              cash ≤3 mo   2% ≤6 mo  24% never  15% · median  7.6 mo · accounts  1.4 · payouts 0.9 · net mean $ +1,140 median $ +1,440 · below zero  15% · out of pocket $360 / $721
+      starts ≤2023 net $+971 · 2024+ $+1,330 · 2 ticks $+1,039 · checks [nnnnY]
+    → the plan: FAIL
+  all four 2/2/2/2 · $515        cash ≤3 mo   5% ≤6 mo  30% never  23% · median  7.1 mo · accounts  1.6 · payouts 1.0 · net mean $   +903 median $ +1,285 · below zero  25% · out of pocket $515 / $1,545
+      starts ≤2023 net $+155 · 2024+ $+1,747 · 2 ticks $+703 · checks [nnnnY]
+  all four 2/2/2/2 · $360.5      cash ≤3 mo   5% ≤6 mo  30% never  23% · median  7.1 mo · accounts  1.6 · payouts 1.0 · net mean $ +1,148 median $ +1,440 · below zero  23% · out of pocket $360 / $1,082
+      starts ≤2023 net $+429 · 2024+ $+1,960 · 2 ticks $+950 · checks [nnnnY]
+    → all four 2/2/2/2: FAIL
+  3/1/3/1 · $515                 cash ≤3 mo  13% ≤6 mo  37% never  28% · median  6.0 mo · accounts  2.1 · payouts 1.1 · net mean $   +881 median $   +770 · below zero  35% · out of pocket $1,030 / $2,060
+      starts ≤2023 net $-284 · 2024+ $+2,194 · 2 ticks $+695 · checks [nnnnY]
+  3/1/3/1 · $360.5               cash ≤3 mo  13% ≤6 mo  37% never  28% · median  6.0 mo · accounts  2.1 · payouts 1.1 · net mean $ +1,199 median $ +1,079 · below zero  29% · out of pocket $721 / $1,442
+      starts ≤2023 net $+72 · 2024+ $+2,471 · 2 ticks $+1,029 · checks [nnnnY]
+    → 3/1/3/1: FAIL
+
+## Lightning 50K — fees $492 list / $344.4 discount
+  flags 1 · $492                 cash ≤3 mo   0% ≤6 mo   0% never  68% · median  9.7 mo · accounts  1.0 · payouts 0.3 · net mean $    +83 median $   -492 · below zero  68% · out of pocket $492 / $492
+      starts ≤2023 net $-273 · 2024+ $+483 · 2 ticks $-64 · checks [nnnnn]
+  flags 1 · $344.4               cash ≤3 mo   0% ≤6 mo   0% never  68% · median  9.7 mo · accounts  1.0 · payouts 0.3 · net mean $   +230 median $   -344 · below zero  68% · out of pocket $344 / $344
+      starts ≤2023 net $-125 · 2024+ $+631 · 2 ticks $+84 · checks [nnnnY]
+    → flags 1: FAIL
+  flags 2 · $492                 cash ≤3 mo   0% ≤6 mo   9% never  48% · median  8.4 mo · accounts  1.1 · payouts 0.5 · net mean $   +420 median $ +1,308 · below zero  48% · out of pocket $492 / $492
+      starts ≤2023 net $-74 · 2024+ $+977 · 2 ticks $+219 · checks [nnnnY]
+  flags 2 · $344.4               cash ≤3 mo   0% ≤6 mo   9% never  48% · median  8.4 mo · accounts  1.1 · payouts 0.5 · net mean $   +579 median $ +1,456 · below zero  48% · out of pocket $344 / $344
+      starts ≤2023 net $+94 · 2024+ $+1,125 · 2 ticks $+379 · checks [nnnnY]
+    → flags 2: FAIL
+  flags 3 · $492                 cash ≤3 mo   0% ≤6 mo   9% never  46% · median  8.6 mo · accounts  1.2 · payouts 0.5 · net mean $   +389 median $   +816 · below zero  46% · out of pocket $492 / $984
+      starts ≤2023 net $-142 · 2024+ $+988 · 2 ticks $+183 · checks [nnnnY]
+  flags 3 · $344.4               cash ≤3 mo   0% ≤6 mo   9% never  46% · median  8.6 mo · accounts  1.2 · payouts 0.5 · net mean $   +569 median $ +1,111 · below zero  46% · out of pocket $344 / $689
+      starts ≤2023 net $+46 · 2024+ $+1,158 · 2 ticks $+370 · checks [nnnnY]
+    → flags 3: FAIL
+  flags 5 · $492                 cash ≤3 mo   0% ≤6 mo  10% never  44% · median  8.6 mo · accounts  1.7 · payouts 0.6 · net mean $   +201 median $   +324 · below zero  45% · out of pocket $984 / $1,476
+      starts ≤2023 net $-344 · 2024+ $+817 · 2 ticks $-43 · checks [nnnnn]
+  flags 5 · $344.4               cash ≤3 mo   0% ≤6 mo  10% never  44% · median  8.6 mo · accounts  1.7 · payouts 0.6 · net mean $   +448 median $   +767 · below zero  44% · out of pocket $689 / $1,033
+      starts ≤2023 net $-94 · 2024+ $+1,060 · 2 ticks $+233 · checks [nnnnY]
+    → flags 5: FAIL
+  all four 1/1/1/1 · $492        cash ≤3 mo   4% ≤6 mo  26% never  36% · median  6.8 mo · accounts  1.2 · payouts 0.9 · net mean $ +1,058 median $ +1,308 · below zero  36% · out of pocket $492 / $984
+      starts ≤2023 net $+91 · 2024+ $+2,149 · 2 ticks $+892 · checks [nnnnY]
+  all four 1/1/1/1 · $344.4      cash ≤3 mo   4% ≤6 mo  26% never  36% · median  6.8 mo · accounts  1.2 · payouts 0.9 · net mean $ +1,238 median $ +1,456 · below zero  36% · out of pocket $344 / $689
+      starts ≤2023 net $+280 · 2024+ $+2,319 · 2 ticks $+1,073 · checks [nnnnY]
+    → all four 1/1/1/1: FAIL
+  the plan · $492                cash ≤3 mo   2% ≤6 mo  24% never  15% · median  7.6 mo · accounts  1.4 · payouts 1.1 · net mean $ +1,285 median $ +1,308 · below zero  15% · out of pocket $492 / $984
+      starts ≤2023 net $+834 · 2024+ $+1,793 · 2 ticks $+1,097 · checks [nnnnY]
+  the plan · $344.4              cash ≤3 mo   2% ≤6 mo  24% never  15% · median  7.6 mo · accounts  1.4 · payouts 1.1 · net mean $ +1,492 median $ +1,456 · below zero  15% · out of pocket $344 / $689
+      starts ≤2023 net $+1,044 · 2024+ $+1,998 · 2 ticks $+1,310 · checks [nnnnY]
+    → the plan: FAIL
+  all four 2/2/2/2 · $492        cash ≤3 mo   5% ≤6 mo  30% never  23% · median  7.1 mo · accounts  1.6 · payouts 1.1 · net mean $ +1,171 median $ +1,308 · below zero  25% · out of pocket $492 / $1,476
+      starts ≤2023 net $+207 · 2024+ $+2,259 · 2 ticks $+1,072 · checks [nnnnY]
+  all four 2/2/2/2 · $344.4      cash ≤3 mo   5% ≤6 mo  30% never  23% · median  7.1 mo · accounts  1.6 · payouts 1.1 · net mean $ +1,405 median $ +1,456 · below zero  23% · out of pocket $344 / $1,033
+      starts ≤2023 net $+468 · 2024+ $+2,462 · 2 ticks $+1,309 · checks [nnnnY]
+    → all four 2/2/2/2: FAIL
+  3/1/3/1 · $492                 cash ≤3 mo  13% ≤6 mo  36% never  29% · median  6.0 mo · accounts  2.1 · payouts 1.3 · net mean $ +1,305 median $   +816 · below zero  35% · out of pocket $984 / $1,968
+      starts ≤2023 net $-161 · 2024+ $+2,958 · 2 ticks $+1,028 · checks [nnnnY]
+  3/1/3/1 · $344.4               cash ≤3 mo  13% ≤6 mo  36% never  29% · median  6.0 mo · accounts  2.1 · payouts 1.3 · net mean $ +1,609 median $ +1,111 · below zero  29% · out of pocket $689 / $1,378
+      starts ≤2023 net $+179 · 2024+ $+3,222 · 2 ticks $+1,347 · checks [nnnnY]
+    → 3/1/3/1: FAIL
+
+Checks: [net mean higher + median not lower | cash ≤6 mo not lower | below zero not higher | both eras | 2 ticks net > 0], against the better reference book at the same fee tier
+VERDICT: FAIL 0 of 16 — a direct account better than the evaluation route

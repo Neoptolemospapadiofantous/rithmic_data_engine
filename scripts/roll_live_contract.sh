@@ -50,6 +50,45 @@ select a.ts_event at time zone 'America/New_York', round(a.p0::numeric,2), round
        round(extract(epoch from a.ts_event - a.t0))
 from s a join s b on b.symbol='ES' and b.pct between 0.35 and 1.30 and abs(extract(epoch from b.ts_event - a.ts_event)) <= 120
 where a.symbol='NQ' and a.pct between 0.45 and 1.40 order by a.ts_event desc limit 1" 2>>"$RLOG")
+# Which month is the feed on?  (2026-12-07: a plain evening gap, 2026-11-17 18:00 ET, NQ +0.94 % with ES +0.54 %, sits inside the
+# step bands — a step alone can be a gap, and a roll that lands on a gap can fall outside them.)  Databento's per-contract 1-minute
+# closes (available about 8 hours late, a fraction of a cent a call) are compared with the feed's own bar of the same minute:
+# within 0.25 % of one contract and at least 0.5 % from the other = that month.  Any failure = "unknown" and the step decides alone.
+ident=$(python3 - "$OLD" "$NEW" <<'IDPY' 2>>"$RLOG"
+import sys, io, csv, datetime as dt, requests
+old, new = (x[1:] if x.startswith('M') and len(x) == 5 else x for x in sys.argv[1:3])
+key = None
+for line in open('/home/theone/Desktop/bot/.env'):
+    if line.startswith('DATABENTO_API_KEY='): key = line.split('=', 1)[1].strip().strip('"').strip("'")
+try:
+    U = 'https://hist.databento.com/v0/'
+    end = requests.get(U + 'metadata.get_dataset_range', params=dict(dataset='GLBX.MDP3'), auth=(key, ''), timeout=40).json()['end']
+    e = dt.datetime.fromisoformat(end[:19] + '+00:00') - dt.timedelta(minutes=2); s = e - dt.timedelta(hours=6)
+    r = requests.post(U + 'timeseries.get_range', auth=(key, ''), timeout=90, data=dict(dataset='GLBX.MDP3', symbols=f'{old},{new}', schema='ohlcv-1m',
+        stype_in='raw_symbol', start=s.strftime('%Y-%m-%dT%H:%M'), end=e.strftime('%Y-%m-%dT%H:%M'), encoding='csv', pretty_px='true', pretty_ts='true', map_symbols='true'))
+    last = {}
+    for x in csv.DictReader(io.StringIO(r.text)): last[x['symbol']] = (x['ts_event'][:16].replace('T', ' '), float(x['close']))
+    print(f"{last[old][0]}|{last[old][1]}|{last[new][0]}|{last[new][1]}")
+except Exception as ex:
+    sys.stderr.write(f'identity lookup failed: {type(ex).__name__}\n')
+IDPY
+)
+month=unknown; idnote="no per-contract prices"; t_old=""
+if [[ "$ident" == *"|"*"|"*"|"* ]]; then
+  IFS='|' read -r t_old c_old t_new c_new <<<"$ident"
+  f_old=$("${PSQL[@]}" -c "select close from bars_1m where symbol='NQ' and minute='$t_old+00'" 2>>"$RLOG"); f_new=$("${PSQL[@]}" -c "select close from bars_1m where symbol='NQ' and minute='$t_new+00'" 2>>"$RLOG")
+  if [[ -n "$f_old" && -n "$f_new" ]]; then
+    month=$(awk -v fo="$f_old" -v co="$c_old" -v fn="$f_new" -v cn="$c_new" 'BEGIN{ a=(fo-co)/co*100; if(a<0)a=-a; b=(fn-cn)/cn*100; if(b<0)b=-b;
+      if (a<=0.25 && b>=0.5) print "old"; else if (b<=0.25 && a>=0.5) print "new"; else print "unknown" }')
+    idnote="feed $f_old vs $OLD $c_old at $t_old UTC; feed $f_new vs $NEW $c_new at $t_new UTC"
+  else idnote="no feed bar at the reference minute"; fi
+fi
+say "feed month by price: $month ($idnote)"
+if [[ "$month" == "old" && -n "$feed" ]]; then
+  step_t=$(cut -d'|' -f1 <<<"$feed"); ref_et=$(TZ=America/New_York date -d "$t_old UTC" '+%F %T')
+  if [[ "$step_t" < "$ref_et" ]]; then say "the step at $step_t ET is BEFORE the price check ($ref_et ET) that still shows $OLD — it was a gap, not the roll"; feed=""; fi
+fi
+if [[ "$month" == "new" && -z "$feed" ]]; then feed="by price|||||"; say "no step seen, but the feed's prices are the $NEW month's — treated as moved"; fi
 if [[ -z "$feed" ]]; then
   say "the feed has NOT moved to the next month yet (no roll step in NQ + ES since $roll − 2 days) — bot left on $OLD"
   [[ ! -f "$STATE.warned-$today" ]] && { notify "⚠️ contract NOT switched: the price feed is still on the $OLD month, so the bot stays on $OLD (consistent). Trying again next weekday 08:00 ET."; [[ $CHECK -eq 0 ]] && touch "$STATE.warned-$today"; }

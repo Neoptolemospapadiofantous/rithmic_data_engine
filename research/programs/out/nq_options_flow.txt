@@ -1,0 +1,29 @@
+INTRADAY NQ OPTIONS FLOW — CME trades with the aggressor side, every NQ option product; flags gate and 10:00 direction trade
+expiry rule against CME definitions (1 file(s), 32898 option symbols): 99.5 % the same day · misses: NQM7 C43000: rule 2027-06-18 vs CME 2027-06-17; NQM7 C37500: rule 2027-06-18 vs CME 2027-06-17; NQM7 P43000: rule 2027-06-18 vs CME 2027-06-17; NQM7 P37500: rule 2027-06-18 vs CME 2027-06-17; NQM7 C6500: rule 2027-06-18 vs CME 2027-06-17; NQM7 C9000: rule 2027-06-18 vs CME 2027-06-17
+  by product: NQ 1776/1936 · Q1A 1712/1712 · Q1B 1746/1746 · Q1C 1734/1734 · Q1D 1238/1238 · Q2A 1132/1132 · Q2B 1136/1136 · Q2C 1094/1094 · Q2D 1120/1120 · Q3A 1304/1304 · Q3B 980/980 · Q3C 974/974 · Q3D 976/976 · Q4A 1838/1838 · Q4B 958/958 · Q4C 916/916 · Q4D 944/944 · Q5B 884/884 · Q5D 940/940 · QN1 1448/1448 · QN2 1220/1220 · QN3 2138/2138 · QN4 1212/1212 · QNE 3318/3318
+trades read: 21,424,514 · option outrights 18,249,414 (85.2 %; the rest are spreads and other symbols, left out) · with an aggressor side 18,248,460 (0.0 % of outrights had none, left out) · the feed carries no block trades
+RTH trades by product: QN3 1,079,239 · QNE 1,039,100 · QN2 885,317 · QN1 869,101 · NQ 787,011 · QN4 784,288 · Q1C 513,195 · Q3C 511,188 · Q2C 497,670 · Q3D 496,850 · Q4C 494,209 · Q1B 481,459 · Q1D 478,590 · Q2A 472,370 · Q2D 451,730 · Q2B 451,541 · Q3B 451,112 · Q4A 450,889 · Q1A 437,411 · Q4B 434,638 · Q4D 426,387 · Q3A 407,829 · Q5D 108,293 · Q5C 91,933 · Q5A 90,970 · Q5B 84,451
+sessions with option trades: 1187 (20220502 → 20261204)
+list (the live rule): 718 flags · path found 100.0 % · same exit 100.0 % · mean difference 0.00 pt
+
+FLAGS — evaluation from a FRESH start, 1122 starts 20220502 → 20260930; the live rule passes 67 % within 40 sessions (bootstrap 5th–95th 54–75 %); its flags in the period: 307, net +0.654 R
+1 flags only with the flow, every expiry: 112 of 307 flags with the flow (45 against it, 150 no reading)
+   pass rate 42 % vs 67 % · paired bootstrap difference 5th -38.3 · median -25.8 · 95th -11.8 points → NOT above 0
+   net R per flag: with the flow +0.324 · against it +0.080 · random subsets of 112: mean +0.649, 95th percentile +1.235 (17th percentile) → NOT above
+   halves (split 20240611): gate +0.134 R on 60 vs all +0.567 · gate +0.542 R on 52 vs all +0.741 → does NOT hold in both → no
+2 flags only with the flow, 0–1 day options: 92 of 307 flags with the flow (45 against it, 170 no reading)
+   pass rate 59 % vs 67 % · paired bootstrap difference 5th -25.6 · median -11.9 · 95th +0.6 points → NOT above 0
+   net R per flag: with the flow +0.825 · against it -0.040 · random subsets of 92: mean +0.651, 95th percentile +1.321 (69th percentile) → NOT above
+   halves (split 20240611): gate +1.162 R on 43 vs all +0.567 · gate +0.530 R on 49 vs all +0.741 → does NOT hold in both → no
+
+DIRECTION — one trade a day at the 10:00 close on the side of the flow 09:30–10:00, exit 15:55, 0.50 point cost and slip, no stop
+3 the flow side, every expiry: 615 days with a reading of 1187 · net +7.06 pts a trade, t +1.06, 53 % positive · halves +3.70 / +10.41
+   agrees with the 09:30→10:00 move on 417 days (+10.58 pts) · disagrees on 197: the flow side -0.98 pts vs the move's side -0.02 pts → no
+4 the flow side, 0–1 day options: 578 days with a reading of 1187 · net +8.50 pts a trade, t +1.07, 55 % positive · halves +9.19 / +7.81
+   agrees with the 09:30→10:00 move on 421 days (+18.21 pts) · disagrees on 156: the flow side -16.84 pts vs the move's side +15.84 pts → no
+
+by year, net R of the live rule's flags with / against the every-expiry flow: 2022: +1.49 / -0.62 · 2023: +0.01 / +1.04 · 2024: +0.29 / -0.49 · 2025: +0.20 / +0.93 · 2026: +0.30 / -0.34
+the every-expiry flow side at 10:00 equals the side of the move since the open on 69 % of 640 days
+limits: one period of 4.5 years; the market-maker / customer split (the reel's top tool) is not in this data; forward use needs a live options feed.
+
+VERDICT: FAIL 0 of 4 — intraday NQ options flow adds nothing to the flags or to the 10:00 direction

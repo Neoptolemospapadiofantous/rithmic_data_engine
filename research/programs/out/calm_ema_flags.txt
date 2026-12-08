@@ -1,0 +1,88 @@
+# Flags taken while price is calm and following the EMA — research/preregistered/2026-12-08_calm_ema_flags.md
+3199 flags 20100702 → 20261202; bars 5,443,940
+
+# W = 30 minutes — 3199 flags classified; all flags: 2010-19 +0.175 R, 2020-26 +0.408 R; medians STRAIGHT +0.22 SIDE 0.73 HUG 1.09; RULE true 0 %
+
+Some W = 30 read is positive in both periods with pooled p < 0.10 → the smaller windows are run.
+
+# W = 15 minutes — 3199 flags classified; all flags: 2010-19 +0.175 R, 2020-26 +0.408 R; medians STRAIGHT +0.32 SIDE 0.93 HUG 1.25; RULE true 2 %
+
+# W = 10 minutes — 3199 flags classified; all flags: 2010-19 +0.175 R, 2020-26 +0.408 R; medians STRAIGHT +0.28 SIDE 1.00 HUG 1.35; RULE true 3 %
+
+## W 30 · STRAIGHT — FAIL [YnYY]
+  2010-19: CALM +0.448 R (n 386, total +172.8 R)  REST +0.119 R (n 1139)  difference +0.329, p 0.106
+  2020-26: CALM +0.824 R (n 348, total +286.9 R)  REST +0.274 R (n 1076)  difference +0.551, p 0.028
+  pooled difference +0.432 R (p 0.013); twin from the previous session +0.029 R (p 0.434)
+## W 30 · SIDE — FAIL [YnYY]
+  2010-19: CALM +0.150 R (n 345, total +51.8 R)  REST +0.217 R (n 1180)  difference -0.067, p 0.608
+  2020-26: CALM +0.989 R (n 317, total +313.6 R)  REST +0.242 R (n 1107)  difference +0.747, p 0.006
+  pooled difference +0.322 R (p 0.046); twin from the previous session +0.108 R (p 0.273)
+## W 30 · HUG — FAIL [Ynnn]
+  2010-19: CALM -0.008 R (n 398, total -3.3 R)  REST +0.277 R (n 1127)  difference -0.285, p 0.908
+  2020-26: CALM +0.259 R (n 360, total +93.3 R)  REST +0.459 R (n 1064)  difference -0.200, p 0.796
+  pooled difference -0.246 R (p 0.938); twin from the previous session +0.179 R (p 0.163)
+## W 30 · RULE — FAIL [nnnn]
+  2010-19: CALM -0.972 R (n 5, total -4.9 R)  REST +0.178 R (n 1770)  difference -1.150, p 0.948
+  2020-26: CALM +1.884 R (n 5, total +9.4 R)  REST +0.403 R (n 1419)  difference +1.481, p 0.323
+  pooled difference +0.178 R (p 0.454); twin from the previous session +0.957 R (p 0.360)
+## W 15 · STRAIGHT — FAIL [YnYY]
+  2010-19: CALM +0.469 R (n 382, total +179.3 R)  REST +0.113 R (n 1143)  difference +0.356, p 0.088
+  2020-26: CALM +0.732 R (n 340, total +248.9 R)  REST +0.307 R (n 1084)  difference +0.425, p 0.084
+  pooled difference +0.386 R (p 0.027); twin from the previous session -0.123 R (p 0.766)
+## W 15 · SIDE — FAIL [nnnn]
+  2010-19: CALM +nan R (n 0, total +0.0 R)  REST +nan R (n 1525)  difference +nan, p 1.000
+  2020-26: CALM +nan R (n 0, total +0.0 R)  REST +nan R (n 1424)  difference +nan, p 1.000
+  pooled difference +nan R (p 1.000); twin from the previous session -0.165 R (p 0.833)
+## W 15 · HUG — FAIL [Ynnn]
+  2010-19: CALM -0.020 R (n 388, total -7.8 R)  REST +0.278 R (n 1137)  difference -0.298, p 0.924
+  2020-26: CALM -0.045 R (n 351, total -15.7 R)  REST +0.557 R (n 1073)  difference -0.601, p 0.998
+  pooled difference -0.445 R (p 0.999); twin from the previous session +0.091 R (p 0.303)
+## W 15 · RULE — FAIL [nnnY]
+  2010-19: CALM +1.092 R (n 40, total +43.7 R)  REST +0.154 R (n 1735)  difference +0.938, p 0.138
+  2020-26: CALM +0.088 R (n 33, total +2.9 R)  REST +0.416 R (n 1391)  difference -0.328, p 0.675
+  pooled difference +0.368 R (p 0.259); twin from the previous session +1.536 R (p 0.125)
+## W 10 · STRAIGHT — FAIL [YnYY]
+  2010-19: CALM +0.365 R (n 383, total +139.8 R)  REST +0.148 R (n 1142)  difference +0.217, p 0.187
+  2020-26: CALM +0.483 R (n 354, total +171.0 R)  REST +0.384 R (n 1070)  difference +0.099, p 0.362
+  pooled difference +0.160 R (p 0.194); twin from the previous session +0.108 R (p 0.270)
+## W 10 · SIDE — FAIL [nnnn]
+  2010-19: CALM +nan R (n 0, total +0.0 R)  REST +nan R (n 1525)  difference +nan, p 1.000
+  2020-26: CALM +nan R (n 0, total +0.0 R)  REST +nan R (n 1424)  difference +nan, p 1.000
+  pooled difference +nan R (p 1.000); twin from the previous session -0.159 R (p 0.811)
+## W 10 · HUG — FAIL [Ynnn]
+  2010-19: CALM -0.123 R (n 384, total -47.1 R)  REST +0.312 R (n 1141)  difference -0.434, p 0.984
+  2020-26: CALM -0.048 R (n 349, total -16.9 R)  REST +0.557 R (n 1075)  difference -0.605, p 0.998
+  pooled difference -0.518 R (p 1.000); twin from the previous session -0.064 R (p 0.644)
+## W 10 · RULE — FAIL [nnnn]
+  2010-19: CALM +0.684 R (n 51, total +34.9 R)  REST +0.160 R (n 1724)  difference +0.524, p 0.206
+  2020-26: CALM -0.061 R (n 41, total -2.5 R)  REST +0.422 R (n 1383)  difference -0.484, p 0.787
+  pooled difference +0.075 R (p 0.433); twin from the previous session +0.513 R (p 0.280)
+
+Checks: [enough flags | better in both periods + Holm | beats the previous-session twin | CALM total R positive in both periods]
+VERDICT: FAIL 0 of 12 — flags while price is calm and on the flag's side of the EMA
+
+# ADDENDUM — STRAIGHT at longer windows (16 reads in the Holm count; prior smallest pooled p values 0.013, 0.027, 0.046)
+
+# W = 45 minutes — 3199 flags classified; all flags: 2010-19 +0.175 R, 2020-26 +0.408 R; medians STRAIGHT +0.16 SIDE 0.67 HUG 1.05; RULE true 0 %
+
+# W = 60 minutes — 3197 flags classified; all flags: 2010-19 +0.177 R, 2020-26 +0.408 R; medians STRAIGHT +0.13 SIDE 0.62 HUG 1.05; RULE true 0 %
+
+# W = 90 minutes — 3186 flags classified; all flags: 2010-19 +0.181 R, 2020-26 +0.410 R; medians STRAIGHT +0.10 SIDE 0.60 HUG 1.05; RULE true 0 %
+
+# W = 120 minutes — 3170 flags classified; all flags: 2010-19 +0.181 R, 2020-26 +0.412 R; medians STRAIGHT +0.09 SIDE 0.58 HUG 1.06; RULE true 0 %
+## W 45 · STRAIGHT — FAIL [YnYY]
+  2010-19: CALM +0.267 R (n 387, total +103.2 R)  REST +0.180 R (n 1138)  difference +0.086, p 0.361
+  2020-26: CALM +0.947 R (n 356, total +337.0 R)  REST +0.229 R (n 1068)  difference +0.718, p 0.007
+  pooled difference +0.389 R (p 0.020); twin +0.080 R (p 0.324)
+## W 60 · STRAIGHT — FAIL [YnYY]
+  2010-19: CALM +0.047 R (n 388, total +18.3 R)  REST +0.258 R (n 1135)  difference -0.211, p 0.818
+  2020-26: CALM +1.030 R (n 350, total +360.5 R)  REST +0.206 R (n 1074)  difference +0.824, p 0.003
+  pooled difference +0.281 R (p 0.067); twin +0.140 R (p 0.214)
+## W 90 · STRAIGHT — FAIL [YnYY]
+  2010-19: CALM +0.367 R (n 398, total +146.0 R)  REST +0.152 R (n 1116)  difference +0.214, p 0.190
+  2020-26: CALM +1.097 R (n 354, total +388.3 R)  REST +0.183 R (n 1068)  difference +0.914, p 0.001
+  pooled difference +0.543 R (p 0.002); twin +0.132 R (p 0.228)
+## W 120 · STRAIGHT — FAIL [YnYY]
+  2010-19: CALM +0.416 R (n 382, total +159.0 R)  REST +0.152 R (n 1117)  difference +0.264, p 0.153
+  2020-26: CALM +0.850 R (n 343, total +291.7 R)  REST +0.272 R (n 1078)  difference +0.578, p 0.025
+  pooled difference +0.411 R (p 0.018); twin +0.198 R (p 0.137)

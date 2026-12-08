@@ -1,0 +1,42 @@
+THE FLAG DAY FILTER (small opening gap AND not expiry week) ON ANOTHER MARKET, ES — net R per flag, no account
+lists: NQ 2774 flags 20100702 → 20261202 · ES 2401 flags 20100702 → 20261202 (entries 09:30–11:00, skips: earnings, CPI, Fed days)
+
+A  ES, the years before the filter's data: 20110901 → 20211125 · 989 flag days · 1346 flags · all days net -0.319 R (gross +0.062)
+  FILTER small gap AND not expiry wk   38 % of flag days ·   512 flags · net -0.411 R (gross -0.019, 12 % positive) · other days net -0.263 R on 834
+    small gap only (not judged)        47 % of flag days ·   636 flags · net -0.455 R (gross -0.058, 12 % positive) · other days net -0.198 R on 710
+    not expiry week only (not judged)   80 % of flag days ·  1081 flags · net -0.306 R (gross +0.072, 13 % positive) · other days net -0.374 R on 265
+  first half (20110901 → 20170209): FILTER -0.490 R on 192 days · other -0.505 R on 302 days · above
+  second half (20170214 → 20211125): FILTER -0.330 R on 181 days · other -0.033 R on 314 days · NOT above
+  random sets of 373 flag days: mean -0.319 R, 95th percentile -0.132 R; FILTER -0.411 R = 20th percentile
+  rule: above all days NO · above the 95th percentile of random NO · above the other days in both halves NO → not confirmed
+
+B  ES, the filter's own years: 20211126 → 20261203 · 611 flag days · 906 flags · all days net -0.059 R (gross +0.135)
+  FILTER small gap AND not expiry wk   40 % of flag days ·   358 flags · net +0.221 R (gross +0.417, 15 % positive) · other days net -0.241 R on 548
+    small gap only (not judged)        50 % of flag days ·   448 flags · net +0.103 R (gross +0.299, 14 % positive) · other days net -0.217 R on 458
+    not expiry week only (not judged)   79 % of flag days ·   716 flags · net +0.053 R (gross +0.247, 13 % positive) · other days net -0.481 R on 190
+  first half (20211126 → 20240506): FILTER -0.065 R on 120 days · other -0.304 R on 185 days · above
+  second half (20240507 → 20261202): FILTER +0.491 R on 124 days · other -0.177 R on 182 days · above
+  random sets of 244 flag days: mean -0.069 R, 95th percentile +0.159 R; FILTER +0.221 R = 98th percentile
+  rule: above all days yes · above the 95th percentile of random yes · above the other days in both halves yes → CONFIRMED
+
+REFERENCE  NQ, the years before (pass rate judged 2026-12-06: NOT CONFIRMED): 20110901 → 20211125 · 1167 flag days · 1671 flags · all days net +0.284 R (gross +0.527)
+  FILTER small gap AND not expiry wk   41 % of flag days ·   692 flags · net +0.413 R (gross +0.660, 16 % positive) · other days net +0.193 R on 979
+    small gap only (not judged)        51 % of flag days ·   866 flags · net +0.260 R (gross +0.506, 15 % positive) · other days net +0.310 R on 805
+    not expiry week only (not judged)   79 % of flag days ·  1327 flags · net +0.351 R (gross +0.594, 15 % positive) · other days net +0.027 R on 344
+  first half (20110901 → 20161227): FILTER +0.247 R on 241 days · other -0.069 R on 342 days · above
+  second half (20161229 → 20211125): FILTER +0.579 R on 237 days · other +0.455 R on 347 days · above
+  random sets of 478 flag days: mean +0.285 R, 95th percentile +0.484 R; FILTER +0.413 R = 86th percentile
+  (reference only, not judged)
+
+REFERENCE  NQ, the filter's own years: 20211126 → 20261203 · 612 flag days · 909 flags · all days net +0.474 R (gross +0.529)
+  FILTER small gap AND not expiry wk   42 % of flag days ·   368 flags · net +0.707 R (gross +0.766, 17 % positive) · other days net +0.315 R on 541
+    small gap only (not judged)        50 % of flag days ·   438 flags · net +0.636 R (gross +0.696, 17 % positive) · other days net +0.322 R on 471
+    not expiry week only (not judged)   80 % of flag days ·   728 flags · net +0.635 R (gross +0.690, 16 % positive) · other days net -0.176 R on 181
+  first half (20211126 → 20240507): FILTER +0.643 R on 133 days · other +0.114 R on 173 days · above
+  second half (20240509 → 20261202): FILTER +0.777 R on 122 days · other +0.508 R on 184 days · above
+  random sets of 255 flag days: mean +0.485 R, 95th percentile +0.776 R; FILTER +0.707 R = 90th percentile
+  (reference only, not judged)
+
+limit: the filter was chosen for the pass rate from a low-room start, not for R per flag; "not confirmed" here is not "proved useless".
+
+VERDICT: PASS 1 of 2 — confirmed on arm B (bar per arm: net R per flag on filter days above all days, above the 95th percentile of 1,000 random day sets, above the other days in both halves)
