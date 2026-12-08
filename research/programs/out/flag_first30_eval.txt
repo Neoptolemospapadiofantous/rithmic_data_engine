@@ -1,0 +1,18 @@
+# The evaluation with flag entries in the first 30 minutes only — research/preregistered/2026-12-08_flag_first30_eval.md
+starts 1647 (2020-22 761, 2023-26 886) · 2 NQ a flag · target $3000 · room $2000 · day stop $1200
+
+## 1 tick
+  LIVE 09:30-11:00   flags  504 · pass 54.6% (2020-22 56.4%, 2023-26 53.0%) · median sessions to pass   10 · unfinished   0% · evaluations per pass 1.8
+  W30 09:30-10:00    flags  203 · pass 44.1% (2020-22 45.1%, 2023-26 43.2%) · median sessions to pass   21 · unfinished   0% · evaluations per pass 2.3
+  W60 09:30-10:30    flags  401 · pass 54.8% (2020-22 52.7%, 2023-26 56.7%) · median sessions to pass   12 · unfinished   0% · evaluations per pass 1.8
+
+## 2 ticks
+  LIVE 09:30-11:00   flags  504 · pass 53.6% (2020-22 56.1%, 2023-26 51.4%) · median sessions to pass   10 · unfinished   0% · evaluations per pass 1.9
+  W30 09:30-10:00    flags  203 · pass 42.4% (2020-22 43.1%, 2023-26 41.8%) · median sessions to pass   20 · unfinished   0% · evaluations per pass 2.4
+  W60 09:30-10:30    flags  401 · pass 53.6% (2020-22 51.9%, 2023-26 55.0%) · median sessions to pass   12 · unfinished   0% · evaluations per pass 1.9
+
+## Control: 200 random cuts of the LIVE list keeping the same number of flags per year
+  W30 09:30-10:00    pass 44.1% vs LIVE 54.6% · random cuts median 48.3%, 95th pct 61.0% · +5 pts all and both eras: no · not below LIVE at 2 ticks: no · sessions ≤ 1.5× LIVE: no · ≥ 95th pct of random cuts: no → FAIL
+  W60 09:30-10:30    pass 54.8% vs LIVE 54.6% · random cuts median 51.7%, 95th pct 56.8% · +5 pts all and both eras: no · not below LIVE at 2 ticks: yes · sessions ≤ 1.5× LIVE: yes · ≥ 95th pct of random cuts: no → FAIL
+
+VERDICT: FAIL 0 of 2 — flag entries limited to the first 30 / 60 minutes on the Lucid Pro 50K evaluation

@@ -1,0 +1,14 @@
+T1 - overnight fade with a resting limit vs the same signals at market (NQ 1m, points per trade after cost)
+sessions 4213, 2010-07-01 -> 2026-12-04
+
+Asia 19:00-02:00 k 1.5 LIMIT: n 12204 (A 6947, B 5257) | mean pts A -0.71  B -1.35  all -0.98 | win 32% | t -7.96 p 1.0000 | control n 12137 mean -0.99, better-than-control p 0.4787 | FAIL
+    exits of the limit version: target 31%  stop 67%  time 2% | market version: n 12137, mean -0.99 pts
+Asia 19:00-02:00 k 2.0 LIMIT: n 11187 (A 6281, B 4906) | mean pts A -0.75  B -1.89  all -1.25 | win 28% | t -8.82 p 1.0000 | control n 10420 mean -0.94, better-than-control p 0.9251 | FAIL
+    exits of the limit version: target 25%  stop 71%  time 4% | market version: n 10420, mean -0.94 pts
+London 03:00-08:00 k 1.5 LIMIT: n 9979 (A 5836, B 4143) | mean pts A -0.46  B -0.95  all -0.66 | win 38% | t -2.66 p 0.9961 | control n 9680 mean -0.63, better-than-control p 0.5329 | FAIL
+    exits of the limit version: target 28%  stop 57%  time 15% | market version: n 9680, mean -0.63 pts
+London 03:00-08:00 k 2.0 LIMIT: n 7606 (A 4342, B 3264) | mean pts A -0.64  B -0.37  all -0.52 | win 34% | t -1.76 p 0.9609 | control n 6879 mean -0.54, better-than-control p 0.4836 | FAIL
+    exits of the limit version: target 22%  stop 60%  time 18% | market version: n 6879, mean -0.54 pts
+
+Bar per read: >= min trades in each period, mean > 0 in both, t >= 2.5, p <= 0.05/9 (Bonferroni over the nine registered reads - stricter than the registered Holm, so a FAIL here is checked by hand against Holm), better than control p < 0.05.
+VERDICT: FAIL 0 of 4 - overnight VWAP-SD fade entered with a resting limit (control = the same signals at market)

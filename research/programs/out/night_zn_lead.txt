@@ -1,0 +1,9 @@
+T3 - ZN (10-year note) 30-minute move with NQ flat: trade NQ for the next 30 minutes (points per trade after cost)
+ZN bars 4,271,697, NQ sessions 4213
+
+Asia 19:00-02:00: n 1272 (A 678, B 594) | mean pts A -0.55  B -1.37  all -0.93 | win 40% | t -2.38 p 0.9913 | control n 1668 mean -0.79, better-than-control p 0.6157 | FAIL
+London 03:00-08:00: n 945 (A 518, B 427) | mean pts A -0.23  B -0.16  all -0.19 | win 48% | t -0.39 p 0.6514 | control n 1328 mean -0.54, better-than-control p 0.2933 | FAIL
+
+Control = the same rule with the ZN move taken from the previous session at the same clock time.
+Bar per read: >= min trades in each period, mean > 0 in both, t >= 2.5, p <= 0.05/9 (Bonferroni over the nine registered reads - stricter than the registered Holm, so a FAIL here is checked by hand against Holm), better than control p < 0.05.
+VERDICT: FAIL 0 of 2 - ZN 30-minute move leading NQ overnight

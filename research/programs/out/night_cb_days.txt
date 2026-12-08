@@ -1,0 +1,12 @@
+T2 - central-bank decision days outside the US: go with the reaction, flat 09:25 ET (NQ points per trade after cost)
+ECB: 149 dates | per year 2010:6 2011:12 2012:12 2013:12 2014:12 2015:8 2016:8 2017:8 2018:8 2019:8 2020:8 2021:8 2022:8 2023:8 2024:8 2025:8 2026:7
+BOE: 156 dates | per year 2010:6 2011:12 2012:12 2013:12 2014:12 2015:12 2016:11 2017:8 2018:8 2019:8 2020:8 2021:8 2022:8 2023:8 2024:8 2025:8 2026:7
+BOJ: 163 dates | per year 2010:7 2011:14 2012:14 2013:14 2014:14 2015:14 2016:8 2017:8 2018:8 2019:8 2020:7 2021:8 2022:8 2023:8 2024:8 2025:8 2026:7
+
+ECB decision day: n 81 (A 51, B 30) | mean pts A -1.28  B +13.68  all +4.26 | win 47% | t +0.99 p 0.1620 | control n 134 mean -0.84, better-than-control p 0.1502 | FAIL
+BOE decision day: n 86 (A 49, B 37) | mean pts A -0.23  B +8.69  all +3.61 | win 44% | t +0.77 p 0.2222 | control n 159 mean +6.64, better-than-control p 0.6856 | FAIL
+BOJ decision day: n 88 (A 54, B 34) | mean pts A -1.35  B +7.76  all +2.17 | win 43% | t +0.37 p 0.3551 | control n 177 mean +5.52, better-than-control p 0.6642 | FAIL
+
+Control = the same rule at the same clock time on the same weekday one week before and after each event.
+Bar per read: >= min trades in each period, mean > 0 in both, t >= 2.5, p <= 0.05/9 (Bonferroni over the nine registered reads - stricter than the registered Holm, so a FAIL here is checked by hand against Holm), better than control p < 0.05.
+VERDICT: FAIL 0 of 3 - ECB / BOE / BOJ decision days, trade with the reaction

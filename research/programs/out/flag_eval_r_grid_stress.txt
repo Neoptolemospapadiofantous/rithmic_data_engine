@@ -1,0 +1,16 @@
+# Addendum: the evaluation grid at measured slippage and by year — descriptive
+
+## Pass % at 2 NQ by slippage per side (the live bot measured 3-4 ticks on all 6 of its entries)
+  1 tick(s): RULE 68.2% · NONE 68.2% · 6 R 57.9% · 4 R 50.9% · 3 R 42.4% · 2 R 37.0%
+  2 tick(s): RULE 65.6% · NONE 65.6% · 6 R 54.8% · 4 R 49.5% · 3 R 41.7% · 2 R 36.8%
+  4 tick(s): RULE 63.4% · NONE 64.3% · 6 R 52.5% · 4 R 47.1% · 3 R 40.3% · 2 R 33.7%
+  6 tick(s): RULE 62.5% · NONE 63.5% · 6 R 51.2% · 4 R 45.4% · 3 R 36.1% · 2 R 27.1%
+
+## By start year: stop size of the year's flags, and the RULE pass % at 1 / 2 NQ (4 ticks)
+  2020: flags  78 · stop median   9.5 pts (= $380 at 2 NQ) · pass 2 NQ  61.7% (1 tick  64.8%), fail  38.3%, median 10 sessions · pass 1 NQ  67.6%, fail  32.4%
+  2021: flags  81 · stop median   9.0 pts (= $360 at 2 NQ) · pass 2 NQ  57.9% (1 tick  62.2%), fail  42.1%, median 8 sessions · pass 1 NQ  64.6%, fail  35.4%
+  2022: flags  74 · stop median  15.1 pts (= $605 at 2 NQ) · pass 2 NQ  57.9% (1 tick  68.1%), fail  42.1%, median 7 sessions · pass 1 NQ  65.7%, fail  34.3%
+  2023: flags  77 · stop median  11.0 pts (= $440 at 2 NQ) · pass 2 NQ  57.3% (1 tick  66.4%), fail  42.7%, median 10 sessions · pass 1 NQ  52.6%, fail  35.2%
+  2024: flags  78 · stop median  10.4 pts (= $415 at 2 NQ) · pass 2 NQ  72.9% (1 tick  74.1%), fail  27.1%, median 8 sessions · pass 1 NQ  79.2%, fail  20.8%
+  2025: flags  64 · stop median  18.8 pts (= $750 at 2 NQ) · pass 2 NQ  70.4% (1 tick  70.4%), fail  29.6%, median 8 sessions · pass 1 NQ  53.0%, fail  47.0%
+  2026: flags  52 · stop median  23.6 pts (= $945 at 2 NQ) · pass 2 NQ  68.0% (1 tick  74.4%), fail  32.0%, median 7 sessions · pass 1 NQ  75.2%, fail  24.8%

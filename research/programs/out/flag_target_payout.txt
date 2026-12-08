@@ -1,0 +1,32 @@
+# Flags with a 2 R / 2.5 R target through the Lucid Pro 50K account — research/preregistered/2026-12-08_flag_target_payout.md
+flags walked 3199 of 3199 · sessions 20211126 → 20261113 · starts 901 (491 to 2023, 410 from 2024)
+
+## The flag itself, all flags walked (gross points)
+  LIST  mean +4.28 pts (+0.478 R) · win 14% · best +742 · since 2021-11-26: +8.23 pts, win 14%
+  BASE  mean +4.27 pts (+0.478 R) · win 14% · best +742 · since 2021-11-26: +8.21 pts, win 14%
+  T20   mean +0.44 pts (+0.051 R) · win 35% · best +157 · since 2021-11-26: +0.38 pts, win 34%
+  T25   mean +0.76 pts (+0.090 R) · win 31% · best +196 · since 2021-11-26: +0.96 pts, win 30%
+
+## The account, 1 tick of slippage (12 months from each start)
+  LIST (the list's own exits)  first cash ≤3 mo 21.1% · ≤6 mo 61.2% (to 2023 35.4%, from 2024 92.0%) · median  4.7 mo · never  2.1% · payouts 2.54 · evaluations 3.2 · 12-month net $+3,765 · below zero 2%
+  BASE                         first cash ≤3 mo 21.1% · ≤6 mo 61.2% (to 2023 35.4%, from 2024 92.0%) · median  4.7 mo · never  2.1% · payouts 2.54 · evaluations 3.2 · 12-month net $+3,765 · below zero 2%
+  T20 funded only              first cash ≤3 mo 23.8% · ≤6 mo 58.4% (to 2023 38.7%, from 2024 82.0%) · median  4.5 mo · never  8.3% · payouts 2.16 · evaluations 3.8 · 12-month net $+2,792 · below zero 8%
+  T20 both stages              first cash ≤3 mo 11.4% · ≤6 mo 46.4% (to 2023 14.5%, from 2024 84.6%) · median  5.4 mo · never 18.2% · payouts 2.00 · evaluations 4.9 · 12-month net $+2,447 · below zero 22%
+  T25 funded only              first cash ≤3 mo 21.1% · ≤6 mo 56.5% (to 2023 36.5%, from 2024 80.5%) · median  4.6 mo · never 12.8% · payouts 2.14 · evaluations 3.9 · 12-month net $+2,742 · below zero 14%
+  T25 both stages              first cash ≤3 mo 16.9% · ≤6 mo 55.5% (to 2023 30.3%, from 2024 85.6%) · median  4.9 mo · never 17.3% · payouts 2.05 · evaluations 4.8 · 12-month net $+2,575 · below zero 18%
+
+## The account, 2 ticks of slippage (12 months from each start)
+  LIST (the list's own exits)  first cash ≤3 mo 20.6% · ≤6 mo 60.2% (to 2023 35.4%, from 2024 89.8%) · median  4.8 mo · never  2.9% · payouts 2.50 · evaluations 3.8 · 12-month net $+3,547 · below zero 3%
+  BASE                         first cash ≤3 mo 20.6% · ≤6 mo 60.2% (to 2023 35.4%, from 2024 89.8%) · median  4.8 mo · never  2.9% · payouts 2.50 · evaluations 3.8 · 12-month net $+3,547 · below zero 3%
+  T20 funded only              first cash ≤3 mo 18.5% · ≤6 mo 53.3% (to 2023 30.3%, from 2024 80.7%) · median  4.9 mo · never  7.7% · payouts 2.03 · evaluations 3.2 · 12-month net $+2,568 · below zero 9%
+  T20 both stages              first cash ≤3 mo 10.3% · ≤6 mo 41.6% (to 2023  7.3%, from 2024 82.7%) · median  5.0 mo · never 31.0% · payouts 1.73 · evaluations 4.5 · 12-month net $+1,971 · below zero 36%
+  T25 funded only              first cash ≤3 mo 19.1% · ≤6 mo 54.1% (to 2023 33.4%, from 2024 78.8%) · median  4.9 mo · never  7.7% · payouts 2.08 · evaluations 3.8 · 12-month net $+2,548 · below zero 9%
+  T25 both stages              first cash ≤3 mo 15.6% · ≤6 mo 51.1% (to 2023 25.3%, from 2024 82.0%) · median  5.1 mo · never 19.4% · payouts 1.88 · evaluations 5.0 · 12-month net $+2,296 · below zero 20%
+
+## Verdict against BASE
+  T20 funded only   ≤6 mo  -2.8 pts (2 ticks  -6.9) · net $-973 (2 ticks $-979) · halves  +3.3 / -10.0 → FAIL
+  T20 both stages   ≤6 mo -14.8 pts (2 ticks -18.5) · net $-1,317 (2 ticks $-1,575) · halves -21.0 /  -7.3 → FAIL
+  T25 funded only   ≤6 mo  -4.7 pts (2 ticks  -6.1) · net $-1,023 (2 ticks $-999) · halves  +1.0 / -11.5 → FAIL
+  T25 both stages   ≤6 mo  -5.7 pts (2 ticks  -9.1) · net $-1,189 (2 ticks $-1,251) · halves  -5.1 /  -6.3 → FAIL
+
+VERDICT: FAIL 0 of 4 — a 2 R / 2.5 R target on the flags for a faster Lucid Pro 50K payout

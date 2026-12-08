@@ -1,0 +1,14 @@
+# Structure change on a 5-second chart, first 30 minutes, short trail — research/preregistered/2026-12-08_open_structure_trail.md
+sessions with ticks: 53 (2026-09-22 → 2026-12-07) · ticks per session median 119,555 · swings per session median 134
+
+## STRUCT
+  PERFECT trades 183 (3.5 a session) · mean -0.45 pts (-0.036 R0) · win 34% · avg win +1.54 R0, avg loss -0.86 R0 · mean R0 11.8 pts · flat at 10:15: 0%
+  HONEST  trades 181 (3.4 a session) · mean -0.82 pts (-0.078 R0) · win 31% · avg win +1.67 R0, avg loss -0.88 R0 · mean R0 11.7 pts · flat at 10:15: 0%
+  judged (honest): n 181 · halves -0.20 / -2.90 pts · t -0.65 p 0.7432 · twin n 175 mean +2.13, better-than-twin p 0.9222 · cost of execution (perfect − honest) +0.38 pts a trade → FAIL
+
+## HALF-R
+  PERFECT trades 183 (3.5 a session) · mean +0.35 pts (+0.033 R0) · win 39% · avg win +0.57 R0, avg loss -0.31 R0 · mean R0 11.9 pts · flat at 10:15: 0%
+  HONEST  trades 184 (3.5 a session) · mean -0.67 pts (-0.049 R0) · win 33% · avg win +0.55 R0, avg loss -0.34 R0 · mean R0 11.7 pts · flat at 10:15: 0%
+  judged (honest): n 184 · halves -0.92 / +0.17 pts · t -1.58 p 0.9420 · twin n 178 mean +0.05, better-than-twin p 0.8473 · cost of execution (perfect − honest) +1.02 pts a trade → FAIL
+
+VERDICT: FAIL 0 of 2 — seconds-chart structure change in the first 30 minutes with a short trail (honest fills, 53 sessions)

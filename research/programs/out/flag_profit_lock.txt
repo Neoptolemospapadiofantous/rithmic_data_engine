@@ -1,0 +1,10 @@
+# Flags: lock in profit after a large run — research/preregistered/2026-12-08_flag_profit_lock.md
+flags walked 3199 of 3199 · baseline re-walk vs the list: mean +4.27 vs +4.28 pts, same sign 100%, median abs difference 0.00 pts
+baseline: flags that ran ≥ 3 R: 891 (27.9%) · of those closed ≤ 0: 432 · mean close of those that ran ≥ 3 R: +36.6 pts
+
+  BASE  mean net +3.56 pts (+0.279 R) · 2010-19 +0.88 · 2020-26 +6.91 · win 14% · evaluation pass 54.6% on 504 live-filtered flags
+  L31   mean net +1.94 pts · vs BASE -1.62 (2010-19 -0.56, 2020-26 -2.94) · paired t -3.43 · flags changed 19.1% (better 440, worse 170) · win 28% · evaluation pass 50.3% → FAIL
+  L42   mean net +2.30 pts · vs BASE -1.26 (2010-19 -0.52, 2020-26 -2.18) · paired t -2.91 · flags changed 15.0% (better 293, worse 186) · win 23% · evaluation pass 50.4% → FAIL
+  L21   mean net +1.90 pts · vs BASE -1.66 (2010-19 -0.56, 2020-26 -3.03) · paired t -3.25 · flags changed 26.6% (better 662, worse 188) · win 32% · evaluation pass 50.4% → FAIL
+
+VERDICT: FAIL 0 of 3 — a one-time profit lock after a 2-4 R run on the 1-minute flags

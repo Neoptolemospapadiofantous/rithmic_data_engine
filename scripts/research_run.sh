@@ -26,7 +26,8 @@ case "$cal" in
   holiday\|*) guard_end=0 ;;
   early_close\|[0-9][0-9][0-9][0-9]) guard_end="$((10#${cal#*|}))" ;;
 esac
-if [[ "$dow" -le 5 && "$guard_end" -gt 900 && "$((10#$hm))" -ge 900 && "$((10#$hm))" -lt "$guard_end" ]]; then
+# ALLOW_SESSION=1: the founder's explicit word to run inside the session (2026-12-08: the live bot was off for the day).
+if [[ "${ALLOW_SESSION:-0}" != 1 && "$dow" -le 5 && "$guard_end" -gt 900 && "$((10#$hm))" -ge 900 && "$((10#$hm))" -lt "$guard_end" ]]; then
   echo "refused: weekday 09:00–$(printf '%04d' "$guard_end" | sed 's/\(..\)\(..\)/\1:\2/') ET"; exit 3; fi
 nice -n 19 python3 "research/programs/$prog" "$@" > /dev/null
 verdict="$(grep -E '^VERDICT' "$out" | tail -1 || true)"

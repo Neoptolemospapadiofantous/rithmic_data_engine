@@ -44,11 +44,11 @@ int main(int argc, char** argv) {
     setenv("TZ", "America/New_York", 1); tzset();
     if (argc < 2) { fprintf(stderr, "usage: history_fetch fetch|stitch --root R [--exchange X --months CODES] [--from D --to D]\n"); return 2; }
     const std::string mode = argv[1];
-    std::string root, exch, months, from = "2018-01-01", to = "2021-12-31";
+    std::string root, exch, months, contract, from = "2018-01-01", to = "2021-12-31";   // --contract NQZ6: that one contract for the whole range (gap fills)
     for (int i = 2; i + 1 < argc; i += 2) {
         const std::string a = argv[i], v = argv[i + 1];
         if (a == "--root") root = v; else if (a == "--exchange") exch = v; else if (a == "--months") months = v;
-        else if (a == "--from") from = v; else if (a == "--to") to = v;
+        else if (a == "--from") from = v; else if (a == "--to") to = v; else if (a == "--contract") contract = v;
         else { fprintf(stderr, "unknown arg %s\n", a.c_str()); return 2; }
     }
     if (root.empty()) { fprintf(stderr, "--root required\n"); return 2; }
@@ -56,10 +56,11 @@ int main(int argc, char** argv) {
     const fs::path raw = dir / "raw.csv";
 
     if (mode == "fetch") {
-        if (exch.empty() || months.empty()) { fprintf(stderr, "fetch needs --exchange and --months\n"); return 2; }
+        if (exch.empty() || (months.empty() && contract.empty())) { fprintf(stderr, "fetch needs --exchange and --months (or --contract)\n"); return 2; }
         const int64_t t0 = parse_date_utc(from), t1 = parse_date_utc(to) + 86400;
         std::vector<RithmicClient::BarRequest> reqs;
-        for (int64_t w = t0; w < t1; w += 7 * 86400) {
+        if (!contract.empty()) reqs.push_back({contract, exch, t0, t1});
+        for (int64_t w = t0; contract.empty() && w < t1; w += 7 * 86400) {
             std::time_t tt = w; std::tm tm{}; gmtime_r(&tt, &tm);
             int y = tm.tm_year + 1900, m = tm.tm_mon + 1, picked = 0;
             for (int k = 0; k < 24 && picked < 2; ++k) {                      // the next two listed months after this week's month

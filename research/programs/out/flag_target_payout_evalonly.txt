@@ -1,0 +1,13 @@
+# Addendum: the 2 R / 2.5 R target in the EVALUATION only (2 NQ), funded book unchanged — descriptive, run after the registered reads
+
+## 1 tick of slippage
+  eval BASE · first evaluation passed 43.3% · median sessions to pass 3, to fail 5 · whole plan (funded BASE): first cash ≤3 mo 21.1% · ≤6 mo 61.2% · median 4.7 mo · never  2.1% · evaluations 3.2 · 12-month net $+3,765
+  eval T20  · first evaluation passed 32.0% · median sessions to pass 10, to fail 9 · whole plan (funded BASE): first cash ≤3 mo 11.9% · ≤6 mo 55.4% · median 5.0 mo · never 14.4% · evaluations 4.3 · 12-month net $+3,315
+  eval T25  · first evaluation passed 35.4% · median sessions to pass 9, to fail 8 · whole plan (funded BASE): first cash ≤3 mo 14.9% · ≤6 mo 58.8% · median 5.0 mo · never  8.7% · evaluations 3.8 · 12-month net $+3,577
+
+## 2 ticks of slippage
+  eval BASE · first evaluation passed 43.1% · median sessions to pass 3, to fail 5 · whole plan (funded BASE): first cash ≤3 mo 20.6% · ≤6 mo 60.2% · median 4.8 mo · never  2.9% · evaluations 3.8 · 12-month net $+3,547
+  eval T20  · first evaluation passed 30.0% · median sessions to pass 11, to fail 9 · whole plan (funded BASE): first cash ≤3 mo 10.0% · ≤6 mo 54.1% · median 5.2 mo · never 15.1% · evaluations 5.0 · 12-month net $+2,986
+  eval T25  · first evaluation passed 33.0% · median sessions to pass 8, to fail 8 · whole plan (funded BASE): first cash ≤3 mo 14.7% · ≤6 mo 57.2% · median 5.1 mo · never 10.8% · evaluations 4.3 · 12-month net $+3,320
+
+Note: this account model books a pass when a trade CLOSES above the target; the live bot's pass exit (target pulled in to the pass price) is not in it.
