@@ -380,6 +380,64 @@ TEST(broker_floor_lock_after_payout) {
     ASSERT(notif::broker_drawdown_breached(50100.0, hwm, cap, lock));       // at the locked floor
 }
 
+// 2026-12-08: the founder closed a LONG 2 by hand (SELL 1 @ 26754.75 + 1 @ 26754.50, one order) while the feed was down.
+// The executor asks unowned_fill_is_duplicate() first (that MARKS the fill) and then handle_unowned_fill(): the second ask
+// read every first delivery as a duplicate, so nothing halted, and the close was booked at the stale feed price 26714.25.
+TEST(replay_manual_close_is_halted_and_priced_from_the_broker_fills) {
+    Fixture f;
+    f.om.on_signal(OrbSignal::BUY, 26680.75, "wick_flag_1m");
+    f.om.on_fill_notification(f.om.position_snapshot().basket_id_entry, 26681.75, 2, true);
+    ASSERT_EQ(f.om.state(), PosState::LONG);
+    const std::string manual = "57262233";
+    // the executor's order of calls, per delivery: note (tid=351 only) → duplicate check → handle with dup_checked=true
+    // tid=352 fill 1 @ 26754.75
+    ASSERT(!notif::unowned_fill_is_duplicate(f.om, "", manual, 1));
+    auto r = notif::handle_unowned_fill(f.om, "", manual, ACCT, ACCT, 26754.75, 1, f.halt_cb(), /*dup_checked=*/true);
+    ASSERT(r == notif::UnownedFill::HALTED);
+    ASSERT_EQ(f.halts.back(), std::string("unowned_fill_in_trade"));
+    // tid=351 partial: avg 26754.75 total 1 — a duplicate of the 352, but still noted
+    f.om.note_external_fill(manual, 26754.75, 1, 2);
+    ASSERT(notif::unowned_fill_is_duplicate(f.om, "", manual, 1));
+    // tid=352 fill 1 @ 26754.50 reads as a duplicate (same per-fill quantity) — the cumulative 351 below carries it
+    ASSERT(notif::unowned_fill_is_duplicate(f.om, "", manual, 1));
+    // tid=351 complete: avg 26754.625 total 2
+    f.om.note_external_fill(manual, 26754.625, 2, 2);
+    ASSERT(!notif::unowned_fill_is_duplicate(f.om, "", manual, 2));
+    f.om.note_external_fill(manual, 26754.625, 2, 2);             // a repeat changes nothing
+    f.om.note_external_fill("57269999", 26900.00, 2, 1);          // a BUY is not a close of a long: ignored
+    ASSERT_EQ(f.om.state(), PosState::LONG);
+    f.om.adopt_external_close(26714.25);                          // the stale feed price the reconciler passes
+    ASSERT_EQ(f.om.state(), PosState::FLAT);
+    Position done; ASSERT(f.om.pop_trade_completed(done));
+    ASSERT_EQ(done.exit_reason, std::string("external_close"));
+    ASSERT_NEAR(done.exit_price, 26754.625, 0.0001);
+    ASSERT_NEAR(done.pnl_points, 72.875, 0.0001);
+
+    // no broker fill seen → the reference price, as before
+    Fixture g;
+    g.om.on_signal(OrbSignal::BUY, 26680.75, "wick_flag_1m");
+    g.om.on_fill_notification(g.om.position_snapshot().basket_id_entry, 26681.75, 2, true);
+    g.om.adopt_external_close(26714.25);
+    Position d2; ASSERT(g.om.pop_trade_completed(d2));
+    ASSERT_NEAR(d2.exit_price, 26714.25, 0.0001);
+
+    // fills noted in one trade never price the next one
+    Fixture h;
+    h.om.on_signal(OrbSignal::BUY, 26680.75, "wick_flag_1m");
+    h.om.on_fill_notification(h.om.position_snapshot().basket_id_entry, 26681.75, 2, true);
+    h.om.note_external_fill("111", 26700.00, 2, 2);
+    h.om.adopt_external_close(26700.00);
+    Position d3; ASSERT(h.om.pop_trade_completed(d3));
+    h.om.confirm_exchange_flat();
+    h.om.on_signal(OrbSignal::BUY, 26800.00, "wick_flag_1m");
+    if (h.om.state() == PosState::PENDING_ENTRY) {
+        h.om.on_fill_notification(h.om.position_snapshot().basket_id_entry, 26800.00, 2, true);
+        h.om.adopt_external_close(26810.00);
+        Position d4; ASSERT(h.om.pop_trade_completed(d4));
+        ASSERT_NEAR(d4.exit_price, 26810.00, 0.0001);
+    }
+}
+
 int main() {
     RUN(replay_cancellation_failed_is_honoured_no_double_cover);
     RUN(replay_as_it_happened_orphan_fill_is_unwound_not_ignored);
@@ -391,6 +449,7 @@ int main() {
     RUN(open_equity_peak_is_at_least_as_strict_as_the_broker);
     RUN(other_account_ignored_and_duplicate_not_unwound_twice);
     RUN(unowned_fill_in_trade_halts_and_defers_to_reconciler);
+    RUN(replay_manual_close_is_halted_and_priced_from_the_broker_fills);
     std::cout << "\n" << (tests_run - tests_failed) << "/" << tests_run << " passed\n";
     return tests_failed > 0 ? 1 : 0;
 }

@@ -338,6 +338,7 @@ message RithmicOrderNotification {
   double avg_fill_price = 110322;
   int32 total_fill_size = 154111;
   int32 total_unfilled_size = 154112;
+  int32 transaction_type = 112003;   // 1=BUY, 2=SELL (0 when the gateway leaves it out)
   int32 ssboe = 150100;
   int32 usecs = 150101;
 }

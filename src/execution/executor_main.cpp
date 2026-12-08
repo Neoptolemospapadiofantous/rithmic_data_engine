@@ -2270,6 +2270,9 @@ asio::awaitable<void> run_executor(const OrbConfig& orb_cfg,
                         // Classify BEFORE alarming: the tid=351 COMPLETE of a fill the
                         // tid=352 path already booked lands after the basket closed and
                         // reads as unowned on every normal exit (seen live 2026-09-28).
+                        if (notif.avg_fill_price() > 0.0)   // before the duplicate check: cumulative values, a repeat overwrites
+                            order_mgr.note_external_fill(notif.basket_id(), notif.avg_fill_price(), notif.total_fill_size(),
+                                                         notif.transaction_type());
                         if (notif::unowned_fill_is_duplicate(order_mgr, client_id, notif.basket_id(),
                                                              notif.total_fill_size())) {
                             LOG("[EXECUTOR] tid=351 duplicate delivery of a processed fill — skipped "
@@ -2284,7 +2287,7 @@ asio::awaitable<void> run_executor(const OrbConfig& orb_cfg,
                         auto r = notif::handle_unowned_fill(
                             order_mgr, client_id, notif.basket_id(), notif.account_id(),
                             orb_cfg.account_id, fill_px, notif.total_fill_size(),
-                            [&](const std::string& why) { strategy.halt_trading(why); });
+                            [&](const std::string& why) { strategy.halt_trading(why); }, /*dup_checked=*/true);
                         LOG("[EXECUTOR] unowned fill → %s",
                             r == notif::UnownedFill::GUARDS_RUN ? "stale-stop guards run" :
                             r == notif::UnownedFill::HALTED    ? "entries halted (in a trade)" :
@@ -2413,7 +2416,7 @@ asio::awaitable<void> run_executor(const OrbConfig& orb_cfg,
                         auto r = notif::handle_unowned_fill(
                             order_mgr, client_id, notif.basket_id(), notif.account_id(),
                             orb_cfg.account_id, notif.fill_price(), notif.fill_size(),
-                            [&](const std::string& why) { strategy.halt_trading(why); });
+                            [&](const std::string& why) { strategy.halt_trading(why); }, /*dup_checked=*/true);
                         LOG("[EXECUTOR] unowned fill → %s",
                             r == notif::UnownedFill::GUARDS_RUN ? "stale-stop guards run" :
                             r == notif::UnownedFill::HALTED    ? "entries halted (in a trade)" :

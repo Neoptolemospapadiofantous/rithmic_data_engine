@@ -36,9 +36,13 @@ inline UnownedFill handle_unowned_fill(OrderManager& om,
                                        const std::string& notif_account,
                                        const std::string& our_account,
                                        double px, int qty,
-                                       const std::function<void(const std::string&)>& halt) {
+                                       const std::function<void(const std::string&)>& halt,
+                                       bool dup_checked = false) {
     if (!notif_account.empty() && notif_account != our_account) return UnownedFill::OTHER_ACCOUNT;
-    if (unowned_fill_is_duplicate(om, client_id, server_basket, qty)) return UnownedFill::DUPLICATE;
+    // unowned_fill_is_duplicate() MARKS the fill as seen. A caller that already asked it (the executor does, to keep the log
+    // quiet on routine duplicates) passes dup_checked=true — asking twice made every first delivery read as a duplicate, so
+    // neither the stale-stop guards (flat) nor the halt (in a trade) ever ran from the executor (found 2026-12-08).
+    if (!dup_checked && unowned_fill_is_duplicate(om, client_id, server_basket, qty)) return UnownedFill::DUPLICATE;
     const std::string key = client_id.empty() ? server_basket : client_id;
     if (om.is_flat()) {
         om.on_fill_notification(key, px, qty, /*is_entry_fill=*/false);

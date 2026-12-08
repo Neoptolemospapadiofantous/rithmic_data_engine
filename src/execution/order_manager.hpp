@@ -334,6 +334,18 @@ public:
             pos_.state != PosState::PENDING_EXIT) return;
         if (!pos_.basket_id_stop.empty()) cancel_stop_locked();
         double px = ref_price > 0.0 ? ref_price : pos_.entry_price;
+        // The fills that closed it, when the broker told us (note_external_fill): the real exit price. The reference price is
+        // the feed's last print and can be minutes old (2026-12-08: a manual close at 26754.62 was booked at 26714.25).
+        if (ext_fill_entry_ == pos_.basket_id_entry && !ext_fills_.empty()) {
+            double sum = 0.0; int q = 0;
+            for (const auto& [b, f] : ext_fills_) { sum += f.first * f.second; q += f.second; }
+            if (q > 0) {
+                px = sum / q;
+                LOG("[OM] external close priced from %d contract(s) of broker fills on %zu order(s): %.4f (feed reference %.2f)",
+                    q, ext_fills_.size(), px, ref_price);
+            }
+        }
+        ext_fills_.clear(); ext_fill_entry_.clear();
         pos_.exit_price  = px;
         pos_.exit_reason = reason;
         double pts = (pos_.direction == OrbSignal::BUY) ? px - pos_.entry_price
@@ -349,6 +361,20 @@ public:
         pos_ = Position{};
         server_to_client_orders_.clear();
         prune_processed_fills_locked();   // late duplicate fills must still dedupe (see close path)
+    }
+
+    // A fill on our account from an order we did not place, seen while we hold a position (manual close, broker liquidation).
+    // Kept per order as (average price, total quantity) — the tid=351 values are cumulative, so a repeat overwrites — and only
+    // for fills on the closing side. adopt_external_close() prices the close from them.
+    void note_external_fill(const std::string& server_basket, double avg_px, int total_qty, int transaction_type /*1 buy, 2 sell, 0 unknown*/) {
+        std::lock_guard<std::mutex> lk(state_mu_);
+        if (pos_.state != PosState::LONG && pos_.state != PosState::SHORT && pos_.state != PosState::PENDING_EXIT) return;
+        if (server_basket.empty() || !(avg_px > 0.0) || total_qty <= 0) return;
+        const int closing = (pos_.direction == OrbSignal::BUY) ? 2 : 1;
+        if (transaction_type != 0 && transaction_type != closing) return;
+        if (ext_fill_entry_ != pos_.basket_id_entry) { ext_fills_.clear(); ext_fill_entry_ = pos_.basket_id_entry; }
+        auto& f = ext_fills_[server_basket];
+        if (total_qty >= f.second) f = { avg_px, total_qty };
     }
 
     // Does an exchange-reported net quantity agree with what we believe we hold?
@@ -1435,6 +1461,8 @@ private:
     // Fill dedupe: basket_id → largest fill quantity already processed.
     // tid=351 reports cumulative total_fill_size; tid=352 per-event fill_size.
     std::unordered_map<std::string, int> processed_fill_qty_;
+    std::unordered_map<std::string, std::pair<double, int>> ext_fills_;   // server basket → (avg price, total qty) of unowned closing fills
+    std::string ext_fill_entry_;                                           // the entry basket those fills belong to
     // basket -> {cumulative qty seen, notional} for VWAP across partial fills
     std::unordered_map<std::string, std::pair<int, double>> fill_acc_;
     // 2026-11-10 (multi-leg design review, problem 5): unwinds of a stray fill (EOD-cancel race, stale stop, cancelled stop)
