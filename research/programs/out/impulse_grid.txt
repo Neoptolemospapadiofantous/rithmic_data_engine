@@ -1,0 +1,48 @@
+1-minute chart: 1,578,891 bars · candidate bars 222,302
+5-minute chart: 315,945 bars · candidate bars 50,711
+# The perfect move by exact time and settings — research/preregistered/2026-12-08_impulse_grid.md
+cells with trades 16,605 · eligible (≥ 150 trades in 2010-19) 8,529 · positive on 2010-19 at 1 tick: 21.3% · positive on 2020-26 at 4 ticks: 15.1%
+does 2010-19 predict 2020-26 across cells? rank correlation +0.11 · cells above zero in both (1 tick) 8.9% · of the cells above zero on 2010-19, above zero on 2020-26: 42% (1 tick), 27% (4 ticks)
+
+## The 10 best cells on 2010-19 (chosen without looking at 2020-26), and what they did afterwards
+  5m N8 eff≥0.6 move≥0.1 base off long  10:00 E20 | 2010-19 n  215  +4.52 t +3.55 | 2020-26 n  214  +0.74 at 1 tick,  -0.76 at 4 ticks (t -0.15) win  47%
+  5m N8 eff≥0.6 move≥0.05 base off long  10:00 E20 | 2010-19 n  216  +4.49 t +3.54 | 2020-26 n  214  +0.74 at 1 tick,  -0.76 at 4 ticks (t -0.15) win  47%
+  5m N5 eff≥0.75 move≥0.1 base off long  09:30 E20 | 2010-19 n  167  +6.27 t +3.46 | 2020-26 n  128 +17.03 at 1 tick, +15.53 at 4 ticks (t +2.19) win  52%
+  5m N5 eff≥0.75 move≥0.05 base off long  09:30 E20 | 2010-19 n  170  +6.16 t +3.46 | 2020-26 n  129 +16.69 at 1 tick, +15.19 at 4 ticks (t +2.15) win  52%
+  5m N8 eff≥0.6 move≥0.2 base off long  10:00 E20 | 2010-19 n  208  +4.46 t +3.42 | 2020-26 n  208  +0.95 at 1 tick,  -0.55 at 4 ticks (t -0.11) win  48%
+  5m N5 eff≥0.75 move≥0.05 base off long  09:30 E9  | 2010-19 n  170  +4.49 t +3.28 | 2020-26 n  129 +10.53 at 1 tick,  +9.03 at 4 ticks (t +1.65) win  49%
+  5m N5 eff≥0.75 move≥0.1 base off long  09:30 E9  | 2010-19 n  167  +4.56 t +3.27 | 2020-26 n  128 +10.83 at 1 tick,  +9.33 at 4 ticks (t +1.69) win  49%
+  5m N8 eff≥0.6 move≥0.1 base off long  10:00 E9  | 2010-19 n  215  +3.15 t +3.27 | 2020-26 n  214  -2.05 at 1 tick,  -3.55 at 4 ticks (t -1.00) win  39%
+  5m N8 eff≥0.6 move≥0.05 base off long  10:00 E9  | 2010-19 n  216  +3.14 t +3.26 | 2020-26 n  214  -2.05 at 1 tick,  -3.55 at 4 ticks (t -1.00) win  39%
+  5m N8 eff≥0.5 move≥0.1 base off long  10:00 E20 | 2010-19 n  264  +3.59 t +3.25 | 2020-26 n  242  +6.15 at 1 tick,  +4.65 at 4 ticks (t +0.95) win  48%
+
+## Mean of all eligible cells by entry half-hour (net points a trade)
+  09:30: cells  820 · 2010-19 +0.09 · 2020-26 +2.48 at 1 tick, +0.98 at 4 ticks
+  10:00: cells  980 · 2010-19 -0.54 · 2020-26 -0.39 at 1 tick, -1.89 at 4 ticks
+  10:30: cells  905 · 2010-19 -0.20 · 2020-26 -0.31 at 1 tick, -1.81 at 4 ticks
+  11:00: cells  865 · 2010-19 -0.27 · 2020-26 -0.69 at 1 tick, -2.19 at 4 ticks
+  11:30: cells  774 · 2010-19 -0.29 · 2020-26 -1.04 at 1 tick, -2.54 at 4 ticks
+  12:00: cells  706 · 2010-19 -0.27 · 2020-26 -0.14 at 1 tick, -1.64 at 4 ticks
+  12:30: cells  656 · 2010-19 -0.86 · 2020-26 -1.35 at 1 tick, -2.85 at 4 ticks
+  13:00: cells  684 · 2010-19 -0.95 · 2020-26 +0.04 at 1 tick, -1.46 at 4 ticks
+  13:30: cells  695 · 2010-19 -0.43 · 2020-26 -0.76 at 1 tick, -2.26 at 4 ticks
+  14:00: cells  740 · 2010-19 -1.07 · 2020-26 -1.11 at 1 tick, -2.61 at 4 ticks
+  14:30: cells  704 · 2010-19 -0.78 · 2020-26 -1.58 at 1 tick, -3.08 at 4 ticks
+
+## By exit (mean of all eligible cells)
+  E20: cells 1697 · 2010-19 -0.68 · 2020-26 -0.01 at 1 tick, -1.51 at 4 ticks
+  E9 : cells 1697 · 2010-19 -0.78 · 2020-26 -0.68 at 1 tick, -2.18 at 4 ticks
+  F10: cells 1719 · 2010-19 -0.49 · 2020-26 -1.61 at 1 tick, -3.11 at 4 ticks
+  F20: cells 1719 · 2010-19 -0.29 · 2020-26 -0.81 at 1 tick, -2.31 at 4 ticks
+  R2 : cells 1697 · 2010-19 -0.19 · 2020-26 +1.09 at 1 tick, -0.41 at 4 ticks
+
+## HINDSIGHT, not usable: the 5 best cells on 2020-26 at 4 ticks (≥ 100 trades) — what luck looks like in a grid this size
+  5m N5 eff≥0.5 move≥0.05 base off both  09:30 R2  | 2010-19 n  428  +0.98 t +0.93 | 2020-26 n  316 +26.47 at 1 tick, +24.97 at 4 ticks (t +3.73) win  51%
+  5m N5 eff≥0.5 move≥0.1 base off both  09:30 R2  | 2010-19 n  420  +1.03 t +0.97 | 2020-26 n  310 +26.72 at 1 tick, +25.22 at 4 ticks (t +3.70) win  51%
+  5m N5 eff≥0.75 move≥0.1 base off long  09:30 R2  | 2010-19 n  167  +3.85 t +2.17 | 2020-26 n  128 +33.19 at 1 tick, +31.69 at 4 ticks (t +3.50) win  59%
+  5m N5 eff≥0.75 move≥0.05 base off long  09:30 R2  | 2010-19 n  170  +3.85 t +2.21 | 2020-26 n  129 +32.72 at 1 tick, +31.22 at 4 ticks (t +3.47) win  58%
+  5m N5 eff≥0.5 move≥0.1 base off long  09:30 R2  | 2010-19 n  239  +2.63 t +1.94 | 2020-26 n  189 +26.47 at 1 tick, +24.97 at 4 ticks (t +3.45) win  55%
+
+top 2010-19 cell on 2020-26 at 4 ticks: -0.76 pts, t -0.15, n 214 · of the top 10, above zero on 2020-26 at 4 ticks: 5
+
+VERDICT: FAIL — the perfect move with time and settings chosen on 2010-19, judged on 2020-26 at the slippage the bot pays

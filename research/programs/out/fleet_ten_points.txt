@@ -1,0 +1,38 @@
+# Every fleet signal scored on +10 before −10 — research/preregistered/2026-12-08_fleet_ten_points.md
+minutes scored 2,079,256 · every minute LONG: win 49.7% of resolved · every minute SHORT: 48.9% (the base rate)
+entries scored: 2021-23 7,850,521 over 7,744 ids · 2024-26 8,273,453 over 8,935 ids · unresolved after 240 minutes: 0.0%
+ALL entries together: 2021-23 win 48.0% · 2024-26 win 47.2% · break-even 53.75% ideal, 61.25% at the fills the bot pays
+
+## Ids with ≥ 300 resolved entries in both periods: 5,468
+  2021-23 win share: 5% 44.6 · 25% 46.8 · median 48.4 · 75% 49.5 · 95% 51.5 · best 56.9 · at or above 53.75%: 0.8% of ids · at or above 61.25%: 0.00% (0)
+  2024-26 win share: 5% 43.0 · 25% 45.9 · median 47.4 · 75% 48.8 · 95% 51.3 · best 56.3 · at or above 53.75%: 0.4% of ids · at or above 61.25%: 0.00% (0)
+  does 2021-23 predict 2024-26? rank correlation +0.48
+
+## The 10 best on 2021-23 (chosen without 2024-26), and what they did afterwards
+  asia_orb_2000_30__lv_room                      | 2021-23 win  56.9% n   538 | 2024-26 win  50.8% n   533 · 1.7 a day on 315 days · net at our fills -2.08 pts
+  nt_orb_2000_30_15_g1                           | 2021-23 win  56.9% n   489 | 2024-26 win  50.5% n   414 · 2.2 a day on 189 days · net at our fills -2.15 pts
+  delta_div_3m__rg_trend                         | 2021-23 win  56.6% n   389 | 2024-26 win  48.9% n   325 · 1.8 a day on 183 days · net at our fills -2.47 pts
+  nt_orb_2000_30_12_g1                           | 2021-23 win  56.5% n   492 | 2024-26 win  49.4% n   417 · 2.2 a day on 189 days · net at our fills -2.37 pts
+  nt_orb_2000_30_8_g1                            | 2021-23 win  56.5% n   496 | 2024-26 win  49.7% n   431 · 2.3 a day on 189 days · net at our fills -2.32 pts
+  eve_vwap_fade_5m__rvol15                       | 2021-23 win  55.9% n   324 | 2024-26 win  46.0% n   341 · 1.5 a day on 224 days · net at our fills -3.04 pts
+  sig_tky_band_fade_5m__lv_stop                  | 2021-23 win  55.8% n   466 | 2024-26 win  48.9% n   358 · 1.4 a day on 261 days · net at our fills -2.47 pts
+  asia_keltner_15_5m__lv_room                    | 2021-23 win  55.7% n   687 | 2024-26 win  50.8% n   624 · 1.9 a day on 337 days · net at our fills -2.09 pts
+  nt_tky_mr_band_fade_5m_t_g0                    | 2021-23 win  55.7% n   467 | 2024-26 win  48.7% n   357 · 1.4 a day on 261 days · net at our fills -2.50 pts
+  delta_div_2m__rg_trend                         | 2021-23 win  55.4% n   516 | 2024-26 win  50.6% n   441 · 2.1 a day on 214 days · net at our fills -2.14 pts
+
+## By strategy family (all entries of the family), best 12 on 2024-26
+  paper                  ids 5468 · 2021-23  48.0% · 2024-26  47.2% (6,904,600 entries)
+
+## By entry hour (New York), all entries
+  00h 51/52 · 01h 49/52 · 02h 50/53 · 03h 50/49 · 04h 50/50 · 05h 50/51 · 06h 48/49 · 07h 50/49 · 08h 49/50 · 09h 45/44 · 10h 48/47 · 11h 50/48 · 12h 49/48 · 13h 50/49 · 14h 46/49 · 15h 47/49 · 16h 63/34 · 18h 50/50 · 19h 50/51 · 20h 51/51 · 21h 51/50 · 22h 50/50 · 23h 51/49   (2021-23 / 2024-26)
+
+## HINDSIGHT, not usable: the 5 best ids on 2024-26
+  asia_supertrend_10_3_5m__lv_conf               | 2024-26 win  56.3% n 323 | 2021-23 win  49.7%
+  range_break_asia_ldn_b0_5m                     | 2024-26 win  55.7% n 395 | 2021-23 win  53.1%
+  nt_ldn_mtf_loose_v5_g1                         | 2024-26 win  55.6% n 468 | 2021-23 win  52.4%
+  asia_orb_2000_30__lv_conf                      | 2024-26 win  55.4% n 552 | 2021-23 win  52.3%
+  nt_ldn_mr_band_fade_5m_t_g2                    | 2024-26 win  55.3% n 322 | 2021-23 win  53.6%
+
+top 2021-23 id on 2024-26: 50.8% · of the top 10, at or above 61.25% on 2024-26: 0
+
+VERDICT: FAIL — a fleet signal that reaches +10 before −10 often enough to pay, chosen on 2021-23 and judged on 2024-26

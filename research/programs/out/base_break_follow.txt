@@ -1,0 +1,25 @@
+# The break of the base, and the perfect move by time of day — research/preregistered/2026-12-08_base_break_follow.md
+
+## Part 1 (descriptive): the clean-impulse trades by entry time, net at 1 tick
+ 1m · exit under EMA 9
+  entries before 11:00: n 3925 · mean -0.39 pts (-0.079 R) · win 32% · t -0.97 · 2010-19 -0.79 / 2020-26 +0.04 · at 4 ticks -1.89
+  entries 11:00-15:00 : n 5708 · mean -0.63 pts (-0.115 R) · win 29% · t -2.76 · 2010-19 -0.80 / 2020-26 -0.43
+ 1m · exit under EMA 20
+  entries before 11:00: n 3916 · mean +0.21 pts (-0.052 R) · win 34% · t +0.37 · 2010-19 -0.42 / 2020-26 +0.87 · at 4 ticks -1.29
+  entries 11:00-15:00 : n 5695 · mean -0.61 pts (-0.102 R) · win 31% · t -2.02 · 2010-19 -0.72 / 2020-26 -0.48
+ 5m · exit under EMA 9
+  entries before 11:00: n 503 · mean +0.05 pts (+0.010 R) · win 35% · t +0.02 · 2010-19 -0.61 / 2020-26 +0.86 · at 4 ticks -1.45
+  entries 11:00-15:00 : n 1565 · mean -0.40 pts (-0.062 R) · win 33% · t -0.33 · 2010-19 -1.05 / 2020-26 +0.28
+ 5m · exit under EMA 20
+  entries before 11:00: n 503 · mean +0.80 pts (+0.035 R) · win 36% · t +0.30 · 2010-19 -0.21 / 2020-26 +2.04 · at 4 ticks -0.70
+  entries 11:00-15:00 : n 1565 · mean +0.02 pts (-0.044 R) · win 34% · t +0.01 · 2010-19 -0.80 / 2020-26 +0.88
+
+## Part 2: break of a 15-bar base on the 1-minute chart — sessions 4101, breaks 13747 (3.35 a session)
+ exit under EMA 9
+  entries 09:45-11:00 (judged): n 698 · mean -0.56 pts (-0.037 R) · win 33% · t -0.97 · 2010-19 n 426 -0.04 / 2020-26 n 272 -1.38 · p 0.8345 · twin n 698 mean -1.22, better p 0.1840 · at 4 ticks -2.06 · mean stop 17.9 pts → FAIL
+  entries 11:00-15:00 (printed): n 7638 · mean -0.87 pts (-0.105 R) · win 28% · t -5.96
+ exit under EMA 20
+  entries 09:45-11:00 (judged): n 694 · mean +0.00 pts (-0.003 R) · win 32% · t +0.00 · 2010-19 n 424 +0.28 / 2020-26 n 270 -0.44 · p 0.4996 · twin n 694 mean -1.13, better p 0.1039 · at 4 ticks -1.50 · mean stop 17.9 pts → FAIL
+  entries 11:00-15:00 (printed): n 7621 · mean -0.95 pts (-0.109 R) · win 28% · t -5.07
+
+VERDICT: FAIL 0 of 2 — entering at the break of a flat base, 09:45-11:00, with an average as the exit

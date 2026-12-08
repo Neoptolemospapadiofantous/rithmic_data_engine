@@ -1,0 +1,17 @@
+# The perfect move with a fixed 10-point target — descriptive (run after the registered reads)
+entries = the same 1-minute perfect-move signals, next open; cost 0.75 pts at 1 tick a side, 2.25 at the 4 ticks the bot pays
+
+## entries 09:38-11:00
+  target 10 / stop 10: n 3799 · reaches the target 47.6% (needs 53.8% to break even, 61.3% at 4 ticks) · same time previous session 46.8% · net -1.01 pts (2010-19 -0.69, 2020-26 -1.32) · at 4 ticks -2.51
+  target 10 / stop 15: n 3731 · reaches the target 57.1% (needs 63.0% to break even, 69.0% at 4 ticks) · same time previous session 56.2% · net -0.89 pts (2010-19 -0.52, 2020-26 -1.25) · at 4 ticks -2.39
+  target 10 / stop 20: n 3679 · reaches the target 62.8% (needs 69.2% to break even, 74.2% at 4 ticks) · same time previous session 61.8% · net -0.87 pts (2010-19 -0.73, 2020-26 -1.00) · at 4 ticks -2.37
+  target 10 / stop 30: n 3636 · reaches the target 69.2% (needs 76.9% to break even, 80.6% at 4 ticks) · same time previous session 68.0% · net -0.86 pts (2010-19 -1.09, 2020-26 -0.66) · at 4 ticks -2.36
+  target  5 / stop 10: n 3883 · reaches the target 62.6% (needs 71.7% to break even, 81.7% at 4 ticks) · same time previous session 62.4% · net -1.31 pts (2010-19 -0.70, 2020-26 -1.95) · at 4 ticks -2.81
+  target 20 / stop 20: n 3590 · reaches the target 43.0% (needs 51.9% to break even, 55.6% at 4 ticks) · same time previous session 42.4% · net -0.72 pts (2010-19 -0.38, 2020-26 -1.02) · at 4 ticks -2.22
+## entries 11:00-15:00
+  target 10 / stop 10: n 7070 · reaches the target 46.2% (needs 53.8% to break even, 61.3% at 4 ticks) · same time previous session 44.5% · net -0.75 pts (2010-19 -0.52, 2020-26 -0.96) · at 4 ticks -2.25
+  target 10 / stop 15: n 6861 · reaches the target 54.8% (needs 63.0% to break even, 69.0% at 4 ticks) · same time previous session 52.8% · net -0.64 pts (2010-19 -0.49, 2020-26 -0.77) · at 4 ticks -2.14
+  target 10 / stop 20: n 6717 · reaches the target 60.5% (needs 69.2% to break even, 74.2% at 4 ticks) · same time previous session 57.8% · net -0.42 pts (2010-19 -0.26, 2020-26 -0.55) · at 4 ticks -1.92
+  target 10 / stop 30: n 6565 · reaches the target 66.2% (needs 76.9% to break even, 80.6% at 4 ticks) · same time previous session 63.4% · net -0.37 pts (2010-19 -0.50, 2020-26 -0.27) · at 4 ticks -1.87
+  target  5 / stop 10: n 7433 · reaches the target 63.5% (needs 71.7% to break even, 81.7% at 4 ticks) · same time previous session 62.6% · net -0.97 pts (2010-19 -0.59, 2020-26 -1.36) · at 4 ticks -2.47
+  target 20 / stop 20: n 6308 · reaches the target 41.4% (needs 51.9% to break even, 55.6% at 4 ticks) · same time previous session 39.0% · net -0.19 pts (2010-19 -0.15, 2020-26 -0.23) · at 4 ticks -1.69

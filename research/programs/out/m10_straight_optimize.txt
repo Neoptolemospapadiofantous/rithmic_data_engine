@@ -1,0 +1,45 @@
+# Optimising the 10:00 straight-open trade, walk-forward — research/preregistered/2026-12-08_m10_straight_optimize.md
+sessions with a full 09:30-10:00: 4093 (2010-2026) · cost 2.25 pts a trade
+
+## Walk-forward: the setting with the best t on all earlier years, traded the next year
+  2015: W 30 E 0.3 P 0.7 both K 0.25 1R   (t +1.18 on 164 earlier trades) → n 37 ·  -103.1 pts
+  2016: W 30 E 0.3 P 0.7 both K 0.25 1R   (t +0.20 on 201 earlier trades) → n 61 ·   -67.3 pts
+  2017: W 45 E 0.3 P 0.7 long K 0.25 2R   (t +0.59 on 100 earlier trades) → n 15 ·    +4.3 pts
+  2018: W 30 E 0.4 P 0.7 both K 0.35 1R   (t +0.91 on 138 earlier trades) → n 24 ·  -193.3 pts
+  2019: W 45 E 0.4 P 0.0 both K 0.25 hold (t +1.84 on 94 earlier trades) → n 25 ·   -73.5 pts
+  2020: W 45 E 0.4 P 0.0 both K 0.25 1R   (t +1.38 on 119 earlier trades) → n 12 ·   -39.7 pts
+  2021: W 45 E 0.4 P 0.0 long K 0.25 hold (t +1.82 on 86 earlier trades) → n 13 ·  +547.6 pts
+  2022: W 30 E 0.3 P 0.0 both K 0.25 hold (t +2.86 on 619 earlier trades) → n 70 · +1866.5 pts
+  2023: W 30 E 0.3 P 0.55 both K 0.15 hold (t +3.25 on 681 earlier trades) → n 48 ·  +873.3 pts
+  2024: W 30 E 0.3 P 0.55 both K 0.15 hold (t +3.53 on 729 earlier trades) → n 59 ·  +680.1 pts
+  2025: W 30 E 0.3 P 0.55 both K 0.15 hold (t +3.59 on 788 earlier trades) → n 65 ·   +81.0 pts
+  2026: W 45 E 0.3 P 0.4 both K 0.35 2R   (t +4.13 on 555 earlier trades) → n 43 · +1985.4 pts
+  pick for 2027: W 45 E 0.3 P 0.4 both K 0.35 2R (t +4.37, n 598)
+
+## 2015-26, the same years for all three
+  WALK-FORWARD (optimised): n 472 (39 a year) · mean +11.78 pts · total +5561 pts · t +2.70 · win 41% · max drawdown 758 pts
+    … 2015-20: n 174 (29 a year) · mean -2.72 pts · total -473 pts · t -1.55 · win 47% · max drawdown 498 pts
+    … 2021-26: n 298 (50 a year) · mean +20.25 pts · total +6034 pts · t +2.98 · win 37% · max drawdown 758 pts
+  FIXED-A (paper default)  : n 470 (39 a year) · mean +14.19 pts · total +6671 pts · t +4.05 · win 46% · max drawdown 549 pts
+    … 2021-26: n 242 (40 a year) · mean +26.86 pts · total +6501 pts · t +4.20 · win 50% · max drawdown 530 pts
+  FIXED-B (grid cell, long): n 74 (6 a year) · mean +25.28 pts · total +1871 pts · t +2.45 · win 51% · max drawdown 230 pts
+    … 2015-20: n 38 (6 a year) · mean +11.86 pts · total +451 pts · t +1.85 · win 53% · max drawdown 95 pts
+    … 2021-26: n 36 (6 a year) · mean +39.45 pts · total +1420 pts · t +1.97 · win 50% · max drawdown 230 pts
+
+## Each knob's average effect (mean net points a trade over all settings that use the value, all years)
+  W: 30 +9.60 · 45 +9.40
+  E: 0.3 +7.71 · 0.4 +9.35 · 0.5 +13.48
+  P: 0.0 +9.55 · 0.4 +9.56 · 0.55 +9.50 · 0.7 +9.46
+  side: both +9.85 · long +9.18
+  K: 0.15 +6.58 · 0.25 +10.27 · 0.35 +11.71
+  X: 1R +4.88 · 2R +8.96 · hold +14.71
+  settings with ≥ 80 trades: 360 · above zero 100% · t ≥ 2 67%
+
+## HINDSIGHT (all years at once — not a result): the 5 best settings by t
+  W 45 E 0.3 P 0.4 both K 0.35 2R  : n 598 · mean +15.29 · t +4.37
+  W 45 E 0.3 P 0.0 both K 0.35 2R  : n 599 · mean +15.22 · t +4.36
+  W 45 E 0.3 P 0.55 both K 0.35 2R  : n 591 · mean +15.24 · t +4.31
+  W 45 E 0.3 P 0.4 both K 0.35 hold: n 598 · mean +16.26 · t +4.12
+  W 45 E 0.3 P 0.0 both K 0.35 hold: n 599 · mean +16.20 · t +4.11
+
+VERDICT: FAIL — walk-forward optimisation of the 10:00 straight-open trade against the paper default (walk-forward +5561 pts vs default +6671 pts, 2015-26)

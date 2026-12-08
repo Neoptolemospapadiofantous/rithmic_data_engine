@@ -1,0 +1,25 @@
+# Follow price only inside a "perfect" impulse — research/preregistered/2026-12-08_clean_impulse_follow.md
+1-minute chart: sessions 4101 · perfect-move signals 12992 (3.17 a session)
+5-minute chart: sessions 4101 · perfect-move signals 2083 (0.51 a session)
+
+## 1m · exit under EMA 9
+  trades 9633 (567 a year) · 2010-19 n 5128 mean -0.79 pts · 2020-26 n 4505 mean -0.23 pts · all -0.53 pts (-0.100 R) · win 30% · mean stop 17.5 pts
+  t -2.52 p 0.9941 · twin n 9592 mean -0.94, better-than-twin p 0.0520 · at 4 ticks a side: -2.03 pts · long -0.65 (n 5028) / short -0.40 (n 4605)
+  after the signal bar, gross: +5 bars +0.17 · +15 bars +0.53 · +30 bars +0.56 pts → FAIL
+
+## 1m · exit under EMA 20
+  trades 9611 (565 a year) · 2010-19 n 5111 mean -0.60 pts · 2020-26 n 4500 mean +0.09 pts · all -0.28 pts (-0.082 R) · win 32% · mean stop 17.6 pts
+  t -0.97 p 0.8327 · twin n 9567 mean -1.02, better-than-twin p 0.0122 · at 4 ticks a side: -1.78 pts · long -0.37 (n 5014) / short -0.18 (n 4597)
+  after the signal bar, gross: +5 bars +0.16 · +15 bars +0.51 · +30 bars +0.52 pts → FAIL
+
+## 5m · exit under EMA 9
+  trades 2068 (122 a year) · 2010-19 n 1079 mean -0.94 pts · 2020-26 n 989 mean +0.42 pts · all -0.29 pts (-0.044 R) · win 33% · mean stop 32.8 pts
+  t -0.27 p 0.6059 · twin n 2037 mean -0.95, better-than-twin p 0.2929 · at 4 ticks a side: -1.79 pts · long +0.27 (n 1200) / short -1.07 (n 868)
+  after the signal bar, gross: +5 bars +0.74 · +15 bars +1.13 · +30 bars +2.82 pts → FAIL
+
+## 5m · exit under EMA 20
+  trades 2068 (122 a year) · 2010-19 n 1079 mean -0.65 pts · 2020-26 n 989 mean +1.15 pts · all +0.21 pts (-0.025 R) · win 34% · mean stop 32.8 pts
+  t +0.16 p 0.4382 · twin n 2037 mean -0.46, better-than-twin p 0.3331 · at 4 ticks a side: -1.29 pts · long +0.63 (n 1200) / short -0.37 (n 868)
+  after the signal bar, gross: +5 bars +0.74 · +15 bars +1.13 · +30 bars +2.82 pts → FAIL
+
+VERDICT: FAIL 0 of 4 — entering inside a clean impulse leg (EMA 9 over EMA 20 out of a base) with an average as the exit

@@ -1,0 +1,37 @@
+# One grid cell in detail: straight first 25 minutes, enter at 10:00, exit under the 5-minute EMA 20 — descriptive, net at 4 ticks a side (2.25 pts)
+
+## The setup
+  LONG  all years: n 295 (17 a year) · mean +9.44 pts · t +2.90 · win 48% · avg win +44.9 / avg loss -23.9 · profit factor 1.77 · worst -122 · max drawdown 328 pts · mean stop 43 pts
+  LONG  2010-19: n 167 (17 a year) · mean +4.77 pts · t +2.63 · win 47% · avg win +21.1 / avg loss -9.6 · profit factor 1.94 · worst -58 · max drawdown 172 pts · mean stop 16 pts
+  LONG  2020-26: n 128 (18 a year) · mean +15.53 pts · t +2.19 · win 51% · avg win +73.3 / avg loss -44.1 · profit factor 1.72 · worst -122 · max drawdown 328 pts · mean stop 78 pts
+  SHORT all years: n 205 (12 a year) · mean +2.51 pts · t +0.43 · win 36% · avg win +61.1 / avg loss -29.9 · profit factor 1.13 · worst -458 · max drawdown 748 pts · mean stop 55 pts
+  SHORT 2020-26: n 87 (12 a year) · mean +9.87 pts · t +0.72 · win 41% · avg win +108.5 / avg loss -59.8 · profit factor 1.28 · worst -458 · max drawdown 748 pts · mean stop 106 pts
+
+## Controls: the same entry and exit WITHOUT the setup
+  every session long at 10:00 : n 1915 (113 a year) · mean -0.52 pts · t -0.50 · win 29% · avg win +44.4 / avg loss -18.6 · profit factor 0.96 · worst -210 · max drawdown 1546 pts · mean stop 25 pts
+    … 2020-26: n 903 (129 a year) · mean -0.28 pts · t -0.13 · win 29% · avg win +74.0 / avg loss -30.1 · profit factor 0.99 · worst -210 · max drawdown 1546 pts · mean stop 43 pts
+  every session short at 10:00: n 1697 (100 a year) · mean -0.13 pts · t -0.09 · win 25% · avg win +58.0 / avg loss -19.5 · profit factor 0.99 · worst -458 · max drawdown 2609 pts · mean stop 27 pts
+  long at 10:00 on days WITHOUT the setup: n 1620 (95 a year) · mean -2.33 pts · t -2.17 · win 25% · avg win +44.3 / avg loss -18.0 · profit factor 0.83 · worst -210 · max drawdown 4022 pts · mean stop 22 pts
+    … 2020-26: n 775 (111 a year) · mean -2.89 pts · t -1.33 · win 25% · avg win +74.2 / avg loss -28.6 · profit factor 0.87 · worst -210 · max drawdown 3247 pts · mean stop 37 pts
+
+## LONG by year (net at 4 ticks)
+  2010: n   7 · sum   -42.3 pts · mean  -6.04 · win  29%
+  2011: n  12 · sum   -42.8 pts · mean  -3.57 · win  42%
+  2012: n  12 · sum   +45.3 pts · mean  +3.78 · win  58%
+  2013: n  17 · sum    +6.8 pts · mean  +0.40 · win  35%
+  2014: n  22 · sum   +14.4 pts · mean  +0.65 · win  32%
+  2015: n  17 · sum   +60.1 pts · mean  +3.53 · win  53%
+  2016: n  21 · sum   -33.0 pts · mean  -1.57 · win  33%
+  2017: n  15 · sum   +10.3 pts · mean  +0.69 · win  47%
+  2018: n  19 · sum  +321.2 pts · mean +16.91 · win  53%
+  2019: n  25 · sum  +457.4 pts · mean +18.30 · win  72%
+  2020: n  15 · sum  -245.2 pts · mean -16.34 · win  33%
+  2021: n  21 · sum  +113.0 pts · mean  +5.38 · win  43%
+  2022: n  14 · sum  +626.2 pts · mean +44.73 · win  79%
+  2023: n  17 · sum  +226.7 pts · mean +13.33 · win  47%
+  2024: n  19 · sum  +340.2 pts · mean +17.91 · win  53%
+  2025: n  22 · sum  +503.1 pts · mean +22.87 · win  50%
+  2026: n  20 · sum  +424.0 pts · mean +21.20 · win  55%
+
+## In dollars, LONG, all years: +164 pts a year → 1 MNQ $+328 a year · 1 NQ $+3,277 a year · since 2020: +284 pts a year
+other exits on the same LONG entries (4 ticks): under EMA 9 +5.78 pts · 2 R target +15.08 pts
