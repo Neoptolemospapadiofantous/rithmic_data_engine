@@ -2,7 +2,7 @@
 # stage_switch.sh — the evaluation → funded switch of the 2026-11-27 plan (docs/golive_plan_2026-12.md "The plan — 2026-11-27").
 #
 # One Lucid Pro 50K at a time. Two executor instances, never both running:
-#   evaluation  nq-executor-local@lucidpro_eval_flags     config/lucidpro_eval_flags_config.json    NY flags, 2 NQ (20 MNQ) a flag
+#   evaluation  nq-executor-local@lucidpro_eval_flags     config/lucidpro_eval_flags_config.json    NY flags, 1 NQ a flag since 2026-12-09 (was 2 NQ)
 #   funded      nq-executor-local@lucidpro_funded_flags   config/lucidpro_funded_flags_config.json  NY flags, 1 MNQ a flag
 # A funded account is a NEW account at the firm, so the switch is "stop the evaluation unit → the founder supplies the funded
 # account id → start the funded unit". This script keeps the stage, watches the account's closed result against the firm's
@@ -121,7 +121,7 @@ cmd_watch() {
     if unit_active "$u"; then unit_ctl stop "$u" && say "$st $word (closed result \$$bal over $days day(s)) — stopped nq-executor-local@$u"; else say "$st $word (closed result \$$bal) — unit already stopped"; fi
   else say "$st $word (closed result \$$bal over $days day(s)) — auto_stop is off: the unit is NOT stopped, stop it by hand"; fi
   case "$word" in
-    PASSED)   notify "✅ $BOOK evaluation PASSED: closed result \$$bal in $days day(s). The 2 NQ evaluation unit is $([[ "$(jget auto_stop)" == true ]] && echo stopped || echo STILL RUNNING — stop it). When Lucid issues the funded account: scripts/stage_switch.sh to-funded --account <id> --yes" ;;
+    PASSED)   notify "✅ $BOOK evaluation PASSED: closed result \$$bal in $days day(s). The evaluation unit is $([[ "$(jget auto_stop)" == true ]] && echo stopped || echo STILL RUNNING — stop it). When Lucid issues the funded account: scripts/stage_switch.sh to-funded --account <id> --yes" ;;
     FAILED)   notify "❌ $BOOK evaluation FAILED: closed result \$$bal reached the max-loss level \$$floor. Unit $([[ "$(jget auto_stop)" == true ]] && echo stopped || echo STILL RUNNING — stop it). Next: buy an evaluation, then scripts/stage_switch.sh start-eval --yes" ;;
     BREACHED) notify "❌ $BOOK funded account BREACHED: closed result \$$bal reached the max-loss level \$$floor. Unit $([[ "$(jget auto_stop)" == true ]] && echo stopped || echo STILL RUNNING — stop it). Next: a new evaluation, then scripts/stage_switch.sh start-eval --yes" ;;
   esac
@@ -156,7 +156,7 @@ PY
   check_cfg "$EVAL" || { echo "config/${EVAL}_config.json failed --check-config after the cycle start was written"; jset status=STOPPED; return 2; }
   start_unit "$EVAL" || { jset status=STOPPED; return 2; }
   say "evaluation started: nq-executor-local@$EVAL (dry_run $(is_dry "$EVAL"), auto_stop $auto), target +\$$TARGET, max loss \$$ROOM"
-  notify "▶️ $BOOK evaluation started (dry_run $(is_dry "$EVAL")): NY flags at 2 NQ, target +\$$TARGET."
+  notify "▶️ $BOOK evaluation started (dry_run $(is_dry "$EVAL")): NY flags, target +\$$TARGET."
 }
 
 write_cfg() {    # $1 instance, then key=value pairs (strings) — new file + mv, validated; the old file is kept as .bak-<stamp>

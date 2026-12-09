@@ -1,0 +1,16 @@
+# The open scalp: trail, break-even, or a different target — research/preregistered/2026-12-09_open_scalp_exits.md
+entries: 504 signals on 179 days, 2023-03 → 2026-03 · every signal on its own · net of the 0.288-pt fee · R = 1.5 × ATR14(1m), median 17.7 pts
+
+## Result by exit (points and R a trade; paired difference from E1 on the same entries)
+  E1  target 1 R, stop 1 R (as it is)    +0.26 pts · +0.021 R · win 52% · t +0.21 · vs E1 +0.00 pts (t +0.00) · target 52% stop 48% time 0% · worst -67
+  E2  target 0.5 R, stop 1 R             -0.41 pts · -0.013 R · win 67% · t -0.55 · vs E1 -0.66 pts (t -0.85) · target 67% stop 33% time 0% · worst -67
+  E3  target 2 R, stop 1 R               +0.35 pts · +0.047 R · win 37% · t +0.17 · vs E1 +0.09 pts (t +0.07) · target 34% stop 63% time 3% · worst -67
+  E4  no target, stop 1 R                +4.47 pts · +0.274 R · win 29% · t +1.14 · vs E1 +4.21 pts (t +1.31) · target 0% stop 70% time 30% · worst -67
+  T1  trail 1 R, no target               -1.25 pts · -0.050 R · win 37% · t -1.17 · vs E1 -1.51 pts (t -1.76) · target 0% stop 100% time 0% · worst -64
+  T2  trail 0.5 R after +0.5 R           -1.01 pts · -0.042 R · win 63% · t -1.27 · vs E1 -1.26 pts (t -1.78) · target 0% stop 100% time 0% · worst -67
+  T3  break-even at +0.5 R, target 1 R   -0.64 pts · -0.018 R · win 33% · t -0.76 · vs E1 -0.90 pts (t -1.40) · target 33% stop 67% time 0% · worst -67
+  T4  trail 1 R, no target, 60 min       -1.26 pts · -0.050 R · win 37% · t -1.18 · vs E1 -1.52 pts (t -1.77) · target 0% stop 100% time 0% · worst -64
+
+honest stop fills: a 1 R stop filled 0.13 pts beyond the stop on average (worst 1.20), 241 stops
+
+VERDICT: FAIL — a trail, break-even or different target on the open scalp, against target 1 R / stop 1 R

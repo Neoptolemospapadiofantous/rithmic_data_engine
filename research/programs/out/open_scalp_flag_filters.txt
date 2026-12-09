@@ -1,0 +1,32 @@
+# The 09:30–10:00 long scalp with the flag bot's filters — research/preregistered/2026-12-09_open_scalp_flag_filters.md
+trades (one at a time, days with a gap limit): 1,354 on 907 days, 2011-08-01 → 2026-12-02 · cost 1.06 pts a trade
+share of trades passing each filter: gap side 71% · small gap 49% · no news / expiry 70% · all three 21%
+
+## 2010-19
+  none (the setup as tested)         n  750 on 503 days · -0.124 R a trade (t -3.37) · -0.18 pts · win 59%
+  G  gap side                        n  513 on 339 days · -0.186 R a trade (t -4.04) · -0.26 pts · win 57%
+  S  small gap                       n  362 on 251 days · -0.195 R a trade (t -3.63) · -0.28 pts · win 55%
+  N  no news / expiry                n  506 on 336 days · -0.148 R a trade (t -3.34) · -0.29 pts · win 58%
+  G + S                              n  222 on 153 days · -0.263 R a trade (t -3.72) · -0.38 pts · win 52%
+  G + N                              n  343 on 226 days · -0.235 R a trade (t -4.25) · -0.48 pts · win 54%
+  S + N                              n  251 on 171 days · -0.179 R a trade (t -2.73) · -0.14 pts · win 56%
+  ALL  G + S + N (the bot's gate)    n  152 on 104 days · -0.265 R a trade (t -3.07) · -0.38 pts · win 51%
+  the days the bot's gate REJECTS    n  598 on 399 days · -0.089 R a trade (t -2.18) · -0.13 pts · win 61%
+
+## 2020-26
+  none (the setup as tested)         n  604 on 404 days · +0.048 R a trade (t +1.11) · +0.86 pts · win 56%
+  G  gap side                        n  445 on 294 days · +0.049 R a trade (t +0.96) · +1.14 pts · win 56%
+  S  small gap                       n  299 on 207 days · -0.021 R a trade (t -0.36) · -1.14 pts · win 53%
+  N  no news / expiry                n  440 on 292 days · +0.082 R a trade (t +1.60) · +1.48 pts · win 58%
+  G + S                              n  195 on 132 days · -0.051 R a trade (t -0.72) · -1.28 pts · win 52%
+  G + N                              n  322 on 209 days · +0.065 R a trade (t +1.10) · +1.32 pts · win 57%
+  S + N                              n  214 on 149 days · -0.028 R a trade (t -0.41) · -1.72 pts · win 53%
+  ALL  G + S + N (the bot's gate)    n  138 on  92 days · -0.096 R a trade (t -1.15) · -3.08 pts · win 50%
+  the days the bot's gate REJECTS    n  466 on 312 days · +0.091 R a trade (t +1.79) · +2.02 pts · win 58%
+
+## Tape fills 2023-03 → 2026-03 under the same gates (net of the fee, points a trade) — descriptive
+  market          all 318: +0.51 · the bot's gate 88: -4.08 ± 1.92 (win 42%) · rejected days 230: +2.27 ± 1.44
+  join the bid    all 307: +0.75 · the bot's gate 78: -4.61 ± 2.09 (win 40%) · rejected days 229: +2.57 ± 1.45
+  pullback limit  all 249: +0.79 · the bot's gate 65: -2.88 ± 2.41 (win 40%) · rejected days 184: +2.08 ± 1.60
+
+VERDICT: FAIL — the open scalp gated by the flag bot's filters (gap side + small gap + no news / expiry), both periods

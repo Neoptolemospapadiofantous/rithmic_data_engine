@@ -1,0 +1,41 @@
+# The open scalp, front-run at the breakout price — research/preregistered/2026-12-09_open_scalp_front_run.md
+armed minutes 7,789 · triggered 1,838 on 442 days, 2023-03 → 2026-03 · high ATR 361 / low 1477 · ATR14(1m) median 15.2 pts
+fill: 0.30 pts above the level on average (incl. the 1 tick) · the level is crossed and the minute still closes back under it 48% of the time
+
+## HIGH ATR (≥ 1.2 × its usual) — 361 trades on 120 days
+  stop → target    stop pts  target pts  target%  stopped%   pts a trade     t     at 2 NQ   win needed
+  0.25 × → 1.5 ×      5.7       34.0      14       86       -0.55   -0.45   $   -22       16%
+  0.25 × → 3.0 ×      5.7       68.0       7       93       -0.82   -0.50   $   -33        8%
+   0.5 × → 1.5 ×     11.3       34.0      22       78       -1.84   -0.99   $   -74       26%
+   0.5 × → 3.0 ×     11.3       68.0      11       88       -2.56   -1.06   $  -102       15%
+  0.75 × → 1.5 ×     17.0       34.0      28       72       -3.21   -1.33   $  -128       34%
+  0.75 × → 3.0 ×     17.0       68.0      14       83       -4.94   -1.50   $  -197       21%
+   1.0 × → 1.5 ×     22.7       34.0      35       65       -3.48   -1.32   $  -139       41%
+   1.0 × → 3.0 ×     22.7       68.0      16       76       -6.41   -1.80   $  -256       26%
+
+## low ATR — 1477 trades on 382 days
+  stop → target    stop pts  target pts  target%  stopped%   pts a trade     t     at 2 NQ   win needed
+  0.25 × → 1.5 ×      3.5       20.9      11       89       -1.11   -4.15   $   -44       16%
+  0.25 × → 3.0 ×      3.5       41.8       7       93       -0.93   -2.30   $   -37        9%
+   0.5 × → 1.5 ×      7.0       20.9      24       76       -0.54   -1.10   $   -22       27%
+   0.5 × → 3.0 ×      7.0       41.8      13       86       -0.92   -1.36   $   -37       15%
+  0.75 × → 1.5 ×     10.5       20.9      32       68       -0.76   -1.16   $   -31       35%
+  0.75 × → 3.0 ×     10.5       41.8      18       79       -0.97   -1.03   $   -39       21%
+   1.0 × → 1.5 ×     13.9       20.9      39       61       -0.77   -0.95   $   -31       42%
+   1.0 × → 3.0 ×     13.9       41.8      22       74       -0.62   -0.52   $   -25       26%
+
+## all — 1838 trades on 442 days
+  stop → target    stop pts  target pts  target%  stopped%   pts a trade     t     at 2 NQ   win needed
+  0.25 × → 1.5 ×      3.8       22.9      12       88       -1.00   -3.13   $   -40       16%
+  0.25 × → 3.0 ×      3.8       45.7       7       93       -0.91   -2.00   $   -36        9%
+   0.5 × → 1.5 ×      7.6       22.9      24       76       -0.80   -1.47   $   -32       27%
+   0.5 × → 3.0 ×      7.6       45.7      13       86       -1.24   -1.71   $   -50       15%
+  0.75 × → 1.5 ×     11.4       22.9      31       69       -1.24   -1.74   $   -50       35%
+  0.75 × → 3.0 ×     11.4       45.7      17       80       -1.75   -1.75   $   -70       21%
+   1.0 × → 1.5 ×     15.2       22.9      38       62       -1.30   -1.54   $   -52       41%
+   1.0 × → 3.0 ×     15.2       45.7      21       74       -1.75   -1.46   $   -70       26%
+
+judged cell (high ATR, stop 0.5 ×, target 3.0 ×): -2.56 pts a trade, t -1.06, n 361 · first half -3.28 · second half -2.01
+early vs confirmed, same bars that did close above the level (n 954), stop 0.5 × / target 3.0 ×: early +3.93 · confirmed -0.64 · but the early entry also takes the 884 bars that closed back under: -6.82 pts each
+
+VERDICT: FAIL — front-running the open scalp at the breakout price with a small stop on high-ATR minutes
