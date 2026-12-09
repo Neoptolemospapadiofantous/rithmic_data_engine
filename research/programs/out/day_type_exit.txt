@@ -1,0 +1,36 @@
+# Hold days and interval days: the exit by the day's type — research/preregistered/2026-12-09_day_type_exit.md
+flags re-walked 3,204 · net of 2.25 pts a flag · type at entry = |entry − 09:30 open| ÷ range so far (HOLD ≥ 0.6, INTERVAL < 0.3)
+
+## Entries from 09:45 (the registered read): 2,874 flags
+  2010-19 HOLD    : n  477 (30%) · rule  -0.88 pts (win 14%) · 2 R  -1.61 (win 37%) · 1 R  -1.81 (win 31%) · the day ended the same type 46%
+  2010-19 MIXED   : n  541 (34%) · rule  -0.64 pts (win 15%) · 2 R  -2.21 (win 32%) · 1 R  -2.13 (win 28%) · the day ended the same type 35%
+  2010-19 INTERVAL: n  551 (35%) · rule  -0.42 pts (win 15%) · 2 R  -1.78 (win 35%) · 1 R  -2.18 (win 28%) · the day ended the same type 36%
+  2010-19 totals: rule everywhere -1000 pts · switch to 2 R on INTERVAL -1750 · switch to 1 R on INTERVAL -1968 · 2 R everywhere -2949 · 1 R everywhere -3219
+  2020-26 HOLD    : n  420 (32%) · rule +12.14 pts (win 18%) · 2 R  +0.91 (win 41%) · 1 R  -0.86 (win 55%) · the day ended the same type 60%
+  2020-26 MIXED   : n  426 (33%) · rule  +1.77 pts (win 11%) · 2 R  -2.86 (win 31%) · 1 R  -3.36 (win 45%) · the day ended the same type 32%
+  2020-26 INTERVAL: n  459 (35%) · rule  +1.58 pts (win 12%) · 2 R  -3.15 (win 31%) · 1 R  -3.52 (win 45%) · the day ended the same type 30%
+  2020-26 totals: rule everywhere +6576 pts · switch to 2 R on INTERVAL +4405 · switch to 1 R on INTERVAL +4237 · 2 R everywhere -2282 · 1 R everywhere -3406
+
+## Entries from 10:00: 2,016 flags
+  2010-19 HOLD    : n  281 (26%) · rule  -1.12 pts (win 14%) · 2 R  -1.64 (win 36%) · 1 R  -1.62 (win 31%) · the day ended the same type 51%
+  2010-19 MIXED   : n  377 (35%) · rule  -0.06 pts (win 16%) · 2 R  -2.09 (win 33%) · 1 R  -2.29 (win 24%) · the day ended the same type 38%
+  2010-19 INTERVAL: n  429 (39%) · rule  -0.59 pts (win 14%) · 2 R  -1.89 (win 34%) · 1 R  -2.23 (win 27%) · the day ended the same type 38%
+  2010-19 totals: rule everywhere -594 pts · switch to 2 R on INTERVAL -1150 · switch to 1 R on INTERVAL -1297 · 2 R everywhere -2059 · 1 R everywhere -2276
+  2020-26 HOLD    : n  262 (28%) · rule  +9.81 pts (win 18%) · 2 R  +0.64 (win 41%) · 1 R  -2.08 (win 53%) · the day ended the same type 64%
+  2020-26 MIXED   : n  298 (32%) · rule  +1.28 pts (win 11%) · 2 R  -2.97 (win 30%) · 1 R  -3.39 (win 44%) · the day ended the same type 34%
+  2020-26 INTERVAL: n  369 (40%) · rule  +1.62 pts (win 12%) · 2 R  -3.46 (win 30%) · 1 R  -3.44 (win 45%) · the day ended the same type 31%
+  2020-26 totals: rule everywhere +3550 pts · switch to 2 R on INTERVAL +1676 · switch to 1 R on INTERVAL +1683 · 2 R everywhere -1992 · 1 R everywhere -2821
+
+## Entries from 10:30: 942 flags
+  2010-19 HOLD    : n  115 (23%) · rule  +0.72 pts (win 17%) · 2 R  -0.98 (win 43%) · 1 R  -1.46 (win 22%) · the day ended the same type 52%
+  2010-19 MIXED   : n  158 (31%) · rule  -0.13 pts (win 18%) · 2 R  -1.71 (win 35%) · 1 R  -2.03 (win 21%) · the day ended the same type 38%
+  2010-19 INTERVAL: n  238 (47%) · rule  +1.19 pts (win 18%) · 2 R  -1.30 (win 39%) · 1 R  -1.76 (win 28%) · the day ended the same type 37%
+  2010-19 totals: rule everywhere +344 pts · switch to 2 R on INTERVAL -246 · switch to 1 R on INTERVAL -358 · 2 R everywhere -690 · 1 R everywhere -909
+  2020-26 HOLD    : n   88 (20%) · rule  +8.00 pts (win 14%) · 2 R  +0.58 (win 36%) · 1 R  -0.78 (win 52%) · the day ended the same type 61%
+  2020-26 MIXED   : n  127 (29%) · rule  -0.55 pts (win 11%) · 2 R  -3.63 (win 29%) · 1 R  -3.95 (win 43%) · the day ended the same type 33%
+  2020-26 INTERVAL: n  216 (50%) · rule  -0.35 pts (win 11%) · 2 R  -3.44 (win 31%) · 1 R  -3.58 (win 45%) · the day ended the same type 36%
+  2020-26 totals: rule everywhere +559 pts · switch to 2 R on INTERVAL -108 · switch to 1 R on INTERVAL -140 · 2 R everywhere -1152 · 1 R everywhere -1345
+
+2 R: beats the rule on INTERVAL in both periods no, switching book higher in both no · 1 R: beats the rule on INTERVAL in both periods no, switching book higher in both no
+
+VERDICT: FAIL — choosing the flag exit by the type of the day so far (hold / interval)

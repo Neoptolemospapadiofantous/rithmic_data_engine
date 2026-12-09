@@ -1,0 +1,82 @@
+# A structured scalp system: day regime × time × price action, 10–20 point targets — research/preregistered/2026-12-09_scalp_regime_system.md
+usable minutes 2020-01 → 2026-12: 2,282,755 · cost a trade: 1 tick a side 0.79 pts, 2 ticks 1.29, 4 ticks 2.29 (fee 0.288 included)
+  10/10 long : every minute, 2023-07 on: gross +nan pts · win 49.2% · resolved inside 30 min 89%
+  10/10 short: every minute, 2023-07 on: gross +nan pts · win 48.7% · resolved inside 30 min 89%
+  15/15 long : every minute, 2023-07 on: gross +nan pts · win 49.9% · resolved inside 30 min 77%
+  15/15 short: every minute, 2023-07 on: gross +nan pts · win 49.1% · resolved inside 30 min 77%
+  20/20 long : every minute, 2023-07 on: gross +nan pts · win 50.2% · resolved inside 30 min 65%
+  20/20 short: every minute, 2023-07 on: gross +nan pts · win 49.1% · resolved inside 30 min 65%
+
+eligible cells: 3,126 · above zero on 2023-07 → 2026: gross 43% · at 1 tick 12.0% · at 2 ticks 5.5% · at 4 ticks 1.1%
+does the first period predict the second? rank correlation of gross points a trade +0.10
+break-even win rate (trades that resolve): 10/10 pts: 53.9% at 1 tick, 56.4% at 2, 61.4% at 4 · 15/15 pts: 52.6% at 1 tick, 54.3% at 2, 57.6% at 4 · 20/20 pts: 52.0% at 1 tick, 53.2% at 2, 55.7% at 4
+
+## The 12 best on 2020-01 → 2023-06 (chosen without the later period), and what they did on 2023-07 → 2026-12
+  10/10 short 13:30            · volatile day · trend −1..0     · choppy   · near VWAP
+      first period gross +2.65 (t +2.9, n 638) | later: gross -0.54 pts, win 47%, n 723 (6.4 a day on 113 days) · net -1.33 / -1.83 / -2.83 at 1 / 2 / 4 ticks (t at 2 ticks -2.8)
+  20/20 short 13:30            · volatile day · trend −1..0     · choppy   · near VWAP
+      first period gross +5.20 (t +2.7, n 638) | later: gross -0.01 pts, win 50%, n 723 (6.4 a day on 113 days) · net -0.79 / -1.29 / -2.29 at 1 / 2 / 4 ticks (t at 2 ticks -0.8)
+  20/20 short 13:30            · quiet day    · trend above +1  · mixed    · near VWAP
+      first period gross +4.77 (t +2.5, n 414) | later: gross -0.13 pts, win 49%, n 512 (4.6 a day on 112 days) · net -0.91 / -1.41 / -2.41 at 1 / 2 / 4 ticks (t at 2 ticks -0.7)
+  15/15 short 13:30            · volatile day · trend −1..0     · choppy   · near VWAP
+      first period gross +3.69 (t +2.5, n 638) | later: gross -0.78 pts, win 47%, n 723 (6.4 a day on 113 days) · net -1.57 / -2.07 / -3.07 at 1 / 2 / 4 ticks (t at 2 ticks -1.7)
+  15/15 short 13:30            · quiet day    · trend above +1  · mixed    · near VWAP
+      first period gross +3.61 (t +2.5, n 414) | later: gross -0.13 pts, win 50%, n 512 (4.6 a day on 112 days) · net -0.92 / -1.42 / -2.42 at 1 / 2 / 4 ticks (t at 2 ticks -1.1)
+  15/15 short 14:30            · quiet day    · trend −1..0     · choppy   · near VWAP
+      first period gross +3.38 (t +2.4, n 809) | later: gross -0.22 pts, win 49%, n 874 (5.8 a day on 152 days) · net -1.01 / -1.51 / -2.51 at 1 / 2 / 4 ticks (t at 2 ticks -1.4)
+  20/20 short 14:30            · quiet day    · trend −1..0     · choppy   · near VWAP
+      first period gross +3.68 (t +2.1, n 809) | later: gross -0.29 pts, win 48%, n 874 (5.8 a day on 152 days) · net -1.08 / -1.58 / -2.58 at 1 / 2 / 4 ticks (t at 2 ticks -1.1)
+  20/20 short 13:30            · quiet day    · trend −1..0     · choppy   · near VWAP
+      first period gross +3.74 (t +2.1, n 965) | later: gross +0.16 pts, win 51%, n 864 (5.9 a day on 146 days) · net -0.63 / -1.13 / -2.13 at 1 / 2 / 4 ticks (t at 2 ticks -0.8)
+  15/15 long  14:00            · quiet day    · trend above +1  · mixed    · near VWAP
+      first period gross +3.01 (t +2.0, n 503) | later: gross -0.03 pts, win 50%, n 428 (4.3 a day on 100 days) · net -0.82 / -1.32 / -2.32 at 1 / 2 / 4 ticks (t at 2 ticks -1.2)
+  15/15 short 13:30            · quiet day    · trend −1..0     · choppy   · near VWAP
+      first period gross +2.93 (t +2.0, n 965) | later: gross -0.23 pts, win 49%, n 864 (5.9 a day on 146 days) · net -1.02 / -1.52 / -2.52 at 1 / 2 / 4 ticks (t at 2 ticks -1.5)
+  15/15 long  15:00            · normal day   · trend 0..+1     · choppy   · over VWAP +1 SD
+      first period gross +2.71 (t +1.9, n 933) | later: gross -1.44 pts, win 45%, n 769 (7.4 a day on 104 days) · net -2.23 / -2.73 / -3.73 at 1 / 2 / 4 ticks (t at 2 ticks -2.4)
+  20/20 long  10:00            · volatile day · trend −1..0     · choppy   · near VWAP
+      first period gross +3.16 (t +1.9, n 744) | later: gross -1.49 pts, win 46%, n 779 (5.4 a day on 144 days) · net -2.28 / -2.78 / -3.78 at 1 / 2 / 4 ticks (t at 2 ticks -2.3)
+
+## Effect of each switch (15/15, later period, gross points a trade, trade-weighted; long | short)
+  day regime: quiet day -0.10 | -0.00 · normal day -0.03 | -0.11 · volatile day -0.08 | -0.10
+  trend     : trend below −1 -0.09 | -0.05 · trend −1..0 -0.06 | -0.08 · trend 0..+1 -0.09 | -0.03 · trend above +1 -0.00 | -0.13
+  straight  : choppy -0.08 | -0.05 · mixed -0.08 | -0.05 · straight +0.12 | -0.25
+  vwap      : under VWAP −1 SD -0.39 | +0.26 · near VWAP -0.05 | -0.10 · over VWAP +1 SD +0.11 | -0.21
+
+## When to enable: for every slot × day regime, the cell that was best on the FIRST period (15/15), and its later result at 2 ticks
+  09:30             quiet day: -1.43 (long, win 49%, 4.7/day) · normal day: -0.67 (short, win 52%, 4.1/day) · volatile day: -2.97 (short, win 44%, 5.5/day)
+  10:00             quiet day: -0.79 (short, win 52%, 5.3/day) · normal day: -1.97 (short, win 47%, 2.3/day) · volatile day: -1.62 (long, win 49%, 5.4/day)
+  10:30             quiet day: -1.65 (short, win 49%, 3.7/day) · normal day: -2.37 (long, win 47%, 5.2/day) · volatile day: -1.23 (short, win 50%, 4.9/day)
+  11:00             quiet day: -1.81 (short, win 49%, 2.7/day) · normal day: -2.82 (long, win 45%, 6.7/day) · volatile day: -1.00 (long, win 51%, 5.7/day)
+  11:30             quiet day: -3.72 (long, win 42%, 2.5/day) · normal day: -2.36 (long, win 47%, 7.0/day) · volatile day: -1.25 (long, win 50%, 6.0/day)
+  12:00             quiet day: -1.04 (long, win 52%, 3.7/day) · normal day: -0.05 (long, win 55%, 4.2/day) · volatile day: -2.33 (short, win 46%, 5.9/day)
+  12:30             quiet day: -0.80 (long, win 52%, 6.0/day) · normal day: -0.51 (short, win 53%, 3.9/day) · volatile day: -1.41 (short, win 49%, 6.3/day)
+  13:00             quiet day: +0.81 (long, win 58%, 5.4/day) · normal day: -0.81 (long, win 52%, 5.8/day) · volatile day: —
+  13:30             quiet day: -1.42 (short, win 50%, 4.6/day) · normal day: -1.59 (long, win 49%, 6.8/day) · volatile day: -2.07 (short, win 47%, 6.4/day)
+  14:00             quiet day: -1.32 (long, win 50%, 4.3/day) · normal day: +1.02 (short, win 58%, 4.0/day) · volatile day: -1.49 (long, win 49%, 6.3/day)
+  14:30             quiet day: -1.51 (short, win 49%, 5.8/day) · normal day: -2.58 (long, win 45%, 4.2/day) · volatile day: -0.84 (long, win 52%, 6.8/day)
+  15:00             quiet day: -3.39 (short, win 42%, 6.0/day) · normal day: -2.73 (long, win 45%, 7.4/day) · volatile day: -0.52 (short, win 52%, 6.0/day)
+  15:30             quiet day: -1.28 (long, win 50%, 3.7/day) · normal day: -1.14 (long, win 51%, 6.0/day) · volatile day: -1.71 (short, win 48%, 6.0/day)
+  London 02-05      quiet day: -0.33 (long, win 52%, 9.9/day) · normal day: -1.19 (short, win 50%, 4.9/day) · volatile day: -1.71 (long, win 49%, 14.3/day)
+  London 05-08      quiet day: -1.37 (long, win 50%, 14.4/day) · normal day: -0.03 (long, win 56%, 4.2/day) · volatile day: +0.36 (short, win 55%, 8.7/day)
+  pre-mkt 08-09:30  quiet day: -0.67 (short, win 52%, 4.0/day) · normal day: -0.95 (short, win 51%, 12.4/day) · volatile day: -1.57 (long, win 50%, 9.8/day)
+  Asia 18-22        quiet day: -1.09 (long, win 50%, 11.4/day) · normal day: -1.16 (short, win 49%, 5.1/day) · volatile day: -1.22 (short, win 50%, 4.6/day)
+  Asia 22-02        quiet day: -1.92 (long, win 49%, 26.0/day) · normal day: -0.24 (long, win 53%, 4.2/day) · volatile day: -1.87 (short, win 47%, 19.9/day)
+
+## HINDSIGHT, not usable: the 6 best cells on the later period at 2 ticks
+  20/20 short Asia 22-02       · normal day   · trend 0..+1     · choppy   · under VWAP −1 SD
+      later net at 2 ticks +1.15 (t +1.7, win 57%, n 2,312) | first period gross +0.23 (t -1.0)
+  20/20 short 14:00            · normal day   · trend 0..+1     · choppy   · near VWAP
+      later net at 2 ticks +2.26 (t +1.7, win 59%, n 1,110) | first period gross -1.09 (t -1.5)
+  15/15 short Asia 22-02       · normal day   · trend 0..+1     · choppy   · under VWAP −1 SD
+      later net at 2 ticks +0.83 (t +1.7, win 58%, n 2,312) | first period gross +0.56 (t -0.5)
+  15/15 short 14:00            · normal day   · trend 0..+1     · choppy   · near VWAP
+      later net at 2 ticks +1.50 (t +1.6, win 59%, n 1,110) | first period gross -0.14 (t -1.0)
+  15/15 long  London 02-05     · normal day   · trend above +1  · straight · near VWAP
+      later net at 2 ticks +1.04 (t +1.5, win 57%, n 1,501) | first period gross +0.48 (t -0.5)
+  20/20 short Asia 22-02       · normal day   · trend −1..0     · choppy   · under VWAP −1 SD
+      later net at 2 ticks +0.94 (t +1.5, win 55%, n 4,576) | first period gross -0.48 (t -3.1)
+
+top first-period cell later at 2 ticks: -1.83 pts (t -2.8) · of the top 10 above zero: 0 at 1 tick, 0 at 2 ticks, 0 at 4 ticks
+
+VERDICT: FAIL — a scalp system switched by day regime, time and price action for 10–20 point targets

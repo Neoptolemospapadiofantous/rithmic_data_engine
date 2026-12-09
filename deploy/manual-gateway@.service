@@ -1,0 +1,17 @@
+# Manual order gateway for the dashboard chart (tools/manual_gateway_main.cpp) — one instance per account config.
+# NOT enabled at boot on purpose: it is started when the founder wants to trade by hand and stopped afterwards.
+#   systemctl --user start manual-gateway@lucidpro_eval_flags     (starts DISARMED; arm it from the chart)
+# It loads the SAME two env files as the bot, so the account is the config's account (the binary refuses otherwise).
+[Unit]
+Description=Manual order gateway (%i)
+After=network-online.target
+
+[Service]
+Type=simple
+WorkingDirectory=/home/theone/Desktop/rithmic_engine
+EnvironmentFile=/home/theone/Desktop/rithmic_engine/.env
+EnvironmentFile=-/home/theone/Desktop/rithmic_engine/.env.%i
+ExecStart=/home/theone/Desktop/rithmic_engine/build/manual_gateway --config config/%i_config.json --port 8196 --max-qty 2 --max-pos 2 --max-day-loss 500
+Restart=no
+StandardOutput=append:/home/theone/Desktop/rithmic_engine/data/logs/manual_gateway_%i.log
+StandardError=append:/home/theone/Desktop/rithmic_engine/data/logs/manual_gateway_%i.log

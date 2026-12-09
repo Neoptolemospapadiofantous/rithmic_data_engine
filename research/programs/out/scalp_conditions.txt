@@ -1,0 +1,79 @@
+# Scalps under the best price-action conditions — research/preregistered/2026-12-09_scalp_conditions.md
+minutes 5,448,082 · usable 4,348,904 · ATR14(1m) median: 2010-19 1.29 pts, 2020-26 5.52 pts
+  shape A long: every usable minute, gross -0.034 pts a trade on 2020-26 · win 50.0%
+  shape A short: every usable minute, gross -0.012 pts a trade on 2020-26 · win 49.7%
+  shape B long: every usable minute, gross -0.051 pts a trade on 2020-26 · win 66.2%
+  shape B short: every usable minute, gross -0.029 pts a trade on 2020-26 · win 65.9%
+
+eligible cells (≥ 400 trades on ≥ 150 days in both periods): 3,572 · above zero on 2020-26: gross 47%, at 0.75 pts 13.2%, at 2.25 pts 0.9%
+does 2010-19 predict 2020-26? rank correlation of R a trade +0.10
+
+## The 10 best on 2010-19 (chosen without 2020-26), and what they did afterwards
+  A long  London 05-08     · trend −1..0     · choppy <0.3    · under VWAP −1 SD  · quiet <0.8
+      2010-19 +0.079 R (t +4.5, n 9,335) | 2020-26 gross +0.49 pts, win 52%, n 8,671 (11.8 a day on 734 days) · net -0.26 ideal / -1.76 at our fills (t -6.5)
+  B long  09:30            · trend above +1  · straight >0.6  · over VWAP +1 SD   · busy >1.5
+      2010-19 +0.093 R (t +4.3, n 1,568) | 2020-26 gross +0.85 pts, win 69%, n 1,145 (2.8 a day on 405 days) · net +0.10 ideal / -1.40 at our fills (t -1.8)
+  A long  09:30            · trend above +1  · straight >0.6  · over VWAP +1 SD   · busy >1.5
+      2010-19 +0.146 R (t +4.3, n 1,568) | 2020-26 gross +1.76 pts, win 55%, n 1,145 (2.8 a day on 405 days) · net +1.01 ideal / -0.49 at our fills (t -0.5)
+  A long  14:00            · trend below −1  · mixed 0.3-0.6  · over VWAP +1 SD   · normal vol
+      2010-19 +0.222 R (t +4.0, n 410) | 2020-26 gross +0.60 pts, win 52%, n 427 (2.4 a day on 179 days) · net -0.15 ideal / -1.65 at our fills (t -1.8)
+  A long  14:30            · trend below −1  · mixed 0.3-0.6  · over VWAP +1 SD   · normal vol
+      2010-19 +0.243 R (t +4.0, n 417) | 2020-26 gross +2.14 pts, win 58%, n 488 (2.2 a day on 226 days) · net +1.39 ideal / -0.11 at our fills (t -0.1)
+  A long  Asia 18-22       · trend above +1  · choppy <0.3    · over VWAP +1 SD   · busy >1.5
+      2010-19 +0.098 R (t +3.8, n 1,933) | 2020-26 gross +0.36 pts, win 50%, n 2,925 (2.5 a day on 1151 days) · net -0.39 ideal / -1.89 at our fills (t -8.5)
+  B long  12:30            · trend below −1  · mixed 0.3-0.6  · near VWAP         · quiet <0.8
+      2010-19 +0.100 R (t +3.8, n 1,111) | 2020-26 gross -0.44 pts, win 64%, n 520 (1.9 a day on 276 days) · net -1.19 ideal / -2.69 at our fills (t -2.4)
+  A short Asia 18-22       · trend below −1  · mixed 0.3-0.6  · under VWAP −1 SD  · busy >1.5
+      2010-19 +0.069 R (t +3.7, n 3,890) | 2020-26 gross +0.09 pts, win 50%, n 7,418 (5.3 a day on 1408 days) · net -0.66 ideal / -2.16 at our fills (t -15.5)
+  A long  11:00            · trend −1..0     · choppy <0.3    · over VWAP +1 SD   · normal vol
+      2010-19 +0.165 R (t +3.7, n 989) | 2020-26 gross +0.66 pts, win 54%, n 950 (2.6 a day on 361 days) · net -0.09 ideal / -1.59 at our fills (t -1.7)
+  A short pre-mkt 08-09:30 · trend above +1  · mixed 0.3-0.6  · near VWAP         · quiet <0.8
+      2010-19 +0.082 R (t +3.7, n 3,919) | 2020-26 gross +0.13 pts, win 51%, n 1,949 (2.7 a day on 712 days) · net -0.62 ideal / -2.12 at our fills (t -4.8)
+
+## Average effect of each condition value (mean 2020-26 gross points a trade over eligible cells, long and short apart, shape A)
+  trend     long : trend below −1 -0.02 · trend −1..0 -0.08 · trend 0..+1 -0.07 · trend above +1 +0.00
+  trend     short: trend below −1 -0.02 · trend −1..0 +0.03 · trend 0..+1 +0.02 · trend above +1 -0.05
+  straight  long : choppy <0.3 -0.07 · mixed 0.3-0.6 -0.04 · straight >0.6 +0.06
+  straight  short: choppy <0.3 +0.03 · mixed 0.3-0.6 -0.01 · straight >0.6 -0.11
+  vwap      long : under VWAP −1 SD -0.09 · near VWAP -0.04 · over VWAP +1 SD -0.03
+  vwap      short: under VWAP −1 SD +0.05 · near VWAP -0.01 · over VWAP +1 SD -0.01
+  activity  long : quiet <0.8 -0.06 · normal vol -0.03 · busy >1.5 -0.07
+  activity  short: quiet <0.8 +0.02 · normal vol -0.02 · busy >1.5 -0.03
+
+## By slot (shape A, the better side of each cell, 2020-26 gross points a trade, trade-weighted)
+  09:30             long +0.05 · short -0.24 · best cell +3.53 · cells above 2.25: 7 of 88
+  10:00             long +0.01 · short -0.02 · best cell +4.06 · cells above 2.25: 3 of 72
+  10:30             long -0.49 · short +0.46 · best cell +2.97 · cells above 2.25: 8 of 82
+  11:00             long +0.14 · short -0.14 · best cell +1.73 · cells above 2.25: 0 of 80
+  11:30             long +0.05 · short -0.07 · best cell +2.16 · cells above 2.25: 0 of 80
+  12:00             long -0.00 · short -0.01 · best cell +1.81 · cells above 2.25: 0 of 82
+  12:30             long -0.21 · short +0.20 · best cell +2.06 · cells above 2.25: 0 of 78
+  13:00             long +0.36 · short -0.38 · best cell +2.05 · cells above 2.25: 0 of 84
+  13:30             long -0.20 · short +0.09 · best cell +2.48 · cells above 2.25: 1 of 82
+  14:00             long -0.15 · short +0.14 · best cell +1.72 · cells above 2.25: 0 of 84
+  14:30             long +0.04 · short -0.05 · best cell +2.14 · cells above 2.25: 0 of 84
+  15:00             long -0.35 · short +0.35 · best cell +2.74 · cells above 2.25: 1 of 84
+  15:30             long +0.03 · short -0.18 · best cell +2.78 · cells above 2.25: 1 of 56
+  London 02-05      long +0.00 · short -0.02 · best cell +0.71 · cells above 2.25: 0 of 158
+  London 05-08      long +0.02 · short -0.04 · best cell +1.28 · cells above 2.25: 0 of 172
+  pre-mkt 08-09:30  long -0.31 · short -0.03 · best cell +1.56 · cells above 2.25: 0 of 142
+  Asia 18-22        long -0.02 · short -0.00 · best cell +1.10 · cells above 2.25: 0 of 134
+  Asia 22-02        long -0.05 · short +0.04 · best cell +0.52 · cells above 2.25: 0 of 144
+
+## HINDSIGHT, not usable: the 6 best cells on 2020-26 at our fills
+  B short 10:30            · trend 0..+1     · mixed 0.3-0.6  · near VWAP         · normal vol
+      2020-26 net +1.52 pts (t +1.4, win 71%, n 799, 1.6 a day) | 2010-19 +0.032 R (t +1.2)
+  A short 10:00            · trend below −1  · straight >0.6  · under VWAP −1 SD  · busy >1.5
+      2020-26 net +1.81 pts (t +1.1, win 56%, n 467, 1.8 a day) | 2010-19 +0.056 R (t +1.3)
+  B long  09:30            · trend above +1  · straight >0.6  · over VWAP +1 SD   · normal vol
+      2020-26 net +0.86 pts (t +0.7, win 72%, n 1,269, 2.8 a day) | 2010-19 +0.039 R (t +1.5)
+  B short 10:00            · trend below −1  · straight >0.6  · under VWAP −1 SD  · busy >1.5
+      2020-26 net +1.06 pts (t +0.7, win 72%, n 467, 1.8 a day) | 2010-19 +0.003 R (t +0.1)
+  B short 11:30            · trend above +1  · straight >0.6  · over VWAP +1 SD   · quiet <0.8
+      2020-26 net +0.54 pts (t +0.7, win 74%, n 464, 1.8 a day) | 2010-19 -0.090 R (t -2.1)
+  B long  15:00            · trend above +1  · choppy <0.3    · near VWAP         · quiet <0.8
+      2020-26 net +0.69 pts (t +0.7, win 73%, n 408, 1.9 a day) | 2010-19 +0.007 R (t +0.2)
+
+top 2010-19 cell on 2020-26 at our fills: -1.76 pts (t -6.5) · of the top 10, above zero at our fills: 0; at ideal cost: 3
+
+VERDICT: FAIL — scalps chosen by price-action conditions on 2010-19 and judged on 2020-26 at the fills the bot pays

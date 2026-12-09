@@ -517,6 +517,12 @@ struct TrendConfig {
     // ab_anchor = open (session open) | prev_close; ab_day_atr = use the prior-day ATR14 the host
     // provides (set_day_atr) instead of the tf-bar ATR.
     double ab_k = 1.0; std::string ab_anchor = "open"; bool ab_day_atr = true;
+    // open_scalp (2026-12-09, research/preregistered/2026-12-09_open_scalp_limit.md — PAPER FORWARD TEST; the research verdict was
+    // FAIL: +0.5..0.8 pts a trade, t 0.6, first half negative): LONG at a tf close inside the entry window when (close − EMA 20) >
+    // os_trend_atr × ATR, the last 10 tf closes are straight (|net| ÷ path > os_eff), the close is above the anchor-session VWAP
+    // + os_vwap_sd SD, and the bar's volume > os_rvol × its 20-bar average. Stop os_stop_atr × ATR; the target comes from tp_r,
+    // the 30-minute exit from time_stop_min. Research used session "globex" (VWAP since 18:00), tf 1, window 09:30–10:00.
+    double os_trend_atr = 1.0, os_eff = 0.6, os_vwap_sd = 1.0, os_rvol = 1.5, os_stop_atr = 1.5;
     // vprofile (2026-09-29): the PRIOR RTH session's volume profile (1-pt bins) → POC + value area
     // (vp_va_frac of volume around the POC). vp_style = break (close through VAH/VAL, one per side)
     // | fade (touch VAH/VAL within vp_tol_atr×ATR and close back inside → fade toward the POC;
@@ -756,6 +762,8 @@ struct TrendConfig {
         c.gap_min_pts = jdbl(t, "gap_min_pts", c.gap_min_pts); c.gap_wait_min = jint(t, "gap_wait_min", c.gap_wait_min);
         c.gap_fill_frac = jdbl(t, "gap_fill_frac", c.gap_fill_frac);
         c.ab_k = jdbl(t, "ab_k", c.ab_k); c.ab_anchor = jstr(t, "ab_anchor", c.ab_anchor); c.ab_day_atr = jbool(t, "ab_day_atr", c.ab_day_atr);
+        c.os_trend_atr = jdbl(t, "os_trend_atr", c.os_trend_atr); c.os_eff = jdbl(t, "os_eff", c.os_eff); c.os_vwap_sd = jdbl(t, "os_vwap_sd", c.os_vwap_sd);
+        c.os_rvol = jdbl(t, "os_rvol", c.os_rvol); c.os_stop_atr = jdbl(t, "os_stop_atr", c.os_stop_atr);
         c.vp_style = jstr(t, "vp_style", c.vp_style); c.vp_va_frac = jdbl(t, "vp_va_frac", c.vp_va_frac); c.vp_tol_atr = jdbl(t, "vp_tol_atr", c.vp_tol_atr);
         c.hold_entry_hhmm = jint(t, "hold_entry_hhmm", c.hold_entry_hhmm); c.hold_dir = jint(t, "hold_dir", c.hold_dir);
         c.hold_tom = jbool(t, "hold_tom", c.hold_tom); c.hold_pre_event = jbool(t, "hold_pre_event", c.hold_pre_event); c.hold_up_day = jbool(t, "hold_up_day", c.hold_up_day);
@@ -1907,6 +1915,7 @@ private:
         else if (md == "vprofile")            mode_vprofile(b, hhmm);
         else if (md == "level_fade")          mode_level_fade(b, hhmm);
         else if (md == "vwap_reclaim")        mode_vwap_reclaim(b, hhmm);
+        else if (md == "open_scalp")          mode_open_scalp(b, hhmm);
         else if (md == "range_break")         mode_range_break(b, hhmm);
         else if (md == "noise_momentum")      mode_noise(b, hhmm);
         else if (md == "absorption_zone")     mode_az(b, hhmm);
@@ -2633,6 +2642,21 @@ private:
             if (!vr_used_short_ && vr_above_ >= tc_.vr_min_bars && can_enter(hhmm, -1)) { vr_used_short_ = true; emit(OrbSignal::SELL, b.c, "vwap_reclaim_short"); }
             ++vr_below_; vr_above_ = 0;
         }
+    }
+    // open_scalp — see TrendConfig::os_* (paper forward test of a research setup that did NOT pass).
+    void mode_open_scalp(const Bar& b, int hhmm) {
+        os_c_.push_back(b.c); while (os_c_.size() > 11) os_c_.pop_front();          // every tf close, in or out of the window
+        if (os_c_.size() < 11 || vwap_v_ <= 0 || atr_ <= 0 || ema20_ <= 0 || vol_hist_.size() < 20) return;
+        if ((b.c - ema20_) <= tc_.os_trend_atr * atr_) return;
+        double path = 0.0; for (size_t i = 1; i < os_c_.size(); ++i) path += std::fabs(os_c_[i] - os_c_[i - 1]);
+        if (path <= 0.0 || std::fabs(os_c_.back() - os_c_.front()) / path <= tc_.os_eff) return;
+        const double sd = vwap_sd();
+        if (!(sd > 0.0) || (b.c - vwap()) <= tc_.os_vwap_sd * sd) return;
+        double v20 = 0.0; for (size_t i = vol_hist_.size() - 20; i < vol_hist_.size(); ++i) v20 += vol_hist_[i];
+        v20 /= 20.0; if (!(v20 > 0.0) || (double)b.v <= tc_.os_rvol * v20) return;
+        if (!can_enter(hhmm, +1)) return;
+        stop_dist_ = tc_.os_stop_atr * atr_;
+        emit(OrbSignal::BUY, b.c, "open_scalp_long");
     }
     // range_break — a fresh close beyond a completed clock-window range.
     void mode_range_break(const Bar& b, int hhmm) {
@@ -3875,6 +3899,7 @@ private:
     double last_px_ = 0; int64_t last_ts_ = 0, entry_ts_ = 0; int pos_dir_ = 0; bool eod_emitted_ = false;
     Bar m1_{}; Bar tf_cur_{}; std::vector<Bar> tf_; std::deque<Bar> m1_hist_;
     double atr_ = 0, ema_f_ = 0, ema_s_ = 0, ema20_ = 0; std::deque<double> ema_s_prev5_; std::deque<double> vol_hist_;
+    std::deque<double> os_c_;                                 // open_scalp: the last 11 tf closes
     // session context
     bool in_rth_ = false, rth_seen_ = false, have_prev_ = false;
     static constexpr int kFullRthLastMod = 15 * 60 + 30;   // a full RTH session trades at or after 15:30 ET (early closes end 13:00/13:15)

@@ -127442,6 +127442,38 @@
       }
     },
     {
+      "id": "open_scalp_long_0930",
+      "engine": "trend",
+      "enabled": true,
+      "params": {
+        "_comment": "2026-12-09 FORWARD TEST of a setup whose research verdict was FAIL (research/preregistered/2026-12-09_scalp_conditions.md cell 3 on 2010-19 + 2026-12-09_open_scalp_limit.md: +0.5 pts a trade at market, t 0.4, 2023-03..2024-08 negative, 2024-09..2026-03 positive; ~105 trades a year). 09:30-10:00 long at a 1-minute close above EMA 20 by 1 ATR, straight (10-bar efficiency > 0.6), above the 18:00 VWAP + 1 SD, volume > 1.5x its 20-bar average; stop 1.5 ATR(1m), target 1R, out after 30 minutes. Founder 2026-12-09: 'add it to the paper fleet'. Paper only \u2014 not for an account.",
+        "win_start": 930,
+        "win_end": 1000,
+        "session_open_hour": 9,
+        "session_open_min": 30,
+        "tf_min": 1,
+        "sl_points": 1000,
+        "trail_step": 50000,
+        "trail_be_trigger": 50000.0,
+        "trail_delay_secs": 0,
+        "max_daily_trades": 10,
+        "tp_r": 1.0,
+        "eod_flatten_hour": 15,
+        "eod_flatten_min": 55,
+        "last_entry_hour": 24,
+        "family": "open_scalp",
+        "mode": "open_scalp",
+        "session": "globex",
+        "allow_shorts": false,
+        "time_stop_min": 30,
+        "os_trend_atr": 1.0,
+        "os_eff": 0.6,
+        "os_vwap_sd": 1.0,
+        "os_rvol": 1.5,
+        "os_stop_atr": 1.5
+      }
+    },
+    {
       "id": "pd_mom_1000_straight_long",
       "engine": "trend",
       "enabled": true,

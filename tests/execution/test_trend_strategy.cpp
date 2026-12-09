@@ -2173,6 +2173,28 @@ int main() {
         bar2(9, 33, 20010.0, 10); bar2(9, 34, 20010.0, 10);
         CHECK(n2 == 0, "vwap_reclaim: silent when the stretch is shorter than vr_min_bars");
     }
+    // ── open_scalp (2026-12-09, paper forward test): straight push above EMA 20 and VWAP + 1 SD on a busy bar → long ──
+    {
+        TrendConfig tc; tc.mode = "open_scalp"; tc.tf_min = 1; tc.win_start = 930; tc.win_end = 1000; tc.allow_shorts = false; tc.session = "globex";   // VWAP since 18:00, as in the research
+        auto run = [&](int last_vol, double last_px, int start_h, int start_m) {
+            TrendStrategy s(tc, risk_cfg()); std::vector<Rec> out;
+            s.set_signal_callback([&](OrbSignal g, double p, const std::string& w) { out.push_back({g, p, w}); });
+            s.reset_session();
+            auto bar = [&](int h, int m, double px, int vol) { for (int k = 0; k < 4; ++k) s.on_tick(OrbTick{at(h, m, k * 15), px + (k == 1 ? 1.0 : k == 2 ? -1.0 : 0.0), vol, k % 2 == 0}); };
+            int h = start_h, m = start_m;
+            auto step = [&](double px, int vol) { bar(h, m, px, vol); if (++m == 60) { m = 0; ++h; } };
+            for (int i = 0; i < 24; ++i) step(20000.0 + (i % 2) * 0.5, 100);     // flat base: EMA, ATR, VWAP and the volume average settle
+            for (int i = 1; i <= 5; ++i) step(20000.0 + 4.0 * i, 100);            // a straight push, normal volume
+            step(last_px, last_vol);                                             // the signal bar
+            step(last_px, 100);                                                  // closes it
+            return out;
+        };
+        const auto ok = run(400, 20026.0, 9, 5);                                 // signal bar 09:34
+        CHECK(ok.size() == 1 && ok[0].sig == OrbSignal::BUY && ok[0].why == "open_scalp_long", "open_scalp: BUY a straight, busy close above EMA 20 and VWAP + 1 SD");
+        CHECK(run(100, 20026.0, 9, 5).empty(), "open_scalp: silent when the bar is not busy (volume under 1.5x its average)");
+        CHECK(run(400, 20001.0, 9, 5).empty(), "open_scalp: silent when the push has been given back (not above EMA 20 by 1 ATR)");
+        CHECK(run(400, 20026.0, 10, 5).empty(), "open_scalp: silent outside the 09:30-10:00 window");
+    }
     // ── range_break (2026-10-01): a 02:00-03:00 range, broken in the 03:00-05:00 window ──
     {
         TrendConfig tc; tc.mode = "range_break"; tc.tf_min = 1; tc.rb_from = 200; tc.rb_to = 300;

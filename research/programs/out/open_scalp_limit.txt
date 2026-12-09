@@ -1,0 +1,15 @@
+# The 09:30–10:00 long scalp with limit entries — research/preregistered/2026-12-09_open_scalp_limit.md
+signals 2023-03 on: 617 on 222 days · tick files 38
+
+## Results, one position at a time, net of the 0.288-pt fee ($5.76 a contract)
+  M  market          : trades 318 on 179 days · net +0.51 pts ($+10 a contract) · win 52% · t +0.42 · halves -1.13 (n 163) / +2.23 (n 155) · exits: target 52% stop 48% time 0% · at a 0.125-pt fee +0.67
+  L  join the bid    : trades 307 on 179 days · net +0.75 pts ($+15 a contract) · win 52% · t +0.62 · halves -0.80 (n 158) / +2.38 (n 149) · exits: target 52% stop 47% time 0% · at a 0.125-pt fee +0.91
+  P  pullback limit  : trades 249 on 166 days · net +0.79 pts ($+16 a contract) · win 52% · t +0.61 · halves -0.87 (n 130) / +2.60 (n 119) · exits: target 52% stop 48% time 0% · at a 0.125-pt fee +0.95
+
+## Fills
+  market entry: the ask 250 ms after the close was +0.77 pts from the signal close (median +0.75)
+  stop exits: filled 0.02 pts below the stop on average (median 0.00, worst 1.00), 510 stops
+  join the bid: filled 307 of 322 orders (95%) · the 15 UNFILLED signals made +4.83 pts each at market
+  pullback: filled 249 of 298 orders (84%) · the 49 UNFILLED signals made +13.29 pts each at market
+
+VERDICT: FAIL — the 09:30-10:00 long scalp with limit entries, fills from the tape, 2023-03 → 2026-03

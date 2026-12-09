@@ -226,6 +226,24 @@ target_link_libraries(cancel_stops PRIVATE rithmic_lib)
 target_compile_definitions(cancel_stops PRIVATE BOOST_ASIO_HAS_CO_AWAIT)
 target_compile_features(cancel_stops PRIVATE cxx_std_20)
 
+# ── Manual order gateway (2026-12-09) ───────────────────────────────────────
+# Orders from the dashboard chart: its own ORDER_PLANT + PNL_PLANT sessions, commands on 127.0.0.1 only.
+add_executable(manual_gateway tools/manual_gateway_main.cpp)
+target_include_directories(manual_gateway PRIVATE
+    src/execution/
+    src/
+    ${CMAKE_CURRENT_BINARY_DIR}
+    ${Boost_INCLUDE_DIRS}
+    ${Protobuf_INCLUDE_DIRS}
+    ${PostgreSQL_INCLUDE_DIRS}
+)
+target_link_libraries(manual_gateway PRIVATE rithmic_lib)
+target_compile_definitions(manual_gateway PRIVATE BOOST_ASIO_HAS_CO_AWAIT)
+target_compile_features(manual_gateway PRIVATE cxx_std_20)
+add_executable(test_manual_book tests/execution/test_manual_book.cpp)
+target_include_directories(test_manual_book PRIVATE src/execution/)
+target_compile_features(test_manual_book PRIVATE cxx_std_20)
+
 # ── History fetch (2026-11-01) ─────────────────────────────────────
 # 1-minute bars of other markets from Rithmic's HISTORY_PLANT → data/edge_lab/cache/<ROOT>.csv (no TICKER_PLANT session).
 add_executable(history_fetch tools/history_fetch_main.cpp)
