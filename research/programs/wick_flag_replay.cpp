@@ -109,6 +109,13 @@ int main(int argc, char** argv) {
     // 1 R); TGT_THRU=n: the measured-move target fills only once a print is n ticks through it (fill at the target).
     const int STOPBUF = std::atoi(envs("STOP_BUF", "0").c_str()); const bool ADDTIGHT = envs("ADD_TIGHT", "0") == "1";
     const int TGTTHRU = std::atoi(envs("TGT_THRU", "0").c_str());
+    // stop distance variants (2026-12-14, research/preregistered/2026-12-14_flag_atr_stops.md; unset = unchanged; measured-move mode):
+    // STOP_BARX=k: stop k × the rule's average chart bar (wf_last_feat avg_bar, its 1-minute ATR stand-in) from the entry;
+    // STOP_WIDE=k: the wick stop's distance × (1 + k); STOP_DATR=k with STOP_ATR_CSV (date,atr): stop k × the day's ATR14 from the entry.
+    // The target price and the flags taken are unchanged (the engine's wf_max_stop_pts skip still reads the wick stop).
+    const double SBARX = std::atof(envs("STOP_BARX", "0").c_str()), SWIDE = std::atof(envs("STOP_WIDE", "0").c_str()), SDATR = std::atof(envs("STOP_DATR", "0").c_str());
+    std::map<int, double> SATR; { const std::string f = envs("STOP_ATR_CSV", ""); if (!f.empty()) { std::ifstream af(f); std::string ln; int dd; double aa;
+        while (std::getline(af, ln)) if (std::sscanf(ln.c_str(), "%d,%lf", &dd, &aa) == 2) SATR[dd] = aa; } }
     // trail variants (2026-11-08, research/preregistered/2026-11-08_flag_trail_variants.md): with `trail`, TRAIL_FROM=entry arms the trail
     // at the entry (default: once a 1-minute close is ≥ +1 R) and TRAIL_BAR=1m trails the previous 1-MINUTE bar (default: the previous
     // completed chart bar). TGT_TRAIL=1 (measured-move mode): at the target nothing is taken — from there the stop trails the previous
@@ -205,6 +212,9 @@ int main(int argc, char** argv) {
                         if (XSTOP == "flag") P.stop = P.f.flag_ext - P.dir * 0.25;
                         else if (XSTOP == "cap" && P.R > 1.5 * P.f.avg_bar) P.stop = P.ent - P.dir * std::max(0.25, std::round(1.5 * P.f.avg_bar * 4) / 4);
                         if (STOPBUF > 0) P.stop -= P.dir * 0.25 * STOPBUF;
+                        if (SBARX > 0) P.stop = P.ent - P.dir * std::max(0.25, std::round(SBARX * P.f.avg_bar * 4) / 4);
+                        if (SWIDE > 0) P.stop = P.ent - P.dir * std::max(0.25, std::round((1.0 + SWIDE) * P.R * 4) / 4);
+                        if (SDATR > 0 && SATR.count(d)) P.stop = P.ent - P.dir * std::max(0.25, std::round(SDATR * SATR[d] * 4) / 4);
                         P.R = P.dir * (P.ent - P.stop);
                         if (std::getenv("EXIT_TGT")) {   // only an explicit EXIT_TGT replaces the strategy's own target (wf_tgt_k)
                             P.tgt = P.ent + P.dir * TGTK * (PTGT ? 1.0 : RTGT ? P.R : P.f.pole); if (SPLIT) P.tgt2 = P.ent + P.dir * 1.5 * P.f.pole; }

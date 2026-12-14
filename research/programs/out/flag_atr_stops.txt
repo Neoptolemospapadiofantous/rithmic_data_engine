@@ -1,0 +1,40 @@
+ATR-based stops on the live 1-minute flag rule — research/preregistered/2026-12-14_flag_atr_stops.md
+net points after 0.25 pt cost, 1 contract; rr = net points per point risked; dd = largest drawdown in points
+
+base  wick stop (live)
+   P1 2011-18  n  465  net    +799.2  per trade  +1.72  rr +0.556  win 15.7%  stopped 84.3%  PF 1.61  avg stop   3.1  dd   108.8
+   P2 2019-24  n  427  net   +2858.8  per trade  +6.69  rr +0.570  win 14.8%  stopped 85.2%  PF 1.66  avg stop  11.8  dd   398.5
+   P3 2025-26  n  113  net   +2001.2  per trade +17.71  rr +0.851  win 20.4%  stopped 78.8%  PF 2.08  avg stop  20.8  dd   339.5
+A1    1.10 x 1-min avg bar
+   P1 2011-18  n  437  net    +914.2  per trade  +2.09  rr +0.515  win 18.5%  stopped 81.2%  PF 1.60  avg stop   4.1  dd   143.8
+   P2 2019-24  n  393  net   +3152.8  per trade  +8.02  rr +0.478  win 19.6%  stopped 80.4%  PF 1.59  avg stop  16.8  dd   407.8
+   P3 2025-26  n  108  net   +1663.8  per trade +15.41  rr +0.486  win 23.1%  stopped 75.9%  PF 1.62  avg stop  31.7  dd   441.5
+A2    1.15 x 1-min avg bar
+   P1 2011-18  n  429  net    +931.5  per trade  +2.17  rr +0.509  win 19.6%  stopped 80.2%  PF 1.60  avg stop   4.3  dd   146.8
+   P2 2019-24  n  391  net   +2936.0  per trade  +7.51  rr +0.427  win 19.7%  stopped 80.3%  PF 1.53  avg stop  17.6  dd   428.5
+   P3 2025-26  n  107  net   +1566.0  per trade +14.64  rr +0.440  win 23.4%  stopped 75.7%  PF 1.57  avg stop  33.2  dd   458.8
+B1    wick stop +10 %
+   P1 2011-18  n  455  net    +809.2  per trade  +1.78  rr +0.519  win 16.7%  stopped 83.3%  PF 1.58  avg stop   3.4  dd   119.2
+   P2 2019-24  n  417  net   +2608.8  per trade  +6.26  rr +0.485  win 15.6%  stopped 84.4%  PF 1.57  avg stop  12.9  dd   445.5
+   P3 2025-26  n  113  net   +1917.5  per trade +16.97  rr +0.740  win 21.2%  stopped 77.9%  PF 1.95  avg stop  22.9  dd   373.5
+B2    wick stop +15 %
+   P1 2011-18  n  451  net    +775.8  per trade  +1.72  rr +0.483  win 16.9%  stopped 83.1%  PF 1.54  avg stop   3.6  dd   113.0
+   P2 2019-24  n  416  net   +2423.8  per trade  +5.83  rr +0.432  win 15.6%  stopped 84.4%  PF 1.51  avg stop  13.5  dd   467.5
+   P3 2025-26  n  111  net   +1872.8  per trade +16.87  rr +0.703  win 21.6%  stopped 77.5%  PF 1.90  avg stop  24.0  dd   389.8
+C1    0.10 x day ATR14
+   P1 2011-18  n  406  net    +818.8  per trade  +2.02  rr +0.382  win 21.9%  stopped 77.6%  PF 1.47  avg stop   5.3  dd   206.5
+   P2 2019-24  n  374  net   +2826.2  per trade  +7.56  rr +0.355  win 22.7%  stopped 77.0%  PF 1.46  avg stop  21.3  dd   511.2
+   P3 2025-26  n  107  net   +1213.5  per trade +11.34  rr +0.318  win 24.3%  stopped 74.8%  PF 1.43  avg stop  35.6  dd   379.2
+C2    0.15 x day ATR14
+   P1 2011-18  n  382  net    +687.2  per trade  +1.80  rr +0.225  win 28.5%  stopped 69.9%  PF 1.31  avg stop   8.0  dd   272.8
+   P2 2019-24  n  332  net   +4024.0  per trade +12.12  rr +0.381  win 30.4%  stopped 68.7%  PF 1.57  avg stop  31.8  dd   521.8
+   P3 2025-26  n  103  net    +931.8  per trade  +9.05  rr +0.171  win 28.2%  stopped 70.9%  PF 1.24  avg stop  52.9  dd   517.5
+
+A1    1.10 x 1-min avg bar   net vs base +115 / +294 / -338   rr vs base -0.041 / -0.092 / -0.364   FAIL
+A2    1.15 x 1-min avg bar   net vs base +132 / +77 / -435   rr vs base -0.048 / -0.142 / -0.410   FAIL
+B1    wick stop +10 %        net vs base +10 / -250 / -84   rr vs base -0.038 / -0.085 / -0.110   FAIL
+B2    wick stop +15 %        net vs base -24 / -435 / -128   rr vs base -0.073 / -0.137 / -0.147   FAIL
+C1    0.10 x day ATR14       net vs base +20 / -32 / -788   rr vs base -0.174 / -0.215 / -0.532   FAIL
+C2    0.15 x day ATR14       net vs base -112 / +1165 / -1070   rr vs base -0.331 / -0.189 / -0.680   FAIL
+
+VERDICT: FAIL — 0 of 6 stop variants beat the wick stop on net points and on points per point risked in all three periods
