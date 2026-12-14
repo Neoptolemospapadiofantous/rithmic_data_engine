@@ -65,5 +65,22 @@ if [[ "$mem_low" == true && ! -f "$mem_flag" ]]; then
 elif [[ "$mem_low" == false && -f "$mem_flag" ]]; then
   notify "🟢 trading box memory recovered: ${avail_mb} MB available, swap ${swap_pct}%"; rm -f "$mem_flag"
 fi
+# Second market-data login (2026-12-14, founder: the feed drops because he connects to Rithmic by hand with the same Tradeify login).
+# A Rithmic login allows ONE market-data session: the collector and the other platform throw each other out, the collector logs
+# "Disconnected: stream truncated" and waits 30 s or more, and every pg-feed bot is blind meanwhile. An internet outage logs
+# "Host not found" instead and is not counted. Weekdays 08:00–17:00 ET only; one alert per episode, one when it stops.
+dup_flag="data/validation/.md_second_login"; DUP_LOG="${COLLECTOR_LOG:-data/logs/collector.log}"
+dup_hm=$((10#$(TZ=America/New_York date +%H%M))); dup_dow=$(TZ=America/New_York date +%u)
+kicks() { local since; since=$(date -d "-$1 min" '+%F %T'); tail -n 80000 "$DUP_LOG" 2>/dev/null | grep -a "Disconnected: stream truncated" \
+          | awk -v s="[$since]" '{t=$1" "$2; if (t >= s) print t}' | sort -u | wc -l; }
+if (( dup_dow <= 5 && dup_hm >= 800 && dup_hm < 1700 )); then
+  k6=$(kicks 6); k15=$(kicks 15)
+  if (( k6 >= 2 )) && [[ ! -f "$dup_flag" ]]; then
+    notify "🔴 collector watchdog: a second login is on the market-data feed — the collector was thrown out ${k6}× in 6 min and the bots are blind 30 s or more each time. Close the market data in your Rithmic platform (Tradeify login)."
+    touch "$dup_flag"
+  elif (( k15 == 0 )) && [[ -f "$dup_flag" ]]; then
+    notify "🟢 collector watchdog: the market-data feed has been steady for 15 min"; rm -f "$dup_flag"
+  fi
+fi
 printf '{"ts":"%s","unit":"%s","market_open":%s,"tick_age_s":%s,"failing":%s,"reason":"%s","action":"%s","mem_avail_mb":%s,"swap_pct":%s,"mem_low":%s}\n' \
   "$(date -Is)" "$active" "$open" "$age" "$failing" "$reason" "$action" "$avail_mb" "$swap_pct" "$mem_low" > "$STATE"
