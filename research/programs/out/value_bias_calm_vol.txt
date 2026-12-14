@@ -1,0 +1,19 @@
+value_bias_calm_vol.py — research/preregistered/2026-12-14_value_bias_calm_vol.md. Read-only research. → out/value_bias_calm_vol.txt
+sessions 4004 · 20100701 → 20261211 · with both profiles 4003
+
+=== INDEX: 09:30 open → exit, net of 0.25 pt, by the bias (P1 2010-18 · P2 2019-24 · P3 2025-26)
+cell                    | P1 n  mean   p (x8)        | P2 n  mean   p      | P3 n  mean  | vs gap side, P1+P2: bias  gap  agree | verdict
+B1 11:00  strict (POC outside yesterday' | 1307  -0.39 0.5768 (1.00) |  924  -1.99 0.5202 | 296  +0.52 | -1.05  +0.06  84 % | FAIL
+B1 16:00  strict (POC outside yesterday' | 1307  -0.81 0.4950 (1.00) |  924  -3.05 0.5503 | 296 -15.39 | -1.74  +1.39  84 % | FAIL
+B2 11:00  loose (value midpoint)         | 2051  -0.37 0.5088 (1.00) | 1472  -0.38 0.8795 | 475  +3.99 | -0.37  -0.61  74 % | FAIL
+B2 16:00  loose (value midpoint)         | 2051  -0.18 0.8469 (1.00) | 1472  -2.92 0.4616 | 475  -5.61 | -1.32  +1.82  74 % | FAIL
+
+=== FLAGS the live rule can take: 2544 (P1 → 2019 · P2 2020-26 · L2 2024-11-06 →)
+cell                                   | P1 kept n   R    rest n   R     p (x8)        | P2 kept n   R    rest n   R     p      | L2 kept n   R   rest R | kept share | verdict
+F1 flag side = B1                      |   738 +0.262   125 +0.442  0.6474 (1.00) |   609 +0.680   123 +1.117  0.3569 |  181 +0.952 +1.155 |   84 %    | FAIL
+F2 flag side = B2                      |  1029 +0.344   338 +0.495  0.5494 (1.00) |   863 +0.504   310 +0.801  0.3070 |  264 +0.645 +1.216 |   74 %    | FAIL
+V1 after a high-volatility day         |   428 +0.537   940 +0.294  0.2982 (1.00) |   436 +0.564   737 +0.594  0.9103 |  136 +0.716 +0.773 |   34 %    | FAIL
+V2 calm, then volatile (claim: worse)  |    61 +0.913  1307 +0.344  0.2794 (1.00) |    59 +0.210  1114 +0.603  0.5137 |   21 -0.705 +0.850 |    5 %    | FAIL
+
+A pass is a candidate for a forward record and an account-level test; no rule changes from this run.
+VERDICT: FAIL — 0 of 8 cells pass
