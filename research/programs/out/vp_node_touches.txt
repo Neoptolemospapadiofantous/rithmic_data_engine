@@ -1,0 +1,21 @@
+vp_node_touches.py — research/preregistered/2026-12-14_vp_node_touches.md. Read-only research. → out/vp_node_touches.txt
+sessions with a profile: 3975 · 20100723 → 20261211 · with an HVN 29 % · with an LVN 35 %
+
+level   trade   | P1 2011-18 n  meanR  win | P2 2019-24 n  meanR  win | P3 2025-26 n  meanR  win | P1+P2 t | vs placebo P1   P2  | verdict
+POC     FADE    |   711 -0.094  33 % |   534 +0.013  37 % |   165 +0.110  38 % | -1.26 | +0.047 +0.030 | FAIL
+POC     THROUGH |   711 -0.013  35 % |   534 -0.062  33 % |   165 -0.310  25 % | -0.88 | -0.045 -0.125 | FAIL
+VAH     FADE    |   622 -0.070  34 % |   521 -0.034  35 % |   171 -0.012  36 % | -1.35 | +0.072 -0.017 | FAIL
+VAH     THROUGH |   622 -0.029  35 % |   521 -0.061  34 % |   171 -0.132  31 % | -1.10 | -0.062 -0.124 | FAIL
+VAL     FADE    |   620 -0.025  36 % |   469 -0.076  33 % |   162 -0.053  34 % | -1.14 | +0.117 -0.059 | FAIL
+VAL     THROUGH |   620 -0.008  36 % |   469 +0.017  36 % |   162 -0.072  33 % | +0.07 | -0.040 -0.046 | FAIL
+HVN     FADE    |   233 +0.069  38 % |   135 +0.030  36 % |    43 -0.135  30 % | +0.74 | +0.210 +0.047 | FAIL
+HVN     THROUGH |   233 -0.203  29 % |   135 -0.009  35 % |    43 -0.104  33 % | -1.89 | -0.235 -0.072 | FAIL
+LVN     FADE    |   232 -0.108  33 % |   174 -0.081  33 % |    55 +0.028  38 % | -1.45 | +0.034 -0.065 | FAIL
+LVN     THROUGH |   232 -0.015  35 % |   174 -0.071  32 % |    55 +0.096  36 % | -0.57 | -0.047 -0.134 | FAIL
+ONPOC   FADE    |  1111 -0.061  34 % |   856 +0.013  36 % |   245 -0.148  31 % | -0.94 | +0.081 +0.030 | FAIL
+ONPOC   THROUGH |  1111 -0.004  36 % |   856 -0.083  32 % |   245 -0.152  30 % | -1.25 | -0.036 -0.146 | FAIL
+PLACEBO FADE    |   445 -0.142  32 % |   364 -0.017  35 % |   124 -0.030  35 % | -1.81 |       —      | reference
+PLACEBO THROUGH |   445 +0.032  37 % |   364 +0.063  36 % |   124 -0.215  27 % | +0.93 |       —      | reference
+
+A pass is a candidate for a forward record, never a rule change.
+VERDICT: FAIL — 0 of 12 cells pass

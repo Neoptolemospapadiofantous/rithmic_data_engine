@@ -1,0 +1,7 @@
+[Unit]
+Description=Tuesday-Saturday 01:25 New York: forward record of the three flag leads (after trade-lists-refresh 00:20)
+[Timer]
+OnCalendar=Tue..Sat 01:25 America/New_York
+Persistent=true
+[Install]
+WantedBy=timers.target

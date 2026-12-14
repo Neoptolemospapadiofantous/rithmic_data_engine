@@ -1,0 +1,21 @@
+flag_three_leads.py — research/preregistered/2026-12-14_flag_three_leads.md. Read-only research. → out/flag_three_leads.txt
+flags: 1967 · credit unknown on 5 · A on 45% · B on 4.5% · C on 93%
+
+cell                               | P1 kept n  keptR  restR | P2 kept n  keptR  restR | P3 kept n  keptR  restR | P1+P2 p | verdict
+A credit wider                     |   447 +0.652 +0.348 |   309 +1.286 +0.201 |   127 +1.144 +0.606 | 0.0006 | reference
+B 10:00 signal, flag side          |    35 +0.964 +0.476 |    38 +2.968 +0.500 |    16 +1.814 +0.832 | 0.0054 | reference
+C clear of the overnight VA low    |   866 +0.583 -0.760 |   745 +0.728 -0.724 |   222 +0.789 +3.127 | 0.0000 | reference
+A & B                              |    14 -0.369 +0.508 |    19 +3.629 +0.544 |     9 +2.509 +0.835 | 0.0438 | FAIL
+A & C                              |   413 +0.746 +0.292 |   290 +1.373 +0.192 |   120 +0.981 +0.813 | 0.0002 | PASS
+B & C                              |    35 +0.964 +0.476 |    37 +3.075 +0.499 |    16 +1.814 +0.832 | 0.0030 | PASS
+A & B & C                          |    14 -0.369 +0.508 |    19 +3.629 +0.544 |     9 +2.509 +0.835 | 0.0394 | FAIL
+SCORE >= 2                         |   434 +0.799 +0.226 |   308 +1.438 +0.109 |   127 +0.977 +0.806 | 0.0000 | PASS
+
+by SCORE (number of leads on)      | P1 n  meanR | P2 n  meanR | P3 n  meanR
+score 0                            |    27 -1.101 |    42 -1.025 |     4 +1.688
+score 1                            |   466 +0.303 |   457 +0.214 |   102 +0.771
+score 2                            |   420 +0.838 |   289 +1.294 |   118 +0.861
+score 3                            |    14 -0.369 |    19 +3.629 |     9 +2.509
+
+Leads chosen in hindsight; the forward record (flag_leads_forward.py, from 2026-12-14) is what counts.
+VERDICT: PASS — 3 of 5 cells pass

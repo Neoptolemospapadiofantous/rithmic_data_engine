@@ -1,0 +1,13 @@
+# flag-leads-forward.service — research/programs/flag_leads_forward.py: forward record of the three flag leads of 2026-12-14 (credit
+# widening, 10:00 signal on the flag's side, clear of the overnight value-area low). Research only; reads the refreshed trade lists and
+# the Baa spread from FRED, writes data/flag_leads_forward/ and data/regime/fred_live/ only.
+# Install: cp deploy/flag-leads-forward.{service,timer} ~/.config/systemd/user/ && systemctl --user daemon-reload && systemctl --user enable --now flag-leads-forward.timer
+[Unit]
+Description=Forward record of the three flag leads (2026-12-14)
+[Service]
+Type=oneshot
+WorkingDirectory=/home/theone/Desktop/rithmic_engine/research/programs
+ExecStart=/usr/bin/python3 flag_leads_forward.py
+Nice=19
+StandardOutput=append:/home/theone/Desktop/rithmic_engine/data/logs/flag_leads_forward.log
+StandardError=append:/home/theone/Desktop/rithmic_engine/data/logs/flag_leads_forward.log

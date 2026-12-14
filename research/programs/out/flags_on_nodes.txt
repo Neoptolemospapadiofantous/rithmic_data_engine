@@ -1,0 +1,25 @@
+flags_on_nodes.py — research/preregistered/2026-12-14_flags_on_nodes.md. Read-only research. → out/flags_on_nodes.txt
+flags: 1967 · P1 927 (mean R +0.494) · P2 807 (mean R +0.617) · P3 233 (mean R +0.899)
+
+flag sits ON the node (node just behind the entry)
+node family | P1 kept n  kept R  rest R | P2 kept n  kept R  rest R | P3 kept n  kept R  rest R | P1+P2 p | verdict
+POC         |        62 +0.822 +0.471 |        53 +1.161 +0.578 |         7 +3.123 +0.830 | 0.1318 | FAIL
+VA edge     |       155 +0.969 +0.399 |       118 -0.039 +0.729 |        30 +0.868 +0.904 | 0.5260 | FAIL
+HVN         |        28 -1.123 +0.545 |        11 +1.770 +0.601 |         0 +nan +0.899 | 0.9152 | FAIL
+LVN         |        20 +0.052 +0.504 |        20 -1.027 +0.658 |         7 +0.854 +0.901 | 0.9598 | FAIL
+ONPOC       |       226 +0.302 +0.557 |       188 +0.243 +0.730 |        33 +0.896 +0.900 | 0.9328 | FAIL
+GAMMA       |        32 -0.213 +0.520 |        36 +0.319 +0.631 |         5 +3.335 +0.846 | 0.8238 | FAIL
+ANY         |       399 +0.463 +0.518 |       342 +0.293 +0.855 |        72 +1.317 +0.712 | 0.9140 | FAIL
+PLACEBO     |        50 +1.512 +0.436 |        30 +1.345 +0.589 |        11 -0.219 +0.955 | 0.0336 | reference
+
+node just AHEAD of the entry (obstacle) — reference only
+POC         |        37 +0.172 +0.508 |        29 +0.085 +0.636 |         7 +1.433 +0.883 | 0.7776 |
+VA edge     |       102 +0.223 +0.528 |        66 +0.851 +0.596 |        16 +2.960 +0.747 | 0.5910 |
+HVN         |         9 +0.407 +0.495 |         6 +0.845 +0.615 |         3 -0.869 +0.922 | 0.4484 |
+LVN         |        20 +0.239 +0.500 |        23 +0.802 +0.611 |         1 -1.012 +0.907 | 0.4870 |
+ONPOC       |        43 +0.794 +0.480 |        42 -0.709 +0.689 |        17 +1.744 +0.833 | 0.8684 |
+GAMMA       |        31 +0.809 +0.484 |        30 -1.031 +0.680 |        10 +3.461 +0.784 | 0.8878 |
+ANY         |       213 +0.530 +0.484 |       168 +0.219 +0.721 |        45 +1.626 +0.725 | 0.7930 |
+
+Gamma = quarterly NQ options only. A pass is a candidate for a dry record, never a live change.
+VERDICT: FAIL — 0 of 7 cells pass

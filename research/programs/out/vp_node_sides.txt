@@ -1,0 +1,34 @@
+vp_node_sides.py — research/preregistered/2026-12-14_vp_node_sides.md. Read-only research. → out/vp_node_sides.txt
+
+level   trade         | P1 2011-18 n  meanR  win | P2 2019-24 n  meanR  win | P3 2025-26 n  meanR  win | P1+P2 t | vs placebo P1   P2  | verdict
+POC     LONG FADE     |   399 -0.045  35 % |   315 +0.072  40 % |    88 +0.175  40 % | +0.13 | +0.070 +0.056 | FAIL
+POC     SHORT FADE    |   312 -0.157  30 % |   219 -0.072  33 % |    77 +0.035  35 % | -2.10 | +0.014 -0.012 | FAIL
+POC     LONG THROUGH  |   312 +0.012  36 % |   219 -0.012  35 % |    77 -0.224  29 % | +0.04 | +0.010 -0.156 | FAIL
+POC     SHORT THROUGH |   399 -0.032  34 % |   315 -0.097  31 % |    88 -0.385  23 % | -1.19 | -0.091 -0.098 | FAIL
+VAH     LONG FADE     |   311 -0.026  36 % |   289 -0.017  36 % |    85 -0.071  35 % | -0.39 | +0.090 -0.032 | FAIL
+VAH     SHORT FADE    |   311 -0.114  32 % |   232 -0.056  33 % |    86 +0.046  36 % | -1.55 | +0.058 +0.004 | FAIL
+VAH     LONG THROUGH  |   311 -0.037  36 % |   232 -0.145  31 % |    86 +0.094  41 % | -1.46 | -0.038 -0.290 | FAIL
+VAH     SHORT THROUGH |   311 -0.022  34 % |   289 +0.006  36 % |    85 -0.361  21 % | -0.16 | -0.081 +0.004 | FAIL
+VAL     LONG FADE     |   355 -0.077  34 % |   268 -0.048  35 % |    91 +0.027  37 % | -1.21 | +0.038 -0.064 | FAIL
+VAL     SHORT FADE    |   265 +0.046  38 % |   201 -0.112  30 % |    71 -0.155  30 % | -0.35 | +0.217 -0.052 | FAIL
+VAL     LONG THROUGH  |   265 +0.017  37 % |   201 +0.023  36 % |    71 -0.047  35 % | +0.31 | +0.016 -0.122 | FAIL
+VAL     SHORT THROUGH |   355 -0.027  35 % |   268 +0.013  35 % |    91 -0.091  31 % | -0.17 | -0.086 +0.012 | FAIL
+HVN     LONG FADE     |   132 -0.044  35 % |    80 -0.051  32 % |    27 -0.065  33 % | -0.49 | +0.072 -0.067 | FAIL
+HVN     SHORT FADE    |   101 +0.215  42 % |    55 +0.149  40 % |    16 -0.254  25 % | +1.66 | +0.387 +0.209 | FAIL
+HVN     LONG THROUGH  |   101 -0.311  27 % |    55 -0.025  33 % |    16 +0.062  38 % | -2.02 | -0.313 -0.170 | FAIL
+HVN     SHORT THROUGH |   132 -0.119  31 % |    80 +0.002  36 % |    27 -0.202  30 % | -0.79 | -0.178 +0.001 | FAIL
+LVN     LONG FADE     |   119 -0.064  35 % |    99 -0.039  35 % |    35 +0.060  40 % | -0.58 | +0.052 -0.055 | FAIL
+LVN     SHORT FADE    |   113 -0.154  31 % |    75 -0.137  29 % |    20 -0.027  35 % | -1.51 | +0.017 -0.077 | FAIL
+LVN     LONG THROUGH  |   113 +0.006  36 % |    75 -0.068  32 % |    20 +0.220  40 % | -0.23 | +0.004 -0.212 | FAIL
+LVN     SHORT THROUGH |   119 -0.035  34 % |    99 -0.073  31 % |    35 +0.024  34 % | -0.57 | -0.094 -0.075 | FAIL
+ONPOC   LONG FADE     |   557 -0.050  34 % |   468 -0.079  33 % |   129 -0.024  36 % | -1.50 | +0.065 -0.095 | FAIL
+ONPOC   SHORT FADE    |   554 -0.072  33 % |   388 +0.123  39 % |   116 -0.287  25 % | +0.19 | +0.100 +0.184 | FAIL
+ONPOC   LONG THROUGH  |   554 -0.015  36 % |   388 -0.140  31 % |   116 -0.071  34 % | -1.52 | -0.017 -0.285 | FAIL
+ONPOC   SHORT THROUGH |   557 +0.007  36 % |   468 -0.036  34 % |   129 -0.225  26 % | -0.29 | -0.052 -0.037 | FAIL
+PLACEBO LONG FADE     |   237 -0.116  33 % |   208 +0.016  36 % |    85 -0.038  34 % | -0.84 |       —      | reference
+PLACEBO SHORT FADE    |   208 -0.172  30 % |   156 -0.060  33 % |    39 -0.015  36 % | -1.78 |       —      | reference
+PLACEBO LONG THROUGH  |   208 +0.002  37 % |   156 +0.144  40 % |    39 +0.082  36 % | +0.86 |       —      | reference
+PLACEBO SHORT THROUGH |   237 +0.059  38 % |   208 +0.001  33 % |    85 -0.352  24 % | +0.48 |       —      | reference
+
+Cells chosen after the pooled result. A pass is a candidate for a forward record, never a rule change.
+VERDICT: FAIL — 0 of 24 cells pass
