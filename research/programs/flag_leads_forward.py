@@ -24,7 +24,7 @@ def welch(a, b):
     if len(a) < 2 or len(b) < 2: return float('nan')
     ma, mb = sum(a) / len(a), sum(b) / len(b); va = sum((x - ma) ** 2 for x in a) / (len(a) - 1); vb = sum((x - mb) ** 2 for x in b) / (len(b) - 1)
     se = math.sqrt(va / len(a) + vb / len(b)); z = (ma - mb) / se if se > 0 else float('nan'); return 0.5 * math.erfc(z / math.sqrt(2)) if z == z else float('nan')
-today = dt.date.today(); due = today >= JUDGE; L = []
+today = dt.date.today(); due = today >= JUDGE; L = []; FW = []
 L.append(f'# Forward record of the three flag leads — written {dt.datetime.now():%Y-%m-%d %H:%M}; counted from {START}; judged once on {JUDGE}')
 L.append(f'{note}'); L.append(f'flags since the start: {len(T)} · total {sum(t["R"] for t in T):+.1f} R'); L.append('')
 L.append('| read | kept flags | kept mean R | rest flags | rest mean R | status |'); L.append('|---|---|---|---|---|---|')
@@ -37,5 +37,26 @@ for name, f in (('A credit wider', lambda t: t['A']), ('B 10:00 signal, flag sid
     else:
         p = welch(k, r); st = f'{"PASS" if mk > mr and p < 0.10 else "CLOSED"} (p {p:.3f})'
     L.append(f'| {name} | {len(k)} | {mk:+.2f} | {len(r)} | {mr:+.2f} | {st} |')
+    FW.append(dict(read=name, kept_n=len(k), kept_r=None if mk != mk else round(mk, 3), rest_n=len(r), rest_r=None if mr != mr else round(mr, 3), status=st))
 L.append(''); L.append('Last ten flags: ' + ('; '.join(f"{t['d']} {t['time']} {t['side']} {t['R']:+.2f} R score {t['score']}" for t in T[-10:]) or 'none yet'))
 open(f'{OD}/report.md', 'w').write('\n'.join(L) + '\n'); print('\n'.join(L))
+
+# state for the dashboard /flags page (bot ui/routers/wickflags.py wickflag_leads): the next session's credit tag, the backtest table, the forward table
+import json
+from flag_three_leads import fred_baa, chg20
+nxt = today
+while nxt.weekday() >= 5: nxt += dt.timedelta(days=1)
+baa = fred_baa(); ch = chg20(baa, int(nxt.strftime('%Y%m%d'))); BT = []
+try:
+    for ln in open(f'{ROOT}/research/programs/out/flag_three_leads.txt'):
+        c = [x.strip() for x in ln.split('|')]
+        if len(c) == 6 and c[5] in ('PASS', 'FAIL', 'reference'):
+            per = [x.split() for x in c[1:4]]
+            BT.append(dict(read=c[0], p=float(c[4]), verdict=c[5], periods=[dict(n=int(q[0]), kept=float(q[1]), rest=float(q[2])) for q in per]))
+except (OSError, ValueError, IndexError): pass
+json.dump(dict(made=dt.datetime.now().strftime('%Y-%m-%d %H:%M'), start=START, judge=str(JUDGE), note=note,
+               credit=dict(session=str(nxt), last_obs=baa[0][-1], last=baa[1][-1], change20=None if ch is None else round(ch, 3), wider=None if ch is None else ch > 0),
+               backtest=BT, forward=FW, n=len(T), total_r=round(sum(t['R'] for t in T), 2),
+               flags=[dict(d=t['d'], time=t['time'], side=t['side'], r=round(t['R'], 2), a=t['A'], b=t['B'], c=t['C'], score=t['score']) for t in T[-10:]]),
+          open(f'{OD}/state.json.new', 'w'))
+os.replace(f'{OD}/state.json.new', f'{OD}/state.json')

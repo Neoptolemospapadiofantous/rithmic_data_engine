@@ -2592,9 +2592,10 @@ int main() {
     {
         struct Out { OrbSignal g; double px, stop, tgt, tpr; std::string why; };
         double max_stop = 0.0, pass_usd = 0.0, pass_seed = 0.0; int qty = 1;     // 2026-11-29: the wide-stop skip and the pass exit
+        std::string ahead_file;                                                  // 2026-12-14: the level-ahead skip
         auto run = [&](bool trigger, bool wick_breaks_first, double pnl_before, std::vector<Out>& out) {
             TrendConfig tc; tc.mode = "wick_flag"; tc.wf_tfs = "1"; tc.win_start = 930; tc.win_end = 1555; tc.session = "rth";
-            tc.wf_max_stop_pts = max_stop; tc.wf_pass_usd = pass_usd;
+            tc.wf_max_stop_pts = max_stop; tc.wf_pass_usd = pass_usd; tc.wf_ahead_file = ahead_file;
             OrbConfig rc = risk_cfg(); rc.max_daily_trades = 5; rc.qty = qty;
             auto s = std::make_unique<TrendStrategy>(tc, rc);
             s->seed_pass_pnl(pass_seed);
@@ -2628,6 +2629,22 @@ int main() {
         CHECK(k1.empty(), "wick_flag: stop 5.5 pts > wf_max_stop_pts 5 → the flag is skipped");
         std::vector<Out> k2; max_stop = 5.5; run(true, false, 0, k2); max_stop = 0.0;
         CHECK(k2.size() == 1, "wick_flag: stop 5.5 pts = wf_max_stop_pts 5.5 → taken (only OVER the limit is skipped)");
+        // wf_ahead_file (2026-12-14): the entry is 125.25 long; a level above it within the band skips the flag
+        { const time_t sec = (time_t)(at(9, 30) / 1'000'000LL) - 5 * 3600; struct tm g{}; gmtime_r(&sec, &g);   // the session's ET date (EST or EDT: same day)
+          char day[16]; std::snprintf(day, sizeof day, "%04d-%02d-%02d", g.tm_year + 1900, g.tm_mon + 1, g.tm_mday);
+          const std::string path = "/tmp/test_wf_ahead_" + std::to_string((long)getpid()) + ".txt";
+          auto with = [&](const char* rest, std::vector<Out>& o) {
+              std::FILE* f = std::fopen(path.c_str(), "w"); if (rest) std::fprintf(f, "# date,level,band\n%s,%s\n", day, rest); else std::fprintf(f, "# empty\n"); std::fclose(f);
+              ahead_file = path; run(true, false, 0, o); ahead_file.clear(); };
+          std::vector<Out> h1; with("127.25,3.0", h1);
+          CHECK(h1.empty(), "wick_flag: wf_ahead_file — level 2 pts ahead of a long entry, band 3 → the flag is skipped");
+          std::vector<Out> h2; with("130.25,3.0", h2);
+          CHECK(h2.size() == 1, "wick_flag: wf_ahead_file — level 5 pts ahead, band 3 → taken");
+          std::vector<Out> h3; with("124.25,3.0", h3);
+          CHECK(h3.size() == 1, "wick_flag: wf_ahead_file — level BEHIND the long entry → taken");
+          std::vector<Out> h4; with(nullptr, h4);
+          CHECK(h4.size() == 1, "wick_flag: wf_ahead_file — no line for the session → no skip");
+          std::remove(path.c_str()); }
         // pass exit: $ per point × contracts from the risk config; the flag's own target is +26 pts (151.25)
         { const double pv = risk_cfg().point_value;
           std::vector<Out> p1; qty = 2; pass_usd = 10.0 * pv * 2; run(true, false, 0, p1);        // 10 pts at 2 contracts + 0.5 pad → 135.75

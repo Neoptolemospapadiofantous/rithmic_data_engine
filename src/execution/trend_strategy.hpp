@@ -374,6 +374,11 @@ struct TrendConfig {
     // other flag is skipped and uses one of the day's flags, like wf_max_stop_pts. No line for the session, an unreadable file or too
     // few bars = the flag is skipped (fail closed). "" = off.
     std::string wf_straight_file; int wf_straight_bars = 90;
+    // wf_ahead_file (2026-12-14, research/preregistered/2026-12-14_flag_three_leads.md lead C — DRY comparison only, the lead is not
+    // proven): lines `YYYY-MM-DD,level,band_pts` (scripts/onval_refresh.sh writes the overnight value-area low and 0.15 × ATR14). A flag
+    // whose entry has that level AHEAD of it within the band — 0 < dir × (level − entry) ≤ band — is skipped and uses one of the day's
+    // flags, like wf_max_stop_pts. No line for the session or an unreadable file = no skip (logged once a session). "" = off.
+    std::string wf_ahead_file;
     // wf_max_stop_pts (> 0, 2026-11-29, research/preregistered/2026-11-29_lucid_eval_size.md arm E): a flag whose stop is further than this
     // many points from the entry is NOT taken (at 2 NQ a 31-pt stop is more than the Lucid Pro $1,200 daily limit). The skipped flag still
     // uses one of the day's max_daily_trades, as in the test (the list it was run on counted it). 0 = off.
@@ -736,6 +741,7 @@ struct TrendConfig {
         c.wf_green_stop = jbool(t, "wf_green_stop", c.wf_green_stop); c.wf_risk_usd = jdbl(t, "wf_risk_usd", c.wf_risk_usd);
         c.wf_first_pb = jbool(t, "wf_first_pb", c.wf_first_pb);
         c.wf_gap = jbool(t, "wf_gap", c.wf_gap); c.wf_gap_max_file = jstr(t, "wf_gap_max_file", c.wf_gap_max_file);
+        c.wf_ahead_file = jstr(t, "wf_ahead_file", c.wf_ahead_file);
         c.wf_straight_file = jstr(t, "wf_straight_file", c.wf_straight_file); c.wf_straight_bars = jint(t, "wf_straight_bars", c.wf_straight_bars);
         c.wf_tgt_k = jdbl(t, "wf_tgt_k", c.wf_tgt_k);
         c.wf_sess_start = jint(t, "wf_sess_start", c.wf_sess_start); c.wf_sess_len = jint(t, "wf_sess_len", c.wf_sess_len);
@@ -1393,6 +1399,24 @@ private:
         std::fclose(f);
         LOG("[TREND %s] wf_gap_max_file %s: %zu sessions (%zu unreadable lines skipped)", tc_.mode.c_str(), tc_.wf_gap_max_file.c_str(), wf_gapmax_.size(), bad);
     }
+    // wf_ahead_file → {ET day: (level, band in points)}. Re-read only when the file's mtime (or readability) changed.
+    void wf_load_ahead() {
+        struct stat st{}; const time_t sig = ::stat(tc_.wf_ahead_file.c_str(), &st) == 0 ? st.st_mtime : (time_t)-1;
+        if (wf_ahead_loaded_ && sig == wf_ahead_sig_) return;
+        wf_ahead_loaded_ = true; wf_ahead_sig_ = sig; wf_ahead_.clear();
+        std::FILE* f = std::fopen(tc_.wf_ahead_file.c_str(), "r");
+        if (!f) { LOG("[TREND %s] wf_ahead_file %s NOT readable — no level-ahead skip until it is", tc_.mode.c_str(), tc_.wf_ahead_file.c_str()); return; }
+        char line[256]; size_t bad = 0;
+        while (std::fgets(line, sizeof line, f)) {
+            if (line[0] == '#' || line[0] == '\n' || line[0] == '\r') continue;
+            int y, mo, d; double lvl, band;
+            if (std::sscanf(line, "%d-%d-%d,%lf,%lf", &y, &mo, &d, &lvl, &band) != 5 || mo < 1 || mo > 12 || d < 1 || d > 31 || !(lvl > 0.0) || !(band > 0.0)) { ++bad; continue; }
+            struct tm t{}; t.tm_year = y - 1900; t.tm_mon = mo - 1; t.tm_mday = d;
+            wf_ahead_[(int64_t)(timegm(&t) / 86400)] = {lvl, band};
+        }
+        std::fclose(f);
+        LOG("[TREND %s] wf_ahead_file %s: %zu sessions (%zu unreadable lines skipped)", tc_.mode.c_str(), tc_.wf_ahead_file.c_str(), wf_ahead_.size(), bad);
+    }
     // wf_straight_file → {ET day: minimum straightness}. Re-read only when the file's mtime (or readability) changed.
     void wf_load_straight() {
         struct stat st{}; const time_t sig = ::stat(tc_.wf_straight_file.c_str(), &st) == 0 ? st.st_mtime : (time_t)-1;
@@ -1616,6 +1640,20 @@ private:
                 LOG("[TREND wick_flag] SKIP: stop %.2f pts from the entry > wf_max_stop_pts %.2f — flag not taken (%d + %d skipped of %d today)",
                     R, tc_.wf_max_stop_pts, sess_.trades_today, wf_skips_, risk_.max_daily_trades);
                 return true;
+            }
+            if (!tc_.wf_ahead_file.empty()) {
+                wf_load_ahead(); const int64_t dk = et_day(ts_us); const auto it = wf_ahead_.find(dk);
+                if (it == wf_ahead_.end()) {
+                    if (wf_ahead_warn_ != dk) { wf_ahead_warn_ = dk; LOG("[TREND wick_flag] wf_ahead_file: no line for this session — no level-ahead skip today"); }
+                } else {
+                    const double dist = c.dir * (it->second.first - fill);
+                    if (dist > 1e-9 && dist <= it->second.second + 1e-9) {
+                        ++wf_skips_;
+                        LOG("[TREND wick_flag] SKIP: level %.2f is %.2f pts ahead of the entry %.2f (band %.2f, wf_ahead_file) — flag not taken (%d + %d skipped of %d today)",
+                            it->second.first, dist, fill, it->second.second, sess_.trades_today, wf_skips_, risk_.max_daily_trades);
+                        return true;
+                    }
+                }
             }
             if (!tc_.wf_straight_file.empty()) {
                 double v, lim; const char* why = wf_straight_check(c.dir, ts_us, v, lim);
@@ -3970,6 +4008,7 @@ private:
     int wf_tr_dir_ = 0; double wf_tr_ent_ = 0, wf_tr_R_ = 0, wf_tr_best_ = 0, wf_tr_stop_ = 0;   // wf_trail_r state of the open position
     double wf_pass_pnl_ = 0.0; int wf_skips_ = 0;   // closed profit of the evaluation (never reset by a session) · flags skipped today for a wide stop
     std::deque<std::pair<int64_t, double>> wf_m1c_; std::map<int64_t, double> wf_strmin_; time_t wf_strmin_sig_ = 0; bool wf_strmin_loaded_ = false;   // wf_straight_file
+    std::map<int64_t, std::pair<double, double>> wf_ahead_; time_t wf_ahead_sig_ = 0; bool wf_ahead_loaded_ = false; int64_t wf_ahead_warn_ = -1;   // wf_ahead_file
     std::map<int64_t, double> wf_gapmax_; int wf_gapmax_day_ = -1; time_t wf_gapmax_sig_ = 0; bool wf_gapmax_loaded_ = false;   // wf_gap_max_file
     std::vector<int64_t> wf_news_; int wf_news_day_ = -1; std::vector<time_t> wf_news_sig_; bool wf_news_loaded_ = false; int64_t rth_last_day_ = 0, prev_day_ = 0;   // wf_skip_news
     bool ft_follow_ = false, ft_armed_ = false, ft_lh_ = false;  // following a registered flag (busy) / a TAKE flag waiting for its entry

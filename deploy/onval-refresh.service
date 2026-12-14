@@ -1,0 +1,10 @@
+# onval-refresh.service — scripts/onval_refresh.sh: today's overnight value-area low for the DRY flag copy lucidpro_eval_vaskip.
+# Install: cp deploy/onval-refresh.{service,timer} ~/.config/systemd/user/ && systemctl --user daemon-reload && systemctl --user enable --now onval-refresh.timer
+[Unit]
+Description=Overnight value-area low for the dry flag copy (wf_ahead_file)
+[Service]
+Type=oneshot
+WorkingDirectory=/home/theone/Desktop/rithmic_engine
+ExecStart=/home/theone/Desktop/rithmic_engine/scripts/onval_refresh.sh
+StandardOutput=append:/home/theone/Desktop/rithmic_engine/data/logs/onval_refresh.log
+StandardError=append:/home/theone/Desktop/rithmic_engine/data/logs/onval_refresh.log

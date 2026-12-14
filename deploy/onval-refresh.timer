@@ -1,0 +1,7 @@
+[Unit]
+Description=Mon-Fri 09:29:20 New York: overnight value-area low for the dry flag copy
+[Timer]
+OnCalendar=Mon..Fri 09:29:20 America/New_York
+AccuracySec=1s
+[Install]
+WantedBy=timers.target
