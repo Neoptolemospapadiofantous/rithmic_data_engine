@@ -1,0 +1,17 @@
+funded_flag_tilts.py — research/preregistered/2026-12-10_funded_flag_tilts.md. Read-only research. → out/funded_flag_tilts.txt
+3178 flags · starts 931 (503 to 2023, 428 from 2024) · funded book other legs: hold 2, cascade 1, weak 1, gap retest 1 MNQ
+share of flags 2021-11 → 2026-11: credit wider 45 % · 10:00-signal flag 4 % · below 50-day 34 % · Fed / expiry week 23 % · live filter keeps 38 %
+
+variant                                 | A: cash <= 6 mo  median  12-mo net  below 0 | B: cash <= 6 mo  median  12-mo net  below 0 | all: <= 6 mo  net  evals | random tilts: net 95th pct | verdict
+BASE flags 1 MNQ                        |    72 %    4.2  $  +3,815     0 % |    96 %    3.0  $  +6,964     1 % |   83 %  $ +5,263  3.5 | — | reference
+T1 double when credit is wider          |    70 %    4.6  $  +3,836     0 % |    96 %    3.0  $  +7,341     1 % |   82 %  $ +5,448  3.4 | own $+5,439 vs $+5,584 | FAIL
+T2 double on a 10:00-signal flag        |    71 %    4.2  $  +3,769     0 % |    94 %    3.0  $  +6,849     1 % |   82 %  $ +5,185  3.7 | own $+5,177 vs $+5,480 | FAIL
+T3 double below the 50-day average      |    74 %    4.7  $  +3,997     0 % |    96 %    2.8  $  +7,267     1 % |   84 %  $ +5,501  3.5 | own $+5,515 vs $+5,534 | FAIL
+T4 double when T1 or T2                 |    69 %    4.6  $  +3,759     0 % |    96 %    3.0  $  +7,403     1 % |   82 %  $ +5,434  3.4 | own $+5,422 vs $+5,635 | FAIL
+F1 no flags on Fed days / expiry week   |    73 %    4.1  $  +3,927     0 % |    96 %    3.0  $  +7,309     1 % |   84 %  $ +5,482  3.5 | — | FAIL
+F2 only the live day filter's flags     |    68 %    4.1  $  +3,470     0 % |    94 %    3.2  $  +6,192     1 % |   80 %  $ +4,721  2.9 | — | FAIL
+C1 double every flag (reference)        |    70 %    4.4  $  +3,915     1 % |    85 %    3.0  $  +6,617     1 % |   77 %  $ +5,157  3.0 | — | reference
+
+check: BASE first cash within 6 months 83 % (A 72 % / B 96 %) — the plan of 2026-11-29 published 83 % (72 % / 96 %)
+All flags in these starts were seen before the registration. A pass earns a dry arm and a forward record; the funded config does not change from this run.
+VERDICT: FAIL — 0 of 6 variants pass (bar: first cash within 6 months >= BASE + 5 points in both eras, 12-month net >= BASE in both, tilts above the 95th percentile of random tilts)

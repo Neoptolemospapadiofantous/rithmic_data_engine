@@ -196,3 +196,57 @@ pass rate 54 % vs 41 % on 2021-11 → 2025-11 starts, 53 % vs 39 % on 2025-01 �
 evaluations per pass. A trail on top adds nothing (30-pt trail slower; 1 R trail unstable) — NOT adopted. On /flags the flag pad shows
 "PASS EXIT limit" when it is nearer than the flag's own target (evaluation stage with the fixed size only). The bot's dry evaluation
 config has no pass exit. Funded stage unchanged.
+
+## Status and the 1-minute flag rule — 2026-12-10 (founder: "finalize what is the current plan, do we need to update the plan for the 1m flags")
+
+**The evaluation, as it runs now** (`config/lucidpro_eval_flags_config.json`; this replaces the evaluation row of the 2026-11-29 table):
+
+| Item | 2026-11-29 table | Live config today | Changed |
+|---|---|---|---|
+| Size | 2 NQ a flag | 1 NQ | 2026-12-09, founder ("1 is calmer") |
+| Window | 09:30-11:30 | 09:30-11:00 (`wf_to` 90) | — |
+| Wide-stop skip | stop > 30 pts | stop > 40 pts | 2026-12-01, founder |
+| Day filter | megacap earnings, CPI | + opening gap under the session's limit, + Fed days, + expiry week | 2026-12-06, founder |
+| Target | $3,000 | $3,200 pass exit, 1.5-pt pad | — |
+| Day limit, flags a day | — | −$1,100, 2 | unchanged |
+
+State: closed +$2,803.98 over 4 trading days, $396.02 to the target, $2,703.98 of room. The bot is off on purpose and starts Friday
+2026-12-11 08:45 ET (`start-eval-bot.timer`, which also rolls NQZ6 → NQH7). 14-18 December is expiry week: the rule takes no flags, so
+after Friday the next session it can trade is Monday 21 December.
+
+**Decision: no change to the evaluation rule before this evaluation ends.** Nothing measured on 2026-12-10 argues for one.
+
+**What 2026-12-10 measured on the rule** (estimates by filtering the stored replay list, 1 NQ, 0.79 pt a trade; a true replay of the live
+config with controls and ES is queued for after the close):
+- Live rule 2011-07 → 2026-12: 1,022 trades, +5,190 pts, PF 1.65, 16 % winners, +0.47 R; 4 losing years of 16 (2011, 2012, 2019, 2023);
+  largest drawdown about $8,400 at 1 NQ (about $840 at 1 MNQ).
+- Scored on the readiness standard (base list, no day filter): R2, R4, R5, R8, R9 pass; R3, R6, R7 not run for today's settings; R11 fails.
+  The settings were chosen 2026-11-08 on this history, so only trades since 2026-11-10 are clean (22, +634 pts).
+- The day filter: skipping expiry week carries it (R +0.26 / +0.56 / +0.82 in 2011-18 / 2019-24 / 2025-26 against +0.17 / +0.43 / +0.72
+  unfiltered). The small-gap part alone does not help in 2011-18 (+0.06).
+- Leads, not findings (28 single filters and 378 pairs read, no pre-registration): gap 0.15-0.40 ATR; gap in yesterday's direction;
+  VIX 15-20 with the gap in yesterday's direction (+0.76 / +0.70 / +0.79 R on 174 / 184 / 92 trades).
+- Controls of 2026-11-04 were on the earlier settings (1-minute chart alone: direction 96 %, time 79 %, day 97 %; ES failed).
+
+**To decide after this evaluation, not before:**
+1. Keep or replace the small-gap part of the day filter (after the true replay and a pre-registered test of the mid-size-gap lead).
+2. The funded flag leg (1 MNQ): same rule and filter as the evaluation, or the unfiltered rule the 2026-11-27 pass was tested on.
+3. The museum's "working" label for the wick flag: it has no readiness level.
+
+**Run the same day (in the session on the founder's word, live bot off; research/preregistered/2026-12-10_*):**
+- True replay of the live rule 2011-07 → 2026-12: 1,003 flags, +5,073 pts, PF 1.64, +0.46 R; controls direction / later time / other
+  day 100 % / 100 % / 100 %; ES fails (−$6.07 a trade, direction 52 %). Readiness: R3 passes, R6 (ES) fails → still not ready.
+- `flag_day_leads`: FAIL 0 of 7 (credit wider and the 10:00-signal day strong in 2020-26 only: forward watch).
+- `funded_flag_tilts`: FAIL 0 of 6. Doubling the funded flag leg on credit-wider / 10:00-signal / below-50-day days does not beat doubling
+  the same number of random flags. **Decision 2 answered: the funded flag leg stays the unfiltered rule at 1 MNQ** — with the
+  evaluation's day filter the book is paid within 6 months in 80 % of starts against 83 %, 12-month net $4,721 against $5,263.
+
+**Status 2026-12-13 (Sunday, before expiry week):**
+- Friday 12-11: two flags, both stopped (−$450.76, −$585.76). Evaluation +$1,767.46 closed over 5 days, $1,432.54 to the target, room $1,667.46.
+- The collector lost its connection 30+ times that session ("stream truncated", then DNS "Host not found" 11:53–12:20 ET): 15 holes of 30 s or
+  more in `ticks`, the longest 28 minutes. The second flag's stop filled at the exchange inside a 2-minute hole, so `bars_1m` does not show
+  the dip and the replay books that trade as +66 pts. Friday's bars and every list refreshed from them are wrong for that session.
+- 14–18 December is expiry week: the live rule takes no flags. Next possible live flag: Monday 21 December.
+- Open before 21 December: the connection drops; the config still trades NQZ6 (last day 18 December) — it must be NQH7; root disk 98 %, swap full.
+- Re-validation on data to 12-11: no level changed (five research-ready, 15-minute ORB and 5-minute flag not ready, live flag rule passes
+  its controls and fails ES).

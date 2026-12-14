@@ -1,0 +1,26 @@
+flag_day_leads.py — research/preregistered/2026-12-10_flag_day_leads.md. Read-only research. → out/flag_day_leads.txt
+flags the live rule can take (entry before 11:00, stop <= 40 pts, from 2011-07): 2537 · last 20261208 · macro series end 20261124 · 10:00 list ends 20261113
+all: P1 +0.376 R (n 1366) · P2 +0.583 R (n 1171) · L2 +0.750 R (n 321)
+
+=== ALL FLAGS THE LIVE RULE CAN TAKE (judged): 2537 flags
+read                                          | P1 kept n   R    rest n   R     p (x60)    | P2 kept n   R    rest n   R     p     | L2 kept n   R   rest R | kept share | verdict
+G1 gap in yesterday's direction               |   664 +0.475   699 +0.287  0.3934 (1.00) |   581 +0.814   590 +0.355  0.0755 |  153 +1.196 +0.343 |   49 %    | FAIL
+G2 gap 0.15-0.40 ATR                          |   475 +0.535   891 +0.291  0.2821 (1.00) |   407 +0.808   764 +0.463  0.1997 |  100 +0.840 +0.709 |   35 %    | FAIL
+G3 credit spread wider, 20 obs                |   619 +0.508   747 +0.265  0.2683 (1.00) |   500 +1.091   665 +0.200  0.0006 |  153 +1.055 +0.467 |   44 %    | FAIL
+G4 2-year yield lower, 20 obs                 |   558 +0.500   808 +0.289  0.3391 (1.00) |   491 +0.742   674 +0.467  0.2924 |  157 +1.062 +0.445 |   41 %    | FAIL
+G5 last 30 min straight >= 0.30               |   433 +0.440   889 +0.342  0.6779 (1.00) |   409 +0.944   742 +0.397  0.0449 |  115 +1.006 +0.648 |   34 %    | FAIL
+G6 10:00 signal, flag's side (entries >= 10:00) |    45 +0.512   716 +0.431  0.8983 (1.00) |    52 +2.874   658 +0.379  0.0002 |   18 +1.500 +0.079 |    7 %    | FAIL
+G7 below the 50-session average               |   335 +0.596  1031 +0.304  0.2492 (1.00) |   376 +1.021   795 +0.375  0.0190 |  112 +1.188 +0.515 |   28 %    | FAIL
+
+=== ONLY THE FLAGS THE LIVE DAY FILTER KEEPS (printed, not judged): 1003 flags
+read                                          | P1 kept n   R    rest n   R     p (x60)    | P2 kept n   R    rest n   R     p     | L2 kept n   R   rest R | kept share | verdict
+G1 gap in yesterday's direction               |   244 +0.623   278 +0.229  nan (1.00) |   253 +1.124   225 +0.437  nan |   62 +0.987 +0.689 |   50 %    | not judged
+G2 gap 0.15-0.40 ATR                          |   208 +0.614   317 +0.267  nan (1.00) |   210 +0.885   268 +0.734  nan |   56 +0.288 +1.383 |   42 %    | not judged
+G3 credit spread wider, 20 obs                |   249 +0.671   276 +0.164  nan (1.00) |   199 +1.581   275 +0.226  nan |   49 +1.781 +0.076 |   45 %    | not judged
+G4 2-year yield lower, 20 obs                 |   211 +0.737   314 +0.181  nan (1.00) |   208 +0.879   266 +0.729  nan |   60 +1.270 +0.310 |   42 %    | not judged
+G5 last 30 min straight >= 0.30               |   165 +0.518   345 +0.318  nan (1.00) |   169 +1.541   298 +0.432  nan |   46 +1.597 +0.385 |   34 %    | not judged
+G6 10:00 signal, flag's side (entries >= 10:00) |    14 +1.860   287 +0.369  nan (1.00) |    30 +3.518   268 +0.630  nan |   11 +1.150 +0.691 |    7 %    | not judged
+G7 below the 50-session average               |   125 +0.579   400 +0.350  nan (1.00) |   132 +1.364   346 +0.585  nan |   39 +1.765 +0.380 |   26 %    | not judged
+
+Every period was seen on 2026-12-10 before this registration. A candidate earns a dry arm and the account-level test; no rule changes.
+VERDICT: FAIL — 0 of 7 reads are candidates (bar: >= 30 kept and rest in P1 and P2, kept > rest in P1, P2 and L2, P1 p x 60 <= 0.05, P2 p <= 0.10)
