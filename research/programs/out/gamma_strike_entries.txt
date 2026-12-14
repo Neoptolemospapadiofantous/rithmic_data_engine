@@ -1,0 +1,12 @@
+gamma_strike_entries.py — research/preregistered/2026-12-14_gamma_strike_entries.md. Read-only research. → out/gamma_strike_entries.txt
+sessions with gamma strikes: 3760 · 20100723 → 20261110 · median strikes in the band 23
+king node distance from the prior close: median 0.92 ATR · touched in the session on 18 % of days
+
+cell                                 | P1 2011-18 n  meanR  win | P2 2019-24 n  meanR  win | P3 2025-26 n  meanR  win | P1+P2 t | vs placebo P1  P2 | verdict
+E1 king node, every touch            |   350 -0.059  33 % |   228 -0.109  31 % |    64 -0.404  22 % | -1.40 | +0.003 -0.118 | FAIL
+E2 king node, side = bias            |   185 -0.041  34 % |   126 -0.090  32 % |    39 -0.285  26 % | -0.79 | +0.020 -0.099 | FAIL
+E3 call wall short / put wall long   |   324 -0.064  33 % |   184 -0.260  27 % |    55 -0.315  24 % | -2.29 | -0.003 -0.269 | FAIL
+P0 placebo strike                    |   710 -0.061  34 % |   558 +0.009  36 % |   145 -0.017  35 % | -0.80 |       —       | reference
+
+Quarterly NQ options only: weekly, daily and index / ETF options are not in this data. A pass is a candidate for a forward record.
+VERDICT: FAIL — 0 of 3 cells pass
