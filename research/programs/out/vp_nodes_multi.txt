@@ -1,0 +1,88 @@
+vp_nodes_multi.py — research/preregistered/2026-12-15_vp_nodes_multi.md. Read-only research. → out/vp_nodes_multi.txt
+R = (points − $5 cost) / stop · PF on R, all years · PF+tick = one more tick of slippage · t = pre-2025 pooled
+
+== ES · sessions with a profile: 4015 · 20100723 → 20261214 · tick 0.25 · cost 0.1 pt
+level   trade   | P1 2011-18 n  meanR | P2 2019-24 n  meanR | P3 2025-26 n  meanR |   PF  PF+tick |    t  | vs placebo P1   P2  | verdict
+POC     FADE    |   560 -0.034 |   434 -0.187 |   154 -0.230 |  0.83  0.76 | -2.39 | +0.117 -0.084 | FAIL
+POC     THROUGH |   560 -0.109 |   434 -0.028 |   154 +0.195 |  0.94  0.86 | -1.72 | -0.120 +0.007 | FAIL
+VAH     FADE    |   501 -0.074 |   403 -0.027 |   144 +0.083 |  0.95  0.87 | -1.18 | +0.076 +0.077 | FAIL
+VAH     THROUGH |   501 -0.052 |   403 -0.057 |   144 -0.108 |  0.91  0.83 | -1.20 | -0.063 -0.022 | FAIL
+VAL     FADE    |   587 -0.145 |   422 -0.075 |   154 -0.027 |  0.85  0.78 | -2.76 | +0.005 +0.028 | FAIL
+VAL     THROUGH |   587 -0.044 |   422 -0.060 |   154 +0.090 |  0.95  0.87 | -1.17 | -0.055 -0.025 | FAIL
+HVN     FADE    |   201 -0.017 |   138 +0.019 |    45 -0.001 |  1.01  0.93 | -0.03 | +0.133 +0.122 | FAIL
+HVN     THROUGH |   201 -0.234 |   138 -0.187 |    45 +0.243 |  0.75  0.69 | -3.06 | -0.245 -0.152 | FAIL
+LVN     FADE    |   181 -0.125 |   157 +0.008 |    60 +0.119 |  0.95  0.88 | -0.86 | +0.025 +0.111 | FAIL
+LVN     THROUGH |   181 +0.068 |   157 +0.082 |    60 -0.525 |  0.95  0.88 | +0.98 | +0.056 +0.117 | FAIL
+ONPOC   FADE    |   974 -0.173 |   758 -0.130 |   233 +0.006 |  0.80  0.74 | -4.91 | -0.023 -0.027 | FAIL
+ONPOC   THROUGH |   974 +0.063 |   758 -0.004 |   233 +0.026 |  1.05  0.96 | +1.01 | +0.052 +0.031 | FAIL
+PLACEBO FADE    |   377 -0.150 |   319 -0.103 |    97 -0.142 |  0.81  0.74 | -2.56 |       —      | reference
+PLACEBO THROUGH |   377 +0.011 |   319 -0.035 |    97 -0.001 |  1.00  0.92 | -0.19 |       —      | reference
+
+== RTY · sessions with a profile: 2237 · 20170801 → 20261109 · tick 0.1 · cost 0.1 pt
+level   trade   | P1 2011-18 n  meanR | P2 2019-24 n  meanR | P3 2025-26 n  meanR |   PF  PF+tick |    t  | vs placebo P1   P2  | verdict
+POC     FADE    |   133 +0.211 |   501 -0.062 |   188 -0.068 |  0.97  0.94 | -0.08 | +0.490 -0.026 | FAIL
+POC     THROUGH |   133 -0.134 |   501 +0.030 |   188 +0.054 |  1.01  0.99 | -0.08 | -0.037 +0.084 | FAIL
+VAH     FADE    |   116 +0.198 |   476 -0.062 |   173 -0.018 |  0.98  0.95 | -0.20 | +0.477 -0.026 | FAIL
+VAH     THROUGH |   116 -0.116 |   476 +0.067 |   173 -0.016 |  1.03  1.00 | +0.55 | -0.019 +0.122 | FAIL
+VAL     FADE    |   115 -0.088 |   491 -0.061 |   154 -0.189 |  0.87  0.84 | -1.20 | +0.191 -0.024 | FAIL
+VAL     THROUGH |   115 -0.082 |   491 -0.021 |   154 +0.126 |  1.00  0.97 | -0.59 | +0.015 +0.033 | FAIL
+HVN     FADE    |    47 -0.080 |   162 -0.236 |    57 -0.338 |  0.68  0.66 | -2.24 | +0.198 -0.199 | FAIL
+HVN     THROUGH |    47 +0.048 |   162 +0.039 |    57 +0.032 |  1.06  1.03 | +0.42 | +0.145 +0.093 | FAIL
+LVN     FADE    |    53 +0.337 |   188 -0.035 |    67 -0.013 |  1.05  1.03 | +0.53 | +0.616 +0.001 | FAIL
+LVN     THROUGH |    53 -0.124 |   188 +0.085 |    67 -0.015 |  1.04  1.01 | +0.43 | -0.027 +0.139 | FAIL
+ONPOC   FADE    |   203 +0.013 |   829 -0.084 |   267 +0.112 |  0.96  0.93 | -1.54 | +0.292 -0.048 | FAIL
+ONPOC   THROUGH |   203 -0.110 |   829 +0.020 |   267 -0.016 |  0.99  0.96 | -0.13 | -0.012 +0.074 | FAIL
+PLACEBO FADE    |    70 -0.279 |   309 -0.036 |   121 +0.099 |  0.94  0.92 | -1.17 |       —      | reference
+PLACEBO THROUGH |    70 -0.097 |   309 -0.054 |   121 -0.085 |  0.90  0.87 | -0.90 |       —      | reference
+
+== ZN · sessions with a profile: 2279 · 20100714 → 20261109 · tick 0.015625 · cost 0.005 pt
+level   trade   | P1 2011-18 n  meanR | P2 2019-24 n  meanR | P3 2025-26 n  meanR |   PF  PF+tick |    t  | vs placebo P1   P2  | verdict
+POC     FADE    |   172 -0.455 |   122 -0.405 |    30 -0.328 |  0.48  0.35 | -6.31 | -0.154 -0.106 | FAIL
+POC     THROUGH |   172 +0.016 |   122 -0.003 |    30 -0.084 |  1.04  0.76 | +0.10 | +0.049 +0.105 | FAIL
+VAH     FADE    |   275 -0.164 |   187 -0.378 |    64 -0.195 |  0.67  0.47 | -4.23 | +0.137 -0.080 | FAIL
+VAH     THROUGH |   275 -0.103 |   187 -0.057 |    64 +0.050 |  0.91  0.64 | -1.36 | -0.071 +0.051 | FAIL
+VAL     FADE    |   273 -0.314 |   174 -0.265 |    60 -0.344 |  0.58  0.41 | -4.97 | -0.012 +0.034 | FAIL
+VAL     THROUGH |   273 +0.092 |   174 +0.188 |    60 -0.411 |  1.12  0.79 | +1.95 | +0.125 +0.296 | FAIL
+HVN     FADE    |    32 -0.136 |    21 -0.211 |     3 -1.055 |  0.69  0.51 | -0.90 | +0.165 +0.087 | FAIL
+HVN     THROUGH |    32 +0.037 |    21 -0.250 |     3 +0.615 |  0.99  0.73 | -0.41 | +0.069 -0.143 | FAIL
+LVN     FADE    |    49 -0.392 |    28 -0.411 |    14 -0.862 |  0.44  0.33 | -2.79 | -0.090 -0.112 | FAIL
+LVN     THROUGH |    49 +0.155 |    28 -0.068 |    14 +0.489 |  1.26  0.93 | +0.46 | +0.188 +0.040 | FAIL
+ONPOC   FADE    |   268 -0.293 |   184 -0.307 |    56 -0.519 |  0.59  0.43 | -5.04 | +0.008 -0.008 | FAIL
+ONPOC   THROUGH |   268 -0.040 |   184 -0.072 |    56 +0.055 |  0.96  0.70 | -0.82 | -0.007 +0.036 | FAIL
+PLACEBO FADE    |   151 -0.301 |   123 -0.298 |    34 -0.730 |  0.53  0.38 | -3.97 |       —      | reference
+PLACEBO THROUGH |   151 -0.033 |   123 -0.108 |    34 +0.276 |  1.03  0.75 | -0.79 |       —      | reference
+
+== HG · sessions with a profile: 1665 · 20200124 → 20261204 · tick 0.0005 · cost 0.0002 pt
+level   trade   | P1 2011-18 n  meanR | P2 2019-24 n  meanR | P3 2025-26 n  meanR |   PF  PF+tick |    t  | vs placebo P1   P2  | verdict
+POC     FADE    |     0 +nan |   255 -0.141 |   107 -0.199 |  0.77  0.71 | -1.75 |    —   -0.028 | FAIL
+POC     THROUGH |     0 +nan |   255 +0.104 |   107 -0.068 |  1.09  1.01 | +1.19 |    —   +0.124 | FAIL
+VAH     FADE    |     0 +nan |   253 -0.085 |    98 +0.061 |  0.93  0.86 | -1.04 |    —   +0.028 | FAIL
+VAH     THROUGH |     0 +nan |   253 -0.009 |    98 -0.218 |  0.90  0.83 | -0.10 |    —   +0.011 | FAIL
+VAL     FADE    |     0 +nan |   266 -0.113 |   104 -0.129 |  0.82  0.76 | -1.40 |    —   +0.000 | FAIL
+VAL     THROUGH |     0 +nan |   266 -0.021 |   104 -0.026 |  0.96  0.89 | -0.26 |    —   -0.001 | FAIL
+HVN     FADE    |     0 +nan |    84 -0.054 |    35 -0.155 |  0.87  0.81 | -0.37 |    —   +0.059 | FAIL
+HVN     THROUGH |     0 +nan |    84 +0.146 |    35 -0.102 |  1.12  1.04 | +0.95 |    —   +0.166 | FAIL
+LVN     FADE    |     0 +nan |   109 +0.098 |    36 -0.296 |  1.00  0.92 | +0.73 |    —   +0.211 | FAIL
+LVN     THROUGH |     0 +nan |   109 +0.015 |    36 +0.139 |  1.07  0.99 | +0.12 |    —   +0.035 | FAIL
+ONPOC   FADE    |     0 +nan |   477 +0.025 |   190 -0.317 |  0.89  0.82 | +0.39 |    —   +0.138 | FAIL
+ONPOC   THROUGH |     0 +nan |   477 -0.039 |   190 +0.268 |  1.08  1.00 | -0.63 |    —   -0.019 | FAIL
+PLACEBO FADE    |     0 +nan |   234 -0.113 |    85 -0.092 |  0.84  0.78 | -1.31 |       —      | reference
+PLACEBO THROUGH |     0 +nan |   234 -0.020 |    85 -0.149 |  0.91  0.84 | -0.23 |       —      | reference
+
+== the four markets pooled (not judged)
+POC     FADE    | n  2701 · mean R -0.130 · PF 0.81 · win 32 %
+POC     THROUGH | n  2701 · mean R -0.005 · PF 0.99 · win 36 %
+VAH     FADE    | n  2732 · mean R -0.070 · PF 0.89 · win 34 %
+VAH     THROUGH | n  2732 · mean R -0.040 · PF 0.94 · win 35 %
+VAL     FADE    | n  2850 · mean R -0.141 · PF 0.80 · win 31 %
+VAL     THROUGH | n  2850 · mean R -0.003 · PF 1.00 · win 36 %
+HVN     FADE    | n   836 · mean R -0.096 · PF 0.86 · win 33 %
+HVN     THROUGH | n   836 · mean R -0.062 · PF 0.91 · win 34 %
+LVN     FADE    | n   949 · mean R -0.048 · PF 0.93 · win 35 %
+LVN     THROUGH | n   949 · mean R +0.018 · PF 1.03 · win 36 %
+ONPOC   FADE    | n  4510 · mean R -0.116 · PF 0.83 · win 32 %
+ONPOC   THROUGH | n  4510 · mean R +0.015 · PF 1.02 · win 36 %
+
+cells with PF > 1 after cost: 14 of 48 real levels · 1 of 8 placebo levels
+A pass is a candidate for a forward record, never a rule change.
+VERDICT: FAIL — 0 of 48 cells pass

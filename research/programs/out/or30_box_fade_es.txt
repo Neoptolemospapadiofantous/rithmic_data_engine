@@ -1,0 +1,15 @@
+or30_box_fade_es.py — research/preregistered/2026-12-16_or30_box_fade_es.md. Read-only research. → out/or30_box_fade_es.txt
+days with a full box: 4023 · median box height 9.2 pt (last 250 days 27.0) · R after 0.10 cost · A 2010–18, B 2019–24, C 2025–26
+
+cell                    |     n |      A      B      C    all  win    PF      t | placebo A/B/C         | short R  long R | gap side / against | verdict
+X 0.25 h · entry ≤ 11:30 |  4694 | -0.290 -0.191 -0.122 -0.233  41 %  0.62 -16.26 | -0.340 -0.109 -0.102 | -0.221 -0.247 | -0.232 / -0.235    | FAIL
+X 0.25 h · entry ≤ 15:00 |  5655 | -0.294 -0.190 -0.150 -0.239  41 %  0.62 -18.26 | -0.333 -0.128 -0.104 | -0.231 -0.248 | -0.234 / -0.244    | FAIL
+X 0.50 h · entry ≤ 11:30 |  4689 | -0.143 -0.065 -0.084 -0.107  45 %  0.79  -7.70 | -0.169 -0.085 -0.091 | -0.114 -0.100 | -0.084 / -0.131    | FAIL
+X 0.50 h · entry ≤ 15:00 |  5652 | -0.143 -0.075 -0.085 -0.111  46 %  0.80  -8.46 | -0.177 -0.101 -0.090 | -0.123 -0.099 | -0.091 / -0.131    | FAIL
+X 1.00 h · entry ≤ 11:30 |  4225 | -0.048 -0.039 -0.016 -0.041  47 %  0.89  -3.44 | -0.062 -0.050 -0.070 | -0.039 -0.043 | -0.029 / -0.053    | FAIL
+X 1.00 h · entry ≤ 15:00 |  4759 | -0.067 -0.026 -0.022 -0.047  48 %  0.90  -3.52 | -0.073 -0.079 -0.064 | -0.047 -0.046 | -0.043 / -0.051    | FAIL
+
+cells with PF > 1 after cost: 0 of 6
+Limits: 1-minute bars with pessimistic fills (through-by-a-tick limits, stop first inside a bar); the bracket sizes are mine.
+A pass is a candidate for a forward record, never a rule change.
+VERDICT: FAIL — 0 of 6 cells pass

@@ -1,0 +1,54 @@
+band_absorption.py — research/preregistered/2026-12-15_band_absorption.md. Read-only research. → out/band_absorption.txt
+days with ticks and bands: 743 · R after 0.25 cost · periods A 2023-03→24-03, B 24-04→25-03, C 25-04→26-03 · columns: n, mean R, win, PF, t
+
+== RTH VWAP ± 2.0 SD · confirmed touches 1880 (short 940, long 940) · median aggressor volume at the extreme 152 vs 74
+  target 1 R
+    ALL (reference)      | 1880 -0.071  47 %  0.86 -3.14 | A/B/C 673 -0.009 656 -0.071 551 -0.148 | short 940 -0.095 · long 940 -0.048
+    NOT ABSORBED (ref)   |   52 +0.090  56 %  1.20 +0.65 | A/B/C  19 +0.461  18 -0.013  15 -0.255 | short  29 +0.022 · long  23 +0.177
+    ABSORBED ratio ≥ 1.5 |  962 -0.101  46 %  0.81 -3.17 | A/B/C 392 +0.014 344 -0.111 226 -0.285 | short 503 -0.129 · long 459 -0.070 | FAIL
+    ABSORBED ratio ≥ 2.0 |  554 -0.115  45 %  0.79 -2.75 | A/B/C 183 +0.067 214 -0.079 157 -0.375 | short 280 -0.114 · long 274 -0.115 | FAIL
+  target 2 R
+    ALL (reference)      | 1880 -0.059  34 %  0.91 -1.91 | A/B/C 673 -0.020 656 -0.051 551 -0.116 | short 940 -0.119 · long 940 +0.001
+    NOT ABSORBED (ref)   |   52 +0.067  38 %  1.11 +0.34 | A/B/C  19 +0.459  18 +0.144  15 -0.523 | short  29 +0.021 · long  23 +0.124
+    ABSORBED ratio ≥ 1.5 |  962 -0.095  32 %  0.86 -2.22 | A/B/C 392 +0.023 344 -0.123 226 -0.257 | short 503 -0.163 · long 459 -0.020 | FAIL
+    ABSORBED ratio ≥ 2.0 |  554 -0.142  30 %  0.79 -2.56 | A/B/C 183 +0.001 214 -0.067 157 -0.413 | short 280 -0.127 · long 274 -0.158 | FAIL
+
+== RTH VWAP ± 1.5 SD · confirmed touches 2459 (short 1259, long 1200) · median aggressor volume at the extreme 143 vs 69
+  target 1 R
+    ALL (reference)      | 2459 -0.050  48 %  0.90 -2.52 | A/B/C 883 +0.007 824 -0.075 752 -0.090 | short 1259 -0.061 · long 1200 -0.040
+    NOT ABSORBED (ref)   |  102 -0.055  48 %  0.90 -0.55 | A/B/C  38 +0.302  33 -0.215  31 -0.322 | short  53 -0.107 · long  49 +0.002
+    ABSORBED ratio ≥ 1.5 | 1229 -0.086  46 %  0.84 -3.06 | A/B/C 515 +0.004 417 -0.133 297 -0.177 | short 668 -0.080 · long 561 -0.093 | FAIL
+    ABSORBED ratio ≥ 2.0 |  699 -0.090  46 %  0.83 -2.41 | A/B/C 240 +0.060 254 -0.115 205 -0.233 | short 376 -0.072 · long 323 -0.110 | FAIL
+  target 2 R
+    ALL (reference)      | 2459 -0.036  34 %  0.94 -1.33 | A/B/C 883 +0.016 824 -0.080 752 -0.050 | short 1259 -0.064 · long 1200 -0.008
+    NOT ABSORBED (ref)   |  102 -0.078  32 %  0.89 -0.57 | A/B/C  38 +0.272  33 -0.281  31 -0.290 | short  53 -0.110 · long  49 -0.043
+    ABSORBED ratio ≥ 1.5 | 1229 -0.072  33 %  0.89 -1.88 | A/B/C 515 +0.031 417 -0.160 297 -0.127 | short 668 -0.096 · long 561 -0.043 | FAIL
+    ABSORBED ratio ≥ 2.0 |  699 -0.097  32 %  0.85 -1.93 | A/B/C 240 +0.038 254 -0.120 205 -0.226 | short 376 -0.064 · long 323 -0.135 | FAIL
+
+== ETH VWAP ± 2.0 SD · confirmed touches 1015 (short 482, long 533) · median aggressor volume at the extreme 156 vs 78
+  target 1 R
+    ALL (reference)      | 1015 -0.069  47 %  0.87 -2.25 | A/B/C 359 -0.050 365 -0.042 291 -0.127 | short 482 -0.069 · long 533 -0.070
+    NOT ABSORBED (ref)   |   31 -0.067  48 %  0.87 -0.37 | A/B/C  15 +0.320   7 -0.159   9 -0.641 | short  15 -0.080 · long  16 -0.054
+    ABSORBED ratio ≥ 1.5 |  513 -0.093  46 %  0.83 -2.14 | A/B/C 200 -0.094 184 -0.029 129 -0.183 | short 254 -0.077 · long 259 -0.109 | FAIL
+    ABSORBED ratio ≥ 2.0 |  293 -0.097  46 %  0.82 -1.69 | A/B/C  95 -0.007 114 -0.044  84 -0.270 | short 137 -0.063 · long 156 -0.127 | FAIL
+  target 2 R
+    ALL (reference)      | 1015 -0.042  34 %  0.94 -0.99 | A/B/C 359 -0.094 365 +0.039 291 -0.079 | short 482 -0.075 · long 533 -0.011
+    NOT ABSORBED (ref)   |   31 -0.025  35 %  0.96 -0.10 | A/B/C  15 +0.341   7 +0.269   9 -0.865 | short  15 +0.185 · long  16 -0.223
+    ABSORBED ratio ≥ 1.5 |  513 -0.053  34 %  0.92 -0.90 | A/B/C 200 -0.142 184 +0.056 129 -0.071 | short 254 -0.052 · long 259 -0.054 | FAIL
+    ABSORBED ratio ≥ 2.0 |  293 -0.054  34 %  0.92 -0.70 | A/B/C  95 -0.033 114 +0.030  84 -0.192 | short 137 +0.029 · long 156 -0.127 | FAIL
+
+== ETH VWAP ± 1.5 SD · confirmed touches 1625 (short 835, long 790) · median aggressor volume at the extreme 151 vs 75
+  target 1 R
+    ALL (reference)      | 1625 -0.063  47 %  0.88 -2.58 | A/B/C 586 -0.060 539 -0.040 500 -0.092 | short 835 -0.072 · long 790 -0.054
+    NOT ABSORBED (ref)   |   63 -0.044  48 %  0.91 -0.36 | A/B/C  26 +0.333  17 +0.044  20 -0.609 | short  36 +0.088 · long  27 -0.221
+    ABSORBED ratio ≥ 1.5 |  822 -0.087  46 %  0.84 -2.55 | A/B/C 334 -0.065 279 -0.071 209 -0.144 | short 441 -0.087 · long 381 -0.088 | FAIL
+    ABSORBED ratio ≥ 2.0 |  462 -0.082  47 %  0.84 -1.80 | A/B/C 147 +0.056 173 -0.101 142 -0.202 | short 241 -0.078 · long 221 -0.086 | FAIL
+  target 2 R
+    ALL (reference)      | 1625 -0.046  34 %  0.93 -1.38 | A/B/C 586 -0.058 539 -0.014 500 -0.066 | short 835 -0.083 · long 790 -0.007
+    NOT ABSORBED (ref)   |   63 -0.045  33 %  0.93 -0.26 | A/B/C  26 +0.331  17 +0.220  20 -0.760 | short  36 +0.199 · long  27 -0.371
+    ABSORBED ratio ≥ 1.5 |  822 -0.072  33 %  0.89 -1.54 | A/B/C 334 -0.048 279 -0.059 209 -0.126 | short 441 -0.097 · long 381 -0.042 | FAIL
+    ABSORBED ratio ≥ 2.0 |  462 -0.082  33 %  0.88 -1.33 | A/B/C 147 +0.020 173 -0.061 142 -0.212 | short 241 -0.077 · long 221 -0.087 | FAIL
+
+Limits: mornings only (ticks end 11:40 ET), 37 months, and the numbers for "big ratio", stop and target are mine — he gives none.
+A pass is a candidate for a forward record, never a rule change.
+VERDICT: FAIL — 0 of 16 cells pass

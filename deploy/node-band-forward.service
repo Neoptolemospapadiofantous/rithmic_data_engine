@@ -1,0 +1,13 @@
+# node-band-forward.service — research/programs/node_band_forward.py: forward record of two hindsight leads of 2026-12-15 (fade of yesterday's
+# high-volume node; short at the London VWAP + 2.5 SD band). Research only; reads the refreshed NQ bar cache and Postgres ticks (read-only),
+# writes data/node_band_forward/ only.
+# Install: cp deploy/node-band-forward.{service,timer} ~/.config/systemd/user/ && systemctl --user daemon-reload && systemctl --user enable --now node-band-forward.timer
+[Unit]
+Description=Forward record: HVN fade and London band short (2026-12-16)
+[Service]
+Type=oneshot
+WorkingDirectory=/home/theone/Desktop/rithmic_engine/research/programs
+ExecStart=/usr/bin/python3 node_band_forward.py
+Nice=19
+StandardOutput=append:/home/theone/Desktop/rithmic_engine/data/logs/node_band_forward.log
+StandardError=append:/home/theone/Desktop/rithmic_engine/data/logs/node_band_forward.log

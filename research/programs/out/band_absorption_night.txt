@@ -1,0 +1,151 @@
+band_absorption_night.py — research/preregistered/2026-12-15_band_absorption_night.md. Read-only research. → out/band_absorption_night.txt
+nights with ticks: 748 · R after 0.25 cost · periods A 2023-03→24-03, B 24-04→25-03, C 25-04→26-03 · columns: n, mean R, win, PF, t
+
+== ASIA VWAP ± 1.5 SD · confirmed touches 3094 (short 1641, long 1453) · median aggressor volume at the extreme 49 vs 28 · median stop 6.25 pt
+  target 1 R
+    ALL (reference)      | 3094 -0.077  49 %  0.86 -4.27 | A/B/C 1105 -0.091 1001 -0.031 988 -0.109 | short 1641 -0.089 · long 1453 -0.064
+    NOT ABSORBED (ref)   |  432 -0.163  45 %  0.72 -3.39 | A/B/C 200 -0.194 141 -0.054  91 -0.265 | short 232 -0.185 · long 200 -0.138
+    ABSORBED ratio ≥ 1.5 | 1717 -0.050  50 %  0.91 -2.05 | A/B/C 513 -0.020 580 -0.033 624 -0.090 | short 916 -0.040 · long 801 -0.060 | FAIL
+    ABSORBED ratio ≥ 2.0 | 1130 -0.059  49 %  0.89 -1.96 | A/B/C 241 -0.074 403 -0.020 486 -0.083 | short 588 -0.038 · long 542 -0.081 | FAIL
+  target 2 R
+    ALL (reference)      | 3094 -0.078  33 %  0.89 -3.08 | A/B/C 1105 -0.083 1001 -0.048 988 -0.102 | short 1641 -0.114 · long 1453 -0.037
+    NOT ABSORBED (ref)   |  432 -0.135  31 %  0.82 -2.02 | A/B/C 200 -0.191 141 -0.029  91 -0.179 | short 232 -0.160 · long 200 -0.106
+    ABSORBED ratio ≥ 1.5 | 1717 -0.076  33 %  0.89 -2.27 | A/B/C 513 -0.013 580 -0.112 624 -0.095 | short 916 -0.108 · long 801 -0.040 | FAIL
+    ABSORBED ratio ≥ 2.0 | 1130 -0.074  33 %  0.89 -1.79 | A/B/C 241 +0.004 403 -0.104 486 -0.089 | short 588 -0.095 · long 542 -0.052 | FAIL
+
+== ASIA VWAP ± 2.0 SD · confirmed touches 2393 (short 1242, long 1151) · median aggressor volume at the extreme 56 vs 29 · median stop 6.50 pt
+  target 1 R
+    ALL (reference)      | 2393 -0.066  49 %  0.88 -3.20 | A/B/C 873 -0.061 742 -0.022 778 -0.112 | short 1242 -0.063 · long 1151 -0.068
+    NOT ABSORBED (ref)   |  261 -0.188  44 %  0.69 -3.02 | A/B/C 118 -0.211  77 -0.051  66 -0.307 | short 136 -0.188 · long 125 -0.188
+    ABSORBED ratio ≥ 1.5 | 1450 -0.031  51 %  0.94 -1.16 | A/B/C 467 +0.015 468 +0.015 515 -0.113 | short 769 -0.024 · long 681 -0.038 | FAIL
+    ABSORBED ratio ≥ 2.0 |  951 -0.059  49 %  0.89 -1.82 | A/B/C 214 -0.075 329 +0.016 408 -0.111 | short 489 -0.045 · long 462 -0.074 | FAIL
+  target 2 R
+    ALL (reference)      | 2393 -0.090  32 %  0.87 -3.15 | A/B/C 873 -0.012 742 -0.104 778 -0.163 | short 1242 -0.113 · long 1151 -0.065
+    NOT ABSORBED (ref)   |  261 -0.178  30 %  0.76 -2.10 | A/B/C 118 -0.228  77 +0.010  66 -0.309 | short 136 -0.174 · long 125 -0.183
+    ABSORBED ratio ≥ 1.5 | 1450 -0.073  33 %  0.90 -2.00 | A/B/C 467 +0.066 468 -0.114 515 -0.162 | short 769 -0.091 · long 681 -0.052 | FAIL
+    ABSORBED ratio ≥ 2.0 |  951 -0.108  32 %  0.85 -2.43 | A/B/C 214 +0.032 329 -0.120 408 -0.173 | short 489 -0.147 · long 462 -0.068 | FAIL
+
+== ASIA VWAP ± 2.5 SD · confirmed touches 1369 (short 651, long 718) · median aggressor volume at the extreme 59 vs 31 · median stop 7.00 pt
+  target 1 R
+    ALL (reference)      | 1369 -0.045  50 %  0.91 -1.68 | A/B/C 531 -0.068 409 +0.003 429 -0.063 | short 651 -0.050 · long 718 -0.041
+    NOT ABSORBED (ref)   |   92 -0.010  52 %  0.98 -0.09 | A/B/C  41 -0.241  30 +0.091  21 +0.299 | short  41 -0.084 · long  51 +0.050
+    ABSORBED ratio ≥ 1.5 |  877 -0.065  49 %  0.88 -1.92 | A/B/C 308 -0.029 273 +0.009 296 -0.170 | short 432 -0.035 · long 445 -0.094 | FAIL
+    ABSORBED ratio ≥ 2.0 |  563 -0.108  47 %  0.81 -2.56 | A/B/C 143 -0.121 195 +0.032 225 -0.221 | short 267 -0.079 · long 296 -0.134 | FAIL
+  target 2 R
+    ALL (reference)      | 1369 -0.073  33 %  0.89 -1.97 | A/B/C 531 +0.006 409 -0.103 429 -0.144 | short 651 -0.116 · long 718 -0.035
+    NOT ABSORBED (ref)   |   92 -0.017  36 %  0.98 -0.11 | A/B/C  41 -0.213  30 +0.165  21 +0.107 | short  41 -0.109 · long  51 +0.058
+    ABSORBED ratio ≥ 1.5 |  877 -0.122  32 %  0.83 -2.66 | A/B/C 308 +0.077 273 -0.199 296 -0.260 | short 432 -0.125 · long 445 -0.119 | FAIL
+    ABSORBED ratio ≥ 2.0 |  563 -0.214  29 %  0.71 -3.85 | A/B/C 143 -0.023 195 -0.181 225 -0.363 | short 267 -0.249 · long 296 -0.182 | FAIL
+
+== ASIA VWAP ± 3.0 SD · confirmed touches 625 (short 272, long 353) · median aggressor volume at the extreme 62 vs 31 · median stop 8.00 pt
+  target 1 R
+    ALL (reference)      |  625 -0.027  51 %  0.95 -0.67 | A/B/C 251 -0.048 186 +0.025 188 -0.050 | short 272 +0.011 · long 353 -0.056
+    NOT ABSORBED (ref)   |   41 +0.074  56 %  1.16 +0.47 | A/B/C  17 -0.133  15 +0.436   9 -0.138 | short  16 -0.298 · long  25 +0.311
+    ABSORBED ratio ≥ 1.5 |  402 -0.019  51 %  0.96 -0.37 | A/B/C 147 +0.012 121 +0.014 134 -0.082 | short 191 +0.045 · long 211 -0.076 | FAIL
+    ABSORBED ratio ≥ 2.0 |  263 -0.016  51 %  0.97 -0.26 | A/B/C  75 +0.047  88 +0.047 100 -0.119 | short 126 +0.053 · long 137 -0.080 | FAIL
+  target 2 R
+    ALL (reference)      |  625 -0.083  33 %  0.88 -1.53 | A/B/C 251 -0.036 186 -0.100 188 -0.129 | short 272 -0.019 · long 353 -0.133
+    NOT ABSORBED (ref)   |   41 +0.010  39 %  1.02 +0.05 | A/B/C  17 -0.065  15 +0.319   9 -0.363 | short  16 -0.298 · long  25 +0.207
+    ABSORBED ratio ≥ 1.5 |  402 -0.103  33 %  0.85 -1.52 | A/B/C 147 +0.043 121 -0.175 134 -0.198 | short 191 -0.005 · long 211 -0.191 | FAIL
+    ABSORBED ratio ≥ 2.0 |  263 -0.143  32 %  0.80 -1.74 | A/B/C  75 +0.043  88 -0.157 100 -0.270 | short 126 -0.063 · long 137 -0.216 | FAIL
+
+== LONDON VWAP ± 1.5 SD · confirmed touches 2245 (short 1233, long 1012) · median aggressor volume at the extreme 60 vs 34 · median stop 8.75 pt
+  target 1 R
+    ALL (reference)      | 2245 -0.012  51 %  0.98 -0.57 | A/B/C 859 -0.047 745 +0.053 641 -0.041 | short 1233 -0.011 · long 1012 -0.014
+    NOT ABSORBED (ref)   |  264 +0.000  52 %  1.00 +0.01 | A/B/C 107 +0.025  86 +0.079  71 -0.132 | short 153 +0.019 · long 111 -0.026
+    ABSORBED ratio ≥ 1.5 | 1253 -0.019  51 %  0.96 -0.66 | A/B/C 469 -0.065 429 +0.047 355 -0.038 | short 681 -0.033 · long 572 -0.002 | FAIL
+    ABSORBED ratio ≥ 2.0 |  792 -0.005  51 %  0.99 -0.14 | A/B/C 254 -0.083 280 +0.037 258 +0.027 | short 423 -0.035 · long 369 +0.029 | FAIL
+  target 2 R
+    ALL (reference)      | 2245 -0.019  34 %  0.97 -0.63 | A/B/C 859 +0.007 745 -0.017 641 -0.055 | short 1233 -0.027 · long 1012 -0.009
+    NOT ABSORBED (ref)   |  264 +0.062  37 %  1.09 +0.70 | A/B/C 107 +0.245  86 -0.026  71 -0.106 | short 153 +0.155 · long 111 -0.065
+    ABSORBED ratio ≥ 1.5 | 1253 -0.051  33 %  0.93 -1.29 | A/B/C 469 -0.019 429 -0.033 355 -0.115 | short 681 -0.102 · long 572 +0.010 | FAIL
+    ABSORBED ratio ≥ 2.0 |  792 -0.005  35 %  0.99 -0.09 | A/B/C 254 +0.016 280 -0.027 258 -0.001 | short 423 -0.072 · long 369 +0.072 | FAIL
+
+== LONDON VWAP ± 2.0 SD · confirmed touches 1617 (short 833, long 784) · median aggressor volume at the extreme 69 vs 37 · median stop 9.00 pt
+  target 1 R
+    ALL (reference)      | 1617 -0.023  51 %  0.95 -0.93 | A/B/C 655 -0.075 527 +0.050 435 -0.035 | short 833 -0.025 · long 784 -0.022
+    NOT ABSORBED (ref)   |  174 -0.025  51 %  0.95 -0.33 | A/B/C  77 -0.056  51 +0.065  46 -0.074 | short  95 -0.009 · long  79 -0.044
+    ABSORBED ratio ≥ 1.5 |  947 -0.021  51 %  0.96 -0.64 | A/B/C 374 -0.090 324 +0.054 249 -0.015 | short 479 -0.025 · long 468 -0.017 | FAIL
+    ABSORBED ratio ≥ 2.0 |  602 -0.014  51 %  0.97 -0.35 | A/B/C 206 -0.096 215 +0.040 181 +0.014 | short 292 -0.019 · long 310 -0.009 | FAIL
+  target 2 R
+    ALL (reference)      | 1617 -0.011  35 %  0.98 -0.30 | A/B/C 655 -0.028 527 +0.010 435 -0.009 | short 833 -0.003 · long 784 -0.018
+    NOT ABSORBED (ref)   |  174 +0.031  36 %  1.05 +0.28 | A/B/C  77 +0.203  51 -0.094  46 -0.118 | short  95 +0.157 · long  79 -0.121
+    ABSORBED ratio ≥ 1.5 |  947 +0.000  35 %  1.00 +0.01 | A/B/C 374 -0.048 324 +0.058 249 -0.002 | short 479 -0.007 · long 468 +0.008 | FAIL
+    ABSORBED ratio ≥ 2.0 |  602 +0.063  37 %  1.10 +1.08 | A/B/C 206 +0.012 215 +0.088 181 +0.091 | short 292 +0.080 · long 310 +0.046 | FAIL
+
+== LONDON VWAP ± 2.5 SD · confirmed touches 903 (short 440, long 463) · median aggressor volume at the extreme 73 vs 40 · median stop 9.25 pt
+  target 1 R
+    ALL (reference)      |  903 +0.024  53 %  1.05 +0.71 | A/B/C 388 -0.051 288 +0.114 227 +0.037 | short 440 +0.080 · long 463 -0.030
+    NOT ABSORBED (ref)   |   73 +0.063  55 %  1.13 +0.53 | A/B/C  32 -0.226  24 +0.387  17 +0.147 | short  43 +0.031 · long  30 +0.108
+    ABSORBED ratio ≥ 1.5 |  555 +0.055  54 %  1.12 +1.31 | A/B/C 239 +0.005 181 +0.138 135 +0.035 | short 268 +0.111 · long 287 +0.004 | FAIL
+    ABSORBED ratio ≥ 2.0 |  338 +0.057  54 %  1.12 +1.05 | A/B/C 128 -0.033 107 +0.111 103 +0.112 | short 160 +0.112 · long 178 +0.007 | FAIL
+  target 2 R
+    ALL (reference)      |  903 -0.000  35 %  1.00 -0.01 | A/B/C 388 -0.054 288 -0.001 227 +0.093 | short 440 +0.061 · long 463 -0.059
+    NOT ABSORBED (ref)   |   73 -0.047  33 %  0.93 -0.28 | A/B/C  32 -0.195  24 -0.155  17 +0.383 | short  43 -0.062 · long  30 -0.025
+    ABSORBED ratio ≥ 1.5 |  555 +0.045  37 %  1.07 +0.75 | A/B/C 239 +0.033 181 +0.060 135 +0.046 | short 268 +0.132 · long 287 -0.035 | FAIL
+    ABSORBED ratio ≥ 2.0 |  338 +0.107  39 %  1.17 +1.38 | A/B/C 128 +0.055 107 +0.076 103 +0.206 | short 160 +0.225 · long 178 +0.002 | FAIL
+
+== LONDON VWAP ± 3.0 SD · confirmed touches 362 (short 137, long 225) · median aggressor volume at the extreme 77 vs 41 · median stop 10.12 pt
+  target 1 R
+    ALL (reference)      |  362 -0.014  51 %  0.97 -0.27 | A/B/C 166 -0.039 128 +0.005  68 +0.010 | short 137 +0.069 · long 225 -0.065
+    NOT ABSORBED (ref)   |   24 -0.030  50 %  0.94 -0.15 | A/B/C  11 -0.119   9 +0.075   4 -0.025 | short  12 +0.128 · long  12 -0.189
+    ABSORBED ratio ≥ 1.5 |  234 +0.038  53 %  1.08 +0.58 | A/B/C 109 -0.012  83 +0.083  42 +0.078 | short  86 +0.074 · long 148 +0.017 | FAIL
+    ABSORBED ratio ≥ 2.0 |  143 -0.008  51 %  0.98 -0.10 | A/B/C  62 -0.076  50 -0.061  31 +0.211 | short  51 -0.026 · long  92 +0.001 | FAIL
+  target 2 R
+    ALL (reference)      |  362 -0.019  34 %  0.97 -0.26 | A/B/C 166 -0.063 128 -0.038  68 +0.123 | short 137 +0.045 · long 225 -0.058
+    NOT ABSORBED (ref)   |   24 +0.220  42 %  1.36 +0.71 | A/B/C  11 +0.063   9 +0.298   4 +0.475 | short  12 +0.461 · long  12 -0.022
+    ABSORBED ratio ≥ 1.5 |  234 +0.096  38 %  1.15 +1.02 | A/B/C 109 +0.007  83 +0.138  42 +0.243 | short  86 +0.139 · long 148 +0.071 | FAIL
+    ABSORBED ratio ≥ 2.0 |  143 +0.126  39 %  1.21 +1.05 | A/B/C  62 +0.092  50 -0.001  31 +0.402 | short  51 +0.112 · long  92 +0.135 | FAIL
+
+== GLOBEX VWAP ± 1.5 SD · confirmed touches 3908 (short 2036, long 1872) · median aggressor volume at the extreme 49 vs 28 · median stop 6.50 pt
+  target 1 R
+    ALL (reference)      | 3908 -0.086  48 %  0.84 -5.33 | A/B/C 1411 -0.092 1295 -0.057 1202 -0.110 | short 2036 -0.090 · long 1872 -0.081
+    NOT ABSORBED (ref)   |  587 -0.038  51 %  0.93 -0.92 | A/B/C 278 -0.097 191 +0.039 118 -0.025 | short 294 -0.038 · long 293 -0.039
+    ABSORBED ratio ≥ 1.5 | 2132 -0.083  48 %  0.85 -3.82 | A/B/C 657 -0.045 744 -0.076 731 -0.124 | short 1121 -0.066 · long 1011 -0.102 | FAIL
+    ABSORBED ratio ≥ 2.0 | 1358 -0.082  48 %  0.85 -3.02 | A/B/C 307 -0.058 493 -0.067 558 -0.109 | short 680 -0.055 · long 678 -0.109 | FAIL
+  target 2 R
+    ALL (reference)      | 3908 -0.094  32 %  0.87 -4.18 | A/B/C 1411 -0.071 1295 -0.097 1202 -0.117 | short 2036 -0.118 · long 1872 -0.067
+    NOT ABSORBED (ref)   |  587 +0.000  36 %  1.00 +0.00 | A/B/C 278 -0.025 191 +0.006 118 +0.051 | short 294 -0.001 · long 293 +0.002
+    ABSORBED ratio ≥ 1.5 | 2132 -0.120  31 %  0.83 -3.99 | A/B/C 657 -0.066 744 -0.135 731 -0.152 | short 1121 -0.144 · long 1011 -0.093 | FAIL
+    ABSORBED ratio ≥ 2.0 | 1358 -0.096  32 %  0.86 -2.54 | A/B/C 307 -0.016 493 -0.112 558 -0.126 | short 680 -0.115 · long 678 -0.077 | FAIL
+
+== GLOBEX VWAP ± 2.0 SD · confirmed touches 3464 (short 1796, long 1668) · median aggressor volume at the extreme 56 vs 30 · median stop 7.00 pt
+  target 1 R
+    ALL (reference)      | 3464 -0.081  48 %  0.85 -4.75 | A/B/C 1270 -0.078 1138 -0.063 1056 -0.104 | short 1796 -0.089 · long 1668 -0.073
+    NOT ABSORBED (ref)   |  392 -0.047  51 %  0.91 -0.91 | A/B/C 182 -0.075 120 -0.007  90 -0.043 | short 198 -0.066 · long 194 -0.027
+    ABSORBED ratio ≥ 1.5 | 2064 -0.068  49 %  0.87 -3.10 | A/B/C 670 -0.047 712 -0.053 682 -0.105 | short 1081 -0.062 · long 983 -0.075 | FAIL
+    ABSORBED ratio ≥ 2.0 | 1344 -0.071  48 %  0.87 -2.59 | A/B/C 330 -0.076 493 -0.030 521 -0.106 | short 665 -0.066 · long 679 -0.076 | FAIL
+  target 2 R
+    ALL (reference)      | 3464 -0.105  32 %  0.85 -4.45 | A/B/C 1270 -0.057 1138 -0.123 1056 -0.145 | short 1796 -0.136 · long 1668 -0.072
+    NOT ABSORBED (ref)   |  392 -0.022  35 %  0.97 -0.30 | A/B/C 182 +0.013 120 -0.032  90 -0.077 | short 198 -0.051 · long 194 +0.008
+    ABSORBED ratio ≥ 1.5 | 2064 -0.108  31 %  0.85 -3.54 | A/B/C 670 -0.053 712 -0.121 682 -0.150 | short 1081 -0.142 · long 983 -0.071 | FAIL
+    ABSORBED ratio ≥ 2.0 | 1344 -0.104  31 %  0.85 -2.75 | A/B/C 330 -0.023 493 -0.104 521 -0.155 | short 665 -0.164 · long 679 -0.045 | FAIL
+
+== GLOBEX VWAP ± 2.5 SD · confirmed touches 2483 (short 1220, long 1263) · median aggressor volume at the extreme 63 vs 33 · median stop 7.75 pt
+  target 1 R
+    ALL (reference)      | 2483 -0.043  50 %  0.92 -2.12 | A/B/C 961 -0.078 802 +0.001 720 -0.044 | short 1220 -0.035 · long 1263 -0.050
+    NOT ABSORBED (ref)   |  179 +0.012  53 %  1.02 +0.16 | A/B/C  80 -0.189  58 +0.238  41 +0.083 | short  85 -0.088 · long  94 +0.102
+    ABSORBED ratio ≥ 1.5 | 1584 -0.048  49 %  0.91 -1.92 | A/B/C 568 -0.060 537 -0.001 479 -0.087 | short 803 -0.027 · long 781 -0.070 | FAIL
+    ABSORBED ratio ≥ 2.0 |  991 -0.071  48 %  0.87 -2.23 | A/B/C 272 -0.114 358 -0.020 361 -0.088 | short 476 -0.050 · long 515 -0.090 | FAIL
+  target 2 R
+    ALL (reference)      | 2483 -0.064  33 %  0.91 -2.27 | A/B/C 961 -0.061 802 -0.044 720 -0.090 | short 1220 -0.064 · long 1263 -0.064
+    NOT ABSORBED (ref)   |  179 +0.034  36 %  1.05 +0.31 | A/B/C  80 -0.065  58 +0.203  41 -0.015 | short  85 -0.135 · long  94 +0.186
+    ABSORBED ratio ≥ 1.5 | 1584 -0.087  32 %  0.88 -2.48 | A/B/C 568 -0.061 537 -0.061 479 -0.147 | short 803 -0.076 · long 781 -0.097 | FAIL
+    ABSORBED ratio ≥ 2.0 |  991 -0.123  31 %  0.83 -2.82 | A/B/C 272 -0.108 358 -0.119 361 -0.139 | short 476 -0.134 · long 515 -0.113 | FAIL
+
+== GLOBEX VWAP ± 3.0 SD · confirmed touches 1245 (short 542, long 703) · median aggressor volume at the extreme 67 vs 33 · median stop 8.75 pt
+  target 1 R
+    ALL (reference)      | 1245 -0.014  51 %  0.97 -0.49 | A/B/C 517 -0.044 405 -0.003 323 +0.020 | short 542 +0.028 · long 703 -0.046
+    NOT ABSORBED (ref)   |   76 +0.004  53 %  1.01 +0.04 | A/B/C  35 -0.038  26 +0.199  15 -0.233 | short  30 -0.182 · long  46 +0.126
+    ABSORBED ratio ≥ 1.5 |  816 -0.001  52 %  1.00 -0.02 | A/B/C 307 -0.004 278 -0.030 231 +0.038 | short 373 +0.043 · long 443 -0.037 | FAIL
+    ABSORBED ratio ≥ 2.0 |  518 -0.032  50 %  0.94 -0.72 | A/B/C 155 -0.066 190 -0.066 173 +0.037 | short 231 +0.021 · long 287 -0.074 | FAIL
+  target 2 R
+    ALL (reference)      | 1245 -0.063  33 %  0.91 -1.59 | A/B/C 517 -0.095 405 -0.079 323 +0.010 | short 542 -0.004 · long 703 -0.108
+    NOT ABSORBED (ref)   |   76 +0.135  39 %  1.21 +0.80 | A/B/C  35 +0.133  26 +0.352  15 -0.234 | short  30 -0.049 · long  46 +0.256
+    ABSORBED ratio ≥ 1.5 |  816 -0.055  33 %  0.92 -1.13 | A/B/C 307 -0.050 278 -0.108 231 +0.002 | short 373 +0.018 · long 443 -0.116 | FAIL
+    ABSORBED ratio ≥ 2.0 |  518 -0.079  33 %  0.89 -1.30 | A/B/C 155 -0.058 190 -0.154 173 -0.016 | short 231 -0.006 · long 287 -0.138 | FAIL
+
+absorbed cells with PF > 1 after cost: 9 of 48
+Limits: 37 months; GLOBEX contains ASIA and LONDON; the ratio, volume floor, stop and target numbers are mine — he gives none.
+A pass is a candidate for a forward record, never a rule change.
+VERDICT: FAIL — 0 of 48 cells pass
