@@ -7,6 +7,20 @@ Dates are in ISO-8601 order (newest first).
 
 ---
 
+## 2026-12-16 — Evaluation bot set to 2 NQ, start armed for Monday 12-21 (founder: "scale up to pass within a month", "proceed with setting it up")
+
+- `config/lucidpro_eval_flags_config.json`: `qty` / `qty_max` 1 → 2 (backup `.bak-20261216T1820*`, note `_size_note_20261216`). Nothing else changed: this is the
+  two-contract state the bot ran 12-06 → 12-13 (stop limit 40 pts, ≤ 2 flags a day, last flag 11:00, pass exit 3200, day flatten −1100, all four skip lists, gap filter).
+- `start-eval-bot.timer` (installed copy and `deploy/`): one-shot moved to **Mon 2026-12-21 08:45 ET**; it runs `scripts/start_eval_bot.sh` (roll check, `--check-config`,
+  fresh ticks, start, then stop again unless broker / contract NQH7 / flat are confirmed within 45 s). `scripts/start_eval_bot.sh --check` passed on 12-16.
+- Why: per attempt the size does not change the odds (about 1 in 3 within 21 sessions from this account's $715 of room; 42–47 % fresh), but 2 NQ resolves in a median
+  3–4 sessions, so a second attempt fits in the month: with a fresh evaluation after each failure, ≥ 1 pass within 21 sessions in 84 % of starts 2025-26 (79 % on 2023-24),
+  2.0–2.4 evaluations (simulation on the refreshed flag list, reproduced by a second analyst; not a pre-registered test). Stop rule on record: three fresh failures.
+- Not done: buying evaluations (the founder's), the 2027 FOMC dates in `config/skip_days/fomc.txt` (first meeting late January — verify on the Fed page before adding),
+  the red 09:00 pre-open check (two stray crypto paper engines; its room-vs-stop line). The 12-14 same-day overrides (2 NQ, skip 27, expiry skip off, 4 trades, −1546)
+  were reverted on 12-15 and are not part of this state.
+- Undo before Monday: `systemctl --user disable --now start-eval-bot.timer`; qty / qty_max back to 1.
+
 ## 2026-11-30 — Evaluation day 1 on Tradeify Growth 50K; pass pad 1.5 pts; order probe accepts the trend engine's flat line; five evaluation tests
 - **Live.** `nq-executor-local@lucidpro_eval_flags` traded its first session: two flags, −$723.40 and −$441.90 (second closed by the day limit after +56.8 pts open); balance $48,834.70, $834.70 of room. The unit was found stopped at 06:40 ET by the dashboard's stop button (`POST /api/cpp/kill`) and restarted 10:23 ET on the founder's word; the warm-up found no flag before the restart.
 - **Config.** `config/lucidpro_eval_flags_config.json` `wf_pass_pad_pts` 0.5 → 1.5: commission on 20 MNQ is $36.40 (0.91 pt), so a first-flag pass with 0.5 closed near +$2,983.60, under the $3,000 target.

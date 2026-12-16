@@ -1,0 +1,6 @@
+[Unit]
+Description=Start the Lucid evaluation flag bot before the open, with checks (scripts/start_eval_bot.sh)
+
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/bash %h/Desktop/rithmic_engine/scripts/start_eval_bot.sh

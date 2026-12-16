@@ -1,0 +1,9 @@
+[Unit]
+Description=Monday 2026-12-21 08:45 ET: start the evaluation flag bot at 2 NQ (founder 2026-12-16: "proceed with setting it up")
+
+[Timer]
+OnCalendar=2026-12-21 08:45:00 America/New_York
+Persistent=true
+
+[Install]
+WantedBy=timers.target
