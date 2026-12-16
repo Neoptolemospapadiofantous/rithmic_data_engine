@@ -1,0 +1,82 @@
+m10_frequency_ladder.py — research/preregistered/2026-12-16_m10_frequency_ladder.md. Read-only research. → out/m10_frequency_ladder.txt
+mornings with ticks and a gap: 742 · points after 0.25 cost · A 2023-03→24-03, B 24-04→25-03, C 25-04→26-03 · t on daily sums · per year = ÷ 3.08
+
+== bracket 10 / 10 points
+day filter     sched  profile |     n  /yr  win | pts/trade      A      B      C | pts/yr  daily t | worst run  max DD | verdict
+path ≥ 0.55    ONE    none   |   170   55  64 % |    +2.44   +0.53  +4.75  +2.45 |   +135   +3.29 |      5        60 | FAIL
+path ≥ 0.55    ONE    POC    |   158   51  65 % |    +2.77   +1.12  +5.17  +2.41 |   +142   +3.64 |      5        53 | FAIL
+path ≥ 0.55    CLOCK  none   |   680  221  54 % |    +0.47   +0.06  +1.38  +0.08 |   +104   +1.23 |      8       222 | FAIL
+path ≥ 0.55    CLOCK  POC    |   472  153  56 % |    +0.88   +0.86  +1.88  -0.09 |   +134   +1.91 |      6       170 | FAIL
+path ≥ 0.55    CHAIN  none   |   680  221  55 % |    +0.69   -0.19  +2.01  +0.45 |   +153   +1.88 |      9       236 | FAIL
+path ≥ 0.55    CHAIN  POC    |   561  182  55 % |    +0.77   -0.04  +2.22  +0.19 |   +141   +1.92 |      9       146 | FAIL
+path ≥ 0.40    ONE    none   |   234   76  64 % |    +2.47   +1.20  +3.79  +2.68 |   +187   +3.91 |      3        64 | FAIL
+path ≥ 0.40    ONE    POC    |   203   66  65 % |    +2.74   +1.95  +3.79  +2.62 |   +180   +4.07 |      5        62 | FAIL
+path ≥ 0.40    CLOCK  none   |   936  304  53 % |    +0.42   +0.25  +0.82  +0.21 |   +127   +1.27 |      9       248 | FAIL
+path ≥ 0.40    CLOCK  POC    |   609  198  56 % |    +0.90   +1.52  +1.05  -0.01 |   +177   +2.19 |      6       184 | FAIL
+path ≥ 0.40    CHAIN  none   |   936  304  54 % |    +0.51   -0.32  +1.71  +0.31 |   +156   +1.66 |      7       279 | FAIL
+path ≥ 0.40    CHAIN  POC    |   724  235  55 % |    +0.69   +0.02  +1.85  +0.20 |   +162   +1.97 |      9       162 | FAIL
+path ≥ 0.25    ONE    none   |   288   93  63 % |    +2.37   +1.41  +3.37  +2.55 |   +222   +4.16 |      4        64 | FAIL
+path ≥ 0.25    ONE    POC    |   239   78  64 % |    +2.54   +1.92  +3.15  +2.70 |   +197   +4.07 |      5        63 | FAIL
+path ≥ 0.25    CLOCK  none   |  1152  374  53 % |    +0.27   +0.35  +0.64  -0.17 |   +101   +0.92 |      8       268 | FAIL
+path ≥ 0.25    CLOCK  POC    |   717  233  55 % |    +0.80   +1.49  +0.79  -0.01 |   +187   +2.17 |      6       204 | FAIL
+path ≥ 0.25    CHAIN  none   |  1152  374  52 % |    +0.08   -0.60  +1.28  -0.26 |    +31   +0.29 |      8       412 | FAIL
+path ≥ 0.25    CHAIN  POC    |   840  272  53 % |    +0.29   -0.47  +1.46  -0.06 |    +79   +0.86 |      9       245 | FAIL
+path ≥ 0       ONE    none   |   382  124  59 % |    +1.46   +0.74  +2.34  +1.43 |   +181   +2.89 |      6        84 | FAIL
+path ≥ 0       ONE    POC    |   296   96  61 % |    +1.89   +1.74  +2.56  +1.43 |   +182   +3.32 |      6       104 | FAIL
+path ≥ 0       CLOCK  none   |  1528  496  52 % |    +0.17   +0.28  +0.15  +0.05 |    +82   +0.66 |      8       342 | FAIL
+path ≥ 0       CLOCK  POC    |   912  296  55 % |    +0.72   +1.58  +0.31  +0.13 |   +212   +2.20 |      6       241 | FAIL
+path ≥ 0       CHAIN  none   |  1528  496  50 % |    -0.23   -0.70  +0.47  -0.36 |   -113   -0.92 |     12       636 | FAIL
+path ≥ 0       CHAIN  POC    |  1014  329  52 % |    +0.07   -0.44  +1.03  -0.35 |    +23   +0.23 |      9       320 | FAIL
+every gap day  ONE    none   |   742  241  54 % |    +0.48   +0.38  +0.91  +0.15 |   +116   +1.32 |      8       164 | FAIL
+every gap day  ONE    POC    |   395  128  58 % |    +1.27   +1.17  +1.66  +0.98 |   +163   +2.55 |      5       116 | FAIL
+every gap day  CLOCK  none   |  2967  962  50 % |    -0.36   -0.23  -0.32  -0.56 |   -349   -1.99 |     10      1381 | FAIL
+every gap day  CLOCK  POC    |  1499  486  51 % |    -0.06   +0.60  -0.05  -0.82 |    -31   -0.25 |      9       480 | FAIL
+every gap day  CHAIN  none   |  2968  963  49 % |    -0.57   -0.93  -0.09  -0.65 |   -546   -3.14 |     12      1793 | FAIL
+every gap day  CHAIN  POC    |  1289  418  51 % |    -0.07   -0.53  +0.77  -0.49 |    -31   -0.27 |      9       492 | FAIL
+
+== bracket 20 / 20 points
+day filter     sched  profile |     n  /yr  win | pts/trade      A      B      C | pts/yr  daily t | worst run  max DD | verdict
+path ≥ 0.55    ONE    none   |   170   55  62 % |    +4.39   +1.16  +8.21  +4.47 |   +242   +2.94 |      3        95 | FAIL
+path ≥ 0.55    ONE    POC    |   158   51  63 % |    +4.99   +2.32  +8.91  +4.36 |   +256   +3.25 |      3       103 | FAIL
+path ≥ 0.55    CLOCK  none   |   659  214  55 % |    +1.86   +1.11  +4.08  +0.58 |   +398   +2.20 |      7       401 | FAIL
+path ≥ 0.55    CLOCK  POC    |   459  149  57 % |    +2.42   +1.42  +4.27  +1.66 |   +361   +2.56 |      6       172 | FAIL
+path ≥ 0.55    CHAIN  none   |   672  218  54 % |    +1.21   -0.30  +3.01  +1.18 |   +263   +1.48 |      8       367 | FAIL
+path ≥ 0.55    CHAIN  POC    |   481  156  54 % |    +1.42   +1.43  +2.41  +0.45 |   +221   +1.48 |     10       203 | FAIL
+path ≥ 0.40    ONE    none   |   234   76  60 % |    +3.80   +0.30  +7.31  +4.52 |   +288   +2.96 |      3       158 | FAIL
+path ≥ 0.40    ONE    POC    |   203   66  63 % |    +4.71   +1.94  +7.87  +4.90 |   +310   +3.46 |      3       123 | FAIL
+path ≥ 0.40    CLOCK  none   |   908  294  54 % |    +1.29   -0.42  +3.39  +1.16 |   +380   +1.76 |     10       820 | FAIL
+path ≥ 0.40    CLOCK  POC    |   595  193  56 % |    +2.18   +0.68  +3.62  +2.28 |   +421   +2.63 |      6       237 | FAIL
+path ≥ 0.40    CHAIN  none   |   928  301  52 % |    +0.70   -0.78  +2.30  +0.85 |   +211   +1.07 |      7       519 | FAIL
+path ≥ 0.40    CHAIN  POC    |   613  199  53 % |    +0.79   +0.46  +2.31  -0.49 |   +157   +0.99 |     10       288 | FAIL
+path ≥ 0.25    ONE    none   |   288   93  56 % |    +2.20   -0.72  +6.10  +1.90 |   +206   +1.88 |      5       163 | FAIL
+path ≥ 0.25    ONE    POC    |   239   78  59 % |    +3.12   +0.93  +6.04  +2.98 |   +242   +2.45 |      5       144 | FAIL
+path ≥ 0.25    CLOCK  none   |  1120  363  52 % |    +0.55   -0.60  +2.91  -0.38 |   +201   +0.86 |     11       917 | FAIL
+path ≥ 0.25    CLOCK  POC    |   700  227  53 % |    +1.18   +0.11  +2.92  +0.66 |   +268   +1.54 |      6       308 | FAIL
+path ≥ 0.25    CHAIN  none   |  1144  371  52 % |    +0.41   -0.30  +1.89  -0.18 |   +153   +0.68 |      7       547 | FAIL
+path ≥ 0.25    CHAIN  POC    |   703  228  52 % |    +0.71   +0.92  +1.81  -0.64 |   +162   +0.91 |     12       361 | FAIL
+path ≥ 0       ONE    none   |   382  124  52 % |    +0.54   -1.48  +3.59  -0.11 |    +67   +0.53 |      5       279 | FAIL
+path ≥ 0       ONE    POC    |   296   96  56 % |    +2.13   +0.36  +4.95  +1.44 |   +205   +1.84 |      5       210 | FAIL
+path ≥ 0       CLOCK  none   |  1489  483  50 % |    -0.10   -0.78  +1.51  -0.91 |    -49   -0.18 |     13      1170 | FAIL
+path ≥ 0       CLOCK  POC    |   892  289  52 % |    +0.59   -0.10  +1.72  +0.20 |   +170   +0.86 |      7       374 | FAIL
+path ≥ 0       CHAIN  none   |  1519  493  51 % |    +0.03   -0.75  +0.82  +0.13 |    +12   +0.05 |     10       791 | FAIL
+path ≥ 0       CHAIN  POC    |   844  274  52 % |    +0.52   +0.33  +1.70  -0.50 |   +142   +0.74 |     12       460 | FAIL
+every gap day  ONE    none   |   742  241  51 % |    +0.20   -1.28  +1.95  +0.06 |    +48   +0.27 |      9       476 | FAIL
+every gap day  ONE    POC    |   395  128  54 % |    +1.47   -0.34  +4.23  +0.67 |   +189   +1.47 |      6       250 | FAIL
+every gap day  CLOCK  none   |  2899  940  49 % |    -0.50   -0.70  +0.33  -1.14 |   -470   -1.30 |      9      2346 | FAIL
+every gap day  CLOCK  POC    |  1472  477  50 % |    -0.32   -0.41  +0.96  -1.58 |   -151   -0.60 |     10      1180 | FAIL
+every gap day  CHAIN  none   |  2955  958  50 % |    -0.49   -0.40  -0.31  -0.78 |   -468   -1.33 |     10      1830 | FAIL
+every gap day  CHAIN  POC    |  1075  349  51 % |    +0.24   -0.06  +1.71  -1.00 |    +85   +0.39 |     12       551 | FAIL
+
+Top 8 cells by points a year:
+    +421 pts/yr · path ≥ 0.40, CLOCK, profile POC, 20 / 20 · 193 trades/yr · 56 % wins · +2.18 pts/trade · t +2.63 · FAIL
+    +398 pts/yr · path ≥ 0.55, CLOCK, profile none, 20 / 20 · 214 trades/yr · 55 % wins · +1.86 pts/trade · t +2.20 · FAIL
+    +380 pts/yr · path ≥ 0.40, CLOCK, profile none, 20 / 20 · 294 trades/yr · 54 % wins · +1.29 pts/trade · t +1.76 · FAIL
+    +361 pts/yr · path ≥ 0.55, CLOCK, profile POC, 20 / 20 · 149 trades/yr · 57 % wins · +2.42 pts/trade · t +2.56 · FAIL
+    +310 pts/yr · path ≥ 0.40, ONE, profile POC, 20 / 20 · 66 trades/yr · 63 % wins · +4.71 pts/trade · t +3.46 · FAIL
+    +288 pts/yr · path ≥ 0.40, ONE, profile none, 20 / 20 · 76 trades/yr · 60 % wins · +3.80 pts/trade · t +2.96 · FAIL
+    +268 pts/yr · path ≥ 0.25, CLOCK, profile POC, 20 / 20 · 227 trades/yr · 53 % wins · +1.18 pts/trade · t +1.54 · FAIL
+    +263 pts/yr · path ≥ 0.55, CHAIN, profile none, 20 / 20 · 218 trades/yr · 54 % wins · +1.21 pts/trade · t +1.48 · FAIL
+
+Limits: 37 months, NY morning, one market; the base cell (path ≥ 0.55, ONE, no profile) was already seen; 60 cells.
+A pass is a candidate for a forward record, never a rule change.
+VERDICT: FAIL — 0 of 60 cells pass

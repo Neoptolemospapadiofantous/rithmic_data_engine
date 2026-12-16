@@ -8,6 +8,7 @@ Description=Forward record: HVN fade and London band short (2026-12-16)
 Type=oneshot
 WorkingDirectory=/home/theone/Desktop/rithmic_engine/research/programs
 ExecStart=/usr/bin/python3 node_band_forward.py
+ExecStart=/usr/bin/python3 m10_path_forward.py
 Nice=19
 StandardOutput=append:/home/theone/Desktop/rithmic_engine/data/logs/node_band_forward.log
 StandardError=append:/home/theone/Desktop/rithmic_engine/data/logs/node_band_forward.log
