@@ -51,6 +51,33 @@ def day_rows025(B, d, g, p, s, v):
         x = detail(B, p[i10 + 1:], s[i10 + 1:], g, ent, T)
         if x: out.append(f"{d},{'up' if g == 1 else 'down'},{path:+.2f},{poc:.2f},{on},{T},{ent:.2f},{x[0]},{x[1]:.2f},{x[2]},{x[3]:.2f}")
     return out
+HEAD3 = 'date,gap,path,first_points,first_exit_time,source,entry_time,entry,exit_time,exit,exit_reason,points_net,points_10,points_40'
+EL = '/media/theone/381C48C51C48803C/databento_20261110/edge_lab_live'
+def list_signals():
+    """cascade / gap-retest list signals at or after 10:00 by day, and the last day the lists' bars reach (their MANIFEST)"""
+    import csv, re
+    sig = {}
+    for nm, fn in (('CASCADE', 'so_cascade__full'), ('RETEST', 'gap_or_retest__full')):
+        for r in csv.DictReader(open(f'{EL}/reports/{fn}.wf_trades.csv')):
+            t = int(r['entry_epoch']) % 86400
+            if t >= 36000: sig.setdefault(int(r['date']), []).append((t, nm, int(r['dir'])))
+    m = re.search(r'bars to (\d{4})-(\d{2})-(\d{2})', open(f'{EL}/MANIFEST.txt').read())
+    return sig, int(''.join(m.groups())) if m else 0
+def day_second(B, d, g, p, s, ev):
+    """third record (2026-12-16_m10_second_forward.md): None = not a whole session, [] = no second trade, else one row"""
+    TICK = B['TICK']; i10 = int(np.searchsorted(s, 36000))
+    if len(p) < 20000 or s[0] > 34260 or s[-1] < 57000 or i10 < 2000: return None
+    h = p[:i10].max() - p[:i10].min()
+    if h < 1: return []
+    path = g * (p[i10 - 1] - p[0]) / h
+    if path < 0.25: return []
+    f = detail(B, p[i10 + 1:], s[i10 + 1:], g, p[i10] + g * TICK, 10); fx = int(np.searchsorted(s, int(f[0][:2]) * 3600 + int(f[0][3:5]) * 60 + int(f[0][6:]), side='right'))
+    for tt, nm, sd in sorted(ev):
+        i = int(np.searchsorted(s, tt))
+        if sd != g or i <= fx or i >= len(p) - 100: continue
+        ent = p[i] + g * TICK; x = {T: detail(B, p[i + 1:], s[i + 1:], g, ent, T) for T in (10, 20, 40)}
+        return [f"{d},{'up' if g == 1 else 'down'},{path:+.2f},{f[3]:.2f},{f[0]},{nm},{hms(s[i])},{ent:.2f},{x[20][0]},{x[20][1]:.2f},{x[20][2].replace('12:00', '15:55')},{x[20][3]:.2f},{x[10][3]:.2f},{x[40][3]:.2f}"]
+    return []
 def main():
     BACK = '--backfill' in sys.argv; OD = f'{ROOT}/data/m10_path_forward' + ('/backfill' if BACK else ''); os.makedirs(OD, exist_ok=True)
     env = dict(os.environ)
@@ -58,14 +85,17 @@ def main():
         if '=' in ln and not ln.lstrip().startswith('#'):
             k, v = ln.strip().split('=', 1); env.setdefault(k, v.strip('"').strip("'"))
     env['PGPASSWORD'] = env.get('PG_PASSWORD', '')
-    def ticks(day):
+    def ticks(day): return _ticks(day, '12:00:00')
+    def _ticks(day, end):
         sql = ("set default_transaction_read_only=on; copy (select extract(epoch from (ts_event at time zone 'America/New_York')), price, size from ticks where symbol='NQ' "
-               f"and ts_event >= timestamptz '{day} 09:30:00 America/New_York' and ts_event < timestamptz '{day} 12:00:00 America/New_York' order by ts_event, seq) to stdout with csv")
+               f"and ts_event >= timestamptz '{day} 09:30:00 America/New_York' and ts_event < timestamptz '{day} {end} America/New_York' order by ts_event, seq) to stdout with csv")
         r = subprocess.run(['psql', '-X', '-q', '-h', env.get('PG_HOST', 'localhost'), '-p', env.get('PG_PORT', '5432'), '-U', env.get('PG_USER', 'rithmic_user'),
                             '-d', env.get('PG_DB', 'rithmic'), '-v', 'ON_ERROR_STOP=1', '-c', sql], capture_output=True, text=True, env=env)
         if r.returncode: sys.exit(r.stderr)
         if not r.stdout: return np.zeros(0), np.zeros(0), np.zeros(0)
         z = pd.read_csv(io.StringIO(r.stdout), header=None).to_numpy(float); return z[:, 1], (z[:, 0] % 86400).astype(np.int64), z[:, 2]
+    def ticks_day(day):
+        return _ticks(day, '15:55:00')
     B = load(); DJ = f'{OD}/done.json'; done = json.load(open(DJ)) if os.path.exists(DJ) else dict(days=[], agree=[], skipped=[])
     if not os.path.exists(f'{OD}/trades.csv'): open(f'{OD}/trades.csv', 'w').write(HEAD + '\n')
     f = open(f'{OD}/trades.csv', 'a'); E0 = dt.date(1970, 1, 1)
@@ -87,6 +117,17 @@ def main():
         if not g: continue
         p, s, v = ticks(x); rows = day_rows025(B, d, g, p, s, v)
         if rows is None: done['skipped025'].append(f'{d}: {len(p)} prints, not a whole morning'); continue
+        if rows: f.write('\n'.join(rows) + '\n')
+    f.close()
+    if not os.path.exists(f'{OD}/second.csv'): open(f'{OD}/second.csv', 'w').write(HEAD3 + '\n')
+    f = open(f'{OD}/second.csv', 'a'); done.setdefault('days2', []); done.setdefault('skipped2', []); SIG, upto = list_signals()
+    for ed in sorted(B['GAP']):
+        x = E0 + dt.timedelta(days=ed); d = x.year * 10000 + x.month * 100 + x.day; g = B['GAP'][ed]
+        if d in done['days2'] or d > upto or (d < 20260922 or d >= START if BACK else d < START): continue
+        done['days2'].append(d)
+        if not g: continue
+        p, s, _ = ticks_day(x); rows = day_second(B, d, g, p, s, SIG.get(d, []))
+        if rows is None: done['skipped2'].append(f'{d}: {len(p)} prints, not a whole session'); continue
         if rows: f.write('\n'.join(rows) + '\n')
     f.close(); json.dump(done, open(DJ + '.new', 'w')); os.replace(DJ + '.new', DJ)
     T = pd.read_csv(f'{OD}/trades.csv'); due = dt.date.today() >= JUDGE; L = []
@@ -119,5 +160,17 @@ def main():
     else:
         t = x.mean() / (x.std(ddof=1) / math.sqrt(len(x))); p_ = 0.5 * math.erfc(t / math.sqrt(2)); st = f'{"PASS" if x.mean() > 0 and p_ < 0.10 else "CLOSED"} (t {t:+.2f}, p {p_:.3f})'
     L.append(''); L.append(f'Primary (path ≥ 0.25, POC filter ON, 10 / 10): {st}')
+    T3 = pd.read_csv(f'{OD}/second.csv'); L.append(''); L.append('## Third record: the second trade on signal days, after the first exit (2026-12-16_m10_second_forward.md)')
+    L.append(f'sessions done: {len(done["days2"])} · skipped {len(done["skipped2"])}'); L.append('| bracket | trades | mean points after $5 | win | PF |'); L.append('|---|---|---|---|---|')
+    for b, col in ((20, 'points_net'), (10, 'points_10'), (40, 'points_40')):
+        x = T3[col].to_numpy(float); g = x[x > 0].sum(); l = -x[x < 0].sum()
+        L.append(f'| {b} / {b}{" (PRIMARY)" if b == 20 else ""} | {len(x)} | ' + (f'{x.mean():+.2f} | {100 * (x > 0).mean():.0f} % | {g / l if l > 0 else float("nan"):.2f} |' if len(x) else '— | — | — |'))
+    x = T3.points_net.to_numpy(float)
+    if BACK: st = 'side look, not judged'
+    elif not due: st = f'open ({len(x)} trades; judged {JUDGE})'
+    elif len(x) < 25: st = 'not enough (under 25): open one more year'
+    else:
+        t = x.mean() / (x.std(ddof=1) / math.sqrt(len(x))); p_ = 0.5 * math.erfc(t / math.sqrt(2)); st = f'{"PASS" if x.mean() > 0 and p_ < 0.10 else "CLOSED"} (t {t:+.2f}, p {p_:.3f})'
+    L.append(''); L.append(f'Primary (second trade, 20 / 20): {st}')
     open(f'{OD}/report.md', 'w').write('\n'.join(L) + '\n'); print('\n'.join(L))
 if __name__ == '__main__': main()
