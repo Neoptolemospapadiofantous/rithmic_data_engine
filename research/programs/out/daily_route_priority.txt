@@ -1,0 +1,31 @@
+daily_route_priority.py — research/preregistered/2026-12-16_daily_route_priority.md. Read-only research. → out/daily_route_priority.txt
+sessions with ticks: 743 · points after 0.25 cost · A 2023-03→24-03, B 24-04→25-03, C 25-04→26-03 (mean points a DAY) · per year = ÷ 3.08
+
+routing  10:00 bracket |    n  days/yr  win | pts/trade | day A   day B   day C | pts/yr  daily t | worst run  max DD | random p | from (M10 / CASCADE / RETEST) | verdict
+R1       10/10        |  655    212   57 % |    +3.19  | +1.30  +4.69  +3.90 |   +678   +2.72 |     5       416 |  0.000   | 109 / 409 / 137 | FAIL
+R1       20/20+POC    |  649    210   55 % |    +2.91  | +0.72  +4.71  +3.68 |   +613   +2.39 |     6       466 |  0.001   | 94 / 414 / 141 | FAIL
+R1x2     10/10        |  793    212   58 % |    +3.30  | +1.63  +6.51  +4.23 |   +848   +3.11 |     6       309 |  0.000   | 165 / 459 / 169 | FAIL
+R1x2     20/20+POC    |  776    210   56 % |    +3.42  | +1.56  +7.27  +3.87 |   +862   +3.03 |     7       503 |  0.000   | 146 / 462 / 168 | FAIL
+B        10/10        |  509    165   60 % |    +2.84  | +0.65  +3.93  +4.45 |   +470   +2.66 |     5       312 |  0.000   | 288 / 110 / 111 | FAIL
+B        20/20+POC    |  473    153   57 % |    +3.36  | +0.88  +4.77  +5.02 |   +515   +2.58 |     6       339 |  0.000   | 239 / 115 / 119 | FAIL
+CEIL     10/10        |  655    212   56 % |    +1.27  | -0.19  +2.48  +1.78 |   +270   +1.29 |     6       279 |  0.039   | 288 / 278 / 89 | hindsight, not judged
+CEIL     20/20+POC    |  649    210   52 % |    +0.50  | -1.02  +2.06  +0.72 |   +105   +0.45 |     6       416 |  0.186   | 239 / 315 / 95 | hindsight, not judged
+
+Each setup alone on its bracket:
+  M10 10/10      |  288 trades ( 93/yr) · win  63 % ·  +2.37 pts (+1.41 / +3.37 / +2.55) ·  +222 pts/yr · t +4.16 · worst run 4 · max DD 64
+  M10 20/20+POC  |  239 trades ( 78/yr) · win  59 % ·  +3.17 pts (+1.05 / +6.04 / +2.98) ·  +246 pts/yr · t +2.48 · worst run 5 · max DD 144
+  CASCADE        |  531 trades (172/yr) · win  55 % ·  +2.85 pts (+0.35 / +4.82 / +3.85) ·  +490 pts/yr · t +2.19 · worst run 6 · max DD 381
+  RETEST         |  255 trades ( 83/yr) · win  56 % ·  +4.19 pts (+3.14 / +8.32 / +1.22) ·  +346 pts/yr · t +1.69 · worst run 4 · max DD 326
+
+Cascade 30/30 and retest 40/40 by what the 10:00 entry said that day:
+  CASCADE  10:00 signal, same side   |  206 · win  62 % ·  +7.03 pts (+3.82 / +8.52 / +9.73) · t +3.46
+  CASCADE  10:00 signal, other side  |   14 · win  50 % ·  -0.32 pts (-0.25 / -0.44 / -0.29) · t -0.04
+  CASCADE  no 10:00 signal           |  311 · win  51 % ·  +0.22 pts (-2.08 / +2.68 / +0.36) · t +0.13
+  CASCADE  signals at or after 10:00 |  226 · win  54 % ·  +1.86 pts (-3.22 / +5.73 / +4.81) · t +0.93
+  RETEST   10:00 signal, same side   |  122 · win  60 % ·  +7.56 pts (+7.75 / +15.13 / +0.52) · t +2.12
+  RETEST   no 10:00 signal           |  133 · win  52 % ·  +1.10 pts (-1.05 / +2.42 / +1.89) · t +0.32
+  RETEST   signals at or after 10:00 |  185 · win  56 % ·  +4.18 pts (+5.28 / +7.49 / -0.70) · t +1.44
+
+Limits: 37 months, one market; the 30 and 40 brackets were chosen on these months; the lists' signals were tuned on these years.
+A pass earns a forward record only, never a rule change.
+VERDICT: FAIL — 0 of 6 cells pass
