@@ -1,0 +1,28 @@
+# 10:00 momentum, ATR-scaled target / stop — 4108 sessions 20100722 → 20261215, 600 signal days
+cost 0.25 pt + 1 tick on entry and stop/time exits; stop first on a shared bar; stop gapped through fills at the open
+
+cell        | FIT 2010-19: n win% pts/trade t     | CHECK 2020-24                  | SEEN 2025-26                   | random side: win% p  p_holm | pass
+T0.05 S0.30 |  324  88.6%   +0.09 t+0.22 |  190  87.9%   +1.91 t+0.99 |   86  89.5%   +3.28 t+0.72 |  83.5% 0.0007 0.0020 | PASS
+T0.05 S0.45 |  324  90.4%   -0.26 t-0.47 |  190  91.6%   +2.68 t+1.21 |   86  93.0%   +3.38 t+0.59 |  87.3% 0.0007 0.0020 | —
+T0.05 S0.60 |  324  92.9%   +0.38 t+0.77 |  190  92.6%   +3.32 t+1.43 |   86  94.2%   +2.18 t+0.31 |  88.7% 0.0003 0.0020 | PASS
+T0.07 S0.30 |  324  85.5%   +0.50 t+1.00 |  190  84.2%   +3.48 t+1.49 |   86  87.2%   +6.11 t+1.08 |  78.8% 0.0003 0.0020 | PASS
+T0.07 S0.45 |  324  88.3%   +0.24 t+0.38 |  190  88.9%   +4.16 t+1.49 |   86  90.7%   +4.63 t+0.63 |  83.6% 0.0003 0.0020 | PASS
+T0.07 S0.60 |  324  90.7%   +0.80 t+1.35 |  190  90.0%   +4.97 t+1.68 |   86  91.9%   +1.67 t+0.18 |  85.3% 0.0003 0.0020 | PASS
+
+cell        | trades/yr | avg win pts (ATR) | avg loss pts (ATR) | worst losing run 2010-24 | forward since 11-11: n win% pts
+T0.05 S0.30 |  36.8     |   +5.52 (+0.046) |   -35.19 (-0.292) |   2                      |    3  66.7%  -36.02 t-0.54
+T0.05 S0.45 |  36.8     |   +5.54 (+0.046) |   -46.05 (-0.403) |   2                      |    3  66.7%  -64.29 t-0.67
+T0.05 S0.60 |  36.8     |   +5.53 (+0.046) |   -50.90 (-0.426) |   2                      |    3  66.7%  -92.56 t-0.75
+T0.07 S0.30 |  36.8     |   +8.28 (+0.070) |   -36.28 (-0.291) |   3                      |    3  33.3% -113.49 t-1.45
+T0.07 S0.45 |  36.8     |   +8.31 (+0.071) |   -49.42 (-0.404) |   3                      |    3  33.3% -176.88 t-1.60
+T0.07 S0.60 |  36.8     |   +8.29 (+0.071) |   -54.14 (-0.433) |   3                      |    3  33.3% -240.28 t-1.69
+
+Lucid Pro 50K — same trade both stages, ~$400 risk at the stop (1-40 MNQ), starts every 5th session 2020-01 → 2025-11, 12 months
+T0.05 S0.30 | first cash ≤3 mo    0% ≤6 mo    0% never  100% | net $   -103 | evals 1.0
+T0.05 S0.45 | first cash ≤3 mo    0% ≤6 mo    0% never  100% | net $   -103 | evals 1.0
+T0.05 S0.60 | first cash ≤3 mo    0% ≤6 mo    0% never  100% | net $   -103 | evals 1.0
+T0.07 S0.30 | first cash ≤3 mo    0% ≤6 mo    0% never  100% | net $   -103 | evals 1.0
+T0.07 S0.45 | first cash ≤3 mo    0% ≤6 mo    0% never  100% | net $   -103 | evals 1.0
+T0.07 S0.60 | first cash ≤3 mo    0% ≤6 mo    0% never  100% | net $   -103 | evals 1.0
+
+VERDICT: PASS (cells T0.05/S0.30, T0.05/S0.60, T0.07/S0.30, T0.07/S0.45, T0.07/S0.60) — 10:00 momentum at 80 %+ win rate with ATR-scaled target/stop (5 of 6 cells pass all four conditions)
